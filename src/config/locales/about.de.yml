@@ -55,13 +55,13 @@ de:
         link_text: Haftungsausschluss
         title: Haftungsausschluss
       disclaimer_link: Haftungsausschluss
-      etias_additional_info: 'ETIAS ändert nichts an der 90/180-Tage-Regel für den Schengen-Raum.'
-      etias_coming_soon: 'Die Europäische Kommission plant den Start von ETIAS für April bis Juni 2027. Anträge sind noch nicht möglich. Die EU hat noch keinen genauen Starttermin bekannt gegeben. Den aktuellen Stand und die Regeln für die Einführung finden Sie auf der offiziellen ETIAS-Website.'
+      etias_additional_info: ETIAS ändert nichts an der 90/180-Tage-Regel für den Schengen-Raum.
+      etias_coming_soon: Die Europäische Kommission plant den Start von ETIAS für April bis Juni 2027. Anträge sind noch nicht möglich. Die EU hat noch keinen genauen Starttermin bekannt gegeben. Den aktuellen Stand und die Regeln für die Einführung finden Sie auf der offiziellen ETIAS-Website.
+      etias_commission_link: Mitteilung der Europäischen Kommission zum geplanten ETIAS-Start
       etias_description: ETIAS (European Travel Information and Authorization System) ist ein Vorab-Reisegenehmigungssystem für visumfreie Reisende in europäische Länder, die ETIAS verlangen. Es ist vergleichbar mit dem US ESTA oder dem kanadischen eTA.
       etias_effective_date: 'Geplanter Start: 2. Quartal 2027'
       etias_link: Offizielle ETIAS-Informationen
-      etias_link_url: 'https://travel-europe.europa.eu/etias/faq'
-      etias_commission_link: 'Mitteilung der Europäischen Kommission zum geplanten ETIAS-Start'
+      etias_link_url: https://travel-europe.europa.eu/etias/faq
       etias_not_visa: 'Wichtig: ETIAS ist kein Visum. Es ist eine elektronische Reisegenehmigung.'
       etias_section_link: ETIAS - Reisegenehmigung
       etias_title: ETIAS - Europäische Reisegenehmigung
@@ -86,7 +86,7 @@ de:
           answer: Nein, die 90/180-Regel ist eine rollierende Berechnung. Aus- und Wiedereinreise setzt Ihre 90-Tage-Zulassung nicht zurück. Sie müssen warten, bis Tage aus Ihren vorherigen Besuchen außerhalb des 180-Tage-Fensters fallen. Der Schengen-Rechner hilft Ihnen, genau zu verfolgen, wann Sie zurückkehren können.
           question: Kann ich meine 90 Tage zurücksetzen, indem ich den Schengen-Raum verlasse?
         q4:
-          answer: 'Nein, britische Staatsbürger benötigen kein Visum für Kurzaufenthalte (bis zu 90 Tage in einem beliebigen 180-Tage-Zeitraum) im Schengen-Raum. Sobald die ETIAS-Pflicht gilt, benötigen britische Staatsangehörige für Reisen, die unter die Regelung fallen, eine ETIAS-Reisegenehmigung. Die Regeln für die Einführung finden Sie auf der offiziellen ETIAS-Website.'
+          answer: Nein, britische Staatsbürger benötigen kein Visum für Kurzaufenthalte (bis zu 90 Tage in einem beliebigen 180-Tage-Zeitraum) im Schengen-Raum. Sobald die ETIAS-Pflicht gilt, benötigen britische Staatsangehörige für Reisen, die unter die Regelung fallen, eine ETIAS-Reisegenehmigung. Die Regeln für die Einführung finden Sie auf der offiziellen ETIAS-Website.
           question: Benötigen britische Staatsbürger nach dem Brexit ein Visum für den Schengen-Raum?
         q5:
           answer: Eine Überschreitung kann schwerwiegende Folgen haben, einschließlich Geldstrafen, Abschiebung, Einreiseverboten (typischerweise 1-5 Jahre) und Schwierigkeiten beim Erhalt zukünftiger Visa oder Reisegenehmigungen. Stellen Sie immer sicher, dass Sie die 90/180-Tage-Regel einhalten und ausreisen, bevor Sie Ihren erlaubten Aufenthalt überschreiten.
@@ -98,7 +98,7 @@ de:
           answer: Ja, jeder Tag, an dem Sie sich physisch im Schengen-Raum befinden, zählt zu Ihrem 90-Tage-Limit, einschließlich Transittagen und Tagen, an denen Sie nur durch Flughäfen oder Bahnhöfe durchreisen. Der Ein- und Ausreisetag zählen beide als volle Tage.
           question: Zählen Transittage zu meinem 90-Tage-Limit?
         q8:
-          answer: 'ETIAS (Europäisches Reiseinformations- und -genehmigungssystem) ist eine Reisegenehmigung für visumfreie Reisende in europäische Länder, die sie verlangen. Der Start ist für das 2. Quartal 2027 geplant. Anträge sind noch nicht möglich. Die Einführung erfolgt schrittweise. Bürger aus Ländern wie den USA, Großbritannien, Kanada, Australien und anderen, die derzeit kein Visum benötigen, werden eine ETIAS-Genehmigung benötigen. Es ist ähnlich wie das US-ESTA und wird 20 EUR kosten, mit einigen Ausnahmen. Es ist bis zu 3 Jahre gültig oder bis der Reisepass abläuft, je nachdem, was zuerst eintritt.'
+          answer: ETIAS (Europäisches Reiseinformations- und -genehmigungssystem) ist eine Reisegenehmigung für visumfreie Reisende in europäische Länder, die sie verlangen. Der Start ist für das 2. Quartal 2027 geplant. Anträge sind noch nicht möglich. Die Einführung erfolgt schrittweise. Bürger aus Ländern wie den USA, Großbritannien, Kanada, Australien und anderen, die derzeit kein Visum benötigen, werden eine ETIAS-Genehmigung benötigen. Es ist ähnlich wie das US-ESTA und wird 20 EUR kosten, mit einigen Ausnahmen. Es ist bis zu 3 Jahre gültig oder bis der Reisepass abläuft, je nachdem, was zuerst eintritt.
           question: Was ist ETIAS und wer benötigt es?
         q9:
           answer: Ja! Der Rechner unterstützt sowohl visumbefreite Reisende als auch solche mit kurzfristigen Schengen-Visa. Geben Sie einfach Ihre Visum-Details (Startdatum, Enddatum, Anzahl der Einreisen) und Ihren Reiseverlauf ein. Der Rechner verfolgt sowohl Ihr 90/180-Tage-Limit als auch Ihre visum-spezifischen Beschränkungen.

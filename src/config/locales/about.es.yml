@@ -55,13 +55,14 @@ es:
         link_text: Descargo de Responsabilidad
         title: Descargo de Responsabilidad
       disclaimer_link: Descargo de Responsabilidad
-      etias_additional_info: ETIAS no cambia la regla de 90/180 días. Todavía deberá cumplir con el cálculo estándar de Schengen para la duración de su estancia, pero necesitará la autorización ETIAS antes de poder ingresar.
-      etias_coming_soon: ETIAS comenzará a operar en el último trimestre de 2026. No se requiere ninguna acción por parte de los viajeros en este momento. La Unión Europea informará sobre la fecha específica de inicio de ETIAS varios meses antes de su lanzamiento.
+      etias_additional_info: 'El ETIAS no cambia la regla de 90/180 días del espacio Schengen.'
+      etias_coming_soon: 'La Comisión Europea prevé que el ETIAS empiece a funcionar entre abril y junio de 2027. Todavía no se aceptan solicitudes y la UE no ha anunciado una fecha exacta. Consulte el sitio oficial del ETIAS para conocer el estado actual y las reglas de implementación.'
       etias_description: ETIAS (Sistema Europeo de Información y Autorización de Viajes) es un sistema de autorización de viaje previo para viajeros exentos de visa que visitan países europeos que requieren ETIAS. Es similar al ESTA de EE. UU. o al eTA canadiense.
-      etias_effective_date: A partir del cuarto trimestre de 2026
+      etias_effective_date: 'Inicio previsto: segundo trimestre de 2027'
       etias_link: Información oficial de ETIAS
-      etias_link_url: https://travel-europe.europa.eu/en/etias/about-etias/what-is-etias
-      etias_not_visa: 'Importante: ETIAS NO es una visa. Es una autorización de viaje electrónica que debe obtenerse en línea antes de su viaje.'
+      etias_link_url: 'https://travel-europe.europa.eu/etias/faq'
+      etias_commission_link: 'Comunicado de la Comisión Europea sobre el inicio previsto del ETIAS'
+      etias_not_visa: 'Importante: el ETIAS no es una visa. Es una autorización electrónica de viaje.'
       etias_section_link: ETIAS - Autorización de Viaje
       etias_title: ETIAS - Autorización Europea de Viaje
       etias_who_needs: ETIAS será obligatorio para viajeros exentos de visa (incluidos Estados Unidos, Reino Unido, Australia, Canadá, Nueva Zelanda, Japón y otros) que viajen a países europeos que requieren ETIAS.
@@ -85,7 +86,7 @@ es:
           answer: No, la regla de 90/180 es un cálculo móvil. Salir y volver a entrar no reinicia su asignación de 90 días. Debe esperar hasta que los días de sus visitas anteriores queden fuera de la ventana de 180 días. La Calculadora Schengen le ayuda a rastrear exactamente cuándo puede regresar.
           question: "¿Puedo reiniciar mis 90 días saliendo del Área Schengen?"
         q4:
-          answer: No, los ciudadanos del Reino Unido no necesitan visa para estadías cortas (hasta 90 días en cualquier período de 180 días) en el Área Schengen. Sin embargo, a partir del cuarto trimestre de 2026, los ciudadanos del Reino Unido necesitarán una aprobación ETIAS (Sistema Europeo de Información y Autorización de Viajes) antes de viajar.
+          answer: 'No, los ciudadanos del Reino Unido no necesitan visa para estadías cortas (hasta 90 días en cualquier período de 180 días) en el Área Schengen. Cuando el requisito entre en vigor, los ciudadanos del Reino Unido necesitarán una autorización ETIAS para los viajes sujetos a ese requisito. Consulte el sitio oficial del ETIAS para conocer las reglas de implementación.'
           question: "¿Los ciudadanos del Reino Unido necesitan visa para visitar el Área Schengen después del Brexit?"
         q5:
           answer: Exceder la estadía puede resultar en consecuencias graves que incluyen multas, deportación, prohibiciones de entrada (típicamente de 1 a 5 años) y dificultades para obtener visas o autorizaciones de viaje futuras. Siempre asegúrese de cumplir con la regla de 90/180 días y salir antes de exceder su estadía permitida.
@@ -97,7 +98,7 @@ es:
           answer: Sí, cualquier día en que esté físicamente presente en el Área Schengen cuenta para su límite de 90 días, incluidos los días de tránsito y los días en que simplemente pasa por aeropuertos o estaciones de tren. El día de entrada y el día de salida cuentan como días completos.
           question: "¿Los días en tránsito cuentan para mi límite de 90 días?"
         q8:
-          answer: ETIAS (Sistema Europeo de Información y Autorización de Viajes) es una autorización de viaje previa requerida a partir del cuarto trimestre de 2026 para viajeros exentos de visa que visiten países europeos que requieren ETIAS. Los ciudadanos de países como EE. UU., Reino Unido, Canadá, Australia y otros que actualmente no necesitan visa necesitarán aprobación ETIAS. Es similar al ESTA de EE. UU. y costará 20 EUR, con algunas exenciones. Será válido hasta 3 años o hasta que expire el pasaporte, lo que ocurra primero.
+          answer: 'El ETIAS (Sistema Europeo de Información y Autorización de Viajes) es una autorización para viajeros exentos de visa que visitan países europeos que la exigen. Su inicio está previsto para el segundo trimestre de 2027, pero aún no se aceptan solicitudes. La implementación será gradual. Los ciudadanos de países como EE. UU., Reino Unido, Canadá, Australia y otros que actualmente no necesitan visa necesitarán aprobación ETIAS. Es similar al ESTA de EE. UU. y costará 20 EUR, con algunas exenciones. Será válido hasta 3 años o hasta que expire el pasaporte, lo que ocurra primero.'
           question: "¿Qué es ETIAS y quién lo necesita?"
         q9:
           answer: "¡Sí! La calculadora admite tanto viajeros exentos de visa como aquellos con visas Schengen de corta estadía. Simplemente ingrese los detalles de su visa (fecha de inicio, fecha de finalización, número de entradas) y su registro de viaje. La calculadora rastreará tanto su límite de 90/180 días como sus restricciones específicas de visa."

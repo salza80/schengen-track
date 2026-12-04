@@ -195,11 +195,12 @@ npx cdk synth RailsLambdaStack
 
 ## Deployment workflows
 
-Two GitHub Actions workflows deploy the application:
+Draft pull requests skip the `PR Tests` and `Deploy-Staging` jobs. Marking a
+pull request ready for review triggers each workflow whose path filters match.
 
 - `Deploy-Staging` deploys `RailsLambdaStack` for same-repository pull requests
-  and pushes to `master`. Runs are serialized so smoke tests inspect the version
-  deployed by their workflow.
+  that are ready for review and pushes to `master`. Runs are serialized so
+  smoke tests inspect the version deployed by their workflow.
 - `Deploy-Prod` manually deploys `SchengTrackProd`.
 
 Production releases can be dispatched from `master` or a release tag whose

@@ -40,6 +40,16 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
     assert_select 'meta[property="og:url"][content="https://www.example.com/de/about"]', count: 1
   end
 
+  test 'the About page cites the ETIAS launch source linked in the guide' do
+    get '/en/about'
+    assert_response :success
+
+    source = ApplicationController::ETIAS_LAUNCH_SOURCE_URL
+    assert_select 'a[href=?]', source, text: I18n.t('about.about.etias_commission_link', locale: :en)
+    about_page = json_ld_objects.find { |item| item['@type'] == 'AboutPage' }
+    assert_includes about_page.fetch('citation'), source
+  end
+
   test 'registration instructions distinguish new registration from existing account login' do
     get '/en/about'
 

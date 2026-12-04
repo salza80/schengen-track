@@ -13,6 +13,7 @@ on:
       - ".github/workflows/deploy-prod.yml"
       - ".github/workflows/test-suite.yml"
   pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
     branches:
       - master
     paths:
@@ -25,11 +26,13 @@ on:
       - ".github/workflows/test-suite.yml"
 
 concurrency:
-  group: deploy-staging
+  # A skipped draft run must not displace a pending staging deployment.
+  group: ${{ github.event.pull_request.draft && format('deploy-staging-draft-{0}', github.run_id) || 'deploy-staging' }}
   cancel-in-progress: false
 
 jobs:
   tests:
+    if: github.event_name == 'push' || !github.event.pull_request.draft
     uses: ./.github/workflows/test-suite.yml
 
   deploy:

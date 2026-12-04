@@ -32,7 +32,7 @@ class BlogsTest < ActionDispatch::IntegrationTest
     I18n.available_locales.each do |locale|
       get blog_path(locale: locale, slug: 'extended-schengen-stay')
       assert_response :success
-      assert_select 'article time[datetime="2026-12-04"]', text: I18n.l(Date.new(2026, 12, 4), locale: locale, format: :long).strip
+      assert_select 'article time[datetime="2026-12-04"]', text: I18n.l(Date.new(2026, 12, 4), locale: locale, format: :long).squish
       assert_select '.info-box p', text: I18n.t('blog.extendedTravel.understanding90Content', locale: locale)
       assert_select 'meta[property="article:published_time"][content="2026-12-04T00:00:00Z"]'
       assert_select 'meta[property="article:modified_time"][content="2026-12-04T00:00:00Z"]'

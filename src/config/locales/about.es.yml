@@ -9,6 +9,7 @@ es:
         heading: Acuerdos de Exención de Visa Adicionales
         second_paragraph: Actualmente, la calculadora de Schengen no tiene en cuenta los Acuerdos de Exención de Visa Adicionales. Por favor, investiga más sobre esto por tu cuenta.
       additional_visa_waiver_link: Acuerdos de Exención de Visa Adicionales
+      airport_transit_guidance_link: Información oficial sobre el visado de tránsito aeroportuario
       blog_link_intro: 'Para algo de inspiración sobre cómo usar la calculadora para un viaje prolongado por Europa:'
       button_text: Abrir el Calendario Schengen
       calculation_description:
@@ -95,7 +96,7 @@ es:
           answer: A partir de mayo de 2026, el Área Schengen tiene 29 países, incluidos Austria, Bélgica, Bulgaria, Croacia, República Checa, Dinamarca, Estonia, Finlandia, Francia, Alemania, Grecia, Hungría, Islandia, Italia, Letonia, Liechtenstein, Lituania, Luxemburgo, Malta, Países Bajos, Noruega, Polonia, Portugal, Rumanía, Eslovaquia, Eslovenia, España, Suecia y Suiza. Bulgaria y Rumanía se unieron plenamente el 1 de enero de 2025.
           question: "¿Qué países están en el Área Schengen en 2026?"
         q7:
-          answer: Sí, cualquier día en que esté físicamente presente en el Área Schengen cuenta para su límite de 90 días, incluidos los días de tránsito y los días en que simplemente pasa por aeropuertos o estaciones de tren. El día de entrada y el día de salida cuentan como días completos.
+          answer: El tránsito solo cuenta si entra en el espacio Schengen. Una conexión internacional no cuenta si permanece en la zona internacional de tránsito del aeropuerto sin entrar en el espacio Schengen. Si entra durante la escala, por ejemplo, para tomar un vuelo dentro del espacio Schengen, el día cuenta aunque no salga del aeropuerto. Cuentan tanto la fecha de entrada como la de salida. Algunos viajeros necesitan un visado de tránsito aeroportuario incluso sin entrar en el espacio Schengen.
           question: "¿Los días en tránsito cuentan para mi límite de 90 días?"
         q8:
           answer: El ETIAS (Sistema Europeo de Información y Autorización de Viajes) es una autorización para viajeros exentos de visa que visitan países europeos que la exigen. Su inicio está previsto para el segundo trimestre de 2027, pero aún no se aceptan solicitudes. La implementación será gradual. Los ciudadanos de países como EE. UU., Reino Unido, Canadá, Australia y otros que actualmente no necesitan visa necesitarán aprobación ETIAS. Es similar al ESTA de EE. UU. y costará 20 EUR, con algunas exenciones. Será válido hasta 3 años o hasta que expire el pasaporte, lo que ocurra primero.
@@ -152,7 +153,7 @@ es:
           title: Países fuera del Área de Schengen
         title: Limitaciones
       limitations_link: Limitaciones
-      more_information_link: 'Más información: gov.uk - Visitar Europa a partir del 1 de enero de 2021'
+      more_information_link: Información de GOV.UK sobre viajes al espacio Schengen
       nationality_dependent_visa_requirement: 'Dependiendo de tu nacionalidad, es posible que necesites solicitar una Visa de Corta Estadía Schengen antes de ingresar al área de Schengen. La UE tiene una lista de países cuyos ciudadanos deben solicitar una visa y una lista de países que están exentos de este requisito. Para la lista oficial vigente, consulta el reglamento de la UE enlazado abajo. Los siguientes países y territorios exentos de visa están incluidos en los datos actuales usados por esta calculadora:'
       nationality_requirements_link: Requisitos de Nacionalidad Schengen
       nationality_section:
@@ -216,7 +217,7 @@ es:
       eu_notice_title: Aviso a los usuarios de la Unión Europea
       external_storage_content: Podemos almacenar sus datos en servidores proporcionados por proveedores de alojamiento de terceros con los que hemos contratado.
       external_storage_title: Sitios de almacenamiento de datos externos
-      introduction_content: La Calculadora Schengen (nosotros" o "nos") valora la privacidad de sus visitantes. Esta política de privacidad es efectiva Fecha; resume qué información podríamos recopilar de un usuario registrado u otro visitante ("usted"), y qué haremos y no haremos con ella. Tenga en cuenta que esta política de privacidad no rige la recopilación y el uso de información por parte de empresas que la Calculadora Schengen no controla, ni por individuos que no están empleados o son administrados por la Calculadora Schengen. Si visita un sitio web que mencionamos o al que enlazamos, asegúrese de revisar su política de privacidad antes de proporcionar información al sitio.
+      introduction_content: La Calculadora Schengen (nosotros" o "nos") valora la privacidad de sus visitantes. Esta política de privacidad resume qué información podríamos recopilar de un usuario registrado u otro visitante ("usted"), y qué haremos y no haremos con ella. Tenga en cuenta que esta política de privacidad no rige la recopilación y el uso de información por parte de empresas que la Calculadora Schengen no controla, ni por individuos que no están empleados o son administrados por la Calculadora Schengen. Si visita un sitio web que mencionamos o al que enlazamos, asegúrese de revisar su política de privacidad antes de proporcionar información al sitio.
       introduction_title: Introducción
       list_items:
       - su nombre, dirección de correo electrónico, número de teléfono

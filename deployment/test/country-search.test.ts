@@ -11,6 +11,9 @@ function matcher(countries: Country[], locale: string) {
 }
 
 test.each([
+  ['en', 'North Macedonia', 'Macedonia', 'MK'],
+  ['en', 'Eswatini', 'Swaziland', 'SZ'],
+  ['tr', 'Esvatini', 'Svaziland', 'SZ'],
   ['en', 'United States', 'United\u00a0States', 'US'],
   ['de', 'Österreich', 'Oesterreich', 'AT'],
   ['de', 'Türkei', 'Tuerkei', 'TR'],

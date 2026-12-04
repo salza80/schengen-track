@@ -28,6 +28,20 @@ class BlogsTest < ActionDispatch::IntegrationTest
     assert_select 'meta[property="og:url"][content="https://www.example.com/blog/extended-schengen-stay"]', count: 1
   end
 
+  test 'the rolling-window example and republished date render in every locale' do
+    I18n.available_locales.each do |locale|
+      get blog_path(locale: locale, slug: 'extended-schengen-stay')
+      assert_response :success
+      assert_select 'article time[datetime="2026-12-04"]', text: I18n.l(Date.new(2026, 12, 4), locale: locale, format: :long).strip
+      assert_select '.info-box p', text: I18n.t('blog.extendedTravel.understanding90Content', locale: locale)
+      assert_select 'meta[property="article:published_time"][content="2026-12-04T00:00:00Z"]'
+      assert_select 'meta[property="article:modified_time"][content="2026-12-04T00:00:00Z"]'
+      article = json_ld_documents.flatten.find { |item| item['@type'] == 'BlogPosting' }
+      assert_equal '2026-12-04', article.fetch('datePublished')
+      assert_equal '2026-12-04', article.fetch('dateModified')
+    end
+  end
+
   private
 
   def json_ld_documents

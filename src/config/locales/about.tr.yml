@@ -9,6 +9,7 @@ tr:
         heading: Ek Vize Muafiyet Anlaşmaları
         second_paragraph: Şu anda, Schengen hesap makinesi Ek Vize Muafiyet Anlaşmalarını dikkate almamaktadır. Lütfen bununla ilgili kendi araştırmanızı yapın.
       additional_visa_waiver_link: Ek Vize Muafiyet Anlaşmaları
+      airport_transit_guidance_link: Havalimanı transit vizesi hakkında resmî bilgi
       blog_link_intro: 'Avrupa''da uzun bir seyahat için hesap makinesini nasıl kullanabileceğiniz konusunda biraz ilham almak için:'
       button_text: Schengen Takvimini Aç
       calculation_description:
@@ -95,7 +96,7 @@ tr:
           answer: Mayıs 2026 itibariyle Schengen Bölgesi'nde Avusturya, Belçika, Bulgaristan, Hırvatistan, Çek Cumhuriyeti, Danimarka, Estonya, Finlandiya, Fransa, Almanya, Yunanistan, Macaristan, İzlanda, İtalya, Letonya, Lihtenştayn, Litvanya, Lüksemburg, Malta, Hollanda, Norveç, Polonya, Portekiz, Romanya, Slovakya, Slovenya, İspanya, İsveç ve İsviçre dahil olmak üzere 29 ülke bulunmaktadır. Bulgaristan ve Romanya 1 Ocak 2025'te tam olarak katıldı.
           question: 2026'da Schengen Bölgesi'nde hangi ülkeler var?
         q7:
-          answer: Evet, Schengen Bölgesi'nde fiziksel olarak bulunduğunuz her gün, transit günler ve sadece havaalanları veya tren istasyonlarından geçtiğiniz günler dahil olmak üzere 90 günlük limitinize dahildir. Giriş günü ve çıkış günü tam gün olarak sayılır.
+          answer: Aktarma yalnızca Schengen bölgesine giriş yaparsanız sayılır. Schengen’e girmeden havalimanının uluslararası transit alanında kaldığınız bir aktarma sayılmaz. Örneğin Schengen içindeki bir uçuşa aktarma yapmak için bölgeye girerseniz, havalimanından çıkmasanız bile o gün sayılır. Giriş ve çıkış tarihleri hesaba katılır. Bazı yolcuların Schengen’e girmeseler bile havalimanı transit vizesi alması gerekir.
           question: Transit günler 90 günlük limitime dahil mi?
         q8:
           answer: ETIAS (Avrupa Seyahat Bilgi ve Yetkilendirme Sistemi), bu izni isteyen Avrupa ülkelerine giden vizeden muaf yolcular için bir seyahat iznidir. Sistemin 2027’nin ikinci çeyreğinde başlaması planlanıyor, ancak başvurular henüz açılmadı. Uygulama aşamalı olacak. ABD, İngiltere, Kanada, Avustralya gibi ülkelerden ve şu anda vizeye ihtiyaç duymayan diğer ülkelerden vatandaşlar ETIAS onayına ihtiyaç duyacaktır. ABD ESTA'ya benzer ve bazı muafiyetlerle birlikte 20 EUR tutarında olacaktır. 3 yıla kadar veya pasaport süresi dolana kadar, hangisi önce gerçekleşirse, geçerlidir.
@@ -152,7 +153,7 @@ tr:
           title: Schengen Bölgesi Dışındaki Ülkeler
         title: Sınırlamalar
       limitations_link: Sınırlamalar
-      more_information_link: 'Daha Fazla Bilgi: gov.uk - 1 Ocak 2021''den İtibaren Avrupa''yı Ziyaret'
+      more_information_link: Schengen bölgesine seyahat için GOV.UK rehberi
       nationality_dependent_visa_requirement: 'Vatandaşlık durumunuza bağlı olarak, Schengen bölgesine girmeden önce Kısa Süreli Schengen Vizesi başvurmanız gerekebilir. AB''nin vize başvurması gereken ülkelerin bir listesi ve bu gereksinimden muaf ülkelerin bir listesi bulunmaktadır. Güncel resmi liste için aşağıdaki AB düzenlemesine bakın. Bu hesaplayıcının güncel verilerinde yer alan vizeden muaf ülkeler ve bölgeler şunlardır:'
       nationality_requirements_link: Vatandaşlık gereksinimleri
       nationality_section:
@@ -216,7 +217,7 @@ tr:
       eu_notice_title: Avrupa Birliği kullanıcılarına duyuru
       external_storage_content: Verilerinizi, sözleşme yaptığımız üçüncü taraf barındırma sağlayıcılarının sunucularında saklayabiliriz.
       external_storage_title: Harici veri depolama siteleri
-      introduction_content: Schengen Hesap Makinesi ("biz" veya "bize") ziyaretçilerin gizliliğini değerlendirir. Bu gizlilik politikası Etkili Tarih; kayıtlı bir kullanıcıdan veya diğer ziyaretçiden ("siz") hangi bilgileri toplayabileceğimizi ve bu bilgileri ne yapacağımızı ve yapmayacağımızı özetler. Lütfen bu gizlilik politikasının Schengen Hesap Makinesi tarafından kontrol edilmeyen şirketler tarafından toplanan ve kullanılan bilgileri düzenlemediğini, Schengen Hesap Makinesi tarafından istihdam edilmeyen veya yönetilmeyen bireyler tarafından toplanan bilgileri de düzenlemediğini unutmayın. Bahsettiğimiz veya bağlantı verdiğimiz bir web sitesini ziyaret ederseniz, siteden bilgi sağlamadan önce gizlilik politikasını inceleyin.
+      introduction_content: Schengen Hesap Makinesi ("biz" veya "bize") ziyaretçilerin gizliliğini değerlendirir. Bu gizlilik politikası kayıtlı bir kullanıcıdan veya diğer ziyaretçiden ("siz") hangi bilgileri toplayabileceğimizi ve bu bilgileri ne yapacağımızı ve yapmayacağımızı özetler. Lütfen bu gizlilik politikasının Schengen Hesap Makinesi tarafından kontrol edilmeyen şirketler tarafından toplanan ve kullanılan bilgileri düzenlemediğini, Schengen Hesap Makinesi tarafından istihdam edilmeyen veya yönetilmeyen bireyler tarafından toplanan bilgileri de düzenlemediğini unutmayın. Bahsettiğimiz veya bağlantı verdiğimiz bir web sitesini ziyaret ederseniz, siteden bilgi sağlamadan önce gizlilik politikasını inceleyin.
       introduction_title: Giriş
       list_items:
       - adınız, e-posta adresiniz, telefon numaranız

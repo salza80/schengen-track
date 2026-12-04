@@ -55,13 +55,14 @@ fr:
         link_text: Clause de non-responsabilité
         title: Clause de non-responsabilité
       disclaimer_link: Clause de non-responsabilité
-      etias_additional_info: L'ETIAS ne modifie pas la règle des 90/180 jours. Vous devrez toujours respecter le calcul standard Schengen pour la durée de votre séjour, mais vous aurez besoin de l'autorisation ETIAS avant de pouvoir entrer.
-      etias_coming_soon: L'ETIAS commencera à fonctionner au dernier trimestre de 2026. Aucune action n'est requise de la part des voyageurs pour le moment. L'Union européenne communiquera la date de début spécifique de l'ETIAS plusieurs mois avant son lancement.
+      etias_additional_info: L’ETIAS ne modifie pas la règle des 90 jours sur 180 dans l’espace Schengen.
+      etias_coming_soon: La Commission européenne prévoit de lancer l’ETIAS entre avril et juin 2027. Les demandes ne sont pas encore ouvertes et l’Union européenne n’a pas annoncé de date précise. Consultez le site officiel de l’ETIAS pour connaître la situation actuelle et les règles de mise en place.
+      etias_commission_link: Communication de la Commission européenne sur le lancement prévu de l’ETIAS
       etias_description: L'ETIAS (système européen d'information et d'autorisation de voyage) est un système d'autorisation de voyage préalable pour les voyageurs exemptés de visa se rendant dans les pays européens qui exigent l'ETIAS. Il est similaire à l'ESTA américain ou à l'AVE canadien.
-      etias_effective_date: À partir du quatrième trimestre 2026
+      etias_effective_date: 'Lancement prévu : deuxième trimestre 2027'
       etias_link: Informations officielles ETIAS
-      etias_link_url: https://travel-europe.europa.eu/en/etias/about-etias/what-is-etias
-      etias_not_visa: 'Important : l''ETIAS n''est PAS un visa. C''est une autorisation de voyage électronique qui doit être obtenue en ligne avant votre voyage.'
+      etias_link_url: https://travel-europe.europa.eu/etias/faq
+      etias_not_visa: 'Important : l’ETIAS n’est pas un visa. Il s’agit d’une autorisation électronique de voyage.'
       etias_section_link: ETIAS - Autorisation de voyage
       etias_title: ETIAS - Autorisation de voyage européenne
       etias_who_needs: L'ETIAS sera obligatoire pour les voyageurs exemptés de visa (y compris les États-Unis, le Royaume-Uni, l'Australie, le Canada, la Nouvelle-Zélande, le Japon et d'autres) se rendant dans les pays européens qui exigent l'ETIAS.
@@ -85,7 +86,7 @@ fr:
           answer: Non, la règle des 90/180 est un calcul glissant. Sortir et revenir ne réinitialise pas votre allocation de 90 jours. Vous devez attendre que les jours de vos visites précédentes sortent de la fenêtre de 180 jours. La calculatrice Schengen vous aide à suivre exactement quand vous pouvez revenir.
           question: Puis-je réinitialiser mes 90 jours en quittant l'espace Schengen ?
         q4:
-          answer: Non, les citoyens britanniques n'ont pas besoin de visa pour les séjours de courte durée (jusqu'à 90 jours sur toute période de 180 jours) dans l'espace Schengen. Cependant, à partir du quatrième trimestre 2026, les citoyens britanniques auront besoin d'une approbation ETIAS (système européen d'information et d'autorisation de voyage) avant de voyager.
+          answer: Non, les citoyens britanniques n'ont pas besoin de visa pour les séjours de courte durée (jusqu'à 90 jours sur toute période de 180 jours) dans l'espace Schengen. Une fois l’obligation en vigueur, les ressortissants britanniques devront obtenir une autorisation ETIAS pour les voyages concernés. Consultez le site officiel de l’ETIAS pour connaître les règles de mise en place.
           question: Les citoyens britanniques ont-ils besoin d'un visa pour visiter l'espace Schengen après le Brexit ?
         q5:
           answer: Le dépassement de séjour peut entraîner de graves conséquences, notamment des amendes, l'expulsion, des interdictions d'entrée (généralement de 1 à 5 ans) et des difficultés à obtenir des visas ou des autorisations de voyage futurs. Assurez-vous toujours de respecter la règle des 90/180 jours et de partir avant de dépasser votre séjour autorisé.
@@ -97,7 +98,7 @@ fr:
           answer: Oui, tout jour où vous êtes physiquement présent dans l'espace Schengen compte pour votre limite de 90 jours, y compris les jours de transit et les jours où vous passez simplement par les aéroports ou les gares. Le jour d'entrée et le jour de sortie comptent comme des jours complets.
           question: Les jours de transit comptent-ils pour ma limite de 90 jours ?
         q8:
-          answer: L'ETIAS (système européen d'information et d'autorisation de voyage) est une autorisation de voyage préalable requise à partir du quatrième trimestre 2026 pour les voyageurs exemptés de visa se rendant dans les pays européens qui exigent l'ETIAS. Les citoyens de pays comme les États-Unis, le Royaume-Uni, le Canada, l'Australie et d'autres qui n'ont actuellement pas besoin de visa auront besoin d'une approbation ETIAS. C'est similaire à l'ESTA américain et coûtera 20 EUR, avec certaines exemptions. Il sera valable jusqu'à 3 ans ou jusqu'à l'expiration du passeport, selon la première éventualité.
+          answer: L’ETIAS (système européen d’information et d’autorisation concernant les voyages) est une autorisation destinée aux voyageurs exemptés de visa qui se rendent dans les pays européens qui l’exigent. Son lancement est prévu au deuxième trimestre 2027, mais les demandes ne sont pas encore ouvertes. La mise en place sera progressive. Les citoyens de pays comme les États-Unis, le Royaume-Uni, le Canada, l'Australie et d'autres qui n'ont actuellement pas besoin de visa auront besoin d'une approbation ETIAS. C'est similaire à l'ESTA américain et coûtera 20 EUR, avec certaines exemptions. Il sera valable jusqu'à 3 ans ou jusqu'à l'expiration du passeport, selon la première éventualité.
           question: Qu'est-ce que l'ETIAS et qui en a besoin ?
         q9:
           answer: Oui ! La calculatrice prend en charge à la fois les voyageurs exemptés de visa et ceux qui ont des visas Schengen de court séjour. Entrez simplement les détails de votre visa (date de début, date de fin, nombre d'entrées) et votre enregistrement de voyage. La calculatrice suivra à la fois votre limite de 90/180 jours et vos restrictions de visa spécifiques.

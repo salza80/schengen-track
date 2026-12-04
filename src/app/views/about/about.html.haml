@@ -126,6 +126,8 @@
         = t('about.about.etias_additional_info')
       %p.mb-4
         = link_to t('about.about.etias_link'), t('about.about.etias_link_url'), target: :_blank
+      %p.mb-4
+        = link_to t('about.about.etias_commission_link'), ApplicationController::ETIAS_LAUNCH_SOURCE_URL, target: :_blank, rel: 'noopener noreferrer'
       %h3#length.mb-4
         = t('about.about.length_of_stay_calculation')
       %p.mb-4

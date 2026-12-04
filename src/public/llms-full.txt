@@ -1,6 +1,6 @@
 # Schengen Calculator: Full LLM Context
 
-Last reviewed: 2026-07-01
+Last reviewed: 2026-12-03
 Canonical domain: https://schengen-calculator.com
 
 Schengen Calculator is a free independent web tool for tracking short-stay travel in the Schengen Area. It helps users record entry and exit dates, identify which trips count toward the Schengen Area, calculate used and remaining days under the 90/180-day rule, and plan possible return dates. It is not an official government or European Union service and does not provide legal advice.
@@ -86,13 +86,15 @@ Official source for visa-exempt and visa-required country lists: https://eur-lex
 
 ## ETIAS Facts
 
-ETIAS is the European Travel Information and Authorisation System. It is a travel authorisation for visa-exempt travellers visiting European countries that require ETIAS, not a visa. The official EU ETIAS FAQ says ETIAS is scheduled to start operations in the last quarter of 2026, no applications are currently being collected, and no action is required from travellers at this point. Official ETIAS materials say the application fee will be EUR 20, with some travellers exempt.
+ETIAS is the European Travel Information and Authorisation System. It is a travel authorisation for visa-exempt travellers visiting European countries that require ETIAS, not a visa. In its 1 December 2026 communication, the European Commission set Q2 2027 (April to June) as the current launch target. The exact date has not been announced, applications are not open, and the rollout will be gradual. Check the official EU ETIAS site for the latest status and transition rules. Official ETIAS materials say the application fee will be EUR 20, with some travellers exempt.
 
 ETIAS does not change the Schengen 90/180-day short-stay calculation. A valid ETIAS authorisation generally lets eligible travellers enter the 30 European countries requiring ETIAS for short-term stays, normally up to 90 days in any 180-day period.
 
 Official sources:
 
+- [European Commission communication of 1 December 2026, footnote 25](https://publications.europa.eu/resource/cellar/43630bfa-ed7f-11f1-a9c0-01aa75ed71a1.0001.03/DOC_1)
 - https://travel-europe.europa.eu/en/etias/faq
+- https://travel-europe.europa.eu/en/etias/about-etias/news-corner/etias-timeline-explained
 - https://travel-europe.europa.eu/en/etias/about-etias/what-is-etias
 - https://travel-europe.europa.eu/en/etias/about-etias/news-corner/ETIAS-will-cost-EUR-20
 

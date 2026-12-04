@@ -6,6 +6,7 @@ ENV['FACEBOOK_SECRET'] = 'test-facebook-client-secret' if ENV['FACEBOOK_SECRET']
 require File.expand_path('../../config/environment', __FILE__)
 require 'rails/test_help'
 require 'capybara/rails'
+require_relative 'support/chrome_session_reset'
 require 'capybara/minitest'
 require 'active_support/testing/time_helpers'
 

@@ -2,6 +2,7 @@ name: PR Tests
 
 on:
   pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
     branches:
       - master
     paths:
@@ -14,4 +15,5 @@ on:
 
 jobs:
   tests:
+    if: ${{ !github.event.pull_request.draft }}
     uses: ./.github/workflows/test-suite.yml

@@ -158,6 +158,16 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
     assert_select '#updated + p', text: /\bde\b/, count: 0
   end
 
+  test 'the privacy policy publishes the support email in every locale' do
+    I18n.available_locales.each do |locale|
+      get "/#{locale}/privacy"
+      assert_response :success
+      assert_select 'a[href="mailto:support@schengen-calculator.com"]',
+                    text: 'support@schengen-calculator.com', count: 1
+      refute_match(/support@company/i, response.body)
+    end
+  end
+
   private
 
   def json_ld_objects

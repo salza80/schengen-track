@@ -17,7 +17,7 @@
     <loc>https://schengen-calculator.com/fr/about</loc>
     <priority>0.95</priority>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-05-31</lastmod>
+    <lastmod>2026-12-04</lastmod>
   </url>
   
   <!-- French Blog -->
@@ -25,7 +25,7 @@
     <loc>https://schengen-calculator.com/fr/blog/extended-schengen-stay</loc>
     <priority>0.90</priority>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   
   <!-- French Secondary Pages -->
@@ -45,6 +45,7 @@
   </url>
   <url>
     <loc>https://schengen-calculator.com/fr/privacy</loc>
+    <lastmod>2026-12-04</lastmod>
     <priority>0.10</priority>
   </url>
 

@@ -8,6 +8,7 @@ require 'json'
 # Resolve their stable country_code to Country only at a persistence boundary.
 class CountryCatalog
   CATALOG_DIRECTORY = Rails.root.join('config', 'country_catalog').freeze
+  FORMER_GUIDE_NAMES = { 'MK' => 'Macedonia', 'SZ' => 'Swaziland' }.freeze
 
   # Read-only Country-compatible value object. Its translated fields belong to
   # the locale of the catalogue from which it was loaded.
@@ -63,7 +64,7 @@ class CountryCatalog
     def find_by_nationality_slug(slug, locale: I18n.locale)
       normalized_slugs = [slug, slug.to_s.singularize].map { |value| normalize_slug(value) }.uniq
       all(locale: locale).find do |country|
-        candidates = [country.base_nationality, country.base_name]
+        candidates = [country.base_nationality, country.base_name, FORMER_GUIDE_NAMES[country.country_code]].compact
         candidates.any? { |candidate| normalized_slugs.include?(normalize_slug(candidate)) }
       end
     end

@@ -91,12 +91,12 @@
                 %i.fa.fa-calculator
                 = t('blog.extendedTravel.ctaTitle')
               %p= t('blog.extendedTravel.schengenButtonIntro')
-              = link_to visits_path(locale: I18n.locale), class: "cta-button" do
+              = link_to visits_path(locale: I18n.locale), class: "btn btn-add cta-button" do
                 = t('blog.extendedTravel.schengenButtonTitle')
                 %i.fa.fa-arrow-right
               %p.mt-3
                 = t('blog.extendedTravel.schengenAboutIntro')
-                = link_to t('blog.extendedTravel.schengenAboutLink'), about_path(locale: I18n.locale), class: "text-link"
+                = link_to t('blog.extendedTravel.schengenAboutLink'), about_path(locale: I18n.locale), class: "link-dark text-decoration-underline"
           
           %section.conclusion
             %h2= t('blog.extendedTravel.conclusionTitle')

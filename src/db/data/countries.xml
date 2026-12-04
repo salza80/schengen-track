@@ -1647,7 +1647,7 @@
 	</record>
 	<record>
 		<country_code>MK</country_code>
-		<name>Macedonia</name>
+		<name>North Macedonia</name>
 		<nationality>Macedonian</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date/>
@@ -2418,7 +2418,7 @@
 	</record>
 	<record>
 		<country_code>SZ</country_code>
-		<name>Swaziland</name>
+		<name>Eswatini</name>
 		<nationality>Swazi</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>

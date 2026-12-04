@@ -9,6 +9,7 @@ fr:
         heading: Accords d'exonération de visa supplémentaires
         second_paragraph: Actuellement, la calculatrice Schengen ne prend pas en compte les accords d'exonération de visa supplémentaires. Veuillez faire vos propres recherches à ce sujet.
       additional_visa_waiver_link: Accords d'exonération de visa supplémentaires
+      airport_transit_guidance_link: Informations officielles sur le visa de transit aéroportuaire
       blog_link_intro: 'Pour quelques inspirations sur l''utilisation de la calculatrice pour un voyage prolongé en Europe :'
       button_text: Ouvrir le calendrier Schengen
       calculation_description:
@@ -95,7 +96,7 @@ fr:
           answer: En mai 2026, l'espace Schengen compte 29 pays, dont l'Autriche, la Belgique, la Bulgarie, la Croatie, la République tchèque, le Danemark, l'Estonie, la Finlande, la France, l'Allemagne, la Grèce, la Hongrie, l'Islande, l'Italie, la Lettonie, le Liechtenstein, la Lituanie, le Luxembourg, Malte, les Pays-Bas, la Norvège, la Pologne, le Portugal, la Roumanie, la Slovaquie, la Slovénie, l'Espagne, la Suède et la Suisse. La Bulgarie et la Roumanie ont pleinement rejoint l'espace Schengen le 1er janvier 2025.
           question: Quels pays font partie de l'espace Schengen en 2026 ?
         q7:
-          answer: Oui, tout jour où vous êtes physiquement présent dans l'espace Schengen compte pour votre limite de 90 jours, y compris les jours de transit et les jours où vous passez simplement par les aéroports ou les gares. Le jour d'entrée et le jour de sortie comptent comme des jours complets.
+          answer: Le transit ne compte que si vous entrez dans l’espace Schengen. Une correspondance internationale ne compte pas si vous restez dans la zone de transit international de l’aéroport sans entrer dans l’espace Schengen. Si vous y entrez pendant une escale, par exemple pour prendre un vol au sein de l’espace Schengen, le jour compte même si vous restez à l’aéroport. Les dates d’entrée et de sortie comptent. Certains voyageurs ont besoin d’un visa de transit aéroportuaire même sans entrer dans l’espace Schengen.
           question: Les jours de transit comptent-ils pour ma limite de 90 jours ?
         q8:
           answer: L’ETIAS (système européen d’information et d’autorisation concernant les voyages) est une autorisation destinée aux voyageurs exemptés de visa qui se rendent dans les pays européens qui l’exigent. Son lancement est prévu au deuxième trimestre 2027, mais les demandes ne sont pas encore ouvertes. La mise en place sera progressive. Les citoyens de pays comme les États-Unis, le Royaume-Uni, le Canada, l'Australie et d'autres qui n'ont actuellement pas besoin de visa auront besoin d'une approbation ETIAS. C'est similaire à l'ESTA américain et coûtera 20 EUR, avec certaines exemptions. Il sera valable jusqu'à 3 ans ou jusqu'à l'expiration du passeport, selon la première éventualité.
@@ -152,7 +153,7 @@ fr:
           title: Pays en dehors de l'espace Schengen
         title: Limitations
       limitations_link: Limitations
-      more_information_link: 'Plus d''informations : gov.uk - Visiter l''Europe à partir du 1er janvier 2021'
+      more_information_link: Conseils de GOV.UK pour voyager dans l’espace Schengen
       nationality_dependent_visa_requirement: 'Selon votre nationalité, vous devrez peut-être demander un visa de court séjour Schengen avant d''entrer dans l''espace Schengen. L''UE a une liste de pays dont les citoyens doivent demander un visa et une liste de pays exemptés de cette exigence. Pour la liste officielle actuelle, consultez le règlement de l''UE lié ci-dessous. Les pays et territoires exemptés de visa suivants sont inclus dans les données actuelles utilisées par ce calculateur :'
       nationality_requirements_link: Exigences de nationalité Schengen
       nationality_section:
@@ -216,7 +217,7 @@ fr:
       eu_notice_title: Avis aux utilisateurs de l'Union européenne
       external_storage_content: Nous pouvons stocker vos données sur des serveurs fournis par des hébergeurs tiers avec lesquels nous avons contracté.
       external_storage_title: Sites de stockage de données externes
-      introduction_content: La calculatrice Schengen (« nous » ou « notre ») accorde de l'importance à la vie privée de ses visiteurs. Cette politique de confidentialité est en vigueur Date ; elle résume les informations que nous pourrions collecter auprès d'un utilisateur enregistré ou d'un autre visiteur (« vous »), et ce que nous ferons et ne ferons pas avec elles. Veuillez noter que cette politique de confidentialité ne régit pas la collecte et l'utilisation d'informations par des entreprises que la calculatrice Schengen ne contrôle pas, ni par des individus qui ne sont pas employés ou gérés par la calculatrice Schengen. Si vous visitez un site Web que nous mentionnons ou vers lequel nous créons un lien, assurez-vous de consulter sa politique de confidentialité avant de fournir des informations au site.
+      introduction_content: La calculatrice Schengen (« nous » ou « notre ») accorde de l'importance à la vie privée de ses visiteurs. Cette politique de confidentialité résume les informations que nous pourrions collecter auprès d'un utilisateur enregistré ou d'un autre visiteur (« vous »), et ce que nous ferons et ne ferons pas avec elles. Veuillez noter que cette politique de confidentialité ne régit pas la collecte et l'utilisation d'informations par des entreprises que la calculatrice Schengen ne contrôle pas, ni par des individus qui ne sont pas employés ou gérés par la calculatrice Schengen. Si vous visitez un site Web que nous mentionnons ou vers lequel nous créons un lien, assurez-vous de consulter sa politique de confidentialité avant de fournir des informations au site.
       introduction_title: Introduction
       list_items:
       - votre nom, adresse e-mail, numéro de téléphone
@@ -226,7 +227,7 @@ fr:
       privacy_policy_title: Politique de confidentialité
       privacy_responsibilities_content: 'Pour aider à protéger votre vie privée, assurez-vous de :'
       privacy_responsibilities_title: Vos responsabilités en matière de confidentialité
-      questions_comments_content: Si vous avez des questions ou des commentaires sur la politique de confidentialité de la calculatrice Schengen, envoyez un e-mail à support@company'sname.com ou contactez-nous via l'une des méthodes décrites sur la page À propos sur l'URL du site Web de l'entreprise. Merci d'avoir choisi la calculatrice Schengen !
+      questions_comments_content: Pour toute question sur cette politique de confidentialité ou pour exercer vos droits en matière de protection des données, écrivez-nous par e-mail.
       questions_comments_title: Des questions ou des commentaires ?
       responsibilities_list:
       - ne pas partager votre identifiant utilisateur ou mot de passe avec quelqu'un d'autre

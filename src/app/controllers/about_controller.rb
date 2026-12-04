@@ -1,6 +1,6 @@
 class AboutController < ApplicationController
   include PublicPage
-  LAST_REVIEWED_DATE = Date.new(2026, 12, 3).freeze
+  LAST_REVIEWED_DATE = Date.new(2026, 12, 4).freeze
 
   # GET /about/
   # GET /about/:nationality

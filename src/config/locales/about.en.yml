@@ -9,6 +9,7 @@ en:
         heading: Additional Visa Waiver agreements
         second_paragraph: Currently, the Schengen calculator does not take into account Additional Visa Waiver agreements. Please follow up on this with your own research.
       additional_visa_waiver_link: Additional Visa Waiver agreements
+      airport_transit_guidance_link: Official airport transit visa guidance
       blog_link_intro: 'For some inspiration on using the calculator for an extended travel in Europe:'
       button_text: Open the Schengen Calendar
       calculation_description:
@@ -95,7 +96,7 @@ en:
           answer: As of May 2026, the Schengen Area has 29 countries including Austria, Belgium, Bulgaria, Croatia, Czech Republic, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Iceland, Italy, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden, and Switzerland. Bulgaria and Romania joined fully on January 1, 2025.
           question: Which countries are in the Schengen Area in 2026?
         q7:
-          answer: Yes, any day you are physically present in the Schengen Area counts toward your 90-day limit, including transit days and days when you're simply passing through airports or train stations. The day of entry and day of exit both count as full days.
+          answer: Transit only counts if you enter the Schengen Area. An international connection without entering Schengen does not count if you stay in the airport’s international transit area. If you enter Schengen during a layover, for example to catch a flight within Schengen, the day counts even if you stay at the airport. Both entry and exit dates count. Some travellers still need an airport transit visa even without entering Schengen.
           question: Do days in transit count toward my 90-day limit?
         q8:
           answer: ETIAS (European Travel Information and Authorisation System) is a travel authorisation for visa-exempt travellers visiting European countries that require it. The launch is planned for Q2 2027, but applications are not open yet. Rollout will be gradual. Citizens from countries like the US, UK, Canada, Australia, and others who currently don't need a visa will need ETIAS approval. It is similar to the US ESTA and will cost EUR 20, with some travellers exempt. It is valid for up to 3 years or until the passport expires, whichever comes first.
@@ -152,7 +153,7 @@ en:
           title: Countries outside of the Schengen Area
         title: Limitations
       limitations_link: Limitations
-      more_information_link: 'More Information: gov.uk - Visit Europe from 1 January 2021'
+      more_information_link: GOV.UK guidance on travelling to the Schengen Area
       nationality_dependent_visa_requirement: 'Depending on your nationality, you may need to apply for a Short Stay Schengen Visa before entering the Schengen area. The EU has a list of countries whose citizens must apply for a visa, and a list of countries that are exempt from this requirement. For the current official list, refer to the EU regulation linked below. The following visa-exempt countries and territories are included in the current data used by this calculator:
 
         '
@@ -218,7 +219,7 @@ en:
       eu_notice_title: Notice to European Union users
       external_storage_content: We may store your data on servers provided by third party hosting vendors with whom we have contracted.
       external_storage_title: External data storage sites
-      introduction_content: Schengen Calculator (we” or “us”) values its visitors’ privacy. This privacy policy is effective Date; it summarizes what information we might collect from a registered user or other visitor (“you”), and what we will and will not do with it. Please note that this privacy policy does not govern the collection and use of information by companies that Schengen Calculator does not control, nor by individuals not employed or managed by Schengen Calculator. If you visit a Web site that we mention or link to, be sure to review its privacy policy before providing the site with information.
+      introduction_content: Schengen Calculator (“we” or “us”) values its visitors’ privacy. This privacy policy summarizes what information we might collect from a registered user or other visitor (“you”), and what we will and will not do with it. Please note that this privacy policy does not govern the collection and use of information by companies that Schengen Calculator does not control, nor by individuals not employed or managed by Schengen Calculator. If you visit a Web site that we mention or link to, be sure to review its privacy policy before providing the site with information.
       introduction_title: Introduction
       list_items:
       - your name, email address, phone number
@@ -228,7 +229,7 @@ en:
       privacy_policy_title: Privacy Policy
       privacy_responsibilities_content: 'To help protect your privacy, be sure:'
       privacy_responsibilities_title: Your privacy responsibilities
-      questions_comments_content: If you have questions or comments about Schengen Calculator''s privacy policy, send an email to support@company''sname.com, or contact us via any of the ways described in the About Us page at URL of company''s website. Thank you for choosing Schengen Calculator!
+      questions_comments_content: Email us if you have questions about this privacy policy or want to exercise your privacy rights.
       questions_comments_title: Questions or comments?
       responsibilities_list:
       - not to share your user ID or password with anyone else

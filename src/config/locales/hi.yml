@@ -209,7 +209,7 @@ hi:
   time:
     formats:
       default: "%a, %d %b %Y %H:%M:%S %z"
-      long: "%e de %B de %Y"
-      mid: "%e de %B de %Y"
+      long: "%-d %B %Y"
+      mid: "%-d %B %Y"
       short: "%b %-d, %Y"
   title_with_content: मुफ्त शेंगेन / यूरोप शॉर्ट-स्टे टूरिस्ट वीज़ा कैलकुलेटर %{content} के लिए

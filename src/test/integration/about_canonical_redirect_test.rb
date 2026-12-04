@@ -135,6 +135,39 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
     assert_redirected_to '/ar/about/Saudi_Arabian'
   end
 
+  test 'transit FAQ and official travel links are present in every locale' do
+    I18n.available_locales.each do |locale|
+      get "/#{locale}/about"
+      assert_response :success
+
+      answer = I18n.t('about.about.faq.q7.answer', locale: locale)
+      assert_select '#faq-q7 .faq-answer p', text: answer
+      assert_select '#faq-q7 a[href=?]', ApplicationController::AIRPORT_TRANSIT_SOURCE_URL
+      assert_select 'a[href=?]', ApplicationController::SCHENGEN_AREA_SOURCE_URL
+      assert_select 'a[href=?]', ApplicationController::UK_SCHENGEN_TRAVEL_SOURCE_URL
+      schema = json_ld_objects.find { |item| item['@type'] == 'FAQPage' }
+      assert_equal answer, schema.fetch('mainEntity')[6].dig('acceptedAnswer', 'text')
+    end
+  end
+
+  test 'Hindi review date uses the Hindi date format without foreign separators' do
+    get '/hi/about'
+    assert_response :success
+
+    assert_select '#updated + p', text: /4 दिसंबर 2026/
+    assert_select '#updated + p', text: /\bde\b/, count: 0
+  end
+
+  test 'the privacy policy publishes the support email in every locale' do
+    I18n.available_locales.each do |locale|
+      get "/#{locale}/privacy"
+      assert_response :success
+      assert_select 'a[href="mailto:support@schengen-calculator.com"]',
+                    text: 'support@schengen-calculator.com', count: 1
+      refute_match(/support@company/i, response.body)
+    end
+  end
+
   private
 
   def json_ld_objects

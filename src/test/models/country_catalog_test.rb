@@ -10,6 +10,11 @@ class CountryCatalogTest < ActiveSupport::TestCase
     end
   end
 
+  test 'updated English country names retain their existing country codes' do
+    assert_equal 'North Macedonia', CountryCatalog.find_by_code('MK', locale: :en).name
+    assert_equal 'Eswatini', CountryCatalog.find_by_code('SZ', locale: :en).name
+  end
+
   test 'catalogue lookups execute no SQL' do
     CountryCatalog.reset!
     entry = nil

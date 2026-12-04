@@ -9,6 +9,7 @@ zh-CN:
         heading: 额外签证豁免协议
         second_paragraph: 目前，申根计算器不考虑额外的签证豁免协议。请通过自己的研究进行跟进。
       additional_visa_waiver_link: 额外签证豁免协议
+      airport_transit_guidance_link: 机场过境签证官方指南
       blog_link_intro: 有关在欧洲进行长时间旅行并使用计算器的一些灵感：
       button_text: 打开申根日历
       calculation_description:
@@ -95,7 +96,7 @@ zh-CN:
           answer: 截至2026年5月，申根区共有29个国家，包括奥地利、比利时、保加利亚、克罗地亚、捷克共和国、丹麦、爱沙尼亚、芬兰、法国、德国、希腊、匈牙利、冰岛、意大利、拉脱维亚、列支敦士登、立陶宛、卢森堡、马耳他、荷兰、挪威、波兰、葡萄牙、罗马尼亚、斯洛伐克、斯洛文尼亚、西班牙、瑞典和瑞士。保加利亚和罗马尼亚于2025年1月1日正式加入。
           question: 2026年申根区有哪些国家？
         q7:
-          answer: 是的，您在申根区实际存在的任何一天都计入您的90天限制，包括过境日和您仅仅通过机场或火车站的日子。入境日和出境日都算作完整的一天。
+          answer: 只有进入申根区，过境当天才计入停留天数。国际航班转机时，如果始终留在机场国际中转区而未进入申根区，当天不计入。如果您在转机期间进入申根区，例如为搭乘申根区内的航班，即使没有离开机场，当天也要计入。入境日和出境日均计入。部分旅客即使不进入申根区，也可能需要机场过境签证。
           question: 过境日是否计入我的90天限制？
         q8:
           answer: ETIAS（欧洲旅行信息和授权系统）是免签旅客前往要求该授权的欧洲国家时所需的旅行授权。该系统计划于2027年第二季度启动，但目前尚未开放申请，并将分阶段实施。来自美国、英国、加拿大、澳大利亚等目前不需要签证的国家的公民将需要ETIAS批准。它类似于美国ESTA，费用为20欧元，部分旅客可豁免。有效期最长为3年或至护照到期，以较早者为准。
@@ -152,7 +153,7 @@ zh-CN:
           title: 申根区外的国家
         title: 限制
       limitations_link: 限制
-      more_information_link: 更多信息：gov.uk - 2021年1月1日起访问欧洲
+      more_information_link: GOV.UK 申根区旅行指南
       nationality_dependent_visa_requirement: 根据您的国籍，您可能需要在进入申根区之前申请申根短期签证。欧盟列出了必须申请签证的国家以及免除此要求的国家名单。有关当前官方名单，请参阅下方链接的欧盟法规。本计算器当前数据中包含以下免签国家和地区：
       nationality_requirements_link: 我国籍的申根要求
       nationality_section:
@@ -216,7 +217,7 @@ zh-CN:
       eu_notice_title: 欧盟用户须知
       external_storage_content: 我们可能将您的数据存储在我们已签约的第三方托管供应商的服务器上。
       external_storage_title: 外部数据存储站点
-      introduction_content: Schengen 计算器（以下简称“我们”或“我们”）重视访问者的隐私。本隐私政策自生效日期起生效；它总结了我们可能从注册用户或其他访问者（“您”）那里收集的信息，以及我们将对其采取的行动和不会采取的行动。 请注意，本隐私政策不适用于 Schengen 计算器不控制的公司收集和使用的信息，也不适用于 Schengen 计算器不雇用或管理的个人收集和使用的信息。如果您访问我们提到或链接到的网站，请务必在向该网站提供信息之前查看其隐私政策。
+      introduction_content: Schengen 计算器（以下简称“我们”或“我们”）重视访问者的隐私。本隐私政策总结了我们可能从注册用户或其他访问者（“您”）那里收集的信息，以及我们将对其采取的行动和不会采取的行动。 请注意，本隐私政策不适用于 Schengen 计算器不控制的公司收集和使用的信息，也不适用于 Schengen 计算器不雇用或管理的个人收集和使用的信息。如果您访问我们提到或链接到的网站，请务必在向该网站提供信息之前查看其隐私政策。
       introduction_title: 介绍
       list_items:
       - 您的姓名、电子邮件地址、电话号码
@@ -226,7 +227,7 @@ zh-CN:
       privacy_policy_title: 隐私政策
       privacy_responsibilities_content: 为了保护您的隐私，请确保：
       privacy_responsibilities_title: 您的隐私责任
-      questions_comments_content: 如果您对 Schengen 计算器的隐私政策有任何疑问或意见，请发送电子邮件至support@company'sname.com，或通过公司网站URL中关于我们页面中描述的任何方式与我们联系。 感谢您选择 Schengen 计算器！
+      questions_comments_content: 如对本隐私政策有疑问，或希望行使您的个人信息保护权利，请通过电子邮件联系我们。
       questions_comments_title: 有问题或意见？
       responsibilities_list:
       - 不要与他人分享您的用户ID或密码

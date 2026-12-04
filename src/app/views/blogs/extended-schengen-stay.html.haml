@@ -21,7 +21,7 @@
               %span= t('common.schengen_calculator')
             .meta-item
               %i.fa.fa-calendar
-              %time{datetime: "2024-01-15"}= l(Date.new(2024, 1, 15), format: :long)
+              %time{datetime: @current_post.fetch(:published_date).iso8601}= l(@current_post.fetch(:published_date), format: :long)
             .meta-item
               %i.fa.fa-clock
               %span= t('blog.index.reading_time', minutes: 8)

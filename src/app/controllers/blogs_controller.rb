@@ -7,7 +7,7 @@ class BlogsController < ApplicationController
   BLOG_POSTS = [
     {
       slug: 'extended-schengen-stay',
-      published_date: Date.new(2024, 1, 15),
+      published_date: Date.new(2026, 12, 4),
       reading_time: 8,
       title_key: 'blog.extendedTravel.title',
       description_key: 'blog.extendedTravel.introduction'
@@ -29,6 +29,7 @@ class BlogsController < ApplicationController
   def show
     @blog_posts = blog_posts_for_locale
     @current_slug = params[:slug]
+    @current_post = @blog_posts.find { |post| post[:slug] == @current_slug }
     
     # Set blog-specific meta tags
     set_blog_meta_tags(@current_slug)
@@ -62,8 +63,9 @@ class BlogsController < ApplicationController
       image_path = view_context.asset_path('switzerland.jpg')
       @og_image = "https://#{request.host_with_port}#{image_path}"
       @og_site_name = I18n.t('common.schengen_calculator')
-      @article_published_time = "2024-01-15T00:00:00Z"
-      @article_modified_time = "2024-01-15T00:00:00Z"
+      published_date = @current_post.fetch(:published_date)
+      @article_published_time = "#{published_date.iso8601}T00:00:00Z"
+      @article_modified_time = @article_published_time
       @json_ld_data = [
         {
           "@context" => "https://schema.org",
@@ -78,8 +80,8 @@ class BlogsController < ApplicationController
           "image" => canonical_asset_url('switzerland.jpg'),
           "author" => organization_schema,
           "publisher" => organization_schema(include_logo: true),
-          "datePublished" => "2024-01-15",
-          "dateModified" => "2024-01-15",
+          "datePublished" => published_date.iso8601,
+          "dateModified" => published_date.iso8601,
           "inLanguage" => I18n.locale.to_s,
           "citation" => BLOG_OFFICIAL_SOURCE_URLS
         }

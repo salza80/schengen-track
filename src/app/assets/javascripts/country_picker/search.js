@@ -14,8 +14,18 @@
         .replace(/\s+/g, ' ').trim();
     }
 
+    var legacyNames = {
+      en: { MK: 'Macedonia', SZ: 'Swaziland' },
+      hi: { MK: 'मैसेडोनिया', SZ: 'स्वाज़ीलैंड' },
+      'pt-BR': { MK: 'Macedônia' },
+      tr: { MK: 'Makedonya', SZ: 'Svaziland' },
+      'zh-CN': { MK: '马其顿' }
+    }[locale] || {};
+
     var entries = countries.map(function(country) {
       var names = [normalize(country.name)];
+      var legacyName = legacyNames[country.country_code];
+      if (legacyName) names.push(normalize(legacyName));
       if (locale.split('-')[0] === 'de') {
         var substitutions = { 'ä': 'ae', 'ö': 'oe', 'ü': 'ue', 'ß': 'ss' };
         var expanded = country.name.toLocaleLowerCase(locale).replace(/[äöüß]/g, function(letter) {

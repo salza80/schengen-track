@@ -84,7 +84,7 @@
         = t('about.about.new_rules_from', date: l(Time.new(2021, 1, 1), format: :mid))
       %p.mb-4
         = t('about.about.uk_citizens_can_use', date: l(Time.new(2021, 1, 1), format: :mid))
-        = link_to t('about.about.more_information_link'), "https://www.gov.uk/visit-europe-1-january-2021", target: :_blank
+        = link_to t('about.about.more_information_link'), ApplicationController::UK_SCHENGEN_TRAVEL_SOURCE_URL, target: :_blank
       %h2#what.mb-4
         = t('about.about.what_is_schengen')
       %p.mb-4
@@ -93,7 +93,7 @@
         = t('about.about.countries_in_schengen')
       %p.mb-4
         = t('about.about.abolished_internal_borders')
-        = link_to t('about.about.european_commission_website_link'), "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy_en", target: :_blank
+        = link_to t('about.about.european_commission_website_link'), ApplicationController::SCHENGEN_AREA_SOURCE_URL, target: :_blank
       %h2#travel.mb-4
         = t('about.about.travelling_in_schengen')
       %h3#visa.mb-4
@@ -208,6 +208,7 @@
             = t('about.about.faq.q7.question')
           .faq-answer
             %p= t('about.about.faq.q7.answer')
+            %p= link_to t('about.about.airport_transit_guidance_link'), ApplicationController::AIRPORT_TRANSIT_SOURCE_URL
         
         .faq-item
           %h3.faq-question

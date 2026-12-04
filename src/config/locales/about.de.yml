@@ -9,6 +9,7 @@ de:
         heading: Zusätzliche Visabefreiungsabkommen
         second_paragraph: Derzeit berücksichtigt der Schengen-Rechner keine zusätzlichen Visabefreiungsabkommen. Bitte recherchieren Sie dies selbst weiter.
       additional_visa_waiver_link: Zusätzliche Visabefreiungsabkommen
+      airport_transit_guidance_link: Offizielle Hinweise zum Flughafentransitvisum
       blog_link_intro: 'Für etwas Inspiration zur Verwendung des Rechners für eine ausgedehnte Reise in Europa:'
       button_text: Öffnen Sie den Schengen-Kalender
       calculation_description:
@@ -95,7 +96,7 @@ de:
           answer: Stand Mai 2026 umfasst der Schengen-Raum 29 Länder, darunter Österreich, Belgien, Bulgarien, Kroatien, Tschechien, Dänemark, Estland, Finnland, Frankreich, Deutschland, Griechenland, Ungarn, Island, Italien, Lettland, Liechtenstein, Litauen, Luxemburg, Malta, Niederlande, Norwegen, Polen, Portugal, Rumänien, Slowakei, Slowenien, Spanien, Schweden und die Schweiz. Bulgarien und Rumänien sind am 1. Januar 2025 vollständig beigetreten.
           question: Welche Länder gehören 2026 zum Schengen-Raum?
         q7:
-          answer: Ja, jeder Tag, an dem Sie sich physisch im Schengen-Raum befinden, zählt zu Ihrem 90-Tage-Limit, einschließlich Transittagen und Tagen, an denen Sie nur durch Flughäfen oder Bahnhöfe durchreisen. Der Ein- und Ausreisetag zählen beide als volle Tage.
+          answer: Ein Transit zählt nur, wenn Sie in den Schengen-Raum einreisen. Ein internationaler Anschlussflug ohne Einreise zählt nicht, wenn Sie im internationalen Transitbereich des Flughafens bleiben. Reisen Sie beim Umsteigen in den Schengen-Raum ein, etwa für einen Flug innerhalb des Schengen-Raums, zählt der Tag auch dann, wenn Sie am Flughafen bleiben. Ein- und Ausreisetag zählen mit. Manche Reisende benötigen auch ohne Einreise ein Flughafentransitvisum.
           question: Zählen Transittage zu meinem 90-Tage-Limit?
         q8:
           answer: ETIAS (Europäisches Reiseinformations- und -genehmigungssystem) ist eine Reisegenehmigung für visumfreie Reisende in europäische Länder, die sie verlangen. Der Start ist für das 2. Quartal 2027 geplant. Anträge sind noch nicht möglich. Die Einführung erfolgt schrittweise. Bürger aus Ländern wie den USA, Großbritannien, Kanada, Australien und anderen, die derzeit kein Visum benötigen, werden eine ETIAS-Genehmigung benötigen. Es ist ähnlich wie das US-ESTA und wird 20 EUR kosten, mit einigen Ausnahmen. Es ist bis zu 3 Jahre gültig oder bis der Reisepass abläuft, je nachdem, was zuerst eintritt.
@@ -152,7 +153,7 @@ de:
           title: Länder außerhalb des Schengen-Raums
         title: Einschränkungen
       limitations_link: Einschränkungen
-      more_information_link: 'Weitere Informationen: gov.uk - Besuch in Europa ab 1. Januar 2021'
+      more_information_link: GOV.UK-Hinweise für Reisen in den Schengen-Raum
       nationality_dependent_visa_requirement: 'Je nach Ihrer Nationalität müssen Sie möglicherweise ein Kurzzeit-Schengen-Visum beantragen, bevor Sie in den Schengen-Raum einreisen können. Die EU hat eine Liste von Ländern, deren Bürger ein Visum beantragen müssen, und eine Liste von Ländern, die von dieser Anforderung befreit sind. Die aktuelle offizielle Liste finden Sie in der unten verlinkten EU-Verordnung. Die folgenden visumbefreiten Länder und Gebiete sind in den aktuellen Daten dieses Rechners enthalten:'
       nationality_requirements_link: Schengen-Anforderungen für meine Nationalität
       nationality_section:
@@ -216,7 +217,7 @@ de:
       eu_notice_title: Hinweis an Benutzer der Europäischen Union
       external_storage_content: Wir können Ihre Daten auf Servern speichern, die von Drittanbieter-Hosting-Anbietern bereitgestellt werden, mit denen wir Verträge abgeschlossen haben.
       external_storage_title: Externe Datenspeicherorte
-      introduction_content: Der Schengen-Rechner (wir" oder "uns") legt Wert auf die Privatsphäre seiner Besucher. Diese Datenschutzrichtlinie ist ab dem Datum wirksam; sie fasst zusammen, welche Informationen wir von einem registrierten Benutzer oder einem anderen Besucher ("Sie") sammeln könnten, und was wir damit tun und nicht tun werden. Bitte beachten Sie, dass diese Datenschutzrichtlinie nicht die Erfassung und Verwendung von Informationen durch Unternehmen regelt, die der Schengen-Rechner nicht kontrolliert, noch von Personen, die nicht von Schengen-Rechner beschäftigt oder verwaltet werden. Wenn Sie eine von uns erwähnte oder verlinkte Website besuchen, sollten Sie deren Datenschutzrichtlinie überprüfen, bevor Sie der Website Informationen zur Verfügung stellen.
+      introduction_content: Der Schengen-Rechner (wir" oder "uns") legt Wert auf die Privatsphäre seiner Besucher. Diese Datenschutzrichtlinie fasst zusammen, welche Informationen wir von einem registrierten Benutzer oder einem anderen Besucher ("Sie") sammeln könnten, und was wir damit tun und nicht tun werden. Bitte beachten Sie, dass diese Datenschutzrichtlinie nicht die Erfassung und Verwendung von Informationen durch Unternehmen regelt, die der Schengen-Rechner nicht kontrolliert, noch von Personen, die nicht von Schengen-Rechner beschäftigt oder verwaltet werden. Wenn Sie eine von uns erwähnte oder verlinkte Website besuchen, sollten Sie deren Datenschutzrichtlinie überprüfen, bevor Sie der Website Informationen zur Verfügung stellen.
       introduction_title: Einleitung
       list_items:
       - Ihr Name, Ihre E-Mail-Adresse, Ihre Telefonnummer
@@ -226,7 +227,7 @@ de:
       privacy_policy_title: Datenschutzrichtlinie
       privacy_responsibilities_content: 'Um Ihre Privatsphäre zu schützen, sollten Sie:'
       privacy_responsibilities_title: Ihre Datenschutzverantwortung
-      questions_comments_content: Wenn Sie Fragen oder Kommentare zur Datenschutzrichtlinie des Schengen-Rechners haben, senden Sie eine E-Mail an support@companysname.com oder kontaktieren Sie uns über eine der im Impressum auf der Website des Unternehmens beschriebenen Möglichkeiten. Vielen Dank, dass Sie den Schengen-Rechner gewählt haben!
+      questions_comments_content: Wenn Sie Fragen zu dieser Datenschutzerklärung haben oder Ihre Datenschutzrechte ausüben möchten, kontaktieren Sie uns bitte per E-Mail.
       questions_comments_title: Fragen oder Kommentare?
       responsibilities_list:
       - Ihre Benutzerkennung oder Ihr Passwort nicht an andere weitergeben

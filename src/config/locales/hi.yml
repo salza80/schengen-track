@@ -49,6 +49,7 @@ hi:
     keep_plans_title: अपनी यात्रा योजनाएँ बनाए रखें
     log_out: लॉग आउट
     login: लॉग इन
+    main_navigation: मुख्य नेविगेशन
     manage_account: खाता प्रबंधित करें
     manage_people: लोगों का प्रबंधन करें
     multi_unlimited_entries: "(बहु/असीमित प्रवेश के लिए 0 दर्ज करें)"
@@ -67,6 +68,7 @@ hi:
     schengen_calculator: शेंगेन कैलकुलेटर
     select_nationality: अपनी राष्ट्रीयता चुनें
     to: तक
+    toggle_navigation: नेविगेशन मेन्यू खोलें या बंद करें
     trips: यात्राएं
     'true': हाँ
     update_nationality: राष्ट्रीयता अपडेट करें

@@ -7,148 +7,148 @@
   <!-- Arabic Homepage -->
   <url>
     <loc>https://schengen-calculator.com/ar</loc>
-    <priority>0.95</priority>
-    <changefreq>weekly</changefreq>
     <lastmod>2026-05-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
   </url>
   
   <!-- Arabic About Page -->
   <url>
     <loc>https://schengen-calculator.com/ar/about</loc>
-    <priority>0.90</priority>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-05-31</lastmod>
+    <priority>0.90</priority>
   </url>
   
   <!-- Arabic Blog -->
   <url>
     <loc>https://schengen-calculator.com/ar/blog/extended-schengen-stay</loc>
-    <priority>0.85</priority>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-12-04</lastmod>
+    <priority>0.85</priority>
   </url>
   
   <!-- Arabic Top Nationality Pages (Middle Eastern and North African countries) -->
   <url>
     <loc>https://schengen-calculator.com/ar/about/Saudi_Arabian</loc>
-    <priority>0.80</priority>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-05-31</lastmod>
+    <priority>0.80</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/ar/about/Emirian</loc>
-    <priority>0.80</priority>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-05-31</lastmod>
+    <priority>0.80</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/ar/about/Egyptian</loc>
-    <priority>0.80</priority>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-05-31</lastmod>
+    <priority>0.80</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/ar/about/Moroccan</loc>
-    <priority>0.75</priority>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-05-31</lastmod>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/ar/about/Jordanian</loc>
-    <priority>0.75</priority>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-05-31</lastmod>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/ar/about/Lebanese</loc>
-    <priority>0.75</priority>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-05-31</lastmod>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/ar/about/Algerian</loc>
-    <priority>0.70</priority>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-05-31</lastmod>
+    <priority>0.70</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/ar/about/Tunisian</loc>
-    <priority>0.70</priority>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-05-31</lastmod>
+    <priority>0.70</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/ar/about/Kuwaiti</loc>
-    <priority>0.70</priority>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-05-31</lastmod>
+    <priority>0.70</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/ar/about/Qatari</loc>
-    <priority>0.70</priority>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-05-31</lastmod>
+    <priority>0.70</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/ar/about/Bahrainian</loc>
-    <priority>0.65</priority>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-05-31</lastmod>
+    <priority>0.65</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/ar/about/Omani</loc>
-    <priority>0.65</priority>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-05-31</lastmod>
+    <priority>0.65</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/ar/about/Palestinian</loc>
-    <priority>0.65</priority>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-05-31</lastmod>
+    <priority>0.65</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/ar/about/Sudanese</loc>
-    <priority>0.60</priority>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-05-31</lastmod>
+    <priority>0.60</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/ar/about/Iraqi</loc>
-    <priority>0.60</priority>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-05-31</lastmod>
+    <priority>0.60</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/ar/about/Yemeni</loc>
-    <priority>0.60</priority>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-05-31</lastmod>
+    <priority>0.60</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/ar/about/Syrian</loc>
-    <priority>0.60</priority>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-05-31</lastmod>
+    <priority>0.60</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/ar/about/Libyan</loc>
-    <priority>0.55</priority>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-05-31</lastmod>
+    <priority>0.55</priority>
   </url>
 
   <!-- Arabic Secondary Pages -->
   <url>
     <loc>https://schengen-calculator.com/ar/visits</loc>
-    <priority>0.90</priority>
-    <changefreq>never</changefreq>
     <lastmod>2026-10-16</lastmod>
+    <changefreq>never</changefreq>
+    <priority>0.90</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/ar/days</loc>
-    <priority>0.85</priority>
-    <changefreq>never</changefreq>
     <lastmod>2026-10-16</lastmod>
+    <changefreq>never</changefreq>
+    <priority>0.85</priority>
   </url>
 </urlset>

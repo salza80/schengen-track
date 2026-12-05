@@ -33,6 +33,7 @@ ar:
     keep_plans_title: احتفظ بخطط سفرك
     log_out: تسجيل الخروج
     login: تسجيل الدخول
+    main_navigation: التنقل الرئيسي
     manage_account: إدارة الحساب
     manage_people: إدارة الأشخاص
     multi_unlimited_entries: "(أدخل 0 للدخول المتعدد/غير المحدود)"
@@ -51,6 +52,7 @@ ar:
     schengen_calculator: حاسبة شنغن
     select_nationality: اختر جنسيتك
     to: إلى
+    toggle_navigation: فتح قائمة التنقل أو إغلاقها
     trips: الرحلات
     'true': نعم
     update_nationality: تحديث الجنسية

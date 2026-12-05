@@ -2,7 +2,7 @@
 de:
   blog:
     extendedTravel:
-      accessibilityContent: Diese Nicht-Schengen-Länder sind nicht nur aufregende Ergänzungen Ihrer Reiseroute, sondern auch sehr gut von Europa aus erreichbar. Ob per Kurzflug, Nachtzug oder Fährfahrt, diese Ziele sind gut verbunden und machen sie zu praktischen Zwischenstopps auf Ihrer verlängerten Europareise.
+      accessibilityContent: Prüfen Sie vor der Buchung die Reisehinweise Ihrer Regierung und die Einreisebestimmungen des Ziellandes für Ihren Reisepass.
       conclusionContent: Mit strategischer Planung und einem klaren Verständnis der Schengen-Vorschriften können Sie Ihren europäischen Traum in eine dauerhafte Realität verwandeln. Tauchen Sie ein in das reiche Geflecht der europäischen Vielfalt, während Sie innerhalb der gesetzlichen Grenzen Ihres Schengen-Touristenvisums bleiben. Hier ist ein erweitertes Abenteuer voller unvergesslicher Momente!
       conclusionTitle: Fazit
       countries:
@@ -12,12 +12,12 @@ de:
         description: Erkunden Sie England, Schottland, Wales und Nordirland für eine vielfältige kulturelle Erfahrung.
       - name: Montenegro
         description: Bekannt für seine malerische Küste und historischen Städte.
-      - name: Belarus
-        description: Ein Land mit einer einzigartigen Mischung aus Geschichte, Architektur und natürlicher Schönheit.
+      - name: Albanien
+        description: Albanien bietet Küsten an der Adria und am Ionischen Meer, Berglandschaften und historische Städte.
       - name: Marokko
         description: Marokko bietet einen Einblick in Nordafrika und ist bekannt für seine lebhaften Märkte, historischen Städte und vielfältigen Landschaften.
       ctaTitle: Sind Sie bereit, Ihr verlängertes Europaabenteuer zu planen?
-      introduction: Eine Europareise ist für viele ein Traum, aber die 90-Tage-Grenze im Schengen-Raum lässt Reisende oft nach mehr sehnen. Keine Sorge, liebe Entdecker, wir enthüllen die Geheimnisse, um Ihre europäische Reise rechtlich über die typischen 90 Tage hinaus zu verlängern. Bevor Sie sich in die strategische Planung stürzen, ist es wichtig, sich mit Ländern außerhalb des Schengen-Raums vertraut zu machen. Hier listen wir einige wichtige Nationen wie Irland, das Vereinigte Königreich, Montenegro, Belarus und Marokko auf, die entscheidend sein können, um Ihre Zeit in Europa zu maximieren.
+      introduction: Eine Europareise ist für viele ein Traum, aber die 90-Tage-Grenze im Schengen-Raum lässt Reisende oft nach mehr sehnen. Keine Sorge, liebe Entdecker, wir enthüllen die Geheimnisse, um Ihre europäische Reise rechtlich über die typischen 90 Tage hinaus zu verlängern. Bevor Sie sich in die strategische Planung stürzen, ist es wichtig, sich mit Ländern außerhalb des Schengen-Raums vertraut zu machen. Hier listen wir einige wichtige Nationen wie Irland, das Vereinigte Königreich, Montenegro, Albanien und Marokko auf, die entscheidend sein können, um Ihre Zeit in Europa zu maximieren.
       mapCaption: Schengen-Raum und umliegende Nicht-Schengen-Länder.
       mapCredit_prefix: Karte von %{author},
       mapCredit_source: Political Geography Now
@@ -33,14 +33,14 @@ de:
       maximizingTitle: Maximierung Ihres Europaaufenthalts
       nearbyContent: 'Bevor Sie Ihre Reisepläne vertiefen, machen Sie sich mit leicht zugänglichen Ländern außerhalb des Schengen-Raums vertraut. Diese Nationen spielen eine entscheidende Rolle bei der Verlängerung Ihres europäischen Abenteuers. Einige wichtige Beispiele sind:'
       nearbyTitle: Benachbarte Länder außerhalb des Schengen-Raums
-      repeatPatternContent: Führen Sie dieses Muster während Ihrer Reisen fort, indem Sie strategisch in und aus dem Schengen-Raum ein- und ausreisen. Optimieren Sie Ihre Zeit in Nicht-Schengen-Ländern wie Montenegro, Belarus und Marokko, um Ihre europäische Reise zu verlängern.
+      repeatPatternContent: Führen Sie dieses Muster während Ihrer Reisen fort, indem Sie strategisch in und aus dem Schengen-Raum ein- und ausreisen. Optimieren Sie Ihre Zeit in Nicht-Schengen-Ländern wie Montenegro, Albanien und Marokko, um Ihre europäische Reise zu verlängern.
       schengenAboutIntro: 'Um mehr über den Rechner zu erfahren und weitere Informationen zum Schengen-Raum zu erhalten, lesen Sie die '
       schengenAboutLink: Über die Seite des Schengen-Rechners
       schengenButtonIntro: Sie können den Schengen-Rechner verwenden, um Ihre Reisen unterwegs zu planen und zu verfolgen. Geben Sie einfach die Daten ein, an denen Sie jedes Land betreten und verlassen, und er erledigt den Rest, berechnet Ihre Gesamtzahl der Tage im Schengen-Raum, wie viele verbleibende Tage Sie haben, und an welchem Datum Sie erneut einreisen können und wie lange Sie Ihren Aufenthalt verlängern können. Frohes Planen und bleiben Sie sicher, wenn Sie wissen, dass Sie Ihr Visum nicht überschreiten.
       schengenButtonTitle: Starten Sie mit dem Schengen-Rechner
       shareHeading: Teilen Sie diesen Artikel
       title: Wie Sie länger als 90 Tage in Europa bleiben können (legal)
-      understanding90Content: Der 180-Tage-Zeitraum verschiebt sich mit jedem Aufenthaltstag. Ein Aufenthalt vom 1. Januar bis einschließlich 31. März 2026 zählt zum Beispiel 90 Tage, einschließlich Ein- und Ausreisetag. Wer anschließend 90 Tage ununterbrochen außerhalb des Schengen-Raums bleibt, kann am 30. Juni 2026 einen neuen Aufenthalt von bis zu 90 Tagen beginnen, sofern keine weiteren relevanten Aufenthalte vorliegen.
+      understanding90Content: Der 180-Tage-Zeitraum verschiebt sich mit jedem Aufenthaltstag. Ein Aufenthalt vom 1. Januar bis einschließlich 31. März 2026 zählt zum Beispiel 90 Tage, einschließlich Ein- und Ausreisetag. Wer anschließend 90 Tage ununterbrochen außerhalb des Schengen-Raums bleibt, kann am 30. Juni 2026 einen neuen Aufenthalt von bis zu 90 Tagen beginnen, sofern keine weiteren relevanten Aufenthalte vorliegen. Voraussetzung ist, dass Sie visumfrei einreisen dürfen oder ein gültiges Visum haben, das die erneute Einreise und die gesamte Dauer des zweiten Aufenthalts erlaubt.
       understandingContent: Der Schengen-Raum umfasst 29 europäische Länder und bietet ein nahtloses Reiseerlebnis ohne innere Grenzen. Die 90/180-Regel besagt jedoch, dass Ihr Aufenthalt im Schengen-Raum innerhalb eines Zeitraums von 180 Tagen insgesamt 90 Tage nicht überschreiten darf. Diese Regel gilt fortlaufend, was bedeutet, dass jeder Tag zu Ihrem Gesamtaufenthalt zählt.
       understandingTitle: 'Verständnis des Schengen-Raums und der 90/180-Regel:'
     index:

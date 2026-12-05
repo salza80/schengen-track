@@ -186,9 +186,9 @@ html {
   }
 }
 
-$header-expanded-breakpoint: 720px;
-// Keep the compact navigation until the wider Font Awesome 7 icon canvases fit.
-$header-full-breakpoint: 1200px;
+// Allow room for the translated calculator actions before expanding each header layout.
+$header-expanded-breakpoint: breakpoint-min(lg);
+$header-full-breakpoint: 1280px;
 
 .header-desktop-only {
   display: none;
@@ -215,6 +215,10 @@ $header-full-breakpoint: 1200px;
     .navbar-collapse {
       display: flex !important;
       flex-basis: auto;
+    }
+
+    .btn-add {
+      white-space: nowrap;
     }
 
     .navbar-toggler,
@@ -418,8 +422,29 @@ $header-full-breakpoint: 1200px;
   
   // Mobile - full width dropdown
   @media (max-width: ($header-expanded-breakpoint - 1px)) {
+    &.navbar-expand-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: auto minmax(0, 1fr);
+      max-height: 100dvh;
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      justify-self: start;
+      min-width: 0;
+
+      img { flex-shrink: 0; }
+      .site-title { white-space: normal; }
+    }
+
     .navbar-collapse {
+      grid-column: 1 / -1;
+      align-self: stretch;
       padding: 0.5rem 1rem 1rem;
+
+      &.show { overflow-y: auto; }
 
       .navbar-nav {
         width: 100%;

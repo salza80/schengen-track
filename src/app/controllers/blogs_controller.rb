@@ -8,6 +8,7 @@ class BlogsController < ApplicationController
     {
       slug: 'extended-schengen-stay',
       published_date: Date.new(2026, 12, 4),
+      modified_date: Date.new(2026, 12, 5),
       reading_time: 8,
       title_key: 'blog.extendedTravel.title',
       description_key: 'blog.extendedTravel.introduction'
@@ -64,8 +65,9 @@ class BlogsController < ApplicationController
       @og_image = "https://#{request.host_with_port}#{image_path}"
       @og_site_name = I18n.t('common.schengen_calculator')
       published_date = @current_post.fetch(:published_date)
+      modified_date = @current_post.fetch(:modified_date, published_date)
       @article_published_time = "#{published_date.iso8601}T00:00:00Z"
-      @article_modified_time = @article_published_time
+      @article_modified_time = "#{modified_date.iso8601}T00:00:00Z"
       @json_ld_data = [
         {
           "@context" => "https://schema.org",
@@ -81,7 +83,7 @@ class BlogsController < ApplicationController
           "author" => organization_schema,
           "publisher" => organization_schema(include_logo: true),
           "datePublished" => published_date.iso8601,
-          "dateModified" => published_date.iso8601,
+          "dateModified" => modified_date.iso8601,
           "inLanguage" => I18n.locale.to_s,
           "citation" => BLOG_OFFICIAL_SOURCE_URLS
         }

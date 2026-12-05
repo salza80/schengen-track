@@ -1,6 +1,6 @@
 class AboutController < ApplicationController
   include PublicPage
-  LAST_REVIEWED_DATE = Date.new(2026, 12, 4).freeze
+  REVIEW_DATES = Hash.new(Date.new(2026, 12, 4)).merge(tr: Date.new(2026, 12, 5)).freeze
 
   # GET /about/
   # GET /about/:nationality
@@ -50,7 +50,7 @@ class AboutController < ApplicationController
   end
   
   def set_about_meta_tags
-    @last_reviewed_date = LAST_REVIEWED_DATE
+    @last_reviewed_date = REVIEW_DATES[I18n.locale]
 
     if @country
       nationality_title = I18n.t('about.nationality.tourist_travel_requirements_title',
@@ -83,8 +83,8 @@ class AboutController < ApplicationController
       "description" => @meta_description,
       "url" => page_url,
       "inLanguage" => I18n.locale.to_s,
-      "dateModified" => LAST_REVIEWED_DATE.iso8601,
-      "lastReviewed" => LAST_REVIEWED_DATE.iso8601,
+      "dateModified" => @last_reviewed_date.iso8601,
+      "lastReviewed" => @last_reviewed_date.iso8601,
       "citation" => ABOUT_OFFICIAL_SOURCE_URLS,
       "isPartOf" => {
         "@type" => "WebSite",

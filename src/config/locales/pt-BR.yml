@@ -33,6 +33,7 @@ pt-BR:
     keep_plans_title: Mantenha seus planos de viagem
     log_out: Sair
     login: Entrar
+    main_navigation: Navegação principal
     manage_account: Gerenciar Conta
     manage_people: Gerenciar pessoas
     multi_unlimited_entries: "(digite 0 para entradas múltiplas/ilimitadas)"
@@ -51,6 +52,7 @@ pt-BR:
     schengen_calculator: Calculadora Schengen
     select_nationality: Selecione sua nacionalidade
     to: até
+    toggle_navigation: Abrir ou fechar o menu de navegação
     trips: Viagens
     'true': Sim
     update_nationality: Atualizar nacionalidade

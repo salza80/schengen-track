@@ -95,6 +95,17 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
     assert_redirected_to '/about/American'
   end
 
+  test 'former and current country names redirect to the same nationality guide' do
+    { 'Macedonia' => 'Macedonian', 'North_Macedonia' => 'Macedonian',
+      'Swaziland' => 'Swazi', 'Eswatini' => 'Swazi' }.each do |name, nationality|
+      ['', '/de'].each do |prefix|
+        get "#{prefix}/about/#{name}"
+        assert_response :moved_permanently
+        assert_redirected_to "#{prefix}/about/#{nationality}"
+      end
+    end
+  end
+
   test 'ignores query locale when redirecting to canonical nationality slug' do
     get '/about/american', params: { locale: 'bad-locale' }
 
@@ -156,6 +167,13 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
 
     assert_select '#updated + p', text: /4 दिसंबर 2026/
     assert_select '#updated + p', text: /\bde\b/, count: 0
+  end
+
+  test 'the Turkish guide uses the current country name in the list and the selector' do
+    get '/tr/about'
+    assert_response :success
+    assert_select '#visa ~ p', text: /\bKuzey Makedonya\b/
+    assert_select '#user_nationality_id option[value="Macedonian"]', text: 'Kuzey Makedonya'
   end
 
   test 'the privacy policy publishes the support email in every locale' do

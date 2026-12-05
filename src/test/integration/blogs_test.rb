@@ -29,16 +29,32 @@ class BlogsTest < ActionDispatch::IntegrationTest
   end
 
   test 'the rolling-window example and republished date render in every locale' do
+    expected_details = {
+      'ar' => ['١ يناير', '٣١ مارس', '٣٠ يونيو ٢٠٢٦', 'الدخول مرة أخرى'],
+      'de' => ['1. Januar', '31. März', '30. Juni 2026', 'erneute Einreise'],
+      'en' => ['1 January', '31 March', '30 June 2026', 'permits re-entry'],
+      'es' => ['1 de enero', '31 de marzo', '30 de junio de 2026', 'volver a entrar'],
+      'fr' => ['1er janvier', '31 mars', '30 juin 2026', 'une nouvelle entrée'],
+      'hi' => ['1 जनवरी', '31 मार्च', '30 जून 2026', 'दोबारा प्रवेश'],
+      'pt-BR' => ['1º de janeiro', '31 de março', '30 de junho de 2026', 'uma nova entrada'],
+      'tr' => ['1 Ocak', '31 Mart', '30 Haziran 2026', 'yeniden girişe'],
+      'zh-CN' => ['1月1日', '3月31日', '2026年6月30日', '允许再次入境']
+    }
+
     I18n.available_locales.each do |locale|
       get blog_path(locale: locale, slug: 'extended-schengen-stay')
       assert_response :success
       assert_select 'article time[datetime="2026-12-04"]', text: I18n.l(Date.new(2026, 12, 4), locale: locale, format: :long).squish
-      assert_select '.info-box p', text: I18n.t('blog.extendedTravel.understanding90Content', locale: locale)
+      assert_select '.info-box p', count: 1 do |paragraphs|
+        expected_details.fetch(locale.to_s).each do |detail|
+          assert_includes paragraphs.first.text, detail, "Missing #{detail.inspect} in #{locale} example"
+        end
+      end
       assert_select 'meta[property="article:published_time"][content="2026-12-04T00:00:00Z"]'
-      assert_select 'meta[property="article:modified_time"][content="2026-12-04T00:00:00Z"]'
+      assert_select 'meta[property="article:modified_time"][content="2026-12-05T00:00:00Z"]'
       article = json_ld_documents.flatten.find { |item| item['@type'] == 'BlogPosting' }
       assert_equal '2026-12-04', article.fetch('datePublished')
-      assert_equal '2026-12-04', article.fetch('dateModified')
+      assert_equal '2026-12-05', article.fetch('dateModified')
     end
   end
 

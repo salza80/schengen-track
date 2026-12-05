@@ -795,7 +795,8 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
         assert_operator rail.width, :>, 0
       else
         refute ad.visible?
-        assert_in_delta width, content.width, 1
+        available_width = page.evaluate_script('document.documentElement.clientWidth')
+        assert_in_delta available_width, content.width, 1
       end
       consent.shadow_root.find('button').click
     end

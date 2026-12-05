@@ -1,11 +1,11 @@
 - rtl_layout = rtl_locale?
 - trip_cta_path = calculator_visits_path(locale: I18n.locale, open: 'trip')
-%nav.navbar.navbar-expand-header.navbar-light.bg-light.sticky-top{role: "navigation", "aria-label": "Main navigation", dir: (rtl_layout ? 'ltr' : nil)}
+%nav.navbar.navbar-expand-header.navbar-light.bg-light.sticky-top{role: "navigation", "aria-label": t('common.main_navigation'), dir: (rtl_layout ? 'ltr' : nil)}
   %a.navbar-brand.header-brand.px-3{:href => calculator_visits_path(locale: I18n.locale)}
     = image_tag("logo.svg", alt: t('common.schengen_calculator'), width: 48, height: 48)
     %span.navbar-text.site-title{dir: "auto"}
       = t('common.schengen_calculator')
-  %button.navbar-toggler{type: "button", "data-bs-toggle" => "collapse", "data-bs-target" => "#navbarContent", "aria-controls" => "navbarContent", "aria-expanded" => "false", "aria-label" => "Toggle navigation"}
+  %button.navbar-toggler{type: "button", "data-bs-toggle" => "collapse", "data-bs-target" => "#navbarContent", "aria-controls" => "navbarContent", "aria-expanded" => "false", "aria-label" => t('common.toggle_navigation')}
     %span.navbar-toggler-icon
   .collapse.navbar-collapse{id: "navbarContent"}
     %ul.navbar-nav.nav-tabs.mx-auto

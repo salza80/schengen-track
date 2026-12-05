@@ -125,6 +125,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     within('.mobile-status-person-switcher .dropdown-menu') do
       click_button 'Sally Alternative'
     end
+    find('.navbar-toggler').click
     assert page.has_css?('.navbar .person-switcher .person-name', text: 'Sally Alternative', visible: true)
 
     find('#personDropdown').click
@@ -182,13 +183,13 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
   end
 
   test 'header keeps its concise brand and navigation visible at compact desktop widths' do
-    page.current_window.resize_to(1400, 1000)
+    page.current_window.resize_to(1280, 1000)
     visit '/en/about'
     assert_equal '19.2px', find('.site-title').style('font-size')['font-size']
     assert_equal '600', find('.site-title').style('font-weight')['font-weight']
     assert_equal '17.6px', find('#navbarContent .nav-tabs .nav-link', match: :first).style('font-size')['font-size']
 
-    page.current_window.resize_to(720, 900)
+    page.current_window.resize_to(992, 900)
 
     I18n.available_locales.each do |locale|
       visit "/#{locale}/about"
@@ -204,21 +205,51 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
       assert_operator page.evaluate_script('document.documentElement.scrollWidth'),
                       :<=, page.evaluate_script('window.innerWidth'),
                       "Expected the #{locale} header to fit at the expanded breakpoint"
+
+      visit visits_path(locale: locale)
+      within('nav.navbar') { assert_link I18n.t('common.my_calculator', locale: locale), exact: true }
+      assert_operator page.evaluate_script("document.querySelector('nav.navbar').scrollWidth"),
+                      :<=, page.evaluate_script('document.documentElement.clientWidth'),
+                      "Expected the #{locale} calculator header to fit with its extra link"
     end
 
-    [900, 1024].each do |width|
+    page.current_window.resize_to(1279, 900)
+    assert_no_selector '#navbarContent .nav-tabs .nav-link i', visible: true
+
+    visit visits_path(locale: :es)
+    [991, 720].each do |width|
       page.current_window.resize_to(width, 900)
-      visit '/en/about'
-      assert_no_selector '#navbarContent .nav-tabs .nav-link i', visible: true
-      assert_operator page.evaluate_script('document.documentElement.scrollWidth'),
-                      :<=, page.evaluate_script('window.innerWidth')
+      toggle = find('.navbar-toggler[aria-expanded="false"]')
+      assert_no_selector '#navbarContent', visible: true
+      toggle.click
+      assert_selector '.navbar-toggler[aria-expanded="true"]'
+      within('#navbarContent.show') { assert_link I18n.t('common.my_calculator', locale: :es), exact: true }
+      assert_operator page.evaluate_script('document.documentElement.scrollWidth'), :<=, width
+      toggle.click
+      assert_no_selector '#navbarContent', visible: true
     end
-
-    page.current_window.resize_to(719, 900)
-    assert_selector '.navbar-toggler', visible: true
-    assert_no_selector '#navbarContent', visible: true
   ensure
     page.current_window.resize_to(1400, 1000)
+  end
+
+  test 'the Spanish hamburger stays beside the brand and reaches the last link on short screens' do
+    [[320, 650], [844, 390]].each do |width, height|
+      page.driver.browser.execute_cdp('Emulation.setDeviceMetricsOverride', width: width, height: height, deviceScaleFactor: 1, mobile: false)
+      visit blog_path(locale: :es, slug: 'extended-schengen-stay')
+      within('nav[aria-label="Navegación principal"]') do
+        brand = find('.header-brand').native.rect
+        toggle = find('button[aria-label="Abrir o cerrar el menú de navegación"]')
+        button = toggle.native.rect
+        assert_in_delta brand.y + brand.height / 2, button.y + button.height / 2, 1
+        toggle.click
+        within('#navbarContent.show .legal-links-mobile') do
+          click_link href: datadeletion_path(locale: :es)
+        end
+      end
+      assert_current_path datadeletion_path(locale: :es)
+    end
+  ensure
+    page.driver.browser.execute_cdp('Emulation.clearDeviceMetricsOverride')
   end
 
   test 'collapsed header aligns navigation, traveler actions, and legal links consistently' do
@@ -250,7 +281,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     assert_equal '1px', find('#navbarContent .nav-tabs').style('border-bottom-width')['border-bottom-width']
     assert_equal 'center', find('.header-auth-button', visible: true).style('justify-content')['justify-content']
 
-    page.current_window.resize_to(720, 900)
+    page.current_window.resize_to(992, 900)
     visit days_path(locale: :en, year: 2014)
     control_widths_before = page.evaluate_script(<<~JS)
       ({
@@ -734,6 +765,43 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     assert_equal 'rgba(61, 90, 31, 1)', badge.style('color')['color']
   end
 
+
+  test 'a cookie settings control inserted between the columns keeps the desktop ad beside the article' do
+    [[1496, :en], [768, :ar], [390, :en]].each do |width, locale|
+      page.driver.browser.execute_cdp('Emulation.setDeviceMetricsOverride', width: width, height: 900, deviceScaleFactor: 1, mobile: false)
+      visit blog_path(locale: locale, slug: 'extended-schengen-stay')
+      article = find('main > .row > .col-md-9')
+      ad = find('main > .row > .col-md-3', visible: :all)
+
+      # Google's in-flow shadow host resets the Bootstrap row-child styles.
+      page.execute_script(<<~JS, ad)
+        const host = document.createElement('div');
+        host.id = 'test-cookie-settings';
+        host.style.cssText = 'all: initial !important';
+        const button = document.createElement('button');
+        button.textContent = 'Privacy and cookie settings';
+        button.style.width = '322px';
+        host.attachShadow({mode: 'open'}).append(button);
+        arguments[0].before(host);
+      JS
+      consent = find('#test-cookie-settings')
+      content = article.native.rect
+      assert_operator consent.native.rect.y, :>=, content.y + content.height - 1
+      if width >= 768
+        rail = ad.native.rect
+        assert_in_delta content.y, rail.y, 1
+        left, right = locale == :ar ? [rail, content] : [content, rail]
+        assert_in_delta left.x + left.width, right.x, 1
+        assert_operator rail.width, :>, 0
+      else
+        refute ad.visible?
+        assert_in_delta width, content.width, 1
+      end
+      consent.shadow_root.find('button').click
+    end
+  ensure
+    page.driver.browser.execute_cdp('Emulation.clearDeviceMetricsOverride')
+  end
 
   test 'responsive pages fit and login controls stay readable' do
     ad_script = page.driver.browser.execute_cdp('Page.addScriptToEvaluateOnNewDocument', source: <<~JS).fetch('identifier')

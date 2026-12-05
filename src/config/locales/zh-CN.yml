@@ -38,6 +38,7 @@ zh-CN:
     keep_plans_title: 保留您的旅行计划
     log_out: 登出
     login: 登录
+    main_navigation: 主导航
     manage_account: 管理账户
     manage_people: 管理人员
     multi_unlimited_entries: "(输入0表示多次/无限次入境)"
@@ -56,6 +57,7 @@ zh-CN:
     schengen_calculator: 申根签证计算器
     select_nationality: 选择您的国籍
     to: 至
+    toggle_navigation: 展开或收起导航菜单
     trips: 行程
     'true': 是
     update_nationality: 更新国籍

@@ -34,6 +34,7 @@ de:
     keep_plans_title: Reisepläne behalten
     log_out: Abmelden
     login: Anmelden
+    main_navigation: Hauptnavigation
     manage_account: Konto verwalten
     manage_people: Personen verwalten
     multi_unlimited_entries: "(0 eingeben für mehrere/unbegrenzte Einträge)"
@@ -52,6 +53,7 @@ de:
     schengen_calculator: Schengen-Rechner
     select_nationality: Wählen Sie Ihre Nationalität
     to: bis
+    toggle_navigation: Navigationsmenü ein- oder ausblenden
     trips: Reisen
     'true': Ja
     update_nationality: Nationalität aktualisieren

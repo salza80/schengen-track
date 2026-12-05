@@ -7,119 +7,119 @@
   <!-- Homepage (Portuguese) -->
   <url>
     <loc>https://schengen-calculator.com/pt-BR</loc>
-    <priority>0.95</priority>
-    <changefreq>weekly</changefreq>
     <lastmod>2026-05-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
   </url>
   
   <!-- Portuguese About Page -->
   <url>
     <loc>https://schengen-calculator.com/pt-BR/about</loc>
-    <priority>0.90</priority>
-    <changefreq>monthly</changefreq>
     <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
   </url>
   
   <!-- Portuguese Blog -->
   <url>
     <loc>https://schengen-calculator.com/pt-BR/blog/extended-schengen-stay</loc>
-    <priority>0.85</priority>
-    <changefreq>monthly</changefreq>
     <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
   </url>
   
   <!-- Portuguese Top Nationality Pages (High traffic countries for Brazil) -->
   <url>
     <loc>https://schengen-calculator.com/pt-BR/about/Brazilian</loc>
-    <priority>0.90</priority>
-    <changefreq>monthly</changefreq>
     <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/pt-BR/about/American</loc>
-    <priority>0.80</priority>
-    <changefreq>monthly</changefreq>
     <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/pt-BR/about/British</loc>
-    <priority>0.75</priority>
-    <changefreq>monthly</changefreq>
     <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/pt-BR/about/Canadian</loc>
-    <priority>0.75</priority>
-    <changefreq>monthly</changefreq>
     <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/pt-BR/about/Australian</loc>
-    <priority>0.70</priority>
-    <changefreq>monthly</changefreq>
     <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/pt-BR/about/Japanese</loc>
-    <priority>0.70</priority>
-    <changefreq>monthly</changefreq>
     <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/pt-BR/about/South_Korean</loc>
-    <priority>0.70</priority>
-    <changefreq>monthly</changefreq>
     <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.70</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/pt-BR/about/Singaporean</loc>
-    <priority>0.65</priority>
-    <changefreq>monthly</changefreq>
     <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/pt-BR/about/New_Zealander</loc>
-    <priority>0.65</priority>
-    <changefreq>monthly</changefreq>
     <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/pt-BR/about/Israeli</loc>
-    <priority>0.65</priority>
-    <changefreq>monthly</changefreq>
     <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.65</priority>
   </url>
   
   <!-- Portuguese Secondary Pages -->
   <url>
     <loc>https://schengen-calculator.com/pt-BR/visits</loc>
-    <priority>0.90</priority>
-    <changefreq>never</changefreq>
     <lastmod>2026-10-16</lastmod>
+    <changefreq>never</changefreq>
+    <priority>0.90</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/pt-BR/days</loc>
-    <priority>0.85</priority>
-    <changefreq>never</changefreq>
     <lastmod>2026-10-16</lastmod>
+    <changefreq>never</changefreq>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/pt-BR/disclaimer</loc>
-    <priority>0.10</priority>
-    <changefreq>yearly</changefreq>
     <lastmod>2026-05-31</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.10</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/pt-BR/privacy</loc>
-    <priority>0.10</priority>
-    <changefreq>yearly</changefreq>
     <lastmod>2026-12-04</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.10</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/pt-BR/datadeletion</loc>
-    <priority>0.05</priority>
-    <changefreq>never</changefreq>
     <lastmod>2026-05-31</lastmod>
+    <changefreq>never</changefreq>
+    <priority>0.05</priority>
   </url>
 
 </urlset>

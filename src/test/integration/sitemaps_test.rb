@@ -26,8 +26,14 @@ class SitemapsTest < ActionDispatch::IntegrationTest
     get path
     assert_response :success
     xml = Nokogiri::XML(response.body) { |config| config.strict.nonet }
-    xml.xpath("//sm:#{entry}[sm:lastmod]", 'sm' => 'http://www.sitemaps.org/schemas/sitemap/0.9').to_h do |node|
-      [URI(node.at_css('loc').text).path, Date.iso8601(node.at_css('lastmod').text)]
+    namespace = { 'sm' => 'http://www.sitemaps.org/schemas/sitemap/0.9' }
+    field_order = entry == 'url' ? %w[loc lastmod changefreq priority] : %w[loc lastmod]
+    xml.xpath("//sm:#{entry}", namespace).each_with_object({}) do |node, dates|
+      location = URI(node.at_css('loc').text).path
+      fields = node.xpath('sm:*', namespace).map(&:name)
+      assert_equal field_order & fields, fields, "Field order for #{location} in #{path}"
+      lastmod = node.at_css('lastmod')
+      dates[location] = Date.iso8601(lastmod.text) if lastmod
     end
   end
 end

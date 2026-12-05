@@ -33,6 +33,7 @@ en:
     keep_plans_title: Keep your travel plans
     log_out: Log out
     login: Log in
+    main_navigation: Main navigation
     manage_account: Manage Account
     manage_people: Manage People
     multi_unlimited_entries: "(enter 0 for multi/unlimited entries)"
@@ -51,6 +52,7 @@ en:
     schengen_calculator: Schengen Calculator
     select_nationality: Select your Nationality
     to: to
+    toggle_navigation: Toggle navigation
     trips: Trips
     'true': 'Yes'
     update_nationality: Update nationality

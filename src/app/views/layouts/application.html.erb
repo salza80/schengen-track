@@ -131,13 +131,14 @@
 
 <main class="container-fluid">
   <div class="row">
-    <div class="col-md-9">
+    <%# Keep both desktop columns together when Google inserts its cookie settings control between them. %>
+    <div class="col-md-9 order-md-first">
       <div class="notice"<% if @public_static_page %> id="public-notices" aria-live="polite"<% end %>>
         <%= render 'layouts/notice' unless @public_static_page %>
       </div>
       <%= yield %>
     </div>
-    <div class="col-md-3 d-none d-md-block">
+    <div class="col-md-3 d-none d-md-block order-md-first">
       <%= render 'layouts/agoda' %>
     </div>
   </div>

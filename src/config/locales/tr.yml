@@ -38,6 +38,7 @@ tr:
     keep_plans_title: Seyahat planlarınızı koruyun
     log_out: Çıkış yap
     login: Giriş yap
+    main_navigation: Ana gezinme
     manage_account: Hesabı Yönet
     manage_people: Kişileri yönet
     multi_unlimited_entries: "(çoklu/sınırsız girişler için 0 girin)"
@@ -56,6 +57,7 @@ tr:
     schengen_calculator: Schengen Hesaplayıcı
     select_nationality: Milliyetinizi seçin
     to: ile
+    toggle_navigation: Gezinme menüsünü aç veya kapat
     trips: Seyahatler
     'true': Evet
     update_nationality: Milliyeti güncelle

@@ -2,7 +2,7 @@
 fr:
   blog:
     extendedTravel:
-      accessibilityContent: Ces pays hors de l'espace Schengen ne sont pas seulement des ajouts passionnants à votre itinéraire, mais ils sont également très accessibles depuis l'Europe. Qu'il s'agisse d'un vol court, d'un train de nuit ou d'un voyage en ferry, ces destinations sont bien connectées, ce qui en fait des étapes pratiques dans votre aventure européenne prolongée.
+      accessibilityContent: Avant de réserver, consultez les conseils aux voyageurs de votre gouvernement et les conditions d’entrée de la destination qui s’appliquent à votre passeport.
       conclusionContent: Armé d'une planification stratégique et d'une compréhension claire des réglementations Schengen, vous pouvez transformer votre rêve européen en une réalité durable. Plongez dans la riche diversité de l'Europe tout en restant dans les limites légales de votre visa touristique Schengen. Voici une aventure prolongée remplie de moments inoubliables !
       conclusionTitle: Conclusion
       countries:
@@ -12,12 +12,12 @@ fr:
         description: Explorez l'Angleterre, l'Écosse, le Pays de Galles et l'Irlande du Nord pour une expérience culturelle diversifiée.
       - name: Monténégro
         description: Connu pour son littoral pittoresque et ses villes historiques.
-      - name: Biélorussie
-        description: Un pays avec un mélange unique d'histoire, d'architecture et de beauté naturelle.
+      - name: Albanie
+        description: L’Albanie offre des côtes sur l’Adriatique et la mer Ionienne, des paysages de montagne et des villes historiques.
       - name: Maroc
         description: Offrant un avant-goût de l'Afrique du Nord, le Maroc est connu pour ses marchés vibrants, ses villes historiques et ses paysages diversifiés.
       ctaTitle: Prêt à planifier votre aventure européenne prolongée ?
-      introduction: Se lancer dans une odyssée européenne est un rêve pour beaucoup, mais la limite de 90 jours dans l'espace Schengen laisse souvent les voyageurs désireux d'en profiter davantage. Ne craignez rien, cher explorateur, car nous révélons les secrets pour prolonger légalement votre voyage européen au-delà de la période typique de 90 jours. Avant de vous plonger dans la planification stratégique, il est crucial de vous familiariser avec les pays hors de l'espace Schengen. Ici, nous énumérerons quelques nations clés, comme l'Irlande, le Royaume-Uni, le Monténégro, la Biélorussie et le Maroc, qui peuvent devenir des pièces maîtresses pour maximiser votre temps en Europe.
+      introduction: Se lancer dans une odyssée européenne est un rêve pour beaucoup, mais la limite de 90 jours dans l'espace Schengen laisse souvent les voyageurs désireux d'en profiter davantage. Ne craignez rien, cher explorateur, car nous révélons les secrets pour prolonger légalement votre voyage européen au-delà de la période typique de 90 jours. Avant de vous plonger dans la planification stratégique, il est crucial de vous familiariser avec les pays hors de l'espace Schengen. Ici, nous énumérerons quelques nations clés, comme l'Irlande, le Royaume-Uni, le Monténégro, l’Albanie et le Maroc, qui peuvent devenir des pièces maîtresses pour maximiser votre temps en Europe.
       mapCaption: Espace Schengen et pays voisins hors Schengen.
       mapCredit_prefix: Carte de %{author},
       mapCredit_source: Political Geography Now
@@ -33,7 +33,7 @@ fr:
       maximizingTitle: Maximiser votre Séjour Européen
       nearbyContent: 'Avant de vous plonger dans vos plans de voyage, familiarisez-vous avec les pays facilement accessibles hors de l''espace Schengen. Ces nations jouent un rôle crucial dans l''extension de votre aventure européenne. Quelques exemples clés incluent :'
       nearbyTitle: Pays Voisins Hors de l'Espace Schengen
-      repeatPatternContent: Continuez ce modèle tout au long de vos voyages, en tissant stratégiquement à l'intérieur et à l'extérieur de l'espace Schengen. Optimisez votre temps dans les pays non Schengen comme le Monténégro, la Biélorussie et le Maroc pour prolonger votre séjour européen.
+      repeatPatternContent: Continuez ce modèle tout au long de vos voyages, en tissant stratégiquement à l'intérieur et à l'extérieur de l'espace Schengen. Optimisez votre temps dans les pays non Schengen comme le Monténégro, l’Albanie et le Maroc pour prolonger votre séjour européen.
       schengenAboutIntro: 'Pour en savoir plus sur le Calculateur et obtenir plus d''informations sur l''espace Schengen, consultez la '
       schengenAboutLink: page À propos du Calculateur Schengen
       schengenButtonIntro: Vous pouvez utiliser le Calculateur Schengen à la fois pour planifier et suivre vos voyages en temps réel. Entrez simplement les dates d'entrée et de sortie de chaque pays, et il fait le reste, calculant vos jours totaux dans l'espace Schengen, combien de jours restants et à quelle date vous pouvez rentrer à nouveau et pour combien de temps prolonger votre séjour. Bonne planification et restez tranquille en sachant que vous ne dépassez pas votre visa.

@@ -2,7 +2,7 @@
 tr:
   blog:
     extendedTravel:
-      accessibilityContent: Bu Schengen dışındaki ülkeler, sadece gezinizin heyecan verici eklemeleri değil, aynı zamanda Avrupa'dan kolayca erişilebilirdir. Kısa bir uçuş, gece treni veya feribot yolculuğu olsun, bu destinasyonlar iyi bağlantılıdır ve uzatılmış Avrupa maceranızda uygun duraklardır.
+      accessibilityContent: Rezervasyon yapmadan önce ülkenizin seyahat uyarılarını ve gideceğiniz ülkenin pasaportunuza uyguladığı giriş koşullarını kontrol edin.
       conclusionContent: Stratejik planlama ve Schengen yönetmeliklerinin net bir anlayışıyla, Avrupa hayalinizi kalıcı bir gerçeğe dönüştürebilirsiniz. Schengen turist vizenizin yasal sınırları içinde kalırken, Avrupa'nın çeşitliliğinin zengin dokusuna dalmayı sürdürün. Unutulmaz anlarla dolu uzun bir maceraya hoş geldiniz!
       conclusionTitle: Sonuç
       countries:
@@ -12,12 +12,12 @@ tr:
         description: İngiltere, İskoçya, Galler ve Kuzey İrlanda'yı keşfedin ve çeşitli kültürel deneyimler yaşayın.
       - name: Karadağ
         description: Resim-perfect sahil şeridi ve tarihi şehirleriyle tanınır.
-      - name: Belarus
-        description: Tarihin, mimarinin ve doğal güzelliğin eşsiz bir karışımına sahip bir ülke.
+      - name: Arnavutluk
+        description: Arnavutluk, Adriyatik ve İyon Denizi kıyıları, dağ manzaraları ve tarihî şehirleriyle bilinir.
       - name: Fas
         description: Kuzey Afrika'nın tadını çıkaran Fas, canlı pazarları, tarihi şehirleri ve çeşitli manzaralarıyla tanınır.
       ctaTitle: Uzatılmış Avrupa maceranızı planlamaya hazır mısınız?
-      introduction: Avrupa seyahati birçok insanın hayalidir, ancak Schengen Alanı'ndaki 90 günlük sınırlama sık ​​sık seyahat edenleri daha fazlasını istemeye yönlendirir. Korkmayın, yol arkadaşı, Avrupa yolculuğunuzu tipik 90 günlük sürenin ötesine yasal olarak uzatmanın sırlarını açığa çıkarıyoruz. Stratejik planlamaya dalmadan önce, Schengen Alanı dışındaki ülkelerle tanışmanız önemlidir. Burada, İrlanda, Birleşik Krallık, Karadağ, Belarus ve Fas gibi anahtar ulusları listeliyoruz; bunlar Avrupa'daki zamanınızı maksimize etmek için önemli olabilir.
+      introduction: Avrupa seyahati birçok insanın hayalidir, ancak Schengen Alanı'ndaki 90 günlük sınırlama sık ​​sık seyahat edenleri daha fazlasını istemeye yönlendirir. Korkmayın, yol arkadaşı, Avrupa yolculuğunuzu tipik 90 günlük sürenin ötesine yasal olarak uzatmanın sırlarını açığa çıkarıyoruz. Stratejik planlamaya dalmadan önce, Schengen Alanı dışındaki ülkelerle tanışmanız önemlidir. Burada, İrlanda, Birleşik Krallık, Karadağ, Arnavutluk ve Fas gibi anahtar ulusları listeliyoruz; bunlar Avrupa'daki zamanınızı maksimize etmek için önemli olabilir.
       mapCaption: Schengen Bölgesi ve çevresindeki Schengen dışı ülkeler.
       mapCredit_prefix: 'Harita: %{author},'
       mapCredit_source: Political Geography Now
@@ -31,7 +31,7 @@ tr:
       maximizingTitle: Avrupa Kalışınızı Maksimize Etmek
       nearbyContent: 'Seyahat planlarınıza dalmadan önce, Schengen Alanı dışındaki erişilebilir ülkeleri tanıyın. Bu ülkeler, Avrupa maceranızı genişletmede hayati bir rol oynar. Bazı ana örnekler şunları içerir:'
       nearbyTitle: Schengen Alanı Dışındaki Yakın Ülkeler
-      repeatPatternContent: Bu deseni seyahatiniz boyunca devam ettirin, Schengen Alanı'ndan içeri ve dışarı stratejik bir şekilde girin. Karadağ, Belarus ve Fas gibi Schengen dışı ülkelerde zamanınızı optimize ederek Avrupa seyahatinizi uzatın.
+      repeatPatternContent: Bu deseni seyahatiniz boyunca devam ettirin, Schengen Alanı'ndan içeri ve dışarı stratejik bir şekilde girin. Karadağ, Arnavutluk ve Fas gibi Schengen dışı ülkelerde zamanınızı optimize ederek Avrupa seyahatinizi uzatın.
       schengenAboutIntro: 'Hesap Makinesi hakkında daha fazla okumak ve Schengen Alanı hakkında daha fazla bilgi almak için '
       schengenAboutLink: Hakkında Schengen Hesap Makinesi sayfasına
       schengenButtonIntro: Yoldayken seyahatlerinizi planlamak ve takip etmek için Schengen Hesap Makinesi'ni kullanabilirsiniz. Sadece her ülkeye giriş ve çıkış tarihlerinizi girin, gerisini o yapar, toplam kalışınızı, kalan günlerinizi ve tekrar ne zaman girebileceğinizi ve kalışınızı nasıl uzatabileceğinizi hesaplar. Mutlu planlar ve vizenizi aşmadığınızdan emin olarak güvenli kalın.

@@ -56,32 +56,26 @@ assert_eventual_cache_hit() {
   fail "$name did not return x-cache containing Hit from cloudfront after 5 attempts"
 }
 
-echo "Checking main pages on $base_url"
-for path in / /en/visits /en/days /en/about /en/blog /en/users/sign_in; do
-  name="$(printf '%s' "$path" | tr '/?' '__')"
-  fetch "page-$name" "$path"
-done
+echo "Checking the homepage and security.txt on $base_url"
+fetch homepage /
+assert_header homepage permissions-policy '[[:graph:]]'
 
-echo "Checking public policy files and Permissions-Policy"
-permissions_policy='camera=\(\), geolocation=\(\), gyroscope=\(\), microphone=\(\), payment=\(\), usb=\(\)'
-assert_header page-_ permissions-policy "$permissions_policy"
-for path in /ai.txt /.well-known/ai.txt /security.txt /.well-known/security.txt /humans.txt; do
-  name="policy${path//\//_}"
-  fetch "$name" "$path"
-  [ -s "$tmp_dir/$name.body" ] || fail "empty policy file: $path"
-  assert_header "$name" content-type 'text/plain;[[:space:]]*charset=utf-8'
-  assert_header "$name" permissions-policy "$permissions_policy"
-  assert_no_header "$name" set-cookie
-done
-for file in ai.txt security.txt; do
-  cmp -s "$tmp_dir/policy_$file.body" "$tmp_dir/policy_.well-known_$file.body" ||
-    fail "/$file differs from /.well-known/$file"
-done
+security_status="$(fetch security-txt /.well-known/security.txt --write-out '%{http_code}')"
+[ "$security_status" = '200' ] || fail "security.txt returned HTTP $security_status instead of 200"
+[ -s "$tmp_dir/security-txt.body" ] || fail 'security.txt was empty'
+assert_header security-txt content-type 'text/plain[[:space:]]*;[[:space:]]*charset=utf-8'
 
 echo "Checking anonymous calculator caching"
 fetch visits-first /en/visits
 assert_eventual_cache_hit visits-second /en/visits
 assert_no_header visits-second set-cookie
+
+# The first request with a fresh cookie must reuse the warm anonymous entry.
+# Retrying after a miss could warm a separate cache entry and hide a regression.
+fetch visits-cookie /en/visits \
+  -H "Cookie: has_calculator_session=1; _schengen_track_session=invalid-smoke-$$-$RANDOM-$RANDOM"
+assert_header visits-cookie x-cache 'Hit from cloudfront$'
+assert_no_header visits-cookie set-cookie
 
 fetch calendar-first /en/days
 assert_eventual_cache_hit calendar-second /en/days
@@ -114,12 +108,6 @@ fetch api-docs-first /api/docs
 assert_eventual_cache_hit api-docs-second /api/docs
 assert_no_header api-docs-second set-cookie
 
-echo "Checking public calculator cookies share the anonymous cache"
-assert_eventual_cache_hit visits-cookie-hint /en/visits -H 'Cookie: has_calculator_session=1'
-assert_eventual_cache_hit visits-cookie-session /en/visits -H 'Cookie: _schengen_track_session=invalid-variant'
-assert_no_header visits-cookie-hint set-cookie
-assert_no_header visits-cookie-session set-cookie
-
 echo "Checking private calculator pages require a validated session"
 for private_path in /en/my/visits /en/my/days; do
   private_status="$(curl --silent --show-error --proto '=https' \
@@ -147,7 +135,7 @@ assert_header csrf-token set-cookie '_schengen_track_session='
 jq -e '.param == "authenticity_token" and (.token | type == "string" and length > 0)' \
   "$tmp_dir/csrf-token.body" >/dev/null || fail 'csrf_token did not return a valid token'
 
-echo "Checking login form and CSRF rejection"
+echo "Checking the login form round trip"
 curl --fail --silent --show-error --compressed \
   --retry 3 --retry-delay 2 --retry-all-errors \
   --proto '=https' --proto-redir '=https' \

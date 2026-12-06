@@ -230,8 +230,9 @@ for completion, runs deployed smoke tests, and pre-warms the configured URLs.
 Any failed smoke test or cache warm-up fails the workflow.
 Smoke tests fetch linked page assets and the Font Awesome fonts referenced by
 compiled CSS, checking that fonts are nonempty and have the expected MIME type.
-They also request the public policy files and check their media type, alias
-contents, and response headers.
+They also check that the homepage sends `Permissions-Policy` and that the
+canonical `security.txt` is available as nonempty UTF-8 plain text. The cache
+warm-up requests the remaining public policy URLs.
 
 Edit `src/public/.well-known/ai.txt` and `src/public/.well-known/security.txt`
 to update the public policies. The root paths serve those same files. Keep the

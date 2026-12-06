@@ -34,7 +34,7 @@ zh-CN:
     'false': 否
     home: 首页
     invalid_nationality: 请选择有效的国籍。
-    keep_plans_description: 创建免费账户，以便在不同浏览器和设备上保留您的行程。
+    keep_plans_description: 创建免费账户以保存您的行程。
     keep_plans_title: 保留您的旅行计划
     log_out: 登出
     login: 登录
@@ -131,7 +131,6 @@ zh-CN:
       entries_unit: 次入境
       overstay: "+%{count} %{unit}"
       per_limit: "/%{limit} %{unit}"
-      wait: "⏱%{count} %{unit}"
   default_description: 使用我们的免费90/180天追踪器计算您的申根免签天数。追踪29个欧洲国家的滚动180天规则。立即开始规划您的欧洲之旅！
   default_title: 申根计算器 | 90/180天规则追踪 | 免费
   errors:

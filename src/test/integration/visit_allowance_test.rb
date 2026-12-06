@@ -39,7 +39,7 @@ class VisitAllowanceTest < ActionDispatch::IntegrationTest
     get max_stay_info_visits_path(locale: :en, format: :json), params: params
     assert_equal 30, response.parsed_body['max_days']
     assert_equal 'Days used: 91/90', response.parsed_body.dig('departure_info', 'days_used')
-    assert_equal I18n.t('days.tooltip.overstay', days: 1), response.parsed_body.dig('departure_info', 'overstay')
+    assert_equal 'SCHENGEN OVERSTAY: +1 day', response.parsed_body.dig('departure_info', 'overstay')
     get max_stay_info_visits_path(locale: :en, format: :json), params: params.merge(date: '2027-04-02')
     assert_equal 30, response.parsed_body['max_days']
     assert_equal '2027-05-01', response.parsed_body['exit_date_iso']
@@ -77,13 +77,77 @@ class VisitAllowanceTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test 'a draft entry during a waiting period retains the eligibility warning' do
-    sign_in users(:BigVisits)
+  test 'the post-overstay forecast recovers while the re-entry caution remains' do
+    @person.visits.delete_all
+    @person.visits.create!(country: countries(:Germany), entry_date: '2026-01-01', exit_date: '2026-04-01')
+    caution = 'Overstay in the year before entry. Check with the authorities before re-entering.'
+
+    get max_stay_info_visits_path(locale: :en, format: :json), params: { date: '2026-06-30', country_code: 'DE' }
+    assert_response :success
+    result = response.parsed_body
+    assert_equal false, result['show']
+    assert_nil result.dig('entry_info', 'overstay')
+    assert_equal caution, result.dig('entry_info', 'caution')
+
     get max_stay_info_visits_path(locale: :en, format: :json), params: {
-      date: '2016-02-01', exit_date: '2016-02-02', country_code: 'DE'
+      date: '2026-07-01', exit_date: '2026-09-28', country_code: 'DE'
     }
-    assert_equal false, response.parsed_body['show']
-    assert_equal I18n.t('days.tooltip.wait', days: 148), response.parsed_body.dig('entry_info', 'wait')
+    assert_response :success
+    result = response.parsed_body
+    assert_equal true, result['show']
+    assert_equal 90, result['max_days']
+    assert_equal '2026-09-28', result['exit_date_iso']
+    assert_nil result.dig('departure_info', 'overstay')
+    assert_equal caution, result.dig('entry_info', 'caution')
+
+    get private_days_path(locale: :en, year: 2026)
+    assert_response :success
+    assert_select '.sidebar-section p', text: caution, count: 1
+    %w[2026-01-01 2026-06-30].each do |date|
+      assert_select ".day-cell[data-date='#{date}']" do |cells|
+        refute_includes cells.first['data-bs-title'], caution
+      end
+    end
+    assert_select ".day-cell[data-date='2026-07-01']" do |cells|
+      tooltip = Nokogiri::HTML.fragment(cells.first['data-bs-title']).text
+      assert_includes tooltip, "Under the 90/180 rule: 90 more days, through #{I18n.l(Date.new(2026, 9, 28), format: :long)}"
+      assert_includes tooltip, caution
+    end
+
+    get private_visits_path(locale: :en)
+    assert_response :success
+    assert_select '.trips-table caption', text: 'Past and planned trips'
+    assert_select '.sidebar-section p', text: caution
+  end
+
+  test 'the re-entry caution includes the one-year boundary and expires the next day' do
+    @person.visits.delete_all
+    @person.visits.create!(country: countries(:Germany), entry_date: '2026-01-01', exit_date: '2026-04-01')
+    caution = I18n.t('days.reentry_caution')
+
+    cautions = %w[2027-04-01 2027-04-02].map do |date|
+      get max_stay_info_visits_path(locale: :en, format: :json), params: { date: date, country_code: 'DE' }
+      assert_response :success
+      result = response.parsed_body
+      assert_equal 90, result['max_days']
+      result.dig('entry_info', 'caution')
+    end
+    assert_equal [caution, nil], cautions
+
+    @person.visits.create!(country: countries(:Germany), entry_date: '2027-04-04', exit_date: '2027-04-04')
+    get private_days_path(locale: :en, year: 2027)
+    assert_response :success
+    assert_select ".day-cell[data-date='2027-04-01']" do |cells|
+      assert_includes cells.first['data-bs-title'], caution
+    end
+    assert_select ".day-cell[data-date='2027-04-02']" do |cells|
+      refute_includes cells.first['data-bs-title'], caution
+    end
+    assert_select '.sidebar-section p', text: caution, count: 0
+
+    get private_visits_path(locale: :en)
+    assert_response :success
+    assert_select '.sidebar-section p', text: caution, count: 0
   end
 
   test 'the next visit permits the shared border date but not an overlapping extra day' do
@@ -138,7 +202,7 @@ class VisitAllowanceTest < ActionDispatch::IntegrationTest
       assert_select ".day-cell[data-date='#{date}']" do |cells|
         assert_includes cells.first['data-bs-title'], I18n.t('days.tooltip.no_schengen_limit')
         refute_includes cells.first['data-bs-title'], 'Days used:'
-        refute_includes cells.first['data-bs-title'], 'Can stay:'
+        refute_includes cells.first['data-bs-title'], 'Under the 90/180 rule:'
       end
     end
   end

@@ -72,6 +72,22 @@ class CalculatorTest < ActiveSupport::TestCase
     assert_equal 0, a.schengen_days
   end
 
+  test 'a trip outside Schengen keeps the rolling count without inheriting the overstay' do
+    person = people(:sally_person)
+    person.visits.delete_all
+    inside = person.visits.create!(country: countries(:Germany), entry_date: '2026-01-01', exit_date: '2026-04-01')
+    outside = person.visits.create!(country: countries(:Australia), entry_date: '2026-04-01', exit_date: '2026-04-05')
+
+    calc = Schengen::Calculator.new(person)
+    assert_equal 1, calc.find_visit(inside.id).schengen_overstay_days
+    assert_equal 91, calc.find_visit(outside.id).schengen_days
+    refute calc.find_visit(outside.id).schengen_overstay?
+    assert_equal 0, calc.find_visit(outside.id).schengen_overstay_days
+    csv = CSV.parse(calc.to_csv, headers: true)
+    assert_equal %w[true false], csv['In Schengen Area']
+    assert_equal %w[1 0], csv.map { |row| row['Schengen Days Overstay'] }
+  end
+
   test 'test single entry' do
     person = people(:visa_required_person)
     as = Schengen::Calculator.new(person)
@@ -130,30 +146,14 @@ class CalculatorTest < ActiveSupport::TestCase
     # assert_equal(0, a.visa_overstay_days)
   end
 
-  test 'big visit schgenen_days' do
-    
-    person = people(:big_visits_person)
-    as = Schengen::Calculator.new(person)
+  test 'long trips report the rolling days used rather than the lifetime total' do
+    calc = Schengen::Calculator.new(people(:big_visits_person))
 
-    a = as.find_visit(visits(:bigvisit1).id)
-    assert_equal 367, a.schengen_days
-
-    a = as.find_visit(visits(:bigvisit2).id)
-    assert_equal 732, a.schengen_days
-
-    a = as.find_visit(visits(:bigvisit3).id)
-    assert_equal 1462, a.schengen_days
-
-    a = as.find_visit(visits(:bigvisit4).id)
-    assert_equal 1465, a.schengen_days
-
-    # b = b.next_visit
-    # assert_equal 1467, b.schengen_days
-
-
-    # b = b.next_visit
-    # assert_equal 1458, b.schengen_days
-
+    %i[bigvisit1 bigvisit2 bigvisit3].each do |fixture|
+      assert_equal 180, calc.find_visit(visits(fixture).id).schengen_days
+    end
+    assert_equal 141, calc.find_visit(visits(:bigvisit4).id).schengen_days
+    assert calc.schengen_overstay?
   end
 
   test 'no visa visit' do

@@ -263,10 +263,8 @@ class VisitsController < ApplicationController
       day = calculator.find_by_date(date)
       remaining = calculator.maximum_stay_from(date)
       entry_info = visit_entry_info(date, day, visa_history)
-      if preview && day.overstay?
-        # An attempted entry must not erase the waiting period it interrupts.
-        history_day = Schengen::Days::Calculator.new(current_person, visits: history, visa_history: visa_history).find_by_date(date)
-        entry_info[:wait] = helpers.day_warnings(history_day)[:wait]
+      if calculator.recent_schengen_overstay?(before: date)
+        entry_info[:caution] = t('days.reentry_caution')
       end
       if preview
         departure = calculator.find_by_date(preview.exit_date)
@@ -337,7 +335,7 @@ class VisitsController < ApplicationController
 
     def setup_sidebar_data(calc)
       @days = calc.calculated_days
-      @overstay = calc.schengen_overstay?
+    @next_entry_after_recent_overstay = calc.next_entry_after_recent_overstay?
       calculate_status_summary_for_visits
     end
 
@@ -358,9 +356,7 @@ class VisitsController < ApplicationController
                 else
                   'safe'
                 end,
-        last_calculated_date: today_day.the_date,
-        in_waiting_period: today_day.warning?,
-        outside_schengen: !today_day.schengen?
+        last_calculated_date: today_day.the_date
       }
 
       if current_person.visa_required? && today_day.schengen?

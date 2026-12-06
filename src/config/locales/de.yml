@@ -30,7 +30,7 @@ de:
     'false': Nein
     home: Startseite
     invalid_nationality: Bitte wählen Sie eine gültige Nationalität.
-    keep_plans_description: Erstellen Sie ein kostenloses Konto, damit Ihre Reisen in verschiedenen Browsern und auf verschiedenen Geräten verfügbar bleiben.
+    keep_plans_description: Erstellen Sie ein kostenloses Konto, um Ihre Reisen zu speichern.
     keep_plans_title: Reisepläne behalten
     log_out: Abmelden
     login: Anmelden
@@ -127,7 +127,6 @@ de:
       entries_unit: Einreisen
       overstay: "+%{count} %{unit}"
       per_limit: "/%{limit} %{unit}"
-      wait: "⏱%{count} %{unit}"
   default_description: Berechnen Sie Ihre visafreien Schengen-Tage mit unserem kostenlosen 90/180-Tage-Tracker. Verfolgen Sie die rollende 180-Tage-Regel für 29 europäische Länder. Planen Sie jetzt Ihre Europareise!
   default_title: Schengen Rechner | 90/180-Tage-Regel Tracker | Kostenlos
   errors:

@@ -303,6 +303,7 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
     assert_select '#visitModal[data-nationality-required]', count: 0
     assert_select '.nationality-step-form', count: 0
     assert_select '.guest-registration-card', count: 1
+    assert_select '.guest-registration-card p', text: 'Create a free account to save your trips.'
     assert_select ".guest-registration-card a[href='#{new_user_registration_path(locale: :en)}']", count: 1
 
     get private_days_path(locale: :en)

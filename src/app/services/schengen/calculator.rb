@@ -23,7 +23,7 @@ module Schengen
         header << "Entry Date"
         header << "Exit Date"
         header << "Country"
-        header << "In Shengen Area"
+        header << "In Schengen Area"
         header << "No Days"
         if @person.visa_required?
           header << "Visa Exists"
@@ -88,6 +88,10 @@ module Schengen
     def schengen_overstay?
       return false unless @day_calc
       @day_calc.schengen_overstay?
+    end
+
+    def next_entry_after_recent_overstay?
+      @day_calc&.next_entry_after_recent_overstay? || false
     end
 
     private

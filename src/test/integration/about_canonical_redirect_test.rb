@@ -54,7 +54,9 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
     get '/en/about'
 
     assert_response :success
-    assert_select '.step-description', text: /registration transfers every guest traveler/
+    assert_select '.step-summary', text: 'Save your trips'
+    assert_select '.step-description', text: /Create a free account to save your trips\./
+    assert_select '.step-description', text: /Registration transfers every guest traveler/
     assert_select '.step-description', text: /Logging in to an existing account keeps its data separate/
   end
 

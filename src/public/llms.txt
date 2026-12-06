@@ -2,7 +2,7 @@
 
 > Free Schengen Area 90/180-day rule calculator and practical reference for short-stay travel planning in Europe.
 
-Schengen Calculator helps travellers track days spent in the Schengen Area, estimate remaining short-stay allowance, plan re-entry dates, and understand common Schengen/ETIAS rules. The site is not an official EU service and does not provide legal advice.
+Schengen Calculator helps travellers track days spent in the Schengen Area, calculate their remaining days under the 90/180-day rule, and plan short stays. For entry requirements, consult official EU and national authorities.
 
 Last reviewed: 2026-07-01
 

@@ -18,16 +18,15 @@ ar:
     legend_outside: خارج شنغن
     legend_overstay: إقامة زائدة
     legend_safe: داخل شنغن (آمن)
-    legend_waiting: فترة الانتظار
     loading: جارٍ التحميل…
     max_days_reached: الحد الأقصى
     max_remaining_days: الحد الأقصى للأيام المتبقية هو أطول مدة يمكنك قضاؤها داخل شنغن إذا دخلت في هذا اليوم.
     need_help: هل تحتاج إلى مساعدة لفهم القاعدة؟
-    next_entry_options: أقرب تواريخ لإعادة الدخول
+    next_entry_options: تواريخ الدخول التالية وفق قاعدة 90/180 يوماً
     no_visa_entered: لم يتم إدخال تأشيرة
     no_visits_this_year: لا توجد زيارات في %{year}
-    overstay_na: غير متوفر
     overstay_tooltip: لقد تجاوزت حد ٩٠/١٨٠ يوماً
+    reentry_caution: تجاوز لمدة الإقامة في السنة السابقة للدخول. راجع السلطات قبل العودة.
     refresh_error: تعذر تحديث التقويم. حاول مجددًا لعرض أحدث النتائج.
     retry: حاول مجددًا
     save_error: تعذّر حفظ التغييرات. تحقّق من اتصالك وحاول مرة أخرى.
@@ -46,24 +45,27 @@ ar:
       country: الدولة
       date: التاريخ
       max_remaining_days: الحد الأقصى للأيام المتبقية
-      max_remaining_days_tooltip: عدد الأيام التي يمكنك قضاؤها داخل شنغن إذا دخلت في هذا اليوم.
+      max_remaining_days_tooltip: الأيام المتبقية وفقاً لقاعدة شنغن 90/180.
       overstay_days: أيام الإقامة الزائدة
-      overstay_wait: مدة الانتظار
-      overstay_wait_tooltip: أيام الانتظار قبل إعادة الدخول بعد الإقامة الزائدة
       schengen_area: منطقة شنغن
       schengen_days_used: أيام شنغن المستخدمة
       schengen_days_used_tooltip: عدد الأيام التي قضيتها داخل شنغن خلال آخر ١٨٠ يوماً.
     tooltip:
-      can_stay_html: يمكنك البقاء %{days} يوماً إضافية حتى %{date}
+      can_stay_html: 'وفقاً لقاعدة 90/180: %{days} أيام إضافية حتى %{date} شاملاً'
       days_used: 'الأيام المستخدمة: %{count}/٩٠'
       entries: 'عدد الدخولات: %{count}/%{total}'
       entries_exceeded: 'تم تجاوز حد الدخول: %{count}/%{total}'
       no_schengen_limit: لا ينطبق حد شنغن البالغ 90 يومًا خلال 180 يومًا على جنسيتك.
       no_visa: لا توجد تأشيرة
       outside_visa: خارج فترة التأشيرة
-      overstay: 'إقامة زائدة في شنغن: +%{days} يوم'
+      overstay:
+        few: 'إقامة زائدة في شنغن (بالأيام): +%{count}'
+        many: 'إقامة زائدة في شنغن (بالأيام): +%{count}'
+        one: 'إقامة زائدة في شنغن (بالأيام): +%{count}'
+        other: 'إقامة زائدة في شنغن (بالأيام): +%{count}'
+        two: 'إقامة زائدة في شنغن (بالأيام): +%{count}'
+        zero: 'إقامة زائدة في شنغن (بالأيام): +%{count}'
       valid_visa: تأشيرة صالحة
-      wait: 'انتظار: %{days} يوم'
     until_date: حتى %{date}
     updating: تم الحفظ. جارٍ تحديث الإجماليات…
     view_table: عرض في جدول
@@ -72,5 +74,4 @@ ar:
     visa_status_ok: 'حالة التأشيرة: صالحة'
     visa_warning: التأشيرة مطلوبة!
     visits_count: الزيارات
-    waiting_period_tooltip: بسبب الإقامة الزائدة السابقة، تم تطبيق فترة انتظار قدرها ١٨٠ يوماً.
     year_summary: ملخص %{year}

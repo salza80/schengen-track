@@ -33,7 +33,7 @@
         = link_to t('visits.add_visa'), calculator_visits_path(locale: I18n.locale, open: 'visa', anchor: 'visas'), class: 'visit-visa-action', data: {visit_add_visa: true}
       %div{data: {entry_visa_entries: true}, hidden: true}
       %div.text-danger-emphasis.fw-semibold{data: {entry_overstay: true}, hidden: true}
-      %div.text-warning-emphasis.fw-semibold{data: {entry_wait: true}, hidden: true}
+      %div.text-warning-emphasis.fw-semibold{data: {entry_caution: true}, hidden: true}
       .border-top.mt-2.pt-2{data: {departure_info: true}, hidden: true}
         %strong= t('visits.departure_info')
         %div{data: {departure_days_used: true}}

@@ -18,19 +18,18 @@ hi:
     legend_outside: Schengen के बाहर
     legend_overstay: अधिक ठहराव
     legend_safe: Schengen में (सुरक्षित)
-    legend_waiting: प्रतीक्षा अवधि
     loading: लोड हो रहा है…
     max_days_reached: शिखर
     max_remaining_days: अधिकतम शेष दिन - यदि आप इस दिन पर पुनः प्रवेश करें, तो आप शेंगेन क्षेत्र में रहने के लिए अधिकतम समय रख सकते हैं।
     meta_description: 90/180 दिन के नियम की गणना के लिए विज़ुअल शेंगेन कैलेंडर। यात्राएँ जोड़ें, उपयोग किए गए दिन देखें और अगली यात्रा की योजना बनाएँ।
     need_help: नियम को समझने में मदद चाहिए?
-    next_entry_options: सबसे पहली पुनः प्रवेश तिथियाँ
+    next_entry_options: 90/180 दिन के नियम के तहत प्रवेश की अगली तारीखें
     no_visa_entered: कोई वीज़ा दर्ज नहीं किया गया
     no_visits_this_year: "%{year} में कोई यात्रा नहीं"
-    overstay_na: N/A
     overstay_tooltip: आपने 90/180 दिनों से अधिक रुके हैं
     page_description: यात्राएँ दर्ज करने, अपने रोलिंग 90/180 दिन के भत्ते की गणना करने और भविष्य की यात्रा की योजना बनाने के लिए इस इंटरैक्टिव शेंगेन कैलेंडर का उपयोग करें।
     page_title: शेंगेन 90/180 दिन कैलकुलेटर
+    reentry_caution: प्रवेश से पहले के एक साल में आप अनुमत अवधि से ज़्यादा रुके हैं। दोबारा प्रवेश से पहले अधिकारियों से जानकारी लें।
     refresh_error: कैलेंडर अपडेट नहीं हो सका। नए परिणाम देखने के लिए फिर से कोशिश करें।
     retry: फिर से कोशिश करें
     save_error: बदलाव सहेजे नहीं जा सके। अपना कनेक्शन जाँचें और फिर से कोशिश करें।
@@ -49,24 +48,23 @@ hi:
       country: देश
       date: तारीख
       max_remaining_days: अधिकतम शेष दिन
-      max_remaining_days_tooltip: यदि आप इस दिन पर प्रवेश करें, तो आप शेंगेन क्षेत्र में रहने के लिए कितने दिन रह सकते हैं।
+      max_remaining_days_tooltip: शेंगेन के 90/180 नियम के अनुसार शेष दिन।
       overstay_days: अधिक रहने के दिन
-      overstay_wait: पुनः प्रवेश प्रतीक्षा
-      overstay_wait_tooltip: अधिक रहने के बाद पुनः प्रवेश की प्रतीक्षा (दिन)
       schengen_area: शेंगेन क्षेत्र
       schengen_days_used: उपयोग किए गए Schengen दिन
       schengen_days_used_tooltip: पिछले 180 दिनों में शेंगेन क्षेत्र में दिनों की संख्या।
     tooltip:
-      can_stay_html: आप %{date} तक %{days} दिन और रह सकते हैं
+      can_stay_html: '90/180 नियम के अनुसार: %{date} समेत %{days} दिन और'
       days_used: 'उपयोग किए गए दिन: %{count}/90'
       entries: 'प्रवेश: %{count}/%{total}'
       entries_exceeded: 'प्रवेश सीमा पार: %{count}/%{total}'
       no_schengen_limit: आपकी राष्ट्रीयता पर शेंगेन की 180 दिनों में 90 दिनों की सीमा लागू नहीं होती।
       no_visa: कोई वीज़ा नहीं
       outside_visa: वीज़ा अवधि के बाहर
-      overstay: 'शेंगेन ओवरस्टे: +%{days} दिन'
+      overstay:
+        one: 'शेंगेन ओवरस्टे: +%{count} दिन'
+        other: 'शेंगेन ओवरस्टे: +%{count} दिन'
       valid_visa: मान्य वीज़ा
-      wait: 'प्रतीक्षा: %{days} दिन'
     until_date: "%{date} तक"
     updating: सहेजा गया। कुल गणना अपडेट हो रही है…
     view_table: तालिका में देखें
@@ -75,5 +73,4 @@ hi:
     visa_status_ok: 'वीज़ा स्थिति: ठीक है'
     visa_warning: वीजा आवश्यक!
     visits_count: यात्राएं
-    waiting_period_tooltip: चूंकि आपने पहले अधिक समय तक रुके थे, इसलिए 180 दिन की प्रतीक्षा अवधि लागू है।
     year_summary: "%{year} सारांश"

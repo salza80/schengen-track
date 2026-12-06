@@ -18,16 +18,15 @@ en:
     legend_outside: Outside Schengen
     legend_overstay: Overstay
     legend_safe: In Schengen (Safe)
-    legend_waiting: Waiting Period
     loading: Loading…
     max_days_reached: Peak
     max_remaining_days: Max remaining days - Is the maximum amount of time you can stay in the Schengen area if you re-enter on this day.
     need_help: Need help understanding the rule?
-    next_entry_options: Earliest Re-entry Dates
+    next_entry_options: Next entry dates under the 90/180 rule
     no_visa_entered: No visa entered
     no_visits_this_year: No visits in %{year}
-    overstay_na: N/A
     overstay_tooltip: You have overstayed the 90/180 days
+    reentry_caution: Overstay in the year before entry. Check with the authorities before re-entering.
     refresh_error: The calendar could not be refreshed. Try again to show the latest results.
     retry: Try again
     save_error: The changes could not be saved. Check your connection and try again.
@@ -46,24 +45,23 @@ en:
       country: Country
       date: Date
       max_remaining_days: Max Remaining Days
-      max_remaining_days_tooltip: The number of days you can stay in the Schengen Area if you entered on this day.
+      max_remaining_days_tooltip: Remaining days under the Schengen 90/180 rule.
       overstay_days: Overstay Days
-      overstay_wait: Re-entry Wait
-      overstay_wait_tooltip: Overstay Re-Enter Wait (days)
       schengen_area: Schengen Area
       schengen_days_used: Schengen Days Used
       schengen_days_used_tooltip: The number of days inside the Schengen Area in the previous 180 days.
     tooltip:
-      can_stay_html: 'Can stay: %{days} more days until %{date}'
+      can_stay_html: 'Under the 90/180 rule: %{days} more days, through %{date}'
       days_used: 'Days used: %{count}/90'
       entries: 'Entries: %{count}/%{total}'
       entries_exceeded: 'Entry limit exceeded: %{count}/%{total}'
       no_schengen_limit: The Schengen 90/180-day limit does not apply to your nationality.
       no_visa: NO VISA
       outside_visa: Outside visa period
-      overstay: 'SCHENGEN OVERSTAY: +%{days} days'
+      overstay:
+        one: 'SCHENGEN OVERSTAY: +%{count} day'
+        other: 'SCHENGEN OVERSTAY: +%{count} days'
       valid_visa: Valid visa
-      wait: 'Wait: %{days} days'
     until_date: until %{date}
     updating: Saved. Updating totals…
     view_table: View in Table
@@ -72,5 +70,4 @@ en:
     visa_status_ok: 'Visa Status: OK'
     visa_warning: Visa Required!
     visits_count: Visits
-    waiting_period_tooltip: Since you previously overstayed, a 180 day waiting period is in place.
     year_summary: "%{year} Summary"

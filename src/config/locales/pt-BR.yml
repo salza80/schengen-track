@@ -29,7 +29,7 @@ pt-BR:
     'false': Não
     home: Início
     invalid_nationality: Selecione uma nacionalidade válida.
-    keep_plans_description: Crie uma conta gratuita para manter suas viagens disponíveis em diferentes navegadores e dispositivos.
+    keep_plans_description: Crie uma conta gratuita para salvar suas viagens.
     keep_plans_title: Mantenha seus planos de viagem
     log_out: Sair
     login: Entrar
@@ -126,7 +126,6 @@ pt-BR:
       entries_unit: entradas
       overstay: "+%{count} %{unit}"
       per_limit: "/%{limit} %{unit}"
-      wait: "⏱%{count} %{unit}"
     meta_description: Calendário Schengen visual para calcular a regra dos 90/180 dias. Adicione viagens, consulte os dias utilizados e planeje sua próxima entrada.
     page_description: Use este calendário Schengen interativo para registrar viagens, calcular seu limite móvel de 90/180 dias e planejar viagens futuras.
     page_title: Calendário Schengen

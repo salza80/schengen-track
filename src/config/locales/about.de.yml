@@ -13,10 +13,10 @@ de:
       blog_link_intro: 'Für etwas Inspiration zur Verwendung des Rechners für eine ausgedehnte Reise in Europa:'
       button_text: Öffnen Sie den Schengen-Kalender
       calculation_description:
-        paragraph: Alle Reisenden verwenden die Standard-Schengen-Berechnung, um ihre erlaubte Aufenthaltsdauer zu bestimmen. Diese ist definiert als "90 Tage in jedem 180-Tage-Zeitraum". Der Schengen-Rechner berücksichtigt dies, sodass Sie damit experimentieren können, um Ein- und Ausreisedaten zu optimieren und Ihren Aufenthalt zu maximieren.
-      calculator_description: Der Schengen-Rechner berechnet die Aufenthaltsdauer, die Sie mit einem kurzfristigen Schengen-Visum im Schengen-Raum reisen dürfen. Sie können ihn nutzen, um alle Ihre Besuche im Schengen-Raum zu verfolgen oder vorherzusagen, damit Sie wissen, wie viele Tage Ihnen bleiben, bevor Sie abreisen müssen.
+        paragraph: Wenn die 90/180-Tage-Regel für Sie gilt, zählt der Rechner Ihre Aufenthaltstage in jedem rollierenden Zeitraum von 180 Tagen. Vergleichen Sie verschiedene Ein- und Ausreisedaten.
+      calculator_description: Erfassen Sie vergangene und geplante Reisen im Schengen-Raum.
       calendar_highlight: Behalten Sie mit dem interaktiven Schengen-Kalender alle Reisen auf einen Blick im Griff.
-      calendar_secondary_cta: Farbcodierte Tageskarten zeigen verbrauchte, sichere und wartende Tage und bieten schnelle Links, um Besuche hinzuzufügen oder anzupassen.
+      calendar_secondary_cta: Farbige Tageskarten zeigen Reisen und Überschreitungen an. Über die Links können Sie Besuche hinzufügen oder ändern.
       contents_title: Inhalt
       countries_in_schengen: 'Die Länder im Schengen-Raum sind: Österreich, Belgien, Bulgarien, Kroatien, Tschechische Republik, Dänemark, Estland, Finnland, Frankreich, Deutschland, Griechenland, Ungarn, Island, Italien, Lettland, Liechtenstein, Litauen, Luxemburg, Malta, Niederlande, Norwegen, Polen, Portugal, Rumänien, Slowakei, Slowenien, Spanien, Schweden, Schweiz.'
       definitions:
@@ -43,7 +43,7 @@ de:
           no_entries: 'Keine Einträge:'
           no_entries_description: Anzahl der Male, die Sie in den Schengen-Raum eingereist / wieder eingereist sind. (Die Bewegung von einem Schengen-Land in ein anderes wird nicht als Wiedereintritt betrachtet. Wenn jedoch mehr als ein Tag zwischen dem Verlassen eines Schengen-Landes und dem Eintritt in das nächste liegt, geht der Rechner davon aus, dass Sie den Schengen-Raum verlassen haben, und zählt dies als Wiedereintritt.
           overstay: 'Überschreitung:'
-          overstay_description: Wenn Sie die Aufenthaltsdauer Ihres Schengen-Visums überschreiten, wird der Rechner eine vollständige Wartezeit von 180 Tagen verhängen, bevor Sie wieder einreisen können. Es wird dringend empfohlen, während dieser Zeit nicht in den Schengen-Raum einzureisen.
+          overstay_description: Aufenthaltstage im Schengen-Raum, die das Limit der 90/180-Tage-Regel überschreiten.
           schengen_area: 'Schengen-Raum:'
           schengen_area_description: Ja = Befindet sich im Schengen-Raum; Nein = Befindet sich nicht im Schengen-Raum
           title: Besuche / Reisebericht
@@ -78,19 +78,19 @@ de:
           answer: Die 90/180-Tage-Regel bedeutet, dass Sie sich bis zu 90 Tage innerhalb eines beliebigen 180-Tage-Zeitraums ohne Visum im Schengen-Raum aufhalten können (wenn Sie aus einem visumbefreiten Land kommen). Der 180-Tage-Zeitraum ist ein rollierendes Fenster, das von Ihrem aktuellen Datum zurückblickt.
           question: Was ist die Schengen 90/180-Tage-Regel?
         q10:
-          answer: Ja, der Schengen-Rechner ist völlig kostenlos nutzbar. Sie können Ihre Aufenthalte berechnen, unbegrenzte Reiseaufzeichnungen hinzufügen und sich sogar für ein kostenloses Konto registrieren, um Ihre Daten geräteübergreifend zu speichern. Keine Kreditkarte erforderlich, keine versteckten Gebühren.
+          answer: Ja, der Schengen-Rechner ist völlig kostenlos nutzbar. Sie können Ihre Aufenthalte berechnen, unbegrenzte Reiseaufzeichnungen hinzufügen und sich sogar für ein kostenloses Konto registrieren, um Ihre Reisen zu speichern. Keine Kreditkarte erforderlich, keine versteckten Gebühren.
           question: Ist der Schengen-Rechner kostenlos?
         q2:
-          answer: Der 180-Tage-Zeitraum wird rückwärts von Ihrem aktuellen oder geplanten Ausreisedatum berechnet. Für jeden Tag, den Sie bleiben möchten, prüft der Rechner, wie viele Tage Sie bereits im Schengen-Raum während der vorherigen 180 Tage verbracht haben. Sie dürfen insgesamt nicht mehr als 90 Tage innerhalb dieses rollierenden Zeitraums überschreiten.
+          answer: Zählen Sie für jeden Aufenthaltstag im Schengen-Raum diesen Tag und die 179 Tage davor. Sowohl der Einreise- als auch der Ausreisetag zählen. In keinem dieser Zeiträume dürfen Sie sich länger als 90 Tage dort aufhalten.
           question: Wie wird der 180-Tage-Zeitraum berechnet?
         q3:
-          answer: Nein, die 90/180-Regel ist eine rollierende Berechnung. Aus- und Wiedereinreise setzt Ihre 90-Tage-Zulassung nicht zurück. Sie müssen warten, bis Tage aus Ihren vorherigen Besuchen außerhalb des 180-Tage-Fensters fallen. Der Schengen-Rechner hilft Ihnen, genau zu verfolgen, wann Sie zurückkehren können.
+          answer: Jeder Aufenthaltstag im Schengen-Raum fällt nach 180 Tagen aus der rollierenden Berechnung. Geben Sie Ihre Reisedaten ein, um die verfügbaren Tage für Ihren geplanten Aufenthalt zu berechnen.
           question: Kann ich meine 90 Tage zurücksetzen, indem ich den Schengen-Raum verlasse?
         q4:
           answer: Nein, britische Staatsbürger benötigen kein Visum für Kurzaufenthalte (bis zu 90 Tage in einem beliebigen 180-Tage-Zeitraum) im Schengen-Raum. Sobald die ETIAS-Pflicht gilt, benötigen britische Staatsangehörige für Reisen, die unter die Regelung fallen, eine ETIAS-Reisegenehmigung. Die Regeln für die Einführung finden Sie auf der offiziellen ETIAS-Website.
           question: Benötigen britische Staatsbürger nach dem Brexit ein Visum für den Schengen-Raum?
         q5:
-          answer: Eine Überschreitung kann schwerwiegende Folgen haben, einschließlich Geldstrafen, Abschiebung, Einreiseverboten (typischerweise 1-5 Jahre) und Schwierigkeiten beim Erhalt zukünftiger Visa oder Reisegenehmigungen. Stellen Sie immer sicher, dass Sie die 90/180-Tage-Regel einhalten und ausreisen, bevor Sie Ihren erlaubten Aufenthalt überschreiten.
+          answer: Der Rechner markiert Tage, an denen die 90/180-Tage-Grenze überschritten wird. Eine Überschreitung kann nach nationalen Vorschriften Folgen haben. Erkundigen Sie sich in diesem Fall vor der nächsten Reise bei den zuständigen Behörden.
           question: Was passiert, wenn ich meine 90 Tage im Schengen-Raum überschreite?
         q6:
           answer: Stand Mai 2026 umfasst der Schengen-Raum 29 Länder, darunter Österreich, Belgien, Bulgarien, Kroatien, Tschechien, Dänemark, Estland, Finnland, Frankreich, Deutschland, Griechenland, Ungarn, Island, Italien, Lettland, Liechtenstein, Litauen, Luxemburg, Malta, Niederlande, Norwegen, Polen, Portugal, Rumänien, Slowakei, Slowenien, Spanien, Schweden und die Schweiz. Bulgarien und Rumänien sind am 1. Januar 2025 vollständig beigetreten.
@@ -102,7 +102,7 @@ de:
           answer: ETIAS (Europäisches Reiseinformations- und -genehmigungssystem) ist eine Reisegenehmigung für visumfreie Reisende in europäische Länder, die sie verlangen. Der Start ist für das 2. Quartal 2027 geplant. Anträge sind noch nicht möglich. Die Einführung erfolgt schrittweise. Bürger aus Ländern wie den USA, Großbritannien, Kanada, Australien und anderen, die derzeit kein Visum benötigen, werden eine ETIAS-Genehmigung benötigen. Es ist ähnlich wie das US-ESTA und wird 20 EUR kosten, mit einigen Ausnahmen. Es ist bis zu 3 Jahre gültig oder bis der Reisepass abläuft, je nachdem, was zuerst eintritt.
           question: Was ist ETIAS und wer benötigt es?
         q9:
-          answer: Ja! Der Rechner unterstützt sowohl visumbefreite Reisende als auch solche mit kurzfristigen Schengen-Visa. Geben Sie einfach Ihre Visum-Details (Startdatum, Enddatum, Anzahl der Einreisen) und Ihren Reiseverlauf ein. Der Rechner verfolgt sowohl Ihr 90/180-Tage-Limit als auch Ihre visum-spezifischen Beschränkungen.
+          answer: Ja. Geben Sie die Gültigkeitsdaten Ihres Visums, die Anzahl der erlaubten Einreisen und Ihre bisherigen Reisen ein. Der Rechner prüft diese Daten und Einreisen und wendet die rollierende 90/180-Tage-Regel an. Die auf Ihrem Visumetikett angegebene Aufenthaltsdauer prüft er jedoch nicht. Wenn Ihr Visum weniger Tage erlaubt, gilt diese kürzere Frist.
           question: Kann ich den Schengen-Rechner verwenden, wenn ich ein Schengen-Visum habe?
         title: Häufig gestellte Fragen
       faq_link: Häufig gestellte Fragen
@@ -127,13 +127,13 @@ de:
           summary: Reisen hinzufügen
           title: 'Schritt 3:'
         step_4:
-          description: Überprüfen Sie die Informationen zur Gültigkeit der Reise und zur verbleibenden Zeit, die Sie im Schengen-Raum verbringen können. Verwenden Sie den Rechner, um verschiedene Szenarien zu testen, indem Sie Ihren beabsichtigten Reisebericht ändern.
+          description: Prüfen Sie die verbleibenden Tage nach der 90/180-Tage-Regel. Ändern Sie Ihre geplanten Reisedaten, um Optionen zu vergleichen.
           summary: Verbleibende Tage prüfen
           title: 'Schritt 4:'
         step_5:
-          description: Ihre erste gültige Reise erstellt automatisch ein temporäres Gastprofil, sodass Sie den Rechner ohne Registrierung verwenden können. Erstellen Sie ein kostenloses Konto, um Ihre Pläne browser- und geräteübergreifend zu behalten; bei der Registrierung werden alle Gastreisenden mit ihren Reisen und Visa in das neue Konto übernommen. Wenn Sie sich bei einem bestehenden Konto anmelden, bleiben dessen Daten von Ihren Gastdaten getrennt.
+          description: Ihre erste gültige Reise erstellt automatisch ein temporäres Gastprofil, sodass Sie den Rechner ohne Registrierung verwenden können. Erstellen Sie ein kostenloses Konto, um Ihre Reisen zu speichern. Bei der Registrierung werden alle Gastreisenden mit ihren Reisen und Visa in das neue Konto übernommen. Wenn Sie sich bei einem bestehenden Konto anmelden, bleiben dessen Daten von Ihren Gastdaten getrennt.
           optional: "(optional)"
-          summary: Reisen geräteübergreifend behalten
+          summary: Reisen speichern
           title: 'Schritt 5:'
         title: So verwenden Sie den Schengen-Rechner
       how_to_use_link: Wie man den Schengen-Rechner verwendet

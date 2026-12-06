@@ -28,7 +28,7 @@ tr:
     exits: Çıkışlar
     exits_tooltip: Seyahat dönemi için Vize girilmiş mi?
     export_to_csv: CSV'ye Aktar
-    list_caption: Son 180 gün içinde ziyaret edilen veya ziyaret edilen ve gelecekte ziyaret etmeyi planladığınız ülkelerin listesi.
+    list_caption: Geçmiş ve planlanan seyahatler
     max_stay_days_until: "%{date} tarihine kadar %{days} gün"
     max_stay_label: 'Maksimum kalış süresi:'
     max_stay_next_visit_constraint: "(%{date} tarihindeki sonraki giriş ile sınırlı)"

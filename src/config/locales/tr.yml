@@ -34,7 +34,7 @@ tr:
     'false': Hayır
     home: Ana Sayfa
     invalid_nationality: Lütfen geçerli bir milliyet seçin.
-    keep_plans_description: Seyahatlerinizi farklı tarayıcı ve cihazlarda kullanılabilir tutmak için ücretsiz bir hesap oluşturun.
+    keep_plans_description: Seyahatlerinizi kaydetmek için ücretsiz bir hesap oluşturun.
     keep_plans_title: Seyahat planlarınızı koruyun
     log_out: Çıkış yap
     login: Giriş yap
@@ -131,7 +131,6 @@ tr:
       entries_unit: giriş
       overstay: "+%{count} %{unit}"
       per_limit: "/%{limit} %{unit}"
-      wait: "⏱%{count} %{unit}"
   default_description: Ücretsiz 90/180 gün takipçimizle Schengen vizesiz günlerinizi hesaplayın. 29 Avrupa ülkesi için kayan 180 gün kuralını takip edin. Avrupa gezinizi bugün planlayın!
   default_title: Schengen Hesaplayıcı | 90/180 Gün Kuralı | Ücretsiz
   errors:

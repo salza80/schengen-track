@@ -178,13 +178,23 @@
             "type": "string",
             "enum": ["safe", "warning", "overstay"]
           },
+          "reference_date": {
+            "type": ["string", "null"],
+            "format": "date",
+            "description": "Departure date of the last recorded trip, used for days_used and days_remaining."
+          },
           "days_used": { "type": "integer" },
           "days_remaining": { "type": "integer" },
           "overstay": { "type": "boolean" },
           "overstay_days": { "type": "integer" },
-          "next_allowed_entry_date": {
+          "next_entry_date": {
             "type": ["string", "null"],
-            "format": "date"
+            "format": "date",
+            "description": "First entry option with an available day under the rolling 90/180-day rule after the last recorded Schengen stay. Check visa and other entry requirements separately."
+          },
+          "reentry_caution": {
+            "type": ["string", "null"],
+            "description": "Warning to show alongside the next entry date when the recorded trips include an overstay in the preceding year."
           },
           "summary": { "type": "string" },
           "user_message": {

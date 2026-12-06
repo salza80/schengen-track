@@ -28,7 +28,7 @@ de:
     exits: Ausgänge
     exits_tooltip: Gibt an, ob ein Visum für den Reisezeitraum eingegeben wurde.
     export_to_csv: Exportieren als CSV
-    list_caption: Liste der besuchten Länder oder Länder, die Sie in den letzten 180 Tagen besucht haben und in Zukunft besuchen möchten.
+    list_caption: Vergangene und geplante Reisen
     max_stay_days_until: "%{days} Tage bis %{date}"
     max_stay_label: 'Maximaler Aufenthalt:'
     max_stay_next_visit_constraint: "(begrenzt durch nächste Einreise am %{date})"

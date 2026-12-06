@@ -13,10 +13,10 @@ fr:
       blog_link_intro: 'Pour quelques inspirations sur l''utilisation de la calculatrice pour un voyage prolongé en Europe :'
       button_text: Ouvrir le calendrier Schengen
       calculation_description:
-        paragraph: Tous les voyageurs utilisent le calcul standard Schengen pour déterminer la durée de séjour autorisée. Cela se définit comme « 90 jours sur toute période de 180 jours ». La calculatrice Schengen en tient compte, vous pouvez donc l'utiliser pour expérimenter avec les dates d'entrée et de sortie et maximiser votre séjour.
-      calculator_description: La calculatrice Schengen calcule la durée de séjour autorisée pour voyager dans l'espace Schengen avec un visa de court séjour. Vous pouvez l'utiliser pour suivre ou prévoir toutes vos visites dans l'espace Schengen, afin de savoir combien de jours il vous reste avant de devoir partir.
+        paragraph: Si la règle des 90 jours sur 180 s’applique à votre situation, le calculateur compte vos jours de séjour dans l’espace Schengen sur chaque période glissante de 180 jours. Comparez différentes dates d’entrée et de sortie pour voir les jours disponibles.
+      calculator_description: Suivez vos voyages passés et prévus dans l’espace Schengen.
       calendar_highlight: Visualisez tout d'un coup d'œil avec le calendrier Schengen interactif.
-      calendar_secondary_cta: Les cartes journalières codées par couleur affichent les jours utilisés, sûrs et en attente, et vous donnent des raccourcis pour ajouter ou ajuster des visites.
+      calendar_secondary_cta: Les cartes colorées indiquent les jours de voyage et de dépassement, avec des liens pour ajouter ou modifier des séjours.
       contents_title: Contenu
       countries_in_schengen: 'Les pays de l''espace Schengen comprennent : l''Autriche, la Belgique, la Bulgarie, la Croatie, la République tchèque, le Danemark, l''Estonie, la Finlande, la France, l''Allemagne, la Grèce, la Hongrie, l''Islande, l''Italie, la Lettonie, le Liechtenstein, la Lituanie, le Luxembourg, Malte, les Pays-Bas, la Norvège, la Pologne, le Portugal, la Roumanie, la Slovaquie, la Slovénie, l''Espagne, la Suède, la Suisse.'
       definitions:
@@ -43,7 +43,7 @@ fr:
           no_entries: 'Nombre d''entrées :'
           no_entries_description: Nombre de fois où vous êtes entré(e) / réentré(e) dans l'espace Schengen. (se déplacer d'un pays Schengen à un autre n'est pas considéré comme une réentrée, cependant, s'il y a plus d'un jour entre la sortie d'un pays Schengen et l'entrée dans le suivant, la calculatrice supposera que vous avez quitté l'espace Schengen et le comptera comme une réentrée.
           overstay: 'Dépassement de séjour :'
-          overstay_description: Si vous dépassez la durée autorisée de votre visa Schengen, la calculatrice imposera une période d'attente complète de 180 jours avant que vous ne puissiez rentrer à nouveau. Il est fortement déconseillé de réentrer dans l'espace Schengen pendant cette période.
+          overstay_description: Jours passés dans l’espace Schengen au-delà de la limite de 90 jours sur 180.
           schengen_area: 'Espace Schengen :'
           schengen_area_description: Oui = Est dans l'espace Schengen ; Non = N'est pas dans l'espace Schengen
           title: Visites / Registre de voyage
@@ -78,19 +78,19 @@ fr:
           answer: La règle des 90/180 jours signifie que vous pouvez séjourner dans l'espace Schengen jusqu'à 90 jours sur toute période de 180 jours sans visa (si vous êtes originaire d'un pays exempté de visa). La période de 180 jours est une fenêtre glissante qui recule à partir de votre date actuelle.
           question: Qu'est-ce que la règle des 90/180 jours de Schengen ?
         q10:
-          answer: Oui, la calculatrice Schengen est entièrement gratuite. Vous pouvez calculer vos séjours, ajouter un nombre illimité d'enregistrements de voyage et même vous inscrire pour un compte gratuit afin de sauvegarder vos données sur tous les appareils. Aucune carte de crédit requise, aucun frais caché.
+          answer: Oui, la calculatrice Schengen est entièrement gratuite. Vous pouvez calculer vos séjours, ajouter un nombre illimité d'enregistrements de voyage et même vous inscrire pour un compte gratuit afin de enregistrer vos voyages. Aucune carte de crédit requise, aucun frais caché.
           question: La calculatrice Schengen est-elle gratuite ?
         q2:
-          answer: La période de 180 jours est calculée rétroactivement à partir de votre date de sortie actuelle ou prévue. Pour chaque jour où vous souhaitez rester, la calculatrice vérifie combien de jours vous avez déjà passés dans l'espace Schengen au cours des 180 jours précédents. Vous ne pouvez pas dépasser 90 jours au total dans cette période glissante.
+          answer: Pour chaque jour passé dans l’espace Schengen, comptez ce jour et les 179 jours précédents. Les jours d’entrée et de sortie comptent tous les deux. Vous ne pouvez pas dépasser 90 jours de séjour sur chacune de ces périodes.
           question: Comment la période de 180 jours est-elle calculée ?
         q3:
-          answer: Non, la règle des 90/180 est un calcul glissant. Sortir et revenir ne réinitialise pas votre allocation de 90 jours. Vous devez attendre que les jours de vos visites précédentes sortent de la fenêtre de 180 jours. La calculatrice Schengen vous aide à suivre exactement quand vous pouvez revenir.
+          answer: Chaque jour passé dans l’espace Schengen sort du décompte glissant au bout de 180 jours. Saisissez vos dates de voyage pour connaître le nombre de jours disponibles pour votre séjour prévu.
           question: Puis-je réinitialiser mes 90 jours en quittant l'espace Schengen ?
         q4:
           answer: Non, les citoyens britanniques n'ont pas besoin de visa pour les séjours de courte durée (jusqu'à 90 jours sur toute période de 180 jours) dans l'espace Schengen. Une fois l’obligation en vigueur, les ressortissants britanniques devront obtenir une autorisation ETIAS pour les voyages concernés. Consultez le site officiel de l’ETIAS pour connaître les règles de mise en place.
           question: Les citoyens britanniques ont-ils besoin d'un visa pour visiter l'espace Schengen après le Brexit ?
         q5:
-          answer: Le dépassement de séjour peut entraîner de graves conséquences, notamment des amendes, l'expulsion, des interdictions d'entrée (généralement de 1 à 5 ans) et des difficultés à obtenir des visas ou des autorisations de voyage futurs. Assurez-vous toujours de respecter la règle des 90/180 jours et de partir avant de dépasser votre séjour autorisé.
+          answer: Le calculateur signale les jours qui dépassent la limite de 90 jours sur 180. Un dépassement peut avoir des conséquences selon les règles nationales. Si vous avez dépassé la limite, renseignez-vous auprès des autorités compétentes avant de voyager de nouveau.
           question: Que se passe-t-il si je dépasse mes 90 jours dans l'espace Schengen ?
         q6:
           answer: En mai 2026, l'espace Schengen compte 29 pays, dont l'Autriche, la Belgique, la Bulgarie, la Croatie, la République tchèque, le Danemark, l'Estonie, la Finlande, la France, l'Allemagne, la Grèce, la Hongrie, l'Islande, l'Italie, la Lettonie, le Liechtenstein, la Lituanie, le Luxembourg, Malte, les Pays-Bas, la Norvège, la Pologne, le Portugal, la Roumanie, la Slovaquie, la Slovénie, l'Espagne, la Suède et la Suisse. La Bulgarie et la Roumanie ont pleinement rejoint l'espace Schengen le 1er janvier 2025.
@@ -102,7 +102,7 @@ fr:
           answer: L’ETIAS (système européen d’information et d’autorisation concernant les voyages) est une autorisation destinée aux voyageurs exemptés de visa qui se rendent dans les pays européens qui l’exigent. Son lancement est prévu au deuxième trimestre 2027, mais les demandes ne sont pas encore ouvertes. La mise en place sera progressive. Les citoyens de pays comme les États-Unis, le Royaume-Uni, le Canada, l'Australie et d'autres qui n'ont actuellement pas besoin de visa auront besoin d'une approbation ETIAS. C'est similaire à l'ESTA américain et coûtera 20 EUR, avec certaines exemptions. Il sera valable jusqu'à 3 ans ou jusqu'à l'expiration du passeport, selon la première éventualité.
           question: Qu'est-ce que l'ETIAS et qui en a besoin ?
         q9:
-          answer: Oui ! La calculatrice prend en charge à la fois les voyageurs exemptés de visa et ceux qui ont des visas Schengen de court séjour. Entrez simplement les détails de votre visa (date de début, date de fin, nombre d'entrées) et votre enregistrement de voyage. La calculatrice suivra à la fois votre limite de 90/180 jours et vos restrictions de visa spécifiques.
+          answer: Oui. Saisissez les dates de validité de votre visa, le nombre d’entrées autorisées et votre historique de voyages. La calculatrice vérifie ces dates et ces entrées et applique la règle des 90 jours sur une période glissante de 180 jours. Elle ne vérifie pas la durée de séjour inscrite sur la vignette de votre visa. Si votre visa autorise moins de jours, respectez cette limite plus courte.
           question: Puis-je utiliser la calculatrice Schengen si j'ai un visa Schengen ?
         title: Questions fréquemment posées
       faq_link: Questions fréquemment posées
@@ -127,13 +127,13 @@ fr:
           summary: Ajoutez vos voyages
           title: 'Étape 3 :'
         step_4:
-          description: Consultez les informations sur la validité du voyage et le temps restant que vous pouvez passer dans l'espace Schengen. Utilisez la calculatrice pour réaliser des scénarios hypothétiques en modifiant votre enregistrement de voyage prévu.
+          description: Vérifiez les jours disponibles selon la règle des 90 jours sur 180. Modifiez les dates de vos voyages prévus pour comparer vos options.
           summary: Vérifiez vos jours restants
           title: 'Étape 4 :'
         step_5:
-          description: Votre premier voyage valide crée automatiquement un profil invité temporaire ; vous pouvez donc utiliser la calculatrice sans vous inscrire. Créez un compte gratuit pour conserver vos projets sur plusieurs navigateurs et appareils ; l’inscription transfère tous les voyageurs invités, ainsi que leurs voyages et visas, vers le nouveau compte. La connexion à un compte existant conserve ses données séparées de vos données invitées.
+          description: Votre premier voyage valide crée automatiquement un profil invité temporaire ; vous pouvez donc utiliser la calculatrice sans vous inscrire. Créez un compte gratuit pour enregistrer vos voyages. L’inscription transfère tous les voyageurs invités, ainsi que leurs voyages et visas, vers le nouveau compte. La connexion à un compte existant conserve ses données séparées de vos données invitées.
           optional: "(facultatif)"
-          summary: Conservez vos voyages sur tous vos appareils
+          summary: Enregistrez vos voyages
           title: 'Étape 5 :'
         title: Comment utiliser la calculatrice Schengen
       how_to_use_link: Comment utiliser la calculatrice Schengen

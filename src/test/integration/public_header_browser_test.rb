@@ -341,10 +341,10 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
                  find('.step-description', match: :first).style(*panel_styles)
     assert_match(/\Argb(?:a)?\(52, 152, 219(?:, 1)?\)\z/,
                  find('.step-number', match: :first).style('color')['color'])
-    assert_equal find('.step-summary', text: 'Keep your trips across devices').style('color'),
+    assert_equal find('.step-summary', text: 'Save your trips').style('color'),
                  find('.step-optional').style('color')
     assert_selector '.step-summary', text: 'Choose your nationality'
-    assert_selector '.step-summary', text: 'Keep your trips across devices'
+    assert_selector '.step-summary', text: 'Save your trips'
     assert_equal find('.faq-question', match: :first).style('color', 'font-weight'),
                  find('.step-summary', match: :first).style('color', 'font-weight')
 

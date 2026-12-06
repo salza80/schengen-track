@@ -18,19 +18,18 @@ es:
     legend_outside: Fuera de Schengen
     legend_overstay: Exceso de estadía
     legend_safe: En Schengen (Seguro)
-    legend_waiting: Período de espera
     loading: Cargando…
     max_days_reached: Máximo
     max_remaining_days: Días máximos restantes - Es el tiempo máximo que puedes permanecer en el área Schengen si vuelves a entrar en este día.
     meta_description: Calendario Schengen visual para calcular la regla de 90/180 días. Añada viajes, consulte los días utilizados y planifique su próxima entrada.
     need_help: "¿Necesita ayuda para entender la regla?"
-    next_entry_options: Fechas de reingreso más tempranas
+    next_entry_options: Próximas fechas de entrada según la regla 90/180
     no_visa_entered: No se ha ingresado visa
     no_visits_this_year: Sin visitas en %{year}
-    overstay_na: N/A
     overstay_tooltip: Ha excedido los 90/180 días
     page_description: Use este calendario Schengen interactivo para registrar viajes, calcular su límite móvil de 90/180 días y planificar futuros desplazamientos.
     page_title: Calculadora de Días 90/180 Schengen
+    reentry_caution: Superó el límite de estancia en el año anterior a la entrada. Consulte a las autoridades antes de volver a entrar.
     refresh_error: No se pudo actualizar el calendario. Inténtalo de nuevo para ver los últimos resultados.
     retry: Intentar de nuevo
     save_error: No se pudieron guardar los cambios. Comprueba tu conexión e inténtalo de nuevo.
@@ -49,24 +48,23 @@ es:
       country: País
       date: Fecha
       max_remaining_days: Días restantes máximos
-      max_remaining_days_tooltip: El número de días que puedes permanecer en el Área Schengen si entraste en este día.
+      max_remaining_days_tooltip: Días restantes según la regla 90/180 del espacio Schengen.
       overstay_days: Días de exceso
-      overstay_wait: Espera de reingreso
-      overstay_wait_tooltip: Espera para volver a entrar después de un exceso (días)
       schengen_area: Área Schengen
       schengen_days_used: Días Schengen usados
       schengen_days_used_tooltip: El número de días dentro del Área Schengen en los últimos 180 días.
     tooltip:
-      can_stay_html: Puedes quedarte %{days} días más hasta %{date}
+      can_stay_html: 'Según la regla 90/180: %{days} días más, hasta el %{date} inclusive'
       days_used: 'Días usados: %{count}/90'
       entries: 'Entradas: %{count}/%{total}'
       entries_exceeded: 'Límite de entradas superado: %{count}/%{total}'
       no_schengen_limit: El límite de 90 días en 180 del espacio Schengen no se aplica a tu nacionalidad.
       no_visa: Sin visa
       outside_visa: Fuera del período de visa
-      overstay: 'EXCESO EN SCHENGEN: +%{days} días'
+      overstay:
+        one: 'EXCESO EN SCHENGEN: +%{count} día'
+        other: 'EXCESO EN SCHENGEN: +%{count} días'
       valid_visa: Visa válida
-      wait: 'Espera: %{days} días'
     until_date: hasta %{date}
     updating: Guardado. Actualizando totales…
     view_table: Ver en tabla
@@ -75,5 +73,4 @@ es:
     visa_status_ok: 'Estado de visa: OK'
     visa_warning: "¡Visa Requerida!"
     visits_count: Visitas
-    waiting_period_tooltip: Dado que previamente excedió su estadía, se aplica un período de espera de 180 días.
     year_summary: Resumen de %{year}

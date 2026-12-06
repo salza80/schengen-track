@@ -7,10 +7,11 @@ class DaysController < ApplicationController
   
   # GET /days and /my/days
   def index
-    calc = Schengen::Days::Calculator.new(current_person, visits: calculator_visits)
-    @days = calc.calculated_days
-    @overstay = calc.schengen_overstay?
-    @next_entry_days = calc.next_entry_days
+    @calendar_calculator = Schengen::Days::Calculator.new(current_person, visits: calculator_visits)
+    @days = @calendar_calculator.calculated_days
+    @overstay = @calendar_calculator.schengen_overstay?
+    @next_entry_days = @calendar_calculator.next_entry_days
+    @next_entry_after_recent_overstay = @calendar_calculator.next_entry_after_recent_overstay?
     
     setup_calendar_view_infinite
     calculate_status_summary if @days.any?
@@ -121,9 +122,7 @@ class DaysController < ApplicationController
               else
                 'safe'
               end,
-      last_calculated_date: today_day.the_date,
-      in_waiting_period: today_day.warning?,
-      outside_schengen: !today_day.schengen?
+      last_calculated_date: today_day.the_date
     }
     
     # Add visa status for visa-required users ONLY when in Schengen

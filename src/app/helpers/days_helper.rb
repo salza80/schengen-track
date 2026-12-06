@@ -22,7 +22,6 @@ module DaysHelper
     # Check for critical violations first
     return 'overstay' if day.danger?
     return 'overstay' if day.respond_to?(:visa_warning?) && day.visa_warning?
-    return 'waiting-period' if day.warning?
 
     return 'in-schengen-safe' if day.schengen?
     return 'outside-schengen' if day.hasCountry?
@@ -31,7 +30,7 @@ module DaysHelper
   end
 
   # Generates tooltip text for day cell
-  def day_tooltip(day)
+  def day_tooltip(day, prior_overstay: false)
     parts = []
 
     parts << content_tag(:strong, day_country_name(day)) if day.hasCountry?
@@ -75,11 +74,11 @@ module DaysHelper
       exit_date = l(day.the_date + remaining_days - (day.schengen? ? 0 : 1), format: :long)
       exit_date_span = content_tag(:span, exit_date, style: 'white-space: nowrap;')
       parts << t('days.tooltip.can_stay_html', days: remaining_days, date: exit_date_span).html_safe
+      parts << t('days.reentry_caution') if prior_overstay
     end
 
     warnings = day_warnings(day)
     parts << content_tag(:span, "⚠️ #{warnings[:overstay]}", class: 'text-danger') if warnings[:overstay]
-    parts << content_tag(:span, "⏱ #{warnings[:wait]}", class: 'text-warning') if warnings[:wait]
 
     safe_join(parts, tag.br)
   end
@@ -89,8 +88,7 @@ module DaysHelper
     return {} unless day
 
     {
-      overstay: (t('days.tooltip.overstay', days: day.overstay_days) if day.overstay_days.positive?),
-      wait: (t('days.tooltip.wait', days: day.remaining_wait) if day.remaining_wait)
+      overstay: (t('days.tooltip.overstay', count: day.overstay_days) if day.overstay_days.positive?)
     }.compact
   end
 

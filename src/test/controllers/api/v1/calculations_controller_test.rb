@@ -40,6 +40,55 @@ module Api
         assert_match(/\Aagent_guest_/, user.email)
       end
 
+      test 'dates historical totals by the final trip and dates re-entry by the last Schengen stay' do
+        params = calculation_payload.merge(trips: [
+          { country_code: 'DE', entry_date: '2026-01-01', exit_date: '2026-01-10' },
+          { country_code: 'AU', entry_date: '2026-01-11', exit_date: '2026-01-20' }
+        ])
+        travel_to Time.zone.local(2026, 12, 1) do
+          post api_v1_calculations_path, params: params, as: :json
+        end
+
+        assert_response :created
+        body = response.parsed_body
+        assert_equal '2026-01-20', body['reference_date']
+        assert_equal 10, body['days_used']
+        assert_equal 80, body['days_remaining']
+        assert_equal '2026-01-11', body['next_entry_date']
+        assert_equal 'The recorded trips use 10 Schengen days, with 80 days remaining.', body['summary']
+        assert_includes body['user_message'], 'Totals as of 2026-01-20 (end of the last recorded trip).'
+      end
+
+      test 'returns a re-entry caution when the recent overstay follows an older one' do
+        params = calculation_payload.merge(trips: [
+          { country_code: 'DE', entry_date: '2025-01-01', exit_date: '2025-04-01' },
+          { country_code: 'DE', entry_date: '2026-01-01', exit_date: '2026-04-01' }
+        ])
+        post api_v1_calculations_path, params: params, as: :json
+
+        assert_response :created
+        body = response.parsed_body
+        assert_equal 'overstay', body['status']
+        assert_equal 1, body['overstay_days']
+        assert_equal '2026-07-01', body['next_entry_date']
+        assert_equal I18n.t('days.reentry_caution', locale: :en), body['reentry_caution']
+        assert_includes body['user_message'], body['reentry_caution']
+      end
+
+      test 'keeps historical overstays without a re-entry caution after one year' do
+        params = calculation_payload.merge(trips: [
+          { country_code: 'DE', entry_date: '2026-01-01', exit_date: '2026-04-01' },
+          { country_code: 'DE', entry_date: '2027-04-03', exit_date: '2027-04-04' }
+        ])
+        post api_v1_calculations_path, params: params, as: :json
+
+        assert_response :created
+        body = response.parsed_body
+        assert_equal 'overstay', body['status']
+        assert_equal '2027-04-05', body['next_entry_date']
+        assert_nil body['reentry_caution']
+      end
+
       test 'tracks successful agent api calculation event' do
         tracked = []
 

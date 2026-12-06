@@ -207,9 +207,11 @@ class AppTest(unittest.TestCase):
             def read(self):
                 return json.dumps({
                     "status": "safe",
+                    "reference_date": "2026-01-10",
                     "days_used": 10,
                     "days_remaining": 80,
-                    "summary": "The planned trips use 10 Schengen days, with 80 days remaining.",
+                    "next_entry_date": "2026-01-11",
+                    "summary": "The recorded trips use 10 Schengen days, with 80 days remaining.",
                     "web_url": "https://example.test/en/days",
                     "trips": [
                         {
@@ -235,7 +237,9 @@ class AppTest(unittest.TestCase):
                 trips=[{"country_code": "FR", "entry_date": "2026-01-01", "exit_date": "2026-01-10"}],
             )
 
-        self.assertIn("The planned trips use 10 Schengen days, with 80 days remaining.", result)
+        self.assertTrue(result.startswith("Totals as of 2026-01-10 (end of the last recorded trip).\n"))
+        self.assertIn("The recorded trips use 10 Schengen days, with 80 days remaining.", result)
+        self.assertIn("Next entry after the last recorded Schengen stay (90/180-day rule): 2026-01-11.", result)
         self.assertIn("Show this website link to the user", result)
         self.assertIn("https://example.test/en/days", result)
         self.assertIn("France: 2026-01-01 to 2026-01-10, 10 days", result)
@@ -246,6 +250,18 @@ class AppTest(unittest.TestCase):
         self.assertEqual("mcp", captured["headers"]["x-schengen-agent-source"])
         self.assertEqual("agent-secret", captured["headers"]["x-schengen-agent-auth"])
         self.assertTrue(captured["headers"]["x-schengen-agent-client-id"])
+
+    def test_mcp_shows_the_reentry_caution_directly_after_the_date(self):
+        caution = "Overstay in the year before entry. Check with the authorities before re-entering."
+        result = self.app.format_tool_response({
+            "status": "overstay",
+            "overstay_days": 1,
+            "next_entry_date": "2026-07-01",
+            "reentry_caution": caution,
+        })
+
+        main_text = result.split("\n\nRaw calculation data:", 1)[0]
+        self.assertIn(f"Next entry after the last recorded Schengen stay (90/180-day rule): 2026-07-01.\n{caution}", main_text)
 
     def test_create_schengen_calculation_reads_agent_auth_from_ssm_parameter(self):
         os.environ["SCHENGEN_API_BASE_URL"] = "https://test.schengen-calculator.com"
@@ -491,9 +507,10 @@ class AppTest(unittest.TestCase):
             def read(self):
                 return json.dumps({
                     "status": "warning",
+                    "reference_date": "2026-03-31",
                     "days_used": 90,
                     "days_remaining": 0,
-                    "summary": "The planned trips use all 90 Schengen days.",
+                    "summary": "The recorded trips use all 90 Schengen days.",
                     "web_url": "https://example.test/en/days",
                     "trips": [],
                 }).encode("utf-8")
@@ -514,7 +531,8 @@ class AppTest(unittest.TestCase):
             )
 
         text = json.loads(response["body"])["result"]["content"][0]["text"]
-        self.assertIn("The planned trips use all 90 Schengen days.", text)
+        self.assertIn("Totals as of 2026-03-31 (end of the last recorded trip).", text)
+        self.assertIn("The recorded trips use all 90 Schengen days.", text)
         self.assertIn("Show this website link to the user", text)
         self.assertIn("https://example.test/en/days", text)
         self.assertNotIn("\\n", text)

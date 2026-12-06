@@ -29,7 +29,7 @@ es:
     'false': 'No'
     home: Inicio
     invalid_nationality: Selecciona una nacionalidad válida.
-    keep_plans_description: Crea una cuenta gratuita para conservar tus viajes en distintos navegadores y dispositivos.
+    keep_plans_description: Crea una cuenta gratuita para guardar tus viajes.
     keep_plans_title: Conserva tus planes de viaje
     log_out: Cerrar sesión
     login: Iniciar sesión
@@ -126,7 +126,6 @@ es:
       entries_unit: entradas
       overstay: "+%{count} %{unit}"
       per_limit: "/%{limit} %{unit}"
-      wait: "⏱%{count} %{unit}"
   default_description: Calcule sus días sin visa Schengen con nuestro rastreador gratuito de 90/180 días. Siga la regla móvil de 180 días para 29 países europeos. ¡Comience a planificar su viaje a Europa hoy!
   default_title: Calculadora Schengen | Regla 90/180 Días | Gratis
   errors:

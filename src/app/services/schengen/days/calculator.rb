@@ -17,6 +17,7 @@ module Schengen
         @visits = source.to_a
         @calculated_days={}
         @schengen_day_flags = []
+        @schengen_overstay_dates = []
         @next_entry_days=[]
         @freedom_of_movement = @person.nationality.visa_required == 'F'
         @person_requires_visa = @person.visa_required?
@@ -39,10 +40,17 @@ module Schengen
       end
 
       def schengen_overstay?
-        @calculated_days.each_value do |day|
-          return true if day.overstay?
-        end
-        false
+        @schengen_overstay_dates.any?
+      end
+
+      def recent_schengen_overstay?(before:)
+        cutoff = before.prev_year
+        overstay_on = @schengen_overstay_dates.bsearch { |date| date >= cutoff }
+        !overstay_on.nil? && overstay_on < before
+      end
+
+      def next_entry_after_recent_overstay?
+        @next_entry_days.any? { |day| recent_schengen_overstay?(before: day.the_date) }
       end
 
       def total_schengen_days
@@ -63,7 +71,6 @@ module Schengen
         return nil if @freedom_of_movement
         day = find_by_date(date)
         return 90 unless day
-        return 0 if day.overstay? || day.overstay_waiting.positive?
 
         used = day.schengen_days_count - day.schengen_day_int
         historical_index = (date - begin_date).to_i - 180
@@ -133,6 +140,7 @@ module Schengen
           
           unless @freedom_of_movement
             sd.schengen_days_count=calc_schengen_day_new_count(sd,i)
+            @schengen_overstay_dates << date if sd.overstay?
           end
           i+=1
           # Break early only if we've passed today AND no more visits with 0 Schengen days
@@ -148,27 +156,13 @@ module Schengen
       end
 
       def calc_schengen_day_new_count(sd,i)
-        # byebug
         if i == 0
           return sd.schengen_day_int
         end
         prev_sd = @calculated_days[sd.the_date - 1]
         count = prev_sd.schengen_days_count + sd.schengen_day_int
-        if !prev_sd.overstay?
-          if i >= 180
-            count -= @calculated_days[sd.the_date - 180].schengen_day_int
-          end
-        else
-          if sd.schengen?
-            sd.overstay_waiting = 0
-          else
-            sd.overstay_waiting = prev_sd.overstay_waiting + 1
-          end
-
-          if sd.overstay_waiting >= 180
-            count=0
-            sd.overstay_waiting=0
-          end
+        if i >= 180
+          count -= @calculated_days[sd.the_date - 180].schengen_day_int
         end
         count
       end
@@ -183,10 +177,9 @@ module Schengen
           arrival = day.schengen? ? day.the_date + 1 : day.the_date
           day.max_remaining_days = maximum_stay_from(arrival)
           if following
-            waiting_ended = following.overstay_waiting.zero? && day.overstay_waiting.positive?
             changed = following.max_remaining_days != day.max_remaining_days
             entry_option = !last_entry_found && following.max_remaining_days.positive? && (changed || day.schengen?)
-            if waiting_ended || entry_option
+            if entry_option
               @next_entry_days.unshift(following)
             end
           end
@@ -208,12 +201,11 @@ module Schengen
     end
 
     class SchengenDay
-        attr_accessor :the_date, :entered_country, :stayed_country, :exited_country,  :schengen_days_count, :continuous_days_count, :overstay_waiting, :max_remaining_days, :notes, :visa, :visa_entry_count, :visa_entries_allowed, :user_requires_visa
+        attr_accessor :the_date, :entered_country, :stayed_country, :exited_country,  :schengen_days_count, :continuous_days_count, :max_remaining_days, :notes, :visa, :visa_entry_count, :visa_entries_allowed, :user_requires_visa
 
         def initialize(date, freedom_of_movement: false)
           @the_date = date
           @freedom_of_movement = freedom_of_movement
-          @overstay_waiting = 0
           @user_requires_visa = false
           @schengen_days_count = 0
           @continuous_days_count = 0
@@ -242,18 +234,12 @@ module Schengen
           @entered_country || @exited_country || @stayed_country
         end
 
-        def remaining_wait
-          return nil if overstay_waiting == 0
-          179 - overstay_waiting
-        end
-
         def country_desc
           stayed_country.name if stayed_country
         end
 
         def overstay_days
-          return 0 if schengen_days_count.nil? || schengen_days_count <= 90
-          schengen_days_count - 90
+          overstay? ? schengen_days_count - 90 : 0
         end
 
         def schengen?
@@ -265,16 +251,11 @@ module Schengen
         end
 
         def overstay?
-          return false if schengen_days_count.nil?
-          schengen_days_count > 90
-        end
-
-        def warning?
-          !remaining_wait.nil?
+          schengen_days_count.to_i > 90 && !!schengen?
         end
 
         def danger?
-          (overstay? && schengen?)
+          overstay?
         end
 
         def schengen_days_for_visit(v)

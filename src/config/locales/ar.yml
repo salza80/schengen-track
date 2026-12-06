@@ -29,7 +29,7 @@ ar:
     'false': لا
     home: الرئيسية
     invalid_nationality: يرجى اختيار جنسية صالحة.
-    keep_plans_description: أنشئ حساباً مجانياً للاحتفاظ برحلاتك عبر المتصفحات والأجهزة المختلفة.
+    keep_plans_description: أنشئ حساباً مجانياً لحفظ رحلاتك.
     keep_plans_title: احتفظ بخطط سفرك
     log_out: تسجيل الخروج
     login: تسجيل الدخول
@@ -126,7 +126,6 @@ ar:
       entries_unit: دخول
       overstay: "+%{count} %{unit}"
       per_limit: "/%{limit} %{unit}"
-      wait: "⏱%{count} %{unit}"
     meta_description: تقويم شنغن مرئي لحساب قاعدة ٩٠/١٨٠ يوماً. أضف رحلاتك، وراجع الأيام المستخدمة، وخطّط لموعد دخولك التالي.
     page_description: استخدم تقويم شنغن التفاعلي لتسجيل الرحلات، وحساب رصيدك المتجدد وفق قاعدة ٩٠/١٨٠ يوماً، والتخطيط للسفر مستقبلاً.
     page_title: تقويم شنغن

@@ -102,7 +102,7 @@ tr:
           answer: ETIAS (Avrupa Seyahat Bilgi ve Yetkilendirme Sistemi), bu izni isteyen Avrupa ülkelerine giden vizeden muaf yolcular için bir seyahat iznidir. Sistemin 2027’nin ikinci çeyreğinde başlaması planlanıyor, ancak başvurular henüz açılmadı. Uygulama aşamalı olacak. ABD, İngiltere, Kanada, Avustralya gibi ülkelerden ve şu anda vizeye ihtiyaç duymayan diğer ülkelerden vatandaşlar ETIAS onayına ihtiyaç duyacaktır. ABD ESTA'ya benzer ve bazı muafiyetlerle birlikte 20 EUR tutarında olacaktır. 3 yıla kadar veya pasaport süresi dolana kadar, hangisi önce gerçekleşirse, geçerlidir.
           question: ETIAS nedir ve kimler ihtiyaç duyar?
         q9:
-          answer: "Evet. Vizenizin geçerlilik tarihlerini, izin verilen giriş sayısını ve seyahat geçmişinizi girin. Hesaplayıcı bu tarihleri ve girişleri kontrol eder ve geriye dönük 90/180 gün kuralını uygular. Ancak vize etiketinizde yazan kalış süresini kontrol etmez. Vizeniz daha az güne izin veriyorsa bu daha kısa sınıra uyun."
+          answer: Evet. Vizenizin geçerlilik tarihlerini, izin verilen giriş sayısını ve seyahat geçmişinizi girin. Hesaplayıcı bu tarihleri ve girişleri kontrol eder ve geriye dönük 90/180 gün kuralını uygular. Ancak vize etiketinizde yazan kalış süresini kontrol etmez. Vizeniz daha az güne izin veriyorsa bu daha kısa sınıra uyun.
           question: Schengen vizem varsa Schengen Hesaplayıcı'yı kullanabilir miyim?
         title: Sıkça Sorulan Sorular
       faq_link: Sıkça Sorulan Sorular

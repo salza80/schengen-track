@@ -102,7 +102,7 @@ de:
           answer: ETIAS (Europäisches Reiseinformations- und -genehmigungssystem) ist eine Reisegenehmigung für visumfreie Reisende in europäische Länder, die sie verlangen. Der Start ist für das 2. Quartal 2027 geplant. Anträge sind noch nicht möglich. Die Einführung erfolgt schrittweise. Bürger aus Ländern wie den USA, Großbritannien, Kanada, Australien und anderen, die derzeit kein Visum benötigen, werden eine ETIAS-Genehmigung benötigen. Es ist ähnlich wie das US-ESTA und wird 20 EUR kosten, mit einigen Ausnahmen. Es ist bis zu 3 Jahre gültig oder bis der Reisepass abläuft, je nachdem, was zuerst eintritt.
           question: Was ist ETIAS und wer benötigt es?
         q9:
-          answer: "Ja. Geben Sie die Gültigkeitsdaten Ihres Visums, die Anzahl der erlaubten Einreisen und Ihre bisherigen Reisen ein. Der Rechner prüft diese Daten und Einreisen und wendet die rollierende 90/180-Tage-Regel an. Die auf Ihrem Visumetikett angegebene Aufenthaltsdauer prüft er jedoch nicht. Wenn Ihr Visum weniger Tage erlaubt, gilt diese kürzere Frist."
+          answer: Ja. Geben Sie die Gültigkeitsdaten Ihres Visums, die Anzahl der erlaubten Einreisen und Ihre bisherigen Reisen ein. Der Rechner prüft diese Daten und Einreisen und wendet die rollierende 90/180-Tage-Regel an. Die auf Ihrem Visumetikett angegebene Aufenthaltsdauer prüft er jedoch nicht. Wenn Ihr Visum weniger Tage erlaubt, gilt diese kürzere Frist.
           question: Kann ich den Schengen-Rechner verwenden, wenn ich ein Schengen-Visum habe?
         title: Häufig gestellte Fragen
       faq_link: Häufig gestellte Fragen

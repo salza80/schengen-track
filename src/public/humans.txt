@@ -1,0 +1,12 @@
+/* TEAM */
+Maintainer: Sally Mclean
+Contact: support@schengen-calculator.com
+
+/* PROJECT */
+Name: Schengen Calculator
+Website: https://schengen-calculator.com
+Source: https://github.com/salza80/schengen-track
+Description: Schengen 90/180-day calculator and travel tracker
+
+/* THANKS */
+Open-source contributors and maintainers of the libraries listed in the project manifests.

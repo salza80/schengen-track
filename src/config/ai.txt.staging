@@ -1,0 +1,8 @@
+# IETF AI.TXT Internet-Draft: draft-car-ai-txt-wellknown-00
+Spec-Version: 1.0
+Site-Name: Schengen Calculator staging
+Site-URL: https://test.schengen-calculator.com
+Training: deny
+Scraping: deny
+Indexing: deny
+Caching: deny

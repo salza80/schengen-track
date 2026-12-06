@@ -13,7 +13,7 @@ User-agent: ChatGPT-User
 Allow: /
 
 User-agent: GPTBot
-Allow: /
+Disallow: /
 
 # Anthropic: search indexing, user-triggered browsing, and training are controlled separately.
 User-agent: Claude-SearchBot
@@ -23,7 +23,7 @@ User-agent: Claude-User
 Allow: /
 
 User-agent: ClaudeBot
-Allow: /
+Disallow: /
 
 # Perplexity search crawler and user-request fetcher.
 User-agent: PerplexityBot
@@ -32,7 +32,11 @@ Allow: /
 User-agent: Perplexity-User
 Allow: /
 
-# Google AI control token for Gemini/Vertex usage. This does not affect Google Search ranking.
+# Default training preference for providers that support the shared token.
+User-agent: __usage_ai-training
+Disallow: /
+
+# Google is the exception for training and grounding outside Google Search.
 User-agent: Google-Extended
 Allow: /
 

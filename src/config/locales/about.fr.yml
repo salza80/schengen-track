@@ -16,7 +16,7 @@ fr:
         paragraph: Tous les voyageurs utilisent le calcul standard Schengen pour déterminer la durée de séjour autorisée. Cela se définit comme « 90 jours sur toute période de 180 jours ». La calculatrice Schengen en tient compte, vous pouvez donc l'utiliser pour expérimenter avec les dates d'entrée et de sortie et maximiser votre séjour.
       calculator_description: La calculatrice Schengen calcule la durée de séjour autorisée pour voyager dans l'espace Schengen avec un visa de court séjour. Vous pouvez l'utiliser pour suivre ou prévoir toutes vos visites dans l'espace Schengen, afin de savoir combien de jours il vous reste avant de devoir partir.
       calendar_highlight: Visualisez tout d'un coup d'œil avec le calendrier Schengen interactif.
-      calendar_secondary_cta: Les cartes journalières codées par couleur affichent les jours utilisés, sûrs et en attente, et vous donnent des raccourcis pour ajouter ou ajuster des visites.
+      calendar_secondary_cta: Les cartes colorées indiquent les jours de voyage et de dépassement, avec des liens pour ajouter ou modifier des séjours.
       contents_title: Contenu
       countries_in_schengen: 'Les pays de l''espace Schengen comprennent : l''Autriche, la Belgique, la Bulgarie, la Croatie, la République tchèque, le Danemark, l''Estonie, la Finlande, la France, l''Allemagne, la Grèce, la Hongrie, l''Islande, l''Italie, la Lettonie, le Liechtenstein, la Lituanie, le Luxembourg, Malte, les Pays-Bas, la Norvège, la Pologne, le Portugal, la Roumanie, la Slovaquie, la Slovénie, l''Espagne, la Suède, la Suisse.'
       definitions:
@@ -43,7 +43,7 @@ fr:
           no_entries: 'Nombre d''entrées :'
           no_entries_description: Nombre de fois où vous êtes entré(e) / réentré(e) dans l'espace Schengen. (se déplacer d'un pays Schengen à un autre n'est pas considéré comme une réentrée, cependant, s'il y a plus d'un jour entre la sortie d'un pays Schengen et l'entrée dans le suivant, la calculatrice supposera que vous avez quitté l'espace Schengen et le comptera comme une réentrée.
           overstay: 'Dépassement de séjour :'
-          overstay_description: Si vous dépassez la durée autorisée de votre visa Schengen, la calculatrice imposera une période d'attente complète de 180 jours avant que vous ne puissiez rentrer à nouveau. Il est fortement déconseillé de réentrer dans l'espace Schengen pendant cette période.
+          overstay_description: Après un dépassement de la durée de séjour, le calculateur continue d’appliquer la règle des 90 jours sur toute période de 180 jours. L’estimation ne tient pas compte des interdictions d’entrée et ne confirme pas que vous pouvez revenir. Renseignez-vous auprès des autorités compétentes.
           schengen_area: 'Espace Schengen :'
           schengen_area_description: Oui = Est dans l'espace Schengen ; Non = N'est pas dans l'espace Schengen
           title: Visites / Registre de voyage
@@ -81,16 +81,16 @@ fr:
           answer: Oui, la calculatrice Schengen est entièrement gratuite. Vous pouvez calculer vos séjours, ajouter un nombre illimité d'enregistrements de voyage et même vous inscrire pour un compte gratuit afin de sauvegarder vos données sur tous les appareils. Aucune carte de crédit requise, aucun frais caché.
           question: La calculatrice Schengen est-elle gratuite ?
         q2:
-          answer: La période de 180 jours est calculée rétroactivement à partir de votre date de sortie actuelle ou prévue. Pour chaque jour où vous souhaitez rester, la calculatrice vérifie combien de jours vous avez déjà passés dans l'espace Schengen au cours des 180 jours précédents. Vous ne pouvez pas dépasser 90 jours au total dans cette période glissante.
+          answer: Pour chaque jour passé dans l’espace Schengen, comptez ce jour et les 179 jours précédents. Les jours d’entrée et de sortie comptent tous les deux. Vous ne pouvez pas dépasser 90 jours de séjour sur chacune de ces périodes.
           question: Comment la période de 180 jours est-elle calculée ?
         q3:
-          answer: Non, la règle des 90/180 est un calcul glissant. Sortir et revenir ne réinitialise pas votre allocation de 90 jours. Vous devez attendre que les jours de vos visites précédentes sortent de la fenêtre de 180 jours. La calculatrice Schengen vous aide à suivre exactement quand vous pouvez revenir.
+          answer: Non. Quitter l’espace Schengen ne remet pas le compteur à zéro. Les jours de séjour sortent un à un de la période glissante. Le calculateur estime le nombre de jours disponibles pour un séjour prévu sans déterminer si vous pouvez entrer.
           question: Puis-je réinitialiser mes 90 jours en quittant l'espace Schengen ?
         q4:
           answer: Non, les citoyens britanniques n'ont pas besoin de visa pour les séjours de courte durée (jusqu'à 90 jours sur toute période de 180 jours) dans l'espace Schengen. Une fois l’obligation en vigueur, les ressortissants britanniques devront obtenir une autorisation ETIAS pour les voyages concernés. Consultez le site officiel de l’ETIAS pour connaître les règles de mise en place.
           question: Les citoyens britanniques ont-ils besoin d'un visa pour visiter l'espace Schengen après le Brexit ?
         q5:
-          answer: Le dépassement de séjour peut entraîner de graves conséquences, notamment des amendes, l'expulsion, des interdictions d'entrée (généralement de 1 à 5 ans) et des difficultés à obtenir des visas ou des autorisations de voyage futurs. Assurez-vous toujours de respecter la règle des 90/180 jours et de partir avant de dépasser votre séjour autorisé.
+          answer: Le calculateur signale les jours qui dépassent la limite de 90 jours sur 180. Un dépassement peut avoir des conséquences selon les règles nationales. Si vous avez dépassé la limite, renseignez-vous auprès des autorités compétentes avant de voyager de nouveau.
           question: Que se passe-t-il si je dépasse mes 90 jours dans l'espace Schengen ?
         q6:
           answer: En mai 2026, l'espace Schengen compte 29 pays, dont l'Autriche, la Belgique, la Bulgarie, la Croatie, la République tchèque, le Danemark, l'Estonie, la Finlande, la France, l'Allemagne, la Grèce, la Hongrie, l'Islande, l'Italie, la Lettonie, le Liechtenstein, la Lituanie, le Luxembourg, Malte, les Pays-Bas, la Norvège, la Pologne, le Portugal, la Roumanie, la Slovaquie, la Slovénie, l'Espagne, la Suède et la Suisse. La Bulgarie et la Roumanie ont pleinement rejoint l'espace Schengen le 1er janvier 2025.

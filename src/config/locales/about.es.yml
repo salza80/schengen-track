@@ -16,7 +16,7 @@ es:
         paragraph: Todos los viajeros usan el cálculo estándar de Schengen para determinar su duración de estadía permitida. Esto se define como "90 días en cualquier período de 180 días". La calculadora de Schengen tiene esto en cuenta, por lo que puedes usarla para experimentar con las fechas de entrada y salida y maximizar tu estadía.
       calculator_description: La Calculadora de Schengen calcula la duración de la estadía permitida para viajar en el Área de Schengen con una visa de corta duración. Puedes usarla para llevar un registro o prever todas tus visitas dentro del Área de Schengen, así sabrás cuántos días te quedan antes de tener que salir.
       calendar_highlight: Visualiza todo de un vistazo con el Calendario Schengen interactivo.
-      calendar_secondary_cta: Las tarjetas de días codificadas por color muestran días usados, seguros y en espera, y te dan accesos rápidos para agregar o ajustar visitas.
+      calendar_secondary_cta: Las tarjetas de colores muestran los días de viaje y los días que superan el límite, con enlaces para añadir o modificar visitas.
       contents_title: Contenidos
       countries_in_schengen: 'Los países en el área de Schengen incluyen: Austria, Bélgica, Bulgaria, Croacia, República Checa, Dinamarca, Estonia, Finlandia, Francia, Alemania, Grecia, Hungría, Islandia, Italia, Letonia, Liechtenstein, Lituania, Luxemburgo, Malta, Países Bajos, Noruega, Polonia, Portugal, Rumania, Eslovaquia, Eslovenia, España, Suecia, Suiza.'
       definitions:
@@ -43,7 +43,7 @@ es:
           no_entries: 'Sin Entradas:'
           no_entries_description: Número de veces que has ingresado / reingresado al Área de Schengen. (moverse de un país Schengen a otro no se considera un reingreso, sin embargo, si hay más de un día entre salir de un país Schengen y entrar en el siguiente, la calculadora asumirá que has salido del Área de Schengen y lo contará como un reingreso.
           overstay: 'Exceso de Estadía:'
-          overstay_description: Si excedes la duración permitida de tu visa Schengen, la calculadora impondrá un período de espera completo de 180 días antes de que puedas reingresar. Se recomienda encarecidamente no reingresar al Área de Schengen durante este período.
+          overstay_description: Después de una estancia que supera el límite, la calculadora sigue aplicando la regla móvil de 90 días en 180. La estimación no tiene en cuenta las prohibiciones de entrada ni confirma que pueda volver a entrar. Consulte a las autoridades competentes.
           schengen_area: 'Área de Schengen:'
           schengen_area_description: Sí = Está en el Área de Schengen; No = No está en el Área de Schengen
           title: Visitas/Registro de Viaje
@@ -81,16 +81,16 @@ es:
           answer: Sí, la Calculadora Schengen es completamente gratuita. Puede calcular sus estadías, agregar registros de viaje ilimitados e incluso registrarse para obtener una cuenta gratuita para guardar sus datos en todos los dispositivos. No se requiere tarjeta de crédito, sin tarifas ocultas.
           question: "¿La Calculadora Schengen es gratuita?"
         q2:
-          answer: El período de 180 días se calcula hacia atrás desde su fecha de salida actual o planificada. Por cada día que desee quedarse, la calculadora verifica cuántos días ya ha pasado en el Área Schengen durante los 180 días anteriores. No puede exceder 90 días en total dentro de este período móvil.
+          answer: Por cada día que pase en Schengen, cuente ese día y los 179 anteriores. Se incluyen tanto el día de entrada como el de salida. No puede pasar más de 90 días en Schengen en ninguno de esos períodos.
           question: "¿Cómo se calcula el período de 180 días?"
         q3:
-          answer: No, la regla de 90/180 es un cálculo móvil. Salir y volver a entrar no reinicia su asignación de 90 días. Debe esperar hasta que los días de sus visitas anteriores queden fuera de la ventana de 180 días. La Calculadora Schengen le ayuda a rastrear exactamente cuándo puede regresar.
+          answer: No. Salir de Schengen no reinicia el cómputo. Cada día de estancia va quedando fuera del período móvil. La calculadora estima cuántos días quedan para una estancia prevista, no si se le permite entrar.
           question: "¿Puedo reiniciar mis 90 días saliendo del Área Schengen?"
         q4:
           answer: No, los ciudadanos del Reino Unido no necesitan visa para estadías cortas (hasta 90 días en cualquier período de 180 días) en el Área Schengen. Cuando el requisito entre en vigor, los ciudadanos del Reino Unido necesitarán una autorización ETIAS para los viajes sujetos a ese requisito. Consulte el sitio oficial del ETIAS para conocer las reglas de implementación.
           question: "¿Los ciudadanos del Reino Unido necesitan visa para visitar el Área Schengen después del Brexit?"
         q5:
-          answer: Exceder la estadía puede resultar en consecuencias graves que incluyen multas, deportación, prohibiciones de entrada (típicamente de 1 a 5 años) y dificultades para obtener visas o autorizaciones de viaje futuras. Siempre asegúrese de cumplir con la regla de 90/180 días y salir antes de exceder su estadía permitida.
+          answer: La calculadora señala los días que superan el límite de 90 días en 180. Una estancia excesiva puede tener consecuencias según la normativa nacional. Si ha superado el límite, consulte a las autoridades competentes antes de volver a viajar.
           question: "¿Qué sucede si excedo mis 90 días en el Área Schengen?"
         q6:
           answer: A partir de mayo de 2026, el Área Schengen tiene 29 países, incluidos Austria, Bélgica, Bulgaria, Croacia, República Checa, Dinamarca, Estonia, Finlandia, Francia, Alemania, Grecia, Hungría, Islandia, Italia, Letonia, Liechtenstein, Lituania, Luxemburgo, Malta, Países Bajos, Noruega, Polonia, Portugal, Rumanía, Eslovaquia, Eslovenia, España, Suecia y Suiza. Bulgaria y Rumanía se unieron plenamente el 1 de enero de 2025.

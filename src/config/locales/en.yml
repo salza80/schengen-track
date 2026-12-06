@@ -126,7 +126,6 @@ en:
       entries_unit: entries
       overstay: "+%{count} %{unit}"
       per_limit: "/%{limit} %{unit}"
-      wait: "⏱%{count} %{unit}"
     meta_description: Visual Schengen calendar for tracking the 90/180-day rule. Add past and future trips, calculate days used, and plan when to enter again.
     page_description: Use this interactive Schengen 90/180 day calendar to record trips, calculate your rolling allowance, and plan future travel.
     page_title: Schengen Calendar

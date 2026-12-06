@@ -130,30 +130,14 @@ class CalculatorTest < ActiveSupport::TestCase
     # assert_equal(0, a.visa_overstay_days)
   end
 
-  test 'big visit schgenen_days' do
-    
-    person = people(:big_visits_person)
-    as = Schengen::Calculator.new(person)
+  test 'long trips report the rolling days used rather than the lifetime total' do
+    calc = Schengen::Calculator.new(people(:big_visits_person))
 
-    a = as.find_visit(visits(:bigvisit1).id)
-    assert_equal 367, a.schengen_days
-
-    a = as.find_visit(visits(:bigvisit2).id)
-    assert_equal 732, a.schengen_days
-
-    a = as.find_visit(visits(:bigvisit3).id)
-    assert_equal 1462, a.schengen_days
-
-    a = as.find_visit(visits(:bigvisit4).id)
-    assert_equal 1465, a.schengen_days
-
-    # b = b.next_visit
-    # assert_equal 1467, b.schengen_days
-
-
-    # b = b.next_visit
-    # assert_equal 1458, b.schengen_days
-
+    %i[bigvisit1 bigvisit2 bigvisit3].each do |fixture|
+      assert_equal 180, calc.find_visit(visits(fixture).id).schengen_days
+    end
+    assert_equal 141, calc.find_visit(visits(:bigvisit4).id).schengen_days
+    assert calc.schengen_overstay?
   end
 
   test 'no visa visit' do

@@ -480,7 +480,7 @@ def format_tool_response(result: dict[str, Any]) -> str:
         lines.append(f"Status: {status}.")
 
     if next_allowed_entry_date:
-        lines.append(f"Next allowed entry date: {next_allowed_entry_date}.")
+        lines.append(f"Estimated next entry date under the 90/180-day rule (not permission to enter): {next_allowed_entry_date}.")
 
     if web_url:
         lines.extend(

@@ -77,13 +77,27 @@ class VisitAllowanceTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test 'a draft entry during a waiting period retains the eligibility warning' do
-    sign_in users(:BigVisits)
+  test 'the post-overstay forecast recovers while the re-entry caution remains' do
+    @person.visits.delete_all
+    @person.visits.create!(country: countries(:Germany), entry_date: '2026-01-01', exit_date: '2026-04-01')
+
+    get max_stay_info_visits_path(locale: :en, format: :json), params: { date: '2026-06-30', country_code: 'DE' }
+    assert_response :success
+    result = response.parsed_body
+    assert_equal false, result['show']
+    assert_nil result.dig('entry_info', 'overstay')
+    assert_equal I18n.t('days.reentry_caution'), result.dig('entry_info', 'caution')
+
     get max_stay_info_visits_path(locale: :en, format: :json), params: {
-      date: '2016-02-01', exit_date: '2016-02-02', country_code: 'DE'
+      date: '2026-07-01', exit_date: '2026-09-28', country_code: 'DE'
     }
-    assert_equal false, response.parsed_body['show']
-    assert_equal I18n.t('days.tooltip.wait', days: 148), response.parsed_body.dig('entry_info', 'wait')
+    assert_response :success
+    result = response.parsed_body
+    assert_equal true, result['show']
+    assert_equal 90, result['max_days']
+    assert_equal '2026-09-28', result['exit_date_iso']
+    assert_nil result.dig('departure_info', 'overstay')
+    assert_equal I18n.t('days.reentry_caution'), result.dig('entry_info', 'caution')
   end
 
   test 'the next visit permits the shared border date but not an overlapping extra day' do

@@ -11,7 +11,6 @@
         %th{ scope: "col", "data-bs-toggle":"tooltip", title: t('days.table_headers.max_remaining_days_tooltip') }= t('days.table_headers.max_remaining_days')
         -if @overstay
           %th{ scope: "col" }= t('days.table_headers.overstay_days')
-          %th{ scope: "col", "data-bs-toggle":"tooltip", title: t('days.table_headers.overstay_wait_tooltip') }= t('days.table_headers.overstay_wait')
     %tbody
       - @days.each_with_index do |day, index|
         %tr
@@ -30,18 +29,10 @@
               = t('days.schengen_yes')
             - else
               = t('days.schengen_no')
-          %td{ "data-title": "#{t('days.table_headers.schengen_days_used_tooltip')}", "data-bs-toggle":"tooltip", class: "#{'danger' if day.danger?} #{'waiting-period' if day.warning?}"}
+          %td{ "data-title": "#{t('days.table_headers.schengen_days_used_tooltip')}", "data-bs-toggle":"tooltip", class: "#{'danger' if day.danger?}"}
             = day.schengen_days_count || "-"
-            - if day.remaining_wait
-              *
-          %td{ "data-title": "#{t('days.table_headers.max_remaining_days_tooltip')}", "data-bs-toggle":"tooltip", class: "#{'danger' if day.danger?} #{'waiting-period' if day.warning?} #{'d-none d-md-table-cell' if !day.max_remaining_days}"}
+          %td{ "data-title": "#{t('days.table_headers.max_remaining_days_tooltip')}", "data-bs-toggle":"tooltip", class: "#{'danger' if day.danger?} #{'d-none d-md-table-cell' if !day.max_remaining_days}"}
             = day.max_remaining_days || "-"
           -if @overstay
-            %td{"data-title": "#{t('days.table_headers.overstay_days')}", class: "#{'danger' if day.danger?} #{'waiting-period' if day.warning?}"}
+            %td{"data-title": "#{t('days.table_headers.overstay_days')}", class: "#{'danger' if day.danger?}"}
               = day.overstay_days 
-            %td{"data-title": "#{t('days.table_headers.overstay_wait_tooltip')}", class: "#{'danger' if day.danger?} #{'waiting-period' if day.warning?}"}
-              - if day.remaining_wait
-                = day.remaining_wait
-                *
-              -else
-                = t('days.overstay_na')

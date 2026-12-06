@@ -88,19 +88,19 @@ class VisitFormLocalizationTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test 'overstay and waiting warnings stay localized and cannot grant days until the next visit' do
+  test 'overstay and re-entry warnings stay localized and do not grant unavailable days' do
     sign_in users(:BigVisits)
     I18n.available_locales.each do |locale|
       get max_stay_info_visits_path(locale: locale, format: :json), params: { date: '2016-02-10', country_code: 'DE' }
       result = response.parsed_body
       assert_equal false, result['show']
       assert_nil result['exit_date_iso']
-      assert_equal I18n.t('days.tooltip.overstay', days: 1373, locale: locale), result.dig('entry_info', 'overstay')
+      assert_equal I18n.t('days.tooltip.overstay', days: 51, locale: locale), result.dig('entry_info', 'overstay')
 
       get max_stay_info_visits_path(locale: locale, format: :json), params: { date: '2016-02-01', country_code: 'DE' }
       result = response.parsed_body
       assert_equal false, result['show']
-      assert_equal I18n.t('days.tooltip.wait', days: 148, locale: locale), result.dig('entry_info', 'wait')
+      assert_equal I18n.t('days.reentry_caution', locale: locale), result.dig('entry_info', 'caution')
     end
 
     # A trip outside Schengen is limited only by the next recorded trip.

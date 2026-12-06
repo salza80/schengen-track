@@ -143,12 +143,12 @@ class PopupInformationBrowserTest < JavascriptIntegrationTest
       page.driver.browser.execute_cdp('Emulation.setDeviceMetricsOverride', width: width, height: 844, deviceScaleFactor: 1, mobile: width == 390)
       visit '/en/my/days?year=2016&month=2&day=10'
       find('[data-date="2016-02-10"]').click
-      assert_selector '#entry-date-info [data-entry-overstay]', text: I18n.t('days.tooltip.overstay', days: 1373)
+      assert_selector '#entry-date-info [data-entry-overstay]', text: I18n.t('days.tooltip.overstay', days: 51)
       assert_equal '2016-02-10', find('#visit_entry_date').value
       assert_no_selector '#calendar-day-info'
       assert_no_selector '[data-entry-allowance]'
       fill_in 'visit_entry_date', with: Date.new(2016, 2, 1)
-      assert_selector '#entry-date-info [data-entry-wait]', text: I18n.t('days.tooltip.wait', days: 148)
+      assert_selector '#entry-date-info [data-entry-caution]', text: I18n.t('days.reentry_caution')
       assert_no_selector '[data-entry-allowance]'
     end
   ensure

@@ -30,10 +30,6 @@
                 - if @status_summary[:status] == 'overstay'
                   %i.fa.fa-exclamation-triangle
                 = t("days.status_#{@status_summary[:status]}")
-              - if @status_summary[:in_waiting_period] && @status_summary[:outside_schengen]
-                %span.badge.text-bg-warning.ms-2{title: t('days.waiting_period_tooltip'), data: {bs_toggle: 'tooltip', bs_placement: 'top'}}
-                  %i.fa.fa-clock
-                  = t('days.legend_waiting')
             - else
               %span.badge.text-bg-success.ms-2= t("days.status_safe")
         .mb-2
@@ -89,10 +85,6 @@
         .legend-item.d-flex.align-items-center.mb-2
           .legend-color.overstay.me-2{style: "width: 30px; height: 30px; border-radius: 4px;"}
           %small= t('days.legend_overstay')
-        - if @overstay
-          .legend-item.d-flex.align-items-center
-            .legend-color.waiting-period.me-2{style: "width: 30px; height: 30px; border-radius: 4px;"}
-            %small= t('days.legend_waiting')
   -# Next entry options
   - if @next_entry_days && @next_entry_days.any?
     .sidebar-section.card.mb-2
@@ -101,6 +93,8 @@
           %i.fa.fa-plane-arrival
           = t('days.next_entry_options')
       .card-body.p-2
+        - if @overstay
+          %p.small.text-muted.mb-2= t('days.reentry_caution')
         - @next_entry_days.each do |day|
           .next-entry-item.border-bottom.py-2.px-2
             .entry-date

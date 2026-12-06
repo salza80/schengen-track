@@ -21,7 +21,3 @@
   - if day.overstay_days.positive?
     .day-overstay
       %small.text-danger= t('days.day_cell.overstay', count: day.overstay_days, unit: t('days.day_cell.days_unit'))
-
-  - if day.remaining_wait
-    .day-wait
-      %small= t('days.day_cell.wait', count: 180 - day.remaining_wait, unit: t('days.day_cell.days_unit'))

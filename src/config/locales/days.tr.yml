@@ -18,19 +18,18 @@ tr:
     legend_outside: Schengen Dışında
     legend_overstay: Süre Aşımı
     legend_safe: Schengen'de (Güvenli)
-    legend_waiting: Bekleme Süresi
     loading: Yükleniyor…
     max_days_reached: Zirve
     max_remaining_days: Maksimum kalan günler - Bu günde yeniden girdiğinizde Schengen alanında kalabileceğiniz maksimum süre.
     meta_description: 90/180 gün kuralını hesaplamak için görsel Schengen takvimi. Seyahatlerinizi ekleyin, kullandığınız günleri görün ve sonraki girişinizi planlayın.
     need_help: Kuralı anlamak için yardıma mı ihtiyacınız var?
-    next_entry_options: En Erken Yeniden Giriş Tarihleri
+    next_entry_options: Tahmini en erken giriş tarihleri
     no_visa_entered: Vize girilmedi
     no_visits_this_year: "%{year} yılında ziyaret yok"
-    overstay_na: Uygun Değil
     overstay_tooltip: 90/180 günü aştınız
     page_description: Seyahatlerinizi kaydetmek, 90/180 günlük hareketli hakkınızı hesaplamak ve gelecek seyahatleri planlamak için bu etkileşimli Schengen takvimini kullanın.
     page_title: Schengen 90/180 Gün Hesaplayıcı
+    reentry_caution: Kalış süresi aşıldıktan sonra da hesaplayıcı, geriye dönük 180 gün içinde 90 gün kuralını uygular. Tahmin, giriş yasaklarını hesaba katmaz ve yeniden giriş izni verildiği anlamına gelmez. Yetkili makamlara danışın.
     refresh_error: Takvim yenilenemedi. Son sonuçları görmek için tekrar deneyin.
     retry: Tekrar dene
     save_error: Değişiklikler kaydedilemedi. Bağlantınızı kontrol edip tekrar deneyin.
@@ -51,8 +50,6 @@ tr:
       max_remaining_days: Maksimum Kalan Günler
       max_remaining_days_tooltip: Bu günde yeniden girdiğinizde Schengen Alanı'nda kalabileceğiniz gün sayısı.
       overstay_days: Kaçak Günler
-      overstay_wait: Yeniden Giriş Bekleme
-      overstay_wait_tooltip: Kaçak Giriş Bekleme Süresi (gün)
       schengen_area: Schengen Alanı
       schengen_days_used: Kullanılan Schengen Günleri
       schengen_days_used_tooltip: Önceki 180 gün içinde Schengen Alanı'nda geçirilen gün sayısı.
@@ -66,7 +63,6 @@ tr:
       outside_visa: Vize süresi dışında
       overstay: 'SCHENGEN AŞIMI: +%{days} gün'
       valid_visa: Geçerli vize
-      wait: 'Bekleme: %{days} gün'
     until_date: "%{date} tarihine kadar"
     updating: Kaydedildi. Toplamlar güncelleniyor…
     view_table: Tabloda Görüntüle
@@ -75,5 +71,4 @@ tr:
     visa_status_ok: 'Vize Durumu: Tamam'
     visa_warning: Vize Gerekli!
     visits_count: Ziyaretler
-    waiting_period_tooltip: Daha önce süre aşımı yaptığınız için 180 günlük bir bekleme süresi uygulanmaktadır.
     year_summary: "%{year} Özeti"

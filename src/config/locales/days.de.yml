@@ -18,19 +18,18 @@ de:
     legend_outside: Außerhalb Schengen
     legend_overstay: Überschreitung
     legend_safe: Im Schengen (Sicher)
-    legend_waiting: Wartezeit
     loading: Wird geladen…
     max_days_reached: Höchststand
     max_remaining_days: Maximale verbleibende Tage - Ist die maximale Aufenthaltsdauer im Schengen-Raum, wenn Sie an diesem Tag erneut einreisen.
     meta_description: Visueller Schengen-Kalender zur Berechnung der 90/180-Tage-Regel. Erfassen Sie Reisen, prüfen Sie verbrauchte Tage und planen Sie Ihre nächste Einreise.
     need_help: Brauchen Sie Hilfe, die Regel zu verstehen?
-    next_entry_options: Früheste Wiedereinreisetermine
+    next_entry_options: Früheste geschätzte Einreisedaten
     no_visa_entered: Kein Visum eingegeben
     no_visits_this_year: Keine Besuche im Jahr %{year}
-    overstay_na: N/A
     overstay_tooltip: Sie haben die 90/180-Tage-Regel überschritten
     page_description: Nutzen Sie diesen interaktiven Schengen-Kalender, um Reisen zu erfassen, Ihr rollierendes 90/180-Tage-Kontingent zu berechnen und weitere Reisen zu planen.
     page_title: Schengen 90/180-Tage-Rechner
+    reentry_caution: Auch nach einer Überschreitung der Aufenthaltsdauer rechnet der Rechner nach der rollierenden 90/180-Tage-Regel. Die Schätzung berücksichtigt keine Einreiseverbote und bestätigt nicht, dass Sie wieder einreisen dürfen. Fragen Sie bei den zuständigen Behörden nach.
     refresh_error: Der Kalender konnte nicht aktualisiert werden. Versuchen Sie es erneut, um die neuesten Ergebnisse anzuzeigen.
     retry: Erneut versuchen
     save_error: Die Änderungen konnten nicht gespeichert werden. Prüfe deine Verbindung und versuche es erneut.
@@ -51,8 +50,6 @@ de:
       max_remaining_days: Maximal verbleibende Tage
       max_remaining_days_tooltip: Die Anzahl der Tage, die Sie im Schengen-Raum verbringen können, wenn Sie an diesem Tag einreisen.
       overstay_days: Überziehen Tage
-      overstay_wait: Wartezeit
-      overstay_wait_tooltip: Wartezeit für die erneute Einreise nach Überziehung (Tage)
       schengen_area: Schengen-Raum
       schengen_days_used: Genutzte Schengen-Tage
       schengen_days_used_tooltip: Die Anzahl der Tage im Schengen-Raum in den letzten 180 Tagen.
@@ -66,7 +63,6 @@ de:
       outside_visa: Außerhalb des Visumszeitraums
       overstay: 'SCHENGEN-ÜBERZUG: +%{days} Tage'
       valid_visa: Gültiges Visum
-      wait: 'Wartezeit: %{days} Tage'
     until_date: bis %{date}
     updating: Gespeichert. Summen werden aktualisiert…
     view_table: In Tabelle anzeigen
@@ -75,5 +71,4 @@ de:
     visa_status_ok: 'Visumstatus: OK'
     visa_warning: Visum erforderlich!
     visits_count: Besuche
-    waiting_period_tooltip: Da Sie zuvor die Aufenthaltsdauer überschritten haben, gilt eine Wartezeit von 180 Tagen.
     year_summary: "%{year} Zusammenfassung"

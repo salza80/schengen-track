@@ -18,19 +18,18 @@ zh-CN:
     legend_outside: 申根区外
     legend_overstay: 超期停留
     legend_safe: 在申根区（安全）
-    legend_waiting: 等待期
     loading: 正在加载…
     max_days_reached: 峰值
     max_remaining_days: 最大剩余天数 - 如果您在此日期重新进入，您可以在申根区停留的最长时间。
     meta_description: 使用可视化申根日历计算90/180天规则。添加过去和未来的旅行，查看已使用天数，并规划下次入境日期。
     need_help: 需要帮助理解规则吗？
-    next_entry_options: 最早再入境日期
+    next_entry_options: 预计最早入境日期
     no_visa_entered: 未输入签证
     no_visits_this_year: "%{year}年无访问"
-    overstay_na: 不适用
     overstay_tooltip: 您已超过90/180天规定
     page_description: 使用此交互式申根日历记录旅行、计算滚动90/180天停留额度，并规划未来行程。
     page_title: 申根90/180天计算器
+    reentry_caution: 逾期停留后，计算器仍按任意连续 180 天内最多停留 90 天的规则计算。估算不考虑入境禁令，也不代表您可以再次入境。请向相关主管部门核实。
     refresh_error: 无法刷新日历。请重试以查看最新结果。
     retry: 重试
     save_error: 无法保存更改。请检查网络连接后重试。
@@ -51,8 +50,6 @@ zh-CN:
       max_remaining_days: 最多剩余天数
       max_remaining_days_tooltip: 如果您在此日期进入，您可以在申根区停留的最多天数。
       overstay_days: 逾期停留天数
-      overstay_wait: 重新入境等待
-      overstay_wait_tooltip: 逾期重新入境等待时间（天）
       schengen_area: 申根区
       schengen_days_used: 已用申根天数
       schengen_days_used_tooltip: 在过去180天内在申根区内的天数。
@@ -66,7 +63,6 @@ zh-CN:
       outside_visa: 超出签证有效期
       overstay: 申根逗留超限：+%{days} 天
       valid_visa: 签证有效
-      wait: 等待：%{days} 天
     until_date: 直到 %{date}
     updating: 已保存。正在更新总计…
     view_table: 表格视图
@@ -75,5 +71,4 @@ zh-CN:
     visa_status_ok: 签证状态：正常
     visa_warning: 需要签证！
     visits_count: 访问次数
-    waiting_period_tooltip: 由于您之前超期停留，现在需要等待180天。
     year_summary: "%{year}年摘要"

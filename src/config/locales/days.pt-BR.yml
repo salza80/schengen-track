@@ -18,16 +18,15 @@ pt-BR:
     legend_outside: Fora de Schengen
     legend_overstay: Permanência Excessiva
     legend_safe: Em Schengen (Seguro)
-    legend_waiting: Período de Espera
     loading: Carregando…
     max_days_reached: Pico
     max_remaining_days: Dias máximos restantes - É o tempo máximo que você pode permanecer na área Schengen se reentrar neste dia.
     need_help: Precisa de ajuda para entender a regra?
-    next_entry_options: Datas de Reentrada Mais Próximas
+    next_entry_options: Primeiras datas estimadas de entrada
     no_visa_entered: Nenhum visto inserido
     no_visits_this_year: Nenhuma visita em %{year}
-    overstay_na: N/A
     overstay_tooltip: Você excedeu os 90/180 dias
+    reentry_caution: Após uma permanência além do limite, a calculadora continua aplicando a regra móvel de 90 dias em 180. A estimativa não considera proibições de entrada nem confirma que você pode retornar. Consulte as autoridades competentes.
     refresh_error: Não foi possível atualizar o calendário. Tente novamente para ver os resultados mais recentes.
     retry: Tentar novamente
     save_error: Não foi possível salvar as alterações. Verifique sua conexão e tente novamente.
@@ -48,8 +47,6 @@ pt-BR:
       max_remaining_days: Dias Máximos Restantes
       max_remaining_days_tooltip: O número de dias que você pode ficar na Área Schengen se entrar neste dia.
       overstay_days: Dias de Permanência Excessiva
-      overstay_wait: Espera para Reentrada
-      overstay_wait_tooltip: Espera para Reentrada após Permanência Excessiva (dias)
       schengen_area: Área Schengen
       schengen_days_used: Dias Schengen Usados
       schengen_days_used_tooltip: O número de dias dentro da Área Schengen nos últimos 180 dias.
@@ -63,7 +60,6 @@ pt-BR:
       outside_visa: Fora do período do visto
       overstay: 'EXCESSO NO SCHENGEN: +%{days} dias'
       valid_visa: Visto válido
-      wait: 'Espera: %{days} dias'
     until_date: até %{date}
     updating: Salvo. Atualizando totais…
     view_table: Ver em Tabela
@@ -72,5 +68,4 @@ pt-BR:
     visa_status_ok: 'Status do Visto: OK'
     visa_warning: Visto Necessário!
     visits_count: Visitas
-    waiting_period_tooltip: Como você excedeu anteriormente, um período de espera de 180 dias está em vigor.
     year_summary: Resumo de %{year}

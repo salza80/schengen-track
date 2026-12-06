@@ -1,4 +1,6 @@
 - unless current_person.visa_required? || @next_entry_days.nil?
+  - if @overstay && @next_entry_days.any?
+    %p.small.text-muted.mb-2= t('days.reentry_caution')
   - @next_entry_days.each do |day|
     - begin
       - entry_date = l(day.the_date, format: :long)

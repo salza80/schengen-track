@@ -18,16 +18,15 @@ ar:
     legend_outside: خارج شنغن
     legend_overstay: إقامة زائدة
     legend_safe: داخل شنغن (آمن)
-    legend_waiting: فترة الانتظار
     loading: جارٍ التحميل…
     max_days_reached: الحد الأقصى
     max_remaining_days: الحد الأقصى للأيام المتبقية هو أطول مدة يمكنك قضاؤها داخل شنغن إذا دخلت في هذا اليوم.
     need_help: هل تحتاج إلى مساعدة لفهم القاعدة؟
-    next_entry_options: أقرب تواريخ لإعادة الدخول
+    next_entry_options: أقرب تواريخ الدخول المقدّرة
     no_visa_entered: لم يتم إدخال تأشيرة
     no_visits_this_year: لا توجد زيارات في %{year}
-    overstay_na: غير متوفر
     overstay_tooltip: لقد تجاوزت حد ٩٠/١٨٠ يوماً
+    reentry_caution: تواصل الحاسبة تطبيق قاعدة 90 يوماً ضمن أي فترة متحركة من 180 يوماً بعد تجاوز مدة الإقامة. لا تأخذ التقديرات حظر الدخول في الحسبان ولا تؤكد إمكانية العودة. راجع السلطات المختصة.
     refresh_error: تعذر تحديث التقويم. حاول مجددًا لعرض أحدث النتائج.
     retry: حاول مجددًا
     save_error: تعذّر حفظ التغييرات. تحقّق من اتصالك وحاول مرة أخرى.
@@ -48,8 +47,6 @@ ar:
       max_remaining_days: الحد الأقصى للأيام المتبقية
       max_remaining_days_tooltip: عدد الأيام التي يمكنك قضاؤها داخل شنغن إذا دخلت في هذا اليوم.
       overstay_days: أيام الإقامة الزائدة
-      overstay_wait: مدة الانتظار
-      overstay_wait_tooltip: أيام الانتظار قبل إعادة الدخول بعد الإقامة الزائدة
       schengen_area: منطقة شنغن
       schengen_days_used: أيام شنغن المستخدمة
       schengen_days_used_tooltip: عدد الأيام التي قضيتها داخل شنغن خلال آخر ١٨٠ يوماً.
@@ -63,7 +60,6 @@ ar:
       outside_visa: خارج فترة التأشيرة
       overstay: 'إقامة زائدة في شنغن: +%{days} يوم'
       valid_visa: تأشيرة صالحة
-      wait: 'انتظار: %{days} يوم'
     until_date: حتى %{date}
     updating: تم الحفظ. جارٍ تحديث الإجماليات…
     view_table: عرض في جدول
@@ -72,5 +68,4 @@ ar:
     visa_status_ok: 'حالة التأشيرة: صالحة'
     visa_warning: التأشيرة مطلوبة!
     visits_count: الزيارات
-    waiting_period_tooltip: بسبب الإقامة الزائدة السابقة، تم تطبيق فترة انتظار قدرها ١٨٠ يوماً.
     year_summary: ملخص %{year}

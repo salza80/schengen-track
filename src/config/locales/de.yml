@@ -127,7 +127,6 @@ de:
       entries_unit: Einreisen
       overstay: "+%{count} %{unit}"
       per_limit: "/%{limit} %{unit}"
-      wait: "⏱%{count} %{unit}"
   default_description: Berechnen Sie Ihre visafreien Schengen-Tage mit unserem kostenlosen 90/180-Tage-Tracker. Verfolgen Sie die rollende 180-Tage-Regel für 29 europäische Länder. Planen Sie jetzt Ihre Europareise!
   default_title: Schengen Rechner | 90/180-Tage-Regel Tracker | Kostenlos
   errors:

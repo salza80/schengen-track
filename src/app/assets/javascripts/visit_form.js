@@ -51,7 +51,7 @@
         entries.hidden = !details || !details.visa_entries;
         entries.textContent = details ? details.visa_entries || '' : '';
         entries.classList.toggle('text-danger-emphasis', !!(details && details.visa_entries_exceeded));
-        ['overstay', 'wait'].forEach(function(kind) {
+        ['overstay', 'caution'].forEach(function(kind) {
           var warning = info.querySelector('[data-entry-' + kind + ']');
           warning.textContent = details ? details[kind] || '' : '';
           warning.hidden = !details || !details[kind];

@@ -174,6 +174,10 @@ module AgentCalculations
                  "Your planned trips appear to use #{days_used} Schengen #{'day'.pluralize(days_used)}, leaving #{days_remaining} #{'day'.pluralize(days_remaining)}."
                end
 
+      if calc.schengen_overstay?
+        result += ' The day-count estimate does not determine whether you may re-enter. Check with the relevant authorities.'
+      end
+
       "#{result} You can view, review, edit, or save a private copy by opening and confirming this one-use link: #{view_url}"
     end
 

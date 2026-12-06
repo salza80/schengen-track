@@ -20,7 +20,7 @@ class DaysHelperTest < ActionView::TestCase
 
   test 'a tooltip extends an occupied day through its actual last permitted date' do
     day = OpenStruct.new(the_date: Date.new(2027, 4, 29), schengen?: true, hasCountry?: false,
-                         schengen_days_count: 89, max_remaining_days: 1, overstay_days: 0, remaining_wait: nil)
+                         schengen_days_count: 89, max_remaining_days: 1, overstay_days: 0)
     assert_includes day_tooltip(day), 'April 30, 2027'
     day.max_remaining_days = 0
     refute_includes day_tooltip(day), 'Can stay:'
@@ -109,21 +109,6 @@ class DaysHelperTest < ActionView::TestCase
     assert_equal 'overstay', day_cell_class(day)
   end
   
-  test "day_cell_class returns waiting-period for warning days" do
-    day = OpenStruct.new(
-      the_date: Date.new(2024, 1, 1),
-      schengen?: false,
-      danger?: false,
-      warning?: true
-    )
-    
-    assert_equal 'waiting-period', day_cell_class(day)
-  end
-  
-  # ====================
-  # B. Tooltip Generation Tests
-  # ====================
-  
   test "day_tooltip includes country name" do
     country = OpenStruct.new(name: 'France')
     day = OpenStruct.new(
@@ -132,8 +117,7 @@ class DaysHelperTest < ActionView::TestCase
       stayed_country: country,
       schengen_days_count: nil,
       max_remaining_days: nil,
-      overstay_days: 0,
-      remaining_wait: nil
+      overstay_days: 0
     )
     
     tooltip = day_tooltip(day)
@@ -146,8 +130,7 @@ class DaysHelperTest < ActionView::TestCase
       hasCountry?: false,
       schengen_days_count: 45,
       max_remaining_days: nil,
-      overstay_days: 0,
-      remaining_wait: nil
+      overstay_days: 0
     )
     
     tooltip = day_tooltip(day)
@@ -160,8 +143,7 @@ class DaysHelperTest < ActionView::TestCase
       hasCountry?: false,
       schengen_days_count: nil,
       max_remaining_days: nil,
-      overstay_days: 5,
-      remaining_wait: nil
+      overstay_days: 5
     )
     
     tooltip = day_tooltip(day)
@@ -177,8 +159,7 @@ class DaysHelperTest < ActionView::TestCase
       the_date: Date.new(2024, 1, 1),
       schengen_days_count: 60,
       max_remaining_days: 30,
-      overstay_days: 0,
-      remaining_wait: nil
+      overstay_days: 0
     )
     
     tooltip = day_tooltip(day)
@@ -281,8 +262,7 @@ class DaysHelperTest < ActionView::TestCase
       has_limited_entries?: false,
       schengen_days_count: 30,
       max_remaining_days: 60,
-      overstay_days: 0,
-      remaining_wait: nil
+      overstay_days: 0
     )
     
     tooltip = day_tooltip(day)
@@ -301,8 +281,7 @@ class DaysHelperTest < ActionView::TestCase
       visa_valid?: false,
       schengen_days_count: 30,
       max_remaining_days: nil,
-      overstay_days: 0,
-      remaining_wait: nil
+      overstay_days: 0
     )
     
     tooltip = day_tooltip(day)
@@ -326,8 +305,7 @@ class DaysHelperTest < ActionView::TestCase
       visa_entries_allowed: 4,
       schengen_days_count: 45,
       max_remaining_days: 45,
-      overstay_days: 0,
-      remaining_wait: nil
+      overstay_days: 0
     )
     
     tooltip = day_tooltip(day)
@@ -350,8 +328,7 @@ class DaysHelperTest < ActionView::TestCase
       visa_entries_allowed: 2,
       schengen_days_count: 50,
       max_remaining_days: nil,
-      overstay_days: 0,
-      remaining_wait: nil
+      overstay_days: 0
     )
     
     tooltip = day_tooltip(day)
@@ -375,8 +352,7 @@ class DaysHelperTest < ActionView::TestCase
       visa_entries_allowed: 2,
       schengen_days_count: 95,
       max_remaining_days: nil,
-      overstay_days: 5,
-      remaining_wait: nil
+      overstay_days: 5
     )
     
     tooltip = day_tooltip(day)
@@ -396,8 +372,7 @@ class DaysHelperTest < ActionView::TestCase
       visa_valid?: false,  # Outside period
       schengen_days_count: 20,
       max_remaining_days: nil,
-      overstay_days: 0,
-      remaining_wait: nil
+      overstay_days: 0
     )
     
     tooltip = day_tooltip(day)
@@ -415,8 +390,7 @@ class DaysHelperTest < ActionView::TestCase
       visa: nil,
       schengen_days_count: nil,
       max_remaining_days: nil,
-      overstay_days: 0,
-      remaining_wait: nil
+      overstay_days: 0
     )
     
     tooltip = day_tooltip(day)

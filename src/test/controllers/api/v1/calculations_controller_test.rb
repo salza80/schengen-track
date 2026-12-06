@@ -40,6 +40,20 @@ module Api
         assert_match(/\Aagent_guest_/, user.email)
       end
 
+      test 'post-overstay entry date is a rolling estimate, not permission to enter' do
+        params = calculation_payload.merge(trips: [
+          { country_code: 'DE', entry_date: '2026-01-01', exit_date: '2026-04-01' }
+        ])
+        post api_v1_calculations_path, params: params, as: :json
+
+        assert_response :created
+        body = response.parsed_body
+        assert_equal 'overstay', body['status']
+        assert_equal 1, body['overstay_days']
+        assert_equal '2026-07-01', body['next_allowed_entry_date']
+        assert_includes body['user_message'], 'does not determine whether you may re-enter'
+      end
+
       test 'tracks successful agent api calculation event' do
         tracked = []
 

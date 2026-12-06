@@ -131,7 +131,6 @@ zh-CN:
       entries_unit: 次入境
       overstay: "+%{count} %{unit}"
       per_limit: "/%{limit} %{unit}"
-      wait: "⏱%{count} %{unit}"
   default_description: 使用我们的免费90/180天追踪器计算您的申根免签天数。追踪29个欧洲国家的滚动180天规则。立即开始规划您的欧洲之旅！
   default_title: 申根计算器 | 90/180天规则追踪 | 免费
   errors:

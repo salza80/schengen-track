@@ -121,9 +121,7 @@ class DaysController < ApplicationController
               else
                 'safe'
               end,
-      last_calculated_date: today_day.the_date,
-      in_waiting_period: today_day.warning?,
-      outside_schengen: !today_day.schengen?
+      last_calculated_date: today_day.the_date
     }
     
     # Add visa status for visa-required users ONLY when in Schengen

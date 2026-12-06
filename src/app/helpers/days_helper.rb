@@ -22,7 +22,6 @@ module DaysHelper
     # Check for critical violations first
     return 'overstay' if day.danger?
     return 'overstay' if day.respond_to?(:visa_warning?) && day.visa_warning?
-    return 'waiting-period' if day.warning?
 
     return 'in-schengen-safe' if day.schengen?
     return 'outside-schengen' if day.hasCountry?
@@ -79,7 +78,6 @@ module DaysHelper
 
     warnings = day_warnings(day)
     parts << content_tag(:span, "⚠️ #{warnings[:overstay]}", class: 'text-danger') if warnings[:overstay]
-    parts << content_tag(:span, "⏱ #{warnings[:wait]}", class: 'text-warning') if warnings[:wait]
 
     safe_join(parts, tag.br)
   end
@@ -89,8 +87,7 @@ module DaysHelper
     return {} unless day
 
     {
-      overstay: (t('days.tooltip.overstay', days: day.overstay_days) if day.overstay_days.positive?),
-      wait: (t('days.tooltip.wait', days: day.remaining_wait) if day.remaining_wait)
+      overstay: (t('days.tooltip.overstay', days: day.overstay_days) if day.overstay_days.positive?)
     }.compact
   end
 

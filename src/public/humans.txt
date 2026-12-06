@@ -6,7 +6,7 @@ Contact: support@schengen-calculator.com
 Name: Schengen Calculator
 Website: https://schengen-calculator.com
 Source: https://github.com/salza80/schengen-track
-Description: Independent Schengen Area 90/180-day calculator and travel tracker.
+Description: Schengen 90/180-day calculator and travel tracker
 
 /* THANKS */
 Open-source contributors and maintainers of the libraries listed in the project manifests.

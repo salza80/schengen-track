@@ -102,7 +102,7 @@ es:
           answer: El ETIAS (Sistema Europeo de Información y Autorización de Viajes) es una autorización para viajeros exentos de visa que visitan países europeos que la exigen. Su inicio está previsto para el segundo trimestre de 2027, pero aún no se aceptan solicitudes. La implementación será gradual. Los ciudadanos de países como EE. UU., Reino Unido, Canadá, Australia y otros que actualmente no necesitan visa necesitarán aprobación ETIAS. Es similar al ESTA de EE. UU. y costará 20 EUR, con algunas exenciones. Será válido hasta 3 años o hasta que expire el pasaporte, lo que ocurra primero.
           question: "¿Qué es ETIAS y quién lo necesita?"
         q9:
-          answer: "¡Sí! La calculadora admite tanto viajeros exentos de visa como aquellos con visas Schengen de corta estadía. Simplemente ingrese los detalles de su visa (fecha de inicio, fecha de finalización, número de entradas) y su registro de viaje. La calculadora rastreará tanto su límite de 90/180 días como sus restricciones específicas de visa."
+          answer: "Sí. Introduce las fechas de validez de tu visado, el número de entradas permitidas y tu historial de viajes. La calculadora comprueba esas fechas y entradas y aplica la regla de los 90 días en un período móvil de 180 días. No comprueba la duración de la estancia indicada en la etiqueta del visado. Si tu visado permite menos días, respeta ese límite más corto."
           question: "¿Puedo usar la Calculadora Schengen si tengo una visa Schengen?"
         title: Preguntas Frecuentes
       faq_link: Preguntas Frecuentes

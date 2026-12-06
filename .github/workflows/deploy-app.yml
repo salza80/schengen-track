@@ -14,14 +14,11 @@ on:
       cloudfront_distribution_id:
         required: true
         type: string
-      robots_source:
+      staging_crawler_policies:
+        description: Use the staging robots.txt and ai.txt policies together
         required: false
-        type: string
-        default: ''
-      ai_policy_source:
-        required: false
-        type: string
-        default: ''
+        type: boolean
+        default: false
       recache_urls_file:
         required: false
         type: string
@@ -83,18 +80,11 @@ jobs:
         run: cp secrets.yml.example secrets.yml
         working-directory: ./src/config
 
-      - name: Copy robots.txt override
-        if: ${{ inputs.robots_source != '' }}
-        env:
-          ROBOTS_SOURCE: ${{ inputs.robots_source }}
-        run: cp "$ROBOTS_SOURCE" ../public/robots.txt
-        working-directory: ./src/config
-
-      - name: Copy ai.txt override
-        if: ${{ inputs.ai_policy_source != '' }}
-        env:
-          AI_POLICY_SOURCE: ${{ inputs.ai_policy_source }}
-        run: cp "$AI_POLICY_SOURCE" ../public/.well-known/ai.txt
+      - name: Apply staging crawler policies
+        if: ${{ inputs.staging_crawler_policies }}
+        run: |
+          cp robots.txt.staging ../public/robots.txt
+          cp ai.txt.staging ../public/.well-known/ai.txt
         working-directory: ./src/config
 
       - name: CDK Deploy

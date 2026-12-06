@@ -93,7 +93,7 @@
           %i.fa.fa-plane-arrival
           = t('days.next_entry_options')
       .card-body.p-2
-        - if @overstay
+        - if @next_entry_after_recent_overstay
           %p.small.text-muted.mb-2= t('days.reentry_caution')
         - @next_entry_days.each do |day|
           .next-entry-item.border-bottom.py-2.px-2

@@ -29,7 +29,7 @@ tr:
     overstay_tooltip: 90/180 günü aştınız
     page_description: Seyahatlerinizi kaydetmek, 90/180 günlük hareketli hakkınızı hesaplamak ve gelecek seyahatleri planlamak için bu etkileşimli Schengen takvimini kullanın.
     page_title: Schengen 90/180 Gün Hesaplayıcı
-    reentry_caution: Kalış süresi aşıldıktan sonra da hesaplayıcı, geriye dönük 180 gün içinde 90 gün kuralını uygular. Tahmin, giriş yasaklarını hesaba katmaz ve yeniden giriş izni verildiği anlamına gelmez. Yetkili makamlara danışın.
+    reentry_caution: Kayıtlı seyahatleriniz, girişten önceki bir yıl içinde Schengen bölgesinde izin verilen kalış süresini aştığınızı gösteriyor. Yeniden giriş yapmadan önce yetkili makamlara danışın.
     refresh_error: Takvim yenilenemedi. Son sonuçları görmek için tekrar deneyin.
     retry: Tekrar dene
     save_error: Değişiklikler kaydedilemedi. Bağlantınızı kontrol edip tekrar deneyin.

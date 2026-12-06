@@ -29,7 +29,7 @@ de:
     overstay_tooltip: Sie haben die 90/180-Tage-Regel überschritten
     page_description: Nutzen Sie diesen interaktiven Schengen-Kalender, um Reisen zu erfassen, Ihr rollierendes 90/180-Tage-Kontingent zu berechnen und weitere Reisen zu planen.
     page_title: Schengen 90/180-Tage-Rechner
-    reentry_caution: Auch nach einer Überschreitung der Aufenthaltsdauer rechnet der Rechner nach der rollierenden 90/180-Tage-Regel. Die Schätzung berücksichtigt keine Einreiseverbote und bestätigt nicht, dass Sie wieder einreisen dürfen. Fragen Sie bei den zuständigen Behörden nach.
+    reentry_caution: Ihre erfassten Reisen zeigen, dass Sie im Jahr vor der Einreise die zulässige Aufenthaltsdauer im Schengen-Raum überschritten haben. Fragen Sie vor der Wiedereinreise bei den zuständigen Behörden nach.
     refresh_error: Der Kalender konnte nicht aktualisiert werden. Versuchen Sie es erneut, um die neuesten Ergebnisse anzuzeigen.
     retry: Erneut versuchen
     save_error: Die Änderungen konnten nicht gespeichert werden. Prüfe deine Verbindung und versuche es erneut.

@@ -90,6 +90,10 @@ module Schengen
       @day_calc.schengen_overstay?
     end
 
+    def next_entry_after_recent_overstay?
+      @day_calc&.next_entry_after_recent_overstay? || false
+    end
+
     private
 
     # schengen not applicable

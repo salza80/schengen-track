@@ -34,8 +34,10 @@ class StayAllowanceTest < ActiveSupport::TestCase
     entry = Date.new(2026, 7, 1)
 
     assert calc.schengen_overstay?
-    refute calc.schengen_overstay?(before: Date.new(2026, 4, 1))
-    assert calc.schengen_overstay?(before: Date.new(2026, 4, 2))
+    refute calc.recent_schengen_overstay?(before: Date.new(2026, 4, 1))
+    assert calc.recent_schengen_overstay?(before: Date.new(2026, 4, 2))
+    assert calc.recent_schengen_overstay?(before: Date.new(2027, 4, 1))
+    refute calc.recent_schengen_overstay?(before: Date.new(2027, 4, 2))
     assert violation.danger?
     assert_equal 91, violation.schengen_days_count
     assert_equal 1, violation.overstay_days

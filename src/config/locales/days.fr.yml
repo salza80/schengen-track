@@ -29,7 +29,7 @@ fr:
     overstay_tooltip: Vous avez dépassé les 90/180 jours
     page_description: Utilisez ce calendrier Schengen interactif pour enregistrer vos voyages, calculer votre quota glissant de 90/180 jours et planifier vos futurs déplacements.
     page_title: Calculateur de jours Schengen 90/180
-    reentry_caution: Après un dépassement de la durée de séjour, le calculateur continue d’appliquer la règle des 90 jours sur toute période de 180 jours. L’estimation ne tient pas compte des interdictions d’entrée et ne confirme pas que vous pouvez revenir. Renseignez-vous auprès des autorités compétentes.
+    reentry_caution: Vos voyages enregistrés indiquent un dépassement de la durée de séjour dans l’espace Schengen au cours de l’année précédant l’entrée. Renseignez-vous auprès des autorités compétentes avant de revenir.
     refresh_error: Le calendrier n’a pas pu être actualisé. Réessayez pour afficher les derniers résultats.
     retry: Réessayer
     save_error: Les modifications n’ont pas pu être enregistrées. Vérifiez votre connexion et réessayez.

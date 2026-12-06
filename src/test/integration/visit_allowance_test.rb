@@ -102,6 +102,7 @@ class VisitAllowanceTest < ActionDispatch::IntegrationTest
     get private_days_path(locale: :en, year: 2026)
     assert_response :success
     caution = I18n.t('days.reentry_caution')
+    assert_select '.sidebar-section p', text: caution, count: 1
     %w[2026-01-01 2026-06-30].each do |date|
       assert_select ".day-cell[data-date='#{date}']" do |cells|
         refute_includes cells.first['data-bs-title'], caution
@@ -112,6 +113,36 @@ class VisitAllowanceTest < ActionDispatch::IntegrationTest
       assert_includes tooltip, "Under the 90/180 rule: 90 more days, through #{I18n.l(Date.new(2026, 9, 28), format: :long)}"
       assert_includes tooltip, caution
     end
+  end
+
+  test 'the re-entry caution includes the one-year boundary and expires the next day' do
+    @person.visits.delete_all
+    @person.visits.create!(country: countries(:Germany), entry_date: '2026-01-01', exit_date: '2026-04-01')
+    caution = I18n.t('days.reentry_caution')
+
+    cautions = %w[2027-04-01 2027-04-02].map do |date|
+      get max_stay_info_visits_path(locale: :en, format: :json), params: { date: date, country_code: 'DE' }
+      assert_response :success
+      result = response.parsed_body
+      assert_equal 90, result['max_days']
+      result.dig('entry_info', 'caution')
+    end
+    assert_equal [caution, nil], cautions
+
+    @person.visits.create!(country: countries(:Germany), entry_date: '2027-04-04', exit_date: '2027-04-04')
+    get private_days_path(locale: :en, year: 2027)
+    assert_response :success
+    assert_select ".day-cell[data-date='2027-04-01']" do |cells|
+      assert_includes cells.first['data-bs-title'], caution
+    end
+    assert_select ".day-cell[data-date='2027-04-02']" do |cells|
+      refute_includes cells.first['data-bs-title'], caution
+    end
+    assert_select '.sidebar-section p', text: caution, count: 0
+
+    get private_visits_path(locale: :en)
+    assert_response :success
+    assert_select '.sidebar-section p', text: caution, count: 0
   end
 
   test 'the next visit permits the shared border date but not an overlapping extra day' do

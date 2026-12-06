@@ -22,7 +22,7 @@ pt-BR:
     max_days_reached: Pico
     max_remaining_days: Dias máximos restantes - É o tempo máximo que você pode permanecer na área Schengen se reentrar neste dia.
     need_help: Precisa de ajuda para entender a regra?
-    next_entry_options: Primeiras datas estimadas de entrada
+    next_entry_options: Próximas datas de entrada pela regra 90/180
     no_visa_entered: Nenhum visto inserido
     no_visits_this_year: Nenhuma visita em %{year}
     overstay_tooltip: Você excedeu os 90/180 dias

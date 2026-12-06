@@ -23,7 +23,7 @@ tr:
     max_remaining_days: Maksimum kalan günler - Bu günde yeniden girdiğinizde Schengen alanında kalabileceğiniz maksimum süre.
     meta_description: 90/180 gün kuralını hesaplamak için görsel Schengen takvimi. Seyahatlerinizi ekleyin, kullandığınız günleri görün ve sonraki girişinizi planlayın.
     need_help: Kuralı anlamak için yardıma mı ihtiyacınız var?
-    next_entry_options: Tahmini en erken giriş tarihleri
+    next_entry_options: 90/180 gün kuralına göre sonraki giriş tarihleri
     no_visa_entered: Vize girilmedi
     no_visits_this_year: "%{year} yılında ziyaret yok"
     overstay_tooltip: 90/180 günü aştınız

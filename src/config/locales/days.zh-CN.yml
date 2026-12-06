@@ -23,7 +23,7 @@ zh-CN:
     max_remaining_days: 最大剩余天数 - 如果您在此日期重新进入，您可以在申根区停留的最长时间。
     meta_description: 使用可视化申根日历计算90/180天规则。添加过去和未来的旅行，查看已使用天数，并规划下次入境日期。
     need_help: 需要帮助理解规则吗？
-    next_entry_options: 预计最早入境日期
+    next_entry_options: 按 90/180 天规则计算的后续入境日期
     no_visa_entered: 未输入签证
     no_visits_this_year: "%{year}年无访问"
     overstay_tooltip: 您已超过90/180天规定

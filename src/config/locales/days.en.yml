@@ -22,7 +22,7 @@ en:
     max_days_reached: Peak
     max_remaining_days: Max remaining days - Is the maximum amount of time you can stay in the Schengen area if you re-enter on this day.
     need_help: Need help understanding the rule?
-    next_entry_options: Earliest estimated entry dates
+    next_entry_options: Next entry dates under the 90/180 rule
     no_visa_entered: No visa entered
     no_visits_this_year: No visits in %{year}
     overstay_tooltip: You have overstayed the 90/180 days

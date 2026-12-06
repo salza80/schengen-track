@@ -22,7 +22,7 @@ ar:
     max_days_reached: الحد الأقصى
     max_remaining_days: الحد الأقصى للأيام المتبقية هو أطول مدة يمكنك قضاؤها داخل شنغن إذا دخلت في هذا اليوم.
     need_help: هل تحتاج إلى مساعدة لفهم القاعدة؟
-    next_entry_options: أقرب تواريخ الدخول المقدّرة
+    next_entry_options: تواريخ الدخول التالية وفق قاعدة 90/180 يوماً
     no_visa_entered: لم يتم إدخال تأشيرة
     no_visits_this_year: لا توجد زيارات في %{year}
     overstay_tooltip: لقد تجاوزت حد ٩٠/١٨٠ يوماً

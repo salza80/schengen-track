@@ -1,9 +1,3 @@
-# Deny browser features this app does not use.
-Rails.application.config.permissions_policy do |f|
-  f.camera :none
-  f.geolocation :none
-  f.gyroscope :none
-  f.microphone :none
-  f.payment :none
-  f.usb :none
-end
+# Rails' permissions_policy DSL emits the legacy Feature-Policy header.
+Rails.application.config.action_dispatch.default_headers['Permissions-Policy'] =
+  'camera=(), geolocation=(), gyroscope=(), microphone=(), payment=(), usb=()'

@@ -230,6 +230,14 @@ for completion, runs deployed smoke tests, and pre-warms the configured URLs.
 Any failed smoke test or cache warm-up fails the workflow.
 Smoke tests fetch linked page assets and the Font Awesome fonts referenced by
 compiled CSS, checking that fonts are nonempty and have the expected MIME type.
+They also request the public policy files and check their media type, alias
+contents, and response headers.
+
+Edit `src/public/.well-known/ai.txt` and `src/public/.well-known/security.txt`
+to update the public policies. The root paths serve those same files. Keep the
+production AI policy consistent with `robots.txt`. Staging substitutes separate
+policies that deny crawling and AI use. Verify the vulnerability contact and
+renew the `Expires` field before the security policy expires.
 
 Warm-up target files contain only the environment hostname. The generator expands
 shared public routes across all catalogue locales and adds eligible nationality
@@ -252,7 +260,9 @@ Existing origin HSTS headers take precedence, and preload remains off. Rails
 supplies document CSP from its fingerprinted asset metadata; CloudFront adds a
 script-free fallback for static/error responses that bypass that middleware.
 Origin CSP takes precedence, including the recovery/claim policy. Keep public
-HTML nonce-free. Production domain
+HTML nonce-free. Rails sends `Permissions-Policy` for documents, and CloudFront
+supplies the same policy for responses that lack an origin header. Keep the
+unused browser feature directives aligned in both layers. Production domain
 scan results can still reflect an older release until a manual production
 deployment and cache invalidation complete.
 

@@ -7,6 +7,10 @@ require 'ipaddr'
 $app ||= Rack::Builder.parse_file("#{__dir__}/config.ru")
 
 RELATIVE_URL_ROOT = ENV['RAILS_RELATIVE_URL_ROOT']
+STATIC_SITE_DOCUMENTS = %w[
+  /robots.txt /llms.txt /llms-full.txt /ads.txt /openapi.json
+  /ai.txt /.well-known/ai.txt /security.txt /.well-known/security.txt /humans.txt
+].freeze
 
 def trusted_cloudfront_request?(request_context)
   role = ENV['CLOUDFRONT_SIGNER_ROLE_ARN'].to_s
@@ -56,9 +60,8 @@ def serve_static_file(path, method: 'GET')
   status, headers, body = Rack::Files.new(File.join(__dir__, 'public')).call(
     'PATH_INFO' => path, 'SCRIPT_NAME' => '', 'REQUEST_METHOD' => method
   )
-  if status == 200 && File.extname(path).downcase == '.txt'
-    content_type_header = headers.keys.find { |key| key.casecmp('content-type').zero? } || 'content-type'
-    headers = headers.merge(content_type_header => 'text/plain; charset=utf-8')
+  if status == 200 && headers['content-type'] == 'text/plain'
+    headers['content-type'] = 'text/plain; charset=utf-8'
   end
   lambda_response(status, headers, body, head: method == 'HEAD')
 end
@@ -110,16 +113,8 @@ def handler(event:, context:)
     path = '/' if path.empty?
   end
 
-  # Explicitly serve static SEO files as static files
-  # These must be handled before API format checking since .txt and .xml are considered API formats
-  # Handle crawler and security policy files before API format checking.
-  static_policy_files = [
-    '/robots.txt', '/llms.txt', '/llms-full.txt', '/ads.txt',
-    '/ai.txt', '/.well-known/ai.txt',
-    '/security.txt', '/.well-known/security.txt', '/humans.txt'
-  ]
-  static_site_document = path == '/openapi.json' || path == '/sitemap.xml' || path.start_with?('/sitemap')
-  if static_policy_files.include?(path) || static_site_document
+  # Serve public documents before treating their extensions as API formats.
+  if STATIC_SITE_DOCUMENTS.include?(path) || path.start_with?('/sitemap')
     response = serve_static_file(path, method: httpMethod)
     return response if response['statusCode'] != 404
   end

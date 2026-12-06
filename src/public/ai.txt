@@ -1,18 +1,1 @@
-# IETF AI.TXT Internet-Draft: draft-car-ai-txt-wellknown-00
-Spec-Version: 1.0
-Site-Name: Schengen Calculator
-Site-URL: https://schengen-calculator.com
-Description: Free independent tool for tracking Schengen Area short-stay travel under the 90/180-day rule.
-Contact: mailto:support@schengen-calculator.com
-Training: deny
-Scraping: allow
-Indexing: allow
-Caching: allow
-Attribution: recommended
-
-# These training exceptions mirror the dedicated training crawler groups in robots.txt.
-Agent: GPTBot
-  Training: allow
-
-Agent: ClaudeBot
-  Training: allow
+.well-known/ai.txt

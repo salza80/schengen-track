@@ -18,6 +18,10 @@ on:
         required: false
         type: string
         default: ''
+      ai_policy_source:
+        required: false
+        type: string
+        default: ''
       recache_urls_file:
         required: false
         type: string
@@ -84,6 +88,13 @@ jobs:
         env:
           ROBOTS_SOURCE: ${{ inputs.robots_source }}
         run: cp "$ROBOTS_SOURCE" ../public/robots.txt
+        working-directory: ./src/config
+
+      - name: Copy ai.txt override
+        if: ${{ inputs.ai_policy_source != '' }}
+        env:
+          AI_POLICY_SOURCE: ${{ inputs.ai_policy_source }}
+        run: cp "$AI_POLICY_SOURCE" ../public/.well-known/ai.txt
         working-directory: ./src/config
 
       - name: CDK Deploy

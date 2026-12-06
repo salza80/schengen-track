@@ -273,7 +273,7 @@ export class HttpApiConstruct extends Construct {
     const permissionsPolicyHeader = {
       header: 'Permissions-Policy',
       value: 'camera=(), geolocation=(), gyroscope=(), microphone=(), payment=(), usb=()',
-      override: true,
+      override: false,
     };
 
     // Cover responses that bypass Rails, including static assets. Match Rails'

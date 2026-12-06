@@ -72,6 +72,30 @@ class LambdaHttpTest < ActiveSupport::TestCase
     end
   end
 
+  test 'public policy URLs serve UTF-8 text through the Lambda handler' do
+    {
+      '/ai.txt' => '.well-known/ai.txt',
+      '/.well-known/ai.txt' => '.well-known/ai.txt',
+      '/security.txt' => '.well-known/security.txt',
+      '/.well-known/security.txt' => '.well-known/security.txt',
+      '/humans.txt' => 'humans.txt'
+    }.each do |path, file|
+      with_rack_app(->(_env) { flunk "Expected #{path} to bypass the Rails app" }) do
+        response = lambda_get(path)
+        assert_equal 200, response.fetch('statusCode'), path
+        assert_equal 'text/plain; charset=utf-8', response.fetch('headers').fetch('content-type'), path
+        assert_equal Rails.root.join('public', file).binread, Base64.strict_decode64(response.fetch('body')), path
+
+        event = lambda_event(path)
+        event.fetch('requestContext').fetch('http')['method'] = 'HEAD'
+        head = handler(event: event, context: lambda_context)
+        assert_equal 200, head.fetch('statusCode'), path
+        assert_equal response.fetch('headers'), head.fetch('headers'), path
+        assert_empty head.fetch('body'), path
+      end
+    end
+  end
+
   test 'dynamic binary responses are encoded and closed' do
     bytes = "\x00\xFF".b
     body = Object.new

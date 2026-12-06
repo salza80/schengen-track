@@ -62,6 +62,22 @@ for path in / /en/visits /en/days /en/about /en/blog /en/users/sign_in; do
   fetch "page-$name" "$path"
 done
 
+echo "Checking public policy files and Permissions-Policy"
+permissions_policy='camera=\(\), geolocation=\(\), gyroscope=\(\), microphone=\(\), payment=\(\), usb=\(\)'
+assert_header page-_ permissions-policy "$permissions_policy"
+for path in /ai.txt /.well-known/ai.txt /security.txt /.well-known/security.txt /humans.txt; do
+  name="policy${path//\//_}"
+  fetch "$name" "$path"
+  [ -s "$tmp_dir/$name.body" ] || fail "empty policy file: $path"
+  assert_header "$name" content-type 'text/plain;[[:space:]]*charset=utf-8'
+  assert_header "$name" permissions-policy "$permissions_policy"
+  assert_no_header "$name" set-cookie
+done
+for file in ai.txt security.txt; do
+  cmp -s "$tmp_dir/policy_$file.body" "$tmp_dir/policy_.well-known_$file.body" ||
+    fail "/$file differs from /.well-known/$file"
+done
+
 echo "Checking anonymous calculator caching"
 fetch visits-first /en/visits
 assert_eventual_cache_hit visits-second /en/visits

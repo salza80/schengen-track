@@ -56,6 +56,10 @@ def serve_static_file(path, method: 'GET')
   status, headers, body = Rack::Files.new(File.join(__dir__, 'public')).call(
     'PATH_INFO' => path, 'SCRIPT_NAME' => '', 'REQUEST_METHOD' => method
   )
+  if status == 200 && File.extname(path).downcase == '.txt'
+    content_type_header = headers.keys.find { |key| key.casecmp('content-type').zero? } || 'content-type'
+    headers = headers.merge(content_type_header => 'text/plain; charset=utf-8')
+  end
   lambda_response(status, headers, body, head: method == 'HEAD')
 end
 
@@ -108,8 +112,14 @@ def handler(event:, context:)
 
   # Explicitly serve static SEO files as static files
   # These must be handled before API format checking since .txt and .xml are considered API formats
-  # Handle: robots.txt, llms.txt, ads.txt, openapi.json, sitemap.xml, sitemap-*.xml
-  if path == '/robots.txt' || path == '/llms.txt' || path == '/llms-full.txt' || path == '/ads.txt' || path == '/openapi.json' || path == '/sitemap.xml' || path.start_with?('/sitemap')
+  # Handle crawler and security policy files before API format checking.
+  static_policy_files = [
+    '/robots.txt', '/llms.txt', '/llms-full.txt', '/ads.txt',
+    '/ai.txt', '/.well-known/ai.txt',
+    '/security.txt', '/.well-known/security.txt', '/humans.txt'
+  ]
+  static_site_document = path == '/openapi.json' || path == '/sitemap.xml' || path.start_with?('/sitemap')
+  if static_policy_files.include?(path) || static_site_document
     response = serve_static_file(path, method: httpMethod)
     return response if response['statusCode'] != 404
   end

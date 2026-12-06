@@ -8,7 +8,8 @@ const PUBLIC_PAGE_PATHS = [
 ];
 const PUBLIC_DOCUMENT_PATHS = [
   '/sitemap.xml', '/favicon.ico', '/robots.txt', '/llms.txt',
-  '/llms-full.txt', '/openapi.json', '/ads.txt', '/api/docs'
+  '/llms-full.txt', '/openapi.json', '/ads.txt', '/api/docs',
+  '/ai.txt', '/.well-known/ai.txt', '/security.txt', '/.well-known/security.txt', '/humans.txt'
 ];
 
 // Use the same generated presentation data and English nationality slugs as

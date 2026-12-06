@@ -48,6 +48,16 @@ test('responses bypassing Rails get a script-free CSP without replacing origin p
   }
 });
 
+test('every behavior supplies the Permissions-Policy header when the origin omits it', () => {
+  for (const b of [config.DefaultCacheBehavior, ...config.CacheBehaviors]) {
+    expect(responseConfig(b).CustomHeadersConfig.Items).toContainEqual({
+      Header: 'Permissions-Policy',
+      Value: 'camera=(), geolocation=(), gyroscope=(), microphone=(), payment=(), usb=()',
+      Override: false,
+    });
+  }
+});
+
 test('all origin paths require IAM signatures from the dedicated edge role', () => {
   const edgeStack = stack.node.root.node.findChild('CacheTestOriginEdge') as cdk.Stack;
   expect(edgeStack.synthesizer).toBeInstanceOf(cdk.CliCredentialsStackSynthesizer);
@@ -309,7 +319,9 @@ test('personalized menus are never edge cached and receive the real session', ()
     expect(originConfig(b).CookiesConfig.Cookies).toContain('_schengen_track_session');
     expect(originConfig(b).CookiesConfig.Cookies).toContain('has_calculator_session');
     expect(originConfig(b).CookiesConfig.Cookies).toContain('has_flash_message');
-    expect(responseConfig(b).CustomHeadersConfig).toBeUndefined();
+    expect(responseConfig(b).CustomHeadersConfig.Items).not.toContainEqual(
+      expect.objectContaining({ Header: 'Cache-Control' })
+    );
   }
 });
 
@@ -367,7 +379,9 @@ test('CSRF bootstrap routes are never edge cached', () => {
     const b = behavior(path);
     expect(b.CachePolicyId).toBe('4135ea2d-6df8-44a3-9df3-4b5a84be39ad');
     expect(originConfig(b).CookiesConfig.Cookies).toContain('_schengen_track_session');
-    expect(responseConfig(b).CustomHeadersConfig).toBeUndefined();
+    expect(responseConfig(b).CustomHeadersConfig.Items).not.toContainEqual(
+      expect.objectContaining({ Header: 'Cache-Control' })
+    );
   }
 });
 
@@ -530,8 +544,12 @@ test('authentication routes overwrite viewer identity without rewriting OAuth UR
   }
 });
 
-test('legal pages and API docs share a session-free cache', () => {
-  for (const path of ['/disclaimer*', '/*/disclaimer*', '/privacy*', '/*/privacy*', '/datadeletion*', '/*/datadeletion*', '/api/docs', '/robots.txt', '/sitemap*']) {
+test('legal pages and public documents share a session-free cache', () => {
+  for (const path of [
+    '/disclaimer*', '/*/disclaimer*', '/privacy*', '/*/privacy*', '/datadeletion*', '/*/datadeletion*',
+    '/api/docs', '/robots.txt', '/sitemap*',
+    '/ai.txt', '/.well-known/ai.txt', '/security.txt', '/.well-known/security.txt', '/humans.txt'
+  ]) {
     const b = behavior(path);
     const policy = cacheConfig(b);
     expect(originProfile(b)).toBe('public');

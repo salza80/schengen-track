@@ -61,7 +61,9 @@ de:
       no_schengen_limit: Die Schengen-Regel von 90 Tagen innerhalb von 180 Tagen gilt nicht für Ihre Staatsangehörigkeit.
       no_visa: Kein Visum
       outside_visa: Außerhalb des Visumszeitraums
-      overstay: 'SCHENGEN-ÜBERZUG: +%{days} Tage'
+      overstay:
+        one: 'SCHENGEN-ÜBERZUG: +%{count} Tag'
+        other: 'SCHENGEN-ÜBERZUG: +%{count} Tage'
       valid_visa: Gültiges Visum
     until_date: bis %{date}
     updating: Gespeichert. Summen werden aktualisiert…

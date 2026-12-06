@@ -61,7 +61,9 @@ zh-CN:
       no_schengen_limit: 申根区每180天内停留90天的限制不适用于您的国籍。
       no_visa: 无签证
       outside_visa: 超出签证有效期
-      overstay: 申根逗留超限：+%{days} 天
+      overstay:
+        one: 申根逗留超限：+%{count} 天
+        other: 申根逗留超限：+%{count} 天
       valid_visa: 签证有效
     until_date: 直到 %{date}
     updating: 已保存。正在更新总计…

@@ -51,7 +51,22 @@ module Api
         assert_equal 'overstay', body['status']
         assert_equal 1, body['overstay_days']
         assert_equal '2026-07-01', body['next_entry_date']
-        assert_includes body['user_message'], 'Check with the relevant authorities about re-entry after an overstay.'
+        assert_equal I18n.t('days.reentry_caution', locale: :en), body['reentry_caution']
+        assert_includes body['user_message'], body['reentry_caution']
+      end
+
+      test 'keeps historical overstays without a re-entry caution after one year' do
+        params = calculation_payload.merge(trips: [
+          { country_code: 'DE', entry_date: '2026-01-01', exit_date: '2026-04-01' },
+          { country_code: 'DE', entry_date: '2027-04-03', exit_date: '2027-04-04' }
+        ])
+        post api_v1_calculations_path, params: params, as: :json
+
+        assert_response :created
+        body = response.parsed_body
+        assert_equal 'overstay', body['status']
+        assert_equal '2027-04-05', body['next_entry_date']
+        assert_nil body['reentry_caution']
       end
 
       test 'tracks successful agent api calculation event' do

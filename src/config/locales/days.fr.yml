@@ -61,7 +61,9 @@ fr:
       no_schengen_limit: La limite Schengen de 90 jours sur 180 ne s’applique pas à votre nationalité.
       no_visa: Pas de visa
       outside_visa: En dehors de la période de visa
-      overstay: 'DÉPASSEMENT SCHENGEN : +%{days} jours'
+      overstay:
+        one: 'DÉPASSEMENT SCHENGEN : +%{count} jour'
+        other: 'DÉPASSEMENT SCHENGEN : +%{count} jours'
       valid_visa: Visa valide
     until_date: jusqu'au %{date}
     updating: Enregistré. Mise à jour des totaux…

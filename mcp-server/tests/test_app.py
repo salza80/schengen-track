@@ -249,6 +249,21 @@ class AppTest(unittest.TestCase):
         self.assertEqual("agent-secret", captured["headers"]["x-schengen-agent-auth"])
         self.assertTrue(captured["headers"]["x-schengen-agent-client-id"])
 
+    def test_mcp_shows_the_reentry_caution_directly_after_the_date(self):
+        caution = (
+            "Your recorded trips show a Schengen overstay in the year before entry. "
+            "Check with the relevant authorities before re-entering."
+        )
+        result = self.app.format_tool_response({
+            "status": "overstay",
+            "overstay_days": 1,
+            "next_entry_date": "2026-07-01",
+            "reentry_caution": caution,
+        })
+
+        main_text = result.split("\n\nRaw calculation data:", 1)[0]
+        self.assertIn(f"Next entry date under the 90/180-day rule: 2026-07-01.\n{caution}", main_text)
+
     def test_create_schengen_calculation_reads_agent_auth_from_ssm_parameter(self):
         os.environ["SCHENGEN_API_BASE_URL"] = "https://test.schengen-calculator.com"
         os.environ["SCHENGEN_AGENT_AUTH_PARAM"] = "/scheng/test/schengen_agent_auth_header"

@@ -61,7 +61,9 @@ es:
       no_schengen_limit: El límite de 90 días en 180 del espacio Schengen no se aplica a tu nacionalidad.
       no_visa: Sin visa
       outside_visa: Fuera del período de visa
-      overstay: 'EXCESO EN SCHENGEN: +%{days} días'
+      overstay:
+        one: 'EXCESO EN SCHENGEN: +%{count} día'
+        other: 'EXCESO EN SCHENGEN: +%{count} días'
       valid_visa: Visa válida
     until_date: hasta %{date}
     updating: Guardado. Actualizando totales…

@@ -52,7 +52,7 @@ class PopupInformationBrowserTest < JavascriptIntegrationTest
       assert_selector '#max-stay-info', text: '30 days until April 30, 2027'
       fill_in 'visit_exit_date', with: Date.new(2027, 5, 1)
       assert_selector '[data-departure-info]', text: 'Days used: 91/90'
-      assert_selector '[data-departure-overstay]', text: I18n.t('days.tooltip.overstay', days: 1)
+      assert_selector '[data-departure-overstay]', text: I18n.t('days.tooltip.overstay', count: 1)
       find('#max-stay-info .exit-date-link').click
       assert_selector '[data-departure-info]', text: 'Days used: 90/90'
       assert_no_selector '[data-departure-overstay]'
@@ -143,7 +143,7 @@ class PopupInformationBrowserTest < JavascriptIntegrationTest
       page.driver.browser.execute_cdp('Emulation.setDeviceMetricsOverride', width: width, height: 844, deviceScaleFactor: 1, mobile: width == 390)
       visit '/en/my/days?year=2016&month=2&day=10'
       find('[data-date="2016-02-10"]').click
-      assert_selector '#entry-date-info [data-entry-overstay]', text: I18n.t('days.tooltip.overstay', days: 51)
+      assert_selector '#entry-date-info [data-entry-overstay]', text: I18n.t('days.tooltip.overstay', count: 51)
       assert_equal '2016-02-10', find('#visit_entry_date').value
       assert_no_selector '#calendar-day-info'
       assert_no_selector '[data-entry-allowance]'

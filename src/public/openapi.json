@@ -187,6 +187,10 @@
             "format": "date",
             "description": "First entry option with an available day under the rolling 90/180-day rule, calculated from the supplied trips. Check visa and other entry requirements separately."
           },
+          "reentry_caution": {
+            "type": ["string", "null"],
+            "description": "Warning to show alongside the next entry date when the recorded trips include an overstay in the preceding year."
+          },
           "summary": { "type": "string" },
           "user_message": {
             "type": "string",

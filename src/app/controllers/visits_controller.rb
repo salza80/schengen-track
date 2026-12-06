@@ -335,7 +335,6 @@ class VisitsController < ApplicationController
 
     def setup_sidebar_data(calc)
       @days = calc.calculated_days
-      @overstay = calc.schengen_overstay?
     @next_entry_after_recent_overstay = calc.next_entry_after_recent_overstay?
       calculate_status_summary_for_visits
     end

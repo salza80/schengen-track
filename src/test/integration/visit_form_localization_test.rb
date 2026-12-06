@@ -95,7 +95,7 @@ class VisitFormLocalizationTest < ActionDispatch::IntegrationTest
       result = response.parsed_body
       assert_equal false, result['show']
       assert_nil result['exit_date_iso']
-      assert_equal I18n.t('days.tooltip.overstay', days: 51, locale: locale), result.dig('entry_info', 'overstay')
+      assert_equal I18n.t('days.tooltip.overstay', count: 51, locale: locale), result.dig('entry_info', 'overstay')
 
       get max_stay_info_visits_path(locale: locale, format: :json), params: { date: '2016-02-01', country_code: 'DE' }
       result = response.parsed_body

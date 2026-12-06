@@ -61,7 +61,9 @@ tr:
       no_schengen_limit: Schengen bölgesindeki 180 günde 90 gün sınırı vatandaşlığınız için geçerli değildir.
       no_visa: Vize yok
       outside_visa: Vize süresi dışında
-      overstay: 'SCHENGEN AŞIMI: +%{days} gün'
+      overstay:
+        one: 'SCHENGEN AŞIMI: +%{count} gün'
+        other: 'SCHENGEN AŞIMI: +%{count} gün'
       valid_visa: Geçerli vize
     until_date: "%{date} tarihine kadar"
     updating: Kaydedildi. Toplamlar güncelleniyor…

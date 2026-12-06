@@ -39,7 +39,7 @@ class VisitAllowanceTest < ActionDispatch::IntegrationTest
     get max_stay_info_visits_path(locale: :en, format: :json), params: params
     assert_equal 30, response.parsed_body['max_days']
     assert_equal 'Days used: 91/90', response.parsed_body.dig('departure_info', 'days_used')
-    assert_equal I18n.t('days.tooltip.overstay', days: 1), response.parsed_body.dig('departure_info', 'overstay')
+    assert_equal 'SCHENGEN OVERSTAY: +1 day', response.parsed_body.dig('departure_info', 'overstay')
     get max_stay_info_visits_path(locale: :en, format: :json), params: params.merge(date: '2027-04-02')
     assert_equal 30, response.parsed_body['max_days']
     assert_equal '2027-05-01', response.parsed_body['exit_date_iso']

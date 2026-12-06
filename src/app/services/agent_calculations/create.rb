@@ -117,6 +117,10 @@ module AgentCalculations
       days_used = final_day&.schengen_days_count || 0
       days_remaining = final_day&.max_remaining_days || [90 - days_used, 0].max
       overstay_days = days.map(&:overstay_days).compact.max || 0
+      next_entry_on = calc.next_entry_days.first&.the_date
+      reentry_caution = if next_entry_on && calc.recent_schengen_overstay?(before: next_entry_on)
+                          I18n.t('days.reentry_caution', locale: :en)
+                        end
 
       {
         calculation_id: token,
@@ -125,9 +129,10 @@ module AgentCalculations
         days_remaining: days_remaining,
         overstay: calc.schengen_overstay?,
         overstay_days: overstay_days,
-        next_entry_date: calc.next_entry_days.first&.the_date&.iso8601,
+        next_entry_date: next_entry_on&.iso8601,
+        reentry_caution: reentry_caution,
         summary: summary_for(calc, days_used, days_remaining, overstay_days),
-        user_message: user_message_for(days_used, days_remaining, overstay_days, view_url, calc),
+        user_message: user_message_for(days_used, days_remaining, overstay_days, view_url, calc, reentry_caution:),
         web_url: view_url,
         claim_url: view_url,
         person: {
@@ -165,7 +170,7 @@ module AgentCalculations
       end
     end
 
-    def user_message_for(days_used, days_remaining, overstay_days, view_url, calc)
+    def user_message_for(days_used, days_remaining, overstay_days, view_url, calc, reentry_caution:)
       result = if calc.schengen_overstay?
                  "Your planned trips appear to exceed the Schengen allowance by #{overstay_days} #{'day'.pluralize(overstay_days)}."
                elsif days_remaining.zero?
@@ -174,11 +179,8 @@ module AgentCalculations
                  "Your planned trips appear to use #{days_used} Schengen #{'day'.pluralize(days_used)}, leaving #{days_remaining} #{'day'.pluralize(days_remaining)}."
                end
 
-      if calc.schengen_overstay?
-        result += ' Check with the relevant authorities about re-entry after an overstay.'
-      end
-
-      "#{result} You can view, review, edit, or save a private copy by opening and confirming this one-use link: #{view_url}"
+      link_message = "You can view, review, edit, or save a private copy by opening and confirming this one-use link: #{view_url}"
+      [result, reentry_caution, link_message].compact.join(' ')
     end
 
     def visit_payload(visit)

@@ -88,7 +88,7 @@ module DaysHelper
     return {} unless day
 
     {
-      overstay: (t('days.tooltip.overstay', days: day.overstay_days) if day.overstay_days.positive?)
+      overstay: (t('days.tooltip.overstay', count: day.overstay_days) if day.overstay_days.positive?)
     }.compact
   end
 

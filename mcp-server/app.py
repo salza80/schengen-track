@@ -466,6 +466,7 @@ def format_tool_response(result: dict[str, Any]) -> str:
     days_remaining = result.get("days_remaining")
     overstay_days = result.get("overstay_days")
     next_entry_date = result.get("next_entry_date")
+    reentry_caution = result.get("reentry_caution")
 
     lines = [
         summary,
@@ -481,6 +482,8 @@ def format_tool_response(result: dict[str, Any]) -> str:
 
     if next_entry_date:
         lines.append(f"Next entry date under the 90/180-day rule: {next_entry_date}.")
+        if reentry_caution:
+            lines.append(reentry_caution)
         lines.append("Check visa and other entry requirements separately.")
 
     if web_url:

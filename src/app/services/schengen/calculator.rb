@@ -23,7 +23,7 @@ module Schengen
         header << "Entry Date"
         header << "Exit Date"
         header << "Country"
-        header << "In Shengen Area"
+        header << "In Schengen Area"
         header << "No Days"
         if @person.visa_required?
           header << "Visa Exists"

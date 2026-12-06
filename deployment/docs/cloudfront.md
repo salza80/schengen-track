@@ -43,7 +43,8 @@ without origin headers. Keep the two-year HSTS policy and
 
 - Edit [`ai.txt`](../../src/public/.well-known/ai.txt) and
   [`security.txt`](../../src/public/.well-known/security.txt) under
-  `src/public/.well-known/`. The root URLs serve the same files.
+  `src/public/.well-known/`. The root URLs serve the same files. The shared
+  `security.txt` omits host-specific `Canonical` fields.
 - Keep production's AI rules consistent with
   [`robots.txt`](../../src/public/robots.txt). Staging installs its
   crawler and AI restrictions together. Verify the security contact and renew

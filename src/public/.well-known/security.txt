@@ -1,4 +1,2 @@
-Canonical: https://schengen-calculator.com/.well-known/security.txt
-Canonical: https://schengen-calculator.com/security.txt
 Contact: mailto:support@schengen-calculator.com
 Expires: 2027-06-06T00:00:00Z

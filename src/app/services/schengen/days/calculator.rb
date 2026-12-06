@@ -147,12 +147,14 @@ module Schengen
       end
 
       def calc_schengen_day_new_count(sd,i)
-        count = sd.schengen_day_int
-        return count if i.zero?
-
-        count += @calculated_days[sd.the_date - 1].schengen_days_count
-        # The 180-day window rolls forward even after an overstay.
-        count -= @schengen_day_flags[i - 180] if i >= 180
+        if i == 0
+          return sd.schengen_day_int
+        end
+        prev_sd = @calculated_days[sd.the_date - 1]
+        count = prev_sd.schengen_days_count + sd.schengen_day_int
+        if i >= 180
+          count -= @calculated_days[sd.the_date - 180].schengen_day_int
+        end
         count
       end
 

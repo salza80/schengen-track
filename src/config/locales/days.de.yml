@@ -48,13 +48,13 @@ de:
       country: Land
       date: Datum
       max_remaining_days: Maximal verbleibende Tage
-      max_remaining_days_tooltip: Die Anzahl der Tage, die Sie im Schengen-Raum verbringen können, wenn Sie an diesem Tag einreisen.
+      max_remaining_days_tooltip: Verbleibende Tage nach der 90/180-Tage-Regel für den Schengen-Raum.
       overstay_days: Überziehen Tage
       schengen_area: Schengen-Raum
       schengen_days_used: Genutzte Schengen-Tage
       schengen_days_used_tooltip: Die Anzahl der Tage im Schengen-Raum in den letzten 180 Tagen.
     tooltip:
-      can_stay_html: 'Aufenthalt möglich: %{days} weitere Tage bis %{date}'
+      can_stay_html: 'Nach der 90/180-Tage-Regel: %{days} weitere Tage bis einschließlich %{date}'
       days_used: 'Genutzte Tage: %{count}/90'
       entries: 'Einreisen: %{count}/%{total}'
       entries_exceeded: 'Einreisegrenze überschritten: %{count}/%{total}'

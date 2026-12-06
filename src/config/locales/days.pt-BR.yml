@@ -45,13 +45,13 @@ pt-BR:
       country: País
       date: Data
       max_remaining_days: Dias Máximos Restantes
-      max_remaining_days_tooltip: O número de dias que você pode ficar na Área Schengen se entrar neste dia.
+      max_remaining_days_tooltip: Dias restantes pela regra de 90 dias em 180 do Espaço Schengen.
       overstay_days: Dias de Permanência Excessiva
       schengen_area: Área Schengen
       schengen_days_used: Dias Schengen Usados
       schengen_days_used_tooltip: O número de dias dentro da Área Schengen nos últimos 180 dias.
     tooltip:
-      can_stay_html: Pode ficar por mais %{days} dias até %{date}
+      can_stay_html: 'Pela regra de 90 dias em 180: mais %{days} dias, até %{date} inclusive'
       days_used: 'Dias usados: %{count}/90'
       entries: 'Entradas: %{count}/%{total}'
       entries_exceeded: 'Limite de entradas excedido: %{count}/%{total}'

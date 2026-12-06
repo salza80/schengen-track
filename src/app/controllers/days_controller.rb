@@ -10,6 +10,7 @@ class DaysController < ApplicationController
     calc = Schengen::Days::Calculator.new(current_person, visits: calculator_visits)
     @days = calc.calculated_days
     @overstay = calc.schengen_overstay?
+    @first_schengen_overstay_on = calc.first_schengen_overstay_on
     @next_entry_days = calc.next_entry_days
     
     setup_calendar_view_infinite

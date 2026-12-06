@@ -48,13 +48,13 @@ zh-CN:
       country: 国家
       date: 日期
       max_remaining_days: 最多剩余天数
-      max_remaining_days_tooltip: 如果您在此日期进入，您可以在申根区停留的最多天数。
+      max_remaining_days_tooltip: 申根区 90/180 天规则下的剩余天数。
       overstay_days: 逾期停留天数
       schengen_area: 申根区
       schengen_days_used: 已用申根天数
       schengen_days_used_tooltip: 在过去180天内在申根区内的天数。
     tooltip:
-      can_stay_html: 可再停留 %{days} 天，直到 %{date}
+      can_stay_html: 按 90/180 天规则，还剩 %{days} 天，截至 %{date}（含当天）
       days_used: 已用天数：%{count}/90
       entries: 入境次数：%{count}/%{total}
       entries_exceeded: 入境次数超限：%{count}/%{total}

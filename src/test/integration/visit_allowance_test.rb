@@ -98,6 +98,20 @@ class VisitAllowanceTest < ActionDispatch::IntegrationTest
     assert_equal '2026-09-28', result['exit_date_iso']
     assert_nil result.dig('departure_info', 'overstay')
     assert_equal I18n.t('days.reentry_caution'), result.dig('entry_info', 'caution')
+
+    get private_days_path(locale: :en, year: 2026)
+    assert_response :success
+    caution = I18n.t('days.reentry_caution')
+    %w[2026-01-01 2026-06-30].each do |date|
+      assert_select ".day-cell[data-date='#{date}']" do |cells|
+        refute_includes cells.first['data-bs-title'], caution
+      end
+    end
+    assert_select ".day-cell[data-date='2026-07-01']" do |cells|
+      tooltip = Nokogiri::HTML.fragment(cells.first['data-bs-title']).text
+      assert_includes tooltip, "Under the 90/180 rule: 90 more days, through #{I18n.l(Date.new(2026, 9, 28), format: :long)}"
+      assert_includes tooltip, caution
+    end
   end
 
   test 'the next visit permits the shared border date but not an overlapping extra day' do
@@ -152,7 +166,7 @@ class VisitAllowanceTest < ActionDispatch::IntegrationTest
       assert_select ".day-cell[data-date='#{date}']" do |cells|
         assert_includes cells.first['data-bs-title'], I18n.t('days.tooltip.no_schengen_limit')
         refute_includes cells.first['data-bs-title'], 'Days used:'
-        refute_includes cells.first['data-bs-title'], 'Can stay:'
+        refute_includes cells.first['data-bs-title'], 'Under the 90/180 rule:'
       end
     end
   end

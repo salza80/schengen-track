@@ -263,7 +263,7 @@ class VisitsController < ApplicationController
       day = calculator.find_by_date(date)
       remaining = calculator.maximum_stay_from(date)
       entry_info = visit_entry_info(date, day, visa_history)
-      if calculator.calculated_days.any? { |recorded_day| recorded_day.the_date < date && recorded_day.overstay? }
+      if calculator.schengen_overstay?(before: date)
         entry_info[:caution] = t('days.reentry_caution')
       end
       if preview

@@ -45,13 +45,13 @@ ar:
       country: الدولة
       date: التاريخ
       max_remaining_days: الحد الأقصى للأيام المتبقية
-      max_remaining_days_tooltip: عدد الأيام التي يمكنك قضاؤها داخل شنغن إذا دخلت في هذا اليوم.
+      max_remaining_days_tooltip: الأيام المتبقية وفقاً لقاعدة شنغن 90/180.
       overstay_days: أيام الإقامة الزائدة
       schengen_area: منطقة شنغن
       schengen_days_used: أيام شنغن المستخدمة
       schengen_days_used_tooltip: عدد الأيام التي قضيتها داخل شنغن خلال آخر ١٨٠ يوماً.
     tooltip:
-      can_stay_html: يمكنك البقاء %{days} يوماً إضافية حتى %{date}
+      can_stay_html: 'وفقاً لقاعدة 90/180: %{days} أيام إضافية حتى %{date} شاملاً'
       days_used: 'الأيام المستخدمة: %{count}/٩٠'
       entries: 'عدد الدخولات: %{count}/%{total}'
       entries_exceeded: 'تم تجاوز حد الدخول: %{count}/%{total}'

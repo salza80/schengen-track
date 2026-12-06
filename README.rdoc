@@ -118,6 +118,8 @@ carry an explanatory note; the calendar includes that arrival in its daily total
 <tt>Schengen::Days::Calculator#maximum_stay_from</tt> owns the inclusive
 arrival-to-departure allowance. Its forecast uses only actual historical days
 leaving the rolling 180-day window; recorded future trips never replenish it.
+An overstay does not stop that window. Forecasts estimate the day count and
+leave entry restrictions to the relevant authorities.
 For days already spent in Schengen, <tt>max_remaining_days</tt> describes the
 additional days after that date. Popups use the inclusive stay length, while
 calendar tooltips account for the day already counted.

@@ -18,12 +18,18 @@ class DaysHelperTest < ActionView::TestCase
     end
   end
 
-  test 'a tooltip extends an occupied day through its actual last permitted date' do
+  test 'a tooltip localizes the rolling allowance and its inclusive end date' do
     day = OpenStruct.new(the_date: Date.new(2027, 4, 29), schengen?: true, hasCountry?: false,
                          schengen_days_count: 89, max_remaining_days: 1, overstay_days: 0)
-    assert_includes day_tooltip(day), 'April 30, 2027'
+    I18n.available_locales.each do |locale|
+      I18n.with_locale(locale) do
+        last_day = I18n.l(Date.new(2027, 4, 30), format: :long)
+        allowance = I18n.t('days.tooltip.can_stay_html', days: 1, date: last_day)
+        assert_includes Nokogiri::HTML.fragment(day_tooltip(day)).text, allowance
+      end
+    end
     day.max_remaining_days = 0
-    refute_includes day_tooltip(day), 'Can stay:'
+    refute_includes day_tooltip(day), 'Under the 90/180 rule:'
   end
 
   test 'country labels localize same-day trips and country changes without changing country names' do
@@ -166,7 +172,7 @@ class DaysHelperTest < ActionView::TestCase
     assert_includes tooltip, '<br>'
     assert_includes tooltip, 'Germany'
     assert_includes tooltip, 'Days used: 60/90'
-    assert_includes tooltip, 'Can stay: 30 more days'
+    assert_includes tooltip, 'Under the 90/180 rule: 30 more days, through'
   end
   
   # ====================

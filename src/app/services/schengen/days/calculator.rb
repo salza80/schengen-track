@@ -9,7 +9,7 @@ module Schengen
       # Date subtraction returns days: allow the ±20-year window plus forecast.
       MAX_CALCULATION_DAYS = 40 * 366 + 190
       
-      attr_reader :next_entry_days
+      attr_reader :next_entry_days, :first_schengen_overstay_on
       def initialize(person, visits: nil, visa_history: nil)
         @person = person
         source = visits || @person.visits
@@ -38,11 +38,10 @@ module Schengen
         end
       end
 
-      def schengen_overstay?
-        @calculated_days.each_value do |day|
-          return true if day.overstay?
-        end
-        false
+      def schengen_overstay?(before: nil)
+        return false unless first_schengen_overstay_on
+
+        before.nil? || first_schengen_overstay_on < before
       end
 
       def total_schengen_days
@@ -132,6 +131,7 @@ module Schengen
           
           unless @freedom_of_movement
             sd.schengen_days_count=calc_schengen_day_new_count(sd,i)
+            @first_schengen_overstay_on ||= date if sd.overstay?
           end
           i+=1
           # Break early only if we've passed today AND no more visits with 0 Schengen days

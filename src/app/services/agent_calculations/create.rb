@@ -125,7 +125,7 @@ module AgentCalculations
         days_remaining: days_remaining,
         overstay: calc.schengen_overstay?,
         overstay_days: overstay_days,
-        next_allowed_entry_date: calc.next_entry_days.first&.the_date&.iso8601,
+        estimated_next_entry_date: calc.next_entry_days.first&.the_date&.iso8601,
         summary: summary_for(calc, days_used, days_remaining, overstay_days),
         user_message: user_message_for(days_used, days_remaining, overstay_days, view_url, calc),
         web_url: view_url,

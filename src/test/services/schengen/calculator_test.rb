@@ -72,6 +72,20 @@ class CalculatorTest < ActiveSupport::TestCase
     assert_equal 0, a.schengen_days
   end
 
+  test 'a trip outside Schengen keeps the rolling count without inheriting the overstay' do
+    person = people(:sally_person)
+    person.visits.delete_all
+    inside = person.visits.create!(country: countries(:Germany), entry_date: '2026-01-01', exit_date: '2026-04-01')
+    outside = person.visits.create!(country: countries(:Australia), entry_date: '2026-04-01', exit_date: '2026-04-05')
+
+    calc = Schengen::Calculator.new(person)
+    assert_equal 1, calc.find_visit(inside.id).schengen_overstay_days
+    assert_equal 91, calc.find_visit(outside.id).schengen_days
+    refute calc.find_visit(outside.id).schengen_overstay?
+    assert_equal 0, calc.find_visit(outside.id).schengen_overstay_days
+    assert_equal %w[1 0], CSV.parse(calc.to_csv, headers: true).map { |row| row['Schengen Days Overstay'] }
+  end
+
   test 'test single entry' do
     person = people(:visa_required_person)
     as = Schengen::Calculator.new(person)

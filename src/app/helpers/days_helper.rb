@@ -30,7 +30,7 @@ module DaysHelper
   end
 
   # Generates tooltip text for day cell
-  def day_tooltip(day)
+  def day_tooltip(day, prior_overstay: false)
     parts = []
 
     parts << content_tag(:strong, day_country_name(day)) if day.hasCountry?
@@ -74,6 +74,7 @@ module DaysHelper
       exit_date = l(day.the_date + remaining_days - (day.schengen? ? 0 : 1), format: :long)
       exit_date_span = content_tag(:span, exit_date, style: 'white-space: nowrap;')
       parts << t('days.tooltip.can_stay_html', days: remaining_days, date: exit_date_span).html_safe
+      parts << t('days.reentry_caution') if prior_overstay
     end
 
     warnings = day_warnings(day)

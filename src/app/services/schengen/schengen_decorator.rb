@@ -42,17 +42,15 @@ module Schengen
       schengen_overstay? == false && continuious_overstay? == false
     end
 
-    # check if over 90 days
     def schengen_overstay?
-      return schengen_days > 90 if schengen_days
-      true
+      schengen_days.nil? || schengen_overstay_days.positive?
     end
 
     # number of days over the 90 day limit
     def schengen_overstay_days
       return nil unless schengen_days
-      days = schengen_days
-      days > 90 ? days - 90 : 0
+      return 0 unless country.schengen?(exit_date)
+      [schengen_days - 90, 0].max
     end
 
     # check if in zone for 90 days continuius

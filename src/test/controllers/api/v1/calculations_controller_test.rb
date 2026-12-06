@@ -50,7 +50,7 @@ module Api
         body = response.parsed_body
         assert_equal 'overstay', body['status']
         assert_equal 1, body['overstay_days']
-        assert_equal '2026-07-01', body['next_allowed_entry_date']
+        assert_equal '2026-07-01', body['estimated_next_entry_date']
         assert_includes body['user_message'], 'does not determine whether you may re-enter'
       end
 

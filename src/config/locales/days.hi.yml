@@ -48,13 +48,13 @@ hi:
       country: देश
       date: तारीख
       max_remaining_days: अधिकतम शेष दिन
-      max_remaining_days_tooltip: यदि आप इस दिन पर प्रवेश करें, तो आप शेंगेन क्षेत्र में रहने के लिए कितने दिन रह सकते हैं।
+      max_remaining_days_tooltip: शेंगेन के 90/180 नियम के अनुसार शेष दिन।
       overstay_days: अधिक रहने के दिन
       schengen_area: शेंगेन क्षेत्र
       schengen_days_used: उपयोग किए गए Schengen दिन
       schengen_days_used_tooltip: पिछले 180 दिनों में शेंगेन क्षेत्र में दिनों की संख्या।
     tooltip:
-      can_stay_html: आप %{date} तक %{days} दिन और रह सकते हैं
+      can_stay_html: '90/180 नियम के अनुसार: %{date} समेत %{days} दिन और'
       days_used: 'उपयोग किए गए दिन: %{count}/90'
       entries: 'प्रवेश: %{count}/%{total}'
       entries_exceeded: 'प्रवेश सीमा पार: %{count}/%{total}'

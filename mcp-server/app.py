@@ -465,7 +465,7 @@ def format_tool_response(result: dict[str, Any]) -> str:
     days_used = result.get("days_used")
     days_remaining = result.get("days_remaining")
     overstay_days = result.get("overstay_days")
-    next_allowed_entry_date = result.get("next_allowed_entry_date")
+    estimated_next_entry_date = result.get("estimated_next_entry_date")
 
     lines = [
         summary,
@@ -479,8 +479,11 @@ def format_tool_response(result: dict[str, Any]) -> str:
     elif status:
         lines.append(f"Status: {status}.")
 
-    if next_allowed_entry_date:
-        lines.append(f"Estimated next entry date under the 90/180-day rule (not permission to enter): {next_allowed_entry_date}.")
+    if estimated_next_entry_date:
+        lines.append(
+            "Estimated next entry date under the 90/180-day rule "
+            f"(not permission to enter): {estimated_next_entry_date}."
+        )
 
     if web_url:
         lines.extend(

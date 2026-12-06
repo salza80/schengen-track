@@ -209,6 +209,7 @@ class AppTest(unittest.TestCase):
                     "status": "safe",
                     "days_used": 10,
                     "days_remaining": 80,
+                    "estimated_next_entry_date": "2026-01-11",
                     "summary": "The planned trips use 10 Schengen days, with 80 days remaining.",
                     "web_url": "https://example.test/en/days",
                     "trips": [
@@ -236,6 +237,7 @@ class AppTest(unittest.TestCase):
             )
 
         self.assertIn("The planned trips use 10 Schengen days, with 80 days remaining.", result)
+        self.assertIn("Estimated next entry date under the 90/180-day rule (not permission to enter): 2026-01-11.", result)
         self.assertIn("Show this website link to the user", result)
         self.assertIn("https://example.test/en/days", result)
         self.assertIn("France: 2026-01-01 to 2026-01-10, 10 days", result)

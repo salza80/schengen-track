@@ -182,7 +182,7 @@
           "days_remaining": { "type": "integer" },
           "overstay": { "type": "boolean" },
           "overstay_days": { "type": "integer" },
-          "next_allowed_entry_date": {
+          "estimated_next_entry_date": {
             "type": ["string", "null"],
             "format": "date",
             "description": "First estimated date with room under the rolling 90/180-day count. It does not confirm permission to enter or account for entry bans."

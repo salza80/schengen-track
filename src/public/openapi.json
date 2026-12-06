@@ -182,10 +182,10 @@
           "days_remaining": { "type": "integer" },
           "overstay": { "type": "boolean" },
           "overstay_days": { "type": "integer" },
-          "estimated_next_entry_date": {
+          "next_entry_date": {
             "type": ["string", "null"],
             "format": "date",
-            "description": "First estimated date with room under the rolling 90/180-day count. It does not confirm permission to enter or account for entry bans."
+            "description": "First entry option with an available day under the rolling 90/180-day rule, calculated from the supplied trips. Check visa and other entry requirements separately."
           },
           "summary": { "type": "string" },
           "user_message": {

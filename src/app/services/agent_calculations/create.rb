@@ -125,7 +125,7 @@ module AgentCalculations
         days_remaining: days_remaining,
         overstay: calc.schengen_overstay?,
         overstay_days: overstay_days,
-        estimated_next_entry_date: calc.next_entry_days.first&.the_date&.iso8601,
+        next_entry_date: calc.next_entry_days.first&.the_date&.iso8601,
         summary: summary_for(calc, days_used, days_remaining, overstay_days),
         user_message: user_message_for(days_used, days_remaining, overstay_days, view_url, calc),
         web_url: view_url,
@@ -175,7 +175,7 @@ module AgentCalculations
                end
 
       if calc.schengen_overstay?
-        result += ' The day-count estimate does not determine whether you may re-enter. Check with the relevant authorities.'
+        result += ' Check with the relevant authorities about re-entry after an overstay.'
       end
 
       "#{result} You can view, review, edit, or save a private copy by opening and confirming this one-use link: #{view_url}"

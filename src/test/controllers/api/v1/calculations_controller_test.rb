@@ -40,7 +40,7 @@ module Api
         assert_match(/\Aagent_guest_/, user.email)
       end
 
-      test 'post-overstay entry date is a rolling estimate, not permission to enter' do
+      test 'returns the next entry date under the rolling rule with a re-entry caution after an overstay' do
         params = calculation_payload.merge(trips: [
           { country_code: 'DE', entry_date: '2026-01-01', exit_date: '2026-04-01' }
         ])
@@ -50,8 +50,8 @@ module Api
         body = response.parsed_body
         assert_equal 'overstay', body['status']
         assert_equal 1, body['overstay_days']
-        assert_equal '2026-07-01', body['estimated_next_entry_date']
-        assert_includes body['user_message'], 'does not determine whether you may re-enter'
+        assert_equal '2026-07-01', body['next_entry_date']
+        assert_includes body['user_message'], 'Check with the relevant authorities about re-entry after an overstay.'
       end
 
       test 'tracks successful agent api calculation event' do

@@ -462,15 +462,17 @@ def format_tool_response(result: dict[str, Any]) -> str:
     summary = result.get("summary") or "The Schengen calculation has been created."
     web_url = result.get("web_url") or result.get("claim_url")
     status = result.get("status")
+    reference_date = result.get("reference_date")
     days_used = result.get("days_used")
     days_remaining = result.get("days_remaining")
     overstay_days = result.get("overstay_days")
     next_entry_date = result.get("next_entry_date")
     reentry_caution = result.get("reentry_caution")
 
-    lines = [
-        summary,
-    ]
+    lines = []
+    if reference_date:
+        lines.append(f"Totals as of {reference_date} (end of the last recorded trip).")
+    lines.append(summary)
 
     if isinstance(days_used, int) and isinstance(days_remaining, int):
         lines.append(f"Days used: {days_used}. Days remaining: {days_remaining}.")
@@ -481,7 +483,7 @@ def format_tool_response(result: dict[str, Any]) -> str:
         lines.append(f"Status: {status}.")
 
     if next_entry_date:
-        lines.append(f"Next entry date under the 90/180-day rule: {next_entry_date}.")
+        lines.append(f"Next entry after the last recorded Schengen stay (90/180-day rule): {next_entry_date}.")
         if reentry_caution:
             lines.append(reentry_caution)
         lines.append("Check visa and other entry requirements separately.")

@@ -111,6 +111,7 @@ module AgentCalculations
       calc = Schengen::Days::Calculator.new(person)
       days = calc.calculated_days
       final_day = final_calculated_day(days, person)
+      reference_date = final_day&.the_date&.iso8601
       token = user.signed_id(purpose: :agent_calculation, expires_in: 30.days)
       view_url = "#{base_url}#{calendar_path_for(person, token)}"
 
@@ -121,18 +122,20 @@ module AgentCalculations
       reentry_caution = if next_entry_on && calc.recent_schengen_overstay?(before: next_entry_on)
                           I18n.t('days.reentry_caution', locale: :en)
                         end
+      summary = summary_for(calc, days_used, days_remaining, overstay_days)
 
       {
         calculation_id: token,
         status: status_for(calc, days_used),
+        reference_date: reference_date,
         days_used: days_used,
         days_remaining: days_remaining,
         overstay: calc.schengen_overstay?,
         overstay_days: overstay_days,
         next_entry_date: next_entry_on&.iso8601,
         reentry_caution: reentry_caution,
-        summary: summary_for(calc, days_used, days_remaining, overstay_days),
-        user_message: user_message_for(days_used, days_remaining, overstay_days, view_url, calc, reentry_caution:),
+        summary: summary,
+        user_message: user_message_for(summary, view_url, reference_date:, reentry_caution:),
         web_url: view_url,
         claim_url: view_url,
         person: {
@@ -162,25 +165,18 @@ module AgentCalculations
 
     def summary_for(calc, days_used, days_remaining, overstay_days)
       if calc.schengen_overstay?
-        "The planned trips exceed the Schengen allowance by #{overstay_days} #{'day'.pluralize(overstay_days)}."
+        "The recorded trips exceed the Schengen allowance by #{overstay_days} #{'day'.pluralize(overstay_days)}."
       elsif days_remaining.zero?
-        'The planned trips use all 90 Schengen days.'
+        'The recorded trips use all 90 Schengen days.'
       else
-        "The planned trips use #{days_used} Schengen #{'day'.pluralize(days_used)}, with #{days_remaining} #{'day'.pluralize(days_remaining)} remaining."
+        "The recorded trips use #{days_used} Schengen #{'day'.pluralize(days_used)}, with #{days_remaining} #{'day'.pluralize(days_remaining)} remaining."
       end
     end
 
-    def user_message_for(days_used, days_remaining, overstay_days, view_url, calc, reentry_caution:)
-      result = if calc.schengen_overstay?
-                 "Your planned trips appear to exceed the Schengen allowance by #{overstay_days} #{'day'.pluralize(overstay_days)}."
-               elsif days_remaining.zero?
-                 'Your planned trips appear to use all 90 Schengen days.'
-               else
-                 "Your planned trips appear to use #{days_used} Schengen #{'day'.pluralize(days_used)}, leaving #{days_remaining} #{'day'.pluralize(days_remaining)}."
-               end
-
+    def user_message_for(summary, view_url, reference_date:, reentry_caution:)
+      reference = "Totals as of #{reference_date} (end of the last recorded trip)." if reference_date
       link_message = "You can view, review, edit, or save a private copy by opening and confirming this one-use link: #{view_url}"
-      [result, reentry_caution, link_message].compact.join(' ')
+      [reference, summary, reentry_caution, link_message].compact.join(' ')
     end
 
     def visit_payload(visit)

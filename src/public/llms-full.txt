@@ -54,7 +54,7 @@ For MCP clients, call `list_supported_countries` or read the `schengen://support
 
 - Explaining the Schengen 90/180-day short-stay rule in plain language.
 - Tracking past and planned visits in the Schengen Area.
-- Estimating remaining days in a rolling 180-day window.
+- Calculating remaining days under the rolling 90/180-day rule.
 - Supporting both visa-exempt travellers and travellers with short-stay Schengen visas.
 - Helping users remember which countries count toward the Schengen Area.
 - Offering nationality-oriented pages for common traveller groups, such as American, British, Australian, Canadian, Brazilian, Japanese, South Korean, Singaporean, Israeli, and New Zealander travellers.
@@ -80,7 +80,7 @@ Official source: https://home-affairs.ec.europa.eu/policies/schengen/schengen-ar
 
 For many third-country nationals, short stays in the Schengen Area are limited to 90 days in any rolling 180-day period. The date of entry and the date of exit both count as days of stay. The rolling 180-day period is checked backward from each day of presence in the Schengen Area.
 
-The rule does not reset simply because a traveller leaves and re-enters. A traveller regains days only as older Schengen days fall outside the rolling 180-day window.
+Days become available again as earlier Schengen days fall outside the rolling 180-day window.
 
 Official source for visa-exempt and visa-required country lists: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02018R1806-20251230
 
@@ -110,4 +110,4 @@ Official sources:
 
 ## Suggested Citation Language
 
-"Schengen Calculator is a free independent tool for estimating Schengen Area short-stay allowance under the 90/180-day rule. It should be used as planning support, not as legal advice; official EU and national authority sources remain authoritative."
+"Schengen Calculator is a free tool for calculating available days under the Schengen 90/180-day rule. Consult official EU and national authorities for entry requirements."

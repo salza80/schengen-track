@@ -26,7 +26,7 @@ en:
     no_visa_entered: No visa entered
     no_visits_this_year: No visits in %{year}
     overstay_tooltip: You have overstayed the 90/180 days
-    reentry_caution: Your recorded trips show a Schengen overstay in the year before entry. Check with the relevant authorities before re-entering.
+    reentry_caution: Overstay in the year before entry. Check with the authorities before re-entering.
     refresh_error: The calendar could not be refreshed. Try again to show the latest results.
     retry: Try again
     save_error: The changes could not be saved. Check your connection and try again.

@@ -13,8 +13,8 @@ tr:
       blog_link_intro: 'Avrupa''da uzun bir seyahat için hesap makinesini nasıl kullanabileceğiniz konusunda biraz ilham almak için:'
       button_text: Schengen Takvimini Aç
       calculation_description:
-        paragraph: Tüm gezginler, izin verilen kalma sürelerini belirlemek için standart Schengen hesaplamasını kullanır. Bu, "herhangi bir 180 günlük dönemde 90 gün" olarak tanımlanır. Schengen hesap makinesi bunu dikkate alır, bu nedenle giriş ve çıkış tarihlerini deneyerek kalışınızı maksimize edebilirsiniz.
-      calculator_description: Schengen Hesap Makinesi, kısa süreli Schengen vizesi ile Schengen Bölgesi'nde seyahat etme hakkınızı hesaplar. Schengen Bölgesi içindeki tüm ziyaretlerinizi takip etmek veya tahmin etmek için kullanabilirsiniz, böylece ne zaman ayrılmanız gerektiğini bilirsiniz.
+        paragraph: 90/180 gün kuralı sizin için geçerliyse hesaplayıcı, her 180 günlük hareketli dönemde Schengen bölgesinde geçirdiğiniz günleri sayar. Kalan günlerinizi karşılaştırmak için farklı giriş ve çıkış tarihlerini deneyin.
+      calculator_description: Schengen bölgesindeki geçmiş ve planlanan seyahatlerinizi takip edin.
       calendar_highlight: Etkileşimli Schengen Takvimi ile her şeyi tek bakışta görün.
       calendar_secondary_cta: Renkli gün kartları seyahat ve süre aşımı günlerini gösterir; bağlantılarla ziyaret ekleyebilir veya düzenleyebilirsiniz.
       contents_title: İçindekiler
@@ -43,7 +43,7 @@ tr:
           no_entries: 'Giriş Yok:'
           no_entries_description: Schengen Bölgesine giriş/tekrar giriş yaptığınız kez sayısı. (Bir Schengen ülkesinden diğerine geçiş, tekrar giriş olarak kabul edilmez, ancak bir Schengen Ülkesinden çıkış yapılıp bir sonrakine giriş yapılan arasında bir gün veya daha fazla bir süre varsa, hesap makinesi, Schengen Bölgesinden çıktığınızı ve bunu tekrar giriş olarak sayacağını varsayar.
           overstay: 'Aşırı Kalış:'
-          overstay_description: Kalış süresi aşıldıktan sonra da hesaplayıcı, geriye dönük 180 gün içinde 90 gün kuralını uygular. Tahmin, giriş yasaklarını hesaba katmaz ve yeniden giriş izni verildiği anlamına gelmez. Yetkili makamlara danışın.
+          overstay_description: Schengen bölgesinde 90/180 gün kuralının sınırını aşan kalış günleri.
           schengen_area: 'Schengen Bölgesi:'
           schengen_area_description: Evet = Schengen Bölgesindedir; Hayır = Schengen Bölgesinde değildir
           title: Ziyaretler/Seyahat Kaydı
@@ -84,7 +84,7 @@ tr:
           answer: Schengen Bölgesi’nde geçirdiğiniz her gün için o günü ve önceki 179 günü sayın. Hem giriş hem çıkış günü sayılır. Bu dönemlerin hiçbirinde Schengen’de 90 günden fazla kalamazsınız.
           question: 180 günlük dönem nasıl hesaplanır?
         q3:
-          answer: Hayır. Schengen’den ayrılmak süreyi sıfırlamaz. Bölgede geçirdiğiniz günler sırayla hesaplanan dönemden çıkar. Hesaplayıcı planlanan konaklama için kaç gün kaldığını tahmin eder, ancak giriş iznini belirlemez.
+          answer: Schengen bölgesinde geçirdiğiniz her gün 180 gün sonra hesaptan çıkar. Planladığınız konaklama için kaç gününüz olduğunu görmek üzere seyahat tarihlerinizi girin.
           question: Schengen Bölgesi'nden çıkarak 90 günümü sıfırlayabilir miyim?
         q4:
           answer: Hayır, İngiltere vatandaşları Schengen Bölgesi'nde kısa süreli kalışlar (herhangi bir 180 günlük dönemde 90 güne kadar) için vizeye ihtiyaç duymaz. ETIAS zorunluluğu yürürlüğe girdiğinde Birleşik Krallık vatandaşlarının kapsama giren seyahatler için ETIAS izni alması gerekecek. Geçiş kuralları için resmî ETIAS sitesine bakın.
@@ -127,7 +127,7 @@ tr:
           summary: Seyahatlerinizi ekleyin
           title: 'Adım 3:'
         step_4:
-          description: Seyahatin geçerliliği ve Schengen alanında kalabileceğiniz kalan süre hakkında bilgileri inceleyin. Hesap Makinesini kullanarak, niyetinizdeki seyahat kaydını değiştirerek 'ne olur' senaryoları yapın.
+          description: 90/180 gün kuralına göre kalan günlerinizi kontrol edin. Seçenekleri karşılaştırmak için planlanan seyahat tarihlerinizi değiştirin.
           summary: Kalan günlerinizi kontrol edin
           title: 'Adım 4:'
         step_5:

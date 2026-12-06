@@ -13,8 +13,8 @@ en:
       blog_link_intro: 'For some inspiration on using the calculator for an extended travel in Europe:'
       button_text: Open the Schengen Calendar
       calculation_description:
-        paragraph: All travelers use the standard Schengen calculation to determine their allowed length of stay. This is defined as "90 days in any 180-day period". The Schengen calculator takes this into account, so you can use it to experiment with entry and exit dates to maximize your stay.
-      calculator_description: The Schengen Calculator calculates the length of stay you are allowed to travel in the Schengen Area on a short term Schengen visa. You can use it to keep track, or forecast all of your visits inside the Schengen Area so you know how many days you have remaining before you have to leave.
+        paragraph: For travelers subject to the 90/180-day rule, the calculator counts days spent in Schengen in each rolling 180-day period. Try different entry and exit dates to compare your remaining days.
+      calculator_description: Track past and planned trips in the Schengen Area.
       calendar_highlight: See everything at a glance with the interactive Schengen Calendar.
       calendar_secondary_cta: Color-coded day cards show travel and overstay days and give you quick links to add or adjust visits.
       contents_title: Contents
@@ -43,7 +43,7 @@ en:
           no_entries: 'No Entries:'
           no_entries_description: Number of times you have entered / re-entered the Schengen Area. (moving from one Schengen country to another is not considered a re-entry, however if there is more than one day between exiting a country Schengen Country and entering the next, the calculator will assume you have exited the Schengen Area and will count it as a re-entry.
           overstay: 'Overstay:'
-          overstay_description: The calculator still uses the rolling 90/180-day rule after an overstay. Its estimates do not account for entry bans or confirm that you may re-enter. Check with the relevant authorities.
+          overstay_description: Days spent in Schengen beyond the 90/180-day limit.
           schengen_area: 'Schengen Area:'
           schengen_area_description: Yes = Is in the Schengen Area; No = Is not in the Schengen Area
           title: Visits/Travel Record
@@ -84,7 +84,7 @@ en:
           answer: For each day you spend in Schengen, count that day and the previous 179 days. Both your entry and exit days count. You must not spend more than 90 days in any such window.
           question: How is the 180-day period calculated?
         q3:
-          answer: No. Leaving Schengen does not reset the allowance. Each day spent there drops out of the rolling window in turn. The calculator estimates how many days are available for a proposed stay, not whether you may enter.
+          answer: Each day spent in Schengen drops out of the rolling count after 180 days. Enter your trip dates to see how many days are available for your planned stay.
           question: Can I reset my 90 days by leaving the Schengen Area?
         q4:
           answer: No, UK citizens do not need a visa for short stays (up to 90 days in any 180-day period) in the Schengen Area. Once ETIAS requirements apply, UK citizens will need an ETIAS travel authorisation for trips covered by the scheme. Check the official ETIAS site for rollout rules.
@@ -127,7 +127,7 @@ en:
           summary: Add your trips
           title: 'Step 3:'
         step_4:
-          description: Review the information regarding the validity of the travel and the remaining time you can stay in the Schengen area. Use the Calculator to do some what-if scenarios by changing your intended travel record.
+          description: Check the days available under the 90/180-day rule. Change your planned trip dates to compare options.
           summary: Check your remaining days
           title: 'Step 4:'
         step_5:

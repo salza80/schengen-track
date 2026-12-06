@@ -13,8 +13,8 @@ pt-BR:
       blog_link_intro: 'Para alguma inspiração sobre como usar a calculadora para uma viagem prolongada pela Europa:'
       button_text: Abrir o Calendário Schengen
       calculation_description:
-        paragraph: Todos os viajantes usam o cálculo padrão Schengen para determinar o tempo de permanência permitido. Isso é definido como "90 dias em qualquer período de 180 dias". A calculadora Schengen leva isso em conta, para que você possa usá-la para experimentar datas de entrada e saída para maximizar sua estadia.
-      calculator_description: A Calculadora Schengen calcula o tempo de permanência que você tem permissão para viajar na Área Schengen com um visto Schengen de curta duração. Você pode usá-la para acompanhar ou prever todas as suas visitas dentro da Área Schengen para saber quantos dias você tem restantes antes de ter que sair.
+        paragraph: Se a regra de 90 dias em 180 se aplica a você, a calculadora conta os dias passados no Espaço Schengen em cada período móvel de 180 dias. Compare datas de entrada e saída para ver os dias disponíveis.
+      calculator_description: Acompanhe suas viagens anteriores e planejadas no Espaço Schengen.
       calendar_highlight: Veja tudo de uma vez com o Calendário Schengen interativo.
       calendar_secondary_cta: Os cartões coloridos mostram os dias de viagem e de permanência além do limite, com links para adicionar ou alterar visitas.
       contents_title: Conteúdo
@@ -43,7 +43,7 @@ pt-BR:
           no_entries: 'Nº de Entradas:'
           no_entries_description: Número de vezes que você entrou / reentrou na Área Schengen. (mover-se de um país Schengen para outro não é considerado uma reentrada, no entanto, se houver mais de um dia entre sair de um País Schengen e entrar no próximo, a calculadora assumirá que você saiu da Área Schengen e contará isso como uma reentrada.
           overstay: 'Permanência Excessiva:'
-          overstay_description: Após uma permanência além do limite, a calculadora continua aplicando a regra móvel de 90 dias em 180. A estimativa não considera proibições de entrada nem confirma que você pode retornar. Consulte as autoridades competentes.
+          overstay_description: Dias passados no Espaço Schengen além do limite da regra 90/180.
           schengen_area: 'Área Schengen:'
           schengen_area_description: Sim = Está na Área Schengen; Não = Não está na Área Schengen
           title: Registro de Visitas/Viagens
@@ -84,7 +84,7 @@ pt-BR:
           answer: Para cada dia passado no Espaço Schengen, conte esse dia e os 179 anteriores. Tanto o dia de entrada quanto o de saída contam. Não é permitido passar mais de 90 dias em Schengen em nenhum desses períodos.
           question: Como é calculado o período de 180 dias?
         q3:
-          answer: Não. Sair do Espaço Schengen não reinicia a contagem. Cada dia de permanência sai da janela móvel com o tempo. A calculadora estima quantos dias há para uma estadia planejada, mas não determina se você pode entrar.
+          answer: Cada dia passado no Espaço Schengen sai da contagem móvel após 180 dias. Informe as datas das suas viagens para ver quantos dias estão disponíveis para a estadia planejada.
           question: Posso redefinir meus 90 dias saindo da Área Schengen?
         q4:
           answer: Não. Cidadãos do Reino Unido não precisam de visto para estadias curtas, de até 90 dias em qualquer período de 180 dias, na Área Schengen. Quando a exigência entrar em vigor, cidadãos do Reino Unido precisarão de uma autorização ETIAS para as viagens abrangidas pela regra. Consulte o site oficial do ETIAS para conferir as regras de implementação.
@@ -127,7 +127,7 @@ pt-BR:
           summary: Adicione suas viagens
           title: 'Etapa 3:'
         step_4:
-          description: Revise as informações sobre a validade da viagem e o tempo restante que você pode permanecer na Área Schengen. Use a calculadora para testar cenários alterando seu plano de viagem pretendido.
+          description: Confira os dias disponíveis pela regra 90/180. Altere as datas das viagens planejadas para comparar as opções.
           summary: Confira seus dias restantes
           title: 'Etapa 4:'
         step_5:

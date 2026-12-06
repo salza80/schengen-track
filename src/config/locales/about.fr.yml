@@ -13,8 +13,8 @@ fr:
       blog_link_intro: 'Pour quelques inspirations sur l''utilisation de la calculatrice pour un voyage prolongé en Europe :'
       button_text: Ouvrir le calendrier Schengen
       calculation_description:
-        paragraph: Tous les voyageurs utilisent le calcul standard Schengen pour déterminer la durée de séjour autorisée. Cela se définit comme « 90 jours sur toute période de 180 jours ». La calculatrice Schengen en tient compte, vous pouvez donc l'utiliser pour expérimenter avec les dates d'entrée et de sortie et maximiser votre séjour.
-      calculator_description: La calculatrice Schengen calcule la durée de séjour autorisée pour voyager dans l'espace Schengen avec un visa de court séjour. Vous pouvez l'utiliser pour suivre ou prévoir toutes vos visites dans l'espace Schengen, afin de savoir combien de jours il vous reste avant de devoir partir.
+        paragraph: Si la règle des 90 jours sur 180 s’applique à votre situation, le calculateur compte vos jours de séjour dans l’espace Schengen sur chaque période glissante de 180 jours. Comparez différentes dates d’entrée et de sortie pour voir les jours disponibles.
+      calculator_description: Suivez vos voyages passés et prévus dans l’espace Schengen.
       calendar_highlight: Visualisez tout d'un coup d'œil avec le calendrier Schengen interactif.
       calendar_secondary_cta: Les cartes colorées indiquent les jours de voyage et de dépassement, avec des liens pour ajouter ou modifier des séjours.
       contents_title: Contenu
@@ -43,7 +43,7 @@ fr:
           no_entries: 'Nombre d''entrées :'
           no_entries_description: Nombre de fois où vous êtes entré(e) / réentré(e) dans l'espace Schengen. (se déplacer d'un pays Schengen à un autre n'est pas considéré comme une réentrée, cependant, s'il y a plus d'un jour entre la sortie d'un pays Schengen et l'entrée dans le suivant, la calculatrice supposera que vous avez quitté l'espace Schengen et le comptera comme une réentrée.
           overstay: 'Dépassement de séjour :'
-          overstay_description: Après un dépassement de la durée de séjour, le calculateur continue d’appliquer la règle des 90 jours sur toute période de 180 jours. L’estimation ne tient pas compte des interdictions d’entrée et ne confirme pas que vous pouvez revenir. Renseignez-vous auprès des autorités compétentes.
+          overstay_description: Jours passés dans l’espace Schengen au-delà de la limite de 90 jours sur 180.
           schengen_area: 'Espace Schengen :'
           schengen_area_description: Oui = Est dans l'espace Schengen ; Non = N'est pas dans l'espace Schengen
           title: Visites / Registre de voyage
@@ -84,7 +84,7 @@ fr:
           answer: Pour chaque jour passé dans l’espace Schengen, comptez ce jour et les 179 jours précédents. Les jours d’entrée et de sortie comptent tous les deux. Vous ne pouvez pas dépasser 90 jours de séjour sur chacune de ces périodes.
           question: Comment la période de 180 jours est-elle calculée ?
         q3:
-          answer: Non. Quitter l’espace Schengen ne remet pas le compteur à zéro. Les jours de séjour sortent un à un de la période glissante. Le calculateur estime le nombre de jours disponibles pour un séjour prévu sans déterminer si vous pouvez entrer.
+          answer: Chaque jour passé dans l’espace Schengen sort du décompte glissant au bout de 180 jours. Saisissez vos dates de voyage pour connaître le nombre de jours disponibles pour votre séjour prévu.
           question: Puis-je réinitialiser mes 90 jours en quittant l'espace Schengen ?
         q4:
           answer: Non, les citoyens britanniques n'ont pas besoin de visa pour les séjours de courte durée (jusqu'à 90 jours sur toute période de 180 jours) dans l'espace Schengen. Une fois l’obligation en vigueur, les ressortissants britanniques devront obtenir une autorisation ETIAS pour les voyages concernés. Consultez le site officiel de l’ETIAS pour connaître les règles de mise en place.
@@ -127,7 +127,7 @@ fr:
           summary: Ajoutez vos voyages
           title: 'Étape 3 :'
         step_4:
-          description: Consultez les informations sur la validité du voyage et le temps restant que vous pouvez passer dans l'espace Schengen. Utilisez la calculatrice pour réaliser des scénarios hypothétiques en modifiant votre enregistrement de voyage prévu.
+          description: Vérifiez les jours disponibles selon la règle des 90 jours sur 180. Modifiez les dates de vos voyages prévus pour comparer vos options.
           summary: Vérifiez vos jours restants
           title: 'Étape 4 :'
         step_5:

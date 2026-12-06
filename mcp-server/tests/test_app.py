@@ -250,10 +250,7 @@ class AppTest(unittest.TestCase):
         self.assertTrue(captured["headers"]["x-schengen-agent-client-id"])
 
     def test_mcp_shows_the_reentry_caution_directly_after_the_date(self):
-        caution = (
-            "Your recorded trips show a Schengen overstay in the year before entry. "
-            "Check with the relevant authorities before re-entering."
-        )
+        caution = "Overstay in the year before entry. Check with the authorities before re-entering."
         result = self.app.format_tool_response({
             "status": "overstay",
             "overstay_days": 1,

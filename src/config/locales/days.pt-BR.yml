@@ -26,7 +26,7 @@ pt-BR:
     no_visa_entered: Nenhum visto inserido
     no_visits_this_year: Nenhuma visita em %{year}
     overstay_tooltip: Você excedeu os 90/180 dias
-    reentry_caution: Suas viagens registradas mostram uma permanência além do limite no Espaço Schengen no ano anterior à entrada. Consulte as autoridades competentes antes de retornar.
+    reentry_caution: Permanência além do limite no ano anterior à entrada. Consulte as autoridades antes de retornar.
     refresh_error: Não foi possível atualizar o calendário. Tente novamente para ver os resultados mais recentes.
     retry: Tentar novamente
     save_error: Não foi possível salvar as alterações. Verifique sua conexão e tente novamente.

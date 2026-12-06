@@ -270,6 +270,12 @@ export class HttpApiConstruct extends Construct {
       queryStringBehavior: cloudfront.OriginRequestQueryStringBehavior.none(),
     });
 
+    const permissionsPolicyHeader = {
+      header: 'Permissions-Policy',
+      value: 'camera=(), geolocation=(), gyroscope=(), microphone=(), payment=(), usb=()',
+      override: true,
+    };
+
     // Cover responses that bypass Rails, including static assets. Match Rails'
     // two-year/subdomain policy so assets cannot shorten the browser's host policy.
     const securityHeadersBehavior: cloudfront.ResponseSecurityHeadersBehavior = {
@@ -288,6 +294,9 @@ export class HttpApiConstruct extends Construct {
     };
     const securityHeadersPolicy = new cloudfront.ResponseHeadersPolicy(this, 'securityHeaders', {
       securityHeadersBehavior,
+      customHeadersBehavior: {
+        customHeaders: [permissionsPolicyHeader],
+      },
     });
 
     //stop browser caching files that are cached in cloudfront to ensure invalidation works
@@ -295,7 +304,7 @@ export class HttpApiConstruct extends Construct {
       securityHeadersBehavior,
       removeHeaders: ['Set-Cookie'],
       customHeadersBehavior: {
-        customHeaders: [{
+        customHeaders: [permissionsPolicyHeader, {
           header: 'Cache-Control',
           value: 'no-cache, no-store, must-revalidate',
           override: true
@@ -308,7 +317,7 @@ export class HttpApiConstruct extends Construct {
     const calculatorNoBrowserCachePolicy = new cloudfront.ResponseHeadersPolicy(this, "calculatorNoBrowserCache", {
       securityHeadersBehavior,
       customHeadersBehavior: {
-        customHeaders: [{
+        customHeaders: [permissionsPolicyHeader, {
           header: 'Cache-Control',
           value: 'no-cache, no-store, must-revalidate',
           override: true
@@ -320,7 +329,7 @@ export class HttpApiConstruct extends Construct {
     const assetsBrowserCachePolicy = new cloudfront.ResponseHeadersPolicy(this, "assetsBrowserCache", {
       securityHeadersBehavior,
       customHeadersBehavior: {
-        customHeaders: [{
+        customHeaders: [permissionsPolicyHeader, {
           header: 'Cache-Control',
           value: 'public, max-age=31536000, immutable',
           override: true
@@ -331,7 +340,7 @@ export class HttpApiConstruct extends Construct {
     const namedAssetBrowserCachePolicy = new cloudfront.ResponseHeadersPolicy(this, "namedAssetBrowserCache", {
       securityHeadersBehavior,
       customHeadersBehavior: {
-        customHeaders: [{
+        customHeaders: [permissionsPolicyHeader, {
           header: 'Cache-Control',
           value: 'public, max-age=604800, must-revalidate',
           override: true
@@ -342,7 +351,7 @@ export class HttpApiConstruct extends Construct {
     const seoDocsBrowserCachePolicy = new cloudfront.ResponseHeadersPolicy(this, "seoDocsBrowserCache", {
       securityHeadersBehavior,
       customHeadersBehavior: {
-        customHeaders: [{
+        customHeaders: [permissionsPolicyHeader, {
           header: 'Cache-Control',
           value: 'public, max-age=3600, must-revalidate',
           override: true

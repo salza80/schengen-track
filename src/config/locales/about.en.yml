@@ -78,7 +78,7 @@ en:
           answer: The 90/180 day rule means you can stay in the Schengen Area for up to 90 days within any 180-day period without a visa (if you're from a visa-exempt country). The 180-day period is a rolling window that looks back from your current date.
           question: What is the Schengen 90/180 day rule?
         q10:
-          answer: Yes, the Schengen Calculator is completely free to use. You can calculate your stays, add unlimited travel records, and even register for a free account to save your data across devices. No credit card required, no hidden fees.
+          answer: Yes, the Schengen Calculator is completely free to use. You can calculate your stays, add unlimited travel records, and even register for a free account to save your trips. No credit card required, no hidden fees.
           question: Is the Schengen Calculator free to use?
         q2:
           answer: For each day you spend in Schengen, count that day and the previous 179 days. Both your entry and exit days count. You must not spend more than 90 days in any such window.
@@ -131,9 +131,9 @@ en:
           summary: Check your remaining days
           title: 'Step 4:'
         step_5:
-          description: Your first valid trip automatically creates a temporary guest profile, so you can use the calculator without registering. Create a free account to keep your plans available across browsers and devices; registration transfers every guest traveler and their trips and visas to the new account. Logging in to an existing account keeps its data separate from your guest data.
+          description: Your first valid trip automatically creates a temporary guest profile, so you can use the calculator without registering. Create a free account to save your trips. Registration transfers every guest traveler and their trips and visas to the new account. Logging in to an existing account keeps its data separate from your guest data.
           optional: "(optional)"
-          summary: Keep your trips across devices
+          summary: Save your trips
           title: 'Step 5:'
         title: How to use the Schengen Calculator
       how_to_use_link: How to use the Schengen Calculator

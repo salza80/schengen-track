@@ -78,7 +78,7 @@ tr:
           answer: 90/180 gün kuralı, Schengen Bölgesi'nde herhangi bir 180 günlük dönem içinde vizesiz olarak (vize muafiyeti olan bir ülkeden geliyorsanız) 90 güne kadar kalabileceğiniz anlamına gelir. 180 günlük dönem, mevcut tarihinizden geriye bakan hareketli bir penceredir.
           question: Schengen 90/180 gün kuralı nedir?
         q10:
-          answer: Evet, Schengen Hesaplayıcı tamamen ücretsizdir. Kalışlarınızı hesaplayabilir, sınırsız seyahat kayıtları ekleyebilir ve hatta verilerinizi cihazlar arasında kaydetmek için ücretsiz bir hesap oluşturabilirsiniz. Kredi kartı gerekmez, gizli ücret yoktur.
+          answer: Evet, Schengen Hesaplayıcı tamamen ücretsizdir. Kalışlarınızı hesaplayabilir, sınırsız seyahat kayıtları ekleyebilir ve hatta seyahatlerinizi kaydetmek için ücretsiz bir hesap oluşturabilirsiniz. Kredi kartı gerekmez, gizli ücret yoktur.
           question: Schengen Hesaplayıcı kullanımı ücretsiz mi?
         q2:
           answer: Schengen Bölgesi’nde geçirdiğiniz her gün için o günü ve önceki 179 günü sayın. Hem giriş hem çıkış günü sayılır. Bu dönemlerin hiçbirinde Schengen’de 90 günden fazla kalamazsınız.
@@ -131,9 +131,9 @@ tr:
           summary: Kalan günlerinizi kontrol edin
           title: 'Adım 4:'
         step_5:
-          description: İlk geçerli seyahatiniz otomatik olarak geçici bir misafir profili oluşturur; böylece kayıt olmadan hesaplayıcıyı kullanabilirsiniz. Planlarınızı farklı tarayıcı ve cihazlarda tutmak için ücretsiz bir hesap oluşturun; kayıt sırasında tüm misafir yolcular ile seyahatleri ve vizeleri yeni hesaba aktarılır. Mevcut bir hesaba giriş yaptığınızda bu hesabın verileri misafir verilerinizden ayrı kalır.
+          description: İlk geçerli seyahatiniz otomatik olarak geçici bir misafir profili oluşturur; böylece kayıt olmadan hesaplayıcıyı kullanabilirsiniz. Seyahatlerinizi kaydetmek için ücretsiz bir hesap oluşturun. Kayıt sırasında tüm misafir yolcular ile seyahatleri ve vizeleri yeni hesaba aktarılır. Mevcut bir hesaba giriş yaptığınızda bu hesabın verileri misafir verilerinizden ayrı kalır.
           optional: "(isteğe bağlı)"
-          summary: Seyahatlerinizi tüm cihazlarda saklayın
+          summary: Seyahatlerinizi kaydedin
           title: 'Adım 5:'
         title: Schengen Hesap Makinesi Nasıl Kullanılır
       how_to_use_link: Schengen Hesap Makinesi Nasıl Kullanılır

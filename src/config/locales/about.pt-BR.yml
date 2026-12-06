@@ -78,7 +78,7 @@ pt-BR:
           answer: A regra dos 90/180 dias significa que você pode permanecer na Área Schengen por até 90 dias em qualquer período de 180 dias sem visto, se for de um país isento de visto. O período de 180 dias é uma janela móvel calculada a partir da data atual.
           question: O que é a regra de 90/180 dias Schengen?
         q10:
-          answer: Sim, a Calculadora Schengen é totalmente gratuita. Você pode calcular suas estadias, adicionar registros de viagem ilimitados e até criar uma conta gratuita para salvar seus dados em vários dispositivos. Não é necessário cartão de crédito e não há taxas ocultas.
+          answer: Sim, a Calculadora Schengen é totalmente gratuita. Você pode calcular suas estadias, adicionar registros de viagem ilimitados e até criar uma conta gratuita para salvar suas viagens. Não é necessário cartão de crédito e não há taxas ocultas.
           question: A Calculadora Schengen é gratuita para usar?
         q2:
           answer: Para cada dia passado no Espaço Schengen, conte esse dia e os 179 anteriores. Tanto o dia de entrada quanto o de saída contam. Não é permitido passar mais de 90 dias em Schengen em nenhum desses períodos.
@@ -131,9 +131,9 @@ pt-BR:
           summary: Confira seus dias restantes
           title: 'Etapa 4:'
         step_5:
-          description: Sua primeira viagem válida cria automaticamente um perfil temporário de visitante, então você pode usar a calculadora sem se registrar. Crie uma conta gratuita para manter seus planos disponíveis em diferentes navegadores e dispositivos; o registro transfere todos os viajantes visitantes e suas viagens e vistos para a nova conta. Ao entrar em uma conta existente, os dados dela permanecem separados dos seus dados de visitante.
+          description: Sua primeira viagem válida cria automaticamente um perfil temporário de visitante, então você pode usar a calculadora sem se registrar. Crie uma conta gratuita para salvar suas viagens. O registro transfere todos os viajantes visitantes e suas viagens e vistos para a nova conta. Ao entrar em uma conta existente, os dados dela permanecem separados dos seus dados de visitante.
           optional: "(opcional)"
-          summary: Mantenha suas viagens em todos os dispositivos
+          summary: Salve suas viagens
           title: 'Etapa 5:'
         title: Como usar a Calculadora Schengen
       how_to_use_link: Como usar a Calculadora Schengen

@@ -78,7 +78,7 @@ de:
           answer: Die 90/180-Tage-Regel bedeutet, dass Sie sich bis zu 90 Tage innerhalb eines beliebigen 180-Tage-Zeitraums ohne Visum im Schengen-Raum aufhalten können (wenn Sie aus einem visumbefreiten Land kommen). Der 180-Tage-Zeitraum ist ein rollierendes Fenster, das von Ihrem aktuellen Datum zurückblickt.
           question: Was ist die Schengen 90/180-Tage-Regel?
         q10:
-          answer: Ja, der Schengen-Rechner ist völlig kostenlos nutzbar. Sie können Ihre Aufenthalte berechnen, unbegrenzte Reiseaufzeichnungen hinzufügen und sich sogar für ein kostenloses Konto registrieren, um Ihre Daten geräteübergreifend zu speichern. Keine Kreditkarte erforderlich, keine versteckten Gebühren.
+          answer: Ja, der Schengen-Rechner ist völlig kostenlos nutzbar. Sie können Ihre Aufenthalte berechnen, unbegrenzte Reiseaufzeichnungen hinzufügen und sich sogar für ein kostenloses Konto registrieren, um Ihre Reisen zu speichern. Keine Kreditkarte erforderlich, keine versteckten Gebühren.
           question: Ist der Schengen-Rechner kostenlos?
         q2:
           answer: Zählen Sie für jeden Aufenthaltstag im Schengen-Raum diesen Tag und die 179 Tage davor. Sowohl der Einreise- als auch der Ausreisetag zählen. In keinem dieser Zeiträume dürfen Sie sich länger als 90 Tage dort aufhalten.
@@ -131,9 +131,9 @@ de:
           summary: Verbleibende Tage prüfen
           title: 'Schritt 4:'
         step_5:
-          description: Ihre erste gültige Reise erstellt automatisch ein temporäres Gastprofil, sodass Sie den Rechner ohne Registrierung verwenden können. Erstellen Sie ein kostenloses Konto, um Ihre Pläne browser- und geräteübergreifend zu behalten; bei der Registrierung werden alle Gastreisenden mit ihren Reisen und Visa in das neue Konto übernommen. Wenn Sie sich bei einem bestehenden Konto anmelden, bleiben dessen Daten von Ihren Gastdaten getrennt.
+          description: Ihre erste gültige Reise erstellt automatisch ein temporäres Gastprofil, sodass Sie den Rechner ohne Registrierung verwenden können. Erstellen Sie ein kostenloses Konto, um Ihre Reisen zu speichern. Bei der Registrierung werden alle Gastreisenden mit ihren Reisen und Visa in das neue Konto übernommen. Wenn Sie sich bei einem bestehenden Konto anmelden, bleiben dessen Daten von Ihren Gastdaten getrennt.
           optional: "(optional)"
-          summary: Reisen geräteübergreifend behalten
+          summary: Reisen speichern
           title: 'Schritt 5:'
         title: So verwenden Sie den Schengen-Rechner
       how_to_use_link: Wie man den Schengen-Rechner verwendet

@@ -78,7 +78,7 @@ es:
           answer: La regla de 90/180 días significa que puede permanecer en el Área Schengen hasta 90 días dentro de cualquier período de 180 días sin visa (si es de un país exento de visa). El período de 180 días es una ventana móvil que retrocede desde su fecha actual.
           question: "¿Qué es la regla de 90/180 días de Schengen?"
         q10:
-          answer: Sí, la Calculadora Schengen es completamente gratuita. Puede calcular sus estadías, agregar registros de viaje ilimitados e incluso registrarse para obtener una cuenta gratuita para guardar sus datos en todos los dispositivos. No se requiere tarjeta de crédito, sin tarifas ocultas.
+          answer: Sí, la Calculadora Schengen es completamente gratuita. Puede calcular sus estadías, agregar registros de viaje ilimitados e incluso registrarse para obtener una cuenta gratuita para guardar sus viajes. No se requiere tarjeta de crédito, sin tarifas ocultas.
           question: "¿La Calculadora Schengen es gratuita?"
         q2:
           answer: Por cada día que pase en Schengen, cuente ese día y los 179 anteriores. Se incluyen tanto el día de entrada como el de salida. No puede pasar más de 90 días en Schengen en ninguno de esos períodos.
@@ -131,9 +131,9 @@ es:
           summary: Consulte sus días restantes
           title: 'Paso 4:'
         step_5:
-          description: Tu primer viaje válido crea automáticamente un perfil temporal de invitado, por lo que puedes usar la calculadora sin registrarte. Crea una cuenta gratuita para conservar tus planes en distintos navegadores y dispositivos; al registrarte, todos los viajeros invitados y sus viajes y visados se transfieren a la cuenta nueva. Al iniciar sesión en una cuenta existente, sus datos permanecen separados de los datos de invitado.
+          description: Tu primer viaje válido crea automáticamente un perfil temporal de invitado, por lo que puedes usar la calculadora sin registrarte. Crea una cuenta gratuita para guardar tus viajes. Al registrarte, todos los viajeros invitados y sus viajes y visados se transfieren a la cuenta nueva. Al iniciar sesión en una cuenta existente, sus datos permanecen separados de los datos de invitado.
           optional: "(opcional)"
-          summary: Conserva tus viajes en todos tus dispositivos
+          summary: Guarda tus viajes
           title: 'Paso 5:'
         title: Cómo usar la Calculadora de Schengen
       how_to_use_link: Cómo usar la Calculadora de Schengen

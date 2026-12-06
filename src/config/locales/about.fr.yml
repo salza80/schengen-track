@@ -78,7 +78,7 @@ fr:
           answer: La règle des 90/180 jours signifie que vous pouvez séjourner dans l'espace Schengen jusqu'à 90 jours sur toute période de 180 jours sans visa (si vous êtes originaire d'un pays exempté de visa). La période de 180 jours est une fenêtre glissante qui recule à partir de votre date actuelle.
           question: Qu'est-ce que la règle des 90/180 jours de Schengen ?
         q10:
-          answer: Oui, la calculatrice Schengen est entièrement gratuite. Vous pouvez calculer vos séjours, ajouter un nombre illimité d'enregistrements de voyage et même vous inscrire pour un compte gratuit afin de sauvegarder vos données sur tous les appareils. Aucune carte de crédit requise, aucun frais caché.
+          answer: Oui, la calculatrice Schengen est entièrement gratuite. Vous pouvez calculer vos séjours, ajouter un nombre illimité d'enregistrements de voyage et même vous inscrire pour un compte gratuit afin de enregistrer vos voyages. Aucune carte de crédit requise, aucun frais caché.
           question: La calculatrice Schengen est-elle gratuite ?
         q2:
           answer: Pour chaque jour passé dans l’espace Schengen, comptez ce jour et les 179 jours précédents. Les jours d’entrée et de sortie comptent tous les deux. Vous ne pouvez pas dépasser 90 jours de séjour sur chacune de ces périodes.
@@ -131,9 +131,9 @@ fr:
           summary: Vérifiez vos jours restants
           title: 'Étape 4 :'
         step_5:
-          description: Votre premier voyage valide crée automatiquement un profil invité temporaire ; vous pouvez donc utiliser la calculatrice sans vous inscrire. Créez un compte gratuit pour conserver vos projets sur plusieurs navigateurs et appareils ; l’inscription transfère tous les voyageurs invités, ainsi que leurs voyages et visas, vers le nouveau compte. La connexion à un compte existant conserve ses données séparées de vos données invitées.
+          description: Votre premier voyage valide crée automatiquement un profil invité temporaire ; vous pouvez donc utiliser la calculatrice sans vous inscrire. Créez un compte gratuit pour enregistrer vos voyages. L’inscription transfère tous les voyageurs invités, ainsi que leurs voyages et visas, vers le nouveau compte. La connexion à un compte existant conserve ses données séparées de vos données invitées.
           optional: "(facultatif)"
-          summary: Conservez vos voyages sur tous vos appareils
+          summary: Enregistrez vos voyages
           title: 'Étape 5 :'
         title: Comment utiliser la calculatrice Schengen
       how_to_use_link: Comment utiliser la calculatrice Schengen

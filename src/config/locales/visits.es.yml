@@ -28,7 +28,7 @@ es:
     exits: Salidas
     exits_tooltip: Indica si se ha ingresado a un Visado para el período del viaje.
     export_to_csv: Exportar a CSV
-    list_caption: Lista de países visitados o que has visitado en los últimos 180 días, y que planeas visitar en el futuro.
+    list_caption: Viajes anteriores y previstos
     max_stay_days_until: "%{days} días hasta %{date}"
     max_stay_label: 'Estancia máxima:'
     max_stay_next_visit_constraint: "(limitado por próxima entrada el %{date})"

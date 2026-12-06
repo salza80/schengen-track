@@ -40,8 +40,9 @@ module Api
         assert_match(/\Aagent_guest_/, user.email)
       end
 
-      test 'returns the next entry date under the rolling rule with a re-entry caution after an overstay' do
+      test 'returns a re-entry caution when the recent overstay follows an older one' do
         params = calculation_payload.merge(trips: [
+          { country_code: 'DE', entry_date: '2025-01-01', exit_date: '2025-04-01' },
           { country_code: 'DE', entry_date: '2026-01-01', exit_date: '2026-04-01' }
         ])
         post api_v1_calculations_path, params: params, as: :json

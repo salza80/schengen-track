@@ -52,7 +52,7 @@ class PopupInformationBrowserTest < JavascriptIntegrationTest
       assert_selector '#max-stay-info', text: '30 days until April 30, 2027'
       fill_in 'visit_exit_date', with: Date.new(2027, 5, 1)
       assert_selector '[data-departure-info]', text: 'Days used: 91/90'
-      assert_selector '[data-departure-overstay]', text: I18n.t('days.tooltip.overstay', count: 1)
+      assert_selector '[data-departure-overstay]', exact_text: 'SCHENGEN OVERSTAY: +1 day'
       find('#max-stay-info .exit-date-link').click
       assert_selector '[data-departure-info]', text: 'Days used: 90/90'
       assert_no_selector '[data-departure-overstay]'
@@ -150,6 +150,10 @@ class PopupInformationBrowserTest < JavascriptIntegrationTest
       fill_in 'visit_entry_date', with: Date.new(2016, 2, 1)
       assert_selector '#entry-date-info [data-entry-caution]', text: I18n.t('days.reentry_caution')
       assert_no_selector '[data-entry-allowance]'
+
+      fill_in 'visit_entry_date', with: Date.new(2017, 9, 10)
+      assert_selector '#max-stay-info', text: '90 days until December 8, 2017'
+      assert_no_selector '#entry-date-info [data-entry-caution]'
     end
   ensure
     page.driver.browser.execute_cdp('Emulation.clearDeviceMetricsOverride')

@@ -84,7 +84,7 @@ class CalculatorTest < ActiveSupport::TestCase
     refute calc.find_visit(outside.id).schengen_overstay?
     assert_equal 0, calc.find_visit(outside.id).schengen_overstay_days
     csv = CSV.parse(calc.to_csv, headers: true)
-    assert_includes csv.headers, 'In Schengen Area'
+    assert_equal %w[true false], csv['In Schengen Area']
     assert_equal %w[1 0], csv.map { |row| row['Schengen Days Overstay'] }
   end
 

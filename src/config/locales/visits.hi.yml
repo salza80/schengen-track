@@ -28,7 +28,7 @@ hi:
     exits: निकास
     exits_tooltip: क्या यात्रा की अवधि के लिए वीजा दर्ज किया गया है।
     export_to_csv: CSV में निर्यात करें
-    list_caption: पिछले 180 दिनों में यात्रा की गई या जिन देशों की आपने यात्रा की है और भविष्य में यात्रा करने की योजना बना रखी है।
+    list_caption: पिछली और नियोजित यात्राएँ
     max_stay_days_until: "%{date} तक %{days} दिन"
     max_stay_label: 'अधिकतम ठहराव:'
     max_stay_next_visit_constraint: "(%{date} को अगली प्रविष्टि द्वारा सीमित)"

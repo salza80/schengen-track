@@ -80,13 +80,14 @@ class VisitAllowanceTest < ActionDispatch::IntegrationTest
   test 'the post-overstay forecast recovers while the re-entry caution remains' do
     @person.visits.delete_all
     @person.visits.create!(country: countries(:Germany), entry_date: '2026-01-01', exit_date: '2026-04-01')
+    caution = 'Overstay in the year before entry. Check with the authorities before re-entering.'
 
     get max_stay_info_visits_path(locale: :en, format: :json), params: { date: '2026-06-30', country_code: 'DE' }
     assert_response :success
     result = response.parsed_body
     assert_equal false, result['show']
     assert_nil result.dig('entry_info', 'overstay')
-    assert_equal I18n.t('days.reentry_caution'), result.dig('entry_info', 'caution')
+    assert_equal caution, result.dig('entry_info', 'caution')
 
     get max_stay_info_visits_path(locale: :en, format: :json), params: {
       date: '2026-07-01', exit_date: '2026-09-28', country_code: 'DE'
@@ -97,11 +98,10 @@ class VisitAllowanceTest < ActionDispatch::IntegrationTest
     assert_equal 90, result['max_days']
     assert_equal '2026-09-28', result['exit_date_iso']
     assert_nil result.dig('departure_info', 'overstay')
-    assert_equal I18n.t('days.reentry_caution'), result.dig('entry_info', 'caution')
+    assert_equal caution, result.dig('entry_info', 'caution')
 
     get private_days_path(locale: :en, year: 2026)
     assert_response :success
-    caution = I18n.t('days.reentry_caution')
     assert_select '.sidebar-section p', text: caution, count: 1
     %w[2026-01-01 2026-06-30].each do |date|
       assert_select ".day-cell[data-date='#{date}']" do |cells|
@@ -113,6 +113,11 @@ class VisitAllowanceTest < ActionDispatch::IntegrationTest
       assert_includes tooltip, "Under the 90/180 rule: 90 more days, through #{I18n.l(Date.new(2026, 9, 28), format: :long)}"
       assert_includes tooltip, caution
     end
+
+    get private_visits_path(locale: :en)
+    assert_response :success
+    assert_select '.trips-table caption', text: 'Past and planned trips'
+    assert_select '.sidebar-section p', text: caution
   end
 
   test 'the re-entry caution includes the one-year boundary and expires the next day' do

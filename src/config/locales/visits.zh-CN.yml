@@ -28,7 +28,7 @@ zh-CN:
     exits: 出境
     exits_tooltip: 指示是否已输入了旅行期间的签证。
     export_to_csv: 导出为 CSV
-    list_caption: 过去180天内访问或计划访问的国家列表。
+    list_caption: 过往和计划中的行程
     max_stay_days_until: 直到%{date}还有%{days}天
     max_stay_label: 最长停留时间：
     max_stay_next_visit_constraint: "（受%{date}下次入境限制）"

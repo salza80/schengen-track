@@ -32,7 +32,7 @@ ar:
     exits: الخروج
     exits_tooltip: يوضّح ما إذا كانت هناك تأشيرة تغطي فترة السفر.
     export_to_csv: تصدير إلى CSV
-    list_caption: قائمة بالدول التي زرتها خلال آخر ١٨٠ يوماً أو تخطط لزيارتها لاحقاً.
+    list_caption: الرحلات السابقة والمخطط لها
     max_stay_days_until: "%{days} يوم حتى %{date}"
     max_stay_label: 'الحد الأقصى للإقامة:'
     max_stay_next_visit_constraint: "(محدد بدخول لاحق في %{date})"

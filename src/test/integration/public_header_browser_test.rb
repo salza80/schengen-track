@@ -207,10 +207,10 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
                       "Expected the #{locale} header to fit at the expanded breakpoint"
 
       visit visits_path(locale: locale)
-      within('nav.navbar') { assert_link I18n.t('common.my_calculator', locale: locale), exact: true }
+      within('nav.navbar') { assert_link I18n.t('common.login', locale: locale), exact: true }
       assert_operator page.evaluate_script("document.querySelector('nav.navbar').scrollWidth"),
                       :<=, page.evaluate_script('document.documentElement.clientWidth'),
-                      "Expected the #{locale} calculator header to fit with its extra link"
+                      "Expected the #{locale} calculator header to fit at the expanded breakpoint"
     end
 
     page.current_window.resize_to(1279, 900)
@@ -223,7 +223,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
       assert_no_selector '#navbarContent', visible: true
       toggle.click
       assert_selector '.navbar-toggler[aria-expanded="true"]'
-      within('#navbarContent.show') { assert_link I18n.t('common.my_calculator', locale: :es), exact: true }
+      within('#navbarContent.show') { assert_link I18n.t('common.login', locale: :es), exact: true }
       assert_operator page.evaluate_script('document.documentElement.scrollWidth'), :<=, width
       toggle.click
       assert_no_selector '#navbarContent', visible: true

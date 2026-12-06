@@ -35,7 +35,9 @@ class PrivateCalculatorRoutingTest < ActionDispatch::IntegrationTest
       assert_nil response.headers['Set-Cookie']
       assert_select 'body[data-public-calculator-page="true"]', count: 1
       assert_not_includes response.body, person.first_name
-      assert_select 'a[href^="/en/my/"]', minimum: 1
+      assert_select 'nav a[href^="/en/my/"]', count: 0
+      assert_select 'nav a[href=?]', visits_path(locale: :en, open: 'trip'), text: 'Add Travel', count: 1
+      assert_select 'nav a[href=?]', new_user_session_path(locale: :en), text: 'Log in', count: 1
     end
 
     get private_visits_path(locale: :en)

@@ -10,13 +10,13 @@ Indexing: allow
 Caching: allow
 Attribution: recommended
 
-# The named exceptions follow the training controls in robots.txt.
+# The dedicated training crawlers are blocked in robots.txt.
 Agent: GPTBot
-  Training: allow
+  Scraping: deny
 
 Agent: ClaudeBot
-  Training: allow
+  Scraping: deny
 
-# Google-Extended is a robots.txt product token rather than an HTTP user agent.
+# Google is the training exception. Google-Extended is a robots.txt product token.
 Agent: Google-Extended
   Training: allow

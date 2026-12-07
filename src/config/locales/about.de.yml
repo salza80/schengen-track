@@ -141,7 +141,6 @@ de:
       last_updated:
         description: 'Zuletzt aktualisiert: %{date}'
         title: Zuletzt aktualisiert
-      length_calculation_revision: Die Berechnung zur Ermittlung der erlaubten Aufenthaltsdauer für Drittstaatsangehörige wurde überarbeitet und ist seit dem %{date} gültig. Es gibt jedoch einige Länder, die weiterhin die alte Berechnung verwenden müssen. Dazu gehören Antigua und Barbuda, die Bahamas, Barbados, Brasilien, Saint Kitts und Nevis, Mauritius und die Seychellen. Dieser Schengen-Rechner verwendet je nach Nationalität und Reisedatum die alte oder neue Berechnung, sodass Staatsangehörige dieser Länder den Rechner weiterhin nutzen können.
       length_of_stay_calculation: Aufenthaltsdauer-Berechnung
       length_of_stay_link: Aufenthaltsdauer-Berechnung
       limitations:

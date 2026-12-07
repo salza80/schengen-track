@@ -220,9 +220,12 @@ class ApplicationController < ActionController::Base
 
     respond_to do |format|
       format.html { redirect_to redirect_path, alert: message }
-      format.json { render json: { error: message }, status: :unprocessable_entity }
-      format.js { render js: "window.location.assign(#{redirect_path.to_json});" }
+      format.json { render json: { error: message, redirect_to: redirect_path }, status: :unprocessable_entity }
     end
+  end
+
+  def require_html_or_json!
+    head :not_acceptable unless request.negotiate_mime([Mime[:html], Mime[:json]])
   end
 
   def establish_guest_session(user, person)

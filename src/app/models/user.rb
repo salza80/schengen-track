@@ -103,10 +103,6 @@ class User < ApplicationRecord
         user.email = data['email'] if user.email.blank?
         user.first_name = data['first_name'] if user.first_name.blank?
         user.last_name = data['last_name'] if user.last_name.blank?
-        #location must requested from facebook, and they must review the app. Implement later.
-        # puts session['devise.facebook_data']
-        # puts session['devise.facebook_data']['extra']['raw_info']
-        #p.nationality = Geocoder.search(data['location'].first.country
       end
     end
   end

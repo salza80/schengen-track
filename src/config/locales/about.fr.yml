@@ -141,7 +141,6 @@ fr:
       last_updated:
         description: 'Dernière mise à jour : %{date}'
         title: Dernière mise à jour
-      length_calculation_revision: Le calcul pour déterminer la durée de séjour autorisée des ressortissants de pays tiers a été révisé et est entré en vigueur le %{date}. Tous les pays utilisent désormais la méthode de calcul de la période glissante de 180 jours.
       length_of_stay_calculation: Calcul de la durée de séjour
       length_of_stay_link: Calcul de la durée de séjour
       limitations:

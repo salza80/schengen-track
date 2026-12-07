@@ -141,7 +141,6 @@ en:
       last_updated:
         description: 'Last Updated: %{date}'
         title: Last Updated
-      length_calculation_revision: The calculation for calculating the allowed length of stay of third party nationals was revised and came into effect on %{date}. All countries now use the rolling 180-day calculation method.
       length_of_stay_calculation: Length of Stay Calculation
       length_of_stay_link: Length of Stay Calculation
       limitations:

@@ -141,7 +141,6 @@ zh-CN:
       last_updated:
         description: 上次更新时间：%{date}
         title: 上次更新
-      length_calculation_revision: 用于计算第三方国家公民允许停留时间的计算于%{date}修订并生效。现在所有国家都使用滚动180天计算方法。
       length_of_stay_calculation: 停留期计算
       length_of_stay_link: 停留期计算
       limitations:

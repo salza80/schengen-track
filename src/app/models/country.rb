@@ -7,10 +7,6 @@ class Country < ApplicationRecord
                          :additional_visa_waiver,
                          in: [true, false]
 
-  def self.with_booking_affiliate
-    where('affiliate_booking_html > ""')
-  end
-
   def self.find_by_nationality(nationality)
     where('replace(lower(nationality),\' \', \'_\') = :n OR replace(lower(nationality),\' \', \'_\') = :ns OR replace(lower(name),\' \', \'_\') = :nc',
           n: nationality.downcase,

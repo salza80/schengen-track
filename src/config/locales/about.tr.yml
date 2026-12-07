@@ -141,7 +141,6 @@ tr:
       last_updated:
         description: 'Son Güncelleme: %{date}'
         title: Son Güncelleme
-      length_calculation_revision: Üçüncü ülke vatandaşlarının izin verilen kalma süresini hesaplama kuralı revize edildi ve %{date} tarihinden itibaren yürürlüğe girdi. Artık tüm ülkeler dönen 180 günlük hesaplama yöntemini kullanmaktadır.
       length_of_stay_calculation: Kalma Süresi Hesaplama
       length_of_stay_link: Kalış Süresi Hesaplama
       limitations:

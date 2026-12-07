@@ -37,22 +37,10 @@ tr:
     saved_refresh_error: Değişiklikleriniz kaydedildi. Takvim toplamlarını güncellemek için tekrar deneyin.
     saving: Kaydediliyor…
     schengen_days_in_year: Schengen'de Günler
-    schengen_no: Hayır
-    schengen_yes: Evet
     status_overstay: Süre Aşımı
     status_safe: Güvenli
     status_warning: Uyarı
     stay_for_days: "%{days} gün kalabilir"
-    table_caption: Ziyaret ve hesaplama ayrıntılarını içeren Schengen Hesaplamasındaki günlerin listesi.
-    table_headers:
-      country: Ülke
-      date: Tarih
-      max_remaining_days: Maksimum Kalan Günler
-      max_remaining_days_tooltip: Schengen’in 90/180 gün kuralına göre kalan günler.
-      overstay_days: Kaçak Günler
-      schengen_area: Schengen Alanı
-      schengen_days_used: Kullanılan Schengen Günleri
-      schengen_days_used_tooltip: Önceki 180 gün içinde Schengen Alanı'nda geçirilen gün sayısı.
     tooltip:
       can_stay_html: '90/180 gün kuralına göre: %{date} dâhil %{days} gün daha'
       days_used: 'Kullanılan gün: %{count}/90'

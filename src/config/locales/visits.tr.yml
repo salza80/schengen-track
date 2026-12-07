@@ -45,10 +45,7 @@ tr:
     number_of_entries_tooltip: Bu Vize için izin verilen giriş sayısı.
     page_description: Schengen Bölgesi'ne yaptığınız seyahatleri takip edin ve 90/180 gün kuralına uygunluğunuzu izleyin. Geçmiş ve gelecek ziyaretlerinizi ekleyerek kaç gününüzün kaldığını görün.
     page_title: Schengen Ziyaretlerinizi Takip Edin
-    reenter_info: Eğer %{date} tarihinde Schengen Alanına yeniden girerseniz, %{max_days} %{day_plural} boyunca %{end_date} tarihine kadar kalabilirsiniz.
-    register_now: Şimdi kayıt olun
     remaining_after_visit: 'Bu seyahatten sonra kalan gün: %{count}'
-    save_travel_plans: seyahat planlarınızı kaydetmek için!
     schengen_area: Schengen Bölgesi
     schengen_area_tooltip: Bu ziyaretin ülkesinin Schengen Alanına dahil olup olmadığını gösterir.
     schengen_days: Schengen Alanındaki Günler

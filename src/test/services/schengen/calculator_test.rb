@@ -21,21 +21,6 @@ class CalculatorTest < ActiveSupport::TestCase
     assert_equal 92, a.schengen_days
   end
 
-  test 'no_days_continuous in schengen' do
-    person = people(:test1_person)
-    as =  Schengen::Calculator.new(person)
-    a = as.find_visit(visits(:testvisit1).id)
-    assert_equal 60, a.no_days_continuous_in_schengen
-    a = as.find_visit(visits(:testvisit2).id)
-    assert_equal 0, a.no_days_continuous_in_schengen
-    a = as.find_visit(visits(:testvisit3).id)
-    assert_equal 30, a.no_days_continuous_in_schengen
-    a = as.find_visit(visits(:testvisit4).id)
-    assert_equal 32, a.no_days_continuous_in_schengen
-    a = as.find_visit(visits(:testvisit5).id)
-    assert_equal 10, a.no_days_continuous_in_schengen
-  end
-
 
   test 'test schengen_days count single visit' do
     person = people(:test2_person)

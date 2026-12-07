@@ -141,7 +141,6 @@ ar:
       last_updated:
         description: 'آخر تحديث: %{date}'
         title: تحديث
-      length_calculation_revision: تم تحديث طريقة حساب مدة الإقامة للمواطنين من خارج الاتحاد الأوروبي وأصبحت نافذة اعتباراً من %{date}. تعتمد جميع الدول الآن نافذة ١٨٠ يوماً المتحركة.
       length_of_stay_calculation: حساب مدة الإقامة
       length_of_stay_link: حساب مدة الإقامة
       limitations:

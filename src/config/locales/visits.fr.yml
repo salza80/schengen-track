@@ -45,10 +45,7 @@ fr:
     number_of_entries_tooltip: Le nombre d'entrées autorisées sur ce visa.
     page_description: Suivez vos voyages dans l'espace Schengen et surveillez votre conformité avec la règle 90/180 jours. Ajoutez vos visites passées et à venir pour voir combien de jours il vous reste.
     page_title: Suivez vos visites Schengen
-    reenter_info: Si vous rentrez dans l'espace Schengen le %{date}, vous pouvez rester %{max_days} %{day_plural} jusqu'au %{end_date}.
-    register_now: Inscrivez-vous maintenant
     remaining_after_visit: 'Jours restants après ce voyage : %{count}'
-    save_travel_plans: pour sauvegarder vos plans de voyage !
     schengen_area: Espace Schengen
     schengen_area_tooltip: Indique si le pays de cette visite est inclus dans l'espace Schengen.
     schengen_days: Jours dans l'espace Schengen

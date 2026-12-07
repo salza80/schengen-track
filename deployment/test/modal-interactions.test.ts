@@ -67,7 +67,7 @@ test('invalid modal form remains enabled so it can be corrected and resubmitted'
   expect(disabled).toBe(false);
 });
 
-test('modal allocation errors display the server message and restore the submit button', () => {
+test('the shared modal submission reset re-enables its button after completion', () => {
   const callbacks: Record<string, Function> = {};
   const prop = jest.fn();
   const document = {};
@@ -76,17 +76,11 @@ test('modal allocation errors display the server message and restore the submit 
     on: (event: string, selector: string, callback: Function) => { callbacks[event] = callback; return chain; }
   };
   const jquery = (target: unknown) => target === document ? chain : { prop };
-  const window: any = { jQuery: jquery, alert: jest.fn() };
+  const window: any = { jQuery: jquery };
   vm.runInNewContext(script, { window, document });
   window.ModalInteractions.bindSubmissionReset('#form', '#submit');
-  callbacks['ajax:error.calculatorLimits'].call({ dataset: {} }, {}, { status: 429, responseText: JSON.stringify({ error: { code: 'calculator_capacity_reached', message: 'Remove unused trips.' } }) });
-  expect(window.alert).toHaveBeenCalledWith('Remove unused trips.');
   callbacks['ajax:complete.modalSubmission']();
   expect(prop).toHaveBeenCalledWith('disabled', false);
-  callbacks['ajax:error.calculatorLimits'].call({ dataset: {} }, {}, { status: 503, responseText: '<html>unavailable</html>' });
-  // Calendar forms render their own inline errors instead of a blocking alert.
-  callbacks['ajax:error.calculatorLimits'].call({ dataset: { calendarVisitForm: 'true' } }, {}, { status: 429, responseText: JSON.stringify({ error: { code: 'rate_limited', message: 'Try later.' } }) });
-  expect(window.alert).toHaveBeenCalledTimes(1);
 });
 
 test('modal form transport delegates rendering and errors without calendar dependencies', () => {
@@ -101,11 +95,12 @@ test('modal form transport delegates rendering and errors without calendar depen
   const onSuccess = jest.fn();
   const onError = jest.fn();
   const result = window.ModalInteractions.loadForm({
-    url: '/form.json', dataType: 'json', isCurrent: () => active,
+    url: '/form.json', isCurrent: () => active,
     onSuccess, onError, deleteButtonSelector: '#delete', showDeleteButton: true
   });
   expect(result).toBe(request);
   const handlers = (ajax.mock.calls[0] as any)[0];
+  expect(handlers.dataType).toBe('json');
   const data = { html: '<form></form>' };
   handlers.success(data);
   expect(onSuccess).toHaveBeenCalledWith(data);

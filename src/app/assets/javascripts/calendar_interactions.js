@@ -336,7 +336,6 @@
       self.formRequest = ModalInteractions.loadForm({
         url: url,
         data: data,
-        dataType: 'json',
         isCurrent: function() { return self.isDialogCurrent(version); },
         onSuccess: window.CalendarRefresh.showForm,
         onError: function() { self.showLoadError(function() { self.loadVisitForm(url, data, showDelete); }); },

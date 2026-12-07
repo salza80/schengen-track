@@ -34,22 +34,10 @@ ar:
     saved_refresh_error: تم حفظ تغييراتك. حاول مرة أخرى لتحديث إجماليات التقويم.
     saving: جارٍ الحفظ…
     schengen_days_in_year: أيام داخل شنغن
-    schengen_no: لا
-    schengen_yes: نعم
     status_overstay: إقامة زائدة
     status_safe: آمن
     status_warning: تحذير
     stay_for_days: يمكنك البقاء %{days} يومًا
-    table_caption: جدول تفصيلي لأيام التقويم داخل وخارج شنغن مع الزيارات والحسابات.
-    table_headers:
-      country: الدولة
-      date: التاريخ
-      max_remaining_days: الحد الأقصى للأيام المتبقية
-      max_remaining_days_tooltip: الأيام المتبقية وفقاً لقاعدة شنغن 90/180.
-      overstay_days: أيام الإقامة الزائدة
-      schengen_area: منطقة شنغن
-      schengen_days_used: أيام شنغن المستخدمة
-      schengen_days_used_tooltip: عدد الأيام التي قضيتها داخل شنغن خلال آخر ١٨٠ يوماً.
     tooltip:
       can_stay_html: 'وفقاً لقاعدة 90/180: %{days} أيام إضافية حتى %{date} شاملاً'
       days_used: 'الأيام المستخدمة: %{count}/٩٠'

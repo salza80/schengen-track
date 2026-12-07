@@ -27,7 +27,8 @@ npx cdk diff RailsLambdaStack
 - [Deploy-Staging](../.github/workflows/deploy-stage.yml) runs the shared test
   suite once for each ready PR update and matching push to `master`. Its
   `tests / tests` job supplies the required PR check. Draft PRs skip the jobs;
-  marking a PR ready triggers them. Staging runs are serialized.
+  marking a PR ready triggers them. Tests from different PRs run independently.
+  Staging deployments are serialized, with pending deployments queued.
   Deployment depends on passing tests in the same run and is skipped when tests
   fail or are cancelled. Fork and Dependabot PRs run tests without deploying.
 - [Deploy-Prod](../.github/workflows/deploy-prod.yml) is dispatched manually on

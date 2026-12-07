@@ -1,23 +1,30 @@
-== README
-
 = Schengen Calculator
 
-A Rails application for tracking the Schengen 90/180-day rule.
+A travel planner for the Schengen 90/180-day rule. Record trips and visas,
+check your remaining allowance, and use the calendar to plan future stays.
 
-The bundle loads the Rails frameworks used by the calculator and mail explicitly.
+{Use the live calculator}[https://schengen-calculator.com]
 
-Live site: https://schengen-calculator.com
+== AWS setup and deployment
 
+The Rails app and calculation API run on AWS Lambda behind API Gateway and
+CloudFront. The release workflow warms public pages so CloudFront can serve
+cache hits without invoking Rails. Saved calculations use separate, uncached
+routes that validate the visitor’s session.
+
+AWS CDK defines the infrastructure. GitHub Actions runs tests before staging
+deployments, supports on-demand production releases, and smoke-tests deployments.
+
+* {AWS setup and runtime configuration}[link:deployment/docs/aws-setup.md]
+* {CDK deployment and release workflow}[link:deployment/README.md]
 
 == Local setup
 
-Requirements:
-* Ruby 4.0.9
-* PostgreSQL (the included Docker Compose configuration can provide it)
-* A JavaScript runtime supported by ExecJS, such as Node.js, for compiling assets
-* Chrome and ChromeDriver for browser tests
+Install Ruby 4.0.9 (see <tt>src/.ruby-version</tt>), PostgreSQL or Docker
+Compose, and a JavaScript runtime such as Node.js. Install Chrome and
+ChromeDriver for browser tests.
 
-From the repository root:
+For a first-time setup from the repository root:
 
   cd src
   rvm use ruby-4.0.9
@@ -27,426 +34,33 @@ From the repository root:
   bundle exec rails db:prepare
   bundle exec ruby bin/dev
 
-Use another Ruby version manager if preferred; <tt>src/.ruby-version</tt> is the
-source of truth. Open http://localhost:3000/en/about after the server starts.
+Use your preferred Ruby version manager in place of RVM. The Docker command
+starts a local PostgreSQL instance. Then
+{open the local app}[http://localhost:3000/en/about].
 
-<tt>bin/dev</tt> regenerates the country catalogues before starting Rails. Restart
-it after changing country data or translations. If starting Rails another way,
-run <tt>bundle exec rails country_catalog:generate</tt> first.
+== Tests
 
-<tt>db:prepare</tt> initializes and seeds a new local database or migrates an
-existing one. Do not run <tt>db:seed</tt> against valuable data: this project's
-seed file deletes existing users, people, countries, and continents before
-loading sample data.
-
-If stale precompiled assets hide local CSS or JavaScript changes, run:
-
-  bundle exec rails assets:clobber
-
-
-== Frontend assets
-
-Bootstrap 5.3 styles are compiled with Dart Sass through
-<tt>dartsass-sprockets</tt>. Sprockets fingerprints and serves the CSS,
-JavaScript, images, and Font Awesome fonts; no separate Node package build is
-required. Run <tt>bundle exec rails assets:precompile</tt> to verify the build.
-
-App styles use Sass <tt>@use</tt> modules and share tokens in
-<tt>_theme.scss</tt>. Bootstrap 5.3 still requires legacy imports; keep them in
-<tt>_bootstrap_compat.scss</tt> until upstream supports modules. Do not modify
-Bootstrap's gem sources.
-Keep the helper aliases in <tt>application.scss</tt>: module scoping otherwise
-prevents Bootstrap's <tt>@extend</tt> rules from reaching app component styles.
-
-Keep Bootstrap data attributes namespaced as <tt>data-bs-*</tt>. jQuery and
-<tt>jquery_ujs</tt> remain in use for remote Rails forms and existing calculator
-interactions. Bootstrap's jQuery bridge is available, but component instances
-must be read with Bootstrap's <tt>getInstance</tt> API rather than jQuery data.
-Font Awesome Free 7 is self-hosted under <tt>src/vendor/assets</tt>. Its Sass
-modules use the same Dart Sass compiler, and Sprockets fingerprints its WOFF2
-fonts. See the vendored asset README for version, license and update instructions.
-
-Calendar and Trips share <tt>visits/_form</tt> and <tt>visit_form.js</tt>.
-The country control's markup and configuration live in
-<tt>visits/_country_picker</tt>, its scoped styles in <tt>country_picker.scss</tt>,
-and its behavior in <tt>country_picker.js</tt>. The pure matcher in
-<tt>country_picker/search.js</tt> owns search and exact-name normalization together,
-including Arabic marks, German transliterations and typographic punctuation.
-It sorts suggestions with the active locale's collation and preserves displayed
-names and country codes. It submits the stable country
-code from the SQL-free catalogue. Exact country-code matches and name prefixes
-precede substring matches. Enter accepts a highlighted suggestion or an exact
-name already typed; it never commits an unhighlighted partial match. Clearing
-the control clears its submitted country code and restores input focus.
-Keep asynchronous allowance feedback below the country control so recalculation
-does not move its input or clear button. Hint dates and counts use the active
-locale; the date-input shortcut continues to use its separate ISO value.
-There is no continent prerequisite. Nationality controls remain independent.
-Persisted countries still belong to continents for country-data imports and
-localization; that domain association does not drive the visit form.
-Shared modal helpers handle transport, sanitized form rendering and focus;
-page modules own refresh and continuation state, while each flow cancels its
-superseded form loads.
-Only the newest calendar refresh may replace results or feedback.
-Mouse range selection uses pointer events independently of touch capability.
-Calendar grids retain left-to-right date columns in every locale; horizontal
-day-navigation keys follow that visual order even on an RTL page.
-Keep all seven grid tracks within the viewport; localized weekday labels wrap
-when fonts or text sizes need more room.
-Sticky year controls and date scrolling use the measured header and year-control
-heights, including when the mobile menu expands. Calendar language links retain
-the viewed year, month and day. Country-change labels belong to
-<tt>DaysHelper#day_country_name</tt> and the existing locale files, so cells,
-tooltips and dialog summaries share the same translation.
-Dialog controls use outlined white fields from <tt>calculator_forms.scss</tt>.
-A separate information panel below the fields follows the draft dates and
-country. It separates entry and visa information from the departure day's
-usage, remaining days and overstay warning. The allowance endpoint replaces an
-edited record with an unsaved draft for that preview and never writes records.
-Overlapping drafts use the model's overlap rule and omit the departure preview
-until their dates can be calculated as a valid itinerary.
-Keep the selected-day summary for the nationality/visit-choice steps only; the visit
-form's date fields provide that context once editing begins.
-Calendar tooltips and that information panel share warning messages through
-<tt>DaysHelper#day_warnings</tt>. A next-trip constraint never grants a positive
-Schengen allowance when the calculated allowance is exhausted.
-Next-trip limits include the shared departure/entry date, matching visit overlap
-validation. Freedom-of-movement calendar days show no 90/180-day deadline.
-Visit totals that exclude an arrival in Schengen on the shared departure date
-carry an explanatory note; the calendar includes that arrival in its daily total.
-<tt>Schengen::Days::Calculator#maximum_stay_from</tt> owns the inclusive
-arrival-to-departure allowance. Its forecast uses only actual historical days
-leaving the rolling 180-day window; recorded future trips never replenish it.
-For days already spent in Schengen, <tt>max_remaining_days</tt> describes the
-additional days after that date. Popups use the inclusive stay length, while
-calendar tooltips account for the day already counted.
-<tt>visit_visa_flow.js</tt> owns the Add Visa substep shared by Calendar and Trips.
-It retains the original visit form DOM while loading a JSON visa form; Back,
-Escape, validation and successful saves preserve the visit draft. The owning
-page handles the <tt>visit:visa-saved</tt> event: Calendar refreshes in place.
-Trips defers its refresh until pending saves and form loads finish and all
-dialogs close.
-Modal HTML rendering stays in the shared sanitizer-backed helper, including on
-nonce-free documents. Inline substeps use the shared form-focus helper to focus
-the first field or validation error when their content changes.
-The renderer emits <tt>modal:form-rendered</tt> for form initialization and the
-calendar's day-summary visibility, including after delayed visa-form loads and
-when restoring a retained visit draft.
-
-Trips keeps one set of Edit/Delete links per record. Below the desktop table
-breakpoint, <tt>responsive_table.scss</tt> places that action cell beside the
-country title, with the date range below. Keep these rules scoped to
-<tt>.trips-table</tt> so the visa and traveler tables keep their own layouts.
-
-Shared deferred startup lives in <tt>third_party_scripts.js</tt>, while
-<tt>adsense.js</tt> owns SDK loading and slot requests in the core bundle. Views
-provide public configuration through data attributes and render
-<tt>adsense-slot</tt> placeholders; the initializer adds Google's class
-and requests each slot once the SDK is loaded and the slot is visible with a
-positive width. Pending slots are observed for responsive layout changes. Keep
-ad requests out of individual views.
-
-HTML responses enforce a content policy that authorizes fingerprinted script
-entrypoints by their Sprockets integrity hashes and blocks inline event handlers.
-Keep executable view code in bundled assets. Calculator dialogs receive JSON
-and render form markup through the shared sanitizer. Never put a nonce in
-shared cached HTML. Recovery and claim pages keep their stronger, script-free
-policy.
-
-Advertising and browser Analytics remain enabled. The policy permits eval for
-AdSense compatibility and inline CSS for the existing styles and widgets.
-Google's live Analytics and advertising SDKs cannot be pinned to immutable SRI
-hashes; their third-party script integrity risk remains accepted. Moving the
-Analytics loader into the trusted bundle does not remove that risk. Review these
-exceptions when changing vendors or their supported CSP requirements.
-
-
-== Configuration
-
-Development and test settings are loaded from <tt>src/config/secrets.yml</tt>
-through <tt>AppConfig</tt>. Production secrets are loaded from AWS Systems
-Manager Parameter Store. See {AWS setup and runtime configuration}[deployment/docs/aws-setup.md]
-for the required parameters.
-
-
-== Country data
-
-<tt>src/db/data/countries.xml</tt> is the source of truth for country codes,
-names, Schengen membership dates, and visa requirements. After changing it, run
-from <tt>src</tt>:
-
-  bundle exec rails db:update_countries
-  bundle exec rails country_catalog:generate
-
-The first command updates persisted country records. The second regenerates the
-localized, file-backed country catalogues used to render public pages without a
-database query. Deployments update the database and build the catalogues into
-the Lambda image automatically. Catalogue JSON is generated locally and ignored
-by Git; do not edit it directly. CI generates it before tests and cache warm-up.
-
-
-== Translations
-
-The application supports English, German, Spanish, French, Hindi, Turkish,
-Simplified Chinese, Brazilian Portuguese, and Arabic. Locale files live in
-<tt>src/config/locales</tt>.
-
-Trip and visa lists and calendar visit choices share
-<tt>date.formats.travel</tt>: a localized month name and full year in the
-language's date order. Keep native visit date inputs in
-ISO form for submission; their visible format follows the browser locale.
-Calendar information and allowance hints use the localized long date format.
-
-From <tt>src</tt>:
-
-  bundle exec rails i18n:check
-  bundle exec rails i18n:add_placeholders
-  bundle exec rails i18n:remove_unused
-  bundle exec rails i18n:normalize
-
-Add English strings first, generate placeholders, translate every
-<tt>[TRANSLATE]</tt> value, then run <tt>i18n:check</tt>. Dynamic keys that cannot
-be detected statically are configured in <tt>src/config/i18n-tasks.yml</tt>.
-
-
-== Local lint and tests
-
-Run both translation validation and strict Sass checks from <tt>src</tt>:
-
-  bundle exec rails lint
-
-Lint checks the working tree. The Sass check compiles the declared assets with
-Sprockets and Dart Sass using a fresh in-memory cache. App deprecations fail
-lint. The check allows the Bootstrap compatibility file's theme and Bootstrap
-imports and known import, global built-in, color-function, and old <tt>if()</tt>
-warnings inside Bootstrap's Sass directory.
-
-CI runs translation validation and treats Sass deprecations as warnings in its
-asset build. Compilation errors fail the build.
-
-With PostgreSQL running, run the Rails suite from <tt>src</tt>:
+With PostgreSQL running, run from <tt>src</tt>:
 
   RAILS_ENV=test bundle exec rails db:prepare
   RAILS_ENV=test bundle exec rails country_catalog:generate
   bundle exec rails test
+  bundle exec rails lint
 
-Run a focused test by passing its path to <tt>bundle exec rails test</tt>.
-To select test names, use Minitest 6's <tt>--include</tt> (<tt>-i</tt>) option;
-the old <tt>--name</tt>/<tt>-n</tt> aliases emit a deprecation warning:
-
-  bundle exec rails test test/integration/public_header_browser_test.rb --include '/touch_calendar_opens/'
-
-The MCP tests run against the Lambda's AWS Labs handler with Python 3.12.
-From <tt>mcp-server</tt>, activate a Python 3.12 virtual environment and run:
-
-  python -m pip install -r requirements.txt
-  MCP_REQUIRE_AWS_HANDLER=1 python -m unittest discover -s tests
-
-Run infrastructure and header JavaScript tests from <tt>deployment</tt>:
+From <tt>deployment</tt>, use the Node version in <tt>.nvmrc</tt>:
 
   npm ci
   npm run build
   npm test -- --runInBand
 
-Prefer compatible upstream dependency updates over adding overrides.
-Keep <tt>@types/node</tt> on the same major as <tt>deployment/.nvmrc</tt>, and
-keep TypeScript within <tt>ts-jest</tt>'s supported peer range. Keep the CDK CLI
-versions in <tt>package.json</tt> and the deployment workflow aligned.
+From <tt>mcp-server</tt>, use a Python 3.12 virtual environment:
 
-== Public page rendering
+  python -m pip install -r requirements.txt
+  MCP_REQUIRE_AWS_HANDLER=1 python -m unittest discover -s tests
 
-Cacheable public pages render without SQL so anonymous traffic does not wake the
-database. They use the generated <tt>CountryCatalog</tt> and a lightweight draft
-person for presentation, resolving country codes to Active Record objects only
-when submitted data is saved. A cold-render integration test enforces this
-boundary across every supported locale.
+== Maintainer guides
 
-Cached public pages fetch personalized header state only when
-<tt>has_calculator_session=1</tt> or <tt>has_flash_message=1</tt> is present.
-Anonymous visitors make no <tt>/session_header</tt> request. Older sessions
-without a hint cookie keep the generic header until a dynamic calculator route
-restores the hint.
-
-Public <tt>/visits</tt> and <tt>/days</tt> pages always ignore session cookies.
-CloudFront removes cookies before their cache lookup, and the public controller
-subclasses never resolve a user or nationality session. Personal calculations
-use explicitly uncached <tt>/my/visits</tt> and <tt>/my/days</tt> routes, including
-localized URLs. These validate signed user, guest or nationality state before
-running a calculator; visitors without that state return to the public page.
-Forms keep their original mutation endpoints and redirect back to private
-state when appropriate. Public CSV URLs redirect to the private export.
-
-Visit forms use native entry and exit date inputs, show inclusive stay length,
-and search localized countries directly. Calendar keyboard navigation uses one
-Tab stop with arrow keys, Home/End, and Enter/Space to open the selected day.
-Save feedback distinguishes a pending save from saved visits awaiting refreshed
-totals; retrying the totals never repeats the write. Cancelling a dialog also
-invalidates pending form loads and nationality continuations.
-Visit save completion follows the request even if a newer dialog replaces its
-form; refresh the calendar without changing that newer dialog. Startup scrolling
-yields to pointer, touch, wheel and keyboard interaction.
-
-Calendar dates open their visit dialog with one tap. The visit form shows
-allowance and visa details in one information panel below its editable fields;
-missing visas offer an Add Visa action within the same dialog. Desktop hover
-tooltips remain available.
-Calendar nationality steps and visit forms use JSON, including on cached public
-documents without a script nonce. After nationality selection or a visit save,
-the private Calendar JSON response renders the displayed year's content using
-the same partial as the HTML page. Replace only that content, retain the dialog,
-and preserve the visible day's screen position. Do not rerun startup scrolling
-or navigate to the saved visit's year. Public calendar GETs remain session-free;
-only validated, uncached private routes may return personalized fragments.
-Documents personalized in place revalidate their private route when restored
-from the browser's back/forward cache, including after a session is cleared.
-
-On public calculator pages, the header endpoint can return a private
-continuation only after validating the session. JavaScript accepts only the
-expected local route and preserves calendar presentation parameters. Flash
-messages are kept for that destination.
-
-Trips and Calendar reads preserve stored visits. Their displayed calculations,
-calendar helpers, and new-trip defaults use the supported ±20-year date window
-without deleting records outside it. Date validation still applies to new and
-updated visits. Retained history still counts toward a visa's lifetime entry
-limit. Scheduled guest-account cleanup runs separately from page views.
-
-The header endpoint returns flash messages as plain text, which JavaScript
-renders with <tt>textContent</tt>. Menu fragments pass through the locally
-vendored DOMPurify sanitizer before insertion, with only the menu's required
-markup and localized link/form routes allowed. Keep logout as a native submit
-button and keep event handlers out of menu HTML. See the DOMPurify vendor README
-for its version and manual security-update instructions.
-
-Account deletion requires a signed-in registered user. Guest and anonymous
-requests to the account-deletion endpoint receive HTTP 403, including requests
-with a valid CSRF token. Registered users retain CSRF-protected deletion of
-their own account and its travel records.
-
-
-== Facebook OAuth
-
-Set the Facebook App Domains to <tt>schengen-calculator.com</tt>,
-<tt>www.schengen-calculator.com</tt>, and <tt>test.schengen-calculator.com</tt>,
-then configure these callback URLs:
-
-* https://schengen-calculator.com/users/auth/facebook/callback
-* https://www.schengen-calculator.com/users/auth/facebook/callback
-* https://test.schengen-calculator.com/users/auth/facebook/callback
-* http://localhost:3000/users/auth/facebook/callback
-
-CDK enables <tt>FACEBOOK_WEB_LOGIN_WORKAROUND</tt> in staging and production to
-keep the OAuth handoff in Android Chrome. The OAuth request must remain POST- and
-CSRF-protected.
-
-Document CSP must allow form destinations at both <tt>https://www.facebook.com</tt>
-and <tt>https://m.facebook.com</tt>. Chrome checks the redirect chain, and Facebook
-can redirect Android browsers to its mobile host even with the handoff workaround.
-
-Token and profile requests use <tt>graph.facebook.com</tt>. Keep OAuth2's default
-protection against cross-origin HTTP redirects enabled so credentials cannot be
-forwarded to another origin. This server-side restriction is independent of the
-browser's Facebook login redirects and the document CSP allowlist.
-
-Facebook sign-in identifies an existing account only by its provider and user
-ID. Matching an email address never links an existing account automatically.
-If that email is already registered, the user must sign in with the existing
-password or recover the account through its password-reset flow. Review any
-account links created before this safeguard if account pre-hijacking is
-suspected; this change does not establish ownership of historical links.
-
-Production mail links use HTTPS and the deployment's <tt>DOMAIN</tt>, with
-<tt>schengen-calculator.com</tt> as the default. SMTP on port 587 requires
-STARTTLS and certificate verification; missing TLS or an invalid certificate
-causes delivery to fail. If prior plaintext exposure is suspected, rotate the
-SMTP credential and invalidate outstanding recovery tokens as part of the
-incident response.
-
-Password recovery uses its own layout without analytics, advertising, social
-SDKs, or JavaScript. Recovery responses, including validation errors and
-redirects, send <tt>Referrer-Policy: no-referrer</tt> and private/no-store
-caching. Their content policy permits only local styles, fonts, images, and
-form submissions. Keep third-party resources out of this layout so recovery
-tokens cannot reach them through referrers or page scripts.
-
-Recovery requests normalize recipient emails and apply a ten-minute recipient
-cooldown, five deliveries per recipient per UTC day, ten requests per client
-per 15 minutes, and a shared budget of 100 deliveries per hour. IPv6 privacy
-addresses share a /64 network bucket. Recipient and network identifiers are
-HMAC-blinded in the limiter store, and email parameters are filtered from logs.
-Existing and unknown accounts, including suppressed recipient requests, get the
-same confirmation. Client throttling returns HTTP 429; unavailable limiter
-storage returns HTTP 503 before token replacement or mail. Recovery remains a
-native, CSRF-protected Devise flow with paranoid responses enabled globally.
-Auth routes receive an identity-only edge
-function that overwrites viewer IP headers without changing OAuth URLs.
-
-Guest calculation links use the same protected layout. Opening a link never
-adopts its guest identity. An explicit, CSRF-protected confirmation consumes
-the link once and imports an independent copy. Existing travelers are kept;
-registered accounts receive additional travelers, while anonymous browsers
-receive a private guest calculator. Later edits are never written back to the
-shared source, even if another browser previously accessed it. Legacy
-<tt>guest_calculation</tt> query links lead to the same confirmation flow.
-CloudFront redirects both Trips and Calendar query links before serving any
-HTML. Ordinary pages use <tt>strict-origin-when-cross-origin</tt>, preserving
-local calendar return navigation while keeping paths and queries out of
-cross-origin referrers. Token confirmation and recovery pages keep their
-stricter <tt>no-referrer</tt> policy.
-An import copies at most 20 travelers and 500 visits/visas in total, including
-any existing guest data that must be preserved. Oversized imports fail without
-changing the current calculator or consuming the link.
-
-
-== Calculation API availability
-
-Calculation creation requires the shared database rate limiter. Missing tables,
-connection failures and other limiter database errors return HTTP 503 with a
-60-second <tt>Retry-After</tt> and save no calculation records. The usual
-30-request/10-minute quota still returns HTTP 429 when exhausted. A store outage
-never grants a fresh quota or bypasses the limiter.
-
-Guest web allocations share a 30-request/10-minute limit per verified client IP
-and per existing guest account across trips, visas, travelers and claim imports.
-Throttled requests return HTTP 429 before allocating a guest or travel records;
-limiter outages return HTTP 503. Changing sessions or viewer-supplied identity
-headers does not reset the IP quota. Registered accounts keep their normal saves.
-
-Guests retain at most 20 travelers and 500 combined trips/visas across all their
-travelers. Every model insert checks capacity while holding the guest user's
-database row lock, so concurrent writers cannot pass separate count checks.
-Imports use the same bounds and lock their source/existing guest in ID order
-before copying. Existing records remain readable, editable and removable;
-deletion frees space. Keep guest creation checks before password hashing and
-keep cached public GETs free of limiter writes.
-
-Guest calculation reads share a 60-request/minute quota per verified client IP
-and guest account across Trips, Calendar and calendar lookups. Anonymous cached
-pages do not consume this quota or query its store. Read quotas also fail closed.
-Guests whose active traveler already exceeds the record cap get a private,
-non-calculating management page with at most 100 trips and 100 visas per page.
-Cursor navigation and CSRF-protected deletion remain available until the data
-fits the calculation limit; reads never prune legacy records.
-
-Each calculation owns one visa-history snapshot. It preloads applicable visas
-and retained visits/countries once, computes entry counts once per visit and
-reuses them in row rendering and CSV. Calendar counts use indexed entry timelines
-and direct date lookups, preserving retained visa history without repeated
-database queries or day-array copies. Visa boundary precedence matches the
-latest applicable visa in the model, with record ID breaking exact date ties.
-Same-day border groups preserve each visit's entry count in a linear pass.
-Do not cache derived visa state on persistent
-model instances. Day generation is bounded in days to the supported 40-year
-window plus the 190-day forecast; oversized direct-service spans raise an error.
-
-== Deployment
-
-The Rails web app, private database operations, and MCP server run as
-container-based AWS Lambda functions behind API Gateway and CloudFront. GitHub
-Actions handles staging deployments and manually triggered production releases.
-See the {deployment guide}[deployment/README.md] for CDK commands and release
-steps.
-
-Pin external GitHub Actions to full commit SHAs and retain version comments.
-Disable checkout credential persistence in jobs that do not push commits.
-Dependabot checks for Actions updates weekly using <tt>.github/dependabot.yml</tt>.
+* {Development, country data, and translations}[link:docs/development.md]
+* {Frontend assets and calculator interface}[link:docs/frontend.md]
+* {Calculator architecture, caching, and API limits}[link:docs/calculator.md]
+* {Authentication, account recovery, and guest links}[link:docs/authentication.md]

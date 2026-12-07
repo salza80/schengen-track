@@ -35,9 +35,6 @@
           = link_to t('common.login'), new_user_session_path(locale: I18n.locale), class: 'btn btn-primary btn-md header-auth-button ms-2'
       - else
         = render 'layouts/user_menu'
-      - if @public_calculator_page
-        %li.nav-item
-          = link_to t('common.my_calculator'), (controller_name == 'days' ? private_days_path(locale: I18n.locale) : private_visits_path(locale: I18n.locale)), class: 'nav-link'
     %ul.navbar-nav.text-end
       / Buy Me a Coffee - visible only on mobile
       %li.nav-item.header-mobile-only.mt-3.text-center

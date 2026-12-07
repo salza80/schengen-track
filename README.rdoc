@@ -303,8 +303,7 @@ from the browser's back/forward cache, including after a session is cleared.
 On public calculator pages, the header endpoint can return a private
 continuation only after validating the session. JavaScript accepts only the
 expected local route and preserves calendar presentation parameters. Flash
-messages are kept for that destination. The static My calculator link also
-works without JavaScript or when a browser has lost its hint cookie.
+messages are kept for that destination.
 
 Trips and Calendar reads preserve stored visits. Their displayed calculations,
 calendar helpers, and new-trip defaults use the supported ±20-year date window

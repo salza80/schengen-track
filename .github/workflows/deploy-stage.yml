@@ -10,6 +10,7 @@ on:
       - "mcp-server/**"
       - ".github/workflows/deploy-app.yml"
       - ".github/workflows/deploy-stage.yml"
+      - ".github/workflows/pr-tests.yml"
       - ".github/workflows/deploy-prod.yml"
       - ".github/workflows/test-suite.yml"
   pull_request:
@@ -22,13 +23,9 @@ on:
       - "mcp-server/**"
       - ".github/workflows/deploy-app.yml"
       - ".github/workflows/deploy-stage.yml"
+      - ".github/workflows/pr-tests.yml"
       - ".github/workflows/deploy-prod.yml"
       - ".github/workflows/test-suite.yml"
-
-concurrency:
-  # A skipped draft run must not displace a pending staging deployment.
-  group: ${{ github.event.pull_request.draft && format('deploy-staging-draft-{0}', github.run_id) || 'deploy-staging' }}
-  cancel-in-progress: false
 
 jobs:
   tests:
@@ -38,6 +35,11 @@ jobs:
   deploy:
     needs: tests
     if: github.actor != 'dependabot[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    # Serialize the complete deployment, including cache refresh and smoke checks.
+    concurrency:
+      group: deploy-staging
+      cancel-in-progress: false
+      queue: max
     permissions:
       contents: read
       id-token: write

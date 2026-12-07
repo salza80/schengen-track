@@ -3,7 +3,7 @@ const { execFileSync } = require('node:child_process');
 const workflowPath = '.github/workflows/deploy-stage.yml';
 const requiredTestSteps = [
   'Check i18n translations', 'Run tests', 'Test Facebook web login workaround enabled',
-  'Run MCP server tests', 'Compile production assets', 'Build CDK', 'Run CDK tests',
+  'Run MCP server tests with the Lambda dependencies', 'Compile production assets', 'Build CDK', 'Run CDK tests',
 ];
 
 function completeList(payload, key) {

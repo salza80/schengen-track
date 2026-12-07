@@ -5,9 +5,9 @@
   'use strict';
   
   var VisitsPageModals = {
-    // Store current visit/visa ID for edit mode
-    currentVisitId: null,
-    currentVisaId: null,
+    formRequest: null,
+    pendingSaves: 0,
+    refreshPending: false,
     
     // Initialize on page load
     init: function() {
@@ -22,6 +22,9 @@
       }
 
       ModalInteractions.bindFocusGuard('#visitModal, #visaModal');
+      $('.modal').on('hidden.bs.modal.tripsSaved', function() {
+        self.refreshIfReady();
+      });
       $('#visitModal').on('visit:visa-saved', function(event, refreshInfo) {
         refreshInfo();
         self.refreshWhenDialogsClose();
@@ -38,7 +41,7 @@
       $('[data-action="add-visa"]').on('click', function(e) {
         e.preventDefault();
         $('#visaModal').data('focus-return', e.currentTarget);
-        self.openAddVisaModal();
+        self.openVisaForm(null);
       });
       
       // Bind edit visit links
@@ -46,7 +49,7 @@
         e.preventDefault();
         var visitId = $(this).data('visit-id');
         $('#visitModal').data('focus-return', e.currentTarget);
-        self.openEditVisitModal(visitId);
+        self.openVisitForm(visitId);
       });
       
       // Bind edit visa links
@@ -54,7 +57,7 @@
         e.preventDefault();
         var visaId = $(this).data('visa-id');
         $('#visaModal').data('focus-return', e.currentTarget);
-        self.openEditVisaModal(visaId);
+        self.openVisaForm(visaId);
       });
       
       // Bind delete visit links
@@ -77,14 +80,14 @@
         ModalInteractions.submitForm('#visitModal form', '#saveVisitButton');
       });
       
-      // Bind modal Delete button (visits)
-      $('#deleteVisitButton').on('click', function(e) {
+      $('#deleteVisitButton, #deleteVisaButton').on('click', function(e) {
         e.preventDefault();
-        var locale = $('html').attr('lang') || 'en';
-        var deleteUrl = '/' + locale + '/visits/' + self.currentVisitId;
-        var focusReturn = $('#visitModal').data('focus-return');
-        $('#visitModal').removeData('focus-return');
-        $('#visitModal').modal('hide');
+        var deleteUrl = $(this).data('delete-url');
+        if (!deleteUrl) return;
+        var $modal = $(this).closest('.modal');
+        var focusReturn = $modal.data('focus-return');
+        $modal.removeData('focus-return');
+        $modal.modal('hide');
         ModalInteractions.openDeleteModal(deleteUrl, { trigger: focusReturn });
       });
       
@@ -94,22 +97,18 @@
         ModalInteractions.submitForm('#visaModal form', '#saveVisaButton');
       });
 
-      ModalInteractions.bindSubmissionReset(
-        '#visitModal form, #visaModal form',
-        '#saveVisitButton, #saveVisaButton'
-      );
-      
-      // Bind modal Delete button (visas)
-      $('#deleteVisaButton').on('click', function(e) {
-        e.preventDefault();
-        var locale = $('html').attr('lang') || 'en';
-        var deleteUrl = '/' + locale + '/visas/' + self.currentVisaId;
-        var focusReturn = $('#visaModal').data('focus-return');
-        $('#visaModal').removeData('focus-return');
-        $('#visaModal').modal('hide');
-        ModalInteractions.openDeleteModal(deleteUrl, { trigger: focusReturn });
-      });
-      
+      self.bindFormSave('#visitModal', 'form[data-visit-form]', '#saveVisitButton');
+      self.bindFormSave('#visaModal', 'form[data-inline-visa-form]', '#saveVisaButton');
+      $(document).on('ajax:beforeSend',
+        '#visitModal form[data-visit-form], #visitModal form[data-inline-visa-form], #visaModal form[data-inline-visa-form]',
+        function(event, xhr) {
+          self.pendingSaves += 1;
+          xhr.always(function() {
+            self.pendingSaves -= 1;
+            self.refreshIfReady();
+          });
+        });
+
       // Bind clickable visit rows (navigate to calendar)
       $(document).on('click', 'tr[data-clickable-row="true"]', function(e) {
         // Don't navigate if clicking edit/delete links or any anchor tag
@@ -133,78 +132,129 @@
         var openVisa = continuation.get('open') === 'visa';
         continuation.delete('open');
         window.history.replaceState({}, '', window.location.pathname + (continuation.toString() ? '?' + continuation.toString() : ''));
-        if (openVisa) self.openAddVisaModal();
+        if (openVisa) self.openVisaForm(null);
         else self.openAddVisitModal();
       }
 
     },
     
-    // A save can finish after its dialog closes or while another draft is open.
     refreshWhenDialogsClose: function() {
-      var self = this;
-      var $dialogs = $('.modal');
-      $dialogs.off('hidden.bs.modal.visaSaved');
-      if ($dialogs.is(':visible')) {
-        $dialogs.one('hidden.bs.modal.visaSaved', function() { self.refreshWhenDialogsClose(); });
-      } else {
-        window.location.reload();
-      }
+      this.refreshPending = true;
+      this.refreshIfReady();
     },
 
-    // Open ADD visit modal
-    openAddVisitModal: function() {
+    refreshIfReady: function() {
+      if (!this.refreshPending || this.formRequest || this.pendingSaves) return;
+      var dialogOpen = $('.modal').toArray().some(function(element) {
+        var dialog = bootstrap.Modal.getInstance(element);
+        return dialog && (dialog._isShown || dialog._isTransitioning);
+      });
+      if (dialogOpen) return;
+      this.refreshPending = false;
+      window.location.reload();
+    },
+
+    bindFormSave: function(modalSelector, formSelector, buttonSelector) {
       var self = this;
-      self.currentVisitId = null; // Clear current visit ID
+      var $modal = $(modalSelector);
+      var containerSelector = modalSelector + ' .modal-body';
+      $(document).on('ajax:beforeSend', containerSelector + ' ' + formSelector, function(event, xhr) {
+        var form = this;
+        if (form.getAttribute('aria-busy') === 'true') return false;
+        var saved = false;
+
+        form.setAttribute('aria-busy', 'true');
+        $(buttonSelector).prop('disabled', true);
+        $(form).find('.trips-save-error').remove();
+
+        xhr.done(function(data) {
+          if (!data.saved) return;
+          saved = true;
+          if (form.isConnected && $modal.is(':visible')) {
+            ModalInteractions.hideModal($modal);
+          }
+          self.refreshWhenDialogsClose();
+        }).fail(function(response) {
+          if (!form.isConnected || !$modal.is(':visible')) return;
+          var data = response.responseJSON || {};
+          if (data.redirect_to) {
+            window.location.assign(data.redirect_to);
+          } else if (response.status === 422 && data.html) {
+            ModalInteractions.renderForm(modalSelector, containerSelector, buttonSelector, data);
+            ModalInteractions.focusForm(document.querySelector(containerSelector + ' form'));
+          } else {
+            var error = document.createElement('div');
+            error.className = 'trips-save-error alert alert-danger';
+            error.setAttribute('role', 'alert');
+            error.textContent = data.error && data.error.message || form.dataset.saveError;
+            form.prepend(error);
+            error.scrollIntoView({ block: 'nearest' });
+          }
+        }).always(function() {
+          if (saved) return;
+          form.removeAttribute('aria-busy');
+          if (form.isConnected) $(buttonSelector).prop('disabled', false);
+        });
+      });
+    },
+
+    loadRecordForm: function(options) {
+      var self = this;
+      var $modal = $(options.modalSelector);
+      var container = options.modalSelector + ' .modal-body';
+      var previousRequest = self.formRequest;
+
+      var request = ModalInteractions.loadForm({
+        url: options.url,
+        deleteButtonSelector: options.deleteButton,
+        showDeleteButton: !!options.deleteUrl,
+        onSuccess: function(data) {
+          $(options.deleteButton).data('delete-url', options.deleteUrl);
+          ModalInteractions.renderForm(options.modalSelector, container, options.saveButton, data);
+          $modal.modal('show');
+        },
+        errorMessage: $modal.data('form-error')
+      });
+      self.formRequest = request;
+      if (previousRequest) previousRequest.abort();
+      request.always(function() {
+        if (self.formRequest !== request) return;
+        self.formRequest = null;
+        self.refreshIfReady();
+      });
+    },
+
+    openAddVisitModal: function() {
       if ($('#visitModal').is('[data-nationality-required]')) {
         $('#deleteVisitButton').hide();
         $('#visitModal').modal('show');
+        if (this.formRequest) this.formRequest.abort();
         return;
       }
-      var locale = $('html').attr('lang') || 'en';
-      ModalInteractions.loadForm({
-        url: '/' + locale + '/visits/new.js',
-        deleteButtonSelector: '#deleteVisitButton',
-        showDeleteButton: false,
-        errorMessage: 'Failed to open visit form. Please try again.'
+      this.openVisitForm(null);
+    },
+
+    openVisitForm: function(visitId) {
+      var locale = document.documentElement.lang || 'en';
+      var visitsPath = '/' + locale + '/visits';
+      this.loadRecordForm({
+        url: visitsPath + '/' + (visitId ? visitId + '/edit' : 'new') + '.json',
+        modalSelector: '#visitModal',
+        saveButton: '#saveVisitButton',
+        deleteButton: '#deleteVisitButton',
+        deleteUrl: visitId ? visitsPath + '/' + visitId : null
       });
     },
-    
-    // Open EDIT visit modal
-    openEditVisitModal: function(visitId) {
-      var self = this;
-      self.currentVisitId = visitId; // Store current visit ID
-      var locale = $('html').attr('lang') || 'en';
-      ModalInteractions.loadForm({
-        url: '/' + locale + '/visits/' + visitId + '/edit.js',
-        deleteButtonSelector: '#deleteVisitButton',
-        showDeleteButton: true,
-        errorMessage: 'Failed to open visit form. Please try again.'
-      });
-    },
-    
-    // Open ADD visa modal
-    openAddVisaModal: function() {
-      var self = this;
-      self.currentVisaId = null; // Clear current visa ID
-      var locale = $('html').attr('lang') || 'en';
-      ModalInteractions.loadForm({
-        url: '/' + locale + '/visas/new.js',
-        deleteButtonSelector: '#deleteVisaButton',
-        showDeleteButton: false,
-        errorMessage: 'Failed to open visa form. Please try again.'
-      });
-    },
-    
-    // Open EDIT visa modal
-    openEditVisaModal: function(visaId) {
-      var self = this;
-      self.currentVisaId = visaId; // Store current visa ID
-      var locale = $('html').attr('lang') || 'en';
-      ModalInteractions.loadForm({
-        url: '/' + locale + '/visas/' + visaId + '/edit.js',
-        deleteButtonSelector: '#deleteVisaButton',
-        showDeleteButton: true,
-        errorMessage: 'Failed to open visa form. Please try again.'
+
+    openVisaForm: function(visaId) {
+      var locale = document.documentElement.lang || 'en';
+      var visasPath = '/' + locale + '/visas';
+      this.loadRecordForm({
+        url: visasPath + '/' + (visaId ? visaId + '/edit' : 'new') + '.json',
+        modalSelector: '#visaModal',
+        saveButton: '#saveVisaButton',
+        deleteButton: '#deleteVisaButton',
+        deleteUrl: visaId ? visasPath + '/' + visaId : null
       });
     }
   };

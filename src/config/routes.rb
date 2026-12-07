@@ -30,7 +30,7 @@ Rails.application.routes.draw do
     end
     resources :visas, except: [:index, :show]
     get 'days', to: 'public/days#index', as: :days
-    resources :people do
+    resources :people, except: :show do
       member do
         post :set_current
         post :make_primary
@@ -40,7 +40,6 @@ Rails.application.routes.draw do
     get 'my_details' => 'users#edit'
     patch 'my_details' => 'users#update'
     delete 'my_details' => 'users#destroy', as: 'delete_account'
-    get 'user' => 'users#show'
     get 'about' => 'about#about'
     get 'blog' => 'blogs#index', as: :blog_index
     get 'blog/:slug' => 'blogs#show', as: :blog

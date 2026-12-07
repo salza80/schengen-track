@@ -37,22 +37,10 @@ hi:
     saved_refresh_error: आपके बदलाव सहेज दिए गए हैं। कैलेंडर की कुल गणना अपडेट करने के लिए फिर से प्रयास करें।
     saving: सहेजा जा रहा है…
     schengen_days_in_year: Schengen में दिन
-    schengen_no: नहीं
-    schengen_yes: हाँ
     status_overstay: अधिक ठहराव
     status_safe: सुरक्षित
     status_warning: चेतावनी
     stay_for_days: "%{days} दिन रह सकते हैं"
-    table_caption: यात्रा और गणना विवरण के साथ शेंगेन कैलकुलेशन में दिनों की सूची।
-    table_headers:
-      country: देश
-      date: तारीख
-      max_remaining_days: अधिकतम शेष दिन
-      max_remaining_days_tooltip: शेंगेन के 90/180 नियम के अनुसार शेष दिन।
-      overstay_days: अधिक रहने के दिन
-      schengen_area: शेंगेन क्षेत्र
-      schengen_days_used: उपयोग किए गए Schengen दिन
-      schengen_days_used_tooltip: पिछले 180 दिनों में शेंगेन क्षेत्र में दिनों की संख्या।
     tooltip:
       can_stay_html: '90/180 नियम के अनुसार: %{date} समेत %{days} दिन और'
       days_used: 'उपयोग किए गए दिन: %{count}/90'

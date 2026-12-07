@@ -49,10 +49,7 @@ ar:
     number_of_entries_tooltip: عدد مرّات الدخول المسموح بها في هذه التأشيرة.
     page_description: تتبّع رحلاتك إلى منطقة شنغن وراقب التزامك بقاعدة ٩٠/١٨٠ يوماً. أضف زياراتك السابقة والمخطط لها لمعرفة الأيام المتبقية.
     page_title: تتبّع زياراتك إلى شنغن
-    reenter_info: إذا دخلت منطقة شنغن في %{date} يمكنك البقاء %{max_days} %{day_plural} حتى %{end_date}.
-    register_now: سجّل الآن
     remaining_after_visit: 'الأيام المتبقية بعد هذه الزيارة: %{count}'
-    save_travel_plans: لحفظ خطط السفر!
     schengen_area: منطقة شنغن
     schengen_area_tooltip: يوضح ما إذا كانت دولة الزيارة ضمن منطقة شنغن.
     schengen_days: أيام داخل شنغن

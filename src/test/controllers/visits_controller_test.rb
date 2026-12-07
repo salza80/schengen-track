@@ -22,7 +22,7 @@ class VisitsControllerTest < ActionController::TestCase
                                      exit_date: Date.today + 21.years + 5.days)
     future_visit.save!(validate: false)
 
-    get :new, params: { locale: :en }, format: :js
+    get :new, params: { locale: :en }, format: :json
 
     assert_response :success
     assert_equal last_supported_visit.exit_date, assigns(:visit).entry_date
@@ -41,6 +41,29 @@ class VisitsControllerTest < ActionController::TestCase
       assert_equal 'add_visit', options.dig(:params, :action)
     end
     assert_redirected_to private_visits_path
+  end
+
+  test 'JSON create acknowledges a persisted visit' do
+    assert_difference('Visit.count') do
+      post :create, params: { visit: { entry_date: @visit.entry_date - 1.year,
+                                       exit_date: @visit.exit_date - 1.year, country_id: @visit.country_id } }, format: :json
+    end
+
+    assert_response :created
+    assert_equal({ 'saved' => true }, response.parsed_body)
+    assert_equal visit_url(assigns(:visit)), response.location
+  end
+
+  test 'unsupported formats cannot update or delete a visit' do
+    original_exit = @visit.exit_date
+    patch :update, params: { id: @visit, visit: { exit_date: original_exit - 1.day } }, format: :xml
+    assert_response :not_acceptable
+    assert_equal original_exit, @visit.reload.exit_date
+
+    assert_no_difference('Visit.count') do
+      delete :destroy, params: { id: @visit }, format: :xml
+    end
+    assert_response :not_acceptable
   end
 
   test 'should track CSV export' do
@@ -86,11 +109,11 @@ class VisitsControllerTest < ActionController::TestCase
 
   test 'blank country code rejects the update and preserves the saved trip' do
     original_attributes = @visit.attributes
-    patch :update, params: { id: @visit, visit: { country_code: '', exit_date: @visit.exit_date - 1.day } }, format: :js
+    patch :update, params: { id: @visit, visit: { country_code: '', exit_date: @visit.exit_date - 1.day } }, format: :json
 
-    assert_response :success
+    assert_response :unprocessable_entity
     assert assigns(:visit).errors.of_kind?(:country, :blank)
-    assert_includes response.body, 'Visit update failed'
+    assert response.parsed_body.key?('country')
     assert_equal original_attributes, @visit.reload.attributes
   end
 

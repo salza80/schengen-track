@@ -3,7 +3,6 @@
 
 //= require jquery3
 //= require jquery_ujs
-//= require csp_ajax
 //= require popper
 //= require bootstrap
 //= require app

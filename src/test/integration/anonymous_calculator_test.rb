@@ -116,18 +116,11 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
       assert_response :success
       get days_path(locale: :en)
       assert_response :success
-      get new_visit_path(locale: :en, format: :js), xhr: true
+      get new_visit_path(locale: :en, format: :json), xhr: true
       assert_response :success
       get max_stay_info_visits_path(locale: :en, format: :json), params: { date: '2027-01-01' }
       assert_response :success
     end
-  end
-
-  test 'new trip form posts to an explicit JavaScript endpoint' do
-    get new_visit_path(locale: :en, format: :js), xhr: true
-
-    assert_response :success
-    assert_match %r{action=\\?"/en/visits\.js\\?"}, response.body
   end
 
   test 'nationality selection and first trip form use the static country catalogue without SQL' do
@@ -136,7 +129,7 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
         nationality_code: 'IN',
         destination: 'trips'
       }
-      get new_visit_path(locale: :en, format: :js), xhr: true
+      get new_visit_path(locale: :en, format: :json), xhr: true
     end
 
     assert_response :success
@@ -195,15 +188,15 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
     assert_nil session[:guest_user_id]
   end
 
-  test 'stale anonymous trip form returns JavaScript that reopens the nationality step' do
+  test 'stale anonymous trip form signals that the nationality step is required' do
     assert_no_difference(['User.count', 'Person.count', 'Visit.count']) do
-      post visits_path(locale: :en, format: :js), params: {
+      post visits_path(locale: :en, format: :json), params: {
         visit: { entry_date: '2027-01-10', exit_date: '2027-01-15', country_id: countries(:Germany).id }
       }, xhr: true
     end
 
-    assert_response :success
-    assert_includes response.body, visits_path(locale: :en, open: 'trip')
+    assert_response :unprocessable_entity
+    assert_equal visits_path(locale: :en, open: 'trip'), response.parsed_body['redirect_to']
   end
 
   test 'first valid visa creates one guest and visa' do
@@ -240,13 +233,13 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
     }
 
     assert_no_difference(['User.count', 'Person.count', 'Visit.count']) do
-      post visits_path(locale: :en, format: :js), params: {
+      post visits_path(locale: :en, format: :json), params: {
         visit: { entry_date: '2027-01-10', exit_date: '2027-01-15', country_id: '' }
       }, xhr: true
     end
 
-    assert_response :success
-    assert_includes response.body, 'prohibited this visit from being saved'
+    assert_response :unprocessable_entity
+    assert_includes response.parsed_body['html'], 'prohibited this visit from being saved'
   end
 
   test 'invalid preference leaves prior selection unchanged' do
@@ -322,15 +315,12 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
       assert_empty queries
     end
 
-    get edit_visit_path(trip, locale: :en, format: :js), xhr: true
-    assert_response :success
-    assert_includes response.body, 'window.location.href'
     assert Visit.exists?(trip.id)
   end
 
   test 'anonymous requests cannot access saved visas' do
     visa = visas(:one)
-    [[:get, edit_visa_path(visa, locale: :en, format: :js)],
+    [[:get, edit_visa_path(visa, locale: :en, format: :json)],
      [:patch, visa_path(visa, locale: :en, format: :json)],
      [:delete, visa_path(visa, locale: :en, format: :json)]].each do |method, path|
       reset!

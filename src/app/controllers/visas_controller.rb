@@ -1,40 +1,25 @@
 class VisasController < ApplicationController
-  include GuestCalculatorAbuseControl
   before_action :set_private_calculator_cache
-  before_action :require_calculator_record_account!, only: [:show, :edit, :update, :destroy]
-  before_action :set_visa, only: [:show, :edit, :update, :destroy]
-  
-  # Skip CSRF verification for .js GET requests (new, edit)
-  # These are safe read-only operations that need to work with AJAX
-  skip_before_action :verify_authenticity_token, only: [:new, :edit], if: -> { request.format.js? || request.format.json? }
-
-  # GET /visas
-  # GET /visas.json
-  def index
-    @visas = current_person.visas.all
-  end
-
-  # GET /visas/1
-  # GET /visas/1.json
-  def show
-  end
+  before_action :require_html_or_json!, only: [:create, :update, :destroy]
+  include GuestCalculatorAbuseControl
+  before_action :require_calculator_record_account!, only: [:edit, :update, :destroy]
+  before_action :set_visa, only: [:edit, :update, :destroy]
 
   # GET /visas/new
   def new
-    @visa = Visa.new
-    @visa.no_entries = 0
-    @visa.assign_attributes(params.permit(:start_date, :end_date)) if request.format.json?
-    
     respond_to do |format|
-      format.js   # AJAX request from visits page
-      format.json { render_visa_form(t('visits.add_visa')) }
+      format.json do
+        @visa = Visa.new(params.permit(:start_date, :end_date))
+        @visa.no_entries = 0
+        render_visa_form(t('visits.add_visa'))
+      end
     end
   end
 
   # GET /visas/1/edit
   def edit
     respond_to do |format|
-      format.js   # AJAX request from visits page
+      format.json { render_visa_form(t('visas.edit_title')) }
     end
   end
 
@@ -72,12 +57,9 @@ class VisasController < ApplicationController
     respond_to do |format|
       if @visa.persisted?
         format.html { redirect_to calculator_visits_path, notice: 'Visa was successfully created.' }
-        format.json do
-          request.xhr? ? render(json: { saved: true }, status: :created) : render(:show, status: :created, location: @visa)
-        end
-        format.js   # AJAX request from visits page
+        format.json { render json: { saved: true }, status: :created }
       else
-        format.html { render :new }
+        format.html { render plain: @visa.errors.full_messages.to_sentence, status: :unprocessable_entity }
         format.json do
           if request.xhr?
             render_visa_form(t('visits.add_visa'), status: :unprocessable_entity)
@@ -85,7 +67,6 @@ class VisasController < ApplicationController
             render json: @visa.errors, status: :unprocessable_entity
           end
         end
-        format.js   # AJAX request from visits page - show errors
       end
     end
   end
@@ -96,12 +77,16 @@ class VisasController < ApplicationController
     respond_to do |format|
       if @visa.update(visa_params)
         format.html { redirect_to calculator_visits_path, notice: 'Visa was successfully updated.' }
-        format.json { render :show, status: :ok, location: @visa }
-        format.js   # AJAX request from visits page
+        format.json { render json: { saved: true } }
       else
-        format.html { render :edit }
-        format.json { render json: @visa.errors, status: :unprocessable_entity }
-        format.js   # AJAX request from visits page - show errors
+        format.html { render plain: @visa.errors.full_messages.to_sentence, status: :unprocessable_entity }
+        format.json do
+          if request.xhr?
+            render_visa_form(t('visas.edit_title'), status: :unprocessable_entity)
+          else
+            render json: @visa.errors, status: :unprocessable_entity
+          end
+        end
       end
     end
   end

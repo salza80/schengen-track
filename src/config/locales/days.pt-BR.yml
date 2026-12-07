@@ -34,22 +34,10 @@ pt-BR:
     saved_refresh_error: Suas alterações foram salvas. Tente novamente para atualizar os totais do calendário.
     saving: Salvando…
     schengen_days_in_year: Dias em Schengen
-    schengen_no: Não
-    schengen_yes: Sim
     status_overstay: Permanência Excessiva
     status_safe: Seguro
     status_warning: Aviso
     stay_for_days: Pode ficar %{days} dias
-    table_caption: Lista de dias no Cálculo Schengen com detalhes de visita e cálculo.
-    table_headers:
-      country: País
-      date: Data
-      max_remaining_days: Dias Máximos Restantes
-      max_remaining_days_tooltip: Dias restantes pela regra de 90 dias em 180 do Espaço Schengen.
-      overstay_days: Dias de Permanência Excessiva
-      schengen_area: Área Schengen
-      schengen_days_used: Dias Schengen Usados
-      schengen_days_used_tooltip: O número de dias dentro da Área Schengen nos últimos 180 dias.
     tooltip:
       can_stay_html: 'Pela regra de 90 dias em 180: mais %{days} dias, até %{date} inclusive'
       days_used: 'Dias usados: %{count}/90'

@@ -8,7 +8,7 @@ class GuestAllocationLimitsTest < ActionDispatch::IntegrationTest
         reset!
         select_nationality
         assert_difference('User.count', index < 2 ? 1 : 0) do
-          post visits_path(locale: :en, format: :js), params: { visit: trip }, xhr: true,
+          post visits_path(locale: :en, format: :json), params: { visit: trip }, xhr: true,
                env: { 'schengen.client_ip' => '203.0.113.50' },
                headers: { 'X-Schengen-Client-Ip' => "198.51.100.#{index}" }
         end
@@ -24,9 +24,9 @@ class GuestAllocationLimitsTest < ActionDispatch::IntegrationTest
   test 'guest continuation shares a quota across trip visa and traveler creation and changing IPs' do
     guest = import_guest_calculation(source)
     with_constant(GuestCalculatorAbuseControl, :WRITE_LIMIT, 2) do
-      post visits_path(locale: :en, format: :js), params: { visit: trip }, xhr: true, env: { 'schengen.client_ip' => '203.0.113.51' }
+      post visits_path(locale: :en, format: :json), params: { visit: trip }, xhr: true, env: { 'schengen.client_ip' => '203.0.113.51' }
       assert_response :success
-      post visas_path(locale: :en, format: :js), params: { visa: visa }, xhr: true, env: { 'schengen.client_ip' => '203.0.113.52' }
+      post visas_path(locale: :en, format: :json), params: { visa: visa }, xhr: true, env: { 'schengen.client_ip' => '203.0.113.52' }
       assert_response :success
       assert_no_difference('Person.count') do
         post people_path(locale: :en), params: { person: { first_name: 'Blocked' } }, env: { 'schengen.client_ip' => '203.0.113.53' }
@@ -43,12 +43,12 @@ class GuestAllocationLimitsTest < ActionDispatch::IntegrationTest
     other.visas.create!(visa)
     with_constant(GuestCalculations::Capacity, :MAX_RECORDS, 1) do
       assert_no_difference('Visit.count') do
-        post visits_path(locale: :en, format: :js), params: { visit: trip }, xhr: true
+        post visits_path(locale: :en, format: :json), params: { visit: trip }, xhr: true
       end
       assert_response :too_many_requests
       assert_equal 'calculator_capacity_reached', response.parsed_body.dig('error', 'code')
       other.visas.first.destroy!
-      post visits_path(locale: :en, format: :js), params: { visit: trip }, xhr: true
+      post visits_path(locale: :en, format: :json), params: { visit: trip }, xhr: true
       assert_response :success
       assert_equal 1, person.visits.count
     end
@@ -80,7 +80,7 @@ class GuestAllocationLimitsTest < ActionDispatch::IntegrationTest
     raw.define_singleton_method(:exec_params) { |*| raise PG::UndefinedTable, 'missing table' }
     assert_no_difference(['User.count', 'Person.count', 'Visit.count', 'Visa.count']) do
       ActiveRecord::Base.connection.stub(:raw_connection, raw) do
-        post visits_path(locale: :en, format: :js), params: { visit: trip }, xhr: true
+        post visits_path(locale: :en, format: :json), params: { visit: trip }, xhr: true
       end
     end
     assert_response :service_unavailable
@@ -93,7 +93,7 @@ class GuestAllocationLimitsTest < ActionDispatch::IntegrationTest
     with_constant(GuestCalculatorAbuseControl, :WRITE_LIMIT, 0) do
       with_constant(GuestCalculations::Capacity, :MAX_RECORDS, 0) do
         assert_difference('Visit.count', 1) do
-          post visits_path(locale: :en, format: :js), params: { visit: trip }, xhr: true
+          post visits_path(locale: :en, format: :json), params: { visit: trip }, xhr: true
         end
         assert_response :success
       end

@@ -45,10 +45,7 @@ pt-BR:
     number_of_entries_tooltip: O número de entradas permitidas neste Visto.
     page_description: Rastreie suas viagens para a Área Schengen e monitore sua conformidade com a regra de 90/180 dias. Adicione suas visitas passadas e futuras para ver quantos dias você tem restantes.
     page_title: Rastreie Suas Visitas Schengen
-    reenter_info: Se você reentrar na Área Schengen em %{date}, você pode ficar por %{max_days} %{day_plural} até %{end_date}.
-    register_now: Registre-se agora
     remaining_after_visit: 'Dias restantes após esta viagem: %{count}'
-    save_travel_plans: para salvar seus planos de viagem!
     schengen_area: Área Schengen
     schengen_area_tooltip: Indica se o país desta visita está incluído na Área Schengen.
     schengen_days: Dias na Área Schengen

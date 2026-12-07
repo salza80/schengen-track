@@ -715,7 +715,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     assert_equal delete_link, page.active_element
   end
 
-  test 'invalid visa remains in the shared modal with validation errors' do
+  test 'Trips visa dialog accepts a corrected create and reloads after an edit' do
     visa_user_login
     visit visits_path(locale: :en)
 
@@ -735,6 +735,27 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
 
     assert_selector '#visaModal.show .alert-danger', wait: 10
     assert find('#visaModal .alert-danger').visible?
+
+    page.execute_script('window.tripsBeforeSave = true')
+    assert_difference('Visa.count', 1) do
+      within '#visaModal' do
+        select '2028', from: 'visa_end_date_1i'
+        find('#saveVisaButton').click
+      end
+      assert_selector 'tr', text: '2028', wait: 10
+    end
+    refute page.evaluate_script('Boolean(window.tripsBeforeSave)')
+    visa = people(:visa_required_person).visas.find_by!(start_date: Date.new(2027, 12, 31))
+
+    find(".edit-visa-link[data-visa-id='#{visa.id}']").click
+    assert_selector '#visaModal.show form[data-type="json"]'
+    within '#visaModal' do
+      fill_in 'visa_no_entries', with: '3'
+      find('#saveVisaButton').click
+    end
+    assert_no_selector '#visaModal.show', wait: 10
+    assert_selector 'tr', text: /2028.*3/, wait: 10
+    assert_equal 3, visa.reload.no_entries
   end
 
   test 'touch calendar opens the visit modal and day details on the first tap' do

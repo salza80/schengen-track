@@ -123,7 +123,6 @@ module Schengen
 
           @calculated_days[sd.the_date]=sd
           @schengen_day_flags << sd.schengen_day_int
-          sd.continuous_days_count = calc_continuous_days_count(sd, i)
           
           # Track visa information if person requires visa
           if @person_requires_visa
@@ -147,12 +146,6 @@ module Schengen
           break if visit.nil? && sd.schengen_days_count == 0 && date > Time.zone.today
         end
        calc_max_remaining_days
-      end
-
-      def calc_continuous_days_count(sd, i)
-        return 0 unless sd.schengen?
-        return sd.schengen_day_int if i==0
-        @calculated_days[sd.the_date - 1].continuous_days_count + 1
       end
 
       def calc_schengen_day_new_count(sd,i)
@@ -201,14 +194,13 @@ module Schengen
     end
 
     class SchengenDay
-        attr_accessor :the_date, :entered_country, :stayed_country, :exited_country,  :schengen_days_count, :continuous_days_count, :max_remaining_days, :notes, :visa, :visa_entry_count, :visa_entries_allowed, :user_requires_visa
+        attr_accessor :the_date, :entered_country, :stayed_country, :exited_country,  :schengen_days_count, :max_remaining_days, :notes, :visa, :visa_entry_count, :visa_entries_allowed, :user_requires_visa
 
         def initialize(date, freedom_of_movement: false)
           @the_date = date
           @freedom_of_movement = freedom_of_movement
           @user_requires_visa = false
           @schengen_days_count = 0
-          @continuous_days_count = 0
         end
 
         def freedom_of_movement?
@@ -262,12 +254,6 @@ module Schengen
           return schengen_days_count  if v.entry_date == v.exit_date
           return schengen_days_count if !from_non_to_schengen?
           return schengen_days_count - 1
-        end
-
-        def continuous_days_for_visit(v)
-          return continuous_days_count  if v.entry_date == v.exit_date
-          return continuous_days_count if !from_non_to_schengen?
-          0
         end
 
         def entered_schengen?

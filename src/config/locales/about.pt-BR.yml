@@ -141,7 +141,6 @@ pt-BR:
       last_updated:
         description: 'Última Atualização: %{date}'
         title: Última Atualização
-      length_calculation_revision: O cálculo da duração permitida de permanência para nacionais de países terceiros foi revisado e entrou em vigor em %{date}. Todos os países agora usam o método de cálculo móvel de 180 dias.
       length_of_stay_calculation: Cálculo do Tempo de Permanência
       length_of_stay_link: Cálculo do Tempo de Permanência
       limitations:

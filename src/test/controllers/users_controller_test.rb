@@ -6,30 +6,6 @@ class UsersControllerTest < ActionController::TestCase
     @user = users(:Sally)
   end
 
-  # test "should get index" do
-  #   get :index
-  #   assert_response :success
-  #   assert_not_nil assigns(:people)
-  # end
-
-  # test "should get new" do
-  #   get :new
-  #   assert_response :success
-  # end
-
-  # test "should create person" do
-  #   assert_difference('Person.count') do
-  #     post :create, person: {  }
-  #   end
-
-  #   assert_redirected_to person_path(assigns(:person))
-  # end
-
-  # test "should show person" do
-  #   get :show, id: @person
-  #   assert_response :success
-  # end
-
   test "should get edit" do
     login
     get :edit
@@ -51,6 +27,30 @@ class UsersControllerTest < ActionController::TestCase
     assert_equal 'Name', primary_person.last_name
   end
 
+  test 'JSON account update acknowledges the saved details' do
+    login
+    patch :update, params: { user: { first_name: 'Updated' } }, format: :json
+
+    assert_response :ok
+    assert_equal({ 'saved' => true }, response.parsed_body)
+    assert_equal 'Updated', @user.reload.first_name
+    assert_equal 'Updated', @user.people.find_by!(is_primary: true).first_name
+  end
+
+  test 'account update restores a missing primary traveler with the saved details' do
+    user = User.create!(email: 'legacy-details@example.test', password: 'password',
+                        first_name: 'Old', last_name: 'Name', nationality: @user.nationality)
+    user.people.delete_all
+    sign_in user
+
+    patch :update, params: { user: { first_name: 'Updated' } }, format: :json
+
+    assert_response :ok
+    assert_equal({ 'saved' => true }, response.parsed_body)
+    assert_equal 'Updated', user.reload.first_name
+    assert_equal 'Updated', user.people.find_by!(is_primary: true).first_name
+  end
+
   test "should destroy user account" do
     login
     people_count = @user.people.count
@@ -61,12 +61,4 @@ class UsersControllerTest < ActionController::TestCase
     end
     assert_redirected_to root_path
   end
-
-  # test "should destroy person" do
-  #   assert_difference('Person.count', -1) do
-  #     delete :destroy, id: @person
-  #   end
-
-  #   assert_redirected_to people_path
-  # end
 end

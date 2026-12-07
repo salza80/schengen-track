@@ -4,9 +4,7 @@
 
 A Rails application for tracking the Schengen 90/180-day rule.
 
-The bundle loads the Rails frameworks used by the calculator, mail and WebSocket
-support explicitly. Active Storage, Action Mailbox and Action Text are not
-installed: the application has no upload or rich-text features.
+The bundle loads the Rails frameworks used by the calculator and mail explicitly.
 
 Live site: https://schengen-calculator.com
 
@@ -16,6 +14,7 @@ Live site: https://schengen-calculator.com
 Requirements:
 * Ruby 4.0.9
 * PostgreSQL (the included Docker Compose configuration can provide it)
+* A JavaScript runtime supported by ExecJS, such as Node.js, for compiling assets
 * Chrome and ChromeDriver for browser tests
 
 From the repository root:
@@ -124,9 +123,8 @@ calendar tooltips account for the day already counted.
 <tt>visit_visa_flow.js</tt> owns the Add Visa substep shared by Calendar and Trips.
 It retains the original visit form DOM while loading a JSON visa form; Back,
 Escape, validation and successful saves preserve the visit draft. The owning
-page handles the <tt>visit:visa-saved</tt> event: Calendar refreshes in place;
-Trips refreshes after all dialogs close, or immediately if a late save finishes
-after they have closed. A pending refresh must preserve any newer dialog draft.
+page handles the <tt>visit:visa-saved</tt> event: Calendar refreshes in place.
+Trips defers its refresh while a newer form loads or a dialog is open.
 Modal HTML rendering stays in the shared sanitizer-backed helper, including on
 nonce-free documents. Inline substeps use the shared form-focus helper to focus
 the first field or validation error when their content changes.
@@ -149,10 +147,10 @@ ad requests out of individual views.
 
 HTML responses enforce a content policy that authorizes fingerprinted script
 entrypoints by their Sprockets integrity hashes and blocks inline event handlers.
-Keep executable view code in bundled assets. Cached public documents have no
-nonces; uncached documents use fresh nonces for same-origin Rails AJAX scripts.
-Never put a nonce in shared cached HTML. Recovery and claim pages keep their
-stronger, script-free policy.
+Keep executable view code in bundled assets. Calculator dialogs receive JSON
+and render form markup through the shared sanitizer. Never put a nonce in
+shared cached HTML. Recovery and claim pages keep their stronger, script-free
+policy.
 
 Advertising and browser Analytics remain enabled. The policy permits eval for
 AdSense compatibility and inline CSS for the existing styles and widgets.

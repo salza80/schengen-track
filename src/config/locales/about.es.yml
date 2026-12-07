@@ -141,7 +141,6 @@ es:
       last_updated:
         description: 'Última Actualización: %{date}'
         title: Última Actualización
-      length_calculation_revision: El cálculo para calcular la duración permitida de la estadía de nacionales de terceros países fue revisado y entró en vigencia el %{date}. Todos los países ahora utilizan el método de cálculo del período móvil de 180 días.
       length_of_stay_calculation: Cálculo de la Duración de la Estadía
       length_of_stay_link: Cálculo de la Duración de la Estadía
       limitations:

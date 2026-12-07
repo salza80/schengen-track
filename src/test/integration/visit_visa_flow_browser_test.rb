@@ -129,8 +129,9 @@ class VisitVisaFlowBrowserTest < JavascriptIntegrationTest
     end
   end
 
-  [false, true].each do |open_another_draft|
-    test "Trips reflects a late visa save after closing its visit, with another draft #{open_another_draft}" do
+  [:closed, :open, :loading].each do |next_dialog|
+    test "Trips refreshes after a late visa save with the next dialog #{next_dialog}" do
+      original_new = release_load = nil
       with_delayed_visa_save do |release_save|
         visa_user_login
         initial_rows = all('.edit-visa-link', visible: :all).length
@@ -149,26 +150,75 @@ class VisitVisaFlowBrowserTest < JavascriptIntegrationTest
         within('#visitModal') { click_button 'Cancel' }
         assert_no_selector '.modal-backdrop'
 
-        if open_another_draft
+        if next_dialog == :loading
+          original_new = VisasController.instance_method(:new)
+          load_started = Queue.new
+          release_load = Queue.new
+          VisasController.define_method(:new) do
+            load_started << true
+            release_load.pop
+            original_new.bind_call(self)
+          end
+        end
+        if next_dialog != :closed
           find('[data-action="add-visa"]').click
+        end
+        Timeout.timeout(10) { load_started.pop } if next_dialog == :loading
+        if next_dialog == :open
           assert_selector '#visaModal.show form'
           fill_in 'visa_no_entries', with: 5
           page.execute_script("window.newerVisaForm = document.querySelector('#visaModal form')")
         end
         release_save << true
-        if open_another_draft
+        if next_dialog != :closed
           # The hidden visit form's allowance request confirms the save callback ran.
           assert_selector '#visitModal [data-entry-visa-status]', text: I18n.t('days.tooltip.valid_visa'), visible: :all, wait: 10
+          release_load << true if next_dialog == :loading
           assert_selector '#visaModal.show'
-          assert_equal '5', find('#visa_no_entries').value
-          assert page.evaluate_script("window.newerVisaForm === document.querySelector('#visaModal form')")
+          if next_dialog == :open
+            assert_equal '5', find('#visa_no_entries').value
+            assert page.evaluate_script("window.newerVisaForm === document.querySelector('#visaModal form')")
+          end
           within('#visaModal') { click_button 'Cancel' }
         end
         assert_selector '.edit-visa-link', count: initial_rows + 1, visible: :all, wait: 10
         assert_equal before + 1, Visa.count
         assert_current_path private_visits_path(locale: :en)
       end
+    ensure
+      release_load << true if release_load
+      VisasController.define_method(:new, original_new) if original_new
     end
+  end
+
+  test 'the latest Trips dialog cancels the previous form load' do
+    original_new = VisasController.instance_method(:new)
+    load_started = Queue.new
+    release_load = Queue.new
+    VisasController.define_method(:new) do
+      load_started << true
+      release_load.pop
+      original_new.bind_call(self)
+    end
+    visa_user_login
+    page.execute_script(<<~JS)
+      jQuery(document).on('ajaxComplete', function(event, xhr, options) {
+        if (options.url.endsWith('/visas/new.json') && xhr.statusText === 'abort') {
+          document.body.dataset.visaLoadAborted = 'true';
+        }
+      });
+    JS
+    find('[data-action="add-visa"]').click
+    Timeout.timeout(10) { load_started.pop }
+    find('[data-action="add-visit"]').click
+
+    assert_selector 'body[data-visa-load-aborted="true"]'
+    release_load << true
+    assert_selector '#visitModal.show form[data-visit-form-initialized="true"]'
+    assert_no_selector '#visaModal.show'
+  ensure
+    release_load << true if release_load
+    VisasController.define_method(:new, original_new) if original_new
   end
 
   private

@@ -1,9 +1,10 @@
 class VisitsController < ApplicationController
-  include GuestCalculatorAbuseControl
   include CalculatorVisits
   include CalculatorIndexCache
-  before_action :limit_guest_reads!, only: [:index, :for_date, :max_stay_info]
   before_action :set_private_calculator_cache, except: :index
+  before_action :require_html_or_json!, only: [:create, :update, :destroy]
+  include GuestCalculatorAbuseControl
+  before_action :limit_guest_reads!, only: [:index, :for_date, :max_stay_info]
   
   before_action :require_calculator_record_account!, only: [:show, :edit, :update, :destroy]
   before_action :set_visit, only: [:show, :edit, :update, :destroy]
@@ -13,10 +14,6 @@ class VisitsController < ApplicationController
   # Handle RecordNotFound errors (e.g., visit doesn't belong to current person)
   rescue_from ActiveRecord::RecordNotFound, with: :visit_not_found
   
-  # Skip CSRF verification for .js GET requests (new, edit, for_date, max_stay_info)
-  # These are safe read-only operations that need to work with AJAX
-  skip_before_action :verify_authenticity_token, only: [:new, :edit, :for_date, :max_stay_info], if: -> { request.format.js? || request.format.json? }
-
   # GET /visits
   # GET /visits.json
   def index
@@ -33,13 +30,7 @@ class VisitsController < ApplicationController
     set_visits_meta_tags
     
     respond_to do |format|
-      format.html do
-        @visits.each do |visit|
-          if visit.country && !visit.country.affiliate_booking_html.nil?
-            @advertise_country = visit.country
-          end
-        end
-      end
+      format.html
       format.csv do
         csv = calc.to_csv
         Analytics::GoogleMeasurementProtocol.track(
@@ -71,19 +62,13 @@ class VisitsController < ApplicationController
     end
     
     respond_to do |format|
-      format.js   # Trips dialog
       format.json { render_visit_form(t('visits.add_record')) }
     end
   end
 
   # GET /visits/1/edit
   def edit
-    if @visit.country && !@visit.country.affiliate_booking_html.nil?
-      @advertise_country = @visit.country
-    end
-    
     respond_to do |format|
-      format.js   # Trips dialog
       format.json { render_visit_form(t('visits.edit_title')) }
     end
   end
@@ -121,16 +106,9 @@ class VisitsController < ApplicationController
     respond_to do |format|
       if @visit.persisted?
         format.html { redirect_to calculator_visits_path, notice: 'Visit was successfully created.' }
-        format.json do
-          if request.xhr?
-            render json: { saved: true }, status: :created, location: @visit
-          else
-            render :show, status: :created, location: @visit
-          end
-        end
-        format.js   # Trips dialog
+        format.json { render json: { saved: true }, status: :created, location: @visit }
       else
-        format.html { render :new }
+        format.html { render plain: @visit.errors.full_messages.to_sentence, status: :unprocessable_entity }
         format.json do
           if request.xhr?
             render_visit_form(t('visits.add_record'), status: :unprocessable_entity)
@@ -138,7 +116,6 @@ class VisitsController < ApplicationController
             render json: @visit.errors, status: :unprocessable_entity
           end
         end
-        format.js   # Trips dialog validation errors
       end
     end
   end
@@ -149,12 +126,9 @@ class VisitsController < ApplicationController
     respond_to do |format|
       if @visit.update(visit_params)
         format.html { redirect_to calculator_visits_path, notice: 'Visit was successfully updated.' }
-        format.json do
-          request.xhr? ? render(json: { saved: true }) : render(:show, status: :ok, location: @visit)
-        end
-        format.js   # Trips dialog
+        format.json { render json: { saved: true } }
       else
-        format.html { render :edit }
+        format.html { render plain: @visit.errors.full_messages.to_sentence, status: :unprocessable_entity }
         format.json do
           if request.xhr?
             render_visit_form(t('visits.edit_title'), status: :unprocessable_entity)
@@ -162,7 +136,6 @@ class VisitsController < ApplicationController
             render json: @visit.errors, status: :unprocessable_entity
           end
         end
-        format.js   # Trips dialog validation errors
       end
     end
   end
@@ -170,10 +143,6 @@ class VisitsController < ApplicationController
   # DELETE /visits/1
   # DELETE /visits/1.json
   def destroy
-    # Store entry date before destroying for fallback redirect
-    entry_year = @visit.entry_date.year
-    entry_month = @visit.entry_date.month
-    
     @visit.destroy
     
     respond_to do |format|
@@ -456,11 +425,6 @@ class VisitsController < ApplicationController
                       alert: 'Visit not found or you do not have permission to access it.'
         }
         format.json { render json: { error: 'Visit not found' }, status: :not_found }
-        format.js { 
-          flash[:alert] = 'Visit not found or you do not have permission to access it.'
-          url = visits_path(locale: I18n.locale)
-          render js: "window.location.href = #{url.to_json};"
-        }
       end
     end
 

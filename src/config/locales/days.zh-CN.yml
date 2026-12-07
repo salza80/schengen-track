@@ -37,22 +37,10 @@ zh-CN:
     saved_refresh_error: 更改已保存。请重试以更新日历总计。
     saving: 正在保存…
     schengen_days_in_year: 在申根区的天数
-    schengen_no: 否
-    schengen_yes: 是
     status_overstay: 超期
     status_safe: 安全
     status_warning: 警告
     stay_for_days: 可停留%{days}天
-    table_caption: 申根计算中的日期列表，包含访问和计算细节。
-    table_headers:
-      country: 国家
-      date: 日期
-      max_remaining_days: 最多剩余天数
-      max_remaining_days_tooltip: 申根区 90/180 天规则下的剩余天数。
-      overstay_days: 逾期停留天数
-      schengen_area: 申根区
-      schengen_days_used: 已用申根天数
-      schengen_days_used_tooltip: 在过去180天内在申根区内的天数。
     tooltip:
       can_stay_html: 按 90/180 天规则，还剩 %{days} 天，截至 %{date}（含当天）
       days_used: 已用天数：%{count}/90

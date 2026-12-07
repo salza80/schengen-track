@@ -103,18 +103,16 @@
         .off('ajax:complete.modalSubmission', formSelector)
         .on('ajax:complete.modalSubmission', formSelector, function() {
           $(buttonSelector).prop('disabled', false);
-        })
-        .off('ajax:error.calculatorLimits', formSelector)
-        .on('ajax:error.calculatorLimits', formSelector, function(event, xhr) {
-          if (this.dataset.calendarVisitForm === 'true' || this.dataset.inlineVisaForm === 'true') return;
-          if (!xhr || (xhr.status !== 429 && xhr.status !== 503)) return;
-          try {
-            var error = JSON.parse(xhr.responseText).error;
-            if (error && ['rate_limited', 'calculator_capacity_reached', 'service_unavailable'].indexOf(error.code) !== -1) {
-              window.alert(error.message);
-            }
-          } catch (ignored) {}
         });
+    },
+
+    hideModal: function($modal) {
+      var instance = bootstrap.Modal.getInstance($modal.get(0));
+      if (instance && instance._isShown && instance._isTransitioning) {
+        hideAfterOpening($modal, instance);
+      } else {
+        $modal.modal('hide');
+      }
     },
 
     renderForm: function(modalSelector, containerSelector, buttonSelector, data) {
@@ -145,7 +143,7 @@
         url: options.url,
         method: 'GET',
         data: options.data,
-        dataType: options.dataType || 'script',
+        dataType: 'json',
         success: function(data) {
           if (options.isCurrent && !options.isCurrent()) return;
           if (options.onSuccess) options.onSuccess(data);
@@ -159,7 +157,6 @@
             return;
           }
           console.error(options.errorMessage, status, error);
-          if (xhr && xhr.responseText) console.error('Response:', xhr.responseText);
           alert(options.errorMessage);
         }
       });

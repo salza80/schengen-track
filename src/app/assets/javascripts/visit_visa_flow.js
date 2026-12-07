@@ -63,7 +63,7 @@
     request = window.ModalInteractions.loadForm({
       url: '/' + document.documentElement.lang + '/visas/new.json',
       data: { start_date: draft.entryDate, end_date: draft.exitDate },
-      dataType: 'json', isCurrent: function() { return current(intent); },
+      isCurrent: function() { return current(intent); },
       deleteButtonSelector: '#deleteVisitButton', showDeleteButton: false,
       onSuccess: render,
       onError: function() {

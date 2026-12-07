@@ -20,26 +20,12 @@ module Schengen
 
     attr_accessor :schengen_days
     attr_accessor :schengen_days_exclude_shared_entry
-    attr_accessor :no_days_continuous_in_schengen
-
-    def visit_check?
-      if visa_required?
-        return visa_check?
-      else
-        return schengen_check?
-      end
-    end
 
     def schengen_days_remaining
       return nil unless schengen_days
       return 0 if visa_required? && visa_exists? == false
       return 90 - schengen_days if schengen_days <= 90
       0
-    end
-
-      # Checks schengen 90 days requirement (and continuious 90 day limit for old schengen calc)
-    def schengen_check?
-      schengen_overstay? == false && continuious_overstay? == false
     end
 
     def schengen_overstay?
@@ -51,22 +37,6 @@ module Schengen
       return nil unless schengen_days
       return 0 unless country.schengen?(exit_date)
       [schengen_days - 90, 0].max
-    end
-
-    # check if in zone for 90 days continuius
-    def continuious_overstay?
-      no_days_continuous_in_schengen > 90
-    end
-
-    # Number of days over continuious day stay limit
-    def continuous_overstay_days
-      days = continuous_overstay_days
-      days > 90 ? days - 90 : 0
-    end
-    
-     # check all requirements are satisfied when a visa is required
-    def visa_check?
-      schengen_overstay? == false && visa_overstay? == false
     end
 
     # check if visa has been overstayed by date

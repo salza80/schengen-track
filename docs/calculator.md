@@ -1,0 +1,65 @@
+# Calculator architecture
+
+## Public pages and private calculations
+
+Public `/visits` and `/days` HTML stays session-free. CloudFront strips cookies on the public
+behaviors. Rails uses the generated `CountryCatalog` and a draft traveler to render without
+SQL. [Cold-render tests](../src/test/integration/public_page_cold_render_test.rb) enforce that
+boundary across all locales.
+
+Private `/my/visits` and `/my/days` routes validate registered, guest, or nationality session
+state before calculating. Responses bypass shared caches. Requests without calculator state
+redirect to the public page. Public CSV requests redirect to the private export.
+
+- Public header hydration calls `/session_header` only with a session or flash hint. A
+  validated session can continue to the matching private URL while keeping Calendar parameters
+  and flash messages. The public Trips and Calendar tabs link to the public URLs. Without a
+  hint, the generic header stays until an uncached calculator request restores it.
+- Render flash messages as text. Use
+  [DOMPurify](../src/vendor/assets/javascripts/dompurify/README.md) and the localized route
+  allowlist for menu markup. Keep logout a native form submission.
+- Calendar writes and nationality changes use JSON. The private refresh renders the displayed
+  year with the HTML page partial. Cancelled forms invalidate their pending loads and
+  continuations. A completed save still refreshes totals if a newer form has opened. A page
+  personalized in place revalidates the private route when restored from the browser’s
+  back/forward cache.
+
+See [CloudFront cache and forwarding rules](../deployment/docs/cloudfront.md) and the
+[frontend guide](frontend.md) for rendering and interaction details.
+
+## Allowance and stored history
+
+- [`maximum_stay_from`](../src/app/services/schengen/days/calculator.rb) counts a hypothetical
+  stay inclusively from arrival. Only recorded days before that arrival consume or release its
+  allowance. On an occupied day, `max_remaining_days` counts additional days starting the next
+  day. Freedom-of-movement travelers have no 90/180 deadline.
+- The [allowance preview](../src/app/controllers/visits_controller.rb) substitutes an unsaved
+  draft for an edited visit. It omits departure details for overlapping drafts. The next-trip
+  constraint includes a shared departure/entry date and cannot grant days after the Schengen
+  allowance is exhausted. A trip total that excludes a same-day arrival in Schengen carries a
+  note.
+- The web calculator displays and validates visits within ±20 years. It preserves older and
+  out-of-window records, and retained history counts toward visa entry limits. Day generation
+  has a hard bound covering the 40-year window plus 190 days.
+- Each calculation owns a [visa-history snapshot](../src/app/services/schengen/visa_history.rb). It reuses indexed entry counts for Calendar, rows, and CSV. Overlapping visas follow the
+  model’s start-date, end-date, then record-ID ordering. Same-day border groups preserve each
+  visit’s count. Keep derived state off persistent model instances.
+
+## API and guest limits
+
+| Operation | Limit |
+| --- | --- |
+| [API calculation creation](../src/app/controllers/api/v1/calculations_controller.rb) | 30 requests per 10 minutes per limiter identity |
+| [Guest allocations](../src/app/controllers/concerns/guest_calculator_abuse_control.rb) | 30 per 10 minutes per client IP and per existing guest account, shared by trip, visa, traveler, and import creation |
+| Guest reads | 60 per minute per client IP and guest account |
+| [Guest storage](../src/app/services/guest_calculations/capacity.rb) | 20 travelers and 500 combined visits and visas per guest |
+
+Exhausted quotas return HTTP 429. An unavailable limiter fails closed with HTTP 503 and
+`Retry-After: 60`. Anonymous public pages bypass the application’s guest limiter. CloudFront
+cache misses have a
+[separate quota](../deployment/docs/cloudfront.md#origin-access-and-the-calculator-read-quota).
+
+Guest creates check account-wide capacity under the guest’s database lock. Imports use the same
+bounds and lock relevant users in ID order. Existing records stay editable and removable. If
+the active traveler exceeds the record cap, the private HTML page shows a cursor-paginated
+management view of up to 100 trips and 100 visas at a time.

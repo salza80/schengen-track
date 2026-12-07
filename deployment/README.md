@@ -44,3 +44,9 @@ cache. [Guest cleanup](../.github/workflows/guest-cleanup.yml) runs separately.
   bootstrap, deployer permissions, and Parameter Store.
 - [CloudFront behavior and public policies](docs/cloudfront.md) covers origin
   signing, cache rules, public policy files, and cache warm-up.
+
+## Workflow maintenance
+
+Pin external GitHub Actions to full commit SHAs and retain version comments.
+Disable checkout credential persistence in jobs that do not push commits.
+Dependabot checks for Actions updates weekly using `.github/dependabot.yml`.

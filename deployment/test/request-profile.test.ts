@@ -31,6 +31,35 @@ test('calculator mutations retain only their signed session and native form head
   expect(input.headers.origin).toBeDefined();
 });
 
+test('private mutations forward the Rails CSRF token without forwarding unrelated headers', () => {
+  for (const method of ['POST', 'PATCH', 'PUT', 'DELETE']) {
+    const token = header('session-bound-token');
+    const input = request('private', {
+      'x-csrf-token': token,
+      'x-requested-with': header('XMLHttpRequest'),
+      'x-unrelated': header('drop'),
+      cookie: header('_schengen_track_session=encrypted=; tracking=drop'),
+    });
+    input.method = method;
+    expect(filterOriginRequest(input)).toBe(true);
+    expect(input.headers['x-csrf-token']).toBe(token);
+    expect(input.headers['x-requested-with']).toEqual(header('XMLHttpRequest'));
+    expect(input.headers['x-unrelated']).toBeUndefined();
+    expect(input.headers.cookie).toEqual([{ key: 'Cookie', value: '_schengen_track_session=encrypted=' }]);
+  }
+});
+
+test('other profiles and private reads continue to discard the Rails CSRF header', () => {
+  for (const profile of ['public', 'calculator', 'session', 'auth', 'agent', 'mcp', 'private']) {
+    for (const method of profile === 'private' ? ['GET', 'HEAD', 'OPTIONS'] : ['GET', 'POST']) {
+      const input = request(profile, { 'x-csrf-token': header('should-not-forward') });
+      input.method = method;
+      expect(filterOriginRequest(input)).toBe(true);
+      expect(input.headers['x-csrf-token']).toBeUndefined();
+    }
+  }
+});
+
 test('read-only transport and conditional headers retain exactly their existing values', () => {
   const names = ['accept-encoding', 'cdn-loop', 'content-length', 'if-modified-since',
     'if-none-match', 'if-range', 'if-unmodified-since', 'transfer-encoding', 'via'];

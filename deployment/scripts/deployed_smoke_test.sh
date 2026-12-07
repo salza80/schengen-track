@@ -129,11 +129,29 @@ session_status="$(curl --silent --show-error --compressed \
 [ "$session_status" = '204' ] || fail "session_header returned HTTP $session_status instead of 204"
 assert_header session-header cache-control 'private.*no-store'
 
-fetch csrf-token /en/csrf_token
+fetch csrf-token /en/csrf_token -c "$tmp_dir/calculator.cookies"
 assert_header csrf-token cache-control 'private.*no-store'
 assert_header csrf-token set-cookie '_schengen_track_session='
 jq -e '.param == "authenticity_token" and (.token | type == "string" and length > 0)' \
   "$tmp_dir/csrf-token.body" >/dev/null || fail 'csrf_token did not return a valid token'
+
+# Exercise the same header and private origin profile as AJAX trip saves,
+# without creating a guest account or trip on the deployed site.
+echo "Checking calculator AJAX CSRF forwarding"
+calculator_token="$(jq -er '.token' "$tmp_dir/csrf-token.body")"
+calculator_status="$(curl --silent --show-error --compressed \
+  --proto '=https' --proto-redir '=https' \
+  -b "$tmp_dir/calculator.cookies" \
+  -D "$tmp_dir/calculator-csrf.headers" -o "$tmp_dir/calculator-csrf.body" \
+  -w '%{http_code}' -X PATCH "$base_url/en/calculator_preferences.json" \
+  -H 'Accept: application/json' \
+  -H 'X-Requested-With: XMLHttpRequest' \
+  -H "X-CSRF-Token: $calculator_token" \
+  --data-urlencode 'nationality_code=US' \
+  --data-urlencode 'destination=trips')"
+[ "$calculator_status" = '200' ] || fail "calculator AJAX CSRF check returned HTTP $calculator_status instead of 200"
+jq -e '.selected == true' "$tmp_dir/calculator-csrf.body" >/dev/null || fail 'calculator preference was not accepted'
+assert_no_header calculator-csrf age
 
 echo "Checking the login form round trip"
 curl --fail --silent --show-error --compressed \

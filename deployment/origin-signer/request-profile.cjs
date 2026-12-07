@@ -21,6 +21,10 @@ exports.filterOriginRequest = (request) => {
   const profile = profiles[name];
   const publicCalculator = name === 'calculator' && ['GET', 'HEAD'].includes(request.method);
   const allowed = new Set([...readOnly, ...(publicCalculator ? [] : profile.headers)]);
+  // Rails validates the AJAX form token against the forwarded session cookie.
+  if (name === 'private' && ['POST', 'PATCH', 'PUT', 'DELETE'].includes(request.method)) {
+    allowed.add('x-csrf-token');
+  }
   for (const header of Object.keys(request.headers)) {
     if (header !== 'cookie' && !allowed.has(header)) delete request.headers[header];
   }

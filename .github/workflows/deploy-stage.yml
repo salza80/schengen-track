@@ -10,6 +10,7 @@ on:
       - "mcp-server/**"
       - ".github/workflows/deploy-app.yml"
       - ".github/workflows/deploy-stage.yml"
+      - ".github/workflows/pr-tests.yml"
       - ".github/workflows/deploy-prod.yml"
       - ".github/workflows/test-suite.yml"
   pull_request:
@@ -22,6 +23,7 @@ on:
       - "mcp-server/**"
       - ".github/workflows/deploy-app.yml"
       - ".github/workflows/deploy-stage.yml"
+      - ".github/workflows/pr-tests.yml"
       - ".github/workflows/deploy-prod.yml"
       - ".github/workflows/test-suite.yml"
 

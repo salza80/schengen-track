@@ -6,6 +6,7 @@
   
   var VisitsPageModals = {
     formRequest: null,
+    pendingSaves: 0,
     refreshPending: false,
     
     // Initialize on page load
@@ -98,6 +99,15 @@
 
       self.bindFormSave('#visitModal', 'form[data-visit-form]', '#saveVisitButton');
       self.bindFormSave('#visaModal', 'form[data-inline-visa-form]', '#saveVisaButton');
+      $(document).on('ajax:beforeSend',
+        '#visitModal form[data-visit-form], #visitModal form[data-inline-visa-form], #visaModal form[data-inline-visa-form]',
+        function(event, xhr) {
+          self.pendingSaves += 1;
+          xhr.always(function() {
+            self.pendingSaves -= 1;
+            self.refreshIfReady();
+          });
+        });
 
       // Bind clickable visit rows (navigate to calendar)
       $(document).on('click', 'tr[data-clickable-row="true"]', function(e) {
@@ -134,7 +144,7 @@
     },
 
     refreshIfReady: function() {
-      if (!this.refreshPending || this.formRequest) return;
+      if (!this.refreshPending || this.formRequest || this.pendingSaves) return;
       var dialogOpen = $('.modal').toArray().some(function(element) {
         var dialog = bootstrap.Modal.getInstance(element);
         return dialog && (dialog._isShown || dialog._isTransitioning);

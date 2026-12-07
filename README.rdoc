@@ -124,7 +124,8 @@ calendar tooltips account for the day already counted.
 It retains the original visit form DOM while loading a JSON visa form; Back,
 Escape, validation and successful saves preserve the visit draft. The owning
 page handles the <tt>visit:visa-saved</tt> event: Calendar refreshes in place.
-Trips defers its refresh while a newer form loads or a dialog is open.
+Trips defers its refresh until pending saves and form loads finish and all
+dialogs close.
 Modal HTML rendering stays in the shared sanitizer-backed helper, including on
 nonce-free documents. Inline substeps use the shared form-focus helper to focus
 the first field or validation error when their content changes.

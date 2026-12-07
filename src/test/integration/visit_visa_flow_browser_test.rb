@@ -191,6 +191,46 @@ class VisitVisaFlowBrowserTest < JavascriptIntegrationTest
     end
   end
 
+  test 'Trips waits for a dismissed visa save before refreshing after a trip save' do
+    with_delayed_visa_save do |release_save|
+      visa_user_login
+      initial_visa_rows = all('.edit-visa-link', visible: :all).length
+      initial_visit_rows = all('.edit-visit-link', visible: :all).length
+      page.execute_script('window.tripsDocumentBeforeSaves = true')
+
+      find('[data-action="add-visa"]').click
+      assert_selector '#visaModal.show form'
+      within('#visaModal') do
+        select '2027', from: 'visa_start_date_1i'
+        select 'December', from: 'visa_start_date_2i'
+        select '31', from: 'visa_start_date_3i'
+        select '2028', from: 'visa_end_date_1i'
+        select 'January', from: 'visa_end_date_2i'
+        select '2', from: 'visa_end_date_3i'
+        click_button 'Save'
+        assert_selector '#saveVisaButton[disabled]'
+        click_button 'Cancel'
+      end
+      assert_no_selector '.modal-backdrop'
+
+      find('[data-action="add-visit"]').click
+      assert_selector '#visitModal.show form[data-visit-form-initialized="true"]'
+      within('#visitModal') do
+        fill_in 'visit_entry_date', with: Date.new(2027, 4, 12)
+        fill_in 'visit_exit_date', with: Date.new(2027, 4, 16)
+        choose_visit_country('Germany')
+        click_button 'Save'
+      end
+      assert_no_selector '.modal-backdrop'
+      assert page.evaluate_script('Boolean(window.tripsDocumentBeforeSaves)')
+
+      release_save << true
+      assert_selector '.edit-visa-link', count: initial_visa_rows + 1, visible: :all, wait: 10
+      assert_selector '.edit-visit-link', count: initial_visit_rows + 1, visible: :all
+      refute page.evaluate_script('Boolean(window.tripsDocumentBeforeSaves)')
+    end
+  end
+
   test 'the latest Trips dialog cancels the previous form load' do
     original_new = VisasController.instance_method(:new)
     load_started = Queue.new

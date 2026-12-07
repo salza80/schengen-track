@@ -1,5 +1,5 @@
 # Cached public HTML uses asset integrity hashes, never reusable nonces.
-# Private documents get a fresh nonce for the legacy Rails AJAX script responses.
+# Private documents can use a fresh nonce in their response policy.
 Rails.application.configure do
   config.content_security_policy do |policy|
     policy.default_src :self, :https

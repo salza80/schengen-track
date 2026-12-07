@@ -33,7 +33,9 @@ npx cdk diff RailsLambdaStack
 - [Deploy-Prod](../.github/workflows/deploy-prod.yml) is dispatched manually on
   `master` or a tag whose commit belongs to `master`. It pins the release
   commit and reuses tests only from a successful qualifying staging push run
-  for that exact commit.
+  for that exact commit. With verified staging results, production skips its
+  test job and deploys that revision. Otherwise it runs one test suite before
+  deploying; failed or cancelled tests prevent deployment.
 
 The [shared workflow](../.github/workflows/deploy-app.yml) deploys the stack,
 verifies direct-origin protection, runs migrations and data updates, and checks

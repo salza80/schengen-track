@@ -1,9 +1,12 @@
 const { reusableStagingRun } = require('../scripts/reuse_staging_tests.cjs');
+const fs = require('node:fs');
+const path = require('node:path');
+const yaml = require('js-yaml');
 
 const repository = 'salza80/schengen-track';
 const sha = 'a'.repeat(40);
 const steps = ['Check i18n translations', 'Run tests', 'Test Facebook web login workaround enabled',
-  'Run MCP server tests', 'Compile production assets', 'Build CDK', 'Run CDK tests'];
+  'Run MCP server tests with the Lambda dependencies', 'Compile production assets', 'Build CDK', 'Run CDK tests'];
 
 function passingRun(overrides: any = {}) {
   return { id: 123, run_number: 7, path: '.github/workflows/deploy-stage.yml', event: 'push',
@@ -26,6 +29,20 @@ test('reuses a complete successful staging push and its actual test job for the 
   expect(reusableStagingRun(repository, sha, api)).toBe(123);
   expect(api.mock.calls[0][0]).toContain(`head_sha=${sha}`);
   expect(api.mock.calls[1][0]).toContain('/runs/123/jobs?filter=latest');
+});
+
+test('reuses passing steps from the current shared workflow', () => {
+  const workflow = yaml.load(fs.readFileSync(
+    path.join(__dirname, '../../.github/workflows/test-suite.yml'), 'utf8'
+  ));
+  const job = passingJob({
+    steps: workflow.jobs.tests.steps.map((step: { name?: string; run?: string; uses?: string }) => ({
+      name: step.name || step.run || step.uses,
+      status: 'completed',
+      conclusion: 'success',
+    })),
+  });
+  expect(reusableStagingRun(repository, sha, apiFor([passingRun()], [job]))).toBe(123);
 });
 
 test.each([

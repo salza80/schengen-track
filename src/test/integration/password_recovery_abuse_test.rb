@@ -6,18 +6,23 @@ class PasswordRecoveryAbuseTest < ActionDispatch::IntegrationTest
 
   test 'normalized recipient cooldown preserves the first link even when clients change' do
     user = users(:Sally)
-    assert_emails(1) { recover(user.email) }
+    assert_emails(1) { recover(user.email, locale: :ar) }
     assert_response :see_other
-    location, notice = response.location, flash[:notice]
+    location = response.location
     digest, sent_at = user.reload.reset_password_token, user.reset_password_sent_at
-    assert_emails(0) { recover("  #{user.email.upcase}  ", ip: '203.0.113.52') }
+    travel 1.minute
+    assert_emails(0) { recover("  #{user.email.upcase}  ", locale: :ar, ip: '203.0.113.52') }
     assert_response :see_other
     assert_equal location, response.location
-    assert_equal notice, flash[:notice]
+    message = I18n.t!('devise.passwords.recipient_cooldown', locale: :ar, minutes: 10, fallback: false)
+    assert_equal message, flash[:alert]
+    assert_nil flash[:notice]
     assert_equal digest, user.reload.reset_password_token
     assert_equal sent_at, user.reset_password_sent_at
     assert_recovery_privacy
-    travel PasswordRecovery::Request::RECIPIENT_COOLDOWN
+    follow_redirect!
+    assert_select '[role="alert"]', text: message
+    travel 9.minutes
     assert_emails(1) { recover(user.email) }
     refute_equal digest, user.reload.reset_password_token
   end
@@ -25,21 +30,39 @@ class PasswordRecoveryAbuseTest < ActionDispatch::IntegrationTest
   test 'existing and unknown accounts have the same HTML and JSON confirmation' do
     recover(users(:Sally).email)
     expected = [response.status, response.location, flash[:notice], response.body]
-    assert_emails(0) { recover('unknown-recovery@example.invalid') }
+    unknown = 'unknown-recovery@example.invalid'
+    assert_emails(0) { recover(unknown) }
     assert_equal expected, [response.status, response.location, flash[:notice], response.body]
+
+    assert_emails(0) { recover(users(:Sally).email) }
+    assert_response :see_other
+    cooldown_message = flash[:alert]
+    cooldown_response = [response.status, response.location, flash[:alert], flash[:notice], response.body]
+    assert_emails(0) { recover(unknown) }
+    assert_equal cooldown_response, [response.status, response.location, flash[:alert], flash[:notice], response.body]
+
     assert_emails 1 do
       post user_password_path(locale: :en), params: { user: { email: users(:VisaRequiredUser).email } }, as: :json
     end
+    assert_response :accepted
     expected_json = [response.status, response.parsed_body]
     assert_emails 0 do
       post user_password_path(locale: :en), params: { user: { email: 'another-unknown@example.invalid' } }, as: :json
     end
     assert_equal expected_json, [response.status, response.parsed_body]
-    assert_emails 0 do
-      post user_password_path(locale: :en), params: { user: { email: users(:VisaRequiredUser).email } }, as: :json
+
+    [users(:VisaRequiredUser).email, 'another-unknown@example.invalid'].each do |email|
+      assert_emails(0) { post user_password_path(locale: :en), params: { user: { email: email } }, as: :json }
+      assert_response :too_many_requests
+      assert_equal({ 'code' => 'recipient_cooldown', 'message' => cooldown_message }, response.parsed_body.fetch('error'))
     end
-    assert_equal expected_json, [response.status, response.parsed_body]
-    assert_response :accepted
+  end
+
+  test 'the cooldown message is translated in every supported locale' do
+    I18n.available_locales.each do |locale|
+      message = I18n.t!('devise.passwords.recipient_cooldown', locale: locale, minutes: 10, fallback: false)
+      assert_includes message, '10', "cooldown duration missing for #{locale}"
+    end
   end
 
   test 'client quota is shared across addresses and ignores forged viewer headers' do
@@ -151,8 +174,8 @@ class PasswordRecoveryAbuseTest < ActionDispatch::IntegrationTest
 
   private
 
-  def recover(email, ip: '203.0.113.51', forged: '198.51.100.1')
-    post user_password_path(locale: :en), params: { user: { email: email } },
+  def recover(email, locale: :en, ip: '203.0.113.51', forged: '198.51.100.1')
+    post user_password_path(locale: locale), params: { user: { email: email } },
          env: { 'schengen.client_ip' => ip }, headers: { 'X-Schengen-Client-Ip' => forged }
   end
 

@@ -90,6 +90,7 @@ pt-BR:
         send_me_reset_password_instructions: Enviar instruções de redefinição de senha
       no_token: Você não pode acessar esta página sem vir de um e-mail de redefinição de senha. Se você veio de um e-mail de redefinição de senha, certifique-se de ter usado a URL completa fornecida.
       rate_limited: Muitas solicitações de recuperação de senha. Tente novamente mais tarde.
+      recipient_cooldown: Aguarde %{minutes} minutos entre as solicitações de redefinição de senha. Procure o link da solicitação anterior na caixa de entrada e na pasta de spam.
       send_instructions: Você receberá um e-mail com instruções sobre como redefinir sua senha em alguns minutos.
       send_paranoid_instructions: Se seu endereço de e-mail existir em nosso banco de dados, você receberá um link de recuperação de senha em seu endereço de e-mail em alguns minutos.
       temporarily_unavailable: A recuperação de senha está temporariamente indisponível. Tente novamente mais tarde.

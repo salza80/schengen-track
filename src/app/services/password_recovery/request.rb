@@ -11,6 +11,8 @@ module PasswordRecovery
     DELIVERY_PERIOD = 1.hour
     MAX_EMAIL_BYTES = 320
 
+    class RecipientCooldown < StandardError; end
+
     class Throttled < StandardError
       attr_reader :retry_after
       def initialize(retry_after)
@@ -33,7 +35,9 @@ module PasswordRecovery
       # Unknown addresses reserve the same recipient buckets as real accounts.
       account = ActiveRecord::Base.transaction do
         recipient = fingerprint('recipient', @email)
-        next unless RateLimiters::DatabaseCooldown.claim(scope: 'recovery:cooldown', identifier: recipient, period: RECIPIENT_COOLDOWN)
+        unless RateLimiters::DatabaseCooldown.claim(scope: 'recovery:cooldown', identifier: recipient, period: RECIPIENT_COOLDOWN)
+          raise RecipientCooldown
+        end
         next unless limit('recovery:recipient', recipient, RECIPIENT_DAILY_LIMIT, 24.hours).allowed?
 
         user = User.find_by(email: @email)

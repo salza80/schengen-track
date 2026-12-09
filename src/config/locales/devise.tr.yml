@@ -86,6 +86,7 @@ tr:
         send_me_reset_password_instructions: Parola yenileme talimatlarını gönder
       no_token: Bu sayfaya parola sıfırlama e-postasındaki bağlantıya tıklayarak gelmeniz gerekmektedir. Bağlantıya tıklamak yerine kopyaladıysanız, hata yapmış olabilirsiniz. Lütfen parola sıfırlama e-postasındaki bağlantıya tıklayın.
       rate_limited: Çok fazla parola kurtarma isteği yapıldı. Lütfen daha sonra tekrar deneyin.
+      recipient_cooldown: Parola sıfırlama istekleri arasında lütfen %{minutes} dakika bekleyin. Önceki isteğinize ait bağlantı için gelen kutunuzu ve spam klasörünüzü kontrol edin.
       send_instructions: Birkaç dakika içinde parolanızı nasıl sıfırlayacağınız ile ilgili bir e-posta alacaksınız.
       send_paranoid_instructions: Eğer e-posta adresiniz sistemimizde kayıtlı ise, birkaç dakika içinde parolanızı nasıl sıfırlayacağınız ile ilgili bir e-posta alacaksınız.
       temporarily_unavailable: Parola kurtarma geçici olarak kullanılamıyor. Lütfen daha sonra tekrar deneyin.

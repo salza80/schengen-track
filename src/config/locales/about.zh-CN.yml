@@ -168,7 +168,7 @@ zh-CN:
       travelling_in_schengen: 在申根区旅行
       travelling_link: 在申根区旅行
       uk_citizens: 英国公民 / BREXIT
-      uk_citizens_can_use: 截至%{date}，英国公民可以使用申根计算器确定他们在任何180天期间允许在欧盟进行旅游访问的90天。
+      uk_citizens_can_use: 自%{date}起，英国公民可使用申根计算器追踪赴申根区旅游的停留天数，任意180天内最多可停留90天。
       uk_citizens_link: 英国公民
       useful_for_planning: 这对于计划在欧洲旅行的时间可能超过90天的人特别有用。通过有计划地在申根地区内外旅行以延长您的旅程。如果您经常在各国之间旅行，很难追踪您在申根地区停留的时间长度，记住哪些国家在申根地区，并计算您在外部停留一段时间后何时可以返回。只需将您的国籍、之前的旅行和计划的旅行输入计算器，它就会处理剩下的事情。
       visa_requirements: 签证要求

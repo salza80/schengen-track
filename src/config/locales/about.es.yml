@@ -168,7 +168,7 @@ es:
       travelling_in_schengen: Viajar en el Área de Schengen
       travelling_link: Viajar en el Área de Schengen
       uk_citizens: Ciudadanos del Reino Unido / BREXIT
-      uk_citizens_can_use: A partir del %{date}, los ciudadanos del Reino Unido pueden utilizar la calculadora de Schengen para determinar los 90 días permitidos en cualquier período de 180 días para visitas turísticas a la UE.
+      uk_citizens_can_use: Desde el %{date}, los ciudadanos del Reino Unido pueden utilizar la calculadora de Schengen para controlar los 90 días permitidos en cualquier período de 180 días para visitas turísticas al espacio Schengen.
       uk_citizens_link: Ciudadanos del Reino Unido
       useful_for_planning: Es especialmente útil para planificar viajes en Europa que probablemente excederán los 90 días. Al viajar y pasar tiempo dentro y fuera del Área de Schengen estratégicamente, puedes prolongar tus viajes. Si viajas entre países con frecuencia, puede ser difícil llevar un seguimiento de cuánto tiempo has pasado en el Área de Schengen, recordar qué países están en el Área de Schengen y calcular cuándo puedes regresar después de pasar tiempo fuera. Solo ingresa tu nacionalidad, tus viajes anteriores y los planificados en la calculadora, y ella se encargará del resto.
       visa_requirements: Requisitos de Visa

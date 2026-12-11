@@ -158,6 +158,61 @@ html[dir="rtl"] .landing-globe {
   mask-image: linear-gradient(to left, transparent 0%, black 27%);
 }
 
+// Subtle, GPU-composited globe motion (respects reduced-motion preference)
+@keyframes globe-drift {
+  0%,
+  100% {
+    transform: translateX(-8px) rotate(-2.5deg);
+  }
+
+  50% {
+    transform: translateX(10px) rotate(2.5deg);
+  }
+}
+
+@keyframes globe-route-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes globe-pin-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+
+  50% {
+    transform: scale(1.45);
+    opacity: 0.12;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animated-globe {
+    .globe-surface {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: globe-drift 22s ease-in-out infinite;
+    }
+
+    .globe-route {
+      animation: globe-route-flow 6s linear infinite;
+    }
+
+    .globe-pin-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: globe-pin-pulse 3.2s ease-in-out infinite;
+    }
+  }
+}
+
 .landing-demo-tag {
   display: inline-flex;
   align-items: center;

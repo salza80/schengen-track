@@ -857,30 +857,39 @@ html[dir='rtl'] {
 // Empty state styling
 .empty-state {
   text-align: center;
-  padding: 2rem 1.5rem;
-  background-color: $gray-100;
-  border-radius: 8px;
+  padding: 2.25rem 1.5rem;
+  background-color: $white;
+  border: 1px solid $brand-line;
+  border-radius: 1rem;
+  box-shadow: 0 10px 28px rgba($brand-navy, 0.05);
   margin-bottom: 1.5rem;
-  
+
   .empty-icon {
-    font-size: 2.5rem;
-    color: $gray-500;
-    margin-bottom: 0.75rem;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    background: #edf6fd;
+    color: $brand-blue;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.65rem;
   }
-  
+
   h4 {
-    color: $gray-700;
-    font-weight: 500;
-    margin-bottom: 0.4rem;
-    font-size: 1.25rem;
+    color: $brand-ink;
+    font-weight: 700;
+    margin-bottom: 0.45rem;
+    font-size: 1.2rem;
   }
-  
+
   p {
-    color: $gray-600;
-    margin-bottom: 1rem;
-    font-size: 0.9rem;
+    color: $brand-muted;
+    margin-bottom: 1.15rem;
+    font-size: 0.95rem;
   }
-  
+
   .btn {
     margin-top: 0.25rem;
   }
@@ -944,99 +953,106 @@ html[dir='rtl'] {
 // Shared sidebar navigation (used by about and blog pages)
 // Moved here to avoid duplication between about.scss and blog.scss bundles
 nav.page-sidebar {
-  background-color: #fff;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  padding: 1.5rem;
-  top: 80px !important; // Sticky positioning
-  max-height: calc(100vh - 100px); // Leave space for header
-  overflow-y: auto; // Enable vertical scrolling
-  
+  background-color: $white;
+  border: 1px solid $brand-line;
+  border-radius: 1rem;
+  box-shadow: 0 10px 28px rgba($brand-navy, 0.05);
+  padding: 1.25rem;
+  top: 88px !important; // Sticky positioning below navbar
+  max-height: calc(100vh - 108px);
+  overflow-y: auto;
+
   // Custom scrollbar styling
   &::-webkit-scrollbar {
     width: 6px;
   }
-  
+
   &::-webkit-scrollbar-track {
-    background: #f1f1f1;
+    background: $brand-paper;
     border-radius: 10px;
   }
-  
+
   &::-webkit-scrollbar-thumb {
-    background: #cbd5e0;
+    background: #c5daec;
     border-radius: 10px;
-    
+
     &:hover {
-      background: #a0aec0;
+      background: #9bb9d0;
     }
   }
 
   .title {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: $heading-color;
-    margin-bottom: 1rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 2px solid #e9ecef;
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: $brand-blue;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid $brand-line;
   }
 
   ul.page-sidenav {
     padding-left: 0;
     list-style: none;
 
-    li { 
-      font-size: 1rem;
-      padding: 0.5rem 0;
-      transition: all 0.2s ease;
+    li {
+      font-size: 0.9rem;
+      padding: 0.15rem 0;
 
-      a {
-        color: $content-text-color;
+      a,
+      a:visited {
+        color: $brand-muted;
         text-decoration: none;
         display: block;
-        padding: 0.4rem 0.75rem;
-        border-radius: 4px;
-        transition: all 0.2s ease;
+        padding: 0.4rem 0.7rem;
+        border-radius: 0.5rem;
+        border-inline-start: 2px solid transparent;
+        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
         font-weight: 500;
+        line-height: 1.35;
 
         &:hover {
-          background-color: #f8f9fa;
-          color: #3498db;
+          background-color: #edf6fd;
+          color: $brand-blue;
           text-decoration: none;
-          transform: translateX(4px);
         }
 
         &.active {
-          background-color: #e8f4f8;
-          color: #3498db;
-          font-weight: 600;
+          background-color: #edf6fd;
+          color: $brand-blue;
+          border-inline-start-color: $brand-blue;
+          font-weight: 700;
         }
       }
     }
 
     // Nested lists
     li > ul {
-      padding-left: 1rem;
-      margin-top: 0.25rem;
+      padding-inline-start: 0.85rem;
+      margin-top: 0.15rem;
 
       li {
-        font-size: 0.95rem;
-        padding: 0.35rem 0;
+        font-size: 0.86rem;
+        padding: 0.1rem 0;
 
-        a {
-          padding: 0.3rem 0.75rem;
+        a,
+        a:visited {
+          padding: 0.3rem 0.65rem;
         }
       }
 
       li > ul {
-        padding-left: 1rem;
+        padding-inline-start: 0.85rem;
 
         li {
-          font-size: 0.85rem;
-          padding: 0.25rem 0;
+          font-size: 0.82rem;
+          padding: 0.08rem 0;
 
-          a {
-            padding: 0.25rem 0.75rem;
-            opacity: 0.85;
+          a,
+          a:visited {
+            padding: 0.25rem 0.65rem;
+            opacity: 0.9;
           }
         }
       }

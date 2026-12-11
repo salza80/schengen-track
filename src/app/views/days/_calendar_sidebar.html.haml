@@ -3,19 +3,24 @@
 - show_status = local_assigns.fetch(:show_status, true)
 .calendar-sidebar{class: (sticky_sidebar ? 'sticky-top' : nil), style: (sticky_sidebar ? "top: 100px; max-height: calc(100vh - 150px); overflow-y: auto; z-index: 50;" : nil)}
   -# Status information (with default values if no data)
+  - has_trips = defined?(@visits) ? @visits.any? : (@status_summary.present? && @status_summary[:current_days].to_i > 0)
+  - used_days = @status_summary ? @status_summary[:current_days].to_i : 0
+  - max_days = @status_summary ? @status_summary[:max_days].to_i : 90
+  - fill_pct = max_days > 0 ? [[(used_days.to_f / max_days * 100).round, 0].max, 100].min : 0
+  - fill_state = @status_summary && @status_summary[:status] == 'overstay' ? 'is-overstay' : (@status_summary && @status_summary[:status] == 'warning' ? 'is-warning' : nil)
   .sidebar-section.card.mb-2.calendar-sidebar-status{class: ('d-none' unless show_status)}
-    .card-header.bg-primary.text-white
-      .d-flex.justify-content-between.align-items-start
-        .flex-grow-1.me-3
+    .card-header.planner-status-head.text-white
+      .d-flex.flex-wrap.justify-content-between.align-items-start.gap-2
+        .flex-grow-1
           %h6.mb-0
-            %i.fa.fa-chart-line
+            %i.fa.fa-chart-line.me-1{"aria-hidden": "true"}
             = t('days.current_status')
           %small.d-block.mt-1.calendar-current-date-container{class: ('d-none' if @public_calculator_page)}
             = t('common.as_of')
             %span.calendar-current-date
               = l(Time.zone.today, format: :long) unless @public_calculator_page
         - jump_today_path = @public_calculator_page ? calculator_days_path(locale: I18n.locale) : calculator_days_path(year: Time.zone.today.year, month: Time.zone.today.month, day: Time.zone.today.day, locale: I18n.locale)
-        = link_to jump_today_path, class: "btn btn-outline-light btn-sm d-flex align-items-center calendar-jump-today", "aria-label": t('days.jump_to_today') do
+        = link_to jump_today_path, class: "btn btn-outline-light btn-sm d-inline-flex align-items-center text-nowrap calendar-jump-today", "aria-label": t('days.jump_to_today') do
           %i.fa.fa-calendar.me-1.flex-shrink-0{"aria-hidden": "true"}
           %span= t('days.jump_to_today')
     .card-body.p-3
@@ -25,13 +30,17 @@
           .h5.mb-0
             %strong= @status_summary ? @status_summary[:current_days] : 0
             %span.text-muted / 90
-            - if @status_summary
+            - if defined?(@visits) && @visits.empty?
+              %span.badge.status-badge-empty.ms-2= t('visits.no_trips')
+            - elsif @status_summary
               %span.badge.ms-2{class: status_badge_class(@status_summary[:status]), title: (@status_summary[:status] == 'overstay' ? t('days.overstay_tooltip') : nil), data: (@status_summary[:status] == 'overstay' ? {bs_toggle: 'tooltip', bs_placement: 'top'} : {})}
                 - if @status_summary[:status] == 'overstay'
                   %i.fa.fa-exclamation-triangle
                 = t("days.status_#{@status_summary[:status]}")
             - else
-              %span.badge.text-bg-success.ms-2= t("days.status_safe")
+              %span.badge.status-badge-empty.ms-2= t('visits.no_trips')
+          .planner-meter{'aria-hidden': 'true'}
+            .planner-meter-fill{class: fill_state, style: "width: #{fill_pct}%;"}
         .mb-2
           %small.text-muted= t('days.days_remaining')
           .h5.mb-0{class: @status_summary ? "text-#{status_text_class(@status_summary[:status])}" : "text-success"}

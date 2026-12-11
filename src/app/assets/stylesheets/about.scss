@@ -86,7 +86,8 @@ a.nationality_anchor {
     flex-wrap: wrap;
     gap: 0.5rem;
 
-    a {
+    a,
+    a:visited {
       color: $white;
       border: 1px solid rgba(185, 217, 245, 0.55);
       border-radius: 999px;

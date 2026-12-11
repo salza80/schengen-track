@@ -471,7 +471,10 @@ $header-full-breakpoint: 1280px;
       min-width: 0;
 
       img { flex-shrink: 0; }
-      .site-title { white-space: normal; }
+      .site-title {
+        font-size: 1.05rem;
+        white-space: normal;
+      }
     }
 
     .navbar-collapse {

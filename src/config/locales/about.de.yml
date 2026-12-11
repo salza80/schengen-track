@@ -190,6 +190,52 @@ de:
       disclaimer_content_2: In keinem Fall haften wir für Verluste oder Schäden, einschließlich, aber nicht beschränkt auf, indirekte oder Folgeschäden oder Schäden oder Verluste, die sich aus dem Verlust von Daten oder Gewinnen ergeben, die sich aus oder in Zusammenhang mit der Nutzung dieser Website ergeben.
       disclaimer_content_3: Durch diese Website haben Sie die Möglichkeit, zu anderen Websites zu gelangen, die nicht unter der Kontrolle des Schengen-Rechners stehen. Wir haben keine Kontrolle über die Art, den Inhalt und die Verfügbarkeit dieser Websites. Die Aufnahme von Links bedeutet nicht, dass wir die damit verbundenen Websites befürworten.
       disclaimer_title: Haftungsausschluss für Website / Schengen-Rechner
+    home:
+      example:
+        days_template: "%{count} Tage"
+        departure_label: Geplante Ausreise ändern
+        disclaimer: Nur ein Beispiel. Eine Tageszählung, keine Einreiseerlaubnis.
+        exit_apr_29: 29. April
+        exit_apr_30: 30. April
+        exit_may_1: 1. Mai
+        first_stay_label: Erster Aufenthalt
+        first_stay_range: 1. Jan.–1. Mär.
+        metric_template: "%{used} von 90 Tagen"
+        outside_label: Außerhalb Schengens
+        outside_range: 2.–31. Mär.
+        planned_label: Geplanter Aufenthalt
+        planned_range_apr_29: 1.–29. Apr.
+        planned_range_apr_30: 1.–30. Apr.
+        planned_range_may_1: 1. Apr.–1. Mai
+        result_template: Verbraucht am %{date} · %{status}
+        status_left: 1 Tag übrig
+        status_over: 1 Tag über dem Limit
+        status_zero: Keine Tage übrig
+        tag: Interaktives Beispiel · 2027
+        title: Zwei Reisen, ein rollierendes Limit
+      eyebrow: Schengen-90/180-Planer
+      faq_subtitle: Schnelle Antworten auf die häufigsten Fragen zu Rückkehrdatum und Aufenthaltsdauer.
+      fine_print: Kostenlos nutzbar. Kein Konto erforderlich.
+      guide_bar_text: Brauchen Sie den vollständigen Leitfaden, visumfreie Länder oder ETIAS-Infos?
+      headline_accent: haben Sie noch übrig?
+      headline_prefix: Wie viele Schengen-Tage
+      lead: Fügen Sie vergangene Aufenthalte und geplante Reisen hinzu. Sehen Sie sofort, wie viele Tage übrig sind und wann das rollierende Limit überschritten würde.
+      open_calendar: Kalender öffnen
+      primary_cta: Erste Reise hinzufügen
+      read_full_guide: Vollständigen 90/180-Leitfaden lesen
+      rules:
+        card_1_body: Zählen Sie für jeden Tag im Schengen-Raum diesen Tag und die vorherigen 179 Tage. Insgesamt dürfen es höchstens 90 Tage sein.
+        card_1_title: Rollierendes 180-Tage-Fenster
+        card_2_badge: Inklusiv
+        card_2_body: Eine Reise von Freitag bis Sonntag zählt als 3 volle Tage, unabhängig von der Uhrzeit.
+        card_2_title: Ein- und Ausreisetag zählen beide
+        card_3_badge: Kein Reset
+        card_3_body: Das Verlassen setzt Ihr Kontingent nicht zurück. Vergangene Tage werden erst nach mehr als 180 Tagen wieder frei.
+        card_3_title: Ältere Tage fallen nach 180 Tagen heraus
+        heading: So funktioniert die 90/180-Tage-Regel
+        subtitle: Das Zeitfenster verschiebt sich jeden Tag. Eine Ausreise setzt es nicht zurück.
+      secondary_cta: Beispiel testen
+      see_all_faqs: Alle 10 FAQs und vollständigen Leitfaden ansehen
     link: Über uns
     nationality:
       additional_visa_waiver_description: "%{country} hat zusätzliche Visa-Waiver-Vereinbarungen mit einigen Schengen-Ländern. Diese Vereinbarungen können es Ihnen ermöglichen, länger als 90 Tage im Schengen-Raum zu bleiben. Wenn Sie dies planen, sollten Sie Vorsicht walten lassen und vor Reiseantritt Rat einholen. Beachten Sie, dass der Schengen-Rechner zusätzliche Visa-Waiver-Vereinbarungen nicht in seine Berechnungen einbezieht.\n"

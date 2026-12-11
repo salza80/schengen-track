@@ -2,6 +2,13 @@ class AboutController < ApplicationController
   include PublicPage
   REVIEW_DATES = Hash.new(Date.new(2026, 12, 4)).merge(en: Date.new(2026, 12, 11), tr: Date.new(2026, 12, 5)).freeze
 
+  # GET /
+  def home
+    @country = nil
+    @full_width_layout = true
+    set_about_meta_tags(is_home: true)
+  end
+
   # GET /about/
   # GET /about/:nationality
   def about
@@ -49,7 +56,7 @@ class AboutController < ApplicationController
     country.nationality.to_s.tr(' ', '_')
   end
   
-  def set_about_meta_tags
+  def set_about_meta_tags(is_home: false)
     @last_reviewed_date = REVIEW_DATES[I18n.locale]
 
     if @country
@@ -57,6 +64,9 @@ class AboutController < ApplicationController
                                  nationality_plural: @country.nationality_plural)
       @meta_title = "#{nationality_title} | #{I18n.t('common.schengen_calculator')}"
       @meta_description = "#{nationality_visa_requirement_text(@country)} #{I18n.t('default_description')}".squish.truncate(160)
+    elsif is_home
+      @meta_title = I18n.t('default_title')
+      @meta_description = I18n.t('default_description')
     else
       @meta_title = I18n.t('about.page_title', default: 'About') + ' | ' + I18n.t('common.schengen_calculator')
       @meta_description = I18n.t('about.meta_description', default: I18n.t('default_description'))

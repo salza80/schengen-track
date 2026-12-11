@@ -190,6 +190,52 @@ zh-CN:
       disclaimer_content_2: 在任何情况下，我们都不对任何损失或损害承担责任，包括但不限于间接或后果性的损失或损害，或由于数据丢失或利润损失而引起的任何损失或损害，无论是因使用本网站还是与本网站的使用有关。
       disclaimer_content_3: 通过本网站，您可以链接到我们无法控制的其他网站。我们对于这些网站的性质、内容和可用性没有控制权。链接的包含并不意味着我们赞同这些网站。
       disclaimer_title: 网站/申根计算器免责声明
+    home:
+      example:
+        days_template: "%{count} 天"
+        departure_label: 调整计划离境日期
+        disclaimer: 仅为示例。此为天数估算，不构成入境许可。
+        exit_apr_29: 4月29日
+        exit_apr_30: 4月30日
+        exit_may_1: 5月1日
+        first_stay_label: 首次停留
+        first_stay_range: 1月1日–3月1日
+        metric_template: 已用 %{used} / 90 天
+        outside_label: 申根区外
+        outside_range: 3月2日–31日
+        planned_label: 计划停留
+        planned_range_apr_29: 4月1日–29日
+        planned_range_apr_30: 4月1日–30日
+        planned_range_may_1: 4月1日–5月1日
+        result_template: "%{date} 统计 · %{status}"
+        status_left: 剩余 1 天
+        status_over: 超出上限 1 天
+        status_zero: 无剩余天数
+        tag: 交互示例 · 2027
+        title: 两段行程，同一滚动上限
+      eyebrow: 申根 90/180 规划工具
+      faq_subtitle: 快速解答关于再次入境申根与天数计算的常见问题。
+      fine_print: 免费开始使用，无需注册账号。
+      guide_bar_text: 需要完整规则指南、免签国家列表或 ETIAS 最新说明？
+      headline_accent: 申根停留天数？
+      headline_prefix: 您还剩多少
+      lead: 添加过往停留与未来行程，即时查看剩余天数以及计划何时超出滚动上限。
+      open_calendar: 打开日历
+      primary_cta: 添加首段行程
+      read_full_guide: 阅读完整 90/180 指南
+      rules:
+        card_1_body: 在申根区停留的每一天，都要计入当天及之前 179 天，累计不得超过 90 天。
+        card_1_title: 滚动 180 天窗口
+        card_2_badge: 含首尾日
+        card_2_body: 周五至周日的行程计为完整 3 天，无论抵达或离开的具体时间。
+        card_2_title: 入境日与离境日均计入
+        card_3_badge: 不会重置
+        card_3_body: 离境不会重新开始计算；每一段过往停留天数仅在满 180 天后才移出统计。
+        card_3_title: 旧天数在 180 天后移出
+        heading: 90/180 天规则如何计算
+        subtitle: 时间窗口每天向前滚动，离开申根区不会重置天数。
+      secondary_cta: 体验示例
+      see_all_faqs: 查看全部 10 个常见问题与完整指南
     link: 关于
     nationality:
       additional_visa_waiver_description: "%{country}与一些申根国家签订了额外的签证豁免协议。这些协议可能允许您在申根区停留时间超过90天。如果您计划这样做，请务必谨慎，并在出行前寻求建议。请注意，申根计算器在计算中不考虑额外的签证豁免协议。\n"

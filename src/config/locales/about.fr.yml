@@ -190,6 +190,52 @@ fr:
       disclaimer_content_2: En aucun cas, nous ne serons responsables de toute perte ou dommage, y compris, sans s'y limiter, la perte ou le dommage indirect ou consécutif, ou toute perte ou dommage résultant de la perte de données ou de bénéfices, découlant de ou en rapport avec l'utilisation de ce site Web.
       disclaimer_content_3: Via ce site Web, vous pouvez créer des liens vers d'autres sites Web qui ne sont pas sous le contrôle de la calculatrice Schengen. Nous n'avons aucun contrôle sur la nature, le contenu et la disponibilité de ces sites. L'inclusion de tout lien n'implique pas nécessairement une recommandation ou une approbation des opinions qui y sont exprimées.
       disclaimer_title: Clause de non-responsabilité du site Web / Calculatrice Schengen
+    home:
+      example:
+        days_template: "%{count} jours"
+        departure_label: Modifier la sortie prévue
+        disclaimer: Exemple uniquement. Estimation du nombre de jours, pas une autorisation d’entrée.
+        exit_apr_29: 29 avril
+        exit_apr_30: 30 avril
+        exit_may_1: 1er mai
+        first_stay_label: Premier séjour
+        first_stay_range: 1 janv.–1 mars
+        metric_template: "%{used} sur 90 jours"
+        outside_label: Hors Schengen
+        outside_range: 2–31 mars
+        planned_label: Séjour prévu
+        planned_range_apr_29: 1–29 avr.
+        planned_range_apr_30: 1–30 avr.
+        planned_range_may_1: 1 avr.–1 mai
+        result_template: Utilisés le %{date} · %{status}
+        status_left: 1 jour restant
+        status_over: 1 jour au-dessus de la limite
+        status_zero: Aucun jour restant
+        tag: Exemple interactif · 2027
+        title: Deux séjours, une limite glissante
+      eyebrow: Planificateur Schengen 90/180
+      faq_subtitle: Réponses rapides aux questions les plus fréquentes sur la date de retour et le décompte.
+      fine_print: Gratuit pour commencer. Aucun compte requis.
+      guide_bar_text: Besoin du guide complet, des pays exemptés de visa ou des infos ETIAS ?
+      headline_accent: vous reste-t-il ?
+      headline_prefix: Combien de jours Schengen
+      lead: Ajoutez vos séjours passés et futurs. Voyez combien de jours il vous reste et quand un projet dépasserait la limite glissante.
+      open_calendar: Ouvrir le calendrier
+      primary_cta: Ajouter votre premier voyage
+      read_full_guide: Lire le guide complet 90/180
+      rules:
+        card_1_body: Pour chaque jour dans l’espace Schengen, comptez ce jour et les 179 précédents. Le total ne doit pas dépasser 90 jours.
+        card_1_title: Fenêtre glissante de 180 jours
+        card_2_badge: Inclusif
+        card_2_body: Un voyage du vendredi au dimanche compte 3 jours complets, quelle que soit l’heure d’arrivée ou de départ.
+        card_2_title: Les jours d’entrée et de sortie comptent
+        card_3_badge: Sans remise à zéro
+        card_3_body: Quitter la zone ne réinitialise pas le compteur. Chaque jour passé disparaît du décompte au bout de 180 jours.
+        card_3_title: Les anciens jours sortent après 180 jours
+        heading: Comment fonctionne la règle des 90/180 jours
+        subtitle: La période glisse chaque jour. Quitter l’espace Schengen ne la remet pas à zéro.
+      secondary_cta: Essayer un exemple
+      see_all_faqs: Voir les 10 FAQ et le guide complet
     link: À propos
     nationality:
       additional_visa_waiver_description: "%{country} a des accords d'exonération de visa supplémentaires avec certains pays Schengen. Ces accords peuvent vous permettre de rester dans l'espace Schengen pendant plus de 90 jours. Vous devez faire preuve de prudence si vous envisagez de le faire et demander conseil avant de voyager. Veuillez noter que la calculatrice Schengen ne prend pas en compte les accords d'exonération de visa supplémentaires dans ses calculs.\n"

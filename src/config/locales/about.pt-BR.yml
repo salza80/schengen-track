@@ -192,6 +192,52 @@ pt-BR:
       disclaimer_content_2: Em nenhuma hipótese seremos responsáveis por qualquer perda ou dano, incluindo, sem limitação, perdas ou danos indiretos ou consequenciais, ou qualquer perda ou dano decorrente da perda de dados ou lucros, resultante de ou relacionado ao uso deste site.
       disclaimer_content_3: Por meio deste site, você pode acessar links para outros sites que não estão sob o controle da Calculadora Schengen. Não temos controle sobre a natureza, o conteúdo e a disponibilidade desses sites. A inclusão de links não implica necessariamente recomendação nem endosso das opiniões expressas neles.
       disclaimer_title: Aviso legal do site / Calculadora Schengen
+    home:
+      example:
+        days_template: "%{count} dias"
+        departure_label: Alterar a saída planejada
+        disclaimer: Apenas um exemplo. Estimativa de dias, não permissão de entrada.
+        exit_apr_29: 29 de abril
+        exit_apr_30: 30 de abril
+        exit_may_1: 1º de maio
+        first_stay_label: Primeira estadia
+        first_stay_range: 1 jan–1 mar
+        metric_template: "%{used} de 90 dias"
+        outside_label: Fora de Schengen
+        outside_range: 2–31 mar
+        planned_label: Estadia planejada
+        planned_range_apr_29: 1–29 abr
+        planned_range_apr_30: 1–30 abr
+        planned_range_may_1: 1 abr–1 mai
+        result_template: Usados em %{date} · %{status}
+        status_left: 1 dia restante
+        status_over: 1 dia acima do limite
+        status_zero: Nenhum dia restante
+        tag: Exemplo interativo · 2027
+        title: Duas viagens, um limite móvel
+      eyebrow: Planejador Schengen 90/180
+      faq_subtitle: Respostas rápidas às dúvidas mais comuns sobre retorno e contagem de dias.
+      fine_print: Gratuito para começar. Não precisa de conta.
+      guide_bar_text: Precisa do guia completo, países isentos de visto ou novidades do ETIAS?
+      headline_accent: ainda lhe restam?
+      headline_prefix: Quantos dias Schengen
+      lead: Adicione estadias passadas e viagens futuras. Veja quantos dias restam e quando um plano ultrapassaria o limite móvel.
+      open_calendar: Abrir o calendário
+      primary_cta: Adicionar sua primeira viagem
+      read_full_guide: Ler o guia completo 90/180
+      rules:
+        card_1_body: Para cada dia em Schengen, conte esse dia e os 179 anteriores. O total não pode passar de 90 dias.
+        card_1_title: Janela móvel de 180 dias
+        card_2_badge: Inclusivo
+        card_2_body: Uma viagem de sexta a domingo consome 3 dias inteiros, independentemente do horário.
+        card_2_title: Dias de entrada e saída contam
+        card_3_badge: Sem reinício
+        card_3_body: Sair não zera a contagem. Cada dia anterior só sai do cálculo depois de mais de 180 dias.
+        card_3_title: Dias antigos saem após 180 dias
+        heading: Como funciona a regra de 90/180 dias
+        subtitle: A janela avança todos os dias. Sair do Espaço Schengen não a reinicia.
+      secondary_cta: Testar um exemplo
+      see_all_faqs: Ver todas as 10 perguntas e o guia completo
     link: Sobre
     nationality:
       additional_visa_waiver_description: "%{country} tem acordos adicionais de isenção de visto com alguns países Schengen. Esses acordos podem permitir que você permaneça na Área Schengen por mais de 90 dias. Tenha cautela se pretende fazer isso e busque orientação antes de viajar. Observe que a Calculadora Schengen não leva acordos adicionais de isenção de visto em conta em seus cálculos.\n"

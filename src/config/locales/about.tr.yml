@@ -190,6 +190,52 @@ tr:
       disclaimer_content_2: Herhangi bir kayıp veya zarardan sorumlu olmayacağız, dolaylı veya ardışık kayıp veya zarar, veya veri kaybı veya kar kaybı dahil, bu web sitesinin kullanımından kaynaklanan veya bu web sitesinin kullanımıyla bağlantılı herhangi bir kayıp veya zarar.
       disclaimer_content_3: Bu web sitesi aracılığıyla, Schengen Hesap Makinesi'nin kontrolü altında olmayan diğer web sitelerine bağlantı kurabilirsiniz. Bu sitelerin doğası, içeriği ve mevcudiyeti üzerinde hiçbir kontrolümüz yoktur. Herhangi bir bağlantının eklenmesi
       disclaimer_title: Web Sitesi / Schengen Hesap Makinesi Feragatnamesi
+    home:
+      example:
+        days_template: "%{count} gün"
+        departure_label: Planlanan çıkışı değiştirin
+        disclaimer: Yalnızca örnektir. Gün sayımı tahminidir, giriş izni değildir.
+        exit_apr_29: 29 Nisan
+        exit_apr_30: 30 Nisan
+        exit_may_1: 1 Mayıs
+        first_stay_label: İlk konaklama
+        first_stay_range: 1 Oca–1 Mar
+        metric_template: 90 günden %{used} gün
+        outside_label: Schengen dışı
+        outside_range: 2–31 Mar
+        planned_label: Planlanan konaklama
+        planned_range_apr_29: 1–29 Nis
+        planned_range_apr_30: 1–30 Nis
+        planned_range_may_1: 1 Nis–1 May
+        result_template: "%{date} itibarıyla · %{status}"
+        status_left: 1 gün kaldı
+        status_over: Sınırın 1 gün üzerinde
+        status_zero: Gün kalmadı
+        tag: Etkileşimli örnek · 2027
+        title: İki seyahat, tek hareketli sınır
+      eyebrow: Schengen 90/180 planlayıcı
+      faq_subtitle: Schengen dönüş tarihi ve gün limiti hakkında en sık sorulan sorulara hızlı yanıtlar.
+      fine_print: Başlamak ücretsiz. Hesap gerekmez.
+      guide_bar_text: Tam rehbere, vizesiz ülkelere veya ETIAS güncellemelerine mi ihtiyacınız var?
+      headline_accent: kaldı?
+      headline_prefix: Kaç Schengen gününüz
+      lead: Geçmiş konaklamalarınızı ve gelecek seyahatlerinizi ekleyin. Kaç gününüz kaldığını ve planınızın sınırı ne zaman aşacağını görün.
+      open_calendar: Takvimi aç
+      primary_cta: İlk seyahatinizi ekleyin
+      read_full_guide: Tam 90/180 rehberini okuyun
+      rules:
+        card_1_body: Schengen’deki her gün için o günü ve önceki 179 günü sayın. Toplam 90 günü aşmamalıdır.
+        card_1_title: Hareketli 180 günlük pencere
+        card_2_badge: Dahil
+        card_2_body: Cuma’dan Pazar’a bir seyahat, saat kaçta gidip döndüğünüzden bağımsız olarak 3 tam gün sayılır.
+        card_2_title: Giriş ve çıkış günleri sayılır
+        card_3_badge: Sıfırlanmaz
+        card_3_body: Bölgeden ayrılmak hakkınızı sıfırlamaz. Geçmiş günler yalnızca 180 gün geride kaldığında hesaptan çıkar.
+        card_3_title: Eski günler 180 gün sonra düşer
+        heading: 90/180 gün kuralı nasıl çalışır?
+        subtitle: Pencere her gün sizinle birlikte ilerler. Schengen’den çıkmak sayacı sıfırlamaz.
+      secondary_cta: Örneği deneyin
+      see_all_faqs: Tüm 10 SSS ve tam rehberi görün
     link: Hakkında
     nationality:
       additional_visa_waiver_description: "%{country}, bazı Schengen ülkeleri ile ek vize muafiyet anlaşmalarına sahiptir. Bu anlaşmalar, Schengen alanında 90 günden daha uzun kalmanıza izin verebilir. Bunu yapmayı planlıyorsanız dikkatli olmalı ve seyahat etmeden önce danışmanlık almalısınız. Lütfen Schengen Hesap Makinesinin hesaplamalarında ek vize muafiyet anlaşmalarını dikkate almadığını unutmayın.\n"

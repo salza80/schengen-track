@@ -17,7 +17,7 @@
         %a.nav-link{href: calculator_days_path(locale: I18n.locale)}
           %i.fa.fa-calendar.me-2{"aria-hidden": "true"}
           = t('common.calendar')
-      %li.nav-item{class: (active_if(controller: 'about'))}
+      %li.nav-item{class: ('active' if controller_name == 'about' && action_name == 'about')}
         %a.nav-link{href: about_path(locale: I18n.locale)}
           %i.fa.fa-info-circle.me-2{"aria-hidden": "true"}
           = t('common.about')

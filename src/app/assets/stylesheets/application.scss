@@ -469,10 +469,17 @@ $header-full-breakpoint: 1280px;
       align-items: center;
       justify-self: start;
       min-width: 0;
+      padding-inline: 0.25rem !important;
 
-      img { flex-shrink: 0; }
+      img {
+        flex-shrink: 0;
+        width: 38px;
+        height: 38px;
+      }
+
       .site-title {
-        font-size: 1.05rem;
+        font-size: 0.95rem;
+        margin-left: 0.45rem;
         white-space: normal;
       }
     }

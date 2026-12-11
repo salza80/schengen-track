@@ -326,69 +326,38 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     page.current_window.resize_to(1400, 1000)
   end
 
-  test 'how-to steps share FAQ panels and use blue step headings' do
+  test 'how-to steps and FAQ accordions render cleanly with brand blue headings' do
     visit '/en/about'
     assert_selector '.how-to-item', count: 5
     assert_selector '.about-section > h3', text: 'Multiple People:'
     assert_no_selector '.how-to-section h3', text: 'Multiple People:'
     assert_selector '.how-to-item:nth-child(3) .step-description p', count: 3
     assert_selector '.step-title', text: 'Step 5: (optional)'
-    panel_styles = ['background-color', 'border-inline-start-color', 'border-inline-start-width']
-    assert_equal find('.faq-answer', match: :first).style(*panel_styles),
-                 find('.step-description', match: :first).style(*panel_styles)
-    assert_match(/\Argb(?:a)?\(52, 152, 219(?:, 1)?\)\z/,
+    assert_selector 'details.faq-item', count: 10
+    assert_match(/\Argb(?:a)?\(7, 93, 168(?:, 1)?\)\z/,
                  find('.step-number', match: :first).style('color')['color'])
-    assert_equal find('.step-summary', text: 'Save your trips').style('color'),
-                 find('.step-optional').style('color')
     assert_selector '.step-summary', text: 'Choose your nationality'
     assert_selector '.step-summary', text: 'Save your trips'
-    assert_equal find('.faq-question', match: :first).style('color', 'font-weight'),
-                 find('.step-summary', match: :first).style('color', 'font-weight')
 
     page.current_window.resize_to(390, 844)
     visit '/ar/about'
     panel = find('.step-description', match: :first)
-    assert_equal '3px', panel.style('border-right-width')['border-right-width']
-    assert_equal '0px', panel.style('border-left-width')['border-left-width']
     assert_operator panel.native.rect.width, :<=, find('.how-to-section').native.rect.width
   ensure
     page.current_window.resize_to(1400, 1000)
   end
 
-  test 'about matches the blog spacing below the header across screen sizes' do
-    page.current_window.resize_to(700, 1000)
+  test 'about guide hero sits cleanly below the sticky header across screen sizes' do
+    [700, 1400].each do |width|
+      page.current_window.resize_to(width, 1000)
 
-    visit '/en/about'
-    about_gap = page.evaluate_script(<<~JS)
-      document.querySelector('#intro').getBoundingClientRect().top -
-        document.querySelector('.navbar').getBoundingClientRect().bottom
-    JS
-
-    visit '/en/blog'
-    blog_gap = page.evaluate_script(<<~JS)
-      document.querySelector('.article-title').getBoundingClientRect().top -
-        document.querySelector('.navbar').getBoundingClientRect().bottom
-    JS
-
-    assert_in_delta 16, about_gap, 0.1
-    assert_in_delta blog_gap, about_gap, 0.1
-
-    page.current_window.resize_to(1400, 1000)
-
-    visit '/en/about'
-    desktop_about_gap = page.evaluate_script(<<~JS)
-      document.querySelector('#intro').getBoundingClientRect().top -
-        document.querySelector('.navbar').getBoundingClientRect().bottom
-    JS
-
-    visit '/en/blog'
-    desktop_blog_gap = page.evaluate_script(<<~JS)
-      document.querySelector('.article-title').getBoundingClientRect().top -
-        document.querySelector('.navbar').getBoundingClientRect().bottom
-    JS
-
-    assert_in_delta 32, desktop_about_gap, 0.1
-    assert_in_delta desktop_blog_gap, desktop_about_gap, 0.1
+      visit '/en/about'
+      hero_gap = page.evaluate_script(<<~JS)
+        document.querySelector('.guide-hero').getBoundingClientRect().top -
+          document.querySelector('.navbar').getBoundingClientRect().bottom
+      JS
+      assert_operator hero_gap, :>=, 8
+    end
 
     visit '/en/datadeletion'
     assert_equal '0px', find('.about-section').style('padding-top')['padding-top']

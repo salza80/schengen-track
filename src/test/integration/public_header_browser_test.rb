@@ -15,7 +15,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
       assert faq_question_clears_header?
       if width == 1400
         visit '/en/about'
-        click_link 'Can I reset my 90 days by leaving the Schengen Area?'
+        click_link 'When can I return to Schengen after leaving?'
         assert faq_question_clears_header?
       end
     ensure
@@ -95,17 +95,17 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     page.driver.browser.execute_cdp('Page.removeScriptToEvaluateOnNewDocument', identifier: header_script) if header_script
   end
 
-  test 'information alerts use the themed cool purple treatment' do
+  test 'information alerts use the themed info surface treatment' do
     user_login
     users(:Sally).people.where.not(id: people(:sally_person).id).destroy_all
     visit people_path(locale: :en)
 
     notice = find('.people-info-notice')
     icon = notice.find('.fa-info-circle')
-    assert_equal 'rgba(232, 234, 246, 1)', notice.style('background-color')['background-color']
+    assert_equal 'rgba(237, 246, 253, 1)', notice.style('background-color')['background-color']
     assert_equal 'none', notice.style('background-image')['background-image']
-    assert_equal 'rgba(197, 202, 233, 1)', notice.style('border-top-color')['border-top-color']
-    assert_equal 'rgba(156, 39, 176, 1)', icon.style('color')['color']
+    assert_equal 'rgba(197, 218, 236, 1)', notice.style('border-top-color')['border-top-color']
+    assert_equal 'rgba(91, 75, 138, 1)', icon.style('color')['color']
   end
 
   test 'calendar uses one consistent summary until the desktop sidebar appears' do
@@ -195,13 +195,13 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
       visit "/#{locale}/about"
 
       assert_selector '.site-title', exact_text: I18n.t('common.schengen_calculator', locale: locale)
-      assert_equal '16.25px', find('.site-title').style('font-size')['font-size']
-      assert_equal '500', find('.site-title').style('font-weight')['font-weight']
+      assert_equal '18.75px', find('.site-title').style('font-size')['font-size']
+      assert_equal '700', find('.site-title').style('font-weight')['font-weight']
       assert_selector '#navbarContent', visible: true
       assert_no_selector '.navbar-toggler', visible: true
       assert_selector '#navbarContent .nav-tabs .nav-link', count: 4, visible: true
       first_tab = find('#navbarContent .nav-tabs .nav-link', match: :first)
-      assert_equal '13px', first_tab.style('font-size')['font-size']
+      assert_equal '15px', first_tab.style('font-size')['font-size']
       assert_operator page.evaluate_script('document.documentElement.scrollWidth'),
                       :<=, page.evaluate_script('window.innerWidth'),
                       "Expected the #{locale} header to fit at the expanded breakpoint"
@@ -895,7 +895,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
 
     checkbox = find('#user_remember_me')
     assert_equal '1px', checkbox.style('border-width')['border-width']
-    assert_equal 'rgb(102, 102, 102)', checkbox.style('border-color')['border-color']
+    assert_equal 'rgb(138, 169, 194)', checkbox.style('border-color')['border-color']
     checkbox.check
     assert checkbox.checked?
   ensure

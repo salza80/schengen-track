@@ -17,21 +17,34 @@ $gray-800: #222 !default;
 $gray-900: #212121 !default;
 $black:    #000 !default;
 
-// Shared color for non-interactive page and section headings.
-$heading-color: $gray-700 !default;
-$content-text-color: #555 !default;
+// Brand palette — blue-and-green globe system retaining the original #2196f3 logo.
+$brand-ink:       #172e49 !default;
+$brand-muted:     #415b70 !default;
+$brand-navy:      #102f57 !default;
+$brand-blue:      #075da8 !default;
+$brand-logo-blue: #2196f3 !default;
+$brand-paper:     #f6fbff !default;
+$brand-line:      #d5e5f1 !default;
+$brand-green:     #316341 !default;
+$brand-mint:      #eaf6dc !default;
+$brand-lime:      #def8b9 !default;
+$brand-leaf:      #a9d77b !default;
 
-$blue:    #2196f3 !default;
-$blue-dark: #0056b3 !default;
+// Shared color for non-interactive page and section headings.
+$heading-color: $brand-ink !default;
+$content-text-color: $brand-muted !default;
+
+$blue:    $brand-blue !default;
+$blue-dark: #064b87 !default;
 $indigo:  #6610f2 !default;
 $purple:  #6f42c1 !default;
 $pink:    #e83e8c !default;
-$red:     #dc3545 !default;  // Standard Bootstrap red for danger states (matches overstay)
+$red:     #b83a24 !default;  // Accessible deep vermilion for danger states
 $orange:  #fd7e14 !default;
 $yellow:  #ffc107 !default;  // Warmer yellow - darker shade of calendar warning #fff3cd
-$green:   #7bc043 !default;  // Lime green family - darker version of header green #d8ffa2
+$green:   $brand-green !default;
 $teal:    #20c997 !default;
-$cyan:    #9c27b0 !default;
+$cyan:    #5b4b8a !default;
 
 $primary:       $blue !default;
 $secondary:     $white !default;
@@ -39,60 +52,63 @@ $success:       $green !default;
 $info:          $cyan !default;
 $warning:       $yellow !default;
 $danger:        $red !default;
-$light:         $gray-100 !default;
-$dark:          $gray-800 !default;
+$light:         $brand-paper !default;
+$dark:          $brand-navy !default;
 
-// Information alerts use a cool lavender surface while retaining the stronger
-// purple information color for icons and other accents.
-$alert-info-bg:     #e8eaf6 !default;
-$alert-info-border: #c5cae9 !default;
+// Information alerts use a soft sky-blue surface with a clear accent border.
+$alert-info-bg:     #edf6fd !default;
+$alert-info-border: #c5daec !default;
 
 
 $min-contrast-ratio: 4.5 !default;
 
-$enable-gradients: true !default;
+$enable-gradients: false !default;
 
 // Body
 
-$body-color:    $gray-700 !default;
+$body-bg:       $brand-paper !default;
+$body-color:    $brand-ink !default;
 
 // Fonts
 
 // stylelint-disable-next-line value-keyword-case
-$font-family-sans-serif:    Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif !default;
-$font-size-base:            .8125rem !default;
+$font-family-sans-serif:    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !default;
+$font-size-base:            0.9375rem !default;
 $font-weight-base:          400 !default;
 
 // Buttons
 
-$input-btn-padding-y:       .8rem !default;
+$input-btn-padding-y:       0.55rem !default;
 $input-btn-padding-x:       1rem !default;
+$btn-border-radius:         0.55rem !default;
+$btn-border-radius-sm:      0.45rem !default;
+$btn-border-radius-lg:      0.6rem !default;
 
 // Forms
 
-$input-padding-y:                1rem !default;
-$input-padding-x:                1rem !default;
-$input-padding-y-sm:             0 !default;
-$input-padding-x-sm:             0 !default;
-$input-padding-y-lg:             ($font-size-base * 1.25) !default;
-$input-padding-x-lg:             0 !default;
-$input-bg:                       $gray-100 !default;
-$input-disabled-bg:              transparent !default;
-$input-color:                    $gray-600 !default;
-$input-border-color:             transparent !default;
-$input-border-width:             0 !default;
-$input-border-radius:            0 !default;
-$input-border-radius-lg:         0 !default;
-$input-border-radius-sm:         0 !default;
-$input-placeholder-color:        rgba(0, 0, 0, .4) !default;
-$input-group-addon-bg:           transparent !default;
+$input-padding-y:                0.55rem !default;
+$input-padding-x:                0.75rem !default;
+$input-padding-y-sm:             0.35rem !default;
+$input-padding-x-sm:             0.6rem !default;
+$input-padding-y-lg:             0.7rem !default;
+$input-padding-x-lg:             0.9rem !default;
+$input-bg:                       $white !default;
+$input-disabled-bg:              #eef4f9 !default;
+$input-color:                    $brand-ink !default;
+$input-border-color:             #9bb9d0 !default;
+$input-border-width:             1px !default;
+$input-border-radius:            0.5rem !default;
+$input-border-radius-lg:         0.55rem !default;
+$input-border-radius-sm:         0.4rem !default;
+$input-placeholder-color:        rgba($brand-muted, 0.7) !default;
+$input-group-addon-bg:           #edf6fd !default;
 $form-check-input-bg: $white !default;
-$form-check-input-border: 1px solid $gray-600 !default;
-$form-check-input-border-radius: 2px !default;
+$form-check-input-border: 1px solid #8aa9c2 !default;
+$form-check-input-border-radius: 0.25rem !default;
 $form-select-indicator-padding: 2.25rem !default;
-$form-select-border-radius: 0 !default;
+$form-select-border-radius: 0.5rem !default;
 $form-select-box-shadow: none !default;
-$form-select-bg: $input-bg !default;
+$form-select-bg: $white !default;
 
 // Navs
 
@@ -102,60 +118,63 @@ $nav-tabs-border-color:         transparent !default;
 // Navbar
 
 $navbar-padding-x:                  1rem !default;
-$navbar-padding-y:                  1rem !default;
-$navbar-dark-color:                 rgba($white, .75) !default;
+$navbar-padding-y:                  0.75rem !default;
+$navbar-dark-color:                 rgba($white, .8) !default;
 $navbar-dark-hover-color:           $white !default;
 
 // Cards
 
-$card-border-width:                 0 !default;
-$card-border-color:                 transparent !default;
+$card-bg:                            $white !default;
+$card-border-width:                  1px !default;
+$card-border-color:                  $brand-line !default;
+$card-border-radius:                 1rem !default;
 
 // Tooltips
 
-$tooltip-bg:                        $gray-700 !default;
+$tooltip-bg:                        $brand-navy !default;
 
 // Modals
 
-$modal-content-border-color:        transparent !default;
+$modal-content-border-color:        $brand-line !default;
+$modal-content-border-radius:       1rem !default;
 
 // Progress bars
 
-$progress-height:               .375rem !default;
-$progress-border-radius:        0 !default;
+$progress-height:               0.45rem !default;
+$progress-border-radius:        999px !default;
 
 // Box shadows
 
 $enable-shadows: true !default;
-$btn-box-shadow:         0 1px 4px rgba($black, .4) !default;
-$btn-active-box-shadow:  2px 2px 4px rgba($black, .4) !default;
-$btn-focus-box-shadow:   0 0 0 2px color.mix(rgba($white, .5), rgba($black, .5), 80%) !default;
-$input-box-shadow:       inset 0 -1px 0 color.mix($white, $black, 86.7%) !default;
-$input-focus-box-shadow: inset 0 -2px 0 $primary !default;
+$btn-box-shadow:         0 1px 2px rgba($brand-navy, .1) !default;
+$btn-active-box-shadow:  inset 0 1px 2px rgba($brand-navy, .15) !default;
+$btn-focus-box-shadow:   0 0 0 3px rgba($brand-blue, .22) !default;
+$input-box-shadow:       none !default;
+$input-focus-box-shadow: 0 0 0 3px rgba($brand-blue, .18) !default;
 
 // Custom theme colors and Bootstrap overrides.
-$headerGreen: #d8ffa2 !default;
+$headerGreen: $brand-lime !default;
 
 // Accessible navbar and link colors.
-$navbar-light-color: #495057 !default;
-$navbar-light-hover-color: #212529 !default;
-$navbar-light-active-color: #212529 !default;
+$navbar-light-color: $brand-ink !default;
+$navbar-light-hover-color: $brand-blue !default;
+$navbar-light-active-color: $brand-blue !default;
 $navbar-light-disabled-color: #6c757d !default;
-$navbar-light-brand-color: #212529 !default;
-$navbar-light-brand-hover-color: #212529 !default;
-$link-color: $blue-dark !default;
-$link-hover-color: #003d82 !default;
-$body-secondary-color: #495057 !default;
+$navbar-light-brand-color: $brand-ink !default;
+$navbar-light-brand-hover-color: $brand-ink !default;
+$link-color: $brand-blue !default;
+$link-hover-color: #05447a !default;
+$body-secondary-color: $brand-muted !default;
 
 // Semantic calendar status colors.
-$calendar-outside: #e9ecef !default;
+$calendar-outside: #eef4f9 !default;
 $calendar-safe: #e8f5d9 !default;
 $calendar-warning: #fff3cd !default;
-$calendar-overstay: #f8d7da !default;
-$calendar-outside-text: #495057 !default;
+$calendar-overstay: #fde8e2 !default;
+$calendar-outside-text: $brand-muted !default;
 $calendar-safe-text: #3d5a1f !default;
-$calendar-warning-text: #856404 !default;
-$calendar-overstay-text: #721c24 !default;
+$calendar-warning-text: #7a4b00 !default;
+$calendar-overstay-text: #7a2815 !default;
 
 $theme-colors: (
   "primary": $primary,

@@ -85,7 +85,9 @@ es:
           question: "¿Cómo se calcula el período de 180 días?"
         q3:
           answer: Cada día de estancia en Schengen sale del cómputo móvil al cabo de 180 días. Introduzca las fechas de sus viajes para saber cuántos días tiene disponibles para su estancia prevista.
+          calculator_link: Compruebe sus fechas con la Calculadora Schengen
           question: "¿Puedo reiniciar mis 90 días saliendo del Área Schengen?"
+          source_link: Calculadora y guía de estancia de corta duración de la Comisión Europea
         q4:
           answer: No, los ciudadanos del Reino Unido no necesitan visa para estadías cortas (hasta 90 días en cualquier período de 180 días) en el Área Schengen. Cuando el requisito entre en vigor, los ciudadanos del Reino Unido necesitarán una autorización ETIAS para los viajes sujetos a ese requisito. Consulte el sitio oficial del ETIAS para conocer las reglas de implementación.
           question: "¿Los ciudadanos del Reino Unido necesitan visa para visitar el Área Schengen después del Brexit?"

@@ -85,7 +85,9 @@ tr:
           question: 180 günlük dönem nasıl hesaplanır?
         q3:
           answer: Schengen bölgesinde geçirdiğiniz her gün 180 gün sonra hesaptan çıkar. Planladığınız konaklama için kaç gününüz olduğunu görmek üzere seyahat tarihlerinizi girin.
+          calculator_link: Schengen Hesaplayıcı ile tarihlerinizi kontrol edin
           question: Schengen Bölgesi'nden çıkarak 90 günümü sıfırlayabilir miyim?
+          source_link: Avrupa Komisyonu kısa süreli kalış hesaplayıcısı ve rehberi
         q4:
           answer: Hayır, İngiltere vatandaşları Schengen Bölgesi'nde kısa süreli kalışlar (herhangi bir 180 günlük dönemde 90 güne kadar) için vizeye ihtiyaç duymaz. ETIAS zorunluluğu yürürlüğe girdiğinde Birleşik Krallık vatandaşlarının kapsama giren seyahatler için ETIAS izni alması gerekecek. Geçiş kuralları için resmî ETIAS sitesine bakın.
           question: Brexit sonrası İngiltere vatandaşlarının Schengen Bölgesi'ni ziyaret etmek için vizey ihtiyacı var mı?

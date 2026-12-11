@@ -97,8 +97,8 @@ module ApplicationHelper
       end.join.html_safe
     end
     
-    # Hidden links for search engine crawlers (visually hidden but accessible to screen readers)
-    seo_links = content_tag(:div, class: 'language-links-seo', style: 'position:absolute;left:-9999px;') do
+    # Hidden links for search engine crawlers (visually hidden without overflowing RTL layouts)
+    seo_links = content_tag(:div, class: 'language-links-seo visually-hidden') do
       locales.map do |locale|
         next if locale == current_locale
         link_url = locale_paths.fetch(locale)

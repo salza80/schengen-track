@@ -1,24 +1,28 @@
-%footer.footer.bg-light
-  .container-fluid
-    .row.align-items-center.py-2.justify-content-between
+%footer.footer.site-footer
+  .container-fluid.site-footer-inner
+    .row.align-items-center.py-3.gy-2.justify-content-between
       - if rtl_locale?
         .col-auto.text-center.text-lg-end
           .language-selector-wrapper
-            %i.fa.fa-globe.me-2.text-primary.d-none.d-md-inline
+            %i.fa.fa-globe.me-2.text-primary.d-none.d-md-inline{"aria-hidden" => "true"}
             = language_selector
         .col.text-center.mb-2.mb-lg-0.d-none.d-md-block
           %nav.footer-links{"aria-label": "Legal"}
             = link_to disclaimer_path(locale: I18n.locale), class: "footer-link text-nowrap" do
-              %i.fa.fa-file-text.me-1
+              %i.fa.fa-file-text.me-1{"aria-hidden" => "true"}
               = t('common.disclaimer')
             %span.mx-2.text-muted ·
             = link_to privacy_path(locale: I18n.locale), class: "footer-link text-nowrap" do
-              %i.fa.fa-shield-alt.me-1
+              %i.fa.fa-shield-alt.me-1{"aria-hidden" => "true"}
               = t('common.privacy_policy')
             %span.mx-2.text-muted ·
             = link_to datadeletion_path(locale: I18n.locale), class: "footer-link text-nowrap" do
-              %i.fa.fa-trash.me-1
+              %i.fa.fa-trash.me-1{"aria-hidden" => "true"}
               = t('common.data_deletion')
+            %span.mx-2.text-muted ·
+            = link_to "https://www.buymeacoffee.com/smclean17d", target: "_blank", rel: "noopener noreferrer", class: "footer-link footer-coffee-link text-nowrap" do
+              %i.fa.fa-coffee.me-1{"aria-hidden" => "true"}
+              Buy me a coffee
         .col-auto.text-center.text-lg-start
           %span.text-muted.text-nowrap.footer-copyright
             %i.fa.fa-copyright.me-1{"aria-hidden" => "true"}
@@ -33,19 +37,23 @@
         .col.text-center.mb-2.mb-lg-0.d-none.d-md-block
           %nav.footer-links{"aria-label": "Legal"}
             = link_to disclaimer_path(locale: I18n.locale), class: "footer-link text-nowrap" do
-              %i.fa.fa-file-text.me-1
+              %i.fa.fa-file-text.me-1{"aria-hidden" => "true"}
               = t('common.disclaimer')
             %span.mx-2.text-muted ·
             = link_to privacy_path(locale: I18n.locale), class: "footer-link text-nowrap" do
-              %i.fa.fa-shield-alt.me-1
+              %i.fa.fa-shield-alt.me-1{"aria-hidden" => "true"}
               = t('common.privacy_policy')
             %span.mx-2.text-muted ·
             = link_to datadeletion_path(locale: I18n.locale), class: "footer-link text-nowrap" do
-              %i.fa.fa-trash.me-1
+              %i.fa.fa-trash.me-1{"aria-hidden" => "true"}
               = t('common.data_deletion')
+            %span.mx-2.text-muted ·
+            = link_to "https://www.buymeacoffee.com/smclean17d", target: "_blank", rel: "noopener noreferrer", class: "footer-link footer-coffee-link text-nowrap" do
+              %i.fa.fa-coffee.me-1{"aria-hidden" => "true"}
+              Buy me a coffee
         .col-auto.text-center.text-lg-end
           .language-selector-wrapper
-            %i.fa.fa-globe.me-2.text-primary.d-none.d-md-inline
+            %i.fa.fa-globe.me-2.text-primary.d-none.d-md-inline{"aria-hidden" => "true"}
             = language_selector
 %script{:type => "application/ld+json"}
   = organization_schema_json_ld

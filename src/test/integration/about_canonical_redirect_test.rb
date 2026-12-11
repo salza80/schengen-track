@@ -50,6 +50,31 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
     assert_includes about_page.fetch('citation'), source
   end
 
+  test 'English return-date FAQ gives a worked itinerary and links to the calculator and official guide' do
+    get '/en/about'
+    assert_response :success
+
+    question = 'When can I return to Schengen after leaving?'
+    answer = I18n.t('about.about.faq.q3.answer', locale: :en)
+    assert_select '#faq-q3 h3', text: question
+    assert_select '#faq-q3 .faq-answer p', text: answer
+    assert_includes answer, '1 to 30 April uses the remaining 30 days'
+    assert_includes answer, 'Staying through 1 May would bring the total to 91'
+    assert_select '#faq-q3 a[href=?]', visits_path(locale: :en), text: 'Check your dates with the Schengen Calculator'
+    assert_select '#faq-q3 a[href=?]', ApplicationController::SHORT_STAY_CALCULATOR_SOURCE_URL
+
+    faq = json_ld_objects.find { |item| item['@type'] == 'FAQPage' }
+    entry = faq.fetch('mainEntity').find { |item| item['name'] == question }
+    assert_equal answer, entry.dig('acceptedAnswer', 'text')
+  end
+
+  test 'other locales keep their existing return-date FAQ' do
+    get '/de/about'
+    assert_response :success
+    assert_select '#faq-q3 h3', text: I18n.t('about.about.faq.q3.question', locale: :de)
+    assert_select '#faq-q3 a', count: 0
+  end
+
   test 'registration instructions distinguish new registration from existing account login' do
     get '/en/about'
 

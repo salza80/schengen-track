@@ -1,6 +1,6 @@
 class AboutController < ApplicationController
   include PublicPage
-  REVIEW_DATES = Hash.new(Date.new(2026, 12, 4)).merge(tr: Date.new(2026, 12, 5)).freeze
+  REVIEW_DATES = Hash.new(Date.new(2026, 12, 4)).merge(en: Date.new(2026, 12, 11), tr: Date.new(2026, 12, 5)).freeze
 
   # GET /about/
   # GET /about/:nationality

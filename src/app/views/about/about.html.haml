@@ -182,6 +182,9 @@
             = t('about.about.faq.q3.question')
           .faq-answer
             %p= t('about.about.faq.q3.answer')
+            - if I18n.locale == :en
+              %p= link_to t('about.about.faq.q3.calculator_link'), visits_path(locale: I18n.locale)
+              %p= link_to t('about.about.faq.q3.source_link'), ApplicationController::SHORT_STAY_CALCULATOR_SOURCE_URL
         
         .faq-item#faq-q4
           %h3.faq-question

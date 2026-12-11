@@ -21,6 +21,8 @@ a.nationality_anchor {
 }
 
 // Deep-navy globe banner for /about reference guide
+// Scope inside .about-section so white/light hero typography always overrides base heading/paragraph colors.
+.about-section .guide-hero,
 .guide-hero {
   position: relative;
   overflow: hidden;

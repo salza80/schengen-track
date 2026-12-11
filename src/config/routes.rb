@@ -17,7 +17,7 @@ Rails.application.routes.draw do
     get 'session_header', to: 'session_headers#show'
     get 'csrf_token', to: 'csrf_tokens#show'
     patch 'calculator_preferences', to: 'calculator_preferences#update'
-    root 'about#about'
+    root 'about#home'
 
     get 'visits', to: 'public/visits#index', as: :public_visits
     get 'my/visits', to: 'visits#index', as: :private_visits

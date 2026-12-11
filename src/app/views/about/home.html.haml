@@ -1,0 +1,149 @@
+-# Breadcrumb navigation and schema (hidden but accessible)
+.visually-hidden
+  - breadcrumbs = [{ name: t('common.home'), url: root_url(locale: I18n.locale) }]
+  = render_breadcrumbs(breadcrumbs)
+
+%section.landing-hero#intro
+  .landing-wrap
+    .landing-hero-grid
+      .landing-hero-copy
+        .landing-eyebrow= t('about.home.eyebrow')
+        %h1.landing-hero-title
+          = t('about.home.headline_prefix')
+          %span= t('about.home.headline_accent')
+        %p.landing-hero-lead= t('about.home.lead')
+        .landing-actions
+          = link_to t('about.home.primary_cta'), calculator_visits_path(locale: I18n.locale, open: 'trip'), class: 'btn btn-primary landing-btn-primary'
+          %a.btn.landing-btn-secondary{href: '#example'}= t('about.home.secondary_cta')
+        %p.landing-fine= t('about.home.fine_print')
+
+      %article.landing-demo#example{aria: { labelledby: 'landing-example-title' }, data: { metric_template: t('about.home.example.metric_template'), result_template: t('about.home.example.result_template'), status_left: t('about.home.example.status_left'), status_zero: t('about.home.example.status_zero'), status_over: t('about.home.example.status_over'), days_template: t('about.home.example.days_template') }}
+        .landing-demo-head
+          %svg.landing-globe{viewBox: '0 0 310 294', 'aria-hidden': 'true', fill: 'none'}
+            %defs
+              %clipPath#landing-sphere
+                %circle{cx: '158', cy: '145', r: '115'}
+              %radialGradient#landing-ocean{cx: '30%', cy: '24%', r: '80%'}
+                %stop{'stop-color': '#b9e8ff'}
+                %stop{offset: '.46', 'stop-color': '#4ea7e3'}
+                %stop{offset: '1', 'stop-color': '#1472c4'}
+              %linearGradient#landing-land{x2: '1', y2: '1', gradientUnits: 'objectBoundingBox'}
+                %stop{'stop-color': '#eefbc0'}
+                %stop{offset: '1', 'stop-color': '#9ed269'}
+            %circle{cx: '158', cy: '145', r: '126', stroke: '#bfe7ff', 'stroke-opacity': '.22'}
+            %circle{cx: '158', cy: '145', r: '115', fill: 'url(#landing-ocean)', stroke: '#bdeaff', 'stroke-width': '1.5'}
+            %g{'clip-path': 'url(#landing-sphere)'}
+              %path{d: 'M56 99 68 90 81 99 85 116 78 132 66 137 54 128 49 115ZM87 75 105 63 129 63 139 71 131 80 114 84 104 94 92 90ZM104 111 108 101 118 105 119 117 114 126 107 124ZM130 78 143 54 158 43 171 47 164 55 155 60 150 73 145 87 134 99 130 91ZM123 120 131 109 146 106 153 94 165 83 180 81 187 68 203 54 219 52 235 62 250 73 267 90 277 105 285 132 273 154 250 161 230 148 219 148 208 158 192 155 187 145 176 142 175 153 166 151 161 141 153 139 146 146 151 151 150 160 143 154 136 148 128 145 121 150 109 145 108 132 117 129Z', fill: 'url(#landing-land)'}
+              %path{d: 'M110 174 129 165 141 168 155 174 176 173 191 181 197 198 205 210 198 220 186 226 179 245 163 261 153 246 145 235 140 219 125 213 114 202 108 189Z', fill: 'url(#landing-land)'}
+              %g{stroke: '#e6f8ff', 'stroke-opacity': '.51', 'stroke-width': '.85'}
+                %ellipse{cx: '158', cy: '145', rx: '60', ry: '115'}
+                %ellipse{cx: '158', cy: '145', rx: '24', ry: '115'}
+                %ellipse{cx: '158', cy: '145', rx: '115', ry: '40'}
+                %path{d: 'M43 145h230M58 90q100 51 201 0M58 201q100-51 201 0'}
+            %path{d: 'M56 152Q91 94 150 114T246 106', stroke: '#f8ffe3', 'stroke-width': '1.8', 'stroke-dasharray': '3 5'}
+            %circle{cx: '150', cy: '114', r: '8', fill: '#f3ffdc', 'fill-opacity': '.29'}
+            %circle{cx: '150', cy: '114', r: '4', fill: '#f5ffda', stroke: '#1c6593', 'stroke-width': '1.2'}
+            %circle{cx: '247', cy: '105', r: '3', fill: '#efffd6'}
+
+          %span.landing-demo-tag= t('about.home.example.tag')
+          %div{'aria-live': 'polite', 'aria-atomic': 'true'}
+            %p.landing-demo-metric#landing-example-metric= t('about.home.example.metric_template', used: 90)
+            %p.landing-demo-result#landing-example-result-date= t('about.home.example.result_template', date: t('about.home.example.exit_apr_30'), status: t('about.home.example.status_zero'))
+
+        .landing-demo-body
+          %h2#landing-example-title= t('about.home.example.title')
+          .landing-rail{'aria-hidden': 'true'}
+            %span.rail-past
+            %span.rail-away
+            %span.rail-planned
+            %span.rail-over#landing-example-over{hidden: true}
+          .landing-itinerary
+            %div
+              %strong= t('about.home.example.first_stay_label')
+              = t('about.home.example.first_stay_range')
+              %br
+              = t('about.home.example.days_template', count: 60)
+            %div
+              %strong= t('about.home.example.outside_label')
+              = t('about.home.example.outside_range')
+              %br
+              = t('about.home.example.days_template', count: 30)
+            %div
+              %strong= t('about.home.example.planned_label')
+              %span#landing-example-trip-range= t('about.home.example.planned_range_apr_30')
+              %br
+              %span#landing-example-trip-days= t('about.home.example.days_template', count: 30)
+          .landing-controls
+            %label{for: 'landing-example-departure'}= t('about.home.example.departure_label')
+            %select.form-select#landing-example-departure
+              %option{value: '2027-04-29', data: { range: t('about.home.example.planned_range_apr_29') }}= t('about.home.example.exit_apr_29')
+              %option{value: '2027-04-30', selected: true, data: { range: t('about.home.example.planned_range_apr_30') }}= t('about.home.example.exit_apr_30')
+              %option{value: '2027-05-01', data: { range: t('about.home.example.planned_range_may_1') }}= t('about.home.example.exit_may_1')
+          %p.landing-demo-note= t('about.home.example.disclaimer')
+
+%section.landing-section.landing-section-surface
+  .landing-wrap
+    %h2.landing-section-heading= t('about.home.rules.heading')
+    %p.landing-section-sub= t('about.home.rules.subtitle')
+    .landing-rules-grid
+      .landing-rule-card
+        %span.rule-badge 90 / 180
+        %h3= t('about.home.rules.card_1_title')
+        %p= t('about.home.rules.card_1_body')
+      .landing-rule-card
+        %span.rule-badge= t('about.home.rules.card_2_badge')
+        %h3= t('about.home.rules.card_2_title')
+        %p= t('about.home.rules.card_2_body')
+      .landing-rule-card
+        %span.rule-badge= t('about.home.rules.card_3_badge')
+        %h3= t('about.home.rules.card_3_title')
+        %p= t('about.home.rules.card_3_body')
+
+    .landing-guide-bar
+      %p= t('about.home.guide_bar_text')
+      .landing-guide-links
+        = link_to t('about.home.read_full_guide'), about_path(locale: I18n.locale)
+        = link_to t('about.home.open_calendar'), calculator_days_path(locale: I18n.locale)
+        = link_to t('about.about.faq.q3.source_link'), ApplicationController::SHORT_STAY_CALCULATOR_SOURCE_URL, target: :_blank, rel: 'noopener noreferrer'
+
+%section.landing-section#nationality
+  .landing-wrap
+    .landing-nationality-card
+      %h2.landing-section-heading.h4.mb-2= t('about.about.nationality_section.heading')
+      %p.text-muted.mb-3= t('about.about.nationality_dependent_visa_requirement')
+      .nationality-selector
+        = label_tag :user_nationality_id, t('about.about.nationality_section.select_prompt'), class: 'form-label d-block'
+        = collection_select(:user, :nationality_id, CountryCatalog.outside_schengen, :nationality_english, :name, { include_blank: t('about.about.nationality_section.select_prompt') }, { class: 'form-select', data: { about_nationality: true }, 'aria-label' => t('about.about.nationality_section.select_prompt') })
+
+%section.landing-section.landing-section-surface#faq
+  .landing-wrap
+    %h2.landing-section-heading= t('about.about.faq.title')
+    %p.landing-section-sub= t('about.home.faq_subtitle')
+    .landing-faq-list
+      %details#faq-q3{open: true}
+        %summary= t('about.about.faq.q3.question')
+        .landing-faq-answer
+          %p= t('about.about.faq.q3.answer')
+          - if I18n.locale == :en
+            %p= link_to t('about.about.faq.q3.calculator_link'), calculator_visits_path(locale: I18n.locale)
+      %details#faq-q2
+        %summary= t('about.about.faq.q2.question')
+        .landing-faq-answer
+          %p= t('about.about.faq.q2.answer')
+      %details#faq-q4
+        %summary= t('about.about.faq.q4.question')
+        .landing-faq-answer
+          %p= t('about.about.faq.q4.answer')
+      %details#etias
+        %summary= t('about.about.etias_title')
+        .landing-faq-answer
+          %p= t('about.about.etias_description')
+          %p= link_to t('about.about.etias_commission_link'), ApplicationController::ETIAS_LAUNCH_SOURCE_URL, target: :_blank, rel: 'noopener noreferrer'
+
+    .mt-4.d-flex.flex-wrap.align-items-center.justify-content-between.gap-3
+      = link_to t('about.home.see_all_faqs'), about_path(locale: I18n.locale, anchor: 'faq'), class: 'fw-bold'
+      = link_to t('about.home.primary_cta'), calculator_visits_path(locale: I18n.locale, open: 'trip'), class: 'btn btn-add'
+
+.landing-wrap.my-4
+  .ad-block
+    %ins.adsense-slot{'data-ad-client' => 'ca-pub-8290979932488448', 'data-ad-format' => 'auto', 'data-ad-slot' => '4337735818', style: 'display:block'}

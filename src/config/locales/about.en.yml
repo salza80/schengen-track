@@ -192,6 +192,52 @@ en:
       disclaimer_content_2: In no event will we be liable for any loss or damage including without limitation, indirect or consequential loss or damage, or any loss or damage whatsoever arising from loss of data or profits arise out of, or in connection with, the use of this website.
       disclaimer_content_3: Through this website you are able to link to other websites which are not under the control of Schengen Calculator. We have no control over the nature, content and availability of those sites. The inclusion of any links does
       disclaimer_title: Website / Schengen Calculator Disclaimer
+    home:
+      example:
+        days_template: "%{count} days"
+        departure_label: Change the planned exit
+        disclaimer: Example only. A day-count estimate, not permission to enter.
+        exit_apr_29: 29 April
+        exit_apr_30: 30 April
+        exit_may_1: 1 May
+        first_stay_label: First stay
+        first_stay_range: 1 Jan–1 Mar
+        metric_template: "%{used} of 90 days"
+        outside_label: Outside Schengen
+        outside_range: 2–31 Mar
+        planned_label: Planned stay
+        planned_range_apr_29: 1–29 Apr
+        planned_range_apr_30: 1–30 Apr
+        planned_range_may_1: 1 Apr–1 May
+        result_template: Used on %{date} · %{status}
+        status_left: 1 day left
+        status_over: 1 day over the limit
+        status_zero: No days left
+        tag: Interactive example · 2027
+        title: Two trips, one rolling limit
+      eyebrow: Schengen 90/180 planner
+      faq_subtitle: Quick answers to the most common Schengen return-date and allowance questions.
+      fine_print: Free to start. No account required.
+      guide_bar_text: Need the complete reference, visa-exempt countries, or ETIAS updates?
+      headline_accent: do you have left?
+      headline_prefix: How many Schengen days
+      lead: Add past stays and future trips. See how many days you’ll have left and when a plan would put you over the rolling limit.
+      open_calendar: Open the Calendar
+      primary_cta: Add your first trip
+      read_full_guide: Read the full 90/180 guide
+      rules:
+        card_1_body: On every day you are in Schengen, count that day and the previous 179 days. Your total must stay at 90 days or fewer.
+        card_1_title: Rolling 180-day window
+        card_2_badge: Inclusive
+        card_2_body: A weekend trip from Friday to Sunday uses 3 full days, even if you arrive late at night or depart early in the morning.
+        card_2_title: Entry and exit days both count
+        card_3_badge: No reset
+        card_3_body: Leaving does not restart your allowance. Each past day only drops out of the rolling count once it is more than 180 days behind you.
+        card_3_title: Older days drop off after 180 days
+        heading: How the 90/180-day rule works
+        subtitle: The window moves with you every day. Leaving the Schengen Area does not reset it.
+      secondary_cta: Try an example
+      see_all_faqs: See all 10 FAQs and full guide
     link: About
     nationality:
       additional_visa_waiver_description: "%{country} does have additional visa waiver agreements with some Schengen countries. These agreements may allow you to stay in the Schengen area for longer than 90 days. You should exercise caution if you plan to do this, and seek advice before you travel. Note the Schengen Calculator does not take additional visa waiver agreements into account in its calculations.\n"

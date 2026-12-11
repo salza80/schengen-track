@@ -129,6 +129,14 @@
 
 <%= render 'layouts/header' %>
 
+<% if @full_width_layout %>
+<main class="landing-main">
+  <div class="notice"<% if @public_static_page %> id="public-notices" aria-live="polite"<% end %>>
+    <%= render 'layouts/notice' unless @public_static_page %>
+  </div>
+  <%= yield %>
+</main>
+<% else %>
 <main class="container-fluid">
   <div class="row">
     <%# Keep both desktop columns together when Google inserts its cookie settings control between them. %>
@@ -143,6 +151,7 @@
     </div>
   </div>
 </main>
+<% end %>
 
 <%= render 'layouts/footer' %>
 

@@ -16,6 +16,7 @@
 @use "font_awesome";
 // Note: calendar.scss and blog.scss loaded conditionally per page (see application.html.erb)
 @use "about"; // Shared About and legal-page layout
+@use "landing"; // Root landing page hero and core overview
 @use "responsive_table";
 @use "calendar_status_card";
 @use "country_picker";

@@ -37,7 +37,7 @@
     }
 
     a {
-      color: #3498db;
+      color: $brand-blue;
       text-decoration: none;
 
       &:hover {
@@ -49,37 +49,38 @@
 
 // Article container
 .blog-article {
-  max-width: 800px;
+  max-width: 820px;
   margin: 0 auto;
-  padding: 2rem 1rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: $white;
+  border: 1px solid $brand-line;
+  border-radius: 1.25rem;
+  box-shadow: 0 14px 36px rgba($brand-navy, 0.06);
 
   // Article header
   .article-header {
     text-align: center;
-    margin-bottom: 3rem;
-    padding-bottom: 2rem;
-    border-bottom: 1px solid #e9ecef;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid $brand-line;
 
     .article-title {
-      font-size: 2.5rem;
-      font-weight: 700;
+      font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
       color: $heading-color;
-      line-height: 1.3;
-      margin-bottom: 1.5rem;
-
-      @media (max-width: 768px) {
-        font-size: 1.75rem;
-      }
+      line-height: 1.18;
+      margin-bottom: 1.25rem;
     }
 
     .article-meta {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 1.5rem;
+      gap: 1.25rem;
       flex-wrap: wrap;
-      color: #6c757d;
-      font-size: 0.95rem;
+      color: $brand-muted;
+      font-size: 0.92rem;
 
       .meta-item {
         display: flex;
@@ -87,17 +88,17 @@
         gap: 0.5rem;
 
         i {
-          font-size: 1rem;
-          color: #3498db;
+          font-size: 0.95rem;
+          color: $brand-blue;
         }
       }
     }
 
     .article-excerpt {
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       color: $content-text-color;
-      line-height: 1.7;
-      margin-top: 1.5rem;
+      line-height: 1.65;
+      margin-top: 1.25rem;
       font-weight: 400;
     }
   }
@@ -105,15 +106,15 @@
   // Hero/Banner image
   .article-hero {
     width: 100%;
-    margin-bottom: 3rem;
-    
+    margin-bottom: 2.5rem;
+
     .hero-image {
       width: 100%;
       height: auto;
-      max-height: 400px;
+      max-height: 430px;
       object-fit: cover;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      border-radius: 1.1rem;
+      box-shadow: 0 12px 30px rgba($brand-navy, 0.12);
       display: block;
     }
   }
@@ -157,17 +158,18 @@
     }
 
     h2 {
-      font-size: 2rem;
-      font-weight: 600;
+      font-size: 1.8rem;
+      font-weight: 750;
+      letter-spacing: -0.025em;
       color: $heading-color;
-      margin-top: 3rem;
-      margin-bottom: 1.5rem;
+      margin-top: 2.75rem;
+      margin-bottom: 1.25rem;
       padding-bottom: 0.5rem;
-      border-bottom: 3px solid #3498db;
-      line-height: 1.4;
+      border-bottom: 2px solid $brand-line;
+      line-height: 1.3;
 
       @media (max-width: 768px) {
-        font-size: 1.5rem;
+        font-size: 1.45rem;
       }
     }
 
@@ -219,9 +221,9 @@
           content: "→";
           position: absolute;
           left: 0;
-          color: #3498db;
+          color: $brand-blue;
           font-weight: bold;
-          font-size: 1.2rem;
+          font-size: 1.15rem;
         }
       }
     }
@@ -274,11 +276,11 @@
 
     // Call-to-action boxes
     .cta-box {
-      background-color: $gray-100;
-      border: 1px solid $gray-300;
-      border-block-start: 4px solid $headerGreen;
-      padding: clamp(1.25rem, 4vw, 2.5rem);
-      border-radius: 12px;
+      background-color: $brand-paper;
+      border: 1px solid $brand-line;
+      border-block-start: 4px solid $brand-leaf;
+      padding: clamp(1.25rem, 4vw, 2.25rem);
+      border-radius: 1rem;
 
       h3 {
         font-size: 1.75rem;
@@ -325,24 +327,24 @@
       }
     }
 
-    // Info/Highlight boxes
+    // Info/Highlight boxes (matches mockup .sample mint-green editorial callout)
     .info-box {
-      background-color: #e8f4f8;
-      border-left: 4px solid #3498db;
-      padding: 1.5rem;
-      margin: 2rem 0;
-      border-radius: 4px;
+      background-color: $brand-mint;
+      border-inline-start: 4px solid #76ae59;
+      padding: 1.25rem 1.5rem;
+      margin: 1.75rem 0;
+      border-radius: 0.75rem;
 
       h4 {
         color: $heading-color;
-        font-size: 1.2rem;
+        font-size: 1.15rem;
         margin-top: 0;
-        margin-bottom: 1rem;
+        margin-bottom: 0.85rem;
         border-bottom: none;
 
         i {
-          margin-right: 0.5rem;
-          color: #3498db;
+          margin-inline-end: 0.5rem;
+          color: $brand-green;
         }
       }
 

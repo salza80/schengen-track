@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Schengen Calculator · Globe concept</title>
+<meta name="description" content="A blue-and-green homepage concept for Schengen Calculator.">
+<style>
+:root{color-scheme:light;--ink:#172e36;--muted:#456067;--paper:#f6faf8;--line:#d6e5df;--teal:#086756;--dark:#102f35;--lime:#d8f6c6;--jade:#1b7966}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font:1rem/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:inherit}button,input{font:inherit}button,a,input{touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1977b0;outline-offset:4px}.wrap{max-width:1260px;margin:auto;padding-inline:clamp(22px,5.1vw,76px)}.top{border-bottom:1px solid var(--line);background:#fff}.nav{display:flex;align-items:center;justify-content:space-between;min-height:77px;gap:20px}.brand{display:flex;align-items:center;gap:10px;font-weight:780;letter-spacing:-.025em;text-decoration:none}.mark{width:37px;height:37px;border-radius:11px;display:grid;place-items:center;background:var(--dark);color:var(--lime)}.mark svg{width:21px;height:21px}.navlinks{display:flex;align-items:center;gap:28px}.navlinks a{font-size:.92rem;font-weight:650;text-decoration:none}.navlinks a:hover,.textlink:hover{text-decoration:underline}.concept{font-size:.76rem;letter-spacing:.04em;border:1px solid var(--line);border-radius:100px;padding:5px 10px;color:var(--muted);white-space:nowrap}
+.hero{padding-block:clamp(38px,6.6vw,92px) clamp(36px,5.2vw,72px);position:relative;background:radial-gradient(ellipse at 87% 14%,#dceee5 0,transparent 58%)}.hero-grid{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:clamp(38px,6vw,83px)}.eyebrow{display:flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--teal);font-size:.78rem;font-weight:800}.eyebrow:before{content:"";width:28px;height:2px;background:#1a8975}h1{font-size:clamp(3rem,5.35vw,5.1rem);letter-spacing:-.073em;line-height:1.00;margin:24px 0 23px;font-weight:780}h1 span{display:block;color:var(--teal)}.lead{font-size:clamp(1.05rem,1.55vw,1.24rem);max-width:33ch;color:var(--muted);margin:0 0 28px}.actions{display:flex;flex-wrap:wrap;gap:10px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;gap:8px;padding:10px 17px;border-radius:9px;font-weight:720;font-size:.95rem;text-decoration:none;border:1px solid #b9d1c7;background:#f8fffc;color:var(--ink);cursor:pointer}.primary{background:var(--teal);color:white;border-color:var(--teal)}.btn:hover{filter:brightness(.93)}.fine{font-size:.88rem;color:var(--muted);margin:13px 0 0}
+.demo{background:#fff;border:1px solid #c8ddd3;border-radius:24px;overflow:hidden;box-shadow:0 18px 45px #153d3020;scroll-margin-top:16px}.demo-head{background:var(--dark);color:white;padding:25px clamp(19px,3vw,34px) 29px;position:relative;overflow:hidden}.route{position:absolute;width:60%;height:100%;right:0;top:0;opacity:.38;pointer-events:none}.demo-head>*:not(svg){position:relative}.demo-tag{display:inline-flex;align-items:center;gap:8px;letter-spacing:.09em;font-size:.73rem;font-weight:800;text-transform:uppercase;color:#d4ede6}.demo-tag:before{content:"";width:7px;height:7px;background:#a5e5bb;border-radius:50%}.metric{font-size:clamp(2.6rem,4.4vw,4.1rem);line-height:1.07;font-weight:740;letter-spacing:-.06em;margin:19px 0 5px;color:var(--lime);font-variant-numeric:tabular-nums}.metric.warn{color:#ffd7b1}.result-date{color:#dbeae7;font-size:.93rem;margin:0}.demo-body{padding:21px clamp(18px,3vw,32px) 23px}h2,h3,p{overflow-wrap:break-word}h2{font-size:clamp(1.7rem,2.7vw,2.5rem);letter-spacing:-.05em;line-height:1.14;margin:0 0 12px}.demo h2{font-size:1.04rem;letter-spacing:-.01em;margin:0}.rail{display:flex;gap:4px;height:12px;margin:17px 0 11px}.rail span{border-radius:4px}.rail .past{flex:60;background:#548e81}.rail .away{flex:30;background:#e1e9e5}.rail .planned{flex:30;background:#a0d4b8}.rail .over{flex:3;background:#b84930}.itinerary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.itinerary div{font-size:.86rem;color:var(--muted);line-height:1.35}.itinerary strong{display:block;color:var(--ink);font-size:.88rem;margin-bottom:3px}.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:22px;border-top:1px solid var(--line);padding-top:16px}.controls label{font-size:.91rem;font-weight:750}.controls select{min-height:44px;background:white;color:var(--ink);padding:6px 9px;border:1px solid #98b8ad;border-radius:8px;font:inherit}.demo-note{color:var(--muted);font-size:.87rem;margin:11px 0 0}.guide{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:white;padding-block:34px}.guide-inner{display:grid;grid-template-columns:1fr 1.16fr;gap:26px;align-items:center}.guide h2{font-size:1.52rem;margin:0}.guide p{margin:7px 0 0;color:var(--muted)}.guide-links{display:flex;gap:15px 26px;flex-wrap:wrap;justify-content:flex-end}.textlink{color:var(--teal);font-weight:720;text-underline-offset:4px}.foot{padding-block:23px 34px;display:flex;justify-content:space-between;gap:15px;font-size:.86rem;color:var(--muted)}.foot p{margin:0}.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:850px){.hero-grid{grid-template-columns:1fr;gap:30px}.lead{max-width:39ch}.demo{max-width:635px}.guide-inner{grid-template-columns:1fr}.guide-links{justify-content:flex-start}.navlinks{gap:16px}}
+@media(max-width:520px){.nav{min-height:61px;gap:8px}.navlinks a{display:none}.brand{font-size:.94rem}.mark{width:32px;height:32px}.concept{font-size:.68rem}.hero{padding-top:30px}.hero h1{font-size:clamp(2.65rem,11vw,3.8rem);margin-block:16px}.btn{padding-inline:13px;font-size:.89rem}.itinerary div,.itinerary strong{font-size:.81rem}.foot{display:block}.foot p+p{margin-top:5px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Brand variant: retain the original artwork and the site's sky-blue/green pairing. */
+:root{--ink:#172e49;--muted:#415b70;--paper:#f6fbff;--line:#d5e5f1;--teal:#075da8;--dark:#102f57;--lime:#def8b9;--jade:#397340}
+.top{border-color:#dbe8f3}.brand{gap:9px}.brand-logo{flex:0 0 auto;object-fit:contain;display:block}.concept{background:#edf6fd;color:#245681}.hero{background:radial-gradient(ellipse at 86% 15%,#d1ebfd 0,transparent 58%),linear-gradient(180deg,#f7fbff,#eff8ff)}.eyebrow:before{background:#2196f3}.btn{border-color:#b9d1e4;background:#f9fcff}.primary{background:#075da8;border-color:#075da8}.demo{border-color:#c5daec;box-shadow:0 20px 47px #153d6428}.demo-head{background:linear-gradient(120deg,#102c53,#134882 72%);padding-top:27px;padding-bottom:29px;min-height:189px}.demo-tag{color:#e2f1ff}.demo-tag:before{background:#cff49e}.demo-head>div{max-width:max-content}.metric{color:#f4fffe;font-size:clamp(2.42rem,4.12vw,3.8rem);text-shadow:0 2px 14px #0e2d58}.metric.warn{color:#ffdbbf}.result-date{color:#dfefff;text-shadow:0 2px 12px #112c50}.globe{position:absolute;right:-11px;top:-50px;width:clamp(166px,22vw,298px);height:auto;opacity:.88;pointer-events:none;mask-image:linear-gradient(to right,transparent 0%,black 27%)}.rail .past{background:#368bc6}.rail .away{background:#dce7f0}.rail .planned{background:#a9d77b}.controls select{border-color:#98b8d2}.guide{background:#fcfeff}
+@media(min-width:1050px){h1{font-size:clamp(3rem,5vw,4.7rem)}}@media(max-width:850px){.globe{width:min(43%,245px);top:-24px}}@media(max-width:520px){.brand-logo{width:37px;height:37px}.demo-head{min-height:0}.globe{opacity:.63;right:-19px;top:-13px}.metric{font-size:clamp(2.17rem,9vw,2.7rem)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+<a href="#home" class="brand"><img class="brand-logo" src="schengen-logo.svg" alt="" width="43" height="43">Schengen Calculator</a>
+<nav class="navlinks" aria-label="Main"><a href="#example">Example</a><a href="#guide">90/180 guide</a><span class="concept">Globe concept</span></nav>
+</div></header>
+<main id="home">
+<section class="hero"><div class="wrap hero-grid">
+<div>
+<div class="eyebrow">Schengen 90/180 planner</div>
+<h1>How many Schengen days <span>do you have left?</span></h1>
+<p class="lead">Add past stays and future trips. See how many days you’ll have left and when a plan would put you over the rolling limit.</p>
+<div class="actions"><a class="btn primary" href="https://schengen-calculator.com/en/visits?open=trip">Add your first trip<span class="sr"> on the live site</span></a><a class="btn" href="#example">Try an example</a></div>
+<p class="fine">No account needed to start. Add trip opens the live calculator.</p>
+</div>
+<article class="demo" id="example" aria-labelledby="example-title">
+<div class="demo-head">
+<svg class="globe" viewBox="0 0 310 294" aria-hidden="true" fill="none">
+<defs>
+ <clipPath id="sphere"><circle cx="158" cy="145" r="115"/></clipPath>
+ <radialGradient id="ocean" cx="30%" cy="24%" r="80%"><stop stop-color="#b9e8ff"/><stop offset=".46" stop-color="#4ea7e3"/><stop offset="1" stop-color="#1472c4"/></radialGradient>
+ <linearGradient id="land" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#eefbc0"/><stop offset="1" stop-color="#9ed269"/></linearGradient>
+</defs>
+<circle cx="158" cy="145" r="126" stroke="#bfe7ff" stroke-opacity=".22"/>
+<circle cx="158" cy="145" r="115" fill="url(#ocean)" stroke="#bdeaff" stroke-width="1.5"/>
+<g clip-path="url(#sphere)">
+ <path d="M56 99 68 90 81 99 85 116 78 132 66 137 54 128 49 115ZM87 75 105 63 129 63 139 71 131 80 114 84 104 94 92 90ZM104 111 108 101 118 105 119 117 114 126 107 124ZM130 78 143 54 158 43 171 47 164 55 155 60 150 73 145 87 134 99 130 91ZM123 120 131 109 146 106 153 94 165 83 180 81 187 68 203 54 219 52 235 62 250 73 267 90 277 105 285 132 273 154 250 161 230 148 219 148 208 158 192 155 187 145 176 142 175 153 166 151 161 141 153 139 146 146 151 151 150 160 143 154 136 148 128 145 121 150 109 145 108 132 117 129Z" fill="url(#land)"/>
+ <path d="M110 174 129 165 141 168 155 174 176 173 191 181 197 198 205 210 198 220 186 226 179 245 163 261 153 246 145 235 140 219 125 213 114 202 108 189Z" fill="url(#land)"/>
+ <g stroke="#e6f8ff" stroke-opacity=".51" stroke-width=".85"><ellipse cx="158" cy="145" rx="60" ry="115"/><ellipse cx="158" cy="145" rx="24" ry="115"/><ellipse cx="158" cy="145" rx="115" ry="40"/><path d="M43 145h230M58 90q100 51 201 0M58 201q100-51 201 0"/></g>
+</g>
+<path d="M56 152Q91 94 150 114T246 106" stroke="#f8ffe3" stroke-width="1.8" stroke-dasharray="3 5"/>
+<circle cx="150" cy="114" r="8" fill="#f3ffdc" fill-opacity=".29"/><circle cx="150" cy="114" r="4" fill="#f5ffda" stroke="#1c6593" stroke-width="1.2"/><circle cx="247" cy="105" r="3" fill="#efffd6"/>
+</svg>
+<span class="demo-tag">Interactive example · 2027</span>
+<div aria-live="polite" aria-atomic="true"><p class="metric" id="metric">90 of 90 days</p><p class="result-date" id="result-date">Used on 30 April · No days left</p></div>
+</div>
+<div class="demo-body">
+<h2 id="example-title">Two trips, one rolling limit</h2>
+<div class="rail" aria-hidden="true"><span class="past"></span><span class="away"></span><span class="planned"></span><span class="over" id="segment" hidden></span></div>
+<div class="itinerary"><div><strong>First stay</strong>1 Jan–1 Mar<br>60 days</div><div><strong>Outside Schengen</strong>2–31 Mar<br>30 days</div><div><strong>Planned stay</strong><span id="trip-range">1–30 Apr</span><br><span id="trip-days">30 days</span></div></div>
+<div class="controls"><label for="departure">Change the planned exit</label><select id="departure"><option value="2027-04-29">29 April</option><option value="2027-04-30" selected>30 April</option><option value="2027-05-01">1 May</option></select></div>
+<p class="demo-note">Example only. A day-count estimate, not permission to enter.</p>
+</div>
+</article>
+</div></section>
+<section class="guide" id="guide"><div class="wrap guide-inner">
+<div><h2>Why the date matters</h2><p>The window moves with you. Leaving doesn’t reset it.</p></div>
+<div class="guide-links"><a class="textlink" href="https://schengen-calculator.com/en/about#faq">Read the 90/180 guide</a><a class="textlink" href="https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en">European Commission guidance</a></div>
+</div></section>
+</main>
+<footer class="wrap foot"><p>Schengen Calculator · maintained by Sally McLean</p><p>Private globe concept · not the live calculator</p></footer>
+<script>
+const day = 864e5;
+const stamp = date => Date.parse(date + "T00:00:00Z");
+const first = ["2027-01-01","2027-03-01"].map(stamp);
+const arrival = stamp("2027-04-01");
+function countInWindow(end, trip) {
+  return Math.max(0, (Math.min(end, trip[1]) - Math.max(end - 179 * day, trip[0])) / day + 1);
+}
+function example(exit) {
+  const end = stamp(exit), planned = [arrival, end];
+  return {used:countInWindow(end, first) + countInWindow(end, planned), length:(end-arrival)/day + 1};
+}
+const departure = document.getElementById("departure");
+departure.addEventListener("change", () => {
+  const {used,length} = example(departure.value);
+  const remaining = 90-used;
+  const metric = document.getElementById("metric");
+  metric.textContent = used+" of 90 days";
+  metric.classList.toggle("warn", remaining < 0);
+  const status = remaining < 0 ? "1 day over the limit" : remaining === 0 ? "No days left" : "1 day left";
+  document.getElementById("result-date").textContent = "Used on "+ departure.selectedOptions[0].text +" · "+status;
+  document.getElementById("trip-range").textContent = length===31 ? "1 Apr–1 May" : "1–"+length+" Apr";
+  document.getElementById("trip-days").textContent = length+" days";
+  document.getElementById("segment").hidden = remaining >= 0;
+});
+</script>
+</body></html>

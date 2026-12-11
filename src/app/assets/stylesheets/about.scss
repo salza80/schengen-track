@@ -1,36 +1,136 @@
 @use "theme" as *;
 
-// About page styles
+// About & reference guide styles
 
 a.nationality_anchor {
-    display: block;
-    position: relative;
-    top: -120px;
-    visibility: hidden;
+  display: block;
+  position: relative;
+  top: -120px;
+  visibility: hidden;
 }
 
 // Scroll offset for all heading anchors
 .about-section {
-  h1[id], h2[id], h3[id], h4[id], .faq-item[id] {
+  h1[id],
+  h2[id],
+  h3[id],
+  h4[id],
+  .faq-item[id] {
     scroll-margin-top: 120px; // Offset for sticky header
   }
+}
+
+// Deep-navy globe banner for /about reference guide
+.guide-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: linear-gradient(112deg, #102c53, #134882 78%);
+  color: $white;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  box-shadow: 0 16px 38px rgba(16, 47, 87, 0.16);
+
+  .guide-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 56ch;
+  }
+
+  .guide-hero-eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 800;
+    color: $brand-lime;
+    margin: 0 0 0.6rem;
+  }
+
+  h1 {
+    color: $white;
+    font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+  }
+
+  .guide-hero-lead {
+    color: #e1efff;
+    font-size: 1.05rem;
+    line-height: 1.55;
+  }
+
+  .guide-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .guide-hero-secondary {
+    border-color: rgba(255, 255, 255, 0.45);
+    color: $white;
+    font-weight: 600;
+    padding: 0.7rem 1.25rem;
+
+    &:hover,
+    &:focus {
+      background-color: rgba(255, 255, 255, 0.14);
+      border-color: $white;
+      color: $white;
+    }
+  }
+
+  .guide-topic-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    a {
+      color: $white;
+      border: 1px solid rgba(185, 217, 245, 0.55);
+      border-radius: 999px;
+      padding: 0.25rem 0.85rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover,
+      &:focus {
+        background-color: rgba(255, 255, 255, 0.16);
+        color: $white;
+      }
+    }
+  }
+}
+
+.guide-hero-globe {
+  position: absolute;
+  width: 340px;
+  inset-inline-end: -45px;
+  top: -55px;
+  opacity: 0.72;
+  mask-image: linear-gradient(90deg, transparent 0%, black 35%);
+  pointer-events: none;
+}
+
+html[dir="rtl"] .guide-hero-globe {
+  mask-image: linear-gradient(270deg, transparent 0%, black 35%);
 }
 
 // About page layout and sections
 .about-section {
   .legal-page-title {
     font-size: 2rem;
-    font-weight: 600;
+    font-weight: 700;
     color: $heading-color;
-    margin-top: 3rem;
+    margin-top: 2.5rem;
     margin-bottom: 1.5rem;
     padding-bottom: 0.5rem;
-    border-bottom: 3px solid #3498db;
+    border-bottom: 3px solid $brand-blue;
   }
 
   .legal-page-subheading {
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-size: 1.45rem;
+    font-weight: 700;
     color: $heading-color;
     margin-top: 2rem;
     margin-bottom: 1rem;
@@ -39,85 +139,85 @@ a.nationality_anchor {
   }
 
   h1 {
-    font-size: 2.5rem;
-    font-weight: 700;
+    font-size: 2.35rem;
+    font-weight: 800;
     color: $heading-color;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
   }
 
   h2 {
-    font-size: 2rem;
-    font-weight: 600;
+    font-size: 1.75rem;
+    font-weight: 750;
+    letter-spacing: -0.025em;
     color: $heading-color;
-    margin-top: 3rem;
-    margin-bottom: 1.5rem;
+    margin-top: 2.5rem;
+    margin-bottom: 1.15rem;
     padding-bottom: 0.5rem;
-    border-bottom: 3px solid #3498db;
+    border-bottom: 2px solid $brand-line;
   }
 
   h3 {
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-size: 1.35rem;
+    font-weight: 700;
     color: $heading-color;
-    margin-top: 2rem;
-    margin-bottom: 1rem;
+    margin-top: 1.75rem;
+    margin-bottom: 0.85rem;
   }
 
   h4,
   .nationality-selector label {
-    font-size: 1.25rem;
-    font-weight: 600;
+    font-size: 1.12rem;
+    font-weight: 700;
     color: $heading-color;
-    margin-top: 1.5rem;
-    margin-bottom: 1rem;
+    margin-top: 1.25rem;
+    margin-bottom: 0.75rem;
   }
 
   p,
   ul,
   ol {
-    font-size: 1.05rem;
-    line-height: 1.8;
+    font-size: 1rem;
+    line-height: 1.75;
     color: $content-text-color;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
   }
 
   blockquote {
-    border-left: 4px solid #3498db;
-    padding-left: 1.5rem;
-    margin: 2rem 0;
+    border-inline-start: 4px solid $brand-blue;
+    margin: 1.75rem 0;
     font-style: italic;
-    background-color: #f8f9fa;
-    padding: 1.5rem;
-    border-radius: 4px;
+    background-color: $white;
+    border-top: 1px solid $brand-line;
+    border-right: 1px solid $brand-line;
+    border-bottom: 1px solid $brand-line;
+    padding: 1.25rem 1.5rem;
+    border-radius: 0.75rem;
   }
 
   // Call-to-action buttons
   .btn-primary,
   .btn-calendar-start {
-    padding: 0.75rem 2rem;
-    font-size: 1.1rem;
-    font-weight: 600;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease;
+    padding: 0.7rem 1.65rem;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 
     &:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+      transform: translateY(-1px);
     }
   }
 
   // Keep this call to action's text dark in all interaction states.
   a.btn-calendar-start {
-    color: #212529;
+    color: #1d3c16;
   }
 
-  // Highlight boxes
   .info-box {
-    background-color: #e8f4f8;
-    border-left: 4px solid #3498db;
-    padding: 1.5rem;
-    margin: 2rem 0;
-    border-radius: 4px;
+    background-color: #edf6fd;
+    border-inline-start: 4px solid $brand-blue;
+    padding: 1.25rem 1.5rem;
+    margin: 1.75rem 0;
+    border-radius: 0.75rem;
 
     p:last-child {
       margin-bottom: 0;
@@ -126,10 +226,10 @@ a.nationality_anchor {
 
   .warning-box {
     background-color: #fff3cd;
-    border-left: 4px solid #ffc107;
-    padding: 1.5rem;
-    margin: 2rem 0;
-    border-radius: 4px;
+    border-inline-start: 4px solid #ffc107;
+    padding: 1.25rem 1.5rem;
+    margin: 1.75rem 0;
+    border-radius: 0.75rem;
 
     p:last-child {
       margin-bottom: 0;
@@ -138,10 +238,36 @@ a.nationality_anchor {
 }
 
 .about-page-section {
-  padding-top: 2rem;
+  padding-top: 1.5rem;
 }
 
-// Note: .page-sidebar styles moved to application.scss (shared with blog.scss)
+.guide-nationality-card {
+  background: $white;
+  border: 1px solid $brand-line;
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 10px 28px rgba($brand-navy, 0.05);
+}
+
+.nationality-result-card {
+  margin-top: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  background: $brand-paper;
+  border: 1px solid $brand-line;
+  border-radius: 0.85rem;
+
+  h3 {
+    margin-top: 0;
+  }
+}
+
+.guide-example-callout {
+  padding: 1.15rem 1.35rem;
+  border-radius: 0.9rem;
+  background: $brand-mint;
+  border: 1px solid #cce3b9;
+  color: $brand-ink;
+}
 
 // Form styling on about page
 .about-section {
@@ -165,146 +291,144 @@ a.nationality_anchor {
   }
 
   .form-select {
-    padding: 0.75rem 2.25rem 0.75rem 1rem;
+    padding: 0.6rem 2.25rem 0.6rem 0.9rem;
     font-size: 1rem;
-    border: 2px solid #dee2e6;
-    border-radius: 8px;
-    transition: all 0.3s ease;
-    max-width: 400px;
+    border: 1px solid #9bb9d0;
+    border-radius: 0.55rem;
+    max-width: 420px;
 
     &:focus {
-      border-color: #3498db;
-      box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+      border-color: $brand-blue;
+      box-shadow: 0 0 0 0.2rem rgba($brand-blue, 0.18);
     }
   }
 }
 
 // Ad blocks
 .ad-block {
-  margin: 3rem auto;
+  margin: 2rem auto;
   max-width: 800px;
   text-align: center;
-  padding: 2rem 1rem;
-  background-color: #f8f9fa;
-  border-radius: 8px;
 }
 
-// Responsive adjustments
-@media (max-width: 991px) {
-  .about-page-section {
-    padding-top: 1rem;
-  }
+// Accordion FAQ section
+.faq-section.faq-accordion {
+  background: $white;
+  border: 1px solid $brand-line;
+  border-radius: 1rem;
+  overflow: hidden;
+  margin-top: 1.25rem;
+  margin-bottom: 2rem;
 
-  .about-section {
-    h1 {
-      font-size: 2rem;
-    }
-
-    h2 {
-      font-size: 1.75rem;
-    }
-
-    h3 {
-      font-size: 1.35rem;
-    }
-
-    .legal-page-title {
-      font-size: 1.75rem;
-    }
-
-    .legal-page-subheading {
-      font-size: 1.35rem;
-    }
-
-    h4 {
-      font-size: 1.15rem;
-    }
-
-    p,
-    ul,
-    ol {
-      font-size: 1rem;
-    }
-  }
-}
-
-@media (max-width: 767px) {
-  .about-section {
-    h1 {
-      font-size: 1.75rem;
-    }
-
-    h2 {
-      font-size: 1.5rem;
-      margin-top: 2rem;
-    }
-
-    .legal-page-title {
-      font-size: 1.5rem;
-      margin-top: 2rem;
-    }
-
-    .btn-primary,
-    .btn-calendar-start {
-      width: 100%;
-      margin-bottom: 1rem;
-    }
-  }
-}
-
-// Shared FAQ and how-to formatting keeps both sections visually consistent.
-.faq-section,
-.how-to-section {
-  margin-top: 2rem;
-  margin-bottom: 3rem;
-
-  .faq-item,
-  .how-to-item {
-    margin-bottom: 2rem;
-    padding-bottom: 2rem;
-    border-bottom: 1px solid #e9ecef;
+  details.faq-item {
+    margin: 0;
+    padding: 0;
+    border-bottom: 1px solid $brand-line;
 
     &:last-child {
       border-bottom: none;
-      margin-bottom: 0;
-      padding-bottom: 0;
+    }
+  }
+
+  summary.faq-summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 1.05rem 2.75rem 1.05rem 1.25rem;
+    position: relative;
+
+    &::-webkit-details-marker {
+      display: none;
     }
 
-    .faq-question,
-    .step-title {
-      font-size: 1.35rem;
-      font-weight: 600;
-      color: $heading-color;
-      margin-bottom: 1rem;
-      line-height: 1.4;
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline-end: 1.35rem;
+      top: 1.4rem;
+      width: 8px;
+      height: 8px;
+      border: solid $brand-blue;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+      transition: transform 0.15s ease;
+    }
+
+    &:hover {
+      background-color: #eff7fd;
     }
 
     .faq-question {
-      // Only FAQ headings receive the question prefix.
-      &:before {
-        content: "Q: ";
-        color: #3498db;
-        font-weight: 700;
-        margin-right: 0.5rem;
-      }
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: $brand-ink;
+      margin: 0;
+      line-height: 1.4;
+    }
+  }
+
+  details[open] > summary.faq-summary::after {
+    transform: rotate(225deg);
+    top: 1.6rem;
+  }
+
+  .faq-answer {
+    padding: 0 1.25rem 1.15rem;
+    color: $brand-muted;
+    background: transparent;
+    border: 0;
+
+    p {
+      margin-bottom: 0;
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+
+    p + p {
+      margin-top: 0.75rem;
+    }
+  }
+}
+
+// How-to steps card list
+.how-to-section {
+  margin-top: 1.5rem;
+  margin-bottom: 2.5rem;
+
+  .how-to-item {
+    background: $white;
+    border: 1px solid $brand-line;
+    border-radius: 0.9rem;
+    padding: 1.15rem 1.35rem;
+    margin-bottom: 1rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: $heading-color;
+      margin-top: 0;
+      margin-bottom: 0.65rem;
+      line-height: 1.4;
     }
 
     .step-number {
-      color: #3498db;
-      font-weight: 700;
-      margin-inline-end: 0.5rem;
+      color: $brand-blue;
+      font-weight: 800;
+      margin-inline-end: 0.45rem;
     }
 
     .step-optional {
-      color: $heading-color;
-      font-weight: 600;
-      margin-inline-end: 0.5rem;
+      color: $brand-green;
+      font-weight: 700;
+      margin-inline-end: 0.45rem;
     }
 
-    .faq-answer,
     .step-description {
-      font-size: 1.05rem;
-      line-height: 1.8;
+      font-size: 0.98rem;
+      line-height: 1.7;
       color: $content-text-color;
 
       p {
@@ -312,34 +436,30 @@ a.nationality_anchor {
       }
 
       p + p {
-        margin-top: 1rem;
+        margin-top: 0.75rem;
       }
-
-      // Add subtle background
-      padding: 1rem 1.5rem;
-      background-color: #f8f9fa;
-      border-radius: 4px;
-      border-inline-start: 3px solid #3498db;
     }
   }
 }
 
-// Mobile responsive adjustments for FAQ and how-to sections
-@media (max-width: 768px) {
-  .faq-section,
-  .how-to-section {
-    .faq-item,
-    .how-to-item {
-      .faq-question,
-      .step-title {
-        font-size: 1.15rem;
-      }
+@media (max-width: 991px) {
+  .about-page-section {
+    padding-top: 1rem;
+  }
 
-      .faq-answer,
-      .step-description {
-        padding-inline-start: 0.5rem;
-        font-size: 1rem;
-      }
+  .guide-hero-globe {
+    width: 240px;
+    opacity: 0.32;
+    inset-inline-end: -75px;
+  }
+}
+
+@media (max-width: 767px) {
+  .about-section {
+    .btn-primary,
+    .btn-calendar-start,
+    .guide-hero-secondary {
+      width: 100%;
     }
   }
 }

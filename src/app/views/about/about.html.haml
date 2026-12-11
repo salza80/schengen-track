@@ -66,14 +66,44 @@
 
   .col-lg-8{role: "main"}
     .about-section.about-page-section
-      %h1#intro.mb-4
-        = t('about.about.title')
-      %p.mb-4
-        = t('about.about.calculator_description')
+      %header.guide-hero.mb-4
+        %svg.guide-hero-globe{viewBox: '0 0 310 294', 'aria-hidden': 'true', fill: 'none'}
+          %defs
+            %clipPath#guide-sphere
+              %circle{cx: '158', cy: '145', r: '115'}
+            %radialGradient#guide-ocean{cx: '30%', cy: '24%', r: '80%'}
+              %stop{'stop-color': '#b9e8ff'}
+              %stop{offset: '.46', 'stop-color': '#4ea7e3'}
+              %stop{offset: '1', 'stop-color': '#1472c4'}
+            %linearGradient#guide-land{x2: '1', y2: '1', gradientUnits: 'objectBoundingBox'}
+              %stop{'stop-color': '#eefbc0'}
+              %stop{offset: '1', 'stop-color': '#9ed269'}
+          %circle{cx: '158', cy: '145', r: '126', stroke: '#bfe7ff', 'stroke-opacity': '.22'}
+          %circle{cx: '158', cy: '145', r: '115', fill: 'url(#guide-ocean)', stroke: '#bdeaff', 'stroke-width': '1.5'}
+          %g{'clip-path': 'url(#guide-sphere)'}
+            %path{d: 'M56 99 68 90 81 99 85 116 78 132 66 137 54 128 49 115ZM87 75 105 63 129 63 139 71 131 80 114 84 104 94 92 90ZM104 111 108 101 118 105 119 117 114 126 107 124ZM130 78 143 54 158 43 171 47 164 55 155 60 150 73 145 87 134 99 130 91ZM123 120 131 109 146 106 153 94 165 83 180 81 187 68 203 54 219 52 235 62 250 73 267 90 277 105 285 132 273 154 250 161 230 148 219 148 208 158 192 155 187 145 176 142 175 153 166 151 161 141 153 139 146 146 151 151 150 160 143 154 136 148 128 145 121 150 109 145 108 132 117 129Z', fill: 'url(#guide-land)'}
+            %path{d: 'M110 174 129 165 141 168 155 174 176 173 191 181 197 198 205 210 198 220 186 226 179 245 163 261 153 246 145 235 140 219 125 213 114 202 108 189Z', fill: 'url(#guide-land)'}
+            %g{stroke: '#e6f8ff', 'stroke-opacity': '.51', 'stroke-width': '.85'}
+              %ellipse{cx: '158', cy: '145', rx: '60', ry: '115'}
+              %ellipse{cx: '158', cy: '145', rx: '24', ry: '115'}
+              %ellipse{cx: '158', cy: '145', rx: '115', ry: '40'}
+              %path{d: 'M43 145h230M58 90q100 51 201 0M58 201q100-51 201 0'}
+        .guide-hero-content
+          %p.guide-hero-eyebrow= t('about.home.eyebrow')
+          %h1#intro.mb-3
+            = t('about.about.title')
+          %p.guide-hero-lead.mb-3
+            = t('about.about.calculator_description')
+          .guide-hero-actions.mb-3
+            = link_to t('about.about.get_started'), days_path(locale: I18n.locale), class: "btn btn-add btn-lg btn-calendar-start", "aria-label": t('about.about.get_started')
+            = link_to t('about.home.secondary_cta'), root_path(locale: I18n.locale, anchor: 'example'), class: "btn btn-outline-light guide-hero-secondary"
+          %nav.guide-topic-pills{"aria-label": t('about.about.contents_title')}
+            %a{href: "#faq"}= t('about.about.faq_link')
+            %a{href: "#nationality"}= t('about.about.nationality_requirements_link')
+            %a{href: "#etias"}= t('about.about.etias_section_link')
+            %a{href: "#how"}= t('about.about.how_to_use_link')
       %p.mb-3
         = t('about.about.calendar_highlight')
-      .text-center.mb-2
-        = link_to t('about.about.get_started'), days_path(locale: I18n.locale), class: "btn btn-add btn-lg btn-calendar-start", "aria-label": t('about.about.get_started')
       %p.mb-4
         = t('about.about.calendar_secondary_cta')
       %p.mb-4
@@ -147,12 +177,13 @@
       %p.mb-4
         = t('about.about.additional_requirements.second_paragraph')
       %a.nationality_anchor#nationality.mb-4
-      %h2.mb-4
-        = t('about.about.nationality_section.heading')
-      .nationality-selector.mb-4
-        = label_tag :user_nationality_id, t('about.about.nationality_section.select_prompt')
-        = collection_select(:user, :nationality_id, CountryCatalog.outside_schengen, :nationality_english, :name, {include_blank: t('about.about.nationality_section.select_prompt'), selected: @country&.nationality_english}, {:class => "form-select", data: { about_nationality: true }, "aria-label" => t('about.about.nationality_section.select_prompt')})
-      = render "nationality" if @country
+      .guide-nationality-card.mb-4
+        %h2.mt-0.mb-3
+          = t('about.about.nationality_section.heading')
+        .nationality-selector.mb-3
+          = label_tag :user_nationality_id, t('about.about.nationality_section.select_prompt')
+          = collection_select(:user, :nationality_id, CountryCatalog.outside_schengen, :nationality_english, :name, {include_blank: t('about.about.nationality_section.select_prompt'), selected: @country&.nationality_english}, {:class => "form-select", data: { about_nationality: true }, "aria-label" => t('about.about.nationality_section.select_prompt')})
+        = render "nationality" if @country
       .text-center.mb-4
         = link_to t('about.about.button_text'), days_path(locale: I18n.locale), class: "btn btn-add btn-lg btn-calendar-start", "aria-label": t('about.about.button_text')
       .ad-block.mb-4
@@ -164,70 +195,86 @@
       %h2#faq.mb-4
         = t('about.about.faq.title')
       
-      .faq-section
-        .faq-item#faq-q1
-          %h3.faq-question
-            = t('about.about.faq.q1.question')
+      .faq-section.faq-accordion
+        %details.faq-item#faq-q1{open: true}
+          %summary.faq-summary
+            %h3.faq-question
+              = t('about.about.faq.q1.question')
           .faq-answer
             %p= t('about.about.faq.q1.answer')
-        
-        .faq-item#faq-q2
-          %h3.faq-question
-            = t('about.about.faq.q2.question')
+
+        %details.faq-item#faq-q2
+          %summary.faq-summary
+            %h3.faq-question
+              = t('about.about.faq.q2.question')
           .faq-answer
             %p= t('about.about.faq.q2.answer')
-        
-        .faq-item#faq-q3
-          %h3.faq-question
-            = t('about.about.faq.q3.question')
+
+        %details.faq-item#faq-q3{open: true}
+          %summary.faq-summary
+            %h3.faq-question
+              = t('about.about.faq.q3.question')
           .faq-answer
             %p= t('about.about.faq.q3.answer')
             - if I18n.locale == :en
               %p= link_to t('about.about.faq.q3.calculator_link'), visits_path(locale: I18n.locale)
               %p= link_to t('about.about.faq.q3.source_link'), ApplicationController::SHORT_STAY_CALCULATOR_SOURCE_URL
-        
-        .faq-item#faq-q4
-          %h3.faq-question
-            = t('about.about.faq.q4.question')
+
+        %details.faq-item#faq-q4
+          %summary.faq-summary
+            %h3.faq-question
+              = t('about.about.faq.q4.question')
           .faq-answer
             %p= t('about.about.faq.q4.answer')
-        
-        .faq-item#faq-q5
-          %h3.faq-question
-            = t('about.about.faq.q5.question')
+
+        %details.faq-item#faq-q5
+          %summary.faq-summary
+            %h3.faq-question
+              = t('about.about.faq.q5.question')
           .faq-answer
             %p= t('about.about.faq.q5.answer')
-        
-        .faq-item#faq-q6
-          %h3.faq-question
-            = t('about.about.faq.q6.question')
+
+        %details.faq-item#faq-q6
+          %summary.faq-summary
+            %h3.faq-question
+              = t('about.about.faq.q6.question')
           .faq-answer
             %p= t('about.about.faq.q6.answer')
-        
-        .faq-item#faq-q7
-          %h3.faq-question
-            = t('about.about.faq.q7.question')
+
+        %details.faq-item#faq-q7
+          %summary.faq-summary
+            %h3.faq-question
+              = t('about.about.faq.q7.question')
           .faq-answer
             %p= t('about.about.faq.q7.answer')
             %p= link_to t('about.about.airport_transit_guidance_link'), ApplicationController::AIRPORT_TRANSIT_SOURCE_URL
-        
-        .faq-item
-          %h3.faq-question
-            = t('about.about.faq.q8.question')
+
+        %details.faq-item
+          %summary.faq-summary
+            %h3.faq-question
+              = t('about.about.faq.q8.question')
           .faq-answer
             %p= t('about.about.faq.q8.answer')
-        
-        .faq-item
-          %h3.faq-question
-            = t('about.about.faq.q9.question')
+
+        %details.faq-item
+          %summary.faq-summary
+            %h3.faq-question
+              = t('about.about.faq.q9.question')
           .faq-answer
             %p= t('about.about.faq.q9.answer')
-        
-        .faq-item
-          %h3.faq-question
-            = t('about.about.faq.q10.question')
+
+        %details.faq-item
+          %summary.faq-summary
+            %h3.faq-question
+              = t('about.about.faq.q10.question')
           .faq-answer
             %p= t('about.about.faq.q10.answer')
+
+      .guide-example-callout.mb-4
+        %p.mb-2
+          %strong= t('about.home.example.title')
+          = " — #{t('about.home.rules.subtitle')}"
+        = link_to t('about.home.secondary_cta'), root_path(locale: I18n.locale, anchor: 'example'), class: 'fw-bold'
 
       %h2#how.mb-4
         = t('about.about.how_to_use.title')

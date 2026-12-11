@@ -1,20 +1,21 @@
-%h3= t('about.nationality.tourist_travel_requirements_title', nationality_plural: @country.nationality_plural)
-%h4= t('about.nationality.schengen_visa_requirement_title', nationality_plural: @country.nationality_plural)
-%p.mb-4
-  - if @country.visa_required == "F"
-    = t('about.nationality.visa_not_required', country: @country.name)
-  - elsif @country.visa_required == "V"
-    = t('about.nationality.visa_required', country: @country.name)
-  - else
-    = t('about.nationality.visa_exempt', country: @country.name)
+.nationality-result-card
+  %h3= t('about.nationality.tourist_travel_requirements_title', nationality_plural: @country.nationality_plural)
+  %h4= t('about.nationality.schengen_visa_requirement_title', nationality_plural: @country.nationality_plural)
+  %p.mb-4
+    - if @country.visa_required == "F"
+      = t('about.nationality.visa_not_required', country: @country.name)
+    - elsif @country.visa_required == "V"
+      = t('about.nationality.visa_required', country: @country.name)
+    - else
+      = t('about.nationality.visa_exempt', country: @country.name)
 
-%h4= t('about.nationality.length_of_stay_calculation_title', nationality_plural: @country.nationality_plural)
-%p.mb-4
-  = raw(t('about.nationality.calculation_description', country: @country.name, european_commision_link: link_to(t('about.nationality.european_commision_link'), 'https://home-affairs.ec.europa.eu/policies/schengen/border-crossing_en')))
+  %h4= t('about.nationality.length_of_stay_calculation_title', nationality_plural: @country.nationality_plural)
+  %p.mb-4
+    = raw(t('about.nationality.calculation_description', country: @country.name, european_commision_link: link_to(t('about.nationality.european_commision_link'), 'https://home-affairs.ec.europa.eu/policies/schengen/border-crossing_en')))
 
-%h4= t('about.nationality.additional_visa_waiver_title', country: @country.name)
-%p.mb-4
-  - if @country.additional_visa_waiver
-    = t('about.nationality.additional_visa_waiver_description', country: @country.name)
-  - else
-    = t('about.nationality.no_additional_visa_waiver_description', country: @country.name)
+  %h4= t('about.nationality.additional_visa_waiver_title', country: @country.name)
+  %p.mb-0
+    - if @country.additional_visa_waiver
+      = t('about.nationality.additional_visa_waiver_description', country: @country.name)
+    - else
+      = t('about.nationality.no_additional_visa_waiver_description', country: @country.name)

@@ -259,12 +259,19 @@ $header-full-breakpoint: 1280px;
 }
 
 @media (min-width: $header-expanded-breakpoint) and (max-width: ($header-full-breakpoint - 1px)) {
-  .navbar-expand-header .nav-tabs .nav-link {
-    padding-left: 0.25rem;
-    padding-right: 0.25rem;
+  .navbar-expand-header {
+    .site-title {
+      font-size: 1.05rem;
+    }
 
-    i {
-      display: none;
+    .nav-tabs .nav-link {
+      font-size: 0.8125rem;
+      padding-left: 0.4rem;
+      padding-right: 0.4rem;
+
+      i {
+        display: none;
+      }
     }
   }
 }

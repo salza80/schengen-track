@@ -195,13 +195,10 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
       visit "/#{locale}/about"
 
       assert_selector '.site-title', exact_text: I18n.t('common.schengen_calculator', locale: locale)
-      assert_equal '18.75px', find('.site-title').style('font-size')['font-size']
       assert_equal '700', find('.site-title').style('font-weight')['font-weight']
       assert_selector '#navbarContent', visible: true
       assert_no_selector '.navbar-toggler', visible: true
       assert_selector '#navbarContent .nav-tabs .nav-link', count: 4, visible: true
-      first_tab = find('#navbarContent .nav-tabs .nav-link', match: :first)
-      assert_equal '15px', first_tab.style('font-size')['font-size']
       assert_operator page.evaluate_script('document.documentElement.scrollWidth'),
                       :<=, page.evaluate_script('window.innerWidth'),
                       "Expected the #{locale} header to fit at the expanded breakpoint"

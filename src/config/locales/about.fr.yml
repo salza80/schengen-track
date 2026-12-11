@@ -85,7 +85,9 @@ fr:
           question: Comment la période de 180 jours est-elle calculée ?
         q3:
           answer: Chaque jour passé dans l’espace Schengen sort du décompte glissant au bout de 180 jours. Saisissez vos dates de voyage pour connaître le nombre de jours disponibles pour votre séjour prévu.
+          calculator_link: Vérifiez vos dates avec le calculateur Schengen
           question: Puis-je réinitialiser mes 90 jours en quittant l'espace Schengen ?
+          source_link: Calculateur et guide de court séjour de la Commission européenne
         q4:
           answer: Non, les citoyens britanniques n'ont pas besoin de visa pour les séjours de courte durée (jusqu'à 90 jours sur toute période de 180 jours) dans l'espace Schengen. Une fois l’obligation en vigueur, les ressortissants britanniques devront obtenir une autorisation ETIAS pour les voyages concernés. Consultez le site officiel de l’ETIAS pour connaître les règles de mise en place.
           question: Les citoyens britanniques ont-ils besoin d'un visa pour visiter l'espace Schengen après le Brexit ?

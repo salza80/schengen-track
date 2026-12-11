@@ -84,12 +84,9 @@ en:
           answer: For each day you spend in Schengen, count that day and the previous 179 days. Both your entry and exit days count. You must not spend more than 90 days in any such window.
           question: How is the 180-day period calculated?
         q3:
-          answer: >-
-            If you have days left, you may be able to return to Schengen before spending 90 days away. Leaving does not reset the clock. Each day of your planned stay must fit within the 90-day limit when you count that day and the previous 179 days.
-            For example, 1 January to 1 March 2027 uses 60 days, including entry and exit. With no other stays, a return trip from 1 to 30 April uses the remaining 30 days. Staying through 1 May would bring the total to 91.
-            This checks the day count only, not whether you meet the other entry requirements.
-          question: When can I return to Schengen after leaving?
+          answer: If you have days left, you may be able to return to Schengen before spending 90 days away. Leaving does not reset the clock. Each day of your planned stay must fit within the 90-day limit when you count that day and the previous 179 days. For example, 1 January to 1 March 2027 uses 60 days, including entry and exit. With no other stays, a return trip from 1 to 30 April uses the remaining 30 days. Staying through 1 May would bring the total to 91. This checks the day count only, not whether you meet the other entry requirements.
           calculator_link: Check your dates with the Schengen Calculator
+          question: When can I return to Schengen after leaving?
           source_link: European Commission short-stay calculator and guide
         q4:
           answer: No, UK citizens do not need a visa for short stays (up to 90 days in any 180-day period) in the Schengen Area. Once ETIAS requirements apply, UK citizens will need an ETIAS travel authorisation for trips covered by the scheme. Check the official ETIAS site for rollout rules.

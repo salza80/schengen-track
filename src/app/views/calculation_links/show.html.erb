@@ -1,8 +1,14 @@
-<h1><%= t('calculation_claim.title') %></h1>
-<p><%= t('calculation_claim.explanation') %></p>
-<p><%= t('calculation_claim.preserve') %></p>
-<%= form_tag claim_calculation_path do %>
-  <%= hidden_field_tag :token, @token %>
-  <%= submit_tag t('calculation_claim.confirm'), class: 'btn btn-primary' %>
-<% end %>
-<%= link_to t('calculation_claim.cancel'), calculator_visits_path(locale: I18n.locale) %>
+<div class="card auth-card my-4">
+  <div class="card-body">
+    <h1 class="h3 mb-3"><%= t('calculation_claim.title') %></h1>
+    <p><%= t('calculation_claim.explanation') %></p>
+    <p class="text-muted"><%= t('calculation_claim.preserve') %></p>
+    <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
+      <%= form_tag claim_calculation_path do %>
+        <%= hidden_field_tag :token, @token %>
+        <%= submit_tag t('calculation_claim.confirm'), class: 'btn btn-primary' %>
+      <% end %>
+      <%= link_to t('calculation_claim.cancel'), calculator_visits_path(locale: I18n.locale), class: 'btn btn-outline-secondary' %>
+    </div>
+  </div>
+</div>

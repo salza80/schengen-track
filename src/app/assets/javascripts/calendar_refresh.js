@@ -48,15 +48,18 @@
       // Read at response time so a user who scrolls while waiting keeps that position.
       var header = document.querySelector('nav.navbar');
       var headerBottom = header ? header.getBoundingClientRect().bottom : 0;
-      var anchor = Array.from(content.querySelectorAll('.day-cell')).find(function(cell) {
-        var rect = cell.getBoundingClientRect();
-        return rect.top >= headerBottom && rect.top < window.innerHeight;
-      });
+      var returnElement = $('#visitModal').data('focus-return');
+      var returnDate = returnElement && returnElement.getAttribute('data-date');
+      var returnRect = returnElement && content.contains(returnElement) ? returnElement.getBoundingClientRect() : null;
+      var anchor = (returnRect && returnRect.top >= headerBottom && returnRect.top < window.innerHeight)
+        ? returnElement
+        : Array.from(content.querySelectorAll('.day-cell')).find(function(cell) {
+            var rect = cell.getBoundingClientRect();
+            return rect.top >= headerBottom && rect.top < window.innerHeight;
+          });
       var date = anchor && anchor.dataset.date;
       var top = anchor && anchor.getBoundingClientRect().top;
       var scrollY = window.scrollY;
-      var returnElement = $('#visitModal').data('focus-return');
-      var returnDate = returnElement && returnElement.getAttribute('data-date');
       var focusedDate = document.activeElement && document.activeElement.getAttribute('data-date');
       var html = fragment(data.html);
 

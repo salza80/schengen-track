@@ -107,7 +107,7 @@
       }
     }
 
-    > :not(.status-card-globe) {
+    > :not(.status-card-globe):not(.globe-motion-toggle) {
       position: relative;
       z-index: 1;
       pointer-events: none;

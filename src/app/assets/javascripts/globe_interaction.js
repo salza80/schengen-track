@@ -365,10 +365,35 @@
     var lastX = 0;
     var lastY = 0;
     var activePointerId = null;
+    var toggleBtn = null;
 
-    if (paused) {
-      svg.classList.add('is-paused');
+    function syncToggleButton() {
+      if (!toggleBtn) return;
+      toggleBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      toggleBtn.setAttribute('aria-label', paused ? 'Resume globe animation' : 'Pause globe animation');
+      toggleBtn.textContent = paused ? '▶' : '❚❚';
     }
+
+    function setPaused(nextPaused) {
+      paused = !!nextPaused;
+      velLon = 0;
+      velLat = 0;
+      svg.classList.toggle('is-paused', paused);
+      syncToggleButton();
+    }
+
+    if (svg.parentElement && !svg.parentElement.querySelector('.globe-motion-toggle')) {
+      toggleBtn = document.createElement('button');
+      toggleBtn.type = 'button';
+      toggleBtn.className = 'globe-motion-toggle';
+      toggleBtn.addEventListener('click', function(event) {
+        event.stopPropagation();
+        setPaused(!paused);
+      });
+      svg.parentElement.appendChild(toggleBtn);
+    }
+
+    setPaused(paused);
 
     function updatePin(el, lonLat) {
       if (!el) return;
@@ -412,7 +437,7 @@
     }
 
     function tick() {
-      if (inView && !dragging) {
+      if (inView && !dragging && !paused) {
         var hasMomentum = Math.abs(velLon) > 0.02 || Math.abs(velLat) > 0.02;
         if (hasMomentum) {
           centerLon = wrapLon(centerLon + velLon);
@@ -423,10 +448,8 @@
         } else {
           velLon = 0;
           velLat = 0;
-          if (!paused) {
-            centerLon = wrapLon(centerLon - AUTO_LON_SPEED);
-            render();
-          }
+          centerLon = wrapLon(centerLon - AUTO_LON_SPEED);
+          render();
         }
       }
       window.requestAnimationFrame(tick);
@@ -465,8 +488,13 @@
       var dLat = dy * 0.55;
       centerLon = wrapLon(centerLon + dLon);
       centerLat = clampLat(centerLat + dLat);
-      velLon = dLon * 0.65;
-      velLat = dLat * 0.55;
+      if (paused) {
+        velLon = 0;
+        velLat = 0;
+      } else {
+        velLon = dLon * 0.65;
+        velLat = dLat * 0.55;
+      }
       render();
     });
 
@@ -476,15 +504,21 @@
       activePointerId = null;
       svg.classList.remove('is-dragging');
       if (!moved) {
-        paused = !paused;
-        velLon = 0;
-        velLat = 0;
-        svg.classList.toggle('is-paused', paused);
+        setPaused(!paused);
       }
     }
 
+    function cancelDrag(event) {
+      if (!dragging || (activePointerId !== null && event.pointerId !== activePointerId)) return;
+      dragging = false;
+      activePointerId = null;
+      velLon = 0;
+      velLat = 0;
+      svg.classList.remove('is-dragging');
+    }
+
     svg.addEventListener('pointerup', endDrag);
-    svg.addEventListener('pointercancel', endDrag);
+    svg.addEventListener('pointercancel', cancelDrag);
 
     render();
     window.requestAnimationFrame(tick);

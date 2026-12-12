@@ -95,17 +95,15 @@ document.addEventListener('DOMContentLoaded', function() {
   var viewerMonth = normalizeCalendarPart(viewerParams.get('month'), 1, 12);
   var browserToday = new Date();
   var selectedYear = calendarRoot && calendarRoot.getAttribute('data-selected-year');
-  function publicCurrentMonth() {
-    if (!isPublicCalculator || selectedYear !== String(browserToday.getFullYear())) return null;
-    return String(browserToday.getMonth() + 1);
-  }
-
-  var currentMonth = publicCurrentMonth();
-  var targetMonth = viewerMonth || currentMonth || normalizeCalendarPart(
+  var currentMonth = selectedYear === String(browserToday.getFullYear())
+    ? String(browserToday.getMonth() + 1)
+    : null;
+  var scrollTargetMonth = normalizeCalendarPart(
     scrollTarget && scrollTarget.getAttribute('data-month'),
     1,
     12
   );
+  var targetMonth = viewerMonth || scrollTargetMonth || currentMonth;
   var targetDay = viewerMonth
     ? normalizeCalendarPart(viewerParams.get('day'), 1, 31)
     : normalizeCalendarPart(scrollTarget && scrollTarget.getAttribute('data-day'), 1, 31);

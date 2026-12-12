@@ -45,16 +45,32 @@ class RootLandingPageBrowserTest < JavascriptIntegrationTest
       assert_selector '#landing-example-over', visible: :hidden
 
       globe = find('svg.landing-globe.animated-globe.is-interactive')
+      toggle = find('.landing-demo-head button.globe-motion-toggle')
       assert_selector 'svg.landing-globe .globe-surface path[d^="M"]'
       assert_selector 'svg.landing-globe .globe-grid path[d^="M"]'
       assert_not globe[:class].include?('is-paused')
-      globe.click
+      assert_equal 'false', toggle['aria-pressed']
+
+      toggle.click
       assert_selector 'svg.landing-globe.animated-globe.is-interactive.is-paused'
+      assert_equal 'true', toggle['aria-pressed']
+
+      # pointercancel must not unpause a paused globe
+      page.execute_script(<<~JS)
+        const svg = document.querySelector('svg.landing-globe');
+        svg.dispatchEvent(new PointerEvent('pointerdown', { pointerId: 1, clientX: 100, clientY: 100, button: 0 }));
+        svg.dispatchEvent(new PointerEvent('pointercancel', { pointerId: 1, clientX: 100, clientY: 100 }));
+      JS
+      assert_selector 'svg.landing-globe.animated-globe.is-interactive.is-paused'
+
       initial_path = find('svg.landing-globe .globe-surface path')[:d]
       page.driver.browser.action.move_to(globe.native).click_and_hold.move_by(-60, -45).release.perform
       assert_not_equal initial_path, find('svg.landing-globe .globe-surface path')[:d]
-      globe.click
+      assert_selector 'svg.landing-globe.animated-globe.is-interactive.is-paused'
+
+      toggle.click
       assert_selector 'svg.landing-globe.animated-globe.is-interactive:not(.is-paused)'
+      assert_equal 'false', toggle['aria-pressed']
     end
   end
 

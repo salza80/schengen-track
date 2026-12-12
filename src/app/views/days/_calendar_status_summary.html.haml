@@ -37,8 +37,12 @@
         
         -# Status badge (prominent)
         .text-center.mb-3
-          %span.badge.badge-lg.px-3.py-2{class: status_badge_class(@status_summary[:status])}
-            = t("days.status_#{@status_summary[:status]}")
+          - if defined?(@visits) && @visits.empty?
+            %span.badge.badge-lg.status-badge-empty.px-3.py-2
+              = t('visits.no_trips')
+          - else
+            %span.badge.badge-lg.px-3.py-2{class: status_badge_class(@status_summary[:status])}
+              = t("days.status_#{@status_summary[:status]}")
         
         -# Days information (two columns, compact)
         .status-metrics.mb-3

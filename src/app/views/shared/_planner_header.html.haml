@@ -1,0 +1,20 @@
+- active_view = local_assigns.fetch(:active_view, 'trips')
+- show_add_trip = local_assigns.fetch(:show_add_trip, false)
+.planner-header.mb-4
+  .planner-header-copy
+    %p.planner-eyebrow= t('about.home.eyebrow')
+    %h1.planner-title= local_assigns.fetch(:title, t('visits.page_title'))
+    - if local_assigns[:subtitle].present?
+      %p.planner-lead= local_assigns[:subtitle]
+  .planner-header-actions
+    %nav.planner-switch{'aria-label': t('common.main_navigation')}
+      = link_to calculator_visits_path(locale: I18n.locale), class: ['planner-switch-link', ('is-active' if active_view == 'trips')], 'aria-current': (active_view == 'trips' ? 'page' : nil) do
+        %i.fa.fa-plane.me-1{'aria-hidden': 'true'}
+        = t('common.trips')
+      = link_to calculator_days_path(locale: I18n.locale), class: ['planner-switch-link', ('is-active' if active_view == 'calendar')], 'aria-current': (active_view == 'calendar' ? 'page' : nil) do
+        %i.fa.fa-calendar.me-1{'aria-hidden': 'true'}
+        = t('common.calendar')
+    - if show_add_trip
+      %button.btn.btn-add.btn-md.form-btn{'data-action': 'add-visit', 'aria-label': t('visits.add_travel')}
+        %i.fa.fa-plus.me-1{'aria-hidden': 'true'}
+        = t('visits.add_travel')

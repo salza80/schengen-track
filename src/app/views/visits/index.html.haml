@@ -3,20 +3,17 @@
 
 .row.mt-4
   .col-lg-9
+    = render 'shared/planner_header', active_view: 'trips', title: t('visits.page_title'), subtitle: (@visits.empty? ? t('visits.page_description') : nil), show_add_trip: @visits.any?
     - if @visits.count == 0
-      .mb-4
-        %h1.h3.mb-3= t('visits.page_title')
-        %p.lead= t('visits.page_description')
+      .planner-nationality-card.mb-4
         - if anonymous_calculator?
-          %h3.section-heading.mt-0
-            %i.fa.fa-globe.me-2{"aria-hidden" => "true"}
+          %h2.h5.fw-bold.mt-0.mb-3
+            %i.fa.fa-globe.me-2.text-primary{"aria-hidden" => "true"}
             = t('common.select_nationality')
           = render 'shared/calculator_nationality_selector', destination: 'trips', hide_label: true
         - else
-          %p.text-muted
+          %p.text-muted.mb-0
             = t('visits.nationality_set_to', nationality: current_person.nationality.name, settings_link: link_to(t('visits.change_settings'), edit_person_path(current_person, locale: I18n.locale))).html_safe
-    - else
-      %h1.visually-hidden= t('visits.page_title')
 
     - if current_person.visa_required? && (!anonymous_calculator? || calculator_nationality_selected?)
       %h3#visas.section-heading.mt-0
@@ -38,16 +35,9 @@
     - if @visits.any?
       .row.py-1.mb-2
         .col-auto.ms-auto
-          - if @visits.count > 0
-            = link_to calculator_visits_path(locale: I18n.locale, format: "csv"), class: "btn btn-outline-primary btn-md me-2", "aria-label": t('visits.export_to_csv') do
-              %i.fa.fa-download.me-2{"aria-hidden" => "true"}
-              = t('visits.export_to_csv')
-            = link_to calculator_days_path(locale: I18n.locale), class: "btn btn-outline-primary btn-md me-2", "aria-label": t('common.calendar') do
-              %i.fa.fa-calendar.me-2{"aria-hidden" => "true"}
-              = t('common.calendar')
-          %button.btn.btn-add.btn-md.form-btn{"data-action" => "add-visit", "aria-label": t('visits.add_travel')}
-            %i.fa.fa-plus{"aria-hidden" => "true"}
-            = t('visits.add_travel')
+          = link_to calculator_visits_path(locale: I18n.locale, format: "csv"), class: "btn btn-outline-primary btn-md", "aria-label": t('visits.export_to_csv') do
+            %i.fa.fa-download.me-2{"aria-hidden" => "true"}
+            = t('visits.export_to_csv')
 
     .row
       .col-md-12

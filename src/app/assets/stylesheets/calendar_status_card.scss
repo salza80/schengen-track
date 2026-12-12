@@ -1,5 +1,160 @@
 @use "theme" as *;
 
+// Unified planner workspace header & segmented Trips | Calendar switcher
+.planner-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem 1.5rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid $brand-line;
+}
+
+.planner-eyebrow {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: $brand-blue;
+  margin: 0 0 0.35rem;
+}
+
+.planner-title {
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: $brand-ink;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.planner-lead {
+  color: $brand-muted;
+  margin: 0.45rem 0 0;
+  max-width: 56ch;
+  font-size: 0.98rem;
+}
+
+.planner-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.planner-switch {
+  display: inline-flex;
+  background: #edf5fc;
+  padding: 0.25rem;
+  border-radius: 0.65rem;
+  border: 1px solid $brand-line;
+  gap: 0.2rem;
+
+  .planner-switch-link,
+  .planner-switch-link:visited {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.42rem 0.85rem;
+    border-radius: 0.48rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: $brand-muted;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:hover {
+      color: $brand-blue;
+      text-decoration: none;
+    }
+
+    &.is-active {
+      background: $white;
+      color: $brand-blue;
+      box-shadow: 0 1px 3px rgba($brand-navy, 0.1);
+    }
+  }
+}
+
+// Modernized deep-navy rolling-count status card (sidebar & mobile)
+.calendar-sidebar-status {
+  overflow: hidden;
+
+  .planner-status-head {
+    background: radial-gradient(ellipse at 86% 62%, #2471ae, #102f57 75%);
+    color: $white;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 0;
+    padding: 1rem 1.1rem;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset-inline-end: -36px;
+      top: -68px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 1px solid rgba(211, 240, 255, 0.22);
+      box-shadow: inset 0 0 0 22px rgba(211, 240, 255, 0.08), inset 0 0 0 46px rgba(197, 235, 211, 0.09);
+      pointer-events: none;
+    }
+
+    > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    h6 {
+      color: #e2f1ff;
+      font-weight: 700;
+    }
+
+    small {
+      color: #cfe4fa;
+    }
+  }
+}
+
+.planner-meter {
+  height: 6px;
+  border-radius: 999px;
+  background: #dce8f2;
+  overflow: hidden;
+  margin-top: 0.5rem;
+  margin-bottom: 0.75rem;
+
+  .planner-meter-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: #7bb854;
+    transition: width 0.25s ease;
+
+    &.is-warning {
+      background: #e39f24;
+    }
+
+    &.is-overstay {
+      background: #b83a24;
+    }
+  }
+}
+
+.badge.status-badge-empty {
+  background-color: #edf4fa !important;
+  color: $brand-muted !important;
+  border: 1px solid $brand-line;
+}
+
+.planner-nationality-card {
+  background: $white;
+  border: 1px solid $brand-line;
+  border-radius: 1rem;
+  padding: 1.25rem 1.35rem;
+  box-shadow: 0 8px 24px rgba($brand-navy, 0.04);
+}
+
 // Calendar status card styling for mobile
 .calendar-status-card {
   .mobile-status-person-switcher {
@@ -24,15 +179,14 @@
       color: $dark;
       font-weight: 500;
     }
-
   }
 
   // Larger badges for mobile
   .badge-lg {
-    font-size: 1rem;
-    font-weight: 600;
+    font-size: 0.95rem;
+    font-weight: 700;
   }
-  
+
   // Status metrics styling
   .status-metrics {
     .metric-item {
@@ -44,13 +198,13 @@
       }
     }
   }
-  
+
   // Responsive adjustments
   @media (max-width: 575px) {
     .h3 {
       font-size: 2rem;
     }
-    
+
     .btn-sm {
       font-size: 0.875rem;
       padding: 0.5rem 1rem;

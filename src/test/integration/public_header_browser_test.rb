@@ -411,8 +411,8 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     find("nav a[href='/en/visits']", match: :first).click
     assert_equal '/en/visits', page.current_path
     assert_no_selector '#personDropdown'
-    assert_selector 'h3.section-heading .fa-globe'
-    assert_selector 'h3.section-heading', text: I18n.t('common.select_nationality', locale: :en)
+    assert_selector '.planner-nationality-card .fa-globe'
+    assert_selector '.planner-nationality-card', text: I18n.t('common.select_nationality', locale: :en)
     assert_selector 'select[name="nationality_code"]'
     assert_selector 'a', text: I18n.t('common.login', locale: :en)
     assert_selector "a.btn-add[href='/en/visits?open=trip']", text: I18n.t('visits.add_travel', locale: :en)
@@ -566,11 +566,11 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     visa_user_login
     visit visits_path(locale: :en)
 
-    status_blue = find('.calendar-sidebar .card-header.bg-primary', match: :first).style('background-color')
+    assert_selector '.calendar-sidebar .planner-status-head'
     table_headers = all('.bg-table-header th', minimum: 2)
 
     table_headers.each do |header|
-      assert_equal status_blue, header.style('background-color')
+      assert_equal 'rgba(7, 93, 168, 1)', header.style('background-color')['background-color']
     end
 
     tables = all('table.responsive-table', count: 2)
@@ -596,9 +596,9 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     visit people_path(locale: :en)
 
     people_table = find('table.responsive-table')
-    people_header_blue = find('.bg-table-header th', match: :first).style('background-color')
-    status_blue = find('.calendar-sidebar .card-header.bg-primary', match: :first).style('background-color')
-    assert_equal status_blue, people_header_blue
+    people_header_blue = find('.bg-table-header th', match: :first).style('background-color')['background-color']
+    assert_selector '.calendar-sidebar .planner-status-head'
+    assert_equal 'rgba(7, 93, 168, 1)', people_header_blue
     refute_includes people_table[:class].split, 'table-striped'
     assert_no_selector 'table.responsive-table tbody tr.table-active'
     all('table.responsive-table tbody tr', minimum: 1).each do |row|
@@ -611,7 +611,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
 
     page.current_window.resize_to(700, 1000)
     mobile_header = find('table.responsive-table tbody .bg-md-header', match: :first)
-    assert_equal status_blue['background-color'], mobile_header.style('background-color')['background-color']
+    assert_equal 'rgba(7, 93, 168, 1)', mobile_header.style('background-color')['background-color']
     assert_equal 'rgba(255, 255, 255, 1)', mobile_header.style('color')['color']
 
     visit visits_path(locale: :en)

@@ -1,0 +1,28 @@
+- id_prefix = local_assigns.fetch(:id_prefix, 'brand')
+- css_class = local_assigns.fetch(:css_class, 'landing-globe')
+%svg{class: [css_class, 'animated-globe'], viewBox: '0 0 310 294', 'aria-hidden': 'true', fill: 'none'}
+  %defs
+    %clipPath{id: "#{id_prefix}-sphere"}
+      %circle{cx: '158', cy: '145', r: '115'}
+    %radialGradient{id: "#{id_prefix}-ocean", cx: '30%', cy: '24%', r: '80%'}
+      %stop{'stop-color': '#b9e8ff'}
+      %stop{offset: '.46', 'stop-color': '#4ea7e3'}
+      %stop{offset: '1', 'stop-color': '#1472c4'}
+    %linearGradient{id: "#{id_prefix}-land", x2: '1', y2: '1', gradientUnits: 'objectBoundingBox'}
+      %stop{'stop-color': '#eefbc0'}
+      %stop{offset: '1', 'stop-color': '#9ed269'}
+  %circle.globe-halo{cx: '158', cy: '145', r: '126', stroke: '#bfe7ff', 'stroke-opacity': '.24'}
+  %circle{cx: '158', cy: '145', r: '115', fill: "url(##{id_prefix}-ocean)", stroke: '#bdeaff', 'stroke-width': '1.5'}
+  %g{'clip-path': "url(##{id_prefix}-sphere)"}
+    %g.globe-surface
+      %path{d: 'M56 99 68 90 81 99 85 116 78 132 66 137 54 128 49 115ZM87 75 105 63 129 63 139 71 131 80 114 84 104 94 92 90ZM104 111 108 101 118 105 119 117 114 126 107 124ZM130 78 143 54 158 43 171 47 164 55 155 60 150 73 145 87 134 99 130 91ZM123 120 131 109 146 106 153 94 165 83 180 81 187 68 203 54 219 52 235 62 250 73 267 90 277 105 285 132 273 154 250 161 230 148 219 148 208 158 192 155 187 145 176 142 175 153 166 151 161 141 153 139 146 146 151 151 150 160 143 154 136 148 128 145 121 150 109 145 108 132 117 129Z', fill: "url(##{id_prefix}-land)"}
+      %path{d: 'M110 174 129 165 141 168 155 174 176 173 191 181 197 198 205 210 198 220 186 226 179 245 163 261 153 246 145 235 140 219 125 213 114 202 108 189Z', fill: "url(##{id_prefix}-land)"}
+      %g.globe-grid{stroke: '#e6f8ff', 'stroke-opacity': '.48', 'stroke-width': '.85'}
+        %ellipse{cx: '158', cy: '145', rx: '60', ry: '115'}
+        %ellipse{cx: '158', cy: '145', rx: '24', ry: '115'}
+        %ellipse{cx: '158', cy: '145', rx: '115', ry: '40'}
+        %path{d: 'M43 145h230M58 90q100 51 201 0M58 201q100-51 201 0'}
+  %path.globe-route{d: 'M56 152Q91 94 150 114T246 106', stroke: '#f8ffe3', 'stroke-width': '1.8', 'stroke-dasharray': '4 5'}
+  %circle.globe-pin-pulse{cx: '150', cy: '114', r: '8', fill: '#f3ffdc', 'fill-opacity': '.32'}
+  %circle{cx: '150', cy: '114', r: '4', fill: '#f5ffda', stroke: '#1c6593', 'stroke-width': '1.2'}
+  %circle{cx: '247', cy: '105', r: '3', fill: '#efffd6'}

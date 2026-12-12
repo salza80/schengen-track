@@ -78,17 +78,7 @@
   border-radius: 0.6rem;
   font-weight: 700;
   font-size: 1rem;
-  background-color: $brand-blue;
-  border-color: $brand-blue;
-  color: $white;
   text-decoration: none;
-
-  &:hover,
-  &:focus {
-    background-color: #064b87;
-    border-color: #064b87;
-    color: $white;
-  }
 }
 
 .landing-fine {

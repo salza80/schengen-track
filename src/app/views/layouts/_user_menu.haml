@@ -1,52 +1,64 @@
+- signed_in = user_signed_in?
+- account_display_name = signed_in ? (current_user.full_name.presence || current_user.email) : t('common.guest_traveler')
+- avatar_initials = signed_in ? account_display_name.to_s.split.map { |part| part[0] }.first(2).join.upcase.presence || 'U' : 'G'
 %li.nav-item.dropdown.person-switcher
   %a#personDropdown.nav-link.dropdown-toggle.d-flex.align-items-center.py-1{href: "#", "data-bs-toggle": "dropdown", "aria-haspopup": "true", "aria-expanded": "false"}
+    %span.account-avatar.me-2{"aria-hidden": "true"}= avatar_initials
     %span.person-info.d-inline-block
       %span.person-name{dir: "auto"}= current_person.full_name
       %small.person-nationality{dir: "auto"}= current_person.nationality&.localized_name || t('common.person_not_set')
-  .dropdown-menu.dropdown-menu-md-end{"aria-labelledby": "personDropdown"}
-    - current_user_or_guest_user.people.ordered.each do |person|
-      = button_to set_current_person_path(person), class: ['dropdown-item', 'text-start', ('active' if person == current_person)], form: { class: 'dropdown-item-form w-100', data: { turbo: false } } do
-        %span.d-flex.align-items-start
-          - if person == current_person
-            %i.fa.fa-check.me-2{"aria-hidden": "true"}
-          - else
-            %span.me-4
-          .d-inline-block.text-start
-            %div= person.full_name
-            %small.text-muted.d-block= person.nationality&.localized_name || t('common.person_not_set')
-    .header-desktop-only
-      = link_to new_person_path(locale: I18n.locale), class: "dropdown-item" do
-        %i.fa.fa-plus.me-2{"aria-hidden": "true"}
-        = t('common.add_person')
-      = link_to edit_person_path(current_person, locale: I18n.locale), class: "dropdown-item" do
-        %i.fa.fa-edit.me-2{"aria-hidden": "true"}
-        = t('common.edit_current_person')
-      .dropdown-divider
-      = link_to people_path(locale: I18n.locale), class: "dropdown-item" do
-        %i.fa.fa-users.me-2{"aria-hidden": "true"}
-        = t('common.manage_people')
-      .dropdown-divider
-      - if user_signed_in?
+  .dropdown-menu.dropdown-menu-md-end.account-dropdown-menu{"aria-labelledby": "personDropdown"}
+    .account-menu-intro
+      .account-menu-identity{dir: "auto"}= account_display_name
+      %small.text-muted.d-block= signed_in ? t('common.signed_in_account') : t('common.no_account_signed_in')
+    .account-menu-section
+      .account-menu-label= t('common.traveler_settings')
+      - current_user_or_guest_user.people.ordered.each do |person|
+        = button_to set_current_person_path(person), class: ['dropdown-item', 'text-start', ('active' if person == current_person)], form: { class: 'dropdown-item-form w-100', data: { turbo: false } } do
+          %span.d-flex.align-items-start
+            - if person == current_person
+              %i.fa.fa-check.me-2{"aria-hidden": "true"}
+            - else
+              %span.me-4
+            .d-inline-block.text-start
+              %div= person.full_name
+              %small.text-muted.d-block= person.nationality&.localized_name || t('common.person_not_set')
+      .header-desktop-only
+        = link_to edit_person_path(current_person, locale: I18n.locale), class: "dropdown-item" do
+          %i.fa.fa-edit.me-2{"aria-hidden": "true"}
+          = t('common.edit_current_person')
+        = link_to new_person_path(locale: I18n.locale), class: "dropdown-item" do
+          %i.fa.fa-plus.me-2{"aria-hidden": "true"}
+          = t('common.add_person')
+        = link_to people_path(locale: I18n.locale), class: "dropdown-item" do
+          %i.fa.fa-users.me-2{"aria-hidden": "true"}
+          = t('common.manage_people')
+    .account-menu-section.header-desktop-only
+      .account-menu-label= t('common.account_settings')
+      - if signed_in
         = link_to my_details_path(locale: I18n.locale), class: "dropdown-item" do
           %i.fa.fa-user-cog.me-2{"aria-hidden": "true"}
           = t('common.manage_account')
       - else
-        = link_to new_user_registration_path(locale: I18n.locale), class: "dropdown-item text-primary fw-bold" do
+        = link_to new_user_registration_path(locale: I18n.locale), class: "dropdown-item account-menu-cta" do
           %i.fa.fa-user-plus.me-2{"aria-hidden": "true"}
           = t('common.register_to_save')
-%li.nav-item.header-mobile-only
-  = link_to new_person_path(locale: I18n.locale), class: "nav-link" do
-    %i.fa.fa-plus.me-2{"aria-hidden": "true"}
-    = t('common.add_person')
+        = link_to new_user_session_path(locale: I18n.locale), class: "dropdown-item" do
+          %i.fa.fa-sign-in-alt.me-2{"aria-hidden": "true"}
+          = t('common.login')
 %li.nav-item.header-mobile-only
   = link_to edit_person_path(current_person, locale: I18n.locale), class: "nav-link" do
     %i.fa.fa-edit.me-2{"aria-hidden": "true"}
     = t('common.edit_current_person')
 %li.nav-item.header-mobile-only
+  = link_to new_person_path(locale: I18n.locale), class: "nav-link" do
+    %i.fa.fa-plus.me-2{"aria-hidden": "true"}
+    = t('common.add_person')
+%li.nav-item.header-mobile-only
   = link_to people_path(locale: I18n.locale), class: "nav-link" do
     %i.fa.fa-users.me-2{"aria-hidden": "true"}
     = t('common.manage_people')
-- if user_signed_in?
+- if signed_in
   %li.nav-item.header-mobile-only
     = link_to my_details_path(locale: I18n.locale), class: "nav-link" do
       %i.fa.fa-user-cog.me-2{"aria-hidden": "true"}
@@ -56,7 +68,7 @@
     = link_to new_user_registration_path(locale: I18n.locale), class: "nav-link text-primary fw-bold" do
       %i.fa.fa-user-plus.me-2{"aria-hidden": "true"}
       = t('common.register_to_save')
-- if user_signed_in?
+- if signed_in
   %li.nav-item.header-auth-item.d-flex.align-items-center.justify-content-end
     %form#logout-form.m-0{action: destroy_user_session_path, method: :post}
       = hidden_field_tag :_method, :delete
@@ -67,5 +79,5 @@
 - else
   %li.nav-item.header-auth-item.d-flex.align-items-center.justify-content-end
     = link_to new_user_session_path(locale: I18n.locale), class: 'btn btn-primary btn-md header-auth-button ms-2' do
-      %i.fa.fa-sign-in-alt.me-2
+      %i.fa.fa-sign-in-alt.me-2{"aria-hidden": "true"}
       = t('common.login')

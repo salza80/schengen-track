@@ -1,7 +1,7 @@
 - rtl_layout = rtl_locale?
 - trip_cta_path = calculator_visits_path(locale: I18n.locale, open: 'trip')
 %nav.navbar.navbar-expand-header.navbar-light.bg-white.site-header.sticky-top{role: "navigation", "aria-label": t('common.main_navigation'), dir: (rtl_layout ? 'ltr' : nil)}
-  %a.navbar-brand.header-brand.px-3{:href => calculator_visits_path(locale: I18n.locale)}
+  %a.navbar-brand.header-brand.px-3{:href => root_path(locale: I18n.locale)}
     = image_tag("logo.svg", alt: t('common.schengen_calculator'), width: 48, height: 48)
     %span.navbar-text.site-title{dir: "auto"}
       = t('common.schengen_calculator')
@@ -9,18 +9,14 @@
     %span.navbar-toggler-icon
   .collapse.navbar-collapse{id: "navbarContent"}
     %ul.navbar-nav.nav-tabs.mx-auto
-      %li.nav-item{class: (active_if(controller: 'visits')) }
-        %a.nav-link{href: calculator_visits_path(locale: I18n.locale) }
-          %i.fa.fa-plane.me-2{"aria-hidden": "true"}
-          = t('common.trips')
-      %li.nav-item{class: (active_if(controller: 'days'))}
-        %a.nav-link{href: calculator_days_path(locale: I18n.locale)}
-          %i.fa.fa-calendar.me-2{"aria-hidden": "true"}
-          = t('common.calendar')
+      %li.nav-item{class: ('active' if %w[visits days].include?(controller_name))}
+        %a.nav-link{href: calculator_visits_path(locale: I18n.locale)}
+          %i.fa.fa-calendar-check.me-2{"aria-hidden": "true"}
+          = t('common.planner')
       %li.nav-item{class: ('active' if controller_name == 'about' && action_name == 'about')}
         %a.nav-link{href: about_path(locale: I18n.locale)}
-          %i.fa.fa-info-circle.me-2{"aria-hidden": "true"}
-          = t('common.about')
+          %i.fa.fa-compass.me-2{"aria-hidden": "true"}
+          = t('common.guide')
       %li.nav-item{class: (active_if(controller: 'blogs'))}
         %a.nav-link{href: blog_index_path(locale: I18n.locale)}
           %i.fa.fa-book.me-2{"aria-hidden": "true"}

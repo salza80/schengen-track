@@ -4,7 +4,7 @@ pt-BR:
     meta_description: Aprenda a usar a calculadora gratuita de 90/180 dias Schengen. Entenda os requisitos de visto, rastreie suas estadias europeias e planeje viagens para 29 países Schengen.
     page_title: Sobre a Calculadora Schengen
   common:
-    about: Sobre
+    account_settings: Configurações da conta
     add_person: Adicionar nova pessoa
     as_of: Em
     back: Voltar
@@ -27,6 +27,8 @@ pt-BR:
     edit_current_person: Editar pessoa atual
     edit_my_details: Editar Meus Detalhes
     'false': Não
+    guest_traveler: Viajante convidado
+    guide: Guia
     home: Início
     invalid_nationality: Selecione uma nacionalidade válida.
     keep_plans_description: Crie uma conta gratuita para salvar suas viagens.
@@ -42,16 +44,20 @@ pt-BR:
     nationality_help: Sua nacionalidade determina quais regras de Schengen e controles de visto são exibidos.
     nationality_summary: 'Nacionalidade: %{nationality}'
     'no': Não
+    no_account_signed_in: Nenhuma conta conectada
     no_days: Nº de Dias
     of: de
     person_not_set: Não definido
+    planner: Planejador
     privacy_policy: Política de Privacidade
     register_to_save: Registre-se para manter seus planos
     save: Salvar
     schengen_calculator: Calculadora Schengen
     select_nationality: Selecione sua nacionalidade
+    signed_in_account: Conectado
     to: até
     toggle_navigation: Abrir ou fechar o menu de navegação
+    traveler_settings: Configurações do viajante
     trips: Viagens
     'true': Sim
     update_nationality: Atualizar nacionalidade

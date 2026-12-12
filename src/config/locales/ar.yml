@@ -4,7 +4,7 @@ ar:
     meta_description: تعرّف على كيفية استخدام حاسبة شنغن المجانية لقاعدة ٩٠/١٨٠ يوماً. افهم متطلبات التأشيرات، وتتبع إقاماتك الأوروبية، وخطّط لرحلاتك إلى ٢٩ دولة في منطقة شنغن.
     page_title: عن حاسبة شنغن
   common:
-    about: حول
+    account_settings: إعدادات الحساب
     add_person: إضافة شخص جديد
     as_of: اعتباراً من
     back: رجوع
@@ -27,6 +27,8 @@ ar:
     edit_current_person: تعديل الشخص الحالي
     edit_my_details: تعديل بياناتي
     'false': لا
+    guest_traveler: مسافر ضيف
+    guide: الدليل
     home: الرئيسية
     invalid_nationality: يرجى اختيار جنسية صالحة.
     keep_plans_description: أنشئ حساباً مجانياً لحفظ رحلاتك.
@@ -42,16 +44,20 @@ ar:
     nationality_help: تحدد جنسيتك قواعد شنغن وخيارات التأشيرة التي تظهر لك.
     nationality_summary: 'الجنسية: %{nationality}'
     'no': لا
+    no_account_signed_in: لم يتم تسجيل الدخول
     no_days: عدد الأيام
     of: من
     person_not_set: غير محدد
+    planner: المخطط
     privacy_policy: سياسة الخصوصية
     register_to_save: سجّل للاحتفاظ بخططك
     save: حفظ
     schengen_calculator: حاسبة شنغن
     select_nationality: اختر جنسيتك
+    signed_in_account: تم تسجيل الدخول
     to: إلى
     toggle_navigation: فتح قائمة التنقل أو إغلاقها
+    traveler_settings: إعدادات المسافر
     trips: الرحلات
     'true': نعم
     update_nationality: تحديث الجنسية

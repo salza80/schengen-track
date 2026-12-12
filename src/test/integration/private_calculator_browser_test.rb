@@ -29,7 +29,7 @@ class PrivateCalculatorBrowserTest < JavascriptIntegrationTest
 
     visit about_path(locale: :en)
     within('nav .nav-tabs') do
-      find_link('Trips', href: visits_path(locale: :en), exact: true).click
+      find_link('Planner', href: visits_path(locale: :en), exact: true).click
     end
 
     assert_current_path private_visits_path(locale: :en)

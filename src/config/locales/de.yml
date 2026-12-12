@@ -5,7 +5,7 @@ de:
     meta_description: Erfahren Sie, wie Sie den kostenlosen Schengen 90/180-Tage-Rechner verwenden. Verstehen Sie Visa-Anforderungen, verfolgen Sie Ihre Aufenthalte in Europa und planen Sie Reisen in 29 Schengen-Länder.
     page_title: Über Schengen-Rechner
   common:
-    about: Über uns
+    account_settings: Kontoeinstellungen
     add_person: Neue Person hinzufügen
     as_of: Stand
     back: Zurück
@@ -28,6 +28,8 @@ de:
     edit_current_person: Aktuelle Person bearbeiten
     edit_my_details: Meine Angaben bearbeiten
     'false': Nein
+    guest_traveler: Gastreisender
+    guide: Leitfaden
     home: Startseite
     invalid_nationality: Bitte wählen Sie eine gültige Nationalität.
     keep_plans_description: Erstellen Sie ein kostenloses Konto, um Ihre Reisen zu speichern.
@@ -43,16 +45,20 @@ de:
     nationality_help: Ihre Nationalität bestimmt, welche Schengen-Regeln und Visumangaben angezeigt werden.
     nationality_summary: 'Nationalität: %{nationality}'
     'no': Nein
+    no_account_signed_in: Kein Konto angemeldet
     no_days: Anzahl der Tage
     of: von
     person_not_set: Nicht festgelegt
+    planner: Planer
     privacy_policy: Datenschutzbestimmungen
     register_to_save: Registrieren Sie sich, um Ihre Pläne dauerhaft zu behalten
     save: Speichern
     schengen_calculator: Schengen-Rechner
     select_nationality: Wählen Sie Ihre Nationalität
+    signed_in_account: Angemeldet
     to: bis
     toggle_navigation: Navigationsmenü ein- oder ausblenden
+    traveler_settings: Reisenden-Einstellungen
     trips: Reisen
     'true': Ja
     update_nationality: Nationalität aktualisieren

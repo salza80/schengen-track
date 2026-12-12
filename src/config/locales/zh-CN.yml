@@ -9,7 +9,7 @@ zh-CN:
         one: 用户
         other: 用户
   common:
-    about: 关于
+    account_settings: 账号设置
     add_person: 添加新人员
     as_of: 截至
     back: 返回
@@ -32,6 +32,8 @@ zh-CN:
     edit_current_person: 编辑当前人员
     edit_my_details: 编辑我的详细信息
     'false': 否
+    guest_traveler: 访客旅客
+    guide: 指南
     home: 首页
     invalid_nationality: 请选择有效的国籍。
     keep_plans_description: 创建免费账户以保存您的行程。
@@ -47,16 +49,20 @@ zh-CN:
     nationality_help: 您的国籍决定显示哪些申根规则和签证选项。
     nationality_summary: 国籍：%{nationality}
     'no': 否
+    no_account_signed_in: 未登录账号
     no_days: 无日
     of: 的
     person_not_set: 未设置
+    planner: 规划器
     privacy_policy: 隐私政策
     register_to_save: 注册以长期保留您的计划
     save: 保存
     schengen_calculator: 申根签证计算器
     select_nationality: 选择您的国籍
+    signed_in_account: 已登录
     to: 至
     toggle_navigation: 展开或收起导航菜单
+    traveler_settings: 旅客设置
     trips: 行程
     'true': 是
     update_nationality: 更新国籍

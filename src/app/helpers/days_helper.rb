@@ -17,6 +17,43 @@ module DaysHelper
     (day.entered_country || day.exited_country)&.name || t('days.legend_outside')
   end
 
+  # Concise, localized accessible name for a calendar day cell (#299).
+  # Keeps ordinary empty dates short while announcing trip, rolling count, overstay, and visa status.
+  def day_cell_aria_label(day)
+    parts = [l(day.the_date, format: :long)]
+    tracked = day.hasCountry? || day.schengen_days_count.to_i.positive? || day.overstay_days.positive?
+    visa_issue = day.respond_to?(:user_requires_visa?) && day.user_requires_visa? && day.schengen? &&
+                 (day.visa.nil? || !day.visa_valid? || (day.has_limited_entries? && !day.visa_entry_valid?))
+
+    return parts.first unless tracked || visa_issue
+
+    parts << day_country_name(day) if day.hasCountry?
+
+    if !day.freedom_of_movement? && day.schengen_days_count
+      parts << t('days.tooltip.days_used', count: day.schengen_days_count, default: "Days used: #{day.schengen_days_count}/90")
+    end
+
+    if day.overstay_days.positive?
+      parts << t('days.tooltip.overstay', count: day.overstay_days)
+    end
+
+    if day.respond_to?(:user_requires_visa?) && day.user_requires_visa? && day.schengen?
+      if day.visa.nil?
+        parts << t('days.tooltip.no_visa')
+      elsif !day.visa_valid?
+        parts << t('days.tooltip.outside_visa')
+      elsif day.has_limited_entries?
+        parts << if day.visa_entry_valid?
+                   t('days.tooltip.entries', count: day.visa_entry_count, total: day.visa_entries_allowed)
+                 else
+                   t('days.tooltip.entries_exceeded', count: day.visa_entry_count, total: day.visa_entries_allowed)
+                 end
+      end
+    end
+
+    parts.join('. ')
+  end
+
   # Returns CSS class for day cell based on status
   def day_cell_class(day)
     # Check for critical violations first

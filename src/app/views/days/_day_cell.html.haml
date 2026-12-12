@@ -1,13 +1,13 @@
 - missing_visa = day.user_requires_visa? && day.schengen? && day.visa.nil?
 - prior_overstay = @calendar_calculator.recent_schengen_overstay?(before: day.the_date)
-.calendar-cell.day-cell{role: 'button', tabindex: '-1', 'aria-label': l(day.the_date, format: :long), 'aria-haspopup': 'dialog', class: [day_cell_class(day), (day.hasCountry? ? 'has-travel' : nil), (is_today?(day) && !@public_calculator_page ? 'current-day' : nil)], data: {bs_toggle: 'tooltip', bs_placement: 'top', bs_html: true, bs_title: day_tooltip(day, prior_overstay: prior_overstay), date: day.the_date.to_s, visa_missing: (true if missing_visa)}}
+.calendar-cell.day-cell{role: 'button', tabindex: '-1', 'aria-label': day_cell_aria_label(day), 'aria-haspopup': 'dialog', class: [day_cell_class(day), (day.hasCountry? ? 'has-travel' : nil), (is_today?(day) && !@public_calculator_page ? 'current-day' : nil)], data: {bs_toggle: 'tooltip', bs_placement: 'top', bs_html: true, bs_title: day_tooltip(day, prior_overstay: prior_overstay), date: day.the_date.to_s, visa_missing: (true if missing_visa)}}
   .day-number= day.the_date.day
 
   - if day.hasCountry?
     .day-country
       %small= day_country_name(day)
 
-  - if day.schengen_days_count
+  - if day.schengen_days_count && (day.hasCountry? || day.schengen_days_count.positive?)
     .day-count
       %small
         %strong= day.schengen_days_count

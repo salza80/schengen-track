@@ -136,6 +136,13 @@
           .faq-answer
             %p= t('about.about.faq.q1.answer')
 
+        %details.faq-item#faq-q11{open: true}
+          %summary.faq-summary
+            %h3.faq-question
+              = t('about.about.faq.q11.question')
+          .faq-answer
+            %p= t('about.about.faq.q11.answer')
+
         %details.faq-item#faq-q2
           %summary.faq-summary
             %h3.faq-question
@@ -152,6 +159,21 @@
             - if I18n.locale == :en
               %p= link_to t('about.about.faq.q3.calculator_link'), visits_path(locale: I18n.locale)
               %p= link_to t('about.about.faq.q3.source_link'), ApplicationController::SHORT_STAY_CALCULATOR_SOURCE_URL
+
+        %details.faq-item#faq-q12
+          %summary.faq-summary
+            %h3.faq-question
+              = t('about.about.faq.q12.question')
+          .faq-answer
+            %p= t('about.about.faq.q12.answer')
+
+        %details.faq-item#faq-q13
+          %summary.faq-summary
+            %h3.faq-question
+              = t('about.about.faq.q13.question')
+          .faq-answer
+            %p= t('about.about.faq.q13.answer')
+            %p= link_to t('about.about.faq.q13.source_link'), ApplicationController::EES_FAQ_SOURCE_URL, target: :_blank, rel: 'noopener noreferrer'
 
         %details.faq-item#faq-q4
           %summary.faq-summary

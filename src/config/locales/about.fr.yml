@@ -76,11 +76,21 @@ fr:
         q10:
           answer: Oui, la calculatrice Schengen est entièrement gratuite. Vous pouvez calculer vos séjours, ajouter un nombre illimité d'enregistrements de voyage et même vous inscrire pour un compte gratuit afin de enregistrer vos voyages. Aucune carte de crédit requise, aucun frais caché.
           question: La calculatrice Schengen est-elle gratuite ?
+        q11:
+          answer: 'C’est 90 jours pour l’ensemble de l’espace Schengen cumulé, pas par pays. Par exemple, 30 jours en Espagne plus 30 jours en France consomment 60 jours du même quota. Deux cas souvent confondus : la Suisse fait partie de Schengen (les jours comptent), tandis que l’Irlande n’en fait pas partie (les jours ne comptent pas).'
+          question: Est-ce 90 jours par pays ou 90 jours pour tout l’espace Schengen ?
+        q12:
+          answer: 'Les jours autorisés par un visa national long séjour (type D) ou un titre de séjour dans le pays émetteur ne comptent pas dans la limite 90/180. En revanche, les courts séjours dans d’autres pays Schengen comptent généralement, et l’expiration d’un titre ne donne pas automatiquement droit à 90 nouveaux jours : vérifiez auprès des autorités nationales.'
+          question: Les jours sous titre de séjour ou visa long séjour comptent-ils dans les 90 jours ?
+        q13:
+          answer: Notre calculateur utilise les dates que vous saisissez, tandis que le système européen d’entrée/sortie (EES) s’appuie sur les enregistrements officiels aux frontières. Un écart provient généralement d’une erreur de saisie, d’un passage non enregistré ou d’un titre de séjour national. Consultez la FAQ officielle EES pour savoir qui contacter en cas d’erreur.
+          question: Pourquoi l’outil EES de l’UE affiche-t-il un nombre de jours différent ?
+          source_link: FAQ officielle du système européen d’entrée/sortie (EES)
         q2:
-          answer: Pour chaque jour passé dans l’espace Schengen, comptez ce jour et les 179 jours précédents. Les jours d’entrée et de sortie comptent tous les deux. Vous ne pouvez pas dépasser 90 jours de séjour sur chacune de ces périodes.
+          answer: Pour chaque jour passé dans l’espace Schengen, comptez ce jour et les 179 jours précédents. Les jours d’entrée et de sortie comptent comme des jours calendaires entiers, pas par tranches de 24 heures (par exemple, arriver vendredi et repartir dimanche = 3 jours ; arriver et repartir vendredi = 1 jour). Vous ne devez jamais dépasser 90 jours sur cette fenêtre.
           question: Comment la période de 180 jours est-elle calculée ?
         q3:
-          answer: Chaque jour passé dans l’espace Schengen sort du décompte glissant au bout de 180 jours. Saisissez vos dates de voyage pour connaître le nombre de jours disponibles pour votre séjour prévu.
+          answer: Quitter l’espace Schengen ne remet pas vos 90 jours à zéro. S’il vous reste des jours, vous pouvez revenir avant 90 jours d’absence, tant que chaque jour prévu respecte la limite de 90 jours sur les 180 jours glissants. Par exemple, du 1er janvier au 1er mars 2027 utilise 60 jours, et un retour du 1er au 30 avril utilise les 30 jours restants ; rester jusqu’au 1er mai porterait le total à 91 jours.
           calculator_link: Vérifiez vos dates avec le calculateur Schengen
           question: Puis-je réinitialiser mes 90 jours en quittant l'espace Schengen ?
           source_link: Calculateur et guide de court séjour de la Commission européenne

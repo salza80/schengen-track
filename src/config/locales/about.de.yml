@@ -76,11 +76,21 @@ de:
         q10:
           answer: Ja, der Schengen-Rechner ist völlig kostenlos nutzbar. Sie können Ihre Aufenthalte berechnen, unbegrenzte Reiseaufzeichnungen hinzufügen und sich sogar für ein kostenloses Konto registrieren, um Ihre Reisen zu speichern. Keine Kreditkarte erforderlich, keine versteckten Gebühren.
           question: Ist der Schengen-Rechner kostenlos?
+        q11:
+          answer: 'Die 90 Tage gelten für den gesamten Schengen-Raum zusammen, nicht pro Land. 30 Tage in Spanien plus 30 Tage in Frankreich verbrauchen also 60 Tage desselben Kontingents. Zwei oft verwechselte Fälle: Die Schweiz gehört zu Schengen (Tage zählen), Irland gehört nicht dazu (Tage zählen nicht).'
+          question: Gelten die 90 Tage pro Land oder für den gesamten Schengen-Raum?
+        q12:
+          answer: Aufenthalte mit einem nationalen Visum (Typ D) oder einer Aufenthaltserlaubnis im ausstellenden Schengen-Staat zählen nicht zum 90/180-Tage-Limit. Kurzbesuche in anderen Schengen-Ländern zählen jedoch in der Regel mit, und eine auslaufende Aufenthaltserlaubnis gewährt nicht automatisch neue 90 Tage — prüfen Sie die nationalen Regeln.
+          question: Zählen Tage mit einer Aufenthaltserlaubnis oder einem nationalen Visum zu den 90 Tagen?
+        q13:
+          answer: Unser Planer rechnet mit den von Ihnen eingegebenen Daten, während das EU-Einreise-/Ausreisesystem (EES) offizielle Grenzdaten verwendet. Abweichungen entstehen meist durch Tippfehler, nicht erfasste Grenzkontrollen oder Tage mit nationalem Aufenthaltstitel. In den offiziellen EES-FAQ erfahren Sie, wie Sie Ihren Eintrag prüfen oder korrigieren lassen.
+          question: Warum zeigt der EU-EES-Prüfer eine andere Anzahl von Tagen an?
+          source_link: Offizielle FAQ zum EU-Einreise-/Ausreisesystem (EES)
         q2:
-          answer: Zählen Sie für jeden Aufenthaltstag im Schengen-Raum diesen Tag und die 179 Tage davor. Sowohl der Einreise- als auch der Ausreisetag zählen. In keinem dieser Zeiträume dürfen Sie sich länger als 90 Tage dort aufhalten.
+          answer: Für jeden Tag im Schengen-Raum zählen dieser Tag und die vorherigen 179 Tage. Ein- und Ausreisetag zählen als volle Kalendertage, nicht als 24-Stunden-Blöcke (z. B. Einreise Freitag, Ausreise Sonntag = 3 Tage; Ein- und Ausreise am Freitag = 1 Tag). In keinem 180-Tage-Fenster dürfen 90 Tage überschritten werden.
           question: Wie wird der 180-Tage-Zeitraum berechnet?
         q3:
-          answer: Jeder Aufenthaltstag im Schengen-Raum fällt nach 180 Tagen aus der rollierenden Berechnung. Geben Sie Ihre Reisedaten ein, um die verfügbaren Tage für Ihren geplanten Aufenthalt zu berechnen.
+          answer: 'Das Verlassen des Schengen-Raums setzt Ihre 90 Tage nicht zurück. Wenn Sie noch Tage übrig haben, können Sie zurückkehren, solange jeder geplante Aufenthaltstag zusammen mit den vorherigen 179 Tagen innerhalb von 90 Tagen bleibt. Beispiel: 1. Januar bis 1. März 2027 verbraucht 60 Tage; eine Rückkehr vom 1. bis 30. April nutzt die restlichen 30 Tage. Ein Verbleib bis zum 1. Mai ergäbe 91 Tage.'
           calculator_link: Prüfen Sie Ihre Reisedaten mit dem Schengen-Rechner
           question: Kann ich meine 90 Tage zurücksetzen, indem ich den Schengen-Raum verlasse?
           source_link: Kurzaufenthaltsrechner und Leitfaden der Europäischen Kommission

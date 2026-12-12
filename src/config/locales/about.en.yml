@@ -76,11 +76,21 @@ en:
         q10:
           answer: Yes, the Schengen Calculator is completely free to use. You can calculate your stays, add unlimited travel records, and even register for a free account to save your trips. No credit card required, no hidden fees.
           question: Is the Schengen Calculator free to use?
+        q11:
+          answer: 'It is 90 days across the entire Schengen Area combined, not per country. For example, spending 30 days in Spain and 30 days in France uses 60 days of the same 90-day allowance. Two easy-to-miss cases: Switzerland is in Schengen so days there count, while Ireland is outside Schengen so days there do not count.'
+          question: Is it 90 days per country or 90 days across all of Schengen?
+        q12:
+          answer: Days authorized under a national long-stay (Type D) visa or residence permit in the issuing Schengen country do not count toward the 90/180-day short-stay limit. However, short visits to other Schengen countries generally count toward the 90/180-day limit, and an expiring permit does not automatically grant a fresh 90-day stay — check with the relevant national authorities before staying on.
+          question: Do days on a residence permit or long-stay visa count toward my 90 days?
+        q13:
+          answer: Our planner calculates from the entry and exit dates you enter, whereas the EU Entry/Exit System (EES) uses official border crossing records. Differences usually come from a typo in your dates, an unrecorded or delayed border scan, or days covered by a national permit. Check the official EES FAQ for how to review or correct your border record.
+          question: Why does the EU’s EES checker show a different number of days?
+          source_link: Official EU Entry/Exit System (EES) FAQ
         q2:
-          answer: For each day you spend in Schengen, count that day and the previous 179 days. Both your entry and exit days count. You must not spend more than 90 days in any such window.
+          answer: For each day you spend in Schengen, count that day and the previous 179 days. Both your entry and exit dates count as full calendar days — not 24-hour blocks (for example, entering on Friday and leaving on Sunday counts as 3 days; entering and leaving on Friday counts as 1 day). You must not exceed 90 days in any such window.
           question: How is the 180-day period calculated?
         q3:
-          answer: If you have days left, you may be able to return to Schengen before spending 90 days away. Leaving does not reset the clock. Each day of your planned stay must fit within the 90-day limit when you count that day and the previous 179 days. For example, 1 January to 1 March 2027 uses 60 days, including entry and exit. With no other stays, a return trip from 1 to 30 April uses the remaining 30 days. Staying through 1 May would bring the total to 91. This checks the day count only, not whether you meet the other entry requirements.
+          answer: Leaving Schengen does not reset your 90 days. If you have days left, you may be able to return before spending 90 days away, as long as each day of your planned stay fits within 90 days when you count that day and the previous 179 days. For example, 1 January to 1 March 2027 uses 60 days, including entry and exit. With no other stays, a return trip from 1 to 30 April uses the remaining 30 days. Staying through 1 May would bring the total to 91. This checks the day count only, not whether you meet the other entry requirements.
           calculator_link: Check your dates with the Schengen Calculator
           question: When can I return to Schengen after leaving?
           source_link: European Commission short-stay calculator and guide

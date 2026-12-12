@@ -40,10 +40,13 @@ class RootLandingPageTest < ActionDispatch::IntegrationTest
     about_faq = about_schemas.find { |s| s['@type'] == 'FAQPage' }
     assert about_page, 'Expected AboutPage schema on /en/about'
     assert_equal 2, about_page.dig('breadcrumb', 'itemListElement').length
-    assert_equal 10, about_faq['mainEntity'].length
+    assert_equal 13, about_faq['mainEntity'].length
     assert_select 'details#faq-q8'
     assert_select 'details#faq-q9'
     assert_select 'details#faq-q10'
+    assert_select 'details#faq-q11'
+    assert_select 'details#faq-q12'
+    assert_select 'details#faq-q13'
   end
 end
 

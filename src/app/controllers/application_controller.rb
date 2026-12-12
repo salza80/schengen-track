@@ -12,6 +12,7 @@ class ApplicationController < ActionController::Base
   AIRPORT_TRANSIT_SOURCE_URL = 'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en'.freeze
   UK_SCHENGEN_TRAVEL_SOURCE_URL = 'https://www.gov.uk/travel-to-eu-schengen-area'.freeze
   ETIAS_LAUNCH_SOURCE_URL = 'https://publications.europa.eu/resource/cellar/43630bfa-ed7f-11f1-a9c0-01aa75ed71a1.0001.03/DOC_1'.freeze
+  EES_FAQ_SOURCE_URL = 'https://travel-europe.europa.eu/en/ees/faq'.freeze
 
   BLOG_OFFICIAL_SOURCE_URLS = [
     SCHENGEN_AREA_SOURCE_URL,
@@ -27,6 +28,7 @@ class ApplicationController < ActionController::Base
     ETIAS_OVERVIEW_SOURCE_URL,
     ETIAS_FEE_SOURCE_URL,
     ETIAS_LAUNCH_SOURCE_URL,
+    EES_FAQ_SOURCE_URL,
     AIRPORT_TRANSIT_SOURCE_URL,
     UK_SCHENGEN_TRAVEL_SOURCE_URL
   ].freeze

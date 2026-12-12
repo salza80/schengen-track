@@ -184,7 +184,8 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
       assert_select 'a[href=?]', ApplicationController::SCHENGEN_AREA_SOURCE_URL
       assert_select 'a[href=?]', ApplicationController::UK_SCHENGEN_TRAVEL_SOURCE_URL
       schema = json_ld_objects.find { |item| item['@type'] == 'FAQPage' }
-      assert_equal answer, schema.fetch('mainEntity')[6].dig('acceptedAnswer', 'text')
+      transit_entry = schema.fetch('mainEntity').find { |entry| entry['name'] == I18n.t('about.about.faq.q7.question', locale: locale) }
+      assert_equal answer, transit_entry&.dig('acceptedAnswer', 'text')
     end
   end
 

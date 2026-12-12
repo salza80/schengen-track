@@ -145,6 +145,7 @@
     '#new': true,
     '#additional': true,
     '#faq-q1': true,
+    '#faq-q4': true,
     '#faq-q5': true,
     '#faq-q6': true,
     '#faq-q7': true,

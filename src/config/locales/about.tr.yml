@@ -76,11 +76,21 @@ tr:
         q10:
           answer: Evet, Schengen Hesaplayıcı tamamen ücretsizdir. Kalışlarınızı hesaplayabilir, sınırsız seyahat kayıtları ekleyebilir ve hatta seyahatlerinizi kaydetmek için ücretsiz bir hesap oluşturabilirsiniz. Kredi kartı gerekmez, gizli ücret yoktur.
           question: Schengen Hesaplayıcı kullanımı ücretsiz mi?
+        q11:
+          answer: 'Ülke başına değil, tüm Schengen Bölgesi genelinde toplam 90 gündür. Örneğin İspanya’da 30 gün ve Fransa’da 30 gün kalmak aynı 90 günlük haktan 60 gün kullanır. Sık karıştırılan iki örnek: İsviçre Schengen’e dahildir (günler sayılır), İrlanda dahil değildir (günler sayılmaz).'
+          question: 90 gün ülke başına mı, yoksa tüm Schengen Bölgesi için mi geçerli?
+        q12:
+          answer: İzni veren Schengen ülkesinde ulusal uzun süreli (D tipi) vize veya oturum izni kapsamındaki günler 90/180 sınırına sayılmaz. Ancak diğer Schengen ülkelerine yapılan kısa geziler genellikle sayılır ve süresi dolan bir izin otomatik olarak yeni 90 gün hakkı vermez — kalmaya devam etmeden önce ulusal makamlara danışın.
+          question: Oturum izni veya uzun süreli vizeyle geçirilen günler 90 güne sayılır mı?
+        q13:
+          answer: Planlayıcımız sizin girdiğiniz tarihleri kullanır; AB Giriş/Çıkış Sistemi (EES) ise resmi sınır geçiş kayıtlarını kullanır. Farklılıklar genellikle tarih hatasından, eksik sınır taramasından veya ulusal izin kapsamındaki günlerden kaynaklanır. Kaydınızı nasıl kontrol edip düzelteceğinizi resmi EES SSS sayfasından inceleyin.
+          question: AB’nin EES kontrol aracı neden farklı bir gün sayısı gösteriyor?
+          source_link: Resmi AB Giriş/Çıkış Sistemi (EES) SSS
         q2:
-          answer: Schengen Bölgesi’nde geçirdiğiniz her gün için o günü ve önceki 179 günü sayın. Hem giriş hem çıkış günü sayılır. Bu dönemlerin hiçbirinde Schengen’de 90 günden fazla kalamazsınız.
+          answer: Schengen’de geçirdiğiniz her gün için o günü ve önceki 179 günü sayın. Giriş ve çıkış günleri 24 saatlik bloklar değil tam takvim günü olarak sayılır (örneğin Cuma giriş, Pazar çıkış = 3 gün; Cuma giriş ve aynı gün çıkış = 1 gün). Hiçbir 180 günlük pencerede 90 gün aşılmamalıdır.
           question: 180 günlük dönem nasıl hesaplanır?
         q3:
-          answer: Schengen bölgesinde geçirdiğiniz her gün 180 gün sonra hesaptan çıkar. Planladığınız konaklama için kaç gününüz olduğunu görmek üzere seyahat tarihlerinizi girin.
+          answer: Schengen’den ayrılmak 90 gün hakkınızı sıfırlamaz. Kalan gününüz varsa, planladığınız her gün önceki 179 günle birlikte 90 gün içinde kaldığı sürece 90 gün beklemeden dönebilirsiniz. Örneğin 1 Ocak – 1 Mart 2027 arası 60 gün kullanır; 1 – 30 Nisan dönüşü kalan 30 günü kullanır. 1 Mayıs’a kadar kalmak toplamı 91 güne çıkarır.
           calculator_link: Schengen Hesaplayıcı ile tarihlerinizi kontrol edin
           question: Schengen Bölgesi'nden çıkarak 90 günümü sıfırlayabilir miyim?
           source_link: Avrupa Komisyonu kısa süreli kalış hesaplayıcısı ve rehberi

@@ -37,7 +37,12 @@ class VisitFormLocalizationTest < ActionDispatch::IntegrationTest
       assert_response :success
       [expected_dates.fetch(locale), I18n.l(dates[:exit_date], locale: locale, format: :travel)].each do |date|
         assert_select '.trips-table .trip-dates .text-nowrap', text: date, count: 1
-        assert_select '.responsive-table:not(.trips-table) tbody th .text-nowrap', text: date, count: 1
+      end
+
+      get private_visas_path(locale: locale)
+      assert_response :success
+      [expected_dates.fetch(locale), I18n.l(dates[:exit_date], locale: locale, format: :travel)].each do |date|
+        assert_select '.visas-modern-table .visa-dates .text-nowrap', text: date, count: 1
       end
     end
   end

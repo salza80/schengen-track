@@ -4,7 +4,7 @@ en:
     meta_description: Learn how to use the free Schengen 90/180 day calculator. Understand visa requirements, track your European stays, and plan trips to 29 Schengen countries.
     page_title: About Schengen Calculator
   common:
-    about: About
+    account_settings: Account settings
     add_person: Add new person
     as_of: As of
     back: Back
@@ -27,6 +27,8 @@ en:
     edit_current_person: Edit current person
     edit_my_details: Edit My Details
     'false': 'No'
+    guest_traveler: Guest traveler
+    guide: Guide
     home: Home
     invalid_nationality: Please select a valid nationality.
     keep_plans_description: Create a free account to save your trips.
@@ -42,16 +44,20 @@ en:
     nationality_help: Your nationality determines which Schengen rules and visa controls are shown.
     nationality_summary: 'Nationality: %{nationality}'
     'no': 'No'
+    no_account_signed_in: No account signed in
     no_days: No. Days
     of: of
     person_not_set: Not set
+    planner: Planner
     privacy_policy: Privacy Policy
     register_to_save: Register to keep your plans
     save: Save
     schengen_calculator: Schengen Calculator
     select_nationality: Select your Nationality
+    signed_in_account: Signed in
     to: to
     toggle_navigation: Toggle navigation
+    traveler_settings: Traveler settings
     trips: Trips
     'true': 'Yes'
     update_nationality: Update nationality

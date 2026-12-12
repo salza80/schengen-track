@@ -9,7 +9,7 @@ tr:
         one: Kullanıcı
         other: Kullanıcılar
   common:
-    about: Hakkında
+    account_settings: Hesap ayarları
     add_person: Yeni kişi ekle
     as_of: İtibariyle
     back: Geri
@@ -32,6 +32,8 @@ tr:
     edit_current_person: Geçerli kişiyi düzenle
     edit_my_details: Bilgilerimi Düzenle
     'false': Hayır
+    guest_traveler: Misafir yolcu
+    guide: Rehber
     home: Ana Sayfa
     invalid_nationality: Lütfen geçerli bir milliyet seçin.
     keep_plans_description: Seyahatlerinizi kaydetmek için ücretsiz bir hesap oluşturun.
@@ -47,16 +49,20 @@ tr:
     nationality_help: Milliyetiniz, hangi Schengen kurallarının ve vize kontrollerinin gösterileceğini belirler.
     nationality_summary: 'Milliyet: %{nationality}'
     'no': Hayır
+    no_account_signed_in: Oturum açılmadı
     no_days: Gün Sayısı
     of: toplam
     person_not_set: Belirtilmedi
+    planner: Planlayıcı
     privacy_policy: Gizlilik Politikası
     register_to_save: Planlarınızı korumak için kaydolun
     save: Kaydet
     schengen_calculator: Schengen Hesaplayıcı
     select_nationality: Milliyetinizi seçin
+    signed_in_account: Oturum açıldı
     to: ile
     toggle_navigation: Gezinme menüsünü aç veya kapat
+    traveler_settings: Yolcu ayarları
     trips: Seyahatler
     'true': Evet
     update_nationality: Milliyeti güncelle

@@ -198,7 +198,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
       assert_equal '700', find('.site-title').style('font-weight')['font-weight']
       assert_selector '#navbarContent', visible: true
       assert_no_selector '.navbar-toggler', visible: true
-      assert_selector '#navbarContent .nav-tabs .nav-link', count: 4, visible: true
+      assert_selector '#navbarContent .nav-tabs .nav-link', count: 3, visible: true
       assert_operator page.evaluate_script('document.documentElement.scrollWidth'),
                       :<=, page.evaluate_script('window.innerWidth'),
                       "Expected the #{locale} header to fit at the expanded breakpoint"
@@ -286,7 +286,8 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
         auth: document.querySelector('.header-auth-button').getBoundingClientRect().width
       })
     JS
-    assert_in_delta 104, control_widths_before['selector'], 0.1
+    assert_operator control_widths_before['selector'], :>=, 100
+    assert_operator control_widths_before['selector'], :<=, 220
     assert_equal 'center', find('#personDropdown .person-info').style('text-align')['text-align']
     page.execute_script(<<~JS)
       document.querySelector('#personDropdown .person-name').textContent =
@@ -536,14 +537,12 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
 
     find('#personDropdown').click
     assert_selector '.person-switcher .dropdown-menu.show'
-    action_group = find('.person-switcher .dropdown-menu > .header-desktop-only')
-    menu_children = action_group.all(:xpath, './*', visible: :all)
-    add_index = menu_children.index { |item| item[:href].to_s.end_with?(new_person_path(locale: :en)) }
-    edit_index = menu_children.index { |item| item[:href].to_s.match?(%r{/en/people/\d+/edit\z}) }
-    manage_index = menu_children.index { |item| item[:href].to_s.end_with?(people_path(locale: :en)) }
-    assert_equal add_index + 1, edit_index
-    assert_includes menu_children[edit_index + 1][:class].split, 'dropdown-divider'
-    assert_equal edit_index + 2, manage_index
+    assert_selector '.person-switcher .dropdown-menu .account-menu-intro', text: 'Sally Mclean'
+    assert_selector '.person-switcher .dropdown-menu .account-menu-label', text: /\A#{Regexp.escape(I18n.t('common.traveler_settings', locale: :en))}\z/i
+    assert_selector '.person-switcher .dropdown-menu .account-menu-label', text: /\A#{Regexp.escape(I18n.t('common.account_settings', locale: :en))}\z/i
+    assert_selector ".person-switcher .dropdown-menu a[href='#{new_person_path(locale: :en)}']"
+    assert_selector ".person-switcher .dropdown-menu a[href='#{people_path(locale: :en)}']"
+    assert_selector ".person-switcher .dropdown-menu a[href='#{my_details_path(locale: :en)}']"
 
     first('.day-cell').click
     assert_no_selector '.person-switcher .dropdown-menu.show'

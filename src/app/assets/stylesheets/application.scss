@@ -345,29 +345,30 @@ $header-full-breakpoint: 1280px;
   // Person switcher dropdown
   .person-switcher {
     .dropdown-toggle {
-      width: 8rem;
-      min-width: 0;
-      padding: 0.5rem 1rem;
+      width: auto;
+      min-width: 8rem;
+      max-width: 13.5rem;
+      padding: 0.42rem 0.8rem 0.42rem 0.55rem;
       color: $dark;
-      background-color: rgba($primary, 0.05);
-      border: 1px solid rgba($primary, 0.2);
-      border-radius: 0.375rem;
+      background-color: #eef5fa;
+      border: 1px solid $brand-line;
+      border-radius: 0.75rem;
       cursor: pointer;
       transition: all 0.2s ease;
-      
+
       &:hover {
         background-color: rgba($primary, 0.1);
         border-color: rgba($primary, 0.3);
         text-decoration: none;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
       }
-      
+
       &:focus {
         outline: none;
         border-color: $primary;
         box-shadow: 0 0 0 3px rgba($primary, 0.15);
       }
-      
+
       &::after {
         margin-left: 0.5rem;
         border-top-width: 0.4em;
@@ -375,12 +376,26 @@ $header-full-breakpoint: 1280px;
         border-left-width: 0.4em;
       }
     }
-    
+
+    .account-avatar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: #c9e6d7;
+      color: #194937;
+      font-size: 0.72rem;
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+
     .person-info {
       line-height: 1.3;
       min-width: 0;
       max-width: 9rem;
-      
+
       .person-name,
       .person-nationality {
         display: block;
@@ -390,33 +405,81 @@ $header-full-breakpoint: 1280px;
       }
 
       .person-name {
-        font-weight: 500;
-        font-size: 0.9rem;
-        color: $dark;
+        font-weight: 600;
+        font-size: 0.88rem;
+        color: $brand-ink;
       }
-      
+
       .person-nationality {
         display: block;
-        font-size: 0.8rem;
-        color: #6c757d; // Bootstrap text-muted color
+        font-size: 0.76rem;
+        color: $brand-muted;
       }
     }
-    
+
     .dropdown-menu {
-      min-width: 250px;
-      max-height: 400px;
+      min-width: 270px;
+      max-height: 440px;
       overflow-y: auto;
-      
+      padding: 0;
+      border-radius: 0.9rem;
+      border: 1px solid $brand-line;
+      box-shadow: 0 18px 42px rgba($brand-navy, 0.16);
+
+      .account-menu-intro {
+        padding: 0.85rem 1rem;
+        background: #f4f9fc;
+        border-bottom: 1px solid $brand-line;
+
+        .account-menu-identity {
+          font-weight: 700;
+          font-size: 0.92rem;
+          color: $brand-ink;
+        }
+      }
+
+      .account-menu-section {
+        padding: 0.45rem 0.5rem;
+        border-top: 1px solid $brand-line;
+
+        &:first-of-type {
+          border-top: 0;
+        }
+      }
+
+      .account-menu-label {
+        padding: 0.25rem 0.55rem 0.35rem;
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: $brand-muted;
+      }
+
       .dropdown-item {
-        padding: 0.6rem 1rem;
+        padding: 0.55rem 0.75rem;
+        border-radius: 0.5rem;
         white-space: nowrap;
-        
+
         &.active {
           background-color: rgba($primary, 0.1);
           color: $dark;
-          font-weight: 500;
+          font-weight: 600;
         }
-        
+
+        &.account-menu-cta {
+          background-color: #def0d3;
+          color: #204738;
+          font-weight: 700;
+          margin-bottom: 0.25rem;
+
+          &:hover,
+          &:focus {
+            background-color: #cde6be;
+            color: #16362a;
+          }
+        }
+
         i.fa-check {
           color: $success;
         }
@@ -522,6 +585,7 @@ $header-full-breakpoint: 1280px;
         
         .dropdown-toggle {
           width: 100%;
+          max-width: none;
           text-align: left;
           padding: 0.75rem 1rem;
 

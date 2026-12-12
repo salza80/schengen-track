@@ -20,7 +20,7 @@ hi:
     meta_description: मुफ्त शेंगेन 90/180 दिन कैलकुलेटर का उपयोग करना सीखें। वीज़ा आवश्यकताओं को समझें, अपने यूरोपीय प्रवास को ट्रैक करें और 29 शेंगेन देशों की यात्राओं की योजना बनाएं।
     page_title: शेंगेन कैलकुलेटर के बारे में
   common:
-    about: के बारे में
+    account_settings: खाता सेटिंग्स
     add_person: नया व्यक्ति जोड़ें
     as_of: की तिथि से
     back: वापस
@@ -43,6 +43,8 @@ hi:
     edit_current_person: वर्तमान व्यक्ति संपादित करें
     edit_my_details: मेरा विवरण संपादित करें
     'false': नहीं
+    guest_traveler: अतिथि यात्री
+    guide: गाइड
     home: होम
     invalid_nationality: कृपया एक मान्य राष्ट्रीयता चुनें।
     keep_plans_description: अपनी यात्राएँ सहेजने के लिए मुफ़्त खाता बनाएँ।
@@ -58,16 +60,20 @@ hi:
     nationality_help: आपकी राष्ट्रीयता तय करती है कि कौन से शेंगेन नियम और वीज़ा विकल्प दिखाए जाएँगे।
     nationality_summary: 'राष्ट्रीयता: %{nationality}'
     'no': नहीं
+    no_account_signed_in: कोई खाता साइन इन नहीं
     no_days: दिनों की संख्या
     of: का
     person_not_set: निर्धारित नहीं
+    planner: प्लानर
     privacy_policy: गोपनीयता नीति
     register_to_save: अपनी योजनाएँ बनाए रखने के लिए पंजीकरण करें
     save: सहेजें
     schengen_calculator: शेंगेन कैलकुलेटर
     select_nationality: अपनी राष्ट्रीयता चुनें
+    signed_in_account: साइन इन किया हुआ
     to: तक
     toggle_navigation: नेविगेशन मेन्यू खोलें या बंद करें
+    traveler_settings: यात्री सेटिंग्स
     trips: यात्राएं
     'true': हाँ
     update_nationality: राष्ट्रीयता अपडेट करें

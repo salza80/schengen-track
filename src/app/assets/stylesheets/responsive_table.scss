@@ -233,68 +233,223 @@ $bp-homer: 75em;
   }
 }
 
-// Keep one set of actions: the desktop column shares the mobile card heading.
-@include media-breakpoint-down(md) {
-  .trips-table tbody {
-    tr {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+// Modernized Upcoming / Past Trips cards (desktop table rows + mobile stacked cards)
+.trips-group-card {
+  background: $white;
+  border: 1px solid $brand-line;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba($brand-navy, 0.04);
+}
+
+.trips-group-header {
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.trips-group-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $brand-blue;
+  margin-bottom: 0.15rem;
+}
+
+.trips-group-title {
+  font-size: 1.25rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: $brand-ink;
+  margin: 0;
+}
+
+.trips-group-body {
+  padding: 0 0.75rem 0.75rem;
+}
+
+.trips-modern-table {
+  border-collapse: separate;
+  border-spacing: 0;
+
+  thead th {
+    background: #f3f8fb;
+    color: $brand-muted;
+    border: 0;
+    font-size: 0.72rem;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.075em;
+    padding: 0.55rem 0.75rem;
+
+    &:first-child {
+      border-start-start-radius: 0.5rem;
+      border-end-start-radius: 0.5rem;
     }
 
-    tr > * {
+    &:last-child {
+      border-start-end-radius: 0.5rem;
+      border-end-end-radius: 0.5rem;
+    }
+  }
+
+  tbody td,
+  tbody th {
+    border: 0;
+    border-top: 1px solid #e4edf2;
+    padding: 0.85rem 0.75rem;
+    vertical-align: middle;
+    background: transparent;
+  }
+
+  tbody tr:first-child td,
+  tbody tr:first-child th {
+    border-top: 0;
+  }
+
+  .trip-country-name {
+    display: block;
+    font-weight: 750;
+    color: $brand-ink;
+  }
+
+  .trip-days-value {
+    display: block;
+    font-weight: 700;
+    color: $brand-ink;
+  }
+
+  .trip-meta-note {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: $brand-muted;
+    margin-top: 0.15rem;
+  }
+
+  .trip-edit-btn {
+    min-height: 40px;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid $brand-line;
+    border-radius: 0.5rem;
+    background: $white;
+    color: $brand-blue;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+
+    &:hover,
+    &:focus {
+      background: #edf6fd;
+      border-color: $brand-blue;
+      color: $brand-blue;
+    }
+  }
+}
+
+.trip-status-pill {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.22rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+
+  &.is-ok {
+    background: #def0d3;
+    color: #255948;
+  }
+
+  &.is-overstay {
+    background: #fff0e8;
+    color: #823719;
+  }
+
+  &.is-outside {
+    background: #edf3f8;
+    color: $brand-muted;
+  }
+}
+
+@include media-breakpoint-down(md) {
+  .trips-modern-table {
+    thead {
+      display: none;
+    }
+
+    tbody {
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    tbody tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.2rem 0.75rem;
+      border: 1px solid $brand-line;
+      border-radius: 0.85rem;
+      padding: 0.8rem 0.85rem;
+      background: $white;
+    }
+
+    tbody th,
+    tbody td {
+      border: 0;
+      padding: 0;
+    }
+
+    .trip-destination {
+      grid-column: 1;
+      grid-row: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .trip-dates,
+    .trip-days,
+    .trip-status {
       grid-column: 1 / -1;
       min-width: 0;
     }
 
-    .trip-heading {
-      grid-row: 1;
-    }
-
-    .trip-country {
-      display: flex;
-      align-items: center;
-      min-height: 2.75rem;
-      font-size: 1rem;
-      // Reserve two 44px targets, their gap, and breathing room for the title.
-      padding-inline-end: 6.5rem;
-      overflow-wrap: anywhere;
-    }
-
     .trip-dates {
-      display: block;
-      font-size: 0.875rem;
-      font-weight: 400;
+      font-size: 0.88rem;
+      color: $brand-ink;
+      margin-top: 0.25rem;
+    }
+
+    .trip-days {
+      font-size: 0.84rem;
+    }
+
+    .trip-status {
+      margin-top: 0.35rem;
     }
 
     .trip-actions {
       grid-column: 2;
       grid-row: 1;
       align-self: start;
-      padding: 0.5rem;
-      border: 0;
-      background: transparent;
-      box-shadow: none;
+
+      .d-flex {
+        gap: 0.35rem !important;
+      }
+
+      .trip-edit-btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 0.35rem 0.6rem;
+        font-size: 0.82rem;
+      }
 
       .btn-icon {
-        background: $white;
-        color: $gray-800;
-
-        &:hover {
-          background: $gray-100;
-        }
-
-        &:focus {
-          outline-color: $gray-800;
-        }
+        min-height: 44px;
+        min-width: 44px;
       }
-
-      .delete-visit-link {
-        color: $red;
-      }
-    }
-
-    .trip-last-detail {
-      border-bottom: 0;
     }
   }
 }

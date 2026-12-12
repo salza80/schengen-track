@@ -11,7 +11,7 @@ class VisitsManagementTest < JavascriptIntegrationTest
     assert has_selector?('button[data-action="add-visit"]', wait: 5)
   end
 
-  test 'mobile trip headings keep dates and touch actions together across locales' do
+  test 'mobile trip cards keep dates and touch actions clean across locales' do
     visits(:two).update!(country: countries(:USA))
     user_login
 
@@ -19,31 +19,30 @@ class VisitsManagementTest < JavascriptIntegrationTest
       emulate_mobile(width)
       I18n.available_locales.each do |locale|
         visit private_visits_path(locale: locale)
-        assert_selector '.trips-table .trip-country', text: countries(:USA).localized_name(locale)
+        assert_selector '.trips-table .trip-country-name', text: countries(:USA).localized_name(locale)
         all('.trips-table tbody tr', minimum: 3).each do |row|
-          assert_equal 0, row.all("td[data-title='#{I18n.t('visits.modify', locale: locale)}']", visible: :all, wait: 0).length
           assert_equal 1, row.all('.edit-visit-link', visible: :all).length
           assert_equal 1, row.all('.delete-visit-link', visible: :all).length
-          refute_includes row.find('.trip-heading').text, '('
+          assert_selector '.trip-status-pill'
 
           layout = page.evaluate_script(<<~JS, row)
             (function(row) {
-              const heading = row.querySelector('.trip-heading').getBoundingClientRect();
+              const card = row.getBoundingClientRect();
               const buttons = Array.from(row.querySelectorAll('.trip-actions a'), a => a.getBoundingClientRect());
               const country = document.createRange();
-              country.selectNodeContents(row.querySelector('.trip-country'));
+              country.selectNodeContents(row.querySelector('.trip-country-name'));
               const overlap = Array.from(country.getClientRects()).some(title => buttons.some(button =>
                 title.left < button.right && title.right > button.left && title.top < button.bottom && title.bottom > button.top));
               return {
                 targets: buttons.every(button => button.width >= 44 && button.height >= 44),
-                inHeading: buttons.every(button => button.top >= heading.top && button.bottom <= heading.bottom && button.left >= heading.left && button.right <= heading.right),
+                inCard: buttons.every(button => button.top >= card.top && button.bottom <= card.bottom && button.left >= card.left && button.right <= card.right),
                 overlap: overlap,
                 fits: row.scrollWidth <= row.clientWidth && row.querySelector('.trip-dates').scrollWidth <= row.querySelector('.trip-dates').clientWidth
               };
             })(arguments[0])
           JS
           assert layout['targets'], "#{locale} at #{width}px: touch targets"
-          assert layout['inHeading'], "#{locale} at #{width}px: actions stay in the heading"
+          assert layout['inCard'], "#{locale} at #{width}px: actions stay inside card"
           refute layout['overlap'], "#{locale} at #{width}px: title and actions overlap"
           assert layout['fits'], "#{locale} at #{width}px: card fits"
         end
@@ -53,13 +52,14 @@ class VisitsManagementTest < JavascriptIntegrationTest
     clear_mobile_emulation
   end
 
-  test 'mobile heading actions open their dialogs and dates still open the calendar' do
+  test 'mobile card actions open their dialogs, show outcome-first preview, and dates open the calendar' do
     emulate_mobile(320)
     user_login
     row = find('.trips-table tbody tr', match: :first)
     edit = row.find('.edit-visit-link')
-    edit.find('i').click
+    edit.click
     assert_selector '#visitModal.show form[data-visit-form]'
+    assert_selector '#visitModal .visit-info-outcome', text: I18n.t('visits.not_saved', locale: :en)
     assert_equal visits(:one).entry_date.iso8601, find('#visit_entry_date').value
     within('#visitModal') { find('button.btn-close').click }
     assert_no_selector '#visitModal.show'
@@ -82,18 +82,18 @@ class VisitsManagementTest < JavascriptIntegrationTest
     clear_mobile_emulation
   end
 
-  test 'desktop trips retain the details and a single action column' do
+  test 'desktop trips retain grouped cards, plain-language status, and a single action column' do
     user_login
     [768, 1400].each do |width|
       page.current_window.resize_to(width, 1000)
+      assert_selector '.trips-group-card'
       row = find('.trips-table tbody tr', match: :first)
-      assert_no_selector '.trips-table .trip-country'
       assert row.has_text?('Germany')
       assert_equal 'table-cell', row.find('.trip-actions').style('display')['display']
       assert_equal 1, row.all('.edit-visit-link', visible: :all).length
       assert_equal 1, row.all('.delete-visit-link', visible: :all).length
-      heading = row.find('.trip-heading').native.rect
-      assert_operator row.find('.trip-actions').native.rect.x, :>, heading.x + heading.width
+      destination = row.find('.trip-destination').native.rect
+      assert_operator row.find('.trip-actions').native.rect.x, :>, destination.x + destination.width
     end
   ensure
     page.current_window.resize_to(1400, 1000)

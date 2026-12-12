@@ -29,16 +29,6 @@
         .col-md-12
           = render 'visas/visalist'
 
-    %h3.section-heading
-      %i.fa.fa-plane.me-2
-      = t('visits.travel_record')
-    - if @visits.any?
-      .row.py-1.mb-2
-        .col-auto.ms-auto
-          = link_to calculator_visits_path(locale: I18n.locale, format: "csv"), class: "btn btn-outline-primary btn-md", "aria-label": t('visits.export_to_csv') do
-            %i.fa.fa-download.me-2{"aria-hidden" => "true"}
-            = t('visits.export_to_csv')
-
     .row
       .col-md-12
         = render 'visitlist'

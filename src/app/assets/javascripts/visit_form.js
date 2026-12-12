@@ -63,6 +63,25 @@
         var departureWarning = info.querySelector('[data-departure-overstay]');
         departureWarning.textContent = departure ? departure.overstay || '' : '';
         departureWarning.hidden = !departure || !departure.overstay;
+
+        var outcome = info.querySelector('[data-visit-outcome]');
+        if (outcome) {
+          var overstayText = (departure && departure.overstay) || (details && details.overstay) || '';
+          var notSaved = form.dataset.outcomeNotSaved || '';
+          if (overstayText) {
+            outcome.textContent = notSaved ? overstayText + ' · ' + notSaved : overstayText;
+            outcome.className = 'visit-info-outcome is-overstay';
+            outcome.hidden = false;
+          } else if (details || departure) {
+            var okText = form.dataset.outcomeOk || '';
+            outcome.textContent = notSaved ? okText + ' · ' + notSaved : okText;
+            outcome.className = 'visit-info-outcome is-ok';
+            outcome.hidden = false;
+          } else {
+            outcome.hidden = true;
+          }
+        }
+
         info.querySelector('[data-entry-allowance]').hidden = !result.show || result.max_days <= 0;
         info.hidden = !details && (!result.show || result.max_days <= 0);
       }

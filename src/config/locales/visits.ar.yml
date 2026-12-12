@@ -7,7 +7,6 @@ ar:
     add_travel: إضافة رحلة
     add_visa: إضافة تأشيرة
     change_settings: تغيير الإعدادات
-    country: الدولة
     country_clear: مسح الدولة
     country_no_matches: لا توجد دول مطابقة.
     country_results: 'الدول المطابقة: %{matches}'
@@ -22,15 +21,12 @@ ar:
       two: يومين
       zero: أيام
     days: أيام
-    days_overstay: أيام الإقامة الزائدة
-    days_overstay_tooltip: عدد الأيام داخل منطقة شنغن التي لا تغطيها التأشيرة المدخلة.
     departure_info: عند المغادرة
+    destination: الوجهة
     edit_title: تعديل سجل سفر
     entry_date: تاريخ الدخول
     entry_info: معلومات تاريخ الدخول
     exit_date: تاريخ الخروج
-    exits: الخروج
-    exits_tooltip: يوضّح ما إذا كانت هناك تأشيرة تغطي فترة السفر.
     export_to_csv: تصدير إلى CSV
     list_caption: الرحلات السابقة والمخطط لها
     max_stay_days_until: "%{days} يوم حتى %{date}"
@@ -41,28 +37,22 @@ ar:
     modify: تعديل
     multi: متعدد
     nationality_set_to: جنسيتك مضبوطة على %{nationality}. %{settings_link} إذا لزم الأمر.
-    no_days: لا توجد أيام
-    no_entries: عدد الدخولات
     no_trips: لا توجد رحلات بعد
     no_visa_for_date: لم تُسجّل تأشيرة لهذا التاريخ.
-    number_of_days_tooltip: عدد أيام هذه الزيارة.
-    number_of_entries_tooltip: عدد مرّات الدخول المسموح بها في هذه التأشيرة.
+    not_saved: غير محفوظ
     page_description: تتبّع رحلاتك إلى منطقة شنغن وراقب التزامك بقاعدة ٩٠/١٨٠ يوماً. أضف زياراتك السابقة والمخطط لها لمعرفة الأيام المتبقية.
     page_title: تتبّع زياراتك إلى شنغن
+    past_eyebrow: الرحلات المحفوظة
+    past_title: الرحلات السابقة
     remaining_after_visit: 'الأيام المتبقية بعد هذه الزيارة: %{count}'
-    schengen_area: منطقة شنغن
-    schengen_area_tooltip: يوضح ما إذا كانت دولة الزيارة ضمن منطقة شنغن.
-    schengen_days: أيام داخل شنغن
-    schengen_days_calculation: أيام شنغن
-    schengen_days_calculation_tooltip: عدد الأيام التي قضيتها داخل شنغن خلال آخر ١٨٠ يوماً.
-    schengen_days_overstay: أيام الإقامة الزائدة
     schengen_visa_list: التأشيرات
     shared_entry_note: لا يشمل يوم دخول شنغن للرحلة التالية في هذا التاريخ.
+    status: الحالة
+    status_days_over: تجاوز %{count} يوم
+    status_outside_schengen: خارج شنغن
+    status_within_limit: ضمن الحد
     stay_duration: "%{days} %{unit}، بما في ذلك يومَا الوصول والمغادرة."
-    travel_details: تفاصيل الرحلة
     travel_record: الرحلات
-    visa_days_overstay: إقامة زائدة وفق التأشيرة
-    visa_details: تفاصيل التأشيرة
-    visa_entry_count: عدد الدخولات المستخدمة
-    visa_exists: توجد تأشيرة
+    upcoming_eyebrow: القادم في خط سيرك
+    upcoming_title: الرحلات القادمة
     visa_required: التأشيرة مطلوبة!

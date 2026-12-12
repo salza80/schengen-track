@@ -7,7 +7,6 @@ en:
     add_travel: Add Travel
     add_visa: Add Visa
     change_settings: Change settings
-    country: Country
     country_clear: Clear country
     country_no_matches: No matching countries.
     country_results: 'Matching countries: %{matches}'
@@ -18,15 +17,12 @@ en:
       one: day
       other: days
     days: days
-    days_overstay: Days Overstay
-    days_overstay_tooltip: The number of days inside the Schengen Area not allowed by the Visa's Entered.
     departure_info: On departure
+    destination: Destination
     edit_title: Edit a Travel Record
     entry_date: Entry date
     entry_info: Entry date information
     exit_date: Exit date
-    exits: Exits
-    exits_tooltip: Indicates if a Visa for the period of travel been entered.
     export_to_csv: Export to CSV
     list_caption: Past and planned trips
     max_stay_days_until: "%{days} days until %{date}"
@@ -37,28 +33,22 @@ en:
     modify: Modify
     multi: Multi
     nationality_set_to: Your nationality is set to %{nationality}. %{settings_link} if needed.
-    no_days: No Days
-    no_entries: No. Entries
     no_trips: No trips yet
     no_visa_for_date: No visa recorded for this date.
-    number_of_days_tooltip: The number of days of this visit.
-    number_of_entries_tooltip: The number of entries allowed on this Visa.
+    not_saved: Not saved
     page_description: Track your trips to the Schengen Area and monitor your compliance with the 90/180 day rule. Add your past and upcoming visits to see how many days you have remaining.
     page_title: Track Your Schengen Visits
+    past_eyebrow: Saved visits
+    past_title: Past trips
     remaining_after_visit: 'Days remaining after this visit: %{count}'
-    schengen_area: Schengen Area
-    schengen_area_tooltip: Indicates if the country of this visit is included in the Schengen Area.
-    schengen_days: Days in Schengen Area
-    schengen_days_calculation: Schengen Days
-    schengen_days_calculation_tooltip: The number of days inside the Schengen Area in the previous 180 days.
-    schengen_days_overstay: Overstay Days
     schengen_visa_list: Visas
     shared_entry_note: Excludes the next visit’s Schengen arrival on this date.
+    status: Status
+    status_days_over: "%{count} days over"
+    status_outside_schengen: Outside Schengen
+    status_within_limit: Within limit
     stay_duration: "%{days} %{unit}, including arrival and departure."
-    travel_details: Travel Details
     travel_record: Trips
-    visa_days_overstay: Visa Overstay
-    visa_details: Visa Details
-    visa_entry_count: Entries Used
-    visa_exists: Visa Exists
+    upcoming_eyebrow: Next on your itinerary
+    upcoming_title: Upcoming
     visa_required: Visa Required!

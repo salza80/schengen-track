@@ -39,13 +39,11 @@ ar:
     manage_account: إدارة الحساب
     manage_people: إدارة الأشخاص
     multi_unlimited_entries: "(أدخل 0 للدخول المتعدد/غير المحدود)"
-    na: غير متوفر
     nationality: الجنسية
     nationality_help: تحدد جنسيتك قواعد شنغن وخيارات التأشيرة التي تظهر لك.
     nationality_summary: 'الجنسية: %{nationality}'
     'no': لا
     no_account_signed_in: لم يتم تسجيل الدخول
-    no_days: عدد الأيام
     of: من
     person_not_set: غير محدد
     planner: المخطط

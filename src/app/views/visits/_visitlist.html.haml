@@ -8,86 +8,73 @@
       %i.fa.fa-plus.me-2{"aria-hidden" => "true"}
       = t('visits.add_travel')
 - else
-  .responsive-table-container
-    %table.table.table-bordered.table-hover.responsive-table.trips-table
-      %caption
-        = t('visits.list_caption')
-      %thead.bg-table-header
-        %tr.table-top-header
-          %th.text-center.text-white{ colspan: "4", scope: "col" }
-            = t('visits.travel_details')
-          - if current_person.visa_required?
-            %th.text-center.text-white{ colspan: "3", scope: "col" }
-              = t('visits.visa_details')
-          %th.text-center.text-white{ colspan: "2", scope: "col" }
-            = t('visits.schengen_days')
-          %th.text-center.text-white{ scope: "col", class: "modify-col" }
-            = t('visits.modify')
-        %tr
-          %th.text-white{ scope: "col" }
-            = t('visits.dates')
-          %th.text-white{ scope: "col" }
-            = t('visits.country')
-          %th.text-white{ scope: "col", "data-bs-toggle": "tooltip", title: t('visits.schengen_area_tooltip') }
-            = t('visits.schengen_area')
-          %th.text-white{ scope: "col", "data-bs-toggle": "tooltip", title: t('visits.number_of_days_tooltip') }
-            = t('visits.no_days')
-          - if current_person.visa_required?
-            %th.text-white{ scope: "col", "data-bs-toggle": "tooltip", title: t('visits.exits_tooltip') }
-              = t('visits.exits')
-            %th.text-white{ scope: "col", "data-bs-toggle": "tooltip", title: t('visits.number_of_entries_tooltip') }
-              = t('visits.no_entries')
-            %th.text-white{ scope: "col", "data-bs-toggle": "tooltip", title: t('visits.days_overstay_tooltip') }
-              = t('visits.days_overstay')
-          %th.text-white{ scope: "col", "data-bs-toggle": "tooltip", title: t('visits.schengen_days_calculation_tooltip') }
-            = t('visits.schengen_days_calculation')
-          %th.text-white{ scope: "col", "data-bs-toggle": "tooltip", title: t('visits.days_overstay_tooltip') }
-            = t('visits.days_overstay')
-          %th.text-white{ scope: "col", "data-bs-toggle": "tooltip" }
-      %tbody
-        - @visits.each do |visit|
-          %tr{class: 'clickable-visit-row', 'data-clickable-row': 'true', 'data-entry-year': visit.entry_date.year, 'data-entry-month': visit.entry_date.month, 'data-entry-day': visit.entry_date.day}
-            %th.bg-md-header.trip-heading{ scope: "row" }
-              %span.trip-country.d-md-none
-                = visit.country.name
-              %span.trip-dates
-                %span.text-nowrap
-                  = l(visit.entry_date, format: :travel)
-                = t('common.to')
-                %span.text-nowrap
-                  = l(visit.exit_date, format: :travel)
-            %th{ scope: "col", class: "d-none d-md-table-cell" }
-              = visit.country.name
-            %td{ "data-title": t('visits.schengen_area'), class: "d-none d-md-table-cell" } 
-              = visit.schengen? ? t('common.yes') : t('common.no')
-            %td{ "data-title": t('common.no_days'), class: "d-none d-md-table-cell" } 
-              = visit.no_days
-            - if current_person.visa_required?
-              %td{ "data-title": t('visits.visa_exists'), class: (!visit.visa_exists? && visit.schengen? ? "table-danger" : "d-none d-md-table-cell") }
-                - if visit.schengen? == false
-                  = t('common.na')
-                - elsif visit.visa_exists?
-                  = t('common.yes')
-                - else
-                  = t('common.no')
-              %td{ "data-title": t('visits.visa_entry_count'), class: ("table-danger" if visit.visa_entry_overstay?).to_s + (" d-none d-md-table-cell" if !visit.visa_entry_overstay? && visit.visa_entries_allowed == 0).to_s }
-                - if visit.visa_exists?
-                  = "#{visit.visa_entry_count} #{t('common.of')} #{visit.visa_entries_allowed == 0 ? t('visits.multi') : visit.visa_entries_allowed}"
-                - elsif visit.schengen? == false
-                  = t('common.na')
-                - else
-                  = t('visits.visa_required')
-              %td{ "data-title": t('visits.visa_days_overstay'), class: (visit.visa_exists? == false && visit.schengen? ? "table-danger" : "d-none d-md-table-cell") }
-                = visit.visa_overstay_days
-            %td{ "data-title": t('visits.schengen_days'), class: ('trip-last-detail' unless visit.schengen_overstay?) }
-              = "#{visit.schengen_days} #{t('common.of')} 90 #{t('visits.days')}"
-              - if visit.schengen_days_exclude_shared_entry
-                %small.d-block.text-muted.mt-1.shared-entry-note= t('visits.shared_entry_note')
-            %td.trip-last-detail{ "data-title": t('visits.schengen_days_overstay'), class: ("table-danger" if visit.schengen_overstay?).to_s + (" d-none d-md-table-cell" if visit.schengen_overstay_days == 0).to_s }
-              = visit.schengen_overstay_days
-            %td.trip-actions
-              .d-flex.gap-2.justify-content-end.justify-content-md-center.align-items-center
-                %a.btn.btn-sm.btn-icon.edit-visit-link{href: "#", "data-visit-id" => visit.id, title: t('common.edit'), "aria-label": "#{t('common.edit')} #{visit.country.name} #{t('visits.travel_record')}"}
-                  %i.fa.fa-pencil-alt{"aria-hidden": "true"}
-                %a.btn.btn-sm.btn-icon.delete-visit-link{href: "#", "data-visit-id" => visit.id, "data-delete-url" => visit_path(visit, locale: I18n.locale), title: t('common.delete'), "aria-label": "#{t('common.delete')} #{visit.country.name} #{t('visits.travel_record')}"}
-                  %i.fa.fa-trash{"aria-hidden": "true"}
+  - today = Time.zone.today
+  - upcoming_visits = @visits.select { |v| v.exit_date >= today }
+  - past_visits = @visits.select { |v| v.exit_date < today }
+  - groups = []
+  - groups << { key: :upcoming, eyebrow: t('visits.upcoming_eyebrow'), title: t('visits.upcoming_title'), visits: upcoming_visits, show_export: past_visits.empty? } if upcoming_visits.any?
+  - groups << { key: :past, eyebrow: t('visits.past_eyebrow'), title: t('visits.past_title'), visits: past_visits, show_export: true } if past_visits.any?
+  - groups.each do |group|
+    %section.card.trips-group-card.mb-3{class: "trips-group-#{group[:key]}"}
+      .trips-group-header
+        .trips-group-heading
+          .trips-group-eyebrow= group[:eyebrow]
+          %h2.trips-group-title= group[:title]
+        - if group[:show_export]
+          = link_to calculator_visits_path(locale: I18n.locale, format: "csv"), class: "btn btn-outline-primary btn-sm trips-export-btn", "aria-label": t('visits.export_to_csv') do
+            %i.fa.fa-download.me-1{"aria-hidden" => "true"}
+            = t('visits.export_to_csv')
+      .trips-group-body
+        %table.table.trips-table.trips-modern-table.mb-0
+          %caption.visually-hidden= t('visits.list_caption')
+          %thead
+            %tr
+              %th{scope: "col"}= t('visits.destination')
+              %th{scope: "col"}= t('visits.dates')
+              %th{scope: "col"}= t('visits.days')
+              %th{scope: "col"}= t('visits.status')
+              %th.text-end{scope: "col"}
+                %span.visually-hidden= t('visits.modify')
+          %tbody
+            - group[:visits].each do |visit|
+              - visa_missing = current_person.visa_required? && visit.schengen? && !visit.visa_exists?
+              - visa_entry_issue = current_person.visa_required? && visit.visa_exists? && visit.visa_entry_overstay?
+              - visa_days_issue = current_person.visa_required? && visit.visa_overstay_days.to_i > 0
+              %tr.clickable-visit-row.trip-row{'data-clickable-row': 'true', 'data-entry-year': visit.entry_date.year, 'data-entry-month': visit.entry_date.month, 'data-entry-day': visit.entry_date.day}
+                %th.trip-destination{scope: "row"}
+                  %span.trip-country-name= visit.country.name
+                  - unless visit.schengen?
+                    %small.trip-meta-note= t('visits.status_outside_schengen')
+                  - if current_person.visa_required? && visit.schengen?
+                    - if visit.visa_exists?
+                      %small.trip-meta-note{class: ('text-danger fw-semibold' if visa_entry_issue || visa_days_issue)}
+                        = "#{visit.visa_entry_count} #{t('common.of')} #{visit.visa_entries_allowed == 0 ? t('visits.multi') : visit.visa_entries_allowed}"
+                    - else
+                      %small.trip-meta-note.text-danger.fw-semibold= t('visits.visa_required')
+                %td.trip-dates
+                  %span.text-nowrap= l(visit.entry_date, format: :travel)
+                  = t('common.to')
+                  %span.text-nowrap= l(visit.exit_date, format: :travel)
+                %td.trip-days
+                  %span.trip-days-value= "#{visit.no_days} #{t('visits.days')}"
+                  - if visit.schengen?
+                    %small.trip-meta-note= "#{visit.schengen_days} #{t('common.of')} 90"
+                  - if visit.schengen_days_exclude_shared_entry
+                    %small.trip-meta-note.shared-entry-note= t('visits.shared_entry_note')
+                %td.trip-status
+                  - if !visit.schengen?
+                    %span.trip-status-pill.is-outside= t('visits.status_outside_schengen')
+                  - elsif visit.schengen_overstay?
+                    %span.trip-status-pill.is-overstay= t('visits.status_days_over', count: visit.schengen_overstay_days)
+                  - elsif visa_missing
+                    %span.trip-status-pill.is-overstay= t('visits.visa_required')
+                  - elsif visa_entry_issue || visa_days_issue
+                    %span.trip-status-pill.is-overstay= t('days.visa_warning')
+                  - else
+                    %span.trip-status-pill.is-ok= t('visits.status_within_limit')
+                %td.trip-actions
+                  .d-flex.gap-2.justify-content-end.align-items-center
+                    %a.btn.btn-sm.trip-edit-btn.edit-visit-link{href: "#", "data-visit-id" => visit.id, title: t('common.edit'), "aria-label": "#{t('common.edit')} #{visit.country.name} #{t('visits.travel_record')}"}
+                      = t('common.edit')
+                    %a.btn.btn-sm.btn-icon.delete-visit-link{href: "#", "data-visit-id" => visit.id, "data-delete-url" => visit_path(visit, locale: I18n.locale), title: t('common.delete'), "aria-label": "#{t('common.delete')} #{visit.country.name} #{t('visits.travel_record')}"}
+                      %i.fa.fa-trash{"aria-hidden": "true"}

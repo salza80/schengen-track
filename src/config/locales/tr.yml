@@ -44,13 +44,11 @@ tr:
     manage_account: Hesabı Yönet
     manage_people: Kişileri yönet
     multi_unlimited_entries: "(çoklu/sınırsız girişler için 0 girin)"
-    na: Yok
     nationality: Milliyet
     nationality_help: Milliyetiniz, hangi Schengen kurallarının ve vize kontrollerinin gösterileceğini belirler.
     nationality_summary: 'Milliyet: %{nationality}'
     'no': Hayır
     no_account_signed_in: Oturum açılmadı
-    no_days: Gün Sayısı
     of: toplam
     person_not_set: Belirtilmedi
     planner: Planlayıcı

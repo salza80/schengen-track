@@ -7,7 +7,6 @@ pt-BR:
     add_travel: Adicionar Viagem
     add_visa: Adicionar Visto
     change_settings: Alterar configurações
-    country: País
     country_clear: Limpar país
     country_no_matches: Nenhum país encontrado.
     country_results: 'Países encontrados: %{matches}'
@@ -18,15 +17,12 @@ pt-BR:
       one: dia
       other: dias
     days: dias
-    days_overstay: Dias de Permanência Excessiva
-    days_overstay_tooltip: O número de dias dentro da Área Schengen não permitidos pelos Vistos Inseridos.
     departure_info: Na saída
+    destination: Destino
     edit_title: Editar um Registro de Viagem
     entry_date: Data de entrada
     entry_info: Informações da data de entrada
     exit_date: Data de saída
-    exits: Saídas
-    exits_tooltip: Indica se um Visto para o período de viagem foi inserido.
     export_to_csv: Exportar para CSV
     list_caption: Viagens anteriores e planejadas
     max_stay_days_until: "%{days} dias até %{date}"
@@ -37,28 +33,22 @@ pt-BR:
     modify: Modificar
     multi: Multi
     nationality_set_to: Sua nacionalidade está definida como %{nationality}. %{settings_link} se necessário.
-    no_days: Sem Dias
-    no_entries: Nº de Entradas
     no_trips: Nenhuma viagem ainda
     no_visa_for_date: Nenhum visto registrado para esta data.
-    number_of_days_tooltip: O número de dias desta visita.
-    number_of_entries_tooltip: O número de entradas permitidas neste Visto.
+    not_saved: Não salvo
     page_description: Rastreie suas viagens para a Área Schengen e monitore sua conformidade com a regra de 90/180 dias. Adicione suas visitas passadas e futuras para ver quantos dias você tem restantes.
     page_title: Rastreie Suas Visitas Schengen
+    past_eyebrow: Viagens salvas
+    past_title: Viagens anteriores
     remaining_after_visit: 'Dias restantes após esta viagem: %{count}'
-    schengen_area: Área Schengen
-    schengen_area_tooltip: Indica se o país desta visita está incluído na Área Schengen.
-    schengen_days: Dias na Área Schengen
-    schengen_days_calculation: Dias Schengen
-    schengen_days_calculation_tooltip: O número de dias dentro da Área Schengen nos últimos 180 dias.
-    schengen_days_overstay: Dias de Permanência Excessiva
     schengen_visa_list: Vistos
     shared_entry_note: Não inclui a entrada em Schengen da próxima viagem nesta data.
+    status: Status
+    status_days_over: "%{count} dias acima"
+    status_outside_schengen: Fora de Schengen
+    status_within_limit: Dentro do limite
     stay_duration: "%{days} %{unit}, incluindo chegada e partida."
-    travel_details: Detalhes da Viagem
     travel_record: Viagens
-    visa_days_overstay: Permanência Excessiva de Visto
-    visa_details: Detalhes do Visto
-    visa_entry_count: Entradas Usadas
-    visa_exists: Visto Existe
+    upcoming_eyebrow: Próximo no seu roteiro
+    upcoming_title: Próximas viagens
     visa_required: Visto Necessário!

@@ -2,7 +2,7 @@
 - allowed_dates = Visit.allowed_date_range
 - first_date = allowed_dates.begin.iso8601
 - last_date = allowed_dates.end.iso8601
-= form_for @visit, url: visit_form_url, remote: true, data: { type: 'json', calendar_visit_form: true, visit_form: true, loading_label: t('days.loading'), form_error: t('days.form_error'), save_error: t('days.save_error'), retry_label: t('days.retry'), back_label: t('common.back'), duration_units: t('visits.day_plural'), duration_label: t('visits.stay_duration', days: '__DAYS__', unit: '__UNIT__'), schengen_constraint: t('visits.max_stay_schengen_constraint'), next_visit_constraint: t('visits.max_stay_next_visit_constraint', date: '__DATE__'), days_until: t('visits.max_stay_days_until', days: '__DAYS__', date: '__DATE__'), visit_id: (@visit.id if @visit.persisted?) } do |f|
+= form_for @visit, url: visit_form_url, remote: true, data: { type: 'json', calendar_visit_form: true, visit_form: true, loading_label: t('days.loading'), form_error: t('days.form_error'), save_error: t('days.save_error'), retry_label: t('days.retry'), back_label: t('common.back'), duration_units: t('visits.day_plural'), duration_label: t('visits.stay_duration', days: '__DAYS__', unit: '__UNIT__'), schengen_constraint: t('visits.max_stay_schengen_constraint'), next_visit_constraint: t('visits.max_stay_next_visit_constraint', date: '__DATE__'), days_until: t('visits.max_stay_days_until', days: '__DAYS__', date: '__DATE__'), outcome_ok: t('visits.status_within_limit'), outcome_not_saved: t('visits.not_saved'), visit_id: (@visit.id if @visit.persisted?) } do |f|
   - if @visit.errors.any?
     .alert.alert-danger.alert-dismissible.fade.show{role: "alert", "aria-live": "assertive"}
       %button.btn-close{"type" => "button", "data-bs-dismiss" => "alert", "aria-label" => "Close"}
@@ -23,6 +23,7 @@
   = render 'country_picker', country: @visit.country, country_options: @country_options
   - unless current_person.nationality.visa_required == 'F'
     #entry-date-info.visit-info-panel.mb-3{role: 'note', 'aria-live': 'polite', hidden: true}
+      .visit-info-outcome{data: {visit_outcome: true}, hidden: true}
       .visit-info-heading
         %i.fa.fa-info-circle{'aria-hidden': 'true'}
         %strong= t('visits.entry_info')

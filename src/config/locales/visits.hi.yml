@@ -7,7 +7,6 @@ hi:
     add_travel: यात्रा जोड़ें
     add_visa: वीज़ा जोड़ें
     change_settings: सेटिंग्स बदलें
-    country: देश
     country_clear: देश साफ़ करें
     country_no_matches: कोई मेल खाता देश नहीं मिला।
     country_results: 'मेल खाते देश: %{matches}'
@@ -18,15 +17,12 @@ hi:
       one: दिन
       other: दिन
     days: दिन
-    days_overstay: अधिक दिन
-    days_overstay_tooltip: वीजा द्वारा अनुमति नहीं दी गई शेंगेन क्षेत्र में बिताए गए दिनों की संख्या।
     departure_info: प्रस्थान पर
+    destination: गंतव्य
     edit_title: यात्रा रिकॉर्ड संपादित करें
     entry_date: प्रवेश तिथि
     entry_info: प्रवेश तिथि की जानकारी
     exit_date: निकास तिथि
-    exits: निकास
-    exits_tooltip: क्या यात्रा की अवधि के लिए वीजा दर्ज किया गया है।
     export_to_csv: CSV में निर्यात करें
     list_caption: पिछली और नियोजित यात्राएँ
     max_stay_days_until: "%{date} तक %{days} दिन"
@@ -37,28 +33,22 @@ hi:
     modify: संशोधित करें
     multi: बहु
     nationality_set_to: आपकी राष्ट्रीयता %{nationality} पर सेट है। यदि आवश्यक हो तो %{settings_link}।
-    no_days: कोई दिन नहीं
-    no_entries: कोई प्रवेश नहीं
     no_trips: अभी तक कोई यात्रा नहीं
     no_visa_for_date: इस तारीख के लिए कोई वीज़ा दर्ज नहीं है।
-    number_of_days_tooltip: इस यात्रा के दिनों की संख्या।
-    number_of_entries_tooltip: इस वीज़ा पर अनुमति दी गई प्रवेशों की संख्या।
+    not_saved: सहेजा नहीं गया
     page_description: शेंगेन क्षेत्र में अपनी यात्राओं को ट्रैक करें और 90/180 दिन के नियम के साथ अपने अनुपालन की निगरानी करें। बचे हुए दिनों को देखने के लिए अपनी पिछली और आगामी यात्राओं को जोड़ें।
     page_title: अपनी शेंगेन यात्राओं को ट्रैक करें
+    past_eyebrow: सहेजी गई यात्राएं
+    past_title: पिछली यात्राएं
     remaining_after_visit: 'इस यात्रा के बाद शेष दिन: %{count}'
-    schengen_area: शेंगेन क्षेत्र
-    schengen_area_tooltip: इस यात्रा के देश के शेंगेन क्षेत्र में शामिल होने की संकेत देता है।
-    schengen_days: शेंगेन क्षेत्र में दिन
-    schengen_days_calculation: शेंगेन दिन
-    schengen_days_calculation_tooltip: पिछले 180 दिनों में शेंगेन क्षेत्र में बिताए गए दिनों की संख्या।
-    schengen_days_overstay: अधिक रुकने के दिन
     schengen_visa_list: वीज़ा
     shared_entry_note: इस तारीख को अगली यात्रा का शेंगेन प्रवेश इसमें शामिल नहीं है।
+    status: स्थिति
+    status_days_over: "%{count} दिन अधिक"
+    status_outside_schengen: शेंगेन के बाहर
+    status_within_limit: सीमा के भीतर
     stay_duration: आगमन और प्रस्थान सहित %{days} %{unit}।
-    travel_details: यात्रा विवरण
     travel_record: यात्राएं
-    visa_days_overstay: वीज़ा अधिक रुकना
-    visa_details: वीजा विवरण
-    visa_entry_count: प्रवेश उपयोग
-    visa_exists: वीज़ा मौजूद है
+    upcoming_eyebrow: आपकी आगामी यात्रा
+    upcoming_title: आगामी यात्राएं
     visa_required: वीजा आवश्यक!

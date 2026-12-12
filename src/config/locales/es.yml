@@ -39,13 +39,11 @@ es:
     manage_account: Gestionar cuenta
     manage_people: Administrar personas
     multi_unlimited_entries: "(introduce 0 para entradas múltiples/ilimitadas)"
-    na: N/A
     nationality: Nacionalidad
     nationality_help: Tu nacionalidad determina qué reglas de Schengen y controles de visado se muestran.
     nationality_summary: 'Nacionalidad: %{nationality}'
     'no': 'No'
     no_account_signed_in: Sin cuenta iniciada
-    no_days: Número de Días
     of: de
     person_not_set: Sin definir
     planner: Planificador

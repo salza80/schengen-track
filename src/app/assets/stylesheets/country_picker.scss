@@ -1,11 +1,15 @@
+@use "theme" as *;
+
 .country-picker {
-  .country-search { position: relative; }
+  .country-search {
+    position: relative;
+  }
 
   [data-country-search] {
     min-width: 0;
     width: 100%;
     padding-inline-end: 3rem;
-    background-color: #fff;
+    background-color: $white;
   }
 
   .country-clear {
@@ -16,18 +20,37 @@
     width: 44px;
     height: 44px;
     padding: 0;
-    color: var(--bs-secondary-color);
+    color: $brand-muted;
     text-decoration: none;
     font-size: 1.5rem;
+
+    &:hover {
+      color: $brand-ink;
+    }
   }
 
   .country-options {
     position: relative;
     max-height: min(12rem, 30dvh);
     overflow-y: auto;
+    border: 1px solid $brand-line;
+    border-radius: 0.6rem;
+    box-shadow: 0 10px 26px rgba($brand-navy, 0.1);
+    margin-top: 0.35rem;
+
     .list-group-item {
       cursor: pointer;
       min-height: 44px;
+      border-color: $brand-line;
+      color: $brand-ink;
+
+      &:hover,
+      &.active {
+        background-color: #edf6fd;
+        color: $brand-blue;
+        border-color: $brand-line;
+        font-weight: 600;
+      }
     }
   }
 }

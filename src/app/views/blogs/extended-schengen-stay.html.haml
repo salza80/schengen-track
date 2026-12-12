@@ -31,7 +31,7 @@
         .article-hero
           %picture
             %source{srcset: "#{image_path('switzerland-400w.webp')} 400w, #{image_path('switzerland-800w.webp')} 800w, #{image_path('switzerland.webp')} 1080w", type: "image/webp", sizes: "(max-width: 576px) 100vw, (max-width: 992px) 50vw, 350px"}
-            = image_tag("switzerland.jpg", class: "hero-image", alt: "Swiss Alps mountain landscape - Extended European travel guide for maximizing your 90 days in Schengen Area", loading: "eager", fetchpriority: "high", width: 1080, height: 810, srcset: "#{image_path('switzerland-400w.jpg')} 400w, #{image_path('switzerland-800w.jpg')} 800w, #{image_path('switzerland.jpg')} 1080w", sizes: "(max-width: 576px) 100vw, (max-width: 992px) 50vw, 350px")
+            = image_tag("switzerland.jpg", class: "hero-image", alt: "Swiss Alps mountain landscape - Extended European travel guide for maximizing your 90 days in Schengen Area", loading: "eager", fetchpriority: "high", width: 1080, height: 608, srcset: "#{image_path('switzerland-400w.jpg')} 400w, #{image_path('switzerland-800w.jpg')} 800w, #{image_path('switzerland.jpg')} 1080w", sizes: "(max-width: 576px) 100vw, (max-width: 992px) 90vw, 1080px")
         
         .article-content
           %section.intro-section

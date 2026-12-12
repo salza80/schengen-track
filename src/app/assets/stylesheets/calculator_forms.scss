@@ -81,22 +81,9 @@
   line-height: 1.6;
 
   .visit-info-outcome {
-    display: inline-block;
     padding: 0.25rem 0.7rem;
-    border-radius: 999px;
     font-size: 0.82rem;
-    font-weight: 700;
     margin-bottom: 0.65rem;
-
-    &.is-ok {
-      background: #def0d3;
-      color: #255948;
-    }
-
-    &.is-overstay {
-      background: #fff0e8;
-      color: #823719;
-    }
   }
 
   .visit-info-heading {

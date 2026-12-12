@@ -352,27 +352,9 @@ $bp-homer: 75em;
 }
 
 .trip-status-pill {
-  display: inline-block;
-  border-radius: 999px;
   padding: 0.22rem 0.65rem;
   font-size: 0.75rem;
-  font-weight: 700;
   white-space: nowrap;
-
-  &.is-ok {
-    background: #def0d3;
-    color: #255948;
-  }
-
-  &.is-overstay {
-    background: #fff0e8;
-    color: #823719;
-  }
-
-  &.is-outside {
-    background: #edf3f8;
-    color: $brand-muted;
-  }
 }
 
 @include media-breakpoint-down(md) {

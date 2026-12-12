@@ -91,28 +91,6 @@
   }
 }
 
-.landing-btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 0.65rem 1.25rem;
-  border-radius: 0.6rem;
-  font-weight: 700;
-  font-size: 1rem;
-  background-color: $white;
-  border: 1px solid #b9d1e4;
-  color: $brand-ink;
-  text-decoration: none;
-
-  &:hover,
-  &:focus {
-    background-color: #edf6fd;
-    border-color: #9bb9d0;
-    color: $brand-ink;
-  }
-}
-
 .landing-fine {
   font-size: 0.88rem;
   color: $brand-muted;
@@ -130,7 +108,7 @@
 }
 
 .landing-demo-head {
-  background: linear-gradient(120deg, #102c53, #134882 72%);
+  background: $hero-navy-gradient;
   color: $white;
   padding: 24px clamp(18px, 3vw, 30px) 26px;
   min-height: 178px;

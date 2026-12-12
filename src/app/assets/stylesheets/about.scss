@@ -27,7 +27,7 @@ a.nationality_anchor {
   position: relative;
   overflow: hidden;
   border-radius: 1.25rem;
-  background: linear-gradient(112deg, #102c53, #134882 78%);
+  background: $hero-navy-gradient;
   color: $white;
   padding: clamp(1.5rem, 3.5vw, 2.5rem);
   box-shadow: 0 16px 38px rgba(16, 47, 87, 0.16);

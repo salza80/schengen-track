@@ -468,8 +468,8 @@ $header-full-breakpoint: 1280px;
         }
 
         &.account-menu-cta {
-          background-color: #def0d3;
-          color: #204738;
+          background-color: $status-ok-bg;
+          color: $status-ok-text;
           font-weight: 700;
           margin-bottom: 0.25rem;
 
@@ -842,8 +842,32 @@ html[dir='rtl'] {
 // Visited link color - scoped to content areas only (not nav/footer/buttons/dark hero pills)
 // This prevents navigation links, hero pills, and buttons from turning purple after being clicked
 .container-fluid:not(.footer .container-fluid), .page-sidebar, .blog-content {
-  a:visited:not(.btn):not(.next-entry-link-text):not(.guide-topic-pill) {
+  a:visited:not(.btn):not(.next-entry-link-text):not(.guide-topic-pill):not(.planner-switch-link) {
     color: #6610f2; // Purple for visited links (sufficient contrast)
+  }
+}
+
+// Shared status pill component (used by Trips rows & Visit modal outcome preview)
+.status-pill,
+.trip-status-pill,
+.visit-info-outcome {
+  display: inline-block;
+  border-radius: 999px;
+  font-weight: 700;
+
+  &.is-ok {
+    background-color: $status-ok-bg;
+    color: $status-ok-text;
+  }
+
+  &.is-overstay {
+    background-color: $status-overstay-bg;
+    color: $status-overstay-text;
+  }
+
+  &.is-outside {
+    background-color: $status-outside-bg;
+    color: $status-outside-text;
   }
 }
 

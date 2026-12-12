@@ -34,8 +34,7 @@
     %ul.navbar-nav.text-end
       / Buy Me a Coffee - visible only on mobile
       %li.nav-item.header-mobile-only.mt-3.text-center
-        = link_to "https://www.buymeacoffee.com/smclean17d", target: "_blank", rel: "noopener noreferrer", "aria-label": "Buy me a coffee" do
-          = image_tag "https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png", alt: "Buy Me A Coffee", style: "height: 40px; width: auto;"
+        = render 'shared/support_button', height: 40
       / Legal links - visible only on mobile
       %li.nav-item.header-mobile-only.mt-3.pt-3.border-top
         .legal-links-mobile

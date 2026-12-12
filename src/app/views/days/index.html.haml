@@ -4,7 +4,7 @@
   = render_breadcrumbs(breadcrumbs)
 
 %div{class: (anonymous_calculator? ? 'calendar-public-intro mt-4 mb-3' : 'mt-4 mb-3')}
-  = render 'shared/planner_header', active_view: 'calendar', title: t('days.page_title'), subtitle: (anonymous_calculator? ? t('days.page_description') : nil)
+  = render 'shared/planner_header', active_view: 'calendar', title: t('days.page_title'), subtitle: t('days.page_description')
 
 .calendar-view-container{data: {selected_year: @selected_year}}
   -# Hidden data element for scroll target

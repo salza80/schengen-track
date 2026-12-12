@@ -1,7 +1,7 @@
 - sticky_sidebar = local_assigns.fetch(:sticky_sidebar, true)
 - show_legend = local_assigns.fetch(:show_legend, true)
 - show_status = local_assigns.fetch(:show_status, true)
-.calendar-sidebar{class: (sticky_sidebar ? 'sticky-top' : nil), style: (sticky_sidebar ? "top: 100px; max-height: calc(100vh - 150px); overflow-y: auto; z-index: 50;" : nil)}
+.calendar-sidebar
   -# Status information (with default values if no data)
   - has_trips = defined?(@visits) ? @visits.any? : (@status_summary.present? && @status_summary[:current_days].to_i > 0)
   - used_days = @status_summary ? @status_summary[:current_days].to_i : 0
@@ -127,8 +127,7 @@
   -# Buy Me a Coffee
   .sidebar-section.card.mt-2
     .card-body.text-center.py-3
-      %a{href: "https://www.buymeacoffee.com/smclean17d", target: "_blank", rel: "noopener"}
-        %img{src: "https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png", alt: "Buy Me A Coffee", style: "height: 50px; width: auto;"}
+      = render 'shared/support_button', height: 50
   
   -# Help and resources link
   .sidebar-section.card.mt-2

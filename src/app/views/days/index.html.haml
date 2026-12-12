@@ -2,13 +2,9 @@
 - breadcrumbs = [{ name: t('common.home'), url: seo_url('/', locale: I18n.locale) }, { name: t('days.page_title'), url: seo_canonical_url }]
 .visually-hidden
   = render_breadcrumbs(breadcrumbs)
-  - unless anonymous_calculator?
-    %h1= t('days.page_title')
 
-- if anonymous_calculator?
-  .calendar-public-intro.mt-4.mb-3
-    %h1.h3.mb-2= t('days.page_title')
-    %p.lead.mb-0= t('days.page_description')
+%div{class: (anonymous_calculator? ? 'calendar-public-intro mt-4 mb-3' : 'mt-4 mb-3')}
+  = render 'shared/planner_header', active_view: 'calendar', title: t('days.page_title'), subtitle: (anonymous_calculator? ? t('days.page_description') : nil)
 
 .calendar-view-container{data: {selected_year: @selected_year}}
   -# Hidden data element for scroll target

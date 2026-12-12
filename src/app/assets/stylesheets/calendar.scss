@@ -12,22 +12,27 @@
 // Sticky year navigation
 .calendar-year-nav {
   z-index: 100;
-  border-bottom: 2px solid #dee2e6;
-  
+  border-bottom: 1px solid $brand-line;
+  border-radius: 0.85rem;
+
   &.sticky-top {
     top: var(--calendar-header-height, 0px);
-    background: white !important;
+    background: $white !important;
   }
-  
+
   h3 {
-    font-size: 1.75rem;
-    color: $heading-color;
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: $brand-ink;
   }
 }
 
 // Legend
 .calendar-legend {
-  border: 1px solid #dee2e6;
+  border: 1px solid $brand-line;
+  border-radius: 0.85rem;
+  background: $white;
   
   h5 {
     font-size: 1rem;
@@ -47,21 +52,22 @@
 
 // Month container
 .calendar-month {
-  background: white;
-  border: 1px solid #dee2e6;
-  border-radius: 8px;
+  background: $white;
+  border: 1px solid $brand-line;
+  border-radius: 1rem;
   overflow: hidden;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-  
+  box-shadow: 0 10px 26px rgba($brand-navy, 0.05);
+
   .month-header {
-    background: $primary;
+    background: linear-gradient(120deg, #102c53, #134882 78%) !important;
     color: $white;
-    padding: 1rem;
-    
+    padding: 0.85rem 1rem;
+
     h4 {
       margin: 0;
-      font-size: 1.25rem;
-      font-weight: 600; // Slightly bolder for better readability
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
     }
   }
 }

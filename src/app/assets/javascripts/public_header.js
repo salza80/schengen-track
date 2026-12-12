@@ -74,6 +74,12 @@
     return fragment;
   }
 
+  function notifySettled() {
+    if (typeof document.dispatchEvent === 'function' && typeof window.CustomEvent === 'function') {
+      document.dispatchEvent(new window.CustomEvent('public-header:settled'));
+    }
+  }
+
   function hydratePublicHeader() {
     var container = document.getElementById('public-user-menu');
     if (!container) return;
@@ -82,6 +88,7 @@
     var hasFlash = window.PublicPageHydration.hasCookie('has_flash_message', '1');
     if (!hasSession && !hasFlash) return;
 
+    var initialSearch = window.location.search;
     var headerUrl = new URL(container.dataset.sessionHeaderUrl, window.location.href);
     var calculatorPage = window.PublicPageHydration.isCalculatorPage() &&
       window.location.pathname.match(/\/(visits|days)$/);
@@ -93,13 +100,16 @@
         return response.json();
       })
       .then(function (data) {
-        if (!data) return;
+        if (!data) {
+          notifySettled();
+          return;
+        }
         if (calculatorPage && window.PublicPageHydration.isCalculatorPage() && typeof data.calculator_path === 'string') {
           var prefix = headerUrl.pathname.replace(/\/session_header$/, '');
           if (menuUrlAllowed(data.calculator_path, prefix, /^\/my\/(?:visits|days)$/)) {
             var destination = new URL(data.calculator_path, window.location.href);
-            var presentation = new URLSearchParams(window.location.search);
-            ['year', 'month', 'day', 'open'].forEach(function (name) {
+            var presentation = new URLSearchParams(initialSearch);
+            ['year', 'month', 'day', 'entry_date', 'exit_date', 'open'].forEach(function (name) {
               if (presentation.has(name)) destination.searchParams.set(name, presentation.get(name));
             });
             destination.hash = window.location.hash;
@@ -118,8 +128,12 @@
             token: data.csrf_token
           });
         }
+        notifySettled();
       })
-      .catch(function () { /* Keep the public navigation usable on failure. */ });
+      .catch(function () {
+        /* Keep the public navigation usable on failure. */
+        notifySettled();
+      });
   }
   window.PublicHeader = { refresh: hydratePublicHeader };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hydratePublicHeader);

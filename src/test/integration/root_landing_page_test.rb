@@ -66,4 +66,47 @@ class RootLandingPageBrowserTest < JavascriptIntegrationTest
     visit '/en/visits'
     assert_selector '.calendar-sidebar-status .planner-status-head svg.status-card-globe.animated-globe.is-interactive'
   end
+
+  test 'fresh guest primary CTA carries open=trip through nationality setup once without saving a trip' do
+    assert_no_difference(['Visit.count']) do
+      visit '/'
+      find('section.landing-hero a.landing-btn-primary').click
+
+      assert_selector '#visitModal.show #calculator_nationality_step'
+      select 'United Kingdom', from: 'calculator_nationality_step'
+      click_button 'Continue'
+
+      assert_current_path '/en/my/visits', ignore_query: true
+      assert_selector '#visitModal.show form[data-visit-form]'
+      assert_no_match(/open=trip/, page.current_url)
+
+      find('#visitModal .btn-close').click
+      assert_no_selector '#visitModal.show'
+
+      # Returning to /en/visits?open=trip with an active session cookie still forwards open=trip to /en/my/visits
+      visit '/en/visits?open=trip'
+      assert_current_path '/en/my/visits', ignore_query: true
+      assert_selector '#visitModal.show form[data-visit-form]'
+      assert_no_match(/open=trip/, page.current_url)
+    end
+  end
+
+  test 'legacy root FAQ bookmarks redirect to localized guide and expand the linked answer' do
+    visit '/#faq-q5'
+    assert_current_path '/en/about', ignore_query: true
+    assert_equal '#faq-q5', page.evaluate_script('window.location.hash')
+    assert_selector 'details#faq-q5[open]'
+
+    visit '/de#faq-q5'
+    assert_current_path '/de/about', ignore_query: true
+    assert_equal '#faq-q5', page.evaluate_script('window.location.hash')
+    assert_selector 'details#faq-q5[open]'
+
+    visit '/#faq-q3'
+    assert_current_path '/', ignore_query: true
+    assert_selector 'details#faq-q3[open]'
+
+    visit '/#unknown-legacy-fragment'
+    assert_current_path '/', ignore_query: true
+  end
 end

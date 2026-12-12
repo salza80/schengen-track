@@ -87,7 +87,63 @@
   });
 })();
 
-(function() {
+// Preserve legacy root guide/FAQ bookmarks (e.g. /#faq-q5, /de#faq-q5) by
+// forwarding known moved fragments to /{locale}/about#<hash>, and expand any
+// targeted <details> FAQ item on arrival or hashchange.
+(function(window, document) {
+  'use strict';
+
+  var LEGACY_GUIDE_HASHES = {
+    '#brexit': true,
+    '#what': true,
+    '#travel': true,
+    '#visa': true,
+    '#length': true,
+    '#new': true,
+    '#additional': true,
+    '#faq-q1': true,
+    '#faq-q5': true,
+    '#faq-q6': true,
+    '#faq-q7': true,
+    '#how': true,
+    '#limitations': true,
+    '#definitions': true,
+    '#disclaimer': true
+  };
+
+  function expandDetailsForHash(hash) {
+    if (!hash || hash.length < 2) return;
+    var target = document.getElementById(hash.slice(1));
+    if (!target) return;
+    var details = target.tagName === 'DETAILS' ? target : target.closest('details');
+    if (details) details.open = true;
+  }
+
+  function handleRootLegacyHash() {
+    var hash = window.location.hash;
+    if (!hash || !LEGACY_GUIDE_HASHES[hash]) return false;
+    if (!document.querySelector('section.landing-hero')) return false;
+    if (document.getElementById(hash.slice(1))) return false;
+    var locale = document.documentElement.lang || 'en';
+    if (!/^[A-Za-z-]+$/.test(locale)) locale = 'en';
+    window.location.replace('/' + locale + '/about' + hash);
+    return true;
+  }
+
+  if (!handleRootLegacyHash()) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function() {
+        if (!handleRootLegacyHash()) expandDetailsForHash(window.location.hash);
+      });
+    } else {
+      expandDetailsForHash(window.location.hash);
+    }
+  }
+
+  window.addEventListener('hashchange', function() {
+    if (!handleRootLegacyHash()) expandDetailsForHash(window.location.hash);
+  });
+
   if (document.querySelector('.about-section')) {
     // Use the same CSS offset for sidebar clicks and direct fragment links.
     // This runs AFTER deferred scripts (core.js with jQuery) have loaded
@@ -102,6 +158,7 @@
       $('body').scrollspy({ target: '.page-sidebar', rootMargin: '-120px 0px -25%' });
 
       function scrollToSection(hash, behavior) {
+        expandDetailsForHash(hash);
         const target = document.getElementById(hash.slice(1));
         if (!target) return;
         const offset = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
@@ -164,7 +221,7 @@
       document.fonts.ready.then(alignActiveSection);
     });
   }
-})();
+})(window, document);
 
 (function() {
   // Social media sharing functionality

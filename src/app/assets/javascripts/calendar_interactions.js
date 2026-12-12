@@ -66,15 +66,26 @@
         ModalInteractions.openDeleteModal(deleteUrl, { trigger: focusReturn });
       });
 
-      var continuation = new URLSearchParams(window.location.search);
-      if (continuation.get('open') === 'trip') {
-        var entryDate = continuation.get('entry_date');
-        var exitDate = continuation.get('exit_date');
-        continuation.delete('open');
-        continuation.delete('entry_date');
-        continuation.delete('exit_date');
-        window.history.replaceState({}, '', window.location.pathname + (continuation.toString() ? '?' + continuation.toString() : ''));
-        self.openAddModal(entryDate, exitDate);
+      var runContinuation = function() {
+        var continuation = new URLSearchParams(window.location.search);
+        if (continuation.get('open') === 'trip') {
+          var entryDate = continuation.get('entry_date');
+          var exitDate = continuation.get('exit_date');
+          continuation.delete('open');
+          continuation.delete('entry_date');
+          continuation.delete('exit_date');
+          window.history.replaceState({}, '', window.location.pathname + (continuation.toString() ? '?' + continuation.toString() : ''));
+          self.openAddModal(entryDate, exitDate);
+        }
+      };
+
+      var pendingPrivateRedirect = window.PublicPageHydration &&
+        window.PublicPageHydration.isCalculatorPage() &&
+        window.PublicPageHydration.hasCookie('has_calculator_session', '1');
+      if (pendingPrivateRedirect) {
+        document.addEventListener('public-header:settled', runContinuation, { once: true });
+      } else {
+        runContinuation();
       }
     },
     

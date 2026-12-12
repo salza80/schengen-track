@@ -337,7 +337,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     assert_no_selector '.how-to-section h3', text: 'Multiple People:'
     assert_selector '.how-to-item:nth-child(3) .step-description p', count: 3
     assert_selector '.step-title', text: 'Step 5: (optional)'
-    assert_selector 'details.faq-item', count: 10
+    assert_selector 'details.faq-item', count: 13
     assert_match(/\Argb(?:a)?\(7, 93, 168(?:, 1)?\)\z/,
                  find('.step-number', match: :first).style('color')['color'])
     assert_selector '.step-summary', text: 'Choose your nationality'

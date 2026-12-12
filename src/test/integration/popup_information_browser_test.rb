@@ -117,10 +117,8 @@ class PopupInformationBrowserTest < JavascriptIntegrationTest
       assert_selector 'form[data-visit-form-initialized="true"]'
       choose_visit_country(CountryCatalog.find_by_code('DE', locale: locale).name)
       find('[data-visit-add-visa]').click
-      assert_selector 'form[data-inline-visa-form="true"]'
-      positions = page.evaluate_script("Array.from(document.querySelectorAll('[aria-labelledby=\"visa-start-date-label\"] select')).map(el => el.getBoundingClientRect().top)")
-      assert_equal 3, positions.length
-      assert_in_delta positions.min, positions.max, 1
+      assert_selector 'form[data-inline-visa-form="true"] input[type="date"]#visa_start_date'
+      assert_selector 'form[data-inline-visa-form="true"] input[type="date"]#visa_end_date'
       assert page.evaluate_script("document.querySelector('#visitModal .modal-content').scrollWidth <= document.querySelector('#visitModal .modal-content').clientWidth")
       assert page.evaluate_script("document.querySelector('#saveVisitButton').getBoundingClientRect().bottom <= innerHeight")
       find('#visitModal').send_keys(:escape)

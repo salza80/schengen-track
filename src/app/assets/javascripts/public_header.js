@@ -74,6 +74,12 @@
     return fragment;
   }
 
+  function notifySettled() {
+    if (typeof document.dispatchEvent === 'function' && typeof window.CustomEvent === 'function') {
+      document.dispatchEvent(new window.CustomEvent('public-header:settled'));
+    }
+  }
+
   function hydratePublicHeader() {
     var container = document.getElementById('public-user-menu');
     if (!container) return;
@@ -95,7 +101,7 @@
       })
       .then(function (data) {
         if (!data) {
-          document.dispatchEvent(new CustomEvent('public-header:settled'));
+          notifySettled();
           return;
         }
         if (calculatorPage && window.PublicPageHydration.isCalculatorPage() && typeof data.calculator_path === 'string') {
@@ -122,11 +128,11 @@
             token: data.csrf_token
           });
         }
-        document.dispatchEvent(new CustomEvent('public-header:settled'));
+        notifySettled();
       })
       .catch(function () {
         /* Keep the public navigation usable on failure. */
-        document.dispatchEvent(new CustomEvent('public-header:settled'));
+        notifySettled();
       });
   }
   window.PublicHeader = { refresh: hydratePublicHeader };

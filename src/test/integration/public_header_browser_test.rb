@@ -157,7 +157,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     refute page.has_css?('.calendar-status-card a', visible: true)
     assert page.evaluate_script(<<~JS)
       document.querySelector('.calendar-status-card').compareDocumentPosition(
-        document.querySelector('.section-heading')
+        document.querySelector('.trips-group-card')
       ) & Node.DOCUMENT_POSITION_FOLLOWING
     JS
     refute page.has_css?('.calendar-sidebar-status', visible: true)
@@ -572,7 +572,8 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
       assert_equal 'rgba(7, 93, 168, 1)', header.style('background-color')['background-color']
     end
 
-    tables = all('table.responsive-table', count: 2)
+    tables = all('table.responsive-table', count: 1)
+    assert_selector '.trips-group-card table.trips-modern-table', minimum: 1
     tables.each do |table|
       refute_includes table[:class].split, 'table-striped'
       cells = table.all('tbody tr:first-child > *')
@@ -614,7 +615,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     assert_equal 'rgba(255, 255, 255, 1)', mobile_header.style('color')['color']
 
     visit visits_path(locale: :en)
-    all('table.responsive-table', count: 2).each do |table|
+    all('table.responsive-table', count: 1).each do |table|
       table.all('tbody tr:first-child > *').each do |cell|
         assert_equal '0px', cell.style('border-left-width')['border-left-width']
         assert_equal '0px', cell.style('border-right-width')['border-right-width']

@@ -24,6 +24,12 @@
       else form.submit();
     }
   });
+  document.addEventListener('click', function(event) {
+    var switchLink = event.target.closest && event.target.closest('a[data-planner-switch="calendar"]');
+    if (switchLink && window.sessionStorage) {
+      try { window.sessionStorage.setItem('plannerTabSwitch', '1'); } catch (_e) { /* ignore */ }
+    }
+  });
 })(window, document);
 
 (function() {
@@ -105,6 +111,9 @@
     '#faq-q5': true,
     '#faq-q6': true,
     '#faq-q7': true,
+    '#faq-q8': true,
+    '#faq-q9': true,
+    '#faq-q10': true,
     '#how': true,
     '#limitations': true,
     '#definitions': true,
@@ -221,6 +230,12 @@
       document.fonts.ready.then(alignActiveSection);
     });
   }
+  document.addEventListener('click', function(event) {
+    var switchLink = event.target.closest && event.target.closest('a[data-planner-switch="calendar"]');
+    if (switchLink && window.sessionStorage) {
+      try { window.sessionStorage.setItem('plannerTabSwitch', '1'); } catch (_e) { /* ignore */ }
+    }
+  });
 })(window, document);
 
 (function() {

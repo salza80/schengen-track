@@ -26,9 +26,18 @@
     ].join('-');
   }
 
+  function onContinuation(callback) {
+    if (isCalculatorPage() && hasCookie('has_calculator_session', '1')) {
+      document.addEventListener('public-header:settled', callback, { once: true });
+    } else {
+      callback();
+    }
+  }
+
   window.PublicPageHydration = {
     isCalculatorPage: isCalculatorPage,
     hasCookie: hasCookie,
-    localDateKey: localDateKey
+    localDateKey: localDateKey,
+    onContinuation: onContinuation
   };
 })(window, document);

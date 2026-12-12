@@ -77,17 +77,33 @@ class AboutController < ApplicationController
     @og_site_name = I18n.t('common.schengen_calculator')
     
     @json_ld_data = [
-      about_page_schema,
-      faq_schema
+      about_page_schema(is_home: is_home),
+      faq_schema(is_home: is_home)
     ]
   end
 
-  def about_page_schema
+  def about_page_schema(is_home: false)
     page_url = canonical_url(seo_canonical_path)
+    breadcrumb_items = [
+      {
+        "@type" => "ListItem",
+        "position" => 1,
+        "name" => I18n.t('common.home'),
+        "item" => canonical_url('/')
+      }
+    ]
+    unless is_home
+      breadcrumb_items << {
+        "@type" => "ListItem",
+        "position" => 2,
+        "name" => I18n.t('about.link'),
+        "item" => page_url
+      }
+    end
 
     schema = {
       "@context" => "https://schema.org",
-      "@type" => "AboutPage",
+      "@type" => (is_home ? "WebPage" : "AboutPage"),
       "@id" => "#{page_url}#webpage",
       "name" => @meta_title,
       "description" => @meta_description,
@@ -105,20 +121,7 @@ class AboutController < ApplicationController
       "publisher" => organization_schema(include_logo: true),
       "breadcrumb" => {
         "@type" => "BreadcrumbList",
-        "itemListElement" => [
-          {
-            "@type" => "ListItem",
-            "position" => 1,
-            "name" => I18n.t('common.home'),
-            "item" => canonical_url('/')
-          },
-          {
-            "@type" => "ListItem",
-            "position" => 2,
-            "name" => I18n.t('about.link'),
-            "item" => page_url
-          }
-        ]
+        "itemListElement" => breadcrumb_items
       },
       "mainEntity" => {
         "@type" => "WebApplication",
@@ -152,13 +155,14 @@ class AboutController < ApplicationController
     schema
   end
 
-  def faq_schema
+  def faq_schema(is_home: false)
+    faq_indices = is_home ? [3, 2, 4] : (1..10).to_a
     {
       "@context" => "https://schema.org",
       "@type" => "FAQPage",
       "@id" => "#{canonical_url(seo_canonical_path)}#faq",
       "inLanguage" => I18n.locale.to_s,
-      "mainEntity" => (1..10).map do |index|
+      "mainEntity" => faq_indices.map do |index|
         {
           "@type" => "Question",
           "name" => I18n.t("about.about.faq.q#{index}.question"),

@@ -1,9 +1,11 @@
-.d-lg-none.mt-4
+.mt-4.mb-3
+  = render 'shared/planner_header', active_view: 'trips', title: t('visits.page_title'), subtitle: t('visits.page_description'), show_add_trip: @visits.any?
+
+.d-lg-none.mb-3
   = render 'days/calendar_status_summary', show_actions: false
 
-.row.mt-4
+.row
   .col-lg-9
-    = render 'shared/planner_header', active_view: 'trips', title: t('visits.page_title'), subtitle: (@visits.empty? ? t('visits.page_description') : nil), show_add_trip: @visits.any?
     - if @visits.count == 0
       .planner-nationality-card.mb-4
         - if anonymous_calculator?
@@ -61,24 +63,14 @@
         - else
           -# Form will be loaded here via AJAX
       .modal-footer.d-flex
-        - if rtl_locale?
-          %button.btn.btn-secondary{"data-bs-dismiss" => "modal", type: "button", "aria-label": t('common.cancel')}= t('common.cancel')
-          .me-auto
-            %button#deleteVisitButton.btn.btn-danger.me-2{type: "button", style: "display:none;", "aria-label": t('common.delete')}
-              %i.fa.fa-trash.me-1{"aria-hidden" => "true"}
-              = t('common.delete')
-            %button#saveVisitButton.btn.btn-primary{type: "button", "aria-label": (nationality_gate ? t('common.continue') : t('common.save'))}
-              %i.fa.fa-save.me-1{"aria-hidden" => "true"}
-              = nationality_gate ? t('common.continue') : t('common.save')
-        - else
-          %button.btn.btn-secondary{"data-bs-dismiss" => "modal", type: "button", "aria-label": t('common.cancel')}= t('common.cancel')
-          .ms-auto
-            %button#deleteVisitButton.btn.btn-danger.me-2{type: "button", style: "display:none;", "aria-label": t('common.delete')}
-              %i.fa.fa-trash.me-1{"aria-hidden" => "true"}
-              = t('common.delete')
-            %button#saveVisitButton.btn.btn-primary{type: "button", "aria-label": (nationality_gate ? t('common.continue') : t('common.save'))}
-              %i.fa.fa-save.me-1{"aria-hidden" => "true"}
-              = nationality_gate ? t('common.continue') : t('common.save')
+        %button.btn.btn-secondary{"data-bs-dismiss" => "modal", type: "button", "aria-label": t('common.cancel')}= t('common.cancel')
+        .ms-auto
+          %button#deleteVisitButton.btn.btn-danger.me-2{type: "button", style: "display:none;", "aria-label": t('common.delete')}
+            %i.fa.fa-trash.me-1{"aria-hidden" => "true"}
+            = t('common.delete')
+          %button#saveVisitButton.btn.btn-primary{type: "button", "aria-label": (nationality_gate ? t('common.continue') : t('common.save'))}
+            %i.fa.fa-save.me-1{"aria-hidden" => "true"}
+            = nationality_gate ? t('common.continue') : t('common.save')
 
 -# Modal for adding/editing visas
 #visaModal.modal.fade{"aria-hidden" => "true", "aria-labelledby" => "visaModalLabel", role: "dialog", tabindex: "-1", data: { form_error: t('days.form_error') }}
@@ -91,24 +83,14 @@
       .modal-body
         -# Form will be loaded here via AJAX
       .modal-footer.d-flex
-        - if rtl_locale?
-          %button.btn.btn-secondary{"data-bs-dismiss" => "modal", type: "button"}= t('common.cancel')
-          .me-auto
-            %button#deleteVisaButton.btn.btn-danger.me-2{type: "button", style: "display:none;"}
-              %i.fa.fa-trash.me-1{"aria-hidden" => "true"}
-              = t('common.delete')
-            %button#saveVisaButton.btn.btn-primary{type: "button"}
-              %i.fa.fa-save.me-1{"aria-hidden" => "true"}
-              = t('common.save')
-        - else
-          %button.btn.btn-secondary{"data-bs-dismiss" => "modal", type: "button"}= t('common.cancel')
-          .ms-auto
-            %button#deleteVisaButton.btn.btn-danger.me-2{type: "button", style: "display:none;"}
-              %i.fa.fa-trash.me-1{"aria-hidden" => "true"}
-              = t('common.delete')
-            %button#saveVisaButton.btn.btn-primary{type: "button"}
-              %i.fa.fa-save.me-1{"aria-hidden" => "true"}
-              = t('common.save')
+        %button.btn.btn-secondary{"data-bs-dismiss" => "modal", type: "button"}= t('common.cancel')
+        .ms-auto
+          %button#deleteVisaButton.btn.btn-danger.me-2{type: "button", style: "display:none;"}
+            %i.fa.fa-trash.me-1{"aria-hidden" => "true"}
+            = t('common.delete')
+          %button#saveVisaButton.btn.btn-primary{type: "button"}
+            %i.fa.fa-save.me-1{"aria-hidden" => "true"}
+            = t('common.save')
 
 #deleteModal.modal.fade{"aria-hidden" => "true", "aria-labelledby" => "deleteModalLabel", role: "dialog", tabindex: "-1"}
   .modal-dialog{role: "document"}

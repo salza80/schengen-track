@@ -21,6 +21,29 @@ class RootLandingPageTest < ActionDispatch::IntegrationTest
       assert_nil response.headers['Set-Cookie']
     end
   end
+
+  test 'root JSON-LD emits WebPage and only visible homepage FAQs while guide keeps AboutPage and all 10 FAQs' do
+    get '/'
+    assert_response :success
+    schemas = css_select('script[type="application/ld+json"]').flat_map { |node| Array.wrap(JSON.parse(node.text)) }
+    webpage = schemas.find { |s| s['@type'] == 'WebPage' }
+    faq = schemas.find { |s| s['@type'] == 'FAQPage' }
+    assert webpage, 'Expected WebPage schema on /'
+    assert_equal 1, webpage.dig('breadcrumb', 'itemListElement').length
+    assert_equal 3, faq['mainEntity'].length
+
+    get '/en/about'
+    assert_response :success
+    about_schemas = css_select('script[type="application/ld+json"]').flat_map { |node| Array.wrap(JSON.parse(node.text)) }
+    about_page = about_schemas.find { |s| s['@type'] == 'AboutPage' }
+    about_faq = about_schemas.find { |s| s['@type'] == 'FAQPage' }
+    assert about_page, 'Expected AboutPage schema on /en/about'
+    assert_equal 2, about_page.dig('breadcrumb', 'itemListElement').length
+    assert_equal 10, about_faq['mainEntity'].length
+    assert_select 'details#faq-q8'
+    assert_select 'details#faq-q9'
+    assert_select 'details#faq-q10'
+  end
 end
 
 class RootLandingPageBrowserTest < JavascriptIntegrationTest

@@ -7,14 +7,14 @@
     - if local_assigns[:subtitle].present?
       %p.planner-lead= local_assigns[:subtitle]
   .planner-header-actions
-    %nav.planner-switch{'aria-label': t('common.main_navigation')}
-      = link_to calculator_visits_path(locale: I18n.locale), class: ['planner-switch-link', ('is-active' if active_view == 'trips')], 'aria-current': (active_view == 'trips' ? 'page' : nil) do
-        %i.fa.fa-plane.me-1{'aria-hidden': 'true'}
-        = t('common.trips')
-      = link_to calculator_days_path(locale: I18n.locale), class: ['planner-switch-link', ('is-active' if active_view == 'calendar')], 'aria-current': (active_view == 'calendar' ? 'page' : nil) do
-        %i.fa.fa-calendar.me-1{'aria-hidden': 'true'}
-        = t('common.calendar')
     - if show_add_trip
       %button.btn.btn-add.btn-md.form-btn{'data-action': 'add-visit', 'aria-label': t('visits.add_travel')}
         %i.fa.fa-plus.me-1{'aria-hidden': 'true'}
         = t('visits.add_travel')
+    %nav.planner-switch{'aria-label': t('common.main_navigation')}
+      = link_to calculator_visits_path(locale: I18n.locale), class: ['planner-switch-link', ('is-active' if active_view == 'trips')], 'aria-current': (active_view == 'trips' ? 'page' : nil), data: { planner_switch: 'trips' } do
+        %i.fa.fa-plane.me-1{'aria-hidden': 'true'}
+        = t('common.trips')
+      = link_to calculator_days_path(locale: I18n.locale), class: ['planner-switch-link', ('is-active' if active_view == 'calendar')], 'aria-current': (active_view == 'calendar' ? 'page' : nil), data: { planner_switch: 'calendar' } do
+        %i.fa.fa-calendar.me-1{'aria-hidden': 'true'}
+        = t('common.calendar')

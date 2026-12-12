@@ -79,11 +79,8 @@
         }
       };
 
-      var pendingPrivateRedirect = window.PublicPageHydration &&
-        window.PublicPageHydration.isCalculatorPage() &&
-        window.PublicPageHydration.hasCookie('has_calculator_session', '1');
-      if (pendingPrivateRedirect) {
-        document.addEventListener('public-header:settled', runContinuation, { once: true });
+      if (window.PublicPageHydration && window.PublicPageHydration.onContinuation) {
+        window.PublicPageHydration.onContinuation(runContinuation);
       } else {
         runContinuation();
       }

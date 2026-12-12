@@ -93,9 +93,17 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   var viewerMonth = normalizeCalendarPart(viewerParams.get('month'), 1, 12);
+  var fromPlannerSwitch = false;
+  try {
+    if (window.sessionStorage && window.sessionStorage.getItem('plannerTabSwitch') === '1') {
+      fromPlannerSwitch = true;
+      window.sessionStorage.removeItem('plannerTabSwitch');
+    }
+  } catch (_e) { /* ignore storage errors */ }
+
   var browserToday = new Date();
   var selectedYear = calendarRoot && calendarRoot.getAttribute('data-selected-year');
-  var currentMonth = selectedYear === String(browserToday.getFullYear())
+  var currentMonth = !fromPlannerSwitch && selectedYear === String(browserToday.getFullYear())
     ? String(browserToday.getMonth() + 1)
     : null;
   var scrollTargetMonth = normalizeCalendarPart(

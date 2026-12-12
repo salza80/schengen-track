@@ -166,6 +166,15 @@ $link-color: $brand-blue !default;
 $link-hover-color: #05447a !default;
 $body-secondary-color: $brand-muted !default;
 
+// Semantic status pills & hero surface tokens (single source of truth across Trips, Calendar, Modals, and Heroes)
+$status-ok-bg:        #def0d3 !default;
+$status-ok-text:      #255948 !default;
+$status-overstay-bg:  #fde4dc !default;
+$status-overstay-text:#823719 !default;
+$status-outside-bg:   #edf3f8 !default;
+$status-outside-text: $brand-muted !default;
+$hero-navy-gradient:  linear-gradient(116deg, #102c53, #134882 76%) !default;
+
 // Semantic calendar status colors.
 $calendar-outside: #eef4f9 !default;
 $calendar-safe: #e8f5d9 !default;

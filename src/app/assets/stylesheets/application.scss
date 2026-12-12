@@ -255,13 +255,6 @@ summary:focus-visible {
   }
 }
 
-.responsive-table .bg-md-header {
-  @include media-breakpoint-down(md) {
-    color: $white;
-    background: $primary;
-  }
-}
-
 // Allow room for the translated calculator actions before expanding each header layout.
 $header-expanded-breakpoint: breakpoint-min(lg);
 $header-full-breakpoint: 1280px;
@@ -935,21 +928,6 @@ html[dir='rtl'] {
 }
 .col-form-label {
   font-weight: bold;
-}
-
-// Match the Trips and Visas table headers to the Current Status header.
-.bg-table-header {
-  --bs-table-bg: #{$primary};
-  --bs-table-color: #{$white};
-}
-
-.table-top-header {
-  border: 1px;
-  border-style: solid;
-}
-
-.modify-col {
-  width: 100px;
 }
 
 .ad-block {

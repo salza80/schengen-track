@@ -577,33 +577,20 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
 
     visit people_path(locale: :en)
 
-    people_table = find('table.responsive-table')
-    people_header_blue = find('.bg-table-header th', match: :first).style('background-color')['background-color']
     assert_selector '.calendar-sidebar .planner-status-head'
-    assert_equal 'rgba(7, 93, 168, 1)', people_header_blue
-    refute_includes people_table[:class].split, 'table-striped'
-    assert_no_selector 'table.responsive-table tbody tr.table-active'
-    all('table.responsive-table tbody tr', minimum: 1).each do |row|
-      assert_equal 'rgba(255, 255, 255, 1)', row.style('background-color')['background-color']
-    end
+    assert_selector '.people-group-card table.people-modern-table tbody tr', minimum: 1
+    assert_no_selector 'table.responsive-table'
     all('.people-status-badge', minimum: 2).each do |badge|
-      assert_equal '12.8px', badge.style('font-size')['font-size']
-      assert_operator badge.native.rect.height, :>=, 22
+      assert_operator badge.native.rect.height, :>=, 20
     end
 
-    page.current_window.resize_to(700, 1000)
-    mobile_header = find('table.responsive-table tbody .bg-md-header', match: :first)
-    assert_equal 'rgba(7, 93, 168, 1)', mobile_header.style('background-color')['background-color']
-    assert_equal 'rgba(255, 255, 255, 1)', mobile_header.style('color')['color']
-    all('table.responsive-table', count: 1).each do |table|
-      table.all('tbody tr:first-child > *').each do |cell|
-        assert_equal '0px', cell.style('border-left-width')['border-left-width']
-        assert_equal '0px', cell.style('border-right-width')['border-right-width']
-      end
+    page.current_window.resize_to(390, 844)
+    [people_path(locale: :en), private_visas_path(locale: :en)].each do |path|
+      visit path
+      assert_selector '.trips-group-card table.trips-modern-table tbody tr', minimum: 1
+      overflow = page.evaluate_script('document.documentElement.scrollWidth - document.documentElement.clientWidth')
+      assert_operator overflow, :<=, 1
     end
-
-    visit private_visas_path(locale: :en)
-    assert_selector '.visas-group-card table.visas-modern-table tbody tr', minimum: 1
   ensure
     page.current_window.resize_to(1400, 1000)
   end

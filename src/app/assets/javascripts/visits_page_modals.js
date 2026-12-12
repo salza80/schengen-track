@@ -126,14 +126,36 @@
       });
 
       // CloudFront intentionally does not forward Trips query parameters to
-      // Rails. Continue the Add Travel flow from the viewer URL instead.
-      var continuation = new URLSearchParams(window.location.search);
-      if (continuation.get('open') === 'trip' || continuation.get('open') === 'visa') {
-        var openVisa = continuation.get('open') === 'visa';
-        continuation.delete('open');
-        window.history.replaceState({}, '', window.location.pathname + (continuation.toString() ? '?' + continuation.toString() : ''));
-        if (openVisa) self.openVisaForm(null);
-        else self.openAddVisitModal();
+      // Rails. Continue the Add Travel flow from the viewer URL instead,
+      // waiting for public_header.js if a private calculator redirect is pending.
+      var runContinuation = function() {
+        var continuation = new URLSearchParams(window.location.search);
+        if (continuation.get('open') === 'trip' || continuation.get('open') === 'visa') {
+          var openType = continuation.get('open');
+          continuation.delete('open');
+          window.history.replaceState({}, '', window.location.pathname + (continuation.toString() ? '?' + continuation.toString() : ''));
+          if (openType === 'trip' && $('#visitModal').is('[data-nationality-required]')) {
+            var inlineForm = document.querySelector('.planner-nationality-card form.calculator-nationality-form');
+            if (inlineForm && !inlineForm.querySelector('input[name="open"]')) {
+              var hiddenOpen = document.createElement('input');
+              hiddenOpen.type = 'hidden';
+              hiddenOpen.name = 'open';
+              hiddenOpen.value = 'trip';
+              inlineForm.appendChild(hiddenOpen);
+            }
+          }
+          if (openType === 'visa') self.openVisaForm(null);
+          else self.openAddVisitModal();
+        }
+      };
+
+      var pendingPrivateRedirect = window.PublicPageHydration &&
+        window.PublicPageHydration.isCalculatorPage() &&
+        window.PublicPageHydration.hasCookie('has_calculator_session', '1');
+      if (pendingPrivateRedirect) {
+        document.addEventListener('public-header:settled', runContinuation, { once: true });
+      } else {
+        runContinuation();
       }
 
     },

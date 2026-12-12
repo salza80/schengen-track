@@ -137,7 +137,7 @@
   position: relative;
   overflow: hidden;
 
-  > *:not(svg) {
+  > *:not(svg):not(.globe-motion-toggle) {
     position: relative;
     z-index: 1;
     pointer-events: none;
@@ -218,6 +218,53 @@ html[dir="rtl"] .landing-globe {
       transform-origin: center;
       animation: globe-pin-pulse 3.2s ease-in-out infinite;
     }
+
+    &.is-paused {
+      .globe-route,
+      .globe-pin-pulse {
+        animation-play-state: paused;
+      }
+    }
+  }
+}
+
+.globe-motion-toggle {
+  position: absolute;
+  inset-inline-end: 0.65rem;
+  bottom: 0.55rem;
+  z-index: 2;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(16, 47, 87, 0.58);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.65rem;
+  line-height: 1;
+  padding: 0;
+  cursor: pointer;
+  opacity: 0.45;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+    background: rgba(16, 47, 87, 0.92);
+    color: $white;
+    outline: 2px solid $white;
+    outline-offset: 2px;
+  }
+}
+
+@media (pointer: coarse) {
+  .landing-globe,
+  .guide-hero-globe,
+  .status-card-globe {
+    touch-action: pan-y;
   }
 }
 

@@ -1,6 +1,5 @@
 .nationality-result-card
-  %h3= t('about.nationality.tourist_travel_requirements_title', nationality_plural: @country.nationality_plural)
-  %h4= t('about.nationality.schengen_visa_requirement_title', nationality_plural: @country.nationality_plural)
+  %h3= t('about.nationality.short_stay_heading', country: @country.name)
   %p.mb-4
     - if @country.visa_required == "F"
       = t('about.nationality.visa_not_required', country: @country.name)

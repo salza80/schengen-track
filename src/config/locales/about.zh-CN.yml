@@ -8,15 +8,12 @@ zh-CN:
         first_paragraph: 一些国家与申根区内的国家有额外的签证豁免协议，允许在180天期间额外停留90天；但是，这将包含在其他申根国家的90天中。这些额外的协议通常为游客所知甚少！
         heading: 额外签证豁免协议
         second_paragraph: 目前，申根计算器不考虑额外的签证豁免协议。请通过自己的研究进行跟进。
-      additional_visa_waiver_link: 额外签证豁免协议
       airport_transit_guidance_link: 机场过境签证官方指南
       blog_link_intro: 有关在欧洲进行长时间旅行并使用计算器的一些灵感：
       button_text: 打开申根日历
       calculation_description:
         paragraph: 如果 90/180 天规则适用于您，计算器会统计每个滚动 180 天周期内在申根区停留的天数。尝试不同的入境和出境日期，即可比较剩余天数。
-      calculator_description: 记录您过去和计划中的申根区行程。
-      calendar_highlight: 通过交互式申根日历一眼掌握所有计划。
-      calendar_secondary_cta: 彩色卡片会标出旅行日和逾期停留日，并提供添加或修改行程的快捷链接。
+      calculator_description: 了解滚动 90/180 天停留规则，按国籍查询签证要求，并规划您的申根行程。
       contents_title: 目录
       countries_in_schengen: 申根区的国家包括：奥地利、比利时、保加利亚、克罗地亚、捷克共和国、丹麦、爱沙尼亚、芬兰、法国、德国、希腊、匈牙利、冰岛、意大利、拉脱维亚、列支敦士登、立陶宛、卢森堡、马耳他、荷兰、挪威、波兰、葡萄牙、罗马尼亚、斯洛伐克、斯洛文尼亚、西班牙、瑞典、瑞士。
       definitions:
@@ -55,7 +52,6 @@ zh-CN:
         description: 在使用申根签证计算器之前，请阅读%{link}。
         link_text: 免责声明
         title: 免责声明
-      disclaimer_link: 免责声明
       etias_additional_info: ETIAS不会改变申根区的90/180天规则。
       etias_coming_soon: 欧盟委员会计划于2027年4月至6月期间启动ETIAS。目前尚未开放申请，欧盟也未公布确切的启动日期。请查看ETIAS官方网站，了解最新状态和分阶段实施规则。
       etias_commission_link: 欧盟委员会关于ETIAS计划启动时间的通报
@@ -64,9 +60,9 @@ zh-CN:
       etias_link: 官方ETIAS信息
       etias_link_url: https://travel-europe.europa.eu/etias/faq
       etias_not_visa: 重要提示：ETIAS不是签证，而是一种电子旅行授权。
-      etias_section_link: ETIAS - 旅行授权
       etias_title: ETIAS - 欧洲旅行授权
       etias_who_needs: ETIAS将适用于前往要求ETIAS的欧洲国家的免签证旅客（包括美国、英国、澳大利亚、加拿大、新西兰、日本等）。
+      eu_visa_policy_link: 欧盟委员会需签证与免签国家名单
       european_commission_link: 欧洲委员会
       european_commission_website_link: 欧洲委员会网站
       exempt_countries_conditions: 请注意，这些国家中的某些国家有条件限制。例如，阿尔巴尼亚、波黑、格鲁吉亚、摩尔多瓦、黑山、塞尔维亚和乌克兰的公民只有在护照包含生物识别数据的情况下才能免除签证义务。科索沃公民只有持有符合ICAO标准签发的生物识别护照才可免签。有关所有条件的完整和最新列表，请参阅官方欧盟法规。
@@ -108,8 +104,7 @@ zh-CN:
           question: 如果我有申根签证，我可以使用申根计算器吗？
         title: 常见问题
       faq_link: 常见问题
-      field_definitions_link: 字段名称定义
-      get_started: 查看日历即可开始
+      get_started: 检查我的日期
       how_to_use:
         entry_methods_note: 想要精确？请在“行程”页面输入准确的入境和离境日期，或点击日历中的任意一天添加或调整行程；两个视图始终保持同步。
         people:
@@ -139,7 +134,6 @@ zh-CN:
           title: 步骤 5：
         title: 如何使用申根签证计算器
       how_to_use_link: 如何使用申根签证计算器
-      introduction: 介绍
       last_updated:
         description: 上次更新时间：%{date}
         title: 上次更新
@@ -153,7 +147,6 @@ zh-CN:
           description: 申根签证计算器不提供有关申根区外国家的签证、入境要求或停留要求的任何信息。这些将标记为 N/A - 不适用。
           title: 申根区外的国家
         title: 限制
-      limitations_link: 限制
       more_information_link: GOV.UK 申根区旅行指南
       nationality_dependent_visa_requirement: 根据您的国籍，您可能需要在进入申根区之前申请申根短期签证。欧盟列出了必须申请签证的国家以及免除此要求的国家名单。有关当前官方名单，请参阅下方链接的欧盟法规。本计算器当前数据中包含以下免签国家和地区：
       nationality_requirements_link: 我国籍的申根要求
@@ -161,21 +154,20 @@ zh-CN:
         heading: 我的国籍的申根 / 欧洲旅游入境和停留要求
         select_prompt: 请选择您的国籍所属国家
       new_definition_as_of_2013: 2013年的新定义
-      new_definition_link: 2013年的新定义
-      new_rules_from: 新规则自%{date}
-      non_eu_visa_requirement: 如果您来自欧盟之外的任何其他国家，您需要在旅行前申请签证。签证将指明其有效期和允许的入境次数（多次入境-无限制）。请注意，“180天内的任何90天”规则仍然适用，无论签证开始和结束日期如何。使用申根计算器输入您的签证详细信息，并帮助计算您允许停留的时间长度。
+      non_eu_visa_requirement_html: 是否需要办理短期申根签证取决于您的国籍。请查看%{link}以获取官方名单及豁免条件。
+      on_this_page: 本页目录
+      rule_summary: 大多数短期旅客在任意滚动 180 天内最多可在申根区停留 90 天。入境日和出境日均计入停留天数，离开申根区不会重置计时。
       schengen_area_description: 申根区由29个欧洲国家组成，没有内部边界。公民以及许多非欧盟国家的商人和游客可以在没有面临边境检查的情况下自由流动。自1985年以来，它已扩展到几乎所有欧盟成员国和一些关联的非欧盟国家。
       schengen_area_link: 什么是申根区
-      title: 关于申根90/180签证计算器
+      title: 申根 90/180 天规则指南
       travelling_in_schengen: 在申根区旅行
-      travelling_link: 在申根区旅行
       uk_citizens: 英国公民 / BREXIT
       uk_citizens_can_use: 自%{date}起，英国公民可使用申根计算器追踪赴申根区旅游的停留天数，任意180天内最多可停留90天。
-      uk_citizens_link: 英国公民
-      useful_for_planning: 这对于计划在欧洲旅行的时间可能超过90天的人特别有用。通过有计划地在申根地区内外旅行以延长您的旅程。如果您经常在各国之间旅行，很难追踪您在申根地区停留的时间长度，记住哪些国家在申根地区，并计算您在外部停留一段时间后何时可以返回。只需将您的国籍、之前的旅行和计划的旅行输入计算器，它就会处理剩下的事情。
       visa_requirements: 签证要求
       visa_requirements_link: 签证要求
       what_is_schengen: 申根区是什么
+      worked_example_label: 计算示例：
+      worked_example_text: 1 月 1 日至 3 月 1 日停留 60 天后离境 30 天，4 月 1 日至 30 日再次入境正好使用剩余的 30 天；若停留至 5 月 1 日，滚动总天数将达到 91 天。
     datadeletion:
       conclusion: 您的账户和所有数据将被删除。此操作无法撤销。
       step1: 登录您的账户
@@ -248,7 +240,7 @@ zh-CN:
       european_commision_link: 欧洲委员会
       length_of_stay_calculation_title: "%{nationality_plural}在计算允许停留期限时需要使用哪种计算方式？"
       no_additional_visa_waiver_description: 没有。%{country}与申根区国家没有签订任何额外的签证豁免协议。
-      schengen_visa_requirement_title: "%{nationality_plural}是否需要在入境前申请申根旅游签证？"
+      short_stay_heading: "%{country}：短期签证要求"
       tourist_travel_requirements_title: "%{nationality_plural}的申根/欧洲旅游入境和停留要求"
       visa_exempt: 不需要。%{country}的人在入境前免除申请申根签证的要求。
       visa_not_required: 不需要。%{country}的人在欧盟内有自由移动权。

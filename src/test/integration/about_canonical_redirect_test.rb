@@ -96,8 +96,8 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
       document = Nokogiri::HTML(response.body)
       selector = document.at_css('#user_nationality_id')
       heading = I18n.with_locale(locale) do
-        I18n.t('about.nationality.tourist_travel_requirements_title',
-               nationality_plural: CountryCatalog.find_by_code('US', locale: locale).nationality_plural)
+        I18n.t('about.nationality.short_stay_heading',
+               country: CountryCatalog.find_by_code('US', locale: locale).name)
       end
       # The first following heading belongs to the nationality information.
       following_heading = selector.xpath('following::h3').first

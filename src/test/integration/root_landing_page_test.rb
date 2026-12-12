@@ -45,9 +45,14 @@ class RootLandingPageBrowserTest < JavascriptIntegrationTest
       assert_selector '#landing-example-over', visible: :hidden
 
       globe = find('svg.landing-globe.animated-globe.is-interactive')
+      assert_selector 'svg.landing-globe .globe-surface path[d^="M"]'
+      assert_selector 'svg.landing-globe .globe-grid path[d^="M"]'
       assert_not globe[:class].include?('is-paused')
       globe.click
       assert_selector 'svg.landing-globe.animated-globe.is-interactive.is-paused'
+      initial_path = find('svg.landing-globe .globe-surface path')[:d]
+      page.driver.browser.action.move_to(globe.native).click_and_hold.move_by(-60, -45).release.perform
+      assert_not_equal initial_path, find('svg.landing-globe .globe-surface path')[:d]
       globe.click
       assert_selector 'svg.landing-globe.animated-globe.is-interactive:not(.is-paused)'
     end

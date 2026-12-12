@@ -168,15 +168,18 @@ class CalendarViewTest < ActionDispatch::IntegrationTest
     assert has_css?('.day-cell'), "Should show day cells"
   end
   
-  test "visa-required user can see calendar link in header" do
+  test "visa-required user can see calendar link in planner navigation" do
     visa_user_login
     
     # Visit any page
     visit private_visits_path(locale: 'en')
     
-    # Should see Calendar link in navigation
+    # Should see Planner in top nav and Calendar in the planner switcher
     within('nav.navbar') do
-      assert has_link?('Calendar'), "Should show Calendar link in header for visa-required users"
+      assert has_link?('Planner'), "Should show Planner link in header for visa-required users"
+    end
+    within('.planner-switch') do
+      assert has_link?('Calendar'), "Should show Calendar link in planner switcher for visa-required users"
     end
   end
   

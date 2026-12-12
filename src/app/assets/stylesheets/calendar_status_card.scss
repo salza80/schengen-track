@@ -98,7 +98,7 @@
       z-index: 0;
       pointer-events: auto;
       cursor: grab;
-      touch-action: pan-y;
+      touch-action: none;
       -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.85) 36%, #000 100%);
       mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.85) 36%, #000 100%);
 

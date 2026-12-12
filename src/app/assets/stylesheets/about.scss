@@ -119,7 +119,7 @@ a.nationality_anchor {
   opacity: 0.72;
   mask-image: linear-gradient(90deg, transparent 0%, black 35%);
   pointer-events: auto;
-  touch-action: pan-y;
+  touch-action: none;
   cursor: grab;
   user-select: none;
 

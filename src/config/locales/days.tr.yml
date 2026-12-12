@@ -15,6 +15,7 @@ tr:
     jump_to_today: Bugüne git
     learn_about_rule: 90/180 Gün Kuralı Hakkında Bilgi Edinin
     legend: Açıklama
+    legend_no_trip: Seyahat yok
     legend_outside: Schengen Dışında
     legend_overstay: Süre Aşımı
     legend_safe: Schengen'de (Güvenli)

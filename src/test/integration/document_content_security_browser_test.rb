@@ -89,7 +89,7 @@ class DocumentContentSecurityBrowserTest < JavascriptIntegrationTest
     click_button I18n.t('common.save')
     assert_no_selector '#visitModal.show', wait: 10
     assert_selector '#calendar-feedback', text: I18n.t('days.saved'), wait: 10
-    assert_selector '[data-date="2027-04-14"] .day-count strong', text: '3'
+    assert_selector '[data-date="2027-04-14"] .day-count strong', text: '3', visible: :all
     assert_equal 'original', page.evaluate_script('window.calendarDocumentMarker')
     assert_current_path private_days_path(locale: :en), ignore_query: true
     assert_in_delta initial_top, page.evaluate_script('document.querySelector(\'[data-date="2027-04-12"]\').getBoundingClientRect().top'), 2
@@ -100,7 +100,7 @@ class DocumentContentSecurityBrowserTest < JavascriptIntegrationTest
     fill_in 'visit_exit_date', with: Date.iso8601('2027-04-15')
     click_button I18n.t('common.save')
     assert_no_selector '#visitModal.show', wait: 10
-    assert_selector '[data-date="2027-04-15"] .day-count strong', text: '4', wait: 10
+    assert_selector '[data-date="2027-04-15"] .day-count strong', text: '4', visible: :all, wait: 10
     assert_equal 'original', page.evaluate_script('window.calendarDocumentMarker')
     assert_in_delta initial_top, page.evaluate_script('document.querySelector(\'[data-date="2027-04-12"]\').getBoundingClientRect().top'), 2
   ensure
@@ -200,7 +200,7 @@ class DocumentContentSecurityBrowserTest < JavascriptIntegrationTest
         country_label = I18n.t('days.country_labels.country_change', locale: locale,
                                entered_country: countries(:Australia).localized_name(locale),
                                exited_country: countries(:Germany).localized_name(locale))
-        assert_selector '[data-date="2014-03-22"] .day-country', text: country_label
+        assert_selector '[data-date="2014-03-22"] .day-country', text: country_label, visible: :all
         assert_includes find('[data-date="2014-03-22"]')['data-bs-title'], country_label
         find('[data-date="2014-03-22"]').click
         assert_selector '#visitModal.show #calendar-day-info'

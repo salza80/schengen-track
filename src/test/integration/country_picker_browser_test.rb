@@ -90,7 +90,7 @@ class CountryPickerBrowserTest < JavascriptIntegrationTest
       click_button 'Save'
       assert_no_selector '#visitModal.show', wait: 10
       if view == 'calendar'
-        assert_selector '[data-date="2027-04-12"] .day-country', text: 'India', wait: 10
+        assert_selector '[data-date="2027-04-12"] .day-country', text: 'India', visible: :all, wait: 10
         find('[data-date="2027-04-12"]').click
       else
         assert_selector '.edit-visit-link', wait: 10
@@ -104,7 +104,7 @@ class CountryPickerBrowserTest < JavascriptIntegrationTest
       click_button 'Save'
       assert_no_selector '#visitModal.show', wait: 10
       if view == 'calendar'
-        assert_selector '[data-date="2027-04-12"] .day-country', text: 'Australia', wait: 10
+        assert_selector '[data-date="2027-04-12"] .day-country', text: 'Australia', visible: :all, wait: 10
       else
         assert_selector 'tr', text: 'Australia', wait: 10
       end

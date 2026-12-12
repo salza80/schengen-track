@@ -10,7 +10,7 @@ tr:
         other: Kullanıcılar
   common:
     account_settings: Hesap ayarları
-    add_person: Yeni kişi ekle
+    add_person: Gezgin ekle
     as_of: İtibariyle
     back: Geri
     blog: Blog
@@ -29,7 +29,6 @@ tr:
     delete_warning: Bunu silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.
     disclaimer: Açıklama
     edit: Düzenle
-    edit_current_person: Geçerli kişiyi düzenle
     edit_my_details: Bilgilerimi Düzenle
     'false': Hayır
     guest_traveler: Misafir yolcu
@@ -42,7 +41,7 @@ tr:
     login: Giriş yap
     main_navigation: Ana gezinme
     manage_account: Hesabı Yönet
-    manage_people: Kişileri yönet
+    manage_people: Gezginleri yönet
     multi_unlimited_entries: "(çoklu/sınırsız girişler için 0 girin)"
     nationality: Milliyet
     nationality_help: Milliyetiniz, hangi Schengen kurallarının ve vize kontrollerinin gösterileceğini belirler.

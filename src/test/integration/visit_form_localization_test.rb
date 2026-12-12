@@ -129,8 +129,8 @@ class VisitFormLocalizationTest < ActionDispatch::IntegrationTest
       assert_response :success
       html = Nokogiri::HTML(response.parsed_body['html'])
       assert_includes html.text, CountryCatalog.find_by_code('IN', locale: locale).name
-      assert_equal '2027', html.at_css('#visa_start_date_1i option[selected]')['value']
-      assert_equal '16', html.at_css('#visa_end_date_3i option[selected]')['value']
+      assert_equal '2027-04-12', html.at_css('#visa_start_date')['value']
+      assert_equal '2027-04-16', html.at_css('#visa_end_date')['value']
     end
   end
 end

@@ -21,12 +21,12 @@ class VisitVisaFlowBrowserTest < JavascriptIntegrationTest
       page.execute_script("window.popupDocumentMarker = 'original'; window.originalVisitForm = document.querySelector('form[data-visit-form]')")
       find('[data-visit-add-visa]').click
       assert_selector '#visitModal form[data-inline-visa-form="true"]'
-      assert_selector '#visa_start_date_1i:focus'
-      assert_equal '2027', find('#visa_start_date_1i').value
-      select 'January', from: 'visa_end_date_2i'
+      assert_selector '#visa_start_date:focus'
+      assert_equal '2027-04-12', find('#visa_start_date').value
+      fill_in 'visa_end_date', with: Date.new(2027, 1, 16)
       click_button 'Save'
       assert_selector '#visitModal .alert-danger'
-      assert_selector '#visa_start_date_1i:focus'
+      assert_selector '#visa_start_date:focus'
       assert_no_selector '#saveVisitButton[disabled]'
       click_button 'Back'
       assert_selector '#visitModal.show form[data-visit-form]'
@@ -199,12 +199,8 @@ class VisitVisaFlowBrowserTest < JavascriptIntegrationTest
       find('[data-action="add-visa"]').click
       assert_selector '#visaModal.show form'
       within('#visaModal') do
-        select '2027', from: 'visa_start_date_1i'
-        select 'December', from: 'visa_start_date_2i'
-        select '31', from: 'visa_start_date_3i'
-        select '2028', from: 'visa_end_date_1i'
-        select 'January', from: 'visa_end_date_2i'
-        select '2', from: 'visa_end_date_3i'
+        fill_in 'visa_start_date', with: Date.new(2027, 12, 31)
+        fill_in 'visa_end_date', with: Date.new(2028, 1, 2)
         click_button 'Save'
         assert_selector '#saveVisaButton[disabled]'
         click_button 'Cancel'

@@ -39,8 +39,8 @@
     if (!window.DOMPurify || !window.DOMPurify.isSupported) return null;
 
     var fragment = window.DOMPurify.sanitize(html, {
-      ALLOWED_TAGS: ['li', 'a', 'span', 'small', 'div', 'i', 'form', 'input', 'button'],
-      ALLOWED_ATTR: ['id', 'class', 'dir', 'href', 'action', 'method', 'type', 'name', 'value',
+      ALLOWED_TAGS: ['li', 'a', 'span', 'small', 'div', 'i', 'form', 'input', 'button', 'label', 'select', 'option'],
+      ALLOWED_ATTR: ['id', 'class', 'dir', 'href', 'action', 'method', 'type', 'name', 'value', 'for', 'selected',
         'aria-label', 'aria-labelledby', 'aria-haspopup', 'aria-expanded', 'aria-hidden',
         'data-bs-toggle', 'data-turbo'],
       ALLOW_DATA_ATTR: false,
@@ -60,14 +60,15 @@
     });
     fragment.querySelectorAll('form').forEach(function (form) {
       if (form.getAttribute('method') !== 'post' ||
-          !menuUrlAllowed(form.getAttribute('action'), prefix, /^\/(?:people\/\d+\/set_current|users\/sign_out)$/)) {
+          !menuUrlAllowed(form.getAttribute('action'), prefix, /^\/(?:people\/\d+\/(?:set_current|update_nationality)|users\/sign_out)$/)) {
         form.remove();
       }
     });
     fragment.querySelectorAll('[id]').forEach(function (element) {
-      if (element.id !== 'personDropdown' && element.id !== 'logout-form') element.removeAttribute('id');
+      if (element.id !== 'personDropdown' && element.id !== 'logout-form' && element.id !== 'header_nationality_code') element.removeAttribute('id');
     });
-    fragment.querySelectorAll('[name], input').forEach(function (element) {
+    fragment.querySelectorAll('[name], input, select').forEach(function (element) {
+      if (element.tagName === 'SELECT' && element.name === 'nationality_code') return;
       if (element.tagName !== 'INPUT' || element.getAttribute('type') !== 'hidden' ||
           (element.name !== 'authenticity_token' && element.name !== '_method')) element.remove();
     });

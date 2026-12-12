@@ -18,18 +18,55 @@
     if (event.target.matches('[data-about-nationality]')) {
       App.goToNationality(event.target.value, 'nationality', document.documentElement.lang);
     }
-    if (event.target.matches('#calculator_nationality_selector')) {
+    if (event.target.matches('#calculator_nationality_selector, .header-nationality-select')) {
       var form = event.target.form;
       if (form.requestSubmit) form.requestSubmit();
       else form.submit();
     }
   });
   document.addEventListener('click', function(event) {
+    if (event.target.closest && event.target.closest('.account-nationality-quick')) {
+      event.stopPropagation();
+    }
     var switchLink = event.target.closest && event.target.closest('a[data-planner-switch="calendar"]');
     if (switchLink && window.sessionStorage) {
       try { window.sessionStorage.setItem('plannerTabSwitch', '1'); } catch (_e) { /* ignore */ }
     }
   });
+
+  function scheduleToastAutoDismiss(root) {
+    var scope = root || document;
+    scope.querySelectorAll('.notice .alert-success, .notice .alert-info').forEach(function(alertEl) {
+      if (alertEl.dataset.toastScheduled) return;
+      alertEl.dataset.toastScheduled = 'true';
+      var timer = null;
+      var dismiss = function() {
+        if (!alertEl.isConnected) return;
+        if (window.bootstrap && window.bootstrap.Alert) {
+          window.bootstrap.Alert.getOrCreateInstance(alertEl).close();
+        } else {
+          alertEl.remove();
+        }
+      };
+      var start = function() {
+        clearTimeout(timer);
+        timer = window.setTimeout(dismiss, 4500);
+      };
+      var pause = function() { clearTimeout(timer); };
+      alertEl.addEventListener('mouseenter', pause);
+      alertEl.addEventListener('focusin', pause);
+      alertEl.addEventListener('mouseleave', start);
+      alertEl.addEventListener('focusout', start);
+      start();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function() { scheduleToastAutoDismiss(document); });
+  } else {
+    scheduleToastAutoDismiss(document);
+  }
+  document.addEventListener('public-header:settled', function() { scheduleToastAutoDismiss(document); });
 })(window, document);
 
 (function() {

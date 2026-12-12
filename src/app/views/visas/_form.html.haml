@@ -11,19 +11,14 @@
       %ul.mb-0.mt-2
         - @visa.errors.full_messages.each do |msg|
           %li= msg
-  .mb-3.row
-    .col-sm-2.my-auto
-      = f.label :start_date, class: "col-form-label", id: 'visa-start-date-label'
-    .col-sm-10.visa-date-inputs{role: 'group', 'aria-labelledby': 'visa-start-date-label'}
-      = f.date_select :start_date, {}, { class: "form-select d-inline-block w-auto", aria: { invalid: (true if @visa.errors[:start_date].any?) } }
-  .mb-3.row
-    .col-sm-2.my-auto
-      = f.label :end_date, class: "col-form-label", id: 'visa-end-date-label'
-    .col-sm-10.visa-date-inputs{role: 'group', 'aria-labelledby': 'visa-end-date-label'}
-      = f.date_select :end_date, {}, { class: "form-select d-inline-block w-auto", aria: { invalid: (true if @visa.errors[:end_date].any?) } }
-  .mb-3.row
-    .col-sm-2.my-auto
-      = f.label :no_entries, class: "col-form-label"
-    .col-sm-10
-      = f.number_field :no_entries, class: "form-control", aria: { invalid: (true if @visa.errors[:no_entries].any?) }
-      = t('common.multi_unlimited_entries')
+  .row.g-3.mb-3.visit-date-fields
+    .col-12.col-md-6
+      = f.label :start_date, class: 'form-label'
+      = f.date_field :start_date, class: 'form-control', required: true, aria: { invalid: (true if @visa.errors[:start_date].any?) }
+    .col-12.col-md-6
+      = f.label :end_date, class: 'form-label'
+      = f.date_field :end_date, class: 'form-control', required: true, aria: { invalid: (true if @visa.errors[:end_date].any?) }
+  .mb-3
+    = f.label :no_entries, class: 'form-label'
+    = f.number_field :no_entries, class: 'form-control', min: 0, aria: { invalid: (true if @visa.errors[:no_entries].any?) }
+    .form-text= t('common.multi_unlimited_entries')

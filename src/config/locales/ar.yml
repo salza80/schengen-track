@@ -5,7 +5,7 @@ ar:
     page_title: عن حاسبة شنغن
   common:
     account_settings: إعدادات الحساب
-    add_person: إضافة شخص جديد
+    add_person: إضافة مسافر
     as_of: اعتباراً من
     back: رجوع
     blog: مدونة
@@ -24,7 +24,6 @@ ar:
     delete_warning: هل أنت متأكد من رغبتك في حذف هذا السجل؟ لا يمكن التراجع عن هذا الإجراء.
     disclaimer: إخلاء المسؤولية
     edit: تعديل
-    edit_current_person: تعديل الشخص الحالي
     edit_my_details: تعديل بياناتي
     'false': لا
     guest_traveler: مسافر ضيف
@@ -37,7 +36,7 @@ ar:
     login: تسجيل الدخول
     main_navigation: التنقل الرئيسي
     manage_account: إدارة الحساب
-    manage_people: إدارة الأشخاص
+    manage_people: إدارة المسافرين
     multi_unlimited_entries: "(أدخل 0 للدخول المتعدد/غير المحدود)"
     nationality: الجنسية
     nationality_help: تحدد جنسيتك قواعد شنغن وخيارات التأشيرة التي تظهر لك.

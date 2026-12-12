@@ -5,7 +5,7 @@ pt-BR:
     page_title: Sobre a Calculadora Schengen
   common:
     account_settings: Configurações da conta
-    add_person: Adicionar nova pessoa
+    add_person: Adicionar viajante
     as_of: Em
     back: Voltar
     blog: Blog
@@ -24,7 +24,6 @@ pt-BR:
     delete_warning: Tem certeza de que deseja excluir isso? Esta ação não pode ser desfeita.
     disclaimer: Aviso Legal
     edit: Editar
-    edit_current_person: Editar pessoa atual
     edit_my_details: Editar Meus Detalhes
     'false': Não
     guest_traveler: Viajante convidado
@@ -37,7 +36,7 @@ pt-BR:
     login: Entrar
     main_navigation: Navegação principal
     manage_account: Gerenciar Conta
-    manage_people: Gerenciar pessoas
+    manage_people: Gerenciar viajantes
     multi_unlimited_entries: "(digite 0 para entradas múltiplas/ilimitadas)"
     nationality: Nacionalidade
     nationality_help: Sua nacionalidade determina quais regras de Schengen e controles de visto são exibidos.

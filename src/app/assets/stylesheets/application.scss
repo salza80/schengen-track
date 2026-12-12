@@ -73,6 +73,48 @@
   }
 }
 
+// Floating non-jumping toast notifications
+.notice {
+  position: fixed;
+  top: 82px;
+  inset-inline-end: 1rem;
+  z-index: 1080;
+  width: min(420px, calc(100vw - 2rem));
+  pointer-events: none;
+
+  .alert {
+    pointer-events: auto;
+    margin-bottom: 0.6rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 12px 30px rgba($brand-navy, 0.16);
+  }
+
+  @media (max-width: 575px) {
+    top: 72px;
+    inset-inline: 0.75rem;
+    width: auto;
+  }
+}
+
+// Quick nationality switcher inside the header account dropdown
+.account-nationality-quick {
+  padding: 0.45rem 0.9rem 0.65rem;
+
+  .account-menu-sublabel {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: $brand-muted;
+    margin-bottom: 0.25rem;
+  }
+
+  .header-nationality-select {
+    font-size: 0.84rem;
+    border-color: #9bb9d0;
+    border-radius: 0.45rem;
+  }
+}
+
 // Match calendar badges; Bootstrap text-bg helpers use !important.
 .badge.text-bg-success {
   background-color: $calendar-safe !important;

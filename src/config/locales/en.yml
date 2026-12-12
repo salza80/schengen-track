@@ -5,7 +5,7 @@ en:
     page_title: About Schengen Calculator
   common:
     account_settings: Account settings
-    add_person: Add new person
+    add_person: Add traveler
     as_of: As of
     back: Back
     blog: Blog
@@ -24,7 +24,6 @@ en:
     delete_warning: Are you sure you want to delete this? This action cannot be undone.
     disclaimer: Disclaimer
     edit: Edit
-    edit_current_person: Edit current person
     edit_my_details: Edit My Details
     'false': 'No'
     guest_traveler: Guest traveler
@@ -37,7 +36,7 @@ en:
     login: Log in
     main_navigation: Main navigation
     manage_account: Manage Account
-    manage_people: Manage People
+    manage_people: Manage travelers
     multi_unlimited_entries: "(enter 0 for multi/unlimited entries)"
     nationality: Nationality
     nationality_help: Your nationality determines which Schengen rules and visa controls are shown.

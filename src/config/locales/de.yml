@@ -6,7 +6,7 @@ de:
     page_title: Über Schengen-Rechner
   common:
     account_settings: Kontoeinstellungen
-    add_person: Neue Person hinzufügen
+    add_person: Reisenden hinzufügen
     as_of: Stand
     back: Zurück
     blog: Blog
@@ -25,7 +25,6 @@ de:
     delete_warning: Sind Sie sicher, dass Sie dies löschen möchten? Diese Aktion kann nicht rückgängig gemacht werden.
     disclaimer: Haftungsausschluss
     edit: Bearbeiten
-    edit_current_person: Aktuelle Person bearbeiten
     edit_my_details: Meine Angaben bearbeiten
     'false': Nein
     guest_traveler: Gastreisender
@@ -38,7 +37,7 @@ de:
     login: Anmelden
     main_navigation: Hauptnavigation
     manage_account: Konto verwalten
-    manage_people: Personen verwalten
+    manage_people: Reisende verwalten
     multi_unlimited_entries: "(0 eingeben für mehrere/unbegrenzte Einträge)"
     nationality: Nationalität
     nationality_help: Ihre Nationalität bestimmt, welche Schengen-Regeln und Visumangaben angezeigt werden.

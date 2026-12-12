@@ -35,6 +35,7 @@ Rails.application.routes.draw do
       member do
         post :set_current
         post :make_primary
+        patch :update_nationality
       end
     end
     

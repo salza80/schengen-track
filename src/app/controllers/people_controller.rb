@@ -1,8 +1,8 @@
 class PeopleController < ApplicationController
   include GuestCalculatorAbuseControl
   before_action :require_calculator_account!, only: [:index, :new, :create]
-  before_action :require_calculator_record_account!, only: [:edit, :update, :destroy, :set_current, :make_primary]
-  before_action :set_person, only: [:edit, :update, :destroy, :set_current, :make_primary]
+  before_action :require_calculator_record_account!, only: [:edit, :update, :destroy, :set_current, :make_primary, :update_nationality]
+  before_action :set_person, only: [:edit, :update, :destroy, :set_current, :make_primary, :update_nationality]
 
   def index
     @people = current_user_or_guest_user.people.ordered
@@ -73,6 +73,17 @@ class PeopleController < ApplicationController
     @person.update(is_primary: true)
 
     redirect_back_or_to people_path, notice: "#{@person.full_name} is now your primary person"
+  end
+
+  def update_nationality
+    country = Country.find_by(country_code: params[:nationality_code].to_s.upcase)
+    if country && @person.update(nationality: country)
+      redirect_back_or_to calculator_visits_path(locale: I18n.locale),
+                          notice: t('common.nationality_summary', nationality: country.localized_name)
+    else
+      redirect_back_or_to calculator_visits_path(locale: I18n.locale),
+                          alert: t('common.invalid_nationality')
+    end
   end
 
   private

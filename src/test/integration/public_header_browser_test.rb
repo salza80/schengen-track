@@ -15,8 +15,11 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
       assert faq_question_clears_header?
       if width == 1400
         visit '/en/about'
-        click_link 'When can I return to Schengen after leaving?'
-        assert faq_question_clears_header?
+        find('.page-sidebar a[href="#faq"]').click
+        assert page.evaluate_script(<<~JS)
+          document.querySelector('#faq').getBoundingClientRect().top >=
+            document.querySelector('nav.navbar').getBoundingClientRect().bottom - 1
+        JS
       end
     ensure
       page.driver.browser.execute_cdp('Emulation.clearDeviceMetricsOverride')
@@ -42,7 +45,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     page.execute_script("window.scrollTo({ top: 600, behavior: 'instant' })")
     page.evaluate_async_script('const done = arguments[0]; requestAnimationFrame(() => requestAnimationFrame(done));')
     reading_scroll = page.evaluate_script('window.scrollY')
-    page.execute_script('document.querySelector(\'.page-sidebar a[href="#intro"]\').click()')
+    page.execute_script('document.querySelector(\'.page-sidebar a[href="#length"]\').click()')
     page.evaluate_async_script('const done = arguments[0]; requestAnimationFrame(() => requestAnimationFrame(done));')
     section_scroll = page.evaluate_script('window.scrollY')
     assert_operator section_scroll, :>, 0
@@ -54,7 +57,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
 
     page.go_forward
     page.evaluate_async_script('const done = arguments[0]; requestAnimationFrame(() => requestAnimationFrame(done));')
-    assert_equal '#intro', page.evaluate_script('window.location.hash')
+    assert_equal '#length', page.evaluate_script('window.location.hash')
     assert_in_delta section_scroll, page.evaluate_script('window.scrollY'), 1
   end
 
@@ -669,12 +672,8 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     assert_selector '#visaModal.show form[id^="new_visa"]'
 
     within '#visaModal' do
-      select '2027', from: 'visa_start_date_1i'
-      select 'December', from: 'visa_start_date_2i'
-      select '31', from: 'visa_start_date_3i'
-      select '2027', from: 'visa_end_date_1i'
-      select 'January', from: 'visa_end_date_2i'
-      select '1', from: 'visa_end_date_3i'
+      fill_in 'visa_start_date', with: Date.new(2027, 12, 31)
+      fill_in 'visa_end_date', with: Date.new(2027, 1, 1)
       fill_in 'visa_no_entries', with: '1'
       find('#saveVisaButton').click
     end
@@ -685,7 +684,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     page.execute_script('window.tripsBeforeSave = true')
     assert_difference('Visa.count', 1) do
       within '#visaModal' do
-        select '2028', from: 'visa_end_date_1i'
+        fill_in 'visa_end_date', with: Date.new(2028, 1, 1)
         find('#saveVisaButton').click
       end
       assert_selector 'tr', text: '2028', wait: 10

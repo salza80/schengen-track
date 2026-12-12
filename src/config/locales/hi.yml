@@ -21,7 +21,7 @@ hi:
     page_title: शेंगेन कैलकुलेटर के बारे में
   common:
     account_settings: खाता सेटिंग्स
-    add_person: नया व्यक्ति जोड़ें
+    add_person: यात्री जोड़ें
     as_of: की तिथि से
     back: वापस
     blog: ब्लॉग
@@ -40,7 +40,6 @@ hi:
     delete_warning: क्या आप वाकई इसे हटाना चाहते हैं? यह क्रिया पूर्ववत नहीं की जा सकती।
     disclaimer: अस्वीकरण
     edit: संपादित करें
-    edit_current_person: वर्तमान व्यक्ति संपादित करें
     edit_my_details: मेरा विवरण संपादित करें
     'false': नहीं
     guest_traveler: अतिथि यात्री
@@ -53,7 +52,7 @@ hi:
     login: लॉग इन
     main_navigation: मुख्य नेविगेशन
     manage_account: खाता प्रबंधित करें
-    manage_people: लोगों का प्रबंधन करें
+    manage_people: यात्रियों को प्रबंधित करें
     multi_unlimited_entries: "(बहु/असीमित प्रवेश के लिए 0 दर्ज करें)"
     nationality: राष्ट्रीयता
     nationality_help: आपकी राष्ट्रीयता तय करती है कि कौन से शेंगेन नियम और वीज़ा विकल्प दिखाए जाएँगे।

@@ -10,6 +10,8 @@
   - fill_state = @status_summary && @status_summary[:status] == 'overstay' ? 'is-overstay' : (@status_summary && @status_summary[:status] == 'warning' ? 'is-warning' : nil)
   .sidebar-section.card.mb-2.calendar-sidebar-status{class: ('d-none' unless show_status)}
     .card-header.planner-status-head.text-white
+      - if show_status
+        = render 'shared/brand_globe', id_prefix: (sticky_sidebar ? 'status' : 'status-mobile'), css_class: 'status-card-globe'
       .d-flex.flex-wrap.justify-content-between.align-items-start.gap-2
         .flex-grow-1
           %h6.mb-0

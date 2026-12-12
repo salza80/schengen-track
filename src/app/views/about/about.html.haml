@@ -78,10 +78,10 @@
             = link_to t('about.about.get_started'), days_path(locale: I18n.locale), class: "btn btn-add btn-lg btn-calendar-start", "aria-label": t('about.about.get_started')
             = link_to t('about.home.secondary_cta'), root_path(locale: I18n.locale, anchor: 'example'), class: "btn btn-outline-light guide-hero-secondary"
           %nav.guide-topic-pills{"aria-label": t('about.about.contents_title')}
-            %a{href: "#faq"}= t('about.about.faq_link')
-            %a{href: "#nationality"}= t('about.about.nationality_requirements_link')
-            %a{href: "#etias"}= t('about.about.etias_section_link')
-            %a{href: "#how"}= t('about.about.how_to_use_link')
+            %a.guide-topic-pill{href: "#faq"}= t('about.about.faq_link')
+            %a.guide-topic-pill{href: "#nationality"}= t('about.about.nationality_requirements_link')
+            %a.guide-topic-pill{href: "#etias"}= t('about.about.etias_section_link')
+            %a.guide-topic-pill{href: "#how"}= t('about.about.how_to_use_link')
       %p.mb-3
         = t('about.about.calendar_highlight')
       %p.mb-4

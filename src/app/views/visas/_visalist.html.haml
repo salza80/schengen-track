@@ -1,35 +1,52 @@
 - if @visas.empty?
   .empty-state
     .empty-icon
-      %i.fa.fa-passport
+      %i.fa.fa-passport{"aria-hidden" => "true"}
     %h4= t('visas.no_visas')
     %p= t('visas.add_first_visa_hint')
-    %button.btn.btn-add.btn-lg{"data-action" => "add-visa"}
-      %i.fa.fa-plus.me-2
+    %button.btn.btn-add.btn-lg{"data-action" => "add-visa", "aria-label": t('visits.add_visa')}
+      %i.fa.fa-plus.me-2{"aria-hidden" => "true"}
       = t('visits.add_visa')
 - else
-  .responsive-table-container
-    %table.table.table-bordered.table-hover.responsive-table
-      %caption= t('visas.list_caption')
-      %thead.bg-table-header
-        %tr
-          %th.text-white{ scope: "col"}= t('visas.columns.dates')
-          %th.text-white{ scope: "col"}= t('visas.columns.no_entries')
-          %th.text-white{ scope: "col", class: 'modify-col' }= t('visas.columns.modify')
-      %tbody
-        - @visas.each do |visa|
+  - today = Time.zone.today
+  %section#visas.card.trips-group-card.visas-group-card.mb-3
+    .trips-group-header
+      .trips-group-heading
+        .trips-group-eyebrow= t('common.visas')
+        %h2.trips-group-title= t('visits.schengen_visa_list')
+    .trips-group-body
+      %table.table.trips-table.trips-modern-table.visas-modern-table.mb-0
+        %caption.visually-hidden= t('visas.list_caption')
+        %thead
           %tr
-            %th{ scope: "row", class: 'bg-md-header'}
-              %span.text-nowrap
-                = l(visa.start_date, format: :travel)
-              = " #{t('visas.to')} "
-              %span.text-nowrap
-                = l(visa.end_date, format: :travel)
-            %td{"data-title": t('visas.columns.no_entries')} 
-              = visa.no_entries
-            %td{"data-title": t('visas.columns.modify')} 
-              .d-flex.gap-2.justify-content-end.justify-content-md-center.align-items-center
-                %a.btn.btn-sm.btn-icon.edit-visa-link{href: "#", "data-visa-id" => visa.id, title: t('common.edit'), "aria-label": t('common.edit')}
-                  %i.fa.fa-pencil-alt
-                %a.btn.btn-sm.btn-icon.delete-visa-link{href: "#", "data-visa-id" => visa.id, "data-delete-url" => visa_path(visa, locale: I18n.locale), title: t('common.delete'), "aria-label": t('common.delete')}
-                  %i.fa.fa-trash
+            %th{scope: "col"}= t('visas.columns.dates')
+            %th{scope: "col"}= t('visas.columns.no_entries')
+            %th{scope: "col"}= t('visits.status')
+            %th.text-end{scope: "col"}
+              %span.visually-hidden= t('visas.columns.modify')
+        %tbody
+          - @visas.each do |visa|
+            - duration_days = (visa.end_date - visa.start_date).to_i + 1
+            %tr.visa-row
+              %th.visa-dates{scope: "row"}
+                %span.trip-country-name
+                  %span.text-nowrap= l(visa.start_date, format: :travel)
+                  = " #{t('visas.to')} "
+                  %span.text-nowrap= l(visa.end_date, format: :travel)
+                %small.trip-meta-note= "#{duration_days} #{t('visits.days')}"
+              %td.visa-entries
+                %span.trip-days-value= visa.no_entries == 0 ? t('visits.multi') : visa.no_entries
+                %small.trip-meta-note= t('visas.columns.no_entries')
+              %td.visa-status
+                - if visa.end_date < today
+                  %span.trip-status-pill.is-outside= t('visas.status_expired')
+                - elsif visa.start_date > today
+                  %span.trip-status-pill.is-upcoming= t('visas.status_upcoming')
+                - else
+                  %span.trip-status-pill.is-ok= t('visas.status_active')
+              %td.trip-actions
+                .d-flex.gap-2.justify-content-end.align-items-center
+                  %a.btn.btn-sm.trip-edit-btn.edit-visa-link{href: "#", "data-visa-id" => visa.id, title: t('common.edit'), "aria-label": t('common.edit')}
+                    = t('common.edit')
+                  %a.btn.btn-sm.btn-icon.delete-visa-link{href: "#", "data-visa-id" => visa.id, "data-delete-url" => visa_path(visa, locale: I18n.locale), title: t('common.delete'), "aria-label": t('common.delete')}
+                    %i.fa.fa-trash{"aria-hidden" => "true"}

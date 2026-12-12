@@ -1,14 +1,37 @@
 @use "theme" as *;
 
-// Unified planner workspace header & segmented Trips | Calendar switcher
+// Unified planner workspace header & segmented Trips | Calendar | Visas switcher
 .planner-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid $brand-line;
+}
+
+.planner-header-top {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: flex-end;
-  gap: 1rem 1.5rem;
-  padding-bottom: 1.15rem;
-  border-bottom: 1px solid $brand-line;
+  align-items: flex-start;
+  gap: 0.75rem 1.25rem;
+}
+
+.planner-header-copy {
+  min-width: 0;
+  flex: 1 1 16rem;
+}
+
+.planner-header-cta {
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: 0.15rem;
+}
+
+.planner-header-nav {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
 }
 
 .planner-eyebrow {
@@ -36,15 +59,10 @@
   font-size: 0.98rem;
 }
 
-.planner-header-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-}
-
 .planner-switch {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   background: #edf5fc;
   padding: 0.25rem;
   border-radius: 0.65rem;
@@ -61,6 +79,7 @@
     font-weight: 700;
     color: $brand-muted;
     text-decoration: none;
+    white-space: nowrap;
     transition: background-color 0.15s ease, color 0.15s ease;
 
     &:hover {
@@ -72,6 +91,18 @@
       background: $white;
       color: $brand-blue;
       box-shadow: 0 1px 3px rgba($brand-navy, 0.1);
+    }
+  }
+
+  @media (max-width: 575px) {
+    width: 100%;
+
+    .planner-switch-link,
+    .planner-switch-link:visited {
+      flex: 1 1 auto;
+      justify-content: center;
+      padding: 0.45rem 0.55rem;
+      font-size: 0.85rem;
     }
   }
 }

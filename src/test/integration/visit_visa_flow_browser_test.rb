@@ -134,7 +134,7 @@ class VisitVisaFlowBrowserTest < JavascriptIntegrationTest
       original_new = release_load = nil
       with_delayed_visa_save do |release_save|
         visa_user_login
-        initial_rows = all('.edit-visa-link', visible: :all).length
+        page.execute_script('window.tripsDocumentBeforeSave = true')
         find('[data-action="add-visit"]').click
         assert_selector 'form[data-visit-form-initialized="true"]'
         fill_in 'visit_entry_date', with: Date.new(2027, 4, 12)
@@ -151,52 +151,50 @@ class VisitVisaFlowBrowserTest < JavascriptIntegrationTest
         assert_no_selector '.modal-backdrop'
 
         if next_dialog == :loading
-          original_new = VisasController.instance_method(:new)
+          original_new = VisitsController.instance_method(:new)
           load_started = Queue.new
           release_load = Queue.new
-          VisasController.define_method(:new) do
+          VisitsController.define_method(:new) do
             load_started << true
             release_load.pop
             original_new.bind_call(self)
           end
         end
         if next_dialog != :closed
-          find('[data-action="add-visa"]').click
+          find('[data-action="add-visit"]').click
         end
         Timeout.timeout(10) { load_started.pop } if next_dialog == :loading
         if next_dialog == :open
-          assert_selector '#visaModal.show form'
-          fill_in 'visa_no_entries', with: 5
-          page.execute_script("window.newerVisaForm = document.querySelector('#visaModal form')")
+          assert_selector '#visitModal.show form[data-visit-form-initialized="true"]'
+          fill_in 'visit_exit_date', with: Date.new(2027, 4, 20)
+          page.execute_script("window.newerVisitForm = document.querySelector('#visitModal form')")
         end
         release_save << true
         if next_dialog != :closed
-          # The hidden visit form's allowance request confirms the save callback ran.
-          assert_selector '#visitModal [data-entry-visa-status]', text: I18n.t('days.tooltip.valid_visa'), visible: :all, wait: 10
           release_load << true if next_dialog == :loading
-          assert_selector '#visaModal.show'
+          assert_selector '#visitModal.show'
           if next_dialog == :open
-            assert_equal '5', find('#visa_no_entries').value
-            assert page.evaluate_script("window.newerVisaForm === document.querySelector('#visaModal form')")
+            assert_equal '2027-04-20', find('#visit_exit_date').value
+            assert page.evaluate_script("window.newerVisitForm === document.querySelector('#visitModal form')")
           end
-          within('#visaModal') { click_button 'Cancel' }
+          within('#visitModal') { click_button 'Cancel' }
         end
-        assert_selector '.edit-visa-link', count: initial_rows + 1, visible: :all, wait: 10
+        Timeout.timeout(10) { sleep 0.05 while page.evaluate_script('Boolean(window.tripsDocumentBeforeSave)') }
         assert_equal before + 1, Visa.count
         assert_current_path private_visits_path(locale: :en)
       end
     ensure
       release_load << true if release_load
-      VisasController.define_method(:new, original_new) if original_new
+      VisitsController.define_method(:new, original_new) if original_new
     end
   end
 
-  test 'Trips waits for a dismissed visa save before refreshing after a trip save' do
+  test 'Visas waits for a dismissed visa save before refreshing after another visa save' do
     with_delayed_visa_save do |release_save|
       visa_user_login
+      visit private_visas_path(locale: :en)
       initial_visa_rows = all('.edit-visa-link', visible: :all).length
-      initial_visit_rows = all('.edit-visit-link', visible: :all).length
-      page.execute_script('window.tripsDocumentBeforeSaves = true')
+      page.execute_script('window.visasDocumentBeforeSaves = true')
 
       find('[data-action="add-visa"]').click
       assert_selector '#visaModal.show form'
@@ -213,25 +211,18 @@ class VisitVisaFlowBrowserTest < JavascriptIntegrationTest
       end
       assert_no_selector '.modal-backdrop'
 
-      find('[data-action="add-visit"]').click
-      assert_selector '#visitModal.show form[data-visit-form-initialized="true"]'
-      within('#visitModal') do
-        fill_in 'visit_entry_date', with: Date.new(2027, 4, 12)
-        fill_in 'visit_exit_date', with: Date.new(2027, 4, 16)
-        choose_visit_country('Germany')
-        click_button 'Save'
-      end
-      assert_no_selector '.modal-backdrop'
-      assert page.evaluate_script('Boolean(window.tripsDocumentBeforeSaves)')
+      first('.edit-visa-link').click
+      assert_selector '#visaModal.show form'
+      assert page.evaluate_script('Boolean(window.visasDocumentBeforeSaves)')
 
       release_save << true
+      within('#visaModal') { click_button 'Cancel' }
       assert_selector '.edit-visa-link', count: initial_visa_rows + 1, visible: :all, wait: 10
-      assert_selector '.edit-visit-link', count: initial_visit_rows + 1, visible: :all
-      refute page.evaluate_script('Boolean(window.tripsDocumentBeforeSaves)')
+      refute page.evaluate_script('Boolean(window.visasDocumentBeforeSaves)')
     end
   end
 
-  test 'the latest Trips dialog cancels the previous form load' do
+  test 'the latest Visas dialog cancels the previous form load' do
     original_new = VisasController.instance_method(:new)
     load_started = Queue.new
     release_load = Queue.new
@@ -241,6 +232,7 @@ class VisitVisaFlowBrowserTest < JavascriptIntegrationTest
       original_new.bind_call(self)
     end
     visa_user_login
+    visit private_visas_path(locale: :en)
     page.execute_script(<<~JS)
       jQuery(document).on('ajaxComplete', function(event, xhr, options) {
         if (options.url.endsWith('/visas/new.json') && xhr.statusText === 'abort') {
@@ -250,12 +242,11 @@ class VisitVisaFlowBrowserTest < JavascriptIntegrationTest
     JS
     find('[data-action="add-visa"]').click
     Timeout.timeout(10) { load_started.pop }
-    find('[data-action="add-visit"]').click
+    first('.edit-visa-link').click
 
     assert_selector 'body[data-visa-load-aborted="true"]'
     release_load << true
-    assert_selector '#visitModal.show form[data-visit-form-initialized="true"]'
-    assert_no_selector '#visaModal.show'
+    assert_selector '#visaModal.show form[data-inline-visa-form="true"]'
   ensure
     release_load << true if release_load
     VisasController.define_method(:new, original_new) if original_new

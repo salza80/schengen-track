@@ -384,7 +384,8 @@ $bp-homer: 75em;
       padding: 0;
     }
 
-    .trip-destination {
+    .trip-destination,
+    .visa-dates {
       grid-column: 1;
       grid-row: 1;
       min-width: 0;
@@ -393,7 +394,9 @@ $bp-homer: 75em;
 
     .trip-dates,
     .trip-days,
-    .trip-status {
+    .trip-status,
+    .visa-entries,
+    .visa-status {
       grid-column: 1 / -1;
       min-width: 0;
     }
@@ -404,11 +407,14 @@ $bp-homer: 75em;
       margin-top: 0.25rem;
     }
 
-    .trip-days {
+    .trip-days,
+    .visa-entries {
       font-size: 0.84rem;
+      margin-top: 0.2rem;
     }
 
-    .trip-status {
+    .trip-status,
+    .visa-status {
       margin-top: 0.35rem;
     }
 

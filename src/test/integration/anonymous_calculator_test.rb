@@ -211,7 +211,7 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
       }
     end
 
-    assert_redirected_to private_visits_path(locale: :en)
+    assert_redirected_to private_visas_path(locale: :en)
     assert User.where(guest: true).order(:id).last.people.find_by!(is_primary: true).visas.exists?
   end
 

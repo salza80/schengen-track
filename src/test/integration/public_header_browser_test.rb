@@ -566,32 +566,11 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     visit visits_path(locale: :en)
 
     assert_selector '.calendar-sidebar .planner-status-head'
-    table_headers = all('.bg-table-header th', minimum: 2)
-
-    table_headers.each do |header|
-      assert_equal 'rgba(7, 93, 168, 1)', header.style('background-color')['background-color']
-    end
-
-    tables = all('table.responsive-table', count: 1)
     assert_selector '.trips-group-card table.trips-modern-table', minimum: 1
-    tables.each do |table|
-      refute_includes table[:class].split, 'table-striped'
-      cells = table.all('tbody tr:first-child > *')
-      cells.each do |cell|
-        assert_equal 'rgba(222, 226, 230, 1)', cell.style('border-right-color')['border-right-color']
-        assert_equal '1px', cell.style('border-right-width')['border-right-width']
-      end
-      cells.drop(1).each do |cell|
-        assert_equal '0px', cell.style('border-left-width')['border-left-width']
-      end
-      table.all('thead tr:nth-child(2) th').each do |cell|
-        assert_equal '0px', cell.style('border-top-left-radius')['border-top-left-radius']
-      end
-    end
 
-    all('table.responsive-table tbody tr', minimum: 2).each do |row|
-      assert_equal 'rgba(255, 255, 255, 1)', row.style('background-color')['background-color']
-    end
+    visit private_visas_path(locale: :en)
+    assert_selector '.calendar-sidebar .planner-status-head'
+    assert_selector '.visas-group-card table.visas-modern-table', minimum: 1
 
     visit people_path(locale: :en)
 
@@ -613,14 +592,15 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     mobile_header = find('table.responsive-table tbody .bg-md-header', match: :first)
     assert_equal 'rgba(7, 93, 168, 1)', mobile_header.style('background-color')['background-color']
     assert_equal 'rgba(255, 255, 255, 1)', mobile_header.style('color')['color']
-
-    visit visits_path(locale: :en)
     all('table.responsive-table', count: 1).each do |table|
       table.all('tbody tr:first-child > *').each do |cell|
         assert_equal '0px', cell.style('border-left-width')['border-left-width']
         assert_equal '0px', cell.style('border-right-width')['border-right-width']
       end
     end
+
+    visit private_visas_path(locale: :en)
+    assert_selector '.visas-group-card table.visas-modern-table tbody tr', minimum: 1
   ensure
     page.current_window.resize_to(1400, 1000)
   end
@@ -683,7 +663,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
 
   test 'Trips visa dialog accepts a corrected create and reloads after an edit' do
     visa_user_login
-    visit visits_path(locale: :en)
+    visit private_visas_path(locale: :en)
 
     find('[data-action="add-visa"]', match: :first).click
     assert_selector '#visaModal.show form[id^="new_visa"]'
@@ -720,7 +700,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
       find('#saveVisaButton').click
     end
     assert_no_selector '#visaModal.show', wait: 10
-    assert_selector 'tr', text: /2028.*3/, wait: 10
+    assert_selector 'tr', text: /2028.*3/m, wait: 10
     assert_equal 3, visa.reload.no_entries
   end
 

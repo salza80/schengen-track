@@ -1,13 +1,16 @@
--# Status summary shown whenever the desktop sidebar is hidden
-= render 'calendar_status_summary'
-
--# Mobile legend (shown only on mobile)
-.d-lg-none
-  = render 'legend_mobile'
-
-.row
+.row.mt-4
   -# Main calendar area
   .col-lg-9.calendar-main-area
+    %div{class: (anonymous_calculator? ? 'calendar-public-intro' : nil)}
+      = render 'shared/planner_header', active_view: 'calendar', title: t('days.page_title'), subtitle: t('days.page_description'), show_add_trip: true
+
+    -# Status summary shown whenever the desktop sidebar is hidden
+    = render 'calendar_status_summary'
+
+    -# Mobile legend (shown only on mobile)
+    .d-lg-none
+      = render 'legend_mobile'
+
     -# Year navigation (top)
     = render 'year_navigation', position: 'top'
 

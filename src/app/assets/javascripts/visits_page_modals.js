@@ -13,10 +13,11 @@
     init: function() {
       var self = this;
       
-      // Only run on visits page
-      if (!$('body').data('controller') || $('body').data('controller') !== 'visits') {
-        // Fallback: check if we're on visits page by presence of modals
-        if (!$('#visitModal').length || !$('#visaModal').length) {
+      // Only run on visits or visas pages
+      var controller = $('body').data('controller');
+      if (!controller || (controller !== 'visits' && controller !== 'visas')) {
+        // Fallback: check if we're on a visits/visas page by presence of either modal
+        if (!$('#visitModal').length && !$('#visaModal').length) {
           return;
         }
       }

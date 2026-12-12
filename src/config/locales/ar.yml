@@ -59,6 +59,7 @@ ar:
     trips: الرحلات
     'true': نعم
     update_nationality: تحديث الجنسية
+    visas: التأشيرات
     'yes': نعم
   continents:
     africa: أفريقيا

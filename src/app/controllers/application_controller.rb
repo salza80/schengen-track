@@ -39,7 +39,7 @@ class ApplicationController < ActionController::Base
 
   helper_method :current_user_or_guest_user, :current_person, :anonymous_calculator?,
                 :calculator_nationality_selected?, :seo_canonical_path,
-                :calculator_visits_path, :calculator_days_path
+                :calculator_visits_path, :calculator_days_path, :calculator_visas_path
   around_action :switch_locale
 
   def default_url_options
@@ -136,6 +136,10 @@ class ApplicationController < ActionController::Base
     return days_path(options) if public_static_page?
 
     active_calculator_context? ? private_days_path(options) : days_path(options)
+  end
+
+  def calculator_visas_path(options = {})
+    private_visas_path(options)
   end
 
   def calculator_nationality_selected?

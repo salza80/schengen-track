@@ -1,9 +1,28 @@
 class VisasController < ApplicationController
+  include CalculatorVisits
+  include CalculatorSidebarSummary
   before_action :set_private_calculator_cache
   before_action :require_html_or_json!, only: [:create, :update, :destroy]
   include GuestCalculatorAbuseControl
+  before_action :limit_guest_reads!, only: [:index]
   before_action :require_calculator_record_account!, only: [:edit, :update, :destroy]
   before_action :set_visa, only: [:edit, :update, :destroy]
+
+  # GET /my/visas
+  def index
+    unless current_person.visa_required? && (!anonymous_calculator? || calculator_nationality_selected?)
+      return redirect_to calculator_visits_path(locale: I18n.locale)
+    end
+
+    calc = Schengen::Calculator.new(current_person, visits: calculator_visits)
+    @visits = calc.visits
+    @visas = current_person.visas.all
+    @next_entry_days = calc.next_entry_days
+    setup_sidebar_data(calc)
+    @show_sidebar_legend = false
+    @meta_title = "#{I18n.t('visas.page_title')} | #{I18n.t('common.schengen_calculator')}"
+    @meta_description = I18n.t('visas.page_description')
+  end
 
   # GET /visas/new
   def new
@@ -56,7 +75,7 @@ class VisasController < ApplicationController
 
     respond_to do |format|
       if @visa.persisted?
-        format.html { redirect_to calculator_visits_path, notice: 'Visa was successfully created.' }
+        format.html { redirect_to calculator_visas_path(locale: I18n.locale), notice: 'Visa was successfully created.' }
         format.json { render json: { saved: true }, status: :created }
       else
         format.html { render plain: @visa.errors.full_messages.to_sentence, status: :unprocessable_entity }
@@ -76,7 +95,7 @@ class VisasController < ApplicationController
   def update
     respond_to do |format|
       if @visa.update(visa_params)
-        format.html { redirect_to calculator_visits_path, notice: 'Visa was successfully updated.' }
+        format.html { redirect_to calculator_visas_path(locale: I18n.locale), notice: 'Visa was successfully updated.' }
         format.json { render json: { saved: true } }
       else
         format.html { render plain: @visa.errors.full_messages.to_sentence, status: :unprocessable_entity }
@@ -96,7 +115,7 @@ class VisasController < ApplicationController
   def destroy
     @visa.destroy
     respond_to do |format|
-      format.html { redirect_to calculator_visits_path, notice: 'Visa was successfully destroyed.' }
+      format.html { redirect_to calculator_visas_path(locale: I18n.locale), notice: 'Visa was successfully destroyed.' }
       format.json { head :no_content }
     end
   end

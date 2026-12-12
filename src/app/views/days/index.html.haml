@@ -3,9 +3,6 @@
 .visually-hidden
   = render_breadcrumbs(breadcrumbs)
 
-%div{class: (anonymous_calculator? ? 'calendar-public-intro mt-4 mb-3' : 'mt-4 mb-3')}
-  = render 'shared/planner_header', active_view: 'calendar', title: t('days.page_title'), subtitle: t('days.page_description')
-
 .calendar-view-container{data: {selected_year: @selected_year}}
   -# Hidden data element for scroll target
   - if @scroll_to_month
@@ -28,7 +25,7 @@
           #calendar-day-info.border-bottom.pb-3.mb-3{hidden: true}
             %h6#calendar-day-info-date
             #calendar-day-info-content
-            = link_to t('visits.add_visa'), calculator_visits_path(locale: I18n.locale, open: 'visa', anchor: 'visas'), class: 'btn btn-outline-primary mt-2', hidden: true, data: {day_add_visa: true}
+            = link_to t('visits.add_visa'), calculator_visas_path(locale: I18n.locale, open: 'visa'), class: 'btn btn-outline-primary mt-2', hidden: true, data: {day_add_visa: true}
           #calendar-visit-form
             - if nationality_gate
               = render 'shared/calculator_nationality_step', destination: 'calendar'

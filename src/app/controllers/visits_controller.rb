@@ -1,6 +1,7 @@
 class VisitsController < ApplicationController
   include CalculatorVisits
   include CalculatorIndexCache
+  include CalculatorSidebarSummary
   before_action :set_private_calculator_cache, except: :index
   before_action :require_html_or_json!, only: [:create, :update, :destroy]
   include GuestCalculatorAbuseControl
@@ -17,11 +18,12 @@ class VisitsController < ApplicationController
   # GET /visits
   # GET /visits.json
   def index
+    if params[:open] == 'visa' && current_person.visa_required? && (!anonymous_calculator? || calculator_nationality_selected?)
+      return redirect_to calculator_visas_path(locale: I18n.locale, open: 'visa')
+    end
+
     calc = Schengen::Calculator.new(current_person, visits: calculator_visits)
     @visits = calc.visits
-    if current_person.visa_required?
-      @visas = current_person.visas.all
-    end
     @next_entry_days = calc.next_entry_days
     setup_sidebar_data(calc)
     @show_sidebar_legend = false
@@ -56,9 +58,9 @@ class VisitsController < ApplicationController
     @visit = Visit.with_default(current_person, visits: calculator_visits)
     
     # Support pre-filling dates from calendar clicks
-    if params[:entry_date]
+    if params[:entry_date].present?
       @visit.entry_date = Date.parse(params[:entry_date])
-      @visit.exit_date = params[:exit_date] ? Date.parse(params[:exit_date]) : @visit.entry_date + 1.day
+      @visit.exit_date = params[:exit_date].present? ? Date.parse(params[:exit_date]) : @visit.entry_date + 1.day
     end
     
     respond_to do |format|
@@ -302,55 +304,6 @@ class VisitsController < ApplicationController
       }, status: status
     end
 
-    def setup_sidebar_data(calc)
-      @days = calc.calculated_days
-    @next_entry_after_recent_overstay = calc.next_entry_after_recent_overstay?
-      calculate_status_summary_for_visits
-    end
-
-    def calculate_status_summary_for_visits
-      return unless @days&.any?
-
-      today = Time.zone.today
-      today_day = @days.find { |d| d.the_date == today } || @days.max_by(&:the_date)
-
-      @status_summary = {
-        current_days: today_day.schengen_days_count || 0,
-        max_days: 90,
-        remaining_days: today_day.max_remaining_days || [90 - (today_day.schengen_days_count || 0), 0].max,
-        status: if today_day.overstay?
-                  'overstay'
-                elsif (today_day.schengen_days_count || 0) >= 80
-                  'warning'
-                else
-                  'safe'
-                end,
-        last_calculated_date: today_day.the_date
-      }
-
-      if current_person.visa_required? && today_day.schengen?
-        if today_day.respond_to?(:visa_valid?) && today_day.respond_to?(:visa_entry_valid?)
-          if today_day.visa.nil?
-            @status_summary[:visa_status] = 'warning'
-            @status_summary[:visa_issue_type] = 'no_visa'
-          elsif !today_day.visa_entry_valid?
-            @status_summary[:visa_status] = 'warning'
-            @status_summary[:visa_issue_type] = 'entry_limit_exceeded'
-          elsif !today_day.visa_valid?
-            @status_summary[:visa_status] = 'warning'
-          else
-            @status_summary[:visa_status] = 'ok'
-          end
-
-          if today_day.respond_to?(:has_limited_entries?) && today_day.has_limited_entries?
-            @status_summary[:visa_entries_display] = "#{today_day.visa_entry_count}/#{today_day.visa_entries_allowed}"
-            if today_day.respond_to?(:visa_entry_count) && today_day.respond_to?(:visa_entries_allowed)
-              @status_summary[:visa_entries_exceeded] = today_day.visa_entry_count > today_day.visa_entries_allowed
-            end
-          end
-        end
-      end
-    end
     # Use callbacks to share common setup or constraints between actions.
     def set_visit
       @visit = current_person.visits.find(params[:id])
@@ -453,10 +406,10 @@ class VisitsController < ApplicationController
       #   ✓ /days/2024/12
       #   ✓ /en/days?year=2025&month=1&day=15
       #   ✓ /visits/123/edit
-      allowed_paths = ['/days', '/visits', '/people', '/visas', '/my/days', '/my/visits']
+      allowed_paths = ['/days', '/visits', '/people', '/visas', '/my/days', '/my/visits', '/my/visas']
       I18n.available_locales.each do |locale|
         allowed_paths += ["/#{locale}/days", "/#{locale}/visits", "/#{locale}/people", "/#{locale}/visas",
-                          "/#{locale}/my/days", "/#{locale}/my/visits"]
+                          "/#{locale}/my/days", "/#{locale}/my/visits", "/#{locale}/my/visas"]
       end
       
       return false unless allowed_paths.any? { |allowed| path.start_with?(allowed) }

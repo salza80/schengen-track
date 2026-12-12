@@ -22,6 +22,7 @@ Rails.application.routes.draw do
     get 'visits', to: 'public/visits#index', as: :public_visits
     get 'my/visits', to: 'visits#index', as: :private_visits
     get 'my/days', to: 'days#index', as: :private_days
+    get 'my/visas', to: 'visas#index', as: :private_visas
     resources :visits, except: [:index] do
       collection do
         get 'for_date' # Get visits for a specific date

@@ -10,4 +10,9 @@ zh-CN:
     edit_title: 编辑申根签证
     list_caption: 用于计算的申根签证列表。
     no_visas: 还没有签证
+    page_description: 添加您的申根签证有效期和入境次数限制，以检查计划行程是否合规。
+    page_title: 申根签证
+    status_active: 有效
+    status_expired: 已过期
+    status_upcoming: 即将生效
     to: 至

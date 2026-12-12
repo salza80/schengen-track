@@ -59,6 +59,7 @@ en:
     trips: Trips
     'true': 'Yes'
     update_nationality: Update nationality
+    visas: Visas
     'yes': 'Yes'
   continents:
     africa: Africa

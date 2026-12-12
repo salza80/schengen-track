@@ -869,6 +869,11 @@ html[dir='rtl'] {
     background-color: $status-outside-bg;
     color: $status-outside-text;
   }
+
+  &.is-upcoming {
+    background-color: #e6f3fc;
+    color: $brand-blue;
+  }
 }
 
 .form-btn {

@@ -1,0 +1,60 @@
+.row.mt-4
+  .col-lg-9
+    = render 'shared/planner_header', active_view: 'visas', title: t('visas.page_title'), subtitle: t('visas.page_description'), show_add_visa: @visas.any?
+
+    .d-lg-none.mb-3
+      = render 'days/calendar_status_summary', show_actions: false
+
+    .row
+      .col-md-12
+        = render 'visas/visalist'
+    .row
+      .col-md-12
+        = render 'shared/guest_registration_card'
+    .row
+      .col-lg-10.col-md-12
+        .ad-block-limit.d-none.d-md-block
+          %ins.adsense-slot{"data-ad-client" => "ca-pub-8290979932488448", "data-ad-format" => "auto", "data-ad-slot" => "3629950616", :style => "display:block"}
+  .col-lg-3.d-none.d-lg-block.mb-5{style: "padding-bottom: 220px;"}
+    = render 'days/calendar_sidebar'
+
+.row.d-lg-none.mt-2
+  .col-12
+    = render 'days/calendar_sidebar', sticky_sidebar: false, show_status: false, show_legend: false
+
+-# Modal for adding/editing visas
+#visaModal.modal.fade{"aria-hidden" => "true", "aria-labelledby" => "visaModalLabel", role: "dialog", tabindex: "-1", data: { form_error: t('days.form_error') }}
+  .modal-dialog.modal-lg{role: "document"}
+    .modal-content
+      .modal-header
+        %h5#visaModalLabel.modal-title= t('visas.add_visa')
+        %button.btn-close{"aria-label" => "Close", "data-bs-dismiss" => "modal", type: "button"}
+
+      .modal-body
+        -# Form will be loaded here via AJAX
+      .modal-footer.d-flex
+        %button.btn.btn-secondary{"data-bs-dismiss" => "modal", type: "button", "aria-label": t('common.cancel')}= t('common.cancel')
+        .ms-auto
+          %button#deleteVisaButton.btn.btn-danger.me-2{type: "button", style: "display:none;", "aria-label": t('common.delete')}
+            %i.fa.fa-trash.me-1{"aria-hidden" => "true"}
+            = t('common.delete')
+          %button#saveVisaButton.btn.btn-primary{type: "button", "aria-label": t('common.save')}
+            %i.fa.fa-save.me-1{"aria-hidden" => "true"}
+            = t('common.save')
+
+#deleteModal.modal.fade{"aria-hidden" => "true", "aria-labelledby" => "deleteModalLabel", role: "dialog", tabindex: "-1"}
+  .modal-dialog{role: "document"}
+    .modal-content
+      .modal-header.delete-warning
+        %h5#deleteModalLabel.modal-title
+          %i.fa.fa-exclamation-triangle.me-2{"aria-hidden" => "true"}
+          = t('common.confirm_delete')
+        %button.btn-close.btn-close-white{"aria-label" => "Close", "data-bs-dismiss" => "modal", type: "button"}
+
+      .modal-body
+        %p#deleteModalMessage= t('common.delete_warning')
+      .modal-footer
+        %button.btn.btn-secondary{"data-bs-dismiss" => "modal", type: "button", "aria-label": t('common.cancel')}= t('common.cancel')
+        %a#deleteConfirmButton.btn.btn-danger{href: "#", "aria-label": t('common.delete')}
+          %i.fa.fa-trash.me-2{"aria-hidden" => "true"}
+          = t('common.delete')

@@ -51,8 +51,8 @@
           .mb-2.mt-3.pt-3.border-top
             .d-flex.justify-content-between.align-items-center.mb-2
               %small.text-muted= t('days.visa_status_label')
-              - if controller_name != 'visits'
-                = link_to calculator_visits_path(locale: I18n.locale), class: "btn btn-outline-primary btn-sm", "aria-label": t('days.go_to_visas') do
+              - if controller_name != 'visas'
+                = link_to calculator_visas_path(locale: I18n.locale), class: "btn btn-outline-primary btn-sm", "aria-label": t('days.go_to_visas') do
                   %i.fa.fa-passport.me-1{"aria-hidden": "true"}
                   = t('days.go_to_visas')
             - if @status_summary && @status_summary[:visa_status]

@@ -30,7 +30,7 @@
       %div{data: {entry_days_used: true}}
       %div{data: {entry_visa: true}, hidden: true}
         %span{data: {entry_visa_status: true}}
-        = link_to t('visits.add_visa'), calculator_visits_path(locale: I18n.locale, open: 'visa', anchor: 'visas'), class: 'visit-visa-action', data: {visit_add_visa: true}
+        = link_to t('visits.add_visa'), calculator_visas_path(locale: I18n.locale, open: 'visa'), class: 'visit-visa-action', data: {visit_add_visa: true}
       %div{data: {entry_visa_entries: true}, hidden: true}
       %div.text-danger-emphasis.fw-semibold{data: {entry_overstay: true}, hidden: true}
       %div.text-warning-emphasis.fw-semibold{data: {entry_caution: true}, hidden: true}

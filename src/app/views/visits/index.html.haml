@@ -1,11 +1,10 @@
-.mt-4.mb-3
-  = render 'shared/planner_header', active_view: 'trips', title: t('visits.page_title'), subtitle: t('visits.page_description'), show_add_trip: @visits.any?
-
-.d-lg-none.mb-3
-  = render 'days/calendar_status_summary', show_actions: false
-
-.row
+.row.mt-4
   .col-lg-9
+    = render 'shared/planner_header', active_view: 'trips', title: t('visits.page_title'), subtitle: t('visits.page_description'), show_add_trip: @visits.any?
+
+    .d-lg-none.mb-3
+      = render 'days/calendar_status_summary', show_actions: false
+
     - if @visits.count == 0
       .planner-nationality-card.mb-4
         - if anonymous_calculator?
@@ -16,20 +15,6 @@
         - else
           %p.text-muted.mb-0
             = t('visits.nationality_set_to', nationality: current_person.nationality.name, settings_link: link_to(t('visits.change_settings'), edit_person_path(current_person, locale: I18n.locale))).html_safe
-
-    - if current_person.visa_required? && (!anonymous_calculator? || calculator_nationality_selected?)
-      %h3#visas.section-heading.mt-0
-        %i.fa.fa-passport.me-2
-        = t('visits.schengen_visa_list')
-      - if @visas.any?
-        .row.py-1.mb-2
-          .col-md-12.text-end
-            %button.btn.btn-add.btn-md.form-btn{"data-action" => "add-visa", "aria-label": t('visits.add_visa')}
-              %i.fa.fa-plus{"aria-hidden" => "true"}
-              =t('visits.add_visa')
-      .row
-        .col-md-12
-          = render 'visas/visalist'
 
     .row
       .col-md-12

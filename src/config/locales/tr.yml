@@ -64,6 +64,7 @@ tr:
     trips: Seyahatler
     'true': Evet
     update_nationality: Milliyeti güncelle
+    visas: Vizeler
     'yes': Evet
   continents:
     africa: Afrika

@@ -34,6 +34,13 @@
       
       // Bind click handlers to day cells
       self.bindDayCellClicks();
+
+      // Bind planner header Add Travel button (delegated so AJAX calendar refreshes keep working)
+      $(document).on('click', '[data-action="add-visit"]', function(e) {
+        e.preventDefault();
+        $('#visitModal').data('focus-return', e.currentTarget);
+        self.openAddModal(null, null);
+      });
       
       self.bindDragToSelect();
       
@@ -323,7 +330,10 @@
         return;
       }
       var locale = $('html').attr('lang') || 'en';
-      self.loadVisitForm('/' + locale + '/visits/new.json', { entry_date: entryDate, exit_date: exitDate }, false);
+      var params = {};
+      if (entryDate) params.entry_date = entryDate;
+      if (exitDate) params.exit_date = exitDate;
+      self.loadVisitForm('/' + locale + '/visits/new.json', params, false);
     },
     
     // Open EDIT modal

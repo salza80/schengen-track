@@ -111,7 +111,7 @@ document.addEventListener('DOMContentLoaded', function() {
     1,
     12
   );
-  var targetMonth = viewerMonth || scrollTargetMonth || currentMonth;
+  var targetMonth = viewerMonth || (fromPlannerSwitch ? null : (scrollTargetMonth || currentMonth));
   var targetDay = viewerMonth
     ? normalizeCalendarPart(viewerParams.get('day'), 1, 31)
     : normalizeCalendarPart(scrollTarget && scrollTarget.getAttribute('data-day'), 1, 31);
@@ -210,7 +210,8 @@ document.addEventListener('DOMContentLoaded', function() {
     currentDayCell.classList.add('current-day');
     
     // Only scroll to current day if we're NOT scrolling to a specific month
-    if (!targetMonth) {
+    // and NOT arriving from the planner Trips | Calendar | Visas switcher
+    if (!targetMonth && !fromPlannerSwitch) {
       // Use requestAnimationFrame to batch layout reads and avoid forced reflow
       requestAnimationFrame(function() {
         setTimeout(function() {

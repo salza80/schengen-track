@@ -103,7 +103,7 @@ class VisitsManagementTest < JavascriptIntegrationTest
     visa_user_login
     [320, 1400].each do |width|
       emulate_mobile(width)
-      visit private_visits_path(locale: :en, anchor: 'visas')
+      visit private_visas_path(locale: :en, anchor: 'visas')
       assert_selector '#visas'
       assert page.evaluate_script(<<~JS)
         document.getElementById('visas').getBoundingClientRect().top >=
@@ -112,6 +112,66 @@ class VisitsManagementTest < JavascriptIntegrationTest
     end
   ensure
     clear_mobile_emulation
+  end
+
+  test 'visas tab layout, links, and mobile responsiveness work for visa-required travelers' do
+    visa_user_login
+    # Desktop: Visas tab visible, aligned inside col-lg-9, sidebar Go to Visas points to /my/visas
+    visit private_visits_path(locale: :en)
+    within('.planner-switch') do
+      assert_selector 'a[data-planner-switch="trips"].is-active'
+      assert_selector 'a[data-planner-switch="calendar"]'
+      assert_selector "a[data-planner-switch='visas'][href='#{private_visas_path(locale: :en)}']"
+    end
+    assert_selector ".calendar-sidebar a[href='#{private_visas_path(locale: :en)}']"
+    assert_no_selector '#visas'
+
+    trips_switch_x = find('.planner-switch').native.rect.x
+    cta_rect = find('.planner-header-cta button').native.rect
+    sidebar_rect = find('.calendar-sidebar').native.rect
+    assert_operator cta_rect.x + cta_rect.width, :<=, sidebar_rect.x
+
+    # Navigate to Visas tab
+    find('a[data-planner-switch="visas"]').click
+    assert_current_path private_visas_path(locale: :en)
+    assert_selector 'a[data-planner-switch="visas"].is-active'
+    assert_selector 'nav.navbar li.nav-item.active', text: I18n.t('common.planner', locale: :en)
+    assert_selector '#visas.trips-group-card table.visas-modern-table'
+    assert_selector '.planner-header-cta button[data-action="add-visa"]'
+    assert_no_selector ".calendar-sidebar a[href='#{private_visas_path(locale: :en)}']"
+    assert_in_delta trips_switch_x, find('.planner-switch').native.rect.x, 2
+
+    # Mobile view (320px and 390px): no horizontal overflow across Trips, Visas, and Calendar
+    [320, 390].each do |width|
+      emulate_mobile(width)
+      [private_visits_path(locale: :en), private_visas_path(locale: :en), private_days_path(locale: :en)].each do |path|
+        visit path
+        assert_selector '.planner-header .planner-switch'
+        overflow = page.evaluate_script('document.documentElement.scrollWidth - document.documentElement.clientWidth')
+        assert_operator overflow, :<=, 1, "Expected no horizontal overflow on #{path} at #{width}px, got #{overflow}px"
+      end
+    end
+  ensure
+    clear_mobile_emulation
+  end
+
+  test 'switching from trips to calendar stays at the top while jump to today scrolls' do
+    user_login
+    visit private_visits_path(locale: :en)
+    assert_no_selector 'a[data-planner-switch="visas"]'
+
+    find('a[data-planner-switch="calendar"]').click
+    assert_current_path private_days_path(locale: :en)
+    assert_selector '.calendar-month', minimum: 1
+    # Wait past calendar.js 500ms scroll timer
+    sleep 0.7
+    assert_operator page.evaluate_script('window.scrollY'), :<=, 5, 'Switching from Trips to Calendar should not scroll down to today'
+
+    # Calendar header Add Travel button opens #visitModal
+    find('.planner-header-cta button[data-action="add-visit"]').click
+    assert_selector '#visitModal.show form[data-visit-form-initialized="true"]', wait: 10
+    within('#visitModal') { click_button I18n.t('common.cancel', locale: :en) }
+    assert_no_selector '.modal-backdrop'
   end
 
   private

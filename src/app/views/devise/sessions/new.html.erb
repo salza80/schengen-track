@@ -1,56 +1,46 @@
-<div class="card">
-  <div class="card-body">
-    <div class="row card-title">
-      <div class="col-md-5">
-        <h3><%= t('log_in_page.title') %></h3>
-      </div>
-      <div class="col-md-7">
-        <div class="float-end">
-          <%= button_to user_facebook_omniauth_authorize_path(display: 'page'), method: :post, class: "btn", style: "background-color: white; color: #333; border: 1px solid #007bff; text-decoration: none;", form: { class: "facebook-oauth-form", data: { turbo: false } } do %>
-            <div style="display: flex; align-items: center;">
-              <%= image_tag("facebook_icon.png", alt: "Facebook", style: "margin-right: 0.5rem; margin-bottom: 0;") %>
-              <span><%= t('log_in_page.log_in_with_facebook') %></span>
-            </div>
-          <% end %>
-        </div>
-      </div>
+<div class="auth-shell">
+  <section class="auth-card">
+    <div class="auth-card-header">
+      <p class="auth-eyebrow"><%= t('common.schengen_calculator') %></p>
+      <h1 class="auth-card-title"><%= t('log_in_page.title') %></h1>
     </div>
-    <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { id: 'login' }) do |f| %>
-      <div class="mb-3 row">
-        <%= f.label :email, class: "col-sm-2 col-form-label" %>
-        <div class="col-sm-10">
-          <%= f.email_field :email, autofocus: true, class: "form-control" %>
-        </div>
-      </div>
 
-      <div class="mb-3 row">
-        <%= f.label :password, class: "col-sm-2 col-form-label" %>
-        <div class="col-sm-10">
-          <%= f.password_field :password, autocomplete: "off", class: "form-control" %>
-        </div>
-      </div>
+    <div class="auth-card-body">
+      <%= button_to user_facebook_omniauth_authorize_path(display: 'page'), method: :post, class: "btn auth-oauth-btn", form: { class: "facebook-oauth-form", data: { turbo: false } } do %>
+        <%= image_tag("facebook_icon.png", alt: "Facebook") %>
+        <span><%= t('log_in_page.log_in_with_facebook') %></span>
+      <% end %>
 
-      <% if devise_mapping.rememberable? -%>
-        <div class="mb-3 row">
-          <%= f.label :remember_me, t('log_in_page.remember_me_label'), class: "form-check-label col-form-label col-sm-2" %>
-          <div class="col-sm-10">
-            <div class="form-check">
-              <%= f.check_box :remember_me, class: "form-check-input" %>
-            </div>
+      <div class="auth-divider" aria-hidden="true"></div>
+
+      <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { id: 'login' }) do |f| %>
+        <div class="mb-3">
+          <%= f.label :email, class: "form-label" %>
+          <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control" %>
+        </div>
+
+        <div class="mb-3">
+          <%= f.label :password, class: "form-label" %>
+          <%= f.password_field :password, autocomplete: "current-password", class: "form-control" %>
+        </div>
+
+        <% if devise_mapping.rememberable? -%>
+          <div class="mb-3 form-check">
+            <%= f.check_box :remember_me, class: "form-check-input" %>
+            <%= f.label :remember_me, t('log_in_page.remember_me_label'), class: "form-check-label" %>
           </div>
-        </div>
-      <% end -%>
+        <% end -%>
 
-      <div class="mb-3 row mt-4">
-        <div class="col-12 d-flex justify-content-between">
-          <%= link_to t('common.cancel', default: 'Cancel'), about_path(locale: I18n.locale), class: "btn btn-secondary" %>
+        <div class="auth-actions">
+          <%= link_to t('common.cancel', default: 'Cancel'), about_path(locale: I18n.locale), class: "btn btn-outline-secondary" %>
           <%= f.submit t('log_in_page.log_in_button'), class: "btn btn-primary form-btn" %>
         </div>
-      </div>
-    <% end %>
-  </div>
-  <div class="card-footer">
-    <%= t('log_in_page.not_registered') %> <%= link_to t('log_in_page.register_link'), new_user_registration_path(locale: I18n.locale) %><br />
-    <%= t('log_in_page.forgot_password') %> <%= link_to t('log_in_page.reset_password_link'), new_user_password_path(locale: I18n.locale) %><br />
-  </div>
+      <% end %>
+    </div>
+
+    <div class="auth-card-footer">
+      <div><%= t('log_in_page.not_registered') %> <%= link_to t('log_in_page.register_link'), new_user_registration_path(locale: I18n.locale) %></div>
+      <div><%= t('log_in_page.forgot_password') %> <%= link_to t('log_in_page.reset_password_link'), new_user_password_path(locale: I18n.locale) %></div>
+    </div>
+  </section>
 </div>

@@ -12,6 +12,167 @@
 }
 
 #visitModal,
+#visaModal,
+.auth-card {
+  .form-label {
+    font-weight: 600;
+    color: $brand-ink;
+    margin-bottom: 0.35rem;
+  }
+
+  .form-control,
+  .form-select {
+    min-height: 44px;
+    border: 1px solid #9bb9d0;
+    border-radius: 0.55rem;
+    background-color: $white;
+    color: $brand-ink;
+    box-shadow: none;
+
+    &:focus {
+      border-color: $brand-blue;
+      outline: 2px solid $brand-blue;
+      outline-offset: 2px;
+      box-shadow: none;
+    }
+  }
+}
+
+.auth-shell {
+  max-width: 560px;
+  margin: 1.75rem auto 2.5rem;
+}
+
+.auth-card {
+  background: $white;
+  border: 1px solid $brand-line;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba($brand-navy, 0.07);
+
+  .auth-card-header {
+    background-color: $brand-paper;
+    border-bottom: 1px solid $brand-line;
+    padding: 1.25rem 1.5rem;
+  }
+
+  .auth-eyebrow {
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $brand-blue;
+    margin: 0 0 0.3rem;
+  }
+
+  .auth-card-title {
+    font-size: clamp(1.35rem, 2.5vw, 1.65rem);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: $brand-ink;
+    margin: 0;
+  }
+
+  .auth-card-body {
+    padding: 1.5rem;
+  }
+
+  .auth-card-footer {
+    background-color: #f9fcff;
+    border-top: 1px solid $brand-line;
+    padding: 1rem 1.5rem;
+    font-size: 0.92rem;
+    color: $brand-muted;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+
+    a {
+      font-weight: 600;
+    }
+  }
+
+  .auth-oauth-btn {
+    width: 100%;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    background-color: $white;
+    color: $brand-ink;
+    border: 1px solid #9bb9d0;
+    border-radius: 0.55rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+
+    img {
+      width: 20px;
+      height: 20px;
+      margin: 0;
+    }
+
+    &:hover,
+    &:focus {
+      background-color: #edf6fd;
+      border-color: $brand-blue;
+      color: $brand-blue;
+    }
+  }
+
+  .auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1.25rem 0;
+    color: $brand-muted;
+    font-size: 0.82rem;
+
+    &::before,
+    &::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: $brand-line;
+    }
+  }
+
+  .auth-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+
+    .btn {
+      min-height: 44px;
+      border-radius: 0.55rem;
+      font-weight: 700;
+      padding-inline: 1.25rem;
+    }
+  }
+
+  @media (max-width: 575px) {
+    .auth-card-header,
+    .auth-card-body,
+    .auth-card-footer {
+      padding-inline: 1.1rem;
+    }
+
+    .auth-actions {
+      flex-direction: column-reverse;
+      align-items: stretch;
+
+      .btn {
+        width: 100%;
+      }
+    }
+  }
+}
+
+#visitModal,
 #visaModal {
   .modal-header {
     background-color: $brand-paper;
@@ -33,23 +194,6 @@
     background-color: #f9fcff;
     border-top: 1px solid $brand-line;
     padding: 0.9rem 1.35rem;
-  }
-
-  .form-control,
-  .form-select {
-    min-height: 44px;
-    border: 1px solid #9bb9d0;
-    border-radius: 0.55rem;
-    background-color: $white;
-    color: $brand-ink;
-    box-shadow: none;
-
-    &:focus {
-      border-color: $brand-blue;
-      outline: 2px solid $brand-blue;
-      outline-offset: 2px;
-      box-shadow: none;
-    }
   }
 
   .visa-date-inputs {

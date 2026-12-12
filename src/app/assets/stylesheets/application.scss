@@ -61,6 +61,18 @@
   }
 }
 
+.alert-success {
+  color: #1d3c16;
+  background-color: $brand-mint;
+  background-image: none;
+  border-color: $brand-leaf;
+  border-inline-start: 4px solid $brand-green;
+
+  i {
+    color: $brand-green;
+  }
+}
+
 // Match calendar badges; Bootstrap text-bg helpers use !important.
 .badge.text-bg-success {
   background-color: $calendar-safe !important;

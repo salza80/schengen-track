@@ -1,17 +1,28 @@
-<h2>Resend unlock instructions</h2>
+<div class="auth-shell">
+  <section class="auth-card">
+    <div class="auth-card-header">
+      <p class="auth-eyebrow"><%= t('common.schengen_calculator') %></p>
+      <h1 class="auth-card-title">Resend unlock instructions</h1>
+    </div>
 
-<%= form_for(resource, as: resource_name, url: unlock_path(resource_name), html: { method: :post }) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
+    <div class="auth-card-body">
+      <%= form_for(resource, as: resource_name, url: unlock_path(resource_name), html: { method: :post }) do |f| %>
+        <%= render "devise/shared/error_messages", resource: resource %>
 
+        <div class="mb-3">
+          <%= f.label :email, class: "form-label" %>
+          <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control" %>
+        </div>
 
-  <div class="field">
-    <%= f.label :email %><br />
-    <%= f.email_field :email, autofocus: true %>
-  </div>
+        <div class="auth-actions">
+          <%= link_to t('common.cancel', default: 'Cancel'), new_session_path(resource_name), class: "btn btn-outline-secondary" %>
+          <%= f.submit "Resend unlock instructions", class: "btn btn-primary form-btn" %>
+        </div>
+      <% end %>
+    </div>
 
-  <div class="actions">
-    <%= f.submit "Resend unlock instructions" %>
-  </div>
-<% end %>
-
-<%= render "devise/shared/links" %>
+    <div class="auth-card-footer">
+      <%= render "devise/shared/links" %>
+    </div>
+  </section>
+</div>

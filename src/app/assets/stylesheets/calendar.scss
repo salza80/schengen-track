@@ -59,15 +59,17 @@
   box-shadow: 0 10px 26px rgba($brand-navy, 0.05);
 
   .month-header {
-    background: linear-gradient(120deg, #102c53, #134882 78%) !important;
-    color: $white;
+    background: #f8fbfd !important;
+    color: $brand-ink !important;
+    border-bottom: 1px solid $brand-line;
     padding: 0.85rem 1rem;
 
     h4 {
       margin: 0;
       font-size: 1.15rem;
-      font-weight: 700;
+      font-weight: 750;
       letter-spacing: -0.015em;
+      color: $brand-ink;
     }
   }
 }

@@ -43,6 +43,22 @@ class RootLandingPageBrowserTest < JavascriptIntegrationTest
       assert_selector '#landing-example-metric:not(.is-over)', text: '89 of 90 days'
       assert_selector '#landing-example-result-date', text: 'Used on 29 April · 1 day left'
       assert_selector '#landing-example-over', visible: :hidden
+
+      globe = find('svg.landing-globe.animated-globe.is-interactive')
+      assert_not globe[:class].include?('is-paused')
+      globe.click
+      assert_selector 'svg.landing-globe.animated-globe.is-interactive.is-paused'
+      globe.click
+      assert_selector 'svg.landing-globe.animated-globe.is-interactive:not(.is-paused)'
     end
+  end
+
+  test 'interactive globe and readable hero pills render on guide and planner pages' do
+    visit '/en/about'
+    assert_selector 'header.guide-hero svg.guide-hero-globe.animated-globe.is-interactive'
+    assert_selector 'header.guide-hero .guide-topic-pills a.guide-topic-pill[href="#faq"]'
+
+    visit '/en/visits'
+    assert_selector '.calendar-sidebar-status .planner-status-head svg.status-card-globe.animated-globe.is-interactive'
   end
 end

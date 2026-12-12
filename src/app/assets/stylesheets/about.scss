@@ -36,6 +36,12 @@ a.nationality_anchor {
     position: relative;
     z-index: 1;
     max-width: 56ch;
+    pointer-events: none;
+
+    a,
+    button {
+      pointer-events: auto;
+    }
   }
 
   .guide-hero-eyebrow {
@@ -112,7 +118,14 @@ a.nationality_anchor {
   top: -55px;
   opacity: 0.72;
   mask-image: linear-gradient(90deg, transparent 0%, black 35%);
-  pointer-events: none;
+  pointer-events: auto;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+
+  &.is-dragging {
+    cursor: grabbing;
+  }
 }
 
 html[dir="rtl"] .guide-hero-globe {

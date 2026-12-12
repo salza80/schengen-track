@@ -140,6 +140,7 @@
   > *:not(svg) {
     position: relative;
     z-index: 1;
+    pointer-events: none;
   }
 }
 
@@ -150,8 +151,15 @@
   width: clamp(160px, 21vw, 275px);
   height: auto;
   opacity: 0.88;
-  pointer-events: none;
+  pointer-events: auto;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
   mask-image: linear-gradient(to right, transparent 0%, black 27%);
+
+  &.is-dragging {
+    cursor: grabbing;
+  }
 }
 
 html[dir="rtl"] .landing-globe {
@@ -195,7 +203,7 @@ html[dir="rtl"] .landing-globe {
 
 @media (prefers-reduced-motion: no-preference) {
   .animated-globe {
-    .globe-surface {
+    &:not(.is-interactive) .globe-surface {
       transform-box: fill-box;
       transform-origin: center;
       animation: globe-drift 22s ease-in-out infinite;

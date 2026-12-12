@@ -50,25 +50,42 @@
   }
 }
 
+// Compact multi-month overview grid (3 months/row desktop = 6+ months at a glance)
+.calendar-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  align-items: start;
+
+  @media (max-width: 1199.98px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: 1fr;
+  }
+}
+
 // Month container
 .calendar-month {
   background: $white;
   border: 1px solid $brand-line;
-  border-radius: 1rem;
+  border-radius: 0.9rem;
   overflow: hidden;
-  box-shadow: 0 10px 26px rgba($brand-navy, 0.05);
+  box-shadow: 0 8px 20px rgba($brand-navy, 0.04);
+  margin-bottom: 0 !important;
 
   .month-header {
     background: #f8fbfd !important;
     color: $brand-ink !important;
     border-bottom: 1px solid $brand-line;
-    padding: 0.85rem 1rem;
+    padding: 0.55rem 0.75rem;
 
     h4 {
       margin: 0;
-      font-size: 1.15rem;
+      font-size: 0.95rem;
       font-weight: 750;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.01em;
       color: $brand-ink;
     }
   }
@@ -79,172 +96,161 @@
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 1px;
-  background: #dee2e6;
-  
+  background: #e6eef4;
+
   .day-header {
-    background: #f8f9fa;
-    font-weight: bold;
+    background: #f8fbfd;
+    color: $brand-muted;
+    font-weight: 700;
     text-align: center;
-    padding: 0.5rem;
-    font-size: 0.875rem;
-    border-bottom: 2px solid #dee2e6;
-    min-height: 40px;
-    overflow-wrap: anywhere;
+    padding: 0.3rem 0.15rem;
+    font-size: 0.7rem;
+    border-bottom: 1px solid $brand-line;
+    min-height: 26px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 
-// Calendar cells (Option B: Moderate reduction)
+// Compact square calendar cells
 .calendar-cell {
   min-width: 0;
-  min-height: 70px;
-  background: white;
+  min-height: 36px;
+  background: $white;
   position: relative;
   display: flex;
-  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  
+
   &.empty-cell {
-    background: #fafafa;
+    background: #f8fafc;
   }
-  
+
   &.day-header {
-    min-height: 40px;
+    min-height: 26px;
     display: flex;
     align-items: center;
     justify-content: center;
   }
 }
 
-// Day cells with data
+// Color-coded compact day cells (details shown on hover tooltip / tap / aria-label)
 .day-cell {
-  padding: 0.25rem;
+  padding: 0.15rem;
   cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
-  
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
   &:hover {
-    transform: scale(1.05);
-    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    transform: scale(1.06);
+    box-shadow: 0 3px 10px rgba($brand-navy, 0.16);
     z-index: 10;
   }
-  
+
   // Selecting state (for drag selection on desktop)
   &.selecting {
     background-color: rgba($primary, 0.2) !important;
-    border: 2px solid $primary !important;
+    box-shadow: inset 0 0 0 2px $primary !important;
   }
-  
+
   .day-number {
-    font-weight: bold;
-    font-size: 1rem;
-    position: absolute;
-    top: 0.25rem;
-    right: 0.25rem;
-  }
-  
-  .day-country {
-    text-align: center;
-    font-size: 0.75rem;
     font-weight: 600;
-    margin-bottom: 0.25rem;
-    line-height: 1.2;
+    font-size: 0.82rem;
+    line-height: 1;
+    position: static;
   }
-  
-  .day-count {
-    text-align: center;
-    font-size: 0.75rem;
-    font-weight: 600;
-  }
-  
-  .day-visa-count {
-    text-align: center;
-    font-size: 0.75rem;
-    font-weight: 600;
-  }
-  
+
+  .day-country,
+  .day-count,
+  .day-visa-count,
   .day-overstay {
-    text-align: center;
-    font-size: 0.7rem;
-    margin-top: 0.125rem;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
   }
 }
 
-// Color coding
-.no-travel {
-  background-color: white;
-  color: $body-color;
+// 4-state color coding: empty (white), outside-Schengen trip (light gray), Schengen OK (green), overstay (coral-red)
+.no-travel,
+.legend-no-trip,
+.day-cell.outside-schengen:not(.has-travel) {
+  background-color: $white;
+  color: $brand-muted;
+}
+
+.legend-no-trip {
+  border: 1px solid #cbd5e1 !important;
+  color: $brand-ink !important;
 }
 
 .outside-schengen {
-  background-color: $calendar-outside;
-  color: $calendar-outside-text;
+  background-color: $white;
+  color: $brand-muted;
 }
 
-.day-cell.has-travel .day-country small {
-  display: inline-block;
-  max-width: 100%;
-  color: inherit;
-  font-weight: 700;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.outside-schengen.has-travel {
+  background-color: #e2e8f0;
+  color: #1e293b;
+  box-shadow: inset 0 0 0 1px #cbd5e1;
+
+  .day-number {
+    font-weight: 700;
+  }
 }
 
 .in-schengen-safe {
-  background-color: $calendar-safe;
-  color: $calendar-safe-text;
+  background-color: #def0d3;
+  color: #1e4d3a;
+
+  .day-number {
+    font-weight: 700;
+  }
 }
 
 .overstay {
-  background-color: $calendar-overstay;
-  color: $calendar-overstay-text;
-  border: 2px solid color.adjust($calendar-overstay, $lightness: -10%) !important;
-}
+  background-color: #fde4dc;
+  color: #8f2e25;
+  box-shadow: inset 0 0 0 2px #d9534f !important;
 
+  .day-number {
+    font-weight: 800;
+  }
+}
 
 // Current day highlight. Keep the status/travel background so today still
 // communicates whether it is in Schengen, outside Schengen, or an overstay.
 .day-cell.current-day {
-  border: 2px solid $primary !important;
-  
+  box-shadow: inset 0 0 0 2px $brand-blue !important;
+
   .day-number {
-    color: $primary;
+    color: $brand-blue;
     font-weight: 900;
   }
 }
 
-// Mobile responsive (updated for smaller cells)
+// Mobile responsive (comfortable square tap targets)
 @media (max-width: 768px) {
   .calendar-cell {
-    min-height: 50px;
+    min-height: 42px;
   }
-  
+
   .day-cell {
-    padding: 0.125rem;
-    
     .day-number {
-      font-size: 0.875rem;
-      top: 0.125rem;
-      right: 0.125rem;
-    }
-    
-    .day-country {
-      margin-top: 1.25rem;
-      font-size: 0.65rem;
-    }
-    
-    .day-count {
-      font-size: 0.65rem;
+      font-size: 0.9rem;
     }
   }
-  
-  .calendar-month {
-    margin-bottom: 2rem;
-  }
-  
+
   .calendar-year-nav {
     h3 {
       font-size: 1.25rem;
     }
-    
+
     .btn {
       font-size: 0.875rem;
       padding: 0.375rem 0.75rem;
@@ -254,9 +260,9 @@
 
 @media (max-width: 480px) {
   .calendar-cell {
-    min-height: 50px;
+    min-height: 42px;
   }
-  
+
   .day-cell {
     .day-number {
       font-size: 0.75rem;

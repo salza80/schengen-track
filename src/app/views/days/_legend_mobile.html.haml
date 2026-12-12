@@ -4,7 +4,9 @@
       %i.fa.fa-palette{"aria-hidden": "true"}
       = t('days.legend')
     .legend-pills.d-flex.flex-wrap.justify-content-center
-      %span.badge.rounded-pill.px-3.py-2.m-1{class: "outside-schengen"}
+      %span.badge.rounded-pill.px-3.py-2.m-1.legend-no-trip
+        = t('days.legend_no_trip')
+      %span.badge.rounded-pill.px-3.py-2.m-1.outside-schengen.has-travel
         = t('days.legend_outside')
       %span.badge.rounded-pill.px-3.py-2.m-1{class: "in-schengen-safe"}
         = t('days.legend_safe')

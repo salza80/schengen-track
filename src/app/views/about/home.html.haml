@@ -14,7 +14,6 @@
         %p.landing-hero-lead= t('about.home.lead')
         .landing-actions
           = link_to t('about.home.primary_cta'), calculator_visits_path(locale: I18n.locale, open: 'trip'), class: 'btn btn-primary landing-btn-primary'
-          %a.btn.landing-btn-secondary{href: '#example'}= t('about.home.secondary_cta')
         %p.landing-fine= t('about.home.fine_print')
 
       %article.landing-demo#example{aria: { labelledby: 'landing-example-title' }, data: { metric_template: t('about.home.example.metric_template'), result_template: t('about.home.example.result_template'), status_left: t('about.home.example.status_left'), status_zero: t('about.home.example.status_zero'), status_over: t('about.home.example.status_over'), days_template: t('about.home.example.days_template') }}

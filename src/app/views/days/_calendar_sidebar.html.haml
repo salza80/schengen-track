@@ -88,13 +88,16 @@
           = t('days.legend')
       .card-body.p-2
         .legend-item.d-flex.align-items-center.mb-2
-          .legend-color.outside-schengen.me-2{style: "width: 30px; height: 30px; border-radius: 4px;"}
+          .legend-color.legend-no-trip.me-2{style: "width: 24px; height: 24px; border-radius: 4px;"}
+          %small= t('days.legend_no_trip')
+        .legend-item.d-flex.align-items-center.mb-2
+          .legend-color.outside-schengen.has-travel.me-2{style: "width: 24px; height: 24px; border-radius: 4px;"}
           %small= t('days.legend_outside')
         .legend-item.d-flex.align-items-center.mb-2
-          .legend-color.in-schengen-safe.me-2{style: "width: 30px; height: 30px; border-radius: 4px;"}
+          .legend-color.in-schengen-safe.me-2{style: "width: 24px; height: 24px; border-radius: 4px;"}
           %small= t('days.legend_safe')
         .legend-item.d-flex.align-items-center.mb-2
-          .legend-color.overstay.me-2{style: "width: 30px; height: 30px; border-radius: 4px;"}
+          .legend-color.overstay.me-2{style: "width: 24px; height: 24px; border-radius: 4px;"}
           %small= t('days.legend_overstay')
   -# Next entry options
   - if @next_entry_days && @next_entry_days.any?

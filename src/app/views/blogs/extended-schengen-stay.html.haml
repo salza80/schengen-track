@@ -1,11 +1,13 @@
 - title t('blog.extendedTravel.title')
 - content_for :meta_description, t('blog.extendedTravel.introduction').truncate(160)
 
-.row
-  .col-lg-3{role: "complementary"}
-    = render 'blogs/sidebar'
+- has_multiple_posts = @blog_posts.size > 1
+.row.justify-content-center
+  - if has_multiple_posts
+    .col-lg-3{role: "complementary"}
+      = render 'blogs/sidebar'
   
-  .col-lg-9{role: "main"}
+  %div{class: (has_multiple_posts ? 'col-lg-9' : 'col-lg-10 col-xl-8'), role: "main"}
     .blog-article
       -# Breadcrumb navigation and schema (hidden but accessible)
       .visually-hidden

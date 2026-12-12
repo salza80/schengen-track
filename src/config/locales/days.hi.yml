@@ -15,6 +15,7 @@ hi:
     jump_to_today: आज पर जाएं
     learn_about_rule: 90/180 दिन नियम के बारे में जानें
     legend: संकेत
+    legend_no_trip: कोई यात्रा नहीं
     legend_outside: Schengen के बाहर
     legend_overstay: अधिक ठहराव
     legend_safe: Schengen में (सुरक्षित)

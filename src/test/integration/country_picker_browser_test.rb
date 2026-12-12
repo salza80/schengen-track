@@ -159,10 +159,16 @@ class CountryPickerBrowserTest < JavascriptIntegrationTest
     assert_selector '#visit_country_results .country-group-header', count: 2
     assert_selector '#visit_country_results .country-group-separator', text: /\A#{Regexp.escape(I18n.t('visits.country_group_other'))}\z/i
     # First option is Austria (first Schengen country alphabetically), not Afghanistan
-    first_option = first('#visit_country_results [role="option"]')
-    assert_equal 'Austria', first_option.text
-    assert_equal 'true', first_option['data-schengen']
-    assert_equal I18n.t('visits.country_badge_schengen'), first_option['data-schengen-badge']
+    assert_selector '#visit_country_results [role="option"]', text: 'Austria'
+    first_option = page.evaluate_script(<<~JS)
+      (() => {
+        const el = document.querySelector('#visit_country_results [role="option"]');
+        return el && { text: el.textContent, schengen: el.dataset.schengen, badge: el.dataset.schengenBadge };
+      })()
+    JS
+    assert_equal 'Austria', first_option['text']
+    assert_equal 'true', first_option['schengen']
+    assert_equal I18n.t('visits.country_badge_schengen'), first_option['badge']
     # ArrowDown skips group headers and highlights Austria
     find('#visit_country_search').send_keys(:arrow_down, :enter)
     assert_equal 'Austria', find('#visit_country_search').value
@@ -172,10 +178,16 @@ class CountryPickerBrowserTest < JavascriptIntegrationTest
     # while keeping Schengen / Outside indicators on each option
     fill_in 'visit_country_search', with: 'a'
     assert_no_selector '#visit_country_results .country-group-header'
-    first_match = first('#visit_country_results [role="option"]')
-    assert_equal 'Afghanistan', first_match.text
-    assert_equal 'false', first_match['data-schengen']
-    assert_equal I18n.t('visits.country_badge_outside'), first_match['data-schengen-badge']
+    assert_selector '#visit_country_results [role="option"]', text: 'Afghanistan'
+    first_match = page.evaluate_script(<<~JS)
+      (() => {
+        const el = document.querySelector('#visit_country_results [role="option"]');
+        return el && { text: el.textContent, schengen: el.dataset.schengen, badge: el.dataset.schengenBadge };
+      })()
+    JS
+    assert_equal 'Afghanistan', first_match['text']
+    assert_equal 'false', first_match['schengen']
+    assert_equal I18n.t('visits.country_badge_outside'), first_match['badge']
   end
 
   test 'country search prioritizes name prefixes and exact ISO country codes' do

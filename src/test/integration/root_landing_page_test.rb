@@ -11,8 +11,9 @@ class RootLandingPageTest < ActionDispatch::IntegrationTest
       assert_select 'a.landing-btn-primary[href=?]', "/#{locale}/visits?open=trip",
                     text: I18n.t('about.home.primary_cta', locale: locale)
       assert_select 'article#example svg.landing-globe'
-      assert_select 'select#landing-example-departure option[value="2027-04-30"][selected]'
-      assert_select 'select#landing-example-departure option[value="2027-05-01"]'
+      assert_select 'article#example button.landing-scenario-btn[data-scenario="limit"].is-active'
+      assert_select 'article#example button.landing-scenario-btn[data-scenario="rolloff"]'
+      assert_select 'article#example button.landing-scenario-btn[data-scenario="short"]'
       assert_select '#nationality #user_nationality_id'
       assert_select '#faq #faq-q3'
       assert_select 'a[href=?]', about_path(locale: locale)
@@ -51,20 +52,15 @@ class RootLandingPageBrowserTest < JavascriptIntegrationTest
     assert_no_difference(['User.count', 'Person.count', 'Visit.count']) do
       visit '/'
 
-      assert_selector '#landing-example-metric', text: '90 of 90 days'
-      assert_selector '#landing-example-result-date', text: 'Used on 30 April · No days left'
-      assert_selector '#landing-example-over', visible: :hidden
-
-      select '1 May', from: 'landing-example-departure'
       assert_selector '#landing-example-metric.is-over', text: '91 of 90 days'
-      assert_selector '#landing-example-result-date', text: 'Used on 1 May · 1 day over the limit'
-      assert_selector '#landing-example-trip-range', text: '1 Apr–1 May'
-      assert_selector '#landing-example-trip-days', text: '31 days'
       assert_selector '#landing-example-over', visible: true
 
-      select '29 April', from: 'landing-example-departure'
-      assert_selector '#landing-example-metric:not(.is-over)', text: '89 of 90 days'
-      assert_selector '#landing-example-result-date', text: 'Used on 29 April · 1 day left'
+      find('button.landing-scenario-btn[data-scenario="rolloff"]').click
+      assert_selector '#landing-example-metric:not(.is-over)', text: '90 of 90 days'
+      assert_selector '#landing-example-over', visible: :hidden
+
+      find('button.landing-scenario-btn[data-scenario="short"]').click
+      assert_selector '#landing-example-metric:not(.is-over)', text: '80 of 90 days'
       assert_selector '#landing-example-over', visible: :hidden
 
       globe = find('svg.landing-globe.animated-globe.is-interactive')
@@ -97,10 +93,10 @@ class RootLandingPageBrowserTest < JavascriptIntegrationTest
     end
   end
 
-  test 'interactive globe and readable hero pills render on guide and planner pages' do
+  test 'interactive globe and guide navigation render on guide and planner pages' do
     visit '/en/about'
     assert_selector 'header.guide-hero svg.guide-hero-globe.animated-globe.is-interactive'
-    assert_selector 'header.guide-hero .guide-topic-pills a.guide-topic-pill[href="#faq"]'
+    assert_selector '.page-sidebar a[href="#faq"]'
 
     visit '/en/visits'
     assert_selector '.calendar-sidebar-status .planner-status-head svg.status-card-globe.animated-globe.is-interactive'

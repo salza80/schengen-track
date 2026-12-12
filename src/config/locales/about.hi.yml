@@ -185,24 +185,39 @@ hi:
     home:
       example:
         days_template: "%{count} दिन"
-        departure_label: नियोजित प्रस्थान बदलें
         disclaimer: केवल उदाहरण। यह दिनों की गणना है, प्रवेश की अनुमति नहीं।
-        exit_apr_29: 29 अप्रैल
-        exit_apr_30: 30 अप्रैल
-        exit_may_1: 1 मई
-        first_stay_label: पहला प्रवास
-        first_stay_range: 1 जन–1 मार्च
         metric_template: 90 में से %{used} दिन
-        outside_label: शेंगेन से बाहर
-        outside_range: 2–31 मार्च
-        planned_label: नियोजित प्रवास
-        planned_range_apr_29: 1–29 अप्रै
-        planned_range_apr_30: 1–30 अप्रै
-        planned_range_may_1: 1 अप्रै–1 मई
-        result_template: "%{date} को उपयोग · %{status}"
-        status_left: 1 दिन शेष
-        status_over: सीमा से 1 दिन अधिक
-        status_zero: कोई दिन शेष नहीं
+        scenarios:
+          limit:
+            col1_label: पहला प्रवास
+            col1_range: 1 जन–1 मार
+            col2_label: शेंगेन से बाहर
+            col2_range: 2 मार–31 मार
+            col3_label: योजनाबद्ध वापसी
+            col3_range: 1 अप्रै–1 मई
+            result: 1 मई को · सीमा से 1 दिन अधिक
+            tab: लगातार यात्राएँ
+            takeaway: बाहर जाने से गिनती रीसेट नहीं होती — 90 दिनों के भीतर रहने के लिए 30 अप्रैल तक बाहर निकलें।
+          rolloff:
+            col1_label: जन–अप्रै प्रवास
+            col1_range: 60 + 30 दिन
+            col2_label: बाहर प्रतीक्षा
+            col2_range: 1 मई–30 जून
+            col3_label: गर्मी में वापसी
+            col3_range: 1 जुल–29 अग
+            result: 29 अग को · 60 नए दिन उपलब्ध
+            tab: जुलाई में दिन खुलते हैं
+            takeaway: 1 जुलाई से जनवरी के दिन 180-दिन की विंडो से बाहर होने लगते हैं — जिससे 60 नए दिन खुल जाते हैं।
+          short:
+            col1_label: यात्रा 1
+            col1_range: 10 जन–3 फ़र
+            col2_label: यात्रा 2
+            col2_range: 10 मार–13 अप्रै
+            col3_label: यात्रा 3
+            col3_range: 15 मई–3 जून
+            result: 3 जून को · अभी 10 दिन शेष
+            tab: कई छोटी यात्राएँ
+            takeaway: 3 यात्राओं में 80 दिन उपयोग हुए। अभी 10 दिन शेष हैं, और 9 जुलाई से 25 और दिन उपलब्ध होंगे।
         tag: इंटरैक्टिव उदाहरण · 2027
         title: दो यात्राएं, एक रोलिंग सीमा
       eyebrow: शेंगेन 90/180 प्लानर

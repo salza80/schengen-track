@@ -285,8 +285,53 @@ html[dir="rtl"] .landing-globe {
     font-weight: 700;
     letter-spacing: -0.01em;
     color: $brand-ink;
-    margin: 0;
+    margin: 0 0 12px;
   }
+}
+
+.landing-scenario-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  background: #edf5fc;
+  padding: 0.25rem;
+  border-radius: 0.65rem;
+  border: 1px solid $brand-line;
+  margin-bottom: 14px;
+}
+
+.landing-scenario-btn {
+  flex: 1 1 auto;
+  border: 0;
+  background: transparent;
+  color: $brand-muted;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.42rem 0.6rem;
+  border-radius: 0.48rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    color: $brand-blue;
+  }
+
+  &.is-active {
+    background: $white;
+    color: $brand-blue;
+    box-shadow: 0 1px 3px rgba($brand-navy, 0.12);
+  }
+}
+
+.landing-scenario-takeaway {
+  margin: 12px 0 8px;
+  padding: 0.65rem 0.85rem;
+  background: #edf6fd;
+  border-inline-start: 3px solid $brand-blue;
+  border-radius: 0.45rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: $brand-ink;
 }
 
 .landing-rail {

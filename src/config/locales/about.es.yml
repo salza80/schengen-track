@@ -185,24 +185,39 @@ es:
     home:
       example:
         days_template: "%{count} días"
-        departure_label: Cambiar la salida prevista
         disclaimer: Solo un ejemplo. Estimación de días, no autorización de entrada.
-        exit_apr_29: 29 de abril
-        exit_apr_30: 30 de abril
-        exit_may_1: 1 de mayo
-        first_stay_label: Primera estancia
-        first_stay_range: 1 ene–1 mar
         metric_template: "%{used} de 90 días"
-        outside_label: Fuera de Schengen
-        outside_range: 2–31 mar
-        planned_label: Estancia prevista
-        planned_range_apr_29: 1–29 abr
-        planned_range_apr_30: 1–30 abr
-        planned_range_may_1: 1 abr–1 may
-        result_template: Usados el %{date} · %{status}
-        status_left: Queda 1 día
-        status_over: 1 día sobre el límite
-        status_zero: No quedan días
+        scenarios:
+          limit:
+            col1_label: Primera estancia
+            col1_range: 1 ene–1 mar
+            col2_label: Fuera de Schengen
+            col2_range: 2 mar–31 mar
+            col3_label: Regreso previsto
+            col3_range: 1 abr–1 may
+            result: El 1 mayo · 1 día por encima
+            tab: Viajes seguidos
+            takeaway: 'Salir no reinicia el contador: sal antes del 30 de abril para mantenerte en 90 días.'
+          rolloff:
+            col1_label: Estancias ene–abr
+            col1_range: 60 + 30 días
+            col2_label: Espera fuera
+            col2_range: 1 may–30 jun
+            col3_label: Regreso de verano
+            col3_range: 1 jul–29 ago
+            result: El 29 ago · 60 días nuevos
+            tab: Días libres en julio
+            takeaway: Desde el 1 de julio, los días de enero salen de la ventana de 180 días y liberan 60 días nuevos.
+          short:
+            col1_label: Viaje 1
+            col1_range: 10 ene–3 feb
+            col2_label: Viaje 2
+            col2_range: 10 mar–13 abr
+            col3_label: Viaje 3
+            col3_range: 15 may–3 jun
+            result: El 3 jun · 10 días restantes
+            tab: Varios viajes cortos
+            takeaway: 80 días usados en 3 viajes. Te quedan 10 días ahora y 25 más se liberan desde el 9 de julio.
         tag: Ejemplo interactivo · 2027
         title: Dos viajes, un límite móvil
       eyebrow: Planificador Schengen 90/180

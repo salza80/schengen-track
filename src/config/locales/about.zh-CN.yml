@@ -185,24 +185,39 @@ zh-CN:
     home:
       example:
         days_template: "%{count} 天"
-        departure_label: 调整计划离境日期
         disclaimer: 仅为示例。此为天数估算，不构成入境许可。
-        exit_apr_29: 4月29日
-        exit_apr_30: 4月30日
-        exit_may_1: 5月1日
-        first_stay_label: 首次停留
-        first_stay_range: 1月1日–3月1日
         metric_template: 已用 %{used} / 90 天
-        outside_label: 申根区外
-        outside_range: 3月2日–31日
-        planned_label: 计划停留
-        planned_range_apr_29: 4月1日–29日
-        planned_range_apr_30: 4月1日–30日
-        planned_range_may_1: 4月1日–5月1日
-        result_template: "%{date} 统计 · %{status}"
-        status_left: 剩余 1 天
-        status_over: 超出上限 1 天
-        status_zero: 无剩余天数
+        scenarios:
+          limit:
+            col1_label: 首次停留
+            col1_range: 1月1日–3月1日
+            col2_label: 申根区外
+            col2_range: 3月2日–3月31日
+            col3_label: 计划返回
+            col3_range: 4月1日–5月1日
+            result: 5月1日 · 超出上限 1 天
+            tab: 连续行程
+            takeaway: 离境不会重置计时——需在 4 月 30 日前离境才能保持在 90 天内。
+          rolloff:
+            col1_label: 1–4月已停留
+            col1_range: 已用 60+30 天
+            col2_label: 区外等待
+            col2_range: 5月1日–6月30日
+            col3_label: 夏季返回
+            col3_range: 7月1日–8月29日
+            result: 8月29日 · 释放 60 天新额度
+            tab: 7月释放天数
+            takeaway: 从 7 月 1 日起，1 月的停留天数逐步滚出 180 天窗口，重新释放 60 天可用额度。
+          short:
+            col1_label: 行程 1
+            col1_range: 1月10日–2月3日
+            col2_label: 行程 2
+            col2_range: 3月10日–4月13日
+            col3_label: 行程 3
+            col3_range: 5月15日–6月3日
+            result: 6月3日 · 当前剩余 10 天
+            tab: 多次短途旅行
+            takeaway: 3 次行程共用 80 天。当前还剩 10 天，7 月 9 日起将再释放 25 天。
         tag: 交互示例 · 2027
         title: 两段行程，同一滚动上限
       eyebrow: 申根 90/180 规划工具

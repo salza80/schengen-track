@@ -1,79 +1,66 @@
-// Interactive 2027 60+30 rolling-window example on the root landing page.
+// Interactive rolling-window scenario switcher on the root landing page.
 // Purely client-side demo isolated from visitor trips; zero inline handlers (CSP-safe).
 (function(document) {
   'use strict';
 
-  var DAY_MS = 864e5;
-
-  function toUtcMs(isoDate) {
-    return Date.parse(isoDate + 'T00:00:00Z');
-  }
-
-  function countInWindow(windowEnd, rangeStart, rangeEnd) {
-    var overlapStart = Math.max(windowEnd - 179 * DAY_MS, rangeStart);
-    var overlapEnd = Math.min(windowEnd, rangeEnd);
-    return Math.max(0, Math.round((overlapEnd - overlapStart) / DAY_MS) + 1);
-  }
-
   function initLandingExample() {
     var container = document.getElementById('example');
-    var select = document.getElementById('landing-example-departure');
-    if (!container || !select || container.dataset.exampleBound === 'true') return;
+    if (!container || container.dataset.exampleBound === 'true') return;
+    var buttons = Array.from(container.querySelectorAll('.landing-scenario-btn'));
+    if (!buttons.length) return;
     container.dataset.exampleBound = 'true';
 
-    var firstStart = toUtcMs('2027-01-01');
-    var firstEnd = toUtcMs('2027-03-01');
-    var returnStart = toUtcMs('2027-04-01');
-
     var metricEl = document.getElementById('landing-example-metric');
-    var resultDateEl = document.getElementById('landing-example-result-date');
-    var tripRangeEl = document.getElementById('landing-example-trip-range');
-    var tripDaysEl = document.getElementById('landing-example-trip-days');
+    var resultEl = document.getElementById('landing-example-result-date');
+    var takeawayEl = document.getElementById('landing-example-takeaway');
     var overSegmentEl = document.getElementById('landing-example-over');
+    var railPastEl = document.getElementById('landing-rail-past');
+    var railAwayEl = document.getElementById('landing-rail-away');
+    var railPlannedEl = document.getElementById('landing-rail-planned');
 
-    function render() {
-      var exitIso = select.value;
-      var exitMs = toUtcMs(exitIso);
-      var used = countInWindow(exitMs, firstStart, firstEnd) + countInWindow(exitMs, returnStart, exitMs);
-      var length = Math.round((exitMs - returnStart) / DAY_MS) + 1;
-      var remaining = 90 - used;
-      var selectedOption = select.options[select.selectedIndex];
-      var exitLabel = selectedOption ? selectedOption.textContent : exitIso;
-
-      var metricTemplate = container.dataset.metricTemplate || '%{used} of 90 days';
-      metricEl.textContent = metricTemplate.replace('%{used}', String(used));
-      metricEl.classList.toggle('is-over', remaining < 0);
-
-      var statusText;
-      if (remaining < 0) {
-        statusText = container.dataset.statusOver || '1 day over the limit';
-      } else if (remaining === 0) {
-        statusText = container.dataset.statusZero || 'No days left';
-      } else {
-        statusText = container.dataset.statusLeft || '1 day left';
-      }
-
-      var resultTemplate = container.dataset.resultTemplate || 'Used on %{date} · %{status}';
-      resultDateEl.textContent = resultTemplate
-        .replace('%{date}', exitLabel)
-        .replace('%{status}', statusText);
-
-      if (tripRangeEl && selectedOption && selectedOption.dataset.range) {
-        tripRangeEl.textContent = selectedOption.dataset.range;
-      }
-
-      if (tripDaysEl) {
-        var daysTemplate = container.dataset.daysTemplate || '%{count} days';
-        tripDaysEl.textContent = daysTemplate.replace('%{count}', String(length));
-      }
-
-      if (overSegmentEl) {
-        overSegmentEl.hidden = remaining >= 0;
-      }
+    function setText(id, value) {
+      var el = document.getElementById(id);
+      if (el && value !== undefined) el.textContent = value;
     }
 
-    select.addEventListener('change', render);
-    render();
+    function selectScenario(button) {
+      var d = button.dataset;
+      var isOver = d.over === 'true';
+
+      buttons.forEach(function(btn) {
+        var active = btn === button;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      if (metricEl) {
+        metricEl.textContent = d.metric;
+        metricEl.classList.toggle('is-over', isOver);
+      }
+      if (resultEl) resultEl.textContent = d.result;
+      if (takeawayEl) takeawayEl.textContent = d.takeaway;
+      if (overSegmentEl) overSegmentEl.hidden = !isOver;
+      if (railPastEl && d.railPast) railPastEl.style.flex = d.railPast;
+      if (railAwayEl && d.railAway) railAwayEl.style.flex = d.railAway;
+      if (railPlannedEl && d.railPlanned) railPlannedEl.style.flex = d.railPlanned;
+
+      setText('landing-col1-label', d.col1Label);
+      setText('landing-col1-range', d.col1Range);
+      setText('landing-col1-days', d.col1Days);
+      setText('landing-col2-label', d.col2Label);
+      setText('landing-col2-range', d.col2Range);
+      setText('landing-col2-days', d.col2Days);
+      setText('landing-col3-label', d.col3Label);
+      setText('landing-col3-range', d.col3Range);
+      setText('landing-col3-days', d.col3Days);
+    }
+
+    buttons.forEach(function(button) {
+      button.addEventListener('click', function() { selectScenario(button); });
+    });
+
+    var initial = buttons.find(function(btn) { return btn.classList.contains('is-active'); }) || buttons[0];
+    selectScenario(initial);
   }
 
   if (document.readyState === 'loading') {

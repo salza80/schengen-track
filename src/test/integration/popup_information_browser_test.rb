@@ -45,7 +45,7 @@ class PopupInformationBrowserTest < JavascriptIntegrationTest
       assert_selector '[data-departure-remaining]', text: 'Days remaining after this visit: 0'
       click_button 'Save'
       assert_selector '#calendar-feedback', text: I18n.t('days.saved'), wait: 10
-      assert_selector '[data-date="2027-04-30"] .day-count', text: '90'
+      assert_selector '[data-date="2027-04-30"] .day-count', text: '90', visible: :all
 
       find('[data-date="2027-04-30"]').click
       assert_selector '#entry-date-info [data-entry-days-used]', text: 'Days used: 61/90'

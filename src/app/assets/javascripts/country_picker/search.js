@@ -45,6 +45,11 @@
 
     this.matches = function(value) {
       var query = normalize(value);
+      if (!query) {
+        return entries.filter(function(entry) { return entry.country.schengen; })
+          .concat(entries.filter(function(entry) { return !entry.country.schengen; }))
+          .map(function(entry) { return entry.country; });
+      }
       var code = value.trim().toUpperCase();
       return entries.map(function(entry) {
         var rank = -1;

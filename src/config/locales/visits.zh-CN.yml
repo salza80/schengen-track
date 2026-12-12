@@ -7,7 +7,11 @@ zh-CN:
     add_travel: 添加旅行
     add_visa: 添加签证
     change_settings: 更改设置
+    country_badge_outside: 非申根
+    country_badge_schengen: 申根
     country_clear: 清除国家
+    country_group_other: 其他国家/地区
+    country_group_schengen: 申根区
     country_no_matches: 没有匹配的国家。
     country_results: 匹配的国家：%{matches}
     country_search_placeholder: 搜索国家

@@ -7,7 +7,11 @@ ar:
     add_travel: إضافة رحلة
     add_visa: إضافة تأشيرة
     change_settings: تغيير الإعدادات
+    country_badge_outside: خارج شنغن
+    country_badge_schengen: شنغن
     country_clear: مسح الدولة
+    country_group_other: دول أخرى
+    country_group_schengen: منطقة شنغن
     country_no_matches: لا توجد دول مطابقة.
     country_results: 'الدول المطابقة: %{matches}'
     country_search_placeholder: البحث عن دولة

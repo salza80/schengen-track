@@ -7,7 +7,11 @@ fr:
     add_travel: Ajouter un voyage
     add_visa: Ajouter un visa
     change_settings: Modifier les paramètres
+    country_badge_outside: Hors Schengen
+    country_badge_schengen: Schengen
     country_clear: Effacer le pays
+    country_group_other: Autres pays
+    country_group_schengen: Espace Schengen
     country_no_matches: Aucun pays correspondant.
     country_results: 'Pays correspondants : %{matches}'
     country_search_placeholder: Rechercher un pays

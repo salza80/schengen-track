@@ -149,6 +149,35 @@ class CountryPickerBrowserTest < JavascriptIntegrationTest
     assert_equal 'DE', find('#visit_country_code', visible: :all).value
   end
 
+  test 'country picker lists Schengen countries first with a separator until a search is typed' do
+    user_login
+    visit '/en/my/days?year=2027&month=4&day=12'
+    find('[data-date="2027-04-12"]').click
+    assert_selector '#visitModal.show form[data-visit-form-initialized="true"]'
+    find('#visit_country_search').click
+
+    assert_selector '#visit_country_results .country-group-header', count: 2
+    assert_selector '#visit_country_results .country-group-separator', text: /\A#{Regexp.escape(I18n.t('visits.country_group_other'))}\z/i
+    # First option is Austria (first Schengen country alphabetically), not Afghanistan
+    first_option = first('#visit_country_results [role="option"]')
+    assert_equal 'Austria', first_option.text
+    assert_equal 'true', first_option['data-schengen']
+    assert_equal I18n.t('visits.country_badge_schengen'), first_option['data-schengen-badge']
+    # ArrowDown skips group headers and highlights Austria
+    find('#visit_country_search').send_keys(:arrow_down, :enter)
+    assert_equal 'Austria', find('#visit_country_search').value
+    assert_equal 'AT', find('#visit_country_code', visible: :all).value
+
+    # Typing 1+ characters switches to flat best-match ordering without group headers,
+    # while keeping Schengen / Outside indicators on each option
+    fill_in 'visit_country_search', with: 'a'
+    assert_no_selector '#visit_country_results .country-group-header'
+    first_match = first('#visit_country_results [role="option"]')
+    assert_equal 'Afghanistan', first_match.text
+    assert_equal 'false', first_match['data-schengen']
+    assert_equal I18n.t('visits.country_badge_outside'), first_match['data-schengen-badge']
+  end
+
   test 'country search prioritizes name prefixes and exact ISO country codes' do
     user_login
     visit '/en/my/days?year=2027&month=4&day=12'

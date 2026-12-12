@@ -47,11 +47,12 @@
 
     function highlight(index) {
       active = Math.max(0, Math.min(matches.length - 1, index));
-      Array.from(list.children).forEach(function(option, position) {
+      var options = Array.from(list.querySelectorAll('[role="option"]'));
+      options.forEach(function(option, position) {
         option.classList.toggle('active', position === active);
         option.setAttribute('aria-selected', position === active ? 'true' : 'false');
       });
-      var option = list.children[active];
+      var option = options[active];
       if (!option) return;
       input.setAttribute('aria-activedescendant', option.id);
       if (option.offsetTop < list.scrollTop) list.scrollTop = option.offsetTop;
@@ -60,16 +61,44 @@
       }
     }
 
+    function appendGroupHeader(nodes, text, isSeparator) {
+      if (!text) return;
+      var header = document.createElement('div');
+      header.className = isSeparator ? 'country-group-header country-group-separator' : 'country-group-header';
+      header.setAttribute('role', 'presentation');
+      header.textContent = text;
+      nodes.appendChild(header);
+    }
+
     function search() {
       dismissed = false;
+      var hasQuery = input.value.trim().length > 0;
       matches = countrySearch.matches(input.value);
       var nodes = document.createDocumentFragment();
+      var showGroups = !hasQuery &&
+        matches.some(function(country) { return country.schengen; }) &&
+        matches.some(function(country) { return !country.schengen; });
+      var addedOtherHeader = false;
+      if (showGroups) {
+        appendGroupHeader(nodes, root.dataset.schengenGroupLabel, false);
+      }
       matches.forEach(function(country) {
+        if (showGroups && !country.schengen && !addedOtherHeader) {
+          appendGroupHeader(nodes, root.dataset.otherGroupLabel, true);
+          addedOtherHeader = true;
+        }
         var option = document.createElement('div');
+        var badge = country.schengen ? root.dataset.schengenBadge : root.dataset.outsideBadge;
         option.id = list.id + '-option-' + country.country_code;
-        option.className = 'list-group-item list-group-item-action';
+        option.className = 'list-group-item list-group-item-action country-option ' +
+          (country.schengen ? 'is-schengen' : 'is-non-schengen');
         option.setAttribute('role', 'option');
         option.setAttribute('aria-selected', 'false');
+        option.dataset.schengen = country.schengen ? 'true' : 'false';
+        if (badge) {
+          option.dataset.schengenBadge = badge;
+          option.setAttribute('aria-label', country.name + ' (' + badge + ')');
+        }
         option.textContent = country.name;
         // Keep focus on the combobox through touch, pen and mouse selection.
         option.addEventListener('pointerdown', function(event) { event.preventDefault(); });

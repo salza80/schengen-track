@@ -143,6 +143,7 @@
   }
 
   function notifySettled() {
+    if (window.PublicPageHydration) window.PublicPageHydration.headerSettled = true;
     if (typeof document.dispatchEvent === 'function' && typeof window.CustomEvent === 'function') {
       document.dispatchEvent(new window.CustomEvent('public-header:settled'));
     }

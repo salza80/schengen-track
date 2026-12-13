@@ -370,6 +370,7 @@ class CalendarUxBrowserTest < JavascriptIntegrationTest
 
     assert_selector '.calendar-touch-popover .calendar-touch-popover-details', text: 'Germany'
     assert_selector '.calendar-touch-popover .calendar-touch-edit-btn', text: I18n.t('common.edit')
+    assert_no_selector '.calendar-touch-popover .popover-header'
     assert_equal 'rgba(255, 255, 255, 1)', find('.calendar-touch-popover').style('background-color')['background-color']
     assert_no_selector '#visitModal.show'
 

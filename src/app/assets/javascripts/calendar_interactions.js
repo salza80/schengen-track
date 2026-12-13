@@ -219,6 +219,7 @@
       wrapper.appendChild(actions);
 
       var popover = new bootstrap.Popover(cell, {
+        title: '',
         html: true,
         sanitize: false,
         trigger: 'manual',

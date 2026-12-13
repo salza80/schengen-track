@@ -373,6 +373,10 @@
   text-align: left;
   word-wrap: break-word;
 
+  .popover-header {
+    display: none;
+  }
+
   .popover-body {
     padding: 0.8rem 0.9rem;
     color: $brand-ink;

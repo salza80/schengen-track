@@ -243,7 +243,8 @@ en:
       guide_bar_text: Need the complete reference, visa-exempt countries, or ETIAS updates?
       headline_accent: do you have left?
       headline_prefix: How many Schengen days
-      lead: Add past stays and future trips. See how many days you’ll have left and when a plan would put you over the rolling limit.
+      lead: Enter past and planned trips to see how many Schengen days you have left.
+      nationality_heading: Do I need a Schengen visa?
       open_calendar: Open the Calendar
       primary_cta: Add your first trip
       read_full_guide: Read the full 90/180 guide

@@ -241,7 +241,8 @@ es:
       guide_bar_text: "¿Necesitas la guía completa, países exentos de visado o novedades de ETIAS?"
       headline_accent: te quedan?
       headline_prefix: "¿Cuántos días Schengen"
-      lead: Añade estancias pasadas y viajes futuros. Comprueba cuántos días te quedan y cuándo un plan superaría el límite móvil.
+      lead: Introduce tus viajes pasados y previstos para ver cuántos días Schengen te quedan.
+      nationality_heading: "¿Necesito un visado Schengen?"
       open_calendar: Abrir el calendario
       primary_cta: Añadir tu primer viaje
       read_full_guide: Leer la guía completa 90/180

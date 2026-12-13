@@ -31,6 +31,11 @@
             %button.landing-scenario-btn.is-active{type: 'button', role: 'tab', 'aria-selected': 'true', tabindex: '0', data: { scenario: 'limit', metric: t('about.home.example.metric_template', used: 90), result: t('about.home.example.scenarios.limit.result_ok'), over: 'false', rail_past: '60', rail_away: '15', rail_planned: '25', col1_label: t('about.home.example.scenarios.limit.col1_label'), col1_range: t('about.home.example.scenarios.limit.col1_range'), col1_days: t('about.home.example.days_template', count: 60), col2_label: t('about.home.example.scenarios.limit.col2_label'), col2_range: t('about.home.example.scenarios.limit.col2_range'), col2_days: t('about.home.example.days_template', count: 30), col3_label: t('about.home.example.scenarios.limit.col3_label'), col3_range: t('about.home.example.scenarios.limit.col3_range_ok'), col3_days: t('about.home.example.days_template', count: 30), takeaway: t('about.home.example.scenarios.limit.takeaway') }}= t('about.home.example.scenarios.limit.tab')
             %button.landing-scenario-btn{type: 'button', role: 'tab', 'aria-selected': 'false', tabindex: '-1', data: { scenario: 'rolloff', metric: t('about.home.example.metric_template', used: 90), result: t('about.home.example.scenarios.rolloff.result'), over: 'false', rail_past: '30', rail_away: '30', rail_planned: '40', col1_label: t('about.home.example.scenarios.rolloff.col1_label'), col1_range: t('about.home.example.scenarios.rolloff.col1_range'), col1_days: t('about.home.example.days_template', count: 90), col2_label: t('about.home.example.scenarios.rolloff.col2_label'), col2_range: t('about.home.example.scenarios.rolloff.col2_range'), col2_days: t('about.home.example.days_template', count: 61), col3_label: t('about.home.example.scenarios.rolloff.col3_label'), col3_range: t('about.home.example.scenarios.rolloff.col3_range'), col3_days: t('about.home.example.days_template', count: 60), takeaway: t('about.home.example.scenarios.rolloff.takeaway') }}= t('about.home.example.scenarios.rolloff.tab')
             %button.landing-scenario-btn{type: 'button', role: 'tab', 'aria-selected': 'false', tabindex: '-1', data: { scenario: 'short', metric: t('about.home.example.metric_template', used: 80), result: t('about.home.example.scenarios.short.result'), over: 'false', rail_past: '25', rail_away: '20', rail_planned: '45', col1_label: t('about.home.example.scenarios.short.col1_label'), col1_range: t('about.home.example.scenarios.short.col1_range'), col1_days: t('about.home.example.days_template', count: 25), col2_label: t('about.home.example.scenarios.short.col2_label'), col2_range: t('about.home.example.scenarios.short.col2_range'), col2_days: t('about.home.example.days_template', count: 35), col3_label: t('about.home.example.scenarios.short.col3_label'), col3_range: t('about.home.example.scenarios.short.col3_range'), col3_days: t('about.home.example.days_template', count: 20), takeaway: t('about.home.example.scenarios.short.takeaway') }}= t('about.home.example.scenarios.short.tab')
+          .landing-exit-toggle#landing-exit-toggle
+            %span.landing-exit-label= t('about.home.example.scenarios.limit.toggle_label')
+            .landing-exit-pills
+              %button.landing-exit-btn.is-active{type: 'button', 'aria-pressed': 'true', data: { exit_variant: 'ok', metric: t('about.home.example.metric_template', used: 90), result: t('about.home.example.scenarios.limit.result_ok'), over: 'false', rail_past: '60', rail_away: '15', rail_planned: '25', col3_range: t('about.home.example.scenarios.limit.col3_range_ok'), col3_days: t('about.home.example.days_template', count: 30) }}= t('about.home.example.scenarios.limit.exit_ok')
+              %button.landing-exit-btn{type: 'button', 'aria-pressed': 'false', data: { exit_variant: 'over', metric: t('about.home.example.metric_template', used: 91), result: t('about.home.example.scenarios.limit.result'), over: 'true', rail_past: '58', rail_away: '15', rail_planned: '21', col3_range: t('about.home.example.scenarios.limit.col3_range'), col3_days: t('about.home.example.days_template', count: 31) }}= t('about.home.example.scenarios.limit.exit_over')
           .landing-rail{'aria-hidden': 'true'}
             %span.rail-past#landing-rail-past
             %span.rail-away#landing-rail-away
@@ -52,11 +57,6 @@
               %span#landing-col3-range= t('about.home.example.scenarios.limit.col3_range_ok')
               %br
               %span#landing-col3-days= t('about.home.example.days_template', count: 30)
-          .landing-exit-toggle#landing-exit-toggle
-            %span.landing-exit-label= t('about.home.example.scenarios.limit.toggle_label')
-            .landing-exit-pills
-              %button.landing-exit-btn.is-active{type: 'button', 'aria-pressed': 'true', data: { exit_variant: 'ok', metric: t('about.home.example.metric_template', used: 90), result: t('about.home.example.scenarios.limit.result_ok'), over: 'false', rail_past: '60', rail_away: '15', rail_planned: '25', col3_range: t('about.home.example.scenarios.limit.col3_range_ok'), col3_days: t('about.home.example.days_template', count: 30) }}= t('about.home.example.scenarios.limit.exit_ok')
-              %button.landing-exit-btn{type: 'button', 'aria-pressed': 'false', data: { exit_variant: 'over', metric: t('about.home.example.metric_template', used: 91), result: t('about.home.example.scenarios.limit.result'), over: 'true', rail_past: '58', rail_away: '15', rail_planned: '21', col3_range: t('about.home.example.scenarios.limit.col3_range'), col3_days: t('about.home.example.days_template', count: 31) }}= t('about.home.example.scenarios.limit.exit_over')
           %p.landing-scenario-takeaway#landing-example-takeaway= t('about.home.example.scenarios.limit.takeaway')
           %p.landing-demo-note= t('about.home.example.disclaimer')
 
@@ -88,8 +88,7 @@
 %section.landing-section#nationality
   .landing-wrap
     .landing-nationality-card
-      %h2.landing-section-heading.h4.mb-2= t('about.about.nationality_section.heading')
-      %p.text-muted.mb-3= t('about.about.nationality_dependent_visa_requirement')
+      %h2.landing-section-heading.h4.mb-3= t('about.home.nationality_heading')
       .nationality-selector
         = label_tag :user_nationality_id, t('about.about.nationality_section.select_prompt'), class: 'form-label d-block'
         = collection_select(:user, :nationality_id, CountryCatalog.outside_schengen, :nationality_english, :name, { include_blank: t('about.about.nationality_section.select_prompt') }, { class: 'form-select', data: { about_nationality: true }, 'aria-label' => t('about.about.nationality_section.select_prompt') })

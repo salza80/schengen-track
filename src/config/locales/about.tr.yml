@@ -241,7 +241,8 @@ tr:
       guide_bar_text: Tam rehbere, vizesiz ülkelere veya ETIAS güncellemelerine mi ihtiyacınız var?
       headline_accent: kaldı?
       headline_prefix: Kaç Schengen gününüz
-      lead: Geçmiş konaklamalarınızı ve gelecek seyahatlerinizi ekleyin. Kaç gününüz kaldığını ve planınızın sınırı ne zaman aşacağını görün.
+      lead: Kaç Schengen gününüz kaldığını görmek için geçmiş ve planlanan seyahatlerinizi girin.
+      nationality_heading: Schengen vizesine ihtiyacım var mı?
       open_calendar: Takvimi aç
       primary_cta: İlk seyahatinizi ekleyin
       read_full_guide: Tam 90/180 rehberini okuyun

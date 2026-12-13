@@ -14,6 +14,19 @@
     radial-gradient(ellipse at 86% 15%, #d1ebfd 0%, transparent 58%),
     linear-gradient(180deg, #f7fbff 0%, #eff8ff 100%);
   border-bottom: 1px solid $brand-line;
+
+  @media (max-width: 575px) {
+    padding-block: 18px 24px;
+
+    .landing-eyebrow {
+      display: none;
+    }
+
+    .landing-hero-title {
+      margin-top: 0;
+      margin-bottom: 12px;
+    }
+  }
 }
 
 .landing-hero-grid {
@@ -340,7 +353,7 @@ html[dir="rtl"] .landing-globe {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem 0.75rem;
-  margin-top: 12px;
+  margin: 0 0 12px;
   padding: 0.5rem 0.75rem;
   background: #f5f9fd;
   border: 1px solid $brand-line;

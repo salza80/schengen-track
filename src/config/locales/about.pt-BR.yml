@@ -243,7 +243,8 @@ pt-BR:
       guide_bar_text: Precisa do guia completo, países isentos de visto ou novidades do ETIAS?
       headline_accent: ainda lhe restam?
       headline_prefix: Quantos dias Schengen
-      lead: Adicione estadias passadas e viagens futuras. Veja quantos dias restam e quando um plano ultrapassaria o limite móvel.
+      lead: Informe viagens passadas e planejadas para ver quantos dias Schengen você ainda tem.
+      nationality_heading: Preciso de visto Schengen?
       open_calendar: Abrir o calendário
       primary_cta: Adicionar sua primeira viagem
       read_full_guide: Ler o guia completo 90/180

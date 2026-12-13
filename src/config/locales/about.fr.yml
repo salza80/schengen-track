@@ -241,7 +241,8 @@ fr:
       guide_bar_text: Besoin du guide complet, des pays exemptés de visa ou des infos ETIAS ?
       headline_accent: vous reste-t-il ?
       headline_prefix: Combien de jours Schengen
-      lead: Ajoutez vos séjours passés et futurs. Voyez combien de jours il vous reste et quand un projet dépasserait la limite glissante.
+      lead: Saisissez vos voyages passés et prévus pour voir combien de jours Schengen il vous reste.
+      nationality_heading: Ai-je besoin d’un visa Schengen ?
       open_calendar: Ouvrir le calendrier
       primary_cta: Ajouter votre premier voyage
       read_full_guide: Lire le guide complet 90/180

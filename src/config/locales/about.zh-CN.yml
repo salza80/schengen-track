@@ -241,7 +241,8 @@ zh-CN:
       guide_bar_text: 需要完整规则指南、免签国家列表或 ETIAS 最新说明？
       headline_accent: 申根停留天数？
       headline_prefix: 您还剩多少
-      lead: 添加过往停留与未来行程，即时查看剩余天数以及计划何时超出滚动上限。
+      lead: 输入过往和计划行程，即可查看您还剩多少申根停留天数。
+      nationality_heading: 我需要申根签证吗？
       open_calendar: 打开日历
       primary_cta: 添加首段行程
       read_full_guide: 阅读完整 90/180 指南

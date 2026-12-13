@@ -134,8 +134,8 @@ en:
     meta_description: Visual Schengen calendar for tracking the 90/180-day rule. Add past and future trips, calculate days used, and plan when to enter again.
     page_description: Use this interactive Schengen 90/180 day calendar to record trips, calculate your rolling allowance, and plan future travel.
     page_title: Schengen Calendar
-  default_description: Calculate your Schengen visa-free days with our free 90/180 day tracker. Track the rolling 180-day rule for 29 European countries. Start planning your Europe trip today!
-  default_title: Schengen Calculator | Track 90/180 Day Rule | Free Visa Calculator
+  default_description: Calculate your Schengen visa-free days with our free 90/180 day tracker. Plan trips under the rolling 180-day rule across 29 European countries.
+  default_title: Schengen Calculator | Free 90/180 Day Rule Tracker
   errors:
     prohibited_saving_visa: "%{count} error prohibited this visa from being saved:"
   helpers:

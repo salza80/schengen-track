@@ -134,8 +134,8 @@ pt-BR:
     meta_description: Calendário Schengen visual para calcular a regra dos 90/180 dias. Adicione viagens, consulte os dias utilizados e planeje sua próxima entrada.
     page_description: Use este calendário Schengen interativo para registrar viagens, calcular seu limite móvel de 90/180 dias e planejar viagens futuras.
     page_title: Calendário Schengen
-  default_description: Calcule seus dias de isenção de visto Schengen com nossa ferramenta gratuita de rastreamento 90/180 dias. Rastreie a regra contínua de 180 dias para 29 países europeus. Comece a planejar sua viagem pela Europa hoje!
-  default_title: Calculadora Schengen | Rastreie a Regra 90/180 Dias | Calculadora de Visto Gratuita
+  default_description: Calcule seus dias sem visto Schengen com nosso rastreador gratuito 90/180 dias. Planeje viagens na regra móvel de 180 dias em 29 países europeus.
+  default_title: Calculadora Schengen | Regra 90/180 Dias | Grátis
   errors:
     prohibited_saving_visa: "%{count} erro impediu que este visto fosse salvo:"
   helpers:

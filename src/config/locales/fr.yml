@@ -131,7 +131,7 @@ fr:
       entries_unit: entrées
       overstay: "+%{count} %{unit}"
       per_limit: "/%{limit} %{unit}"
-  default_description: Calculez vos jours sans visa Schengen avec notre traqueur gratuit 90/180 jours. Suivez la règle mobile des 180 jours pour 29 pays européens. Commencez à planifier votre voyage en Europe aujourd'hui !
+  default_description: Calculez vos jours sans visa Schengen avec notre outil gratuit 90/180 jours. Planifiez vos séjours selon la règle des 180 jours dans 29 pays.
   default_title: Calculateur Schengen | Règle 90/180 jours | Gratuit
   errors:
     prohibited_saving_visa: "%{count} erreur a empêché l'enregistrement de ce visa :"

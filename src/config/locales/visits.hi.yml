@@ -48,7 +48,9 @@ hi:
     schengen_visa_list: वीज़ा
     shared_entry_note: इस तारीख को अगली यात्रा का शेंगेन प्रवेश इसमें शामिल नहीं है।
     status: स्थिति
-    status_days_over: "%{count} दिन अधिक"
+    status_days_over:
+      one: "%{date} को %{count} दिन अधिक"
+      other: "%{date} को %{count} दिन अधिक"
     status_outside_schengen: शेंगेन के बाहर
     status_within_limit: सीमा के भीतर
     stay_duration: आगमन और प्रस्थान सहित %{days} %{unit}।

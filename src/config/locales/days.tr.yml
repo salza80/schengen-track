@@ -5,7 +5,7 @@ tr:
       country_change: 'Giriş: %{entered_country} · Çıkış: %{exited_country}'
       same_day_trip: 'Giriş ve çıkış: %{country}'
     current_status: Mevcut Durum
-    days_remaining: Kalan Günler
+    days_remaining: Bugün kalan gün
     days_used: Kullanılan Günler
     entry_limit_exceeded: Giriş Limiti Aşıldı
     form_error: Bilgiler yüklenemedi. Tekrar deneyin.

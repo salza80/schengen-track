@@ -55,10 +55,16 @@ class RootLandingPageBrowserTest < JavascriptIntegrationTest
     assert_no_difference(['User.count', 'Person.count', 'Visit.count']) do
       visit '/'
 
+      assert_selector '#landing-example-metric:not(.is-over)', text: '90 of 90 days'
+      assert_selector '#landing-example-over', visible: :hidden
+
+      find('button.landing-exit-btn[data-exit-variant="over"]').click
       assert_selector '#landing-example-metric.is-over', text: '91 of 90 days'
       assert_selector '#landing-example-over', visible: true
 
-      find('button.landing-scenario-btn[data-scenario="rolloff"]').click
+      # Right Arrow moves focus and selects the next scenario tab
+      find('button.landing-scenario-btn[data-scenario="limit"]').send_keys(:arrow_right)
+      assert_selector 'button.landing-scenario-btn[data-scenario="rolloff"].is-active:focus'
       assert_selector '#landing-example-metric:not(.is-over)', text: '90 of 90 days'
       assert_selector '#landing-example-over', visible: :hidden
 

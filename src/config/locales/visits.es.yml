@@ -48,7 +48,9 @@ es:
     schengen_visa_list: Visas
     shared_entry_note: No incluye la entrada en Schengen del siguiente viaje en esta fecha.
     status: Estado
-    status_days_over: "%{count} días excedidos"
+    status_days_over:
+      one: "%{count} día de exceso el %{date}"
+      other: "%{count} días de exceso el %{date}"
     status_outside_schengen: Fuera de Schengen
     status_within_limit: Dentro del límite
     stay_duration: "%{days} %{unit}, incluidos la llegada y la salida."

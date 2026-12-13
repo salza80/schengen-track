@@ -177,7 +177,7 @@ de:
       visa_requirements_link: Visabestimmungen
       what_is_schengen: Was ist der Schengen-Raum
       worked_example_label: 'Rechenbeispiel:'
-      worked_example_text: Ein Aufenthalt vom 1. Januar bis 1. März (60 Tage) mit anschließender 30-tägiger Ausreise lässt 30 Tage für eine Rückkehr vom 1. bis 30. April. Ein Verbleib bis zum 1. Mai ergäbe 91 Tage.
+      worked_example_text: Ein Aufenthalt vom 1. Januar bis 1. März 2027 (60 Tage) mit anschließender 30-tägiger Ausreise lässt 30 Tage für eine Rückkehr vom 1. bis 30. April 2027. Ein Verbleib bis zum 1. Mai ergäbe 91 Tage.
     datadeletion:
       conclusion: Ihr Konto und alle Daten werden gelöscht. Diese Aktion kann nicht rückgängig gemacht werden.
       step1: Melden Sie sich in Ihrem Konto an
@@ -205,9 +205,14 @@ de:
             col2_range: 2. Mär–31. Mär
             col3_label: Geplante Rückkehr
             col3_range: 1. Apr–1. Mai
+            col3_range_ok: 1. Apr–30. Apr
+            exit_ok: 30. Apr (90/90)
+            exit_over: 1. Mai (91/90)
             result: Am 1. Mai · 1 Tag über dem Limit
+            result_ok: Am 30. Apr · Genau am 90-Tage-Limit
             tab: Direkte Folgereise
             takeaway: Eine Ausreise setzt das Limit nicht zurück — reisen Sie bis 30. April aus, um bei 90 Tagen zu bleiben.
+            toggle_label: 'Ausreisedatum vergleichen:'
           rolloff:
             col1_label: Aufenthalte Jan–Apr
             col1_range: 60 + 30 Tage
@@ -215,7 +220,7 @@ de:
             col2_range: 1. Mai–30. Jun
             col3_label: Sommerreise
             col3_range: 1. Jul–29. Aug
-            result: Am 29. Aug · 60 neue Tage frei
+            result: Am 29. Aug · 60 frühere Tage sind während dieser Reise abgelaufen
             tab: Tage laufen im Juli ab
             takeaway: Ab dem 1. Juli fallen die Januartage aus dem 180-Tage-Fenster — das schaltet 60 neue Tage frei.
           short:
@@ -252,7 +257,7 @@ de:
         heading: So funktioniert die 90/180-Tage-Regel
         subtitle: Das Zeitfenster verschiebt sich jeden Tag. Eine Ausreise setzt es nicht zurück.
       secondary_cta: Beispiel testen
-      see_all_faqs: Alle 10 FAQs und vollständigen Leitfaden ansehen
+      see_all_faqs: Alle FAQs ansehen
     link: Über uns
     nationality:
       additional_visa_waiver_description: "%{country} hat zusätzliche Visa-Waiver-Vereinbarungen mit einigen Schengen-Ländern. Diese Vereinbarungen können es Ihnen ermöglichen, länger als 90 Tage im Schengen-Raum zu bleiben. Wenn Sie dies planen, sollten Sie Vorsicht walten lassen und vor Reiseantritt Rat einholen. Beachten Sie, dass der Schengen-Rechner zusätzliche Visa-Waiver-Vereinbarungen nicht in seine Berechnungen einbezieht.\n"

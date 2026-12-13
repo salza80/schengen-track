@@ -179,7 +179,7 @@ pt-BR:
       visa_requirements_link: Requisitos de Visto
       what_is_schengen: O que é a Área Schengen
       worked_example_label: 'Exemplo prático:'
-      worked_example_text: Ficar de 1º de janeiro a 1º de março (60 dias) e passar 30 dias fora deixa 30 dias para uma nova viagem de 1º a 30 de abril. Permanecer até 1º de maio elevaria o total para 91 dias.
+      worked_example_text: Ficar de 1º de janeiro a 1º de março de 2027 (60 dias) e passar 30 dias fora deixa 30 dias para uma nova viagem de 1º a 30 de abril de 2027. Permanecer até 1º de maio elevaria o total para 91 dias.
     datadeletion:
       conclusion: Sua conta e todos os dados serão excluídos. Esta ação não pode ser desfeita.
       step1: Faça login na sua conta
@@ -207,9 +207,14 @@ pt-BR:
             col2_range: 2 mar–31 mar
             col3_label: Retorno previsto
             col3_range: 1 abr–1 mai
+            col3_range_ok: 1 abr–30 abr
+            exit_ok: 30 abr (90/90)
+            exit_over: 1º mai (91/90)
             result: Em 1º mai · 1 dia acima do limite
+            result_ok: Em 30 abr · No limite de 90 dias
             tab: Viagens seguidas
             takeaway: Sair não zera a contagem — saia até 30 de abril para permanecer dentro dos 90 dias.
+            toggle_label: 'Comparar data de saída:'
           rolloff:
             col1_label: Estadias jan–abr
             col1_range: 60d + 30d
@@ -217,7 +222,7 @@ pt-BR:
             col2_range: 1 mai–30 jun
             col3_label: Retorno de verão
             col3_range: 1 jul–29 ago
-            result: Em 29 ago · 60 novos dias livres
+            result: Em 29 ago · 60 dias anteriores expiraram durante esta viagem
             tab: Dias liberam em julho
             takeaway: A partir de 1º de julho, os dias de janeiro saem da janela de 180 dias — liberando 60 novos dias.
           short:
@@ -254,7 +259,7 @@ pt-BR:
         heading: Como funciona a regra de 90/180 dias
         subtitle: A janela avança todos os dias. Sair do Espaço Schengen não a reinicia.
       secondary_cta: Testar um exemplo
-      see_all_faqs: Ver todas as 10 perguntas e o guia completo
+      see_all_faqs: Ver todas as perguntas frequentes
     link: Sobre
     nationality:
       additional_visa_waiver_description: "%{country} tem acordos adicionais de isenção de visto com alguns países Schengen. Esses acordos podem permitir que você permaneça na Área Schengen por mais de 90 dias. Tenha cautela se pretende fazer isso e busque orientação antes de viajar. Observe que a Calculadora Schengen não leva acordos adicionais de isenção de visto em conta em seus cálculos.\n"

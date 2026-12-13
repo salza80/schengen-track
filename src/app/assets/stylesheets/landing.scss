@@ -334,6 +334,47 @@ html[dir="rtl"] .landing-globe {
   color: $brand-ink;
 }
 
+.landing-exit-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  margin-top: 12px;
+  padding: 0.5rem 0.75rem;
+  background: #f5f9fd;
+  border: 1px solid $brand-line;
+  border-radius: 0.55rem;
+
+  .landing-exit-label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: $brand-ink;
+  }
+
+  .landing-exit-pills {
+    display: inline-flex;
+    gap: 0.3rem;
+  }
+
+  .landing-exit-btn {
+    border: 1px solid $brand-line;
+    background: $white;
+    color: $brand-muted;
+    border-radius: 999px;
+    padding: 0.22rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+
+    &.is-active {
+      background: $brand-blue;
+      border-color: $brand-blue;
+      color: $white;
+    }
+  }
+}
+
 .landing-rail {
   display: flex;
   gap: 4px;

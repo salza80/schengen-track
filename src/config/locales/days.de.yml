@@ -5,7 +5,7 @@ de:
       country_change: 'Einreise: %{entered_country} · Ausreise: %{exited_country}'
       same_day_trip: 'Ein- und Ausreise: %{country}'
     current_status: Aktueller Status
-    days_remaining: Verbleibende Tage
+    days_remaining: Heute verbleibende Tage
     days_used: Verwendete Tage
     entry_limit_exceeded: Einreisegrenze überschritten
     form_error: Die Angaben konnten nicht geladen werden. Versuche es erneut.

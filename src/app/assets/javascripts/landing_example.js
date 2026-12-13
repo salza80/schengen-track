@@ -10,6 +10,8 @@
     if (!buttons.length) return;
     container.dataset.exampleBound = 'true';
 
+    var exitToggleEl = document.getElementById('landing-exit-toggle');
+    var exitButtons = Array.from(container.querySelectorAll('.landing-exit-btn'));
     var metricEl = document.getElementById('landing-example-metric');
     var resultEl = document.getElementById('landing-example-result-date');
     var takeawayEl = document.getElementById('landing-example-takeaway');
@@ -23,26 +25,43 @@
       if (el && value !== undefined) el.textContent = value;
     }
 
-    function selectScenario(button) {
-      var d = button.dataset;
+    function applyMetricAndRail(d) {
       var isOver = d.over === 'true';
-
-      buttons.forEach(function(btn) {
-        var active = btn === button;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-selected', active ? 'true' : 'false');
-      });
-
       if (metricEl) {
         metricEl.textContent = d.metric;
         metricEl.classList.toggle('is-over', isOver);
       }
       if (resultEl) resultEl.textContent = d.result;
-      if (takeawayEl) takeawayEl.textContent = d.takeaway;
       if (overSegmentEl) overSegmentEl.hidden = !isOver;
       if (railPastEl && d.railPast) railPastEl.style.flex = d.railPast;
       if (railAwayEl && d.railAway) railAwayEl.style.flex = d.railAway;
       if (railPlannedEl && d.railPlanned) railPlannedEl.style.flex = d.railPlanned;
+    }
+
+    function selectExitVariant(exitBtn) {
+      exitButtons.forEach(function(btn) {
+        var active = btn === exitBtn;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      applyMetricAndRail(exitBtn.dataset);
+      setText('landing-col3-range', exitBtn.dataset.col3Range);
+      setText('landing-col3-days', exitBtn.dataset.col3Days);
+    }
+
+    function selectScenario(button, moveFocus) {
+      var d = button.dataset;
+
+      buttons.forEach(function(btn) {
+        var active = btn === button;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.tabIndex = active ? 0 : -1;
+      });
+      if (moveFocus) button.focus();
+
+      applyMetricAndRail(d);
+      if (takeawayEl) takeawayEl.textContent = d.takeaway;
 
       setText('landing-col1-label', d.col1Label);
       setText('landing-col1-range', d.col1Range);
@@ -53,14 +72,36 @@
       setText('landing-col3-label', d.col3Label);
       setText('landing-col3-range', d.col3Range);
       setText('landing-col3-days', d.col3Days);
+
+      var isLimit = d.scenario === 'limit';
+      if (exitToggleEl) exitToggleEl.hidden = !isLimit;
+      if (isLimit && exitButtons.length) {
+        var activeExit = exitButtons.find(function(btn) { return btn.classList.contains('is-active'); }) || exitButtons[0];
+        selectExitVariant(activeExit);
+      }
     }
 
-    buttons.forEach(function(button) {
-      button.addEventListener('click', function() { selectScenario(button); });
+    buttons.forEach(function(button, index) {
+      button.addEventListener('click', function() { selectScenario(button, false); });
+      button.addEventListener('keydown', function(event) {
+        var isRtl = document.documentElement.dir === 'rtl';
+        var nextIndex = null;
+        if (event.key === 'ArrowRight') nextIndex = (index + (isRtl ? -1 : 1) + buttons.length) % buttons.length;
+        else if (event.key === 'ArrowLeft') nextIndex = (index + (isRtl ? 1 : -1) + buttons.length) % buttons.length;
+        else if (event.key === 'Home') nextIndex = 0;
+        else if (event.key === 'End') nextIndex = buttons.length - 1;
+        if (nextIndex === null) return;
+        event.preventDefault();
+        selectScenario(buttons[nextIndex], true);
+      });
+    });
+
+    exitButtons.forEach(function(btn) {
+      btn.addEventListener('click', function() { selectExitVariant(btn); });
     });
 
     var initial = buttons.find(function(btn) { return btn.classList.contains('is-active'); }) || buttons[0];
-    selectScenario(initial);
+    selectScenario(initial, false);
   }
 
   if (document.readyState === 'loading') {

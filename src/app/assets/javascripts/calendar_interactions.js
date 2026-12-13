@@ -130,7 +130,8 @@
       if (e && e.type === 'keydown') return false;
       if (this.lastPointerType === 'mouse') return false;
       if (Date.now() - this.lastTouchTime < 1000) return true;
-      if (window.matchMedia && !window.matchMedia('(hover: hover) and (pointer: fine)').matches && e && e.type === 'click') {
+      var hasTouchCapability = (navigator.maxTouchPoints || 0) > 0;
+      if (hasTouchCapability && window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches && e && e.type === 'click') {
         return true;
       }
       return false;

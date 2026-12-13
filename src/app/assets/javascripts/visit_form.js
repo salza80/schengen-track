@@ -35,6 +35,7 @@
       updateDuration();
       var maxStayRequest;
       var info = form.querySelector('#entry-date-info');
+      var outsideNote = form.querySelector('#outside-schengen-note');
       if (!info) return;
       var isPersisted = Boolean(form.dataset.visitId);
       var initialEntry = entry.value || '';
@@ -49,6 +50,14 @@
       }
 
       function updateEntryInfo(result) {
+        var countrySelected = Boolean($form.find('#visit_country_code').val());
+        if (result.outside_schengen) {
+          info.hidden = true;
+          if (outsideNote) outsideNote.hidden = false;
+          return;
+        }
+        if (outsideNote) outsideNote.hidden = true;
+
         var details = result.entry_info;
         var daysUsed = info.querySelector('[data-entry-days-used]');
         var visa = info.querySelector('[data-entry-visa]');
@@ -77,9 +86,12 @@
 
         var outcome = info.querySelector('[data-visit-outcome]');
         var unsaved = info.querySelector('[data-visit-unsaved]');
+        var badgesRow = info.querySelector('.visit-info-badges');
         if (outcome) {
           var overstayText = (departure && departure.overstay) || (details && details.overstay) || '';
-          if (overstayText) {
+          if (!countrySelected) {
+            outcome.hidden = true;
+          } else if (overstayText) {
             outcome.textContent = overstayText;
             outcome.className = 'visit-info-outcome is-overstay';
             outcome.hidden = false;
@@ -92,7 +104,10 @@
           }
         }
         if (unsaved) {
-          unsaved.hidden = !hasUnsavedChanges();
+          unsaved.hidden = !countrySelected || !hasUnsavedChanges();
+        }
+        if (badgesRow) {
+          badgesRow.hidden = (!outcome || outcome.hidden) && (!unsaved || unsaved.hidden);
         }
 
         info.querySelector('[data-entry-allowance]').hidden = !result.show || result.max_days <= 0;
@@ -103,6 +118,7 @@
         var countryCode = $form.find('#visit_country_code').val();
         if (maxStayRequest) maxStayRequest.abort();
         info.hidden = true;
+        if (outsideNote) outsideNote.hidden = true;
         if (!entry.value || !entry.validity.valid) return;
         var data = { date: entry.value };
         if (exit.value && exit.validity.valid) data.exit_date = exit.value;
@@ -114,7 +130,7 @@
           dataType: 'json',
           success: function(result) {
             updateEntryInfo(result);
-            if (!result.show || result.max_days <= 0) return;
+            if (result.outside_schengen || !result.show || result.max_days <= 0) return;
             var parts = form.dataset.daysUntil.replace('__DAYS__', numbers.format(result.max_days)).split('__DATE__');
             var $message = $form.find('#max-stay-info').empty();
             $message.append(document.createTextNode(parts[0]));

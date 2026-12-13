@@ -22,6 +22,10 @@
   .visit-duration.form-text.mb-3{role: 'status', 'aria-live': 'polite'}
   = render 'country_picker', country: @visit.country, country_options: @country_options
   - unless current_person.nationality.visa_required == 'F'
+    #outside-schengen-note.visit-info-panel.mb-3{role: 'note', 'aria-live': 'polite', hidden: true}
+      .d-flex.align-items-center.gap-2
+        %span.status-pill.is-outside= t('visits.status_outside_schengen')
+        %span.small.text-muted= t('visits.status_not_counted')
     #entry-date-info.visit-info-panel.mb-3{role: 'note', 'aria-live': 'polite', hidden: true}
       .visit-info-badges.d-flex.flex-wrap.align-items-center.gap-2.mb-2
         .visit-info-outcome{data: {visit_outcome: true}, hidden: true}

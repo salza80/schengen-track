@@ -248,7 +248,7 @@ class VisitsController < ApplicationController
     end
 
     exit_date = date + (remaining - 1).days if remaining&.positive?
-    result = { show: false, entry_info: entry_info, departure_info: departure_info }
+    result = { show: false, outside_schengen: !is_schengen, entry_info: entry_info, departure_info: departure_info }
     # A later trip cannot grant days when the Schengen allowance is exhausted.
     blocked = remaining && remaining <= 0
     if !blocked && next_visit && (exit_date.nil? || exit_date >= next_visit.entry_date)

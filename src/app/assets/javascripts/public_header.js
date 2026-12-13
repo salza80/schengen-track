@@ -75,6 +75,52 @@
     return fragment;
   }
 
+  var HEADER_CACHE_PREFIX = 'schengen_header_menu_v1:';
+
+  function headerCacheKey() {
+    var locale = (document.documentElement && document.documentElement.lang) || 'en';
+    return HEADER_CACHE_PREFIX + locale;
+  }
+
+  function readCachedHeader() {
+    try {
+      return window.sessionStorage.getItem(headerCacheKey());
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function writeCachedHeader(html) {
+    try {
+      if (typeof html === 'string' && html) {
+        window.sessionStorage.setItem(headerCacheKey(), html);
+      }
+    } catch (_) {}
+  }
+
+  function clearCachedHeaders() {
+    try {
+      for (var i = window.sessionStorage.length - 1; i >= 0; i--) {
+        var key = window.sessionStorage.key(i);
+        if (key && key.indexOf(HEADER_CACHE_PREFIX) === 0) {
+          window.sessionStorage.removeItem(key);
+        }
+      }
+    } catch (_) {}
+  }
+
+  function primePrivateHeaderCache() {
+    if (!window.PublicPageHydration || !window.PublicPageHydration.hasCookie('has_calculator_session', '1')) {
+      clearCachedHeaders();
+      return;
+    }
+    var personToggle = document.getElementById('personDropdown');
+    var menuList = personToggle && personToggle.closest ? personToggle.closest('ul.navbar-nav') : null;
+    if (menuList && menuList.id !== 'public-user-menu') {
+      writeCachedHeader(menuList.innerHTML);
+    }
+  }
+
   function notifySettled() {
     if (typeof document.dispatchEvent === 'function' && typeof window.CustomEvent === 'function') {
       document.dispatchEvent(new window.CustomEvent('public-header:settled'));
@@ -83,11 +129,33 @@
 
   function hydratePublicHeader() {
     var container = document.getElementById('public-user-menu');
-    if (!container) return;
+    if (!container) {
+      primePrivateHeaderCache();
+      return;
+    }
 
     var hasSession = window.PublicPageHydration.hasCookie('has_calculator_session', '1');
     var hasFlash = window.PublicPageHydration.hasCookie('has_flash_message', '1');
-    if (!hasSession && !hasFlash) return;
+    if (!hasSession) {
+      clearCachedHeaders();
+      if (!hasFlash) return;
+    }
+
+    // Paint cached signed-in menu immediately (zero flash) or hide anonymous buttons until fetch settles.
+    var appliedCachedHtml = null;
+    if (hasSession) {
+      var cachedHtml = readCachedHeader();
+      if (cachedHtml) {
+        var cachedMenu = sanitizedMenu(cachedHtml, container.dataset.sessionHeaderUrl);
+        if (cachedMenu) {
+          container.replaceChildren(cachedMenu);
+          appliedCachedHtml = cachedHtml;
+        }
+      }
+      if (!appliedCachedHtml) {
+        container.classList.add('header-hydrating');
+      }
+    }
 
     var initialSearch = window.location.search;
     var headerUrl = new URL(container.dataset.sessionHeaderUrl, window.location.href);
@@ -102,6 +170,8 @@
       })
       .then(function (data) {
         if (!data) {
+          clearCachedHeaders();
+          container.classList.remove('header-hydrating');
           notifySettled();
           return;
         }
@@ -120,8 +190,12 @@
         }
         renderMessages(document.getElementById('public-notices'), data.messages);
         if (typeof data.html === 'string' && data.html) {
-          var menu = sanitizedMenu(data.html, container.dataset.sessionHeaderUrl);
-          if (menu) container.replaceChildren(menu);
+          writeCachedHeader(data.html);
+          var dropdownOpen = container.querySelector('#personDropdown[aria-expanded="true"]');
+          if (!dropdownOpen && data.html !== appliedCachedHtml) {
+            var menu = sanitizedMenu(data.html, container.dataset.sessionHeaderUrl);
+            if (menu) container.replaceChildren(menu);
+          }
         }
         if (data.csrf_token && window.CsrfBootstrap) {
           window.CsrfBootstrap.installToken({
@@ -129,13 +203,18 @@
             token: data.csrf_token
           });
         }
+        container.classList.remove('header-hydrating');
         notifySettled();
       })
       .catch(function () {
         /* Keep the public navigation usable on failure. */
+        container.classList.remove('header-hydrating');
         notifySettled();
       });
   }
+  document.addEventListener('submit', function (event) {
+    if (event.target && event.target.id === 'logout-form') clearCachedHeaders();
+  });
   window.PublicHeader = { refresh: hydratePublicHeader };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hydratePublicHeader);
   else hydratePublicHeader();

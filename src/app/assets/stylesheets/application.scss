@@ -188,6 +188,11 @@ body > main.container-fluid,
   padding-inline: max(0.75rem, calc((100% - #{$site-frame-max}) / 2 + 0.75rem));
 }
 
+// Prevent anonymous Login/Add Travel buttons from flashing on cached public pages while session header hydrates
+#public-user-menu.header-hydrating {
+  visibility: hidden;
+}
+
 // Collapse ad slots that Google leaves unfilled instead of showing an empty band.
 ins.adsense-slot[data-ad-status="unfilled"] {
   display: none !important;

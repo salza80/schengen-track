@@ -16,14 +16,7 @@
       .mobile-status-top
         .mobile-status-left
           .mobile-status-title.d-flex.align-items-center.flex-wrap.gap-2
-            %strong.small
-              - if freedom_of_movement
-                %i.fa.fa-info-circle.me-1{"aria-hidden": "true"}
-              - elsif visa_issue
-                %i.fa.fa-exclamation-triangle.me-1.text-warning{"aria-hidden": "true"}
-              - else
-                %i.fa.fa-chart-line.me-1{"aria-hidden": "true"}
-              = t('days.current_status')
+            %strong.small= t('days.current_status')
             - unless freedom_of_movement
               - if defined?(@visits) && @visits.empty?
                 %span.badge.status-badge-empty= t('visits.no_trips')

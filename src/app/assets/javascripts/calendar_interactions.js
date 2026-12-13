@@ -17,6 +17,7 @@
     currentVisitId: null,
     dialogVersion: 0,
     lastTouchTime: 0,
+    lastPointerType: null,
     activeTouchPopoverCell: null,
     activeTouchPopover: null,
     
@@ -37,9 +38,11 @@
       
       // Track touch vs mouse input so touch behavior follows input capability, not viewport width.
       document.addEventListener('touchstart', function() {
+        self.lastPointerType = 'touch';
         self.lastTouchTime = Date.now();
       }, { passive: true });
       document.addEventListener('pointerdown', function(e) {
+        self.lastPointerType = e.pointerType || null;
         if (e.pointerType === 'touch' || e.pointerType === 'pen') {
           self.lastTouchTime = Date.now();
         } else if (e.pointerType === 'mouse') {
@@ -125,6 +128,7 @@
     
     isTouchInteraction: function(e) {
       if (e && e.type === 'keydown') return false;
+      if (this.lastPointerType === 'mouse') return false;
       if (Date.now() - this.lastTouchTime < 1000) return true;
       if (window.matchMedia && !window.matchMedia('(hover: hover) and (pointer: fine)').matches && e && e.type === 'click') {
         return true;

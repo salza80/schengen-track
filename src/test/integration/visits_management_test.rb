@@ -126,7 +126,6 @@ class VisitsManagementTest < JavascriptIntegrationTest
       assert_selector 'a[data-planner-switch="calendar"]'
       assert_selector "a[data-planner-switch='visas'][href='#{private_visas_path(locale: :en)}']"
     end
-    assert_selector ".calendar-sidebar a[href='#{private_visas_path(locale: :en)}']"
     assert_no_selector '#visas'
 
     trips_switch_x = find('.planner-switch').native.rect.x

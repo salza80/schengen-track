@@ -159,7 +159,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     assert page.has_css?('.calendar-status-card', visible: true)
     assert page.has_css?('.calendar-status-card .mobile-status-person-switcher', visible: true)
     assert page.has_button?('Sally Mclean')
-    refute page.has_css?('.calendar-status-card a', visible: true)
+    assert page.has_css?('.calendar-status-card a.calendar-jump-today', visible: true)
     assert page.evaluate_script(<<~JS)
       document.querySelector('.calendar-status-card').compareDocumentPosition(
         document.querySelector('.trips-group-card')
@@ -692,7 +692,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     assert_equal 3, visa.reload.no_entries
   end
 
-  test 'touch calendar opens the visit modal and day details on the first tap' do
+  test 'touch calendar shows a day popover on first tap and opens the visit modal on Edit' do
     page.driver.browser.execute_cdp('Emulation.setTouchEmulationEnabled', enabled: true, maxTouchPoints: 1)
     page.current_window.resize_to(390, 844)
     user_login
@@ -701,10 +701,14 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
 
     # Dispatch a tap without Selenium moving a mouse over the cell first.
     page.execute_script('arguments[0].click()', cell)
+    assert_selector '.calendar-touch-popover .calendar-touch-popover-details', text: 'Days used:'
+    assert_selector '.calendar-touch-popover .calendar-touch-edit-btn', text: I18n.t('common.edit')
+    assert_no_selector '.tooltip.show'
+    assert_no_selector '#visitModal.show'
+    find('.calendar-touch-popover .calendar-touch-edit-btn').click
     assert_selector '#visitModal.show form', wait: 10
     assert_no_selector '#calendar-day-info'
     assert_selector '#entry-date-info', text: 'Days used:'
-    assert_no_selector '.tooltip.show'
     within('#visitModal') { find('button.btn-close').click }
     assert_no_selector '#visitModal.show'
   ensure

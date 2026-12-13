@@ -251,24 +251,26 @@
   .mobile-status-top {
     display: flex;
     flex-wrap: nowrap;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 0.5rem;
   }
 
-  .mobile-status-title {
+  .mobile-status-left {
     min-width: 0;
   }
 
-  .mobile-status-person {
-    flex-shrink: 0;
+  .mobile-status-asof {
+    margin-top: 0.15rem;
+    line-height: 1.2;
   }
 
-  .mobile-status-subrow {
+  .mobile-status-right {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.4rem;
+    flex-shrink: 0;
 
     .calendar-jump-today {
       font-size: 0.78rem;

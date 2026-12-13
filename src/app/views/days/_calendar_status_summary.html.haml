@@ -10,61 +10,60 @@
   - jump_today_path = @public_calculator_page ? calculator_days_path(locale: I18n.locale) : calculator_days_path(year: Time.zone.today.year, month: Time.zone.today.month, day: Time.zone.today.day, locale: I18n.locale)
   .calendar-status-card.card.mb-2.d-lg-none{class: card_border_class, role: "region", "aria-label": t('days.current_status')}
     .card-body.p-2.px-3
-      -# Compact mobile header row: status title + badge on left, traveler switcher on right (identical across Trips/Calendar/Visas)
+      -# Compact mobile header: left = Current Status + badge + As-of date tucked right underneath; right = traveler switcher + Go to Today with clean spacing
       .mobile-status-top
-        .mobile-status-title.d-flex.align-items-center.flex-wrap.gap-2
-          %strong.small
-            - if freedom_of_movement
-              %i.fa.fa-info-circle.me-1.text-primary{"aria-hidden": "true"}
-            - elsif visa_issue
-              %i.fa.fa-exclamation-triangle.me-1.text-danger{"aria-hidden": "true"}
-            - else
-              %i.fa.me-1{class: status_icon_class(@status_summary[:status]), "aria-hidden": "true"}
-            = t('days.current_status')
-          - unless freedom_of_movement
-            - if defined?(@visits) && @visits.empty?
-              %span.badge.status-badge-empty= t('visits.no_trips')
-            - else
-              - if !visa_issue || @status_summary[:status] == 'overstay'
-                %span.badge{class: status_badge_class(@status_summary[:status])}= t("days.status_#{@status_summary[:status]}")
-              - if visa_issue
-                %span.badge.text-bg-danger
-                  %i.fa.fa-exclamation-triangle{"aria-hidden": "true"}
-                  = @status_summary[:visa_issue_type] == 'entry_limit_exceeded' ? t('days.entry_limit_exceeded') : t('days.visa_warning')
-        - tracked_people = current_user_or_guest_user&.people&.ordered&.to_a || []
-        - if tracked_people.any?
-          .mobile-status-person
-            - if tracked_people.many?
-              .dropdown.mobile-status-person-switcher
-                %button.btn.btn-outline-primary.btn-sm.dropdown-toggle{type: "button", id: "mobileStatusPersonDropdown", "data-bs-toggle": "dropdown", "aria-haspopup": "true", "aria-expanded": "false", "aria-label": t('common.current_traveler')}
+        .mobile-status-left
+          .mobile-status-title.d-flex.align-items-center.flex-wrap.gap-2
+            %strong.small
+              - if freedom_of_movement
+                %i.fa.fa-info-circle.me-1.text-primary{"aria-hidden": "true"}
+              - elsif visa_issue
+                %i.fa.fa-exclamation-triangle.me-1.text-danger{"aria-hidden": "true"}
+              - else
+                %i.fa.me-1{class: status_icon_class(@status_summary[:status]), "aria-hidden": "true"}
+              = t('days.current_status')
+            - unless freedom_of_movement
+              - if defined?(@visits) && @visits.empty?
+                %span.badge.status-badge-empty= t('visits.no_trips')
+              - else
+                - if !visa_issue || @status_summary[:status] == 'overstay'
+                  %span.badge{class: status_badge_class(@status_summary[:status])}= t("days.status_#{@status_summary[:status]}")
+                - if visa_issue
+                  %span.badge.text-bg-danger
+                    %i.fa.fa-exclamation-triangle{"aria-hidden": "true"}
+                    = @status_summary[:visa_issue_type] == 'entry_limit_exceeded' ? t('days.entry_limit_exceeded') : t('days.visa_warning')
+          - if freedom_of_movement
+            %span.small.text-muted.d-block.mt-1= t('days.tooltip.no_schengen_limit')
+          - else
+            %small.text-muted.d-block.mobile-status-asof.calendar-current-date-container{class: ('d-none' if @public_calculator_page)}
+              = t('common.as_of')
+              %span.calendar-current-date
+                = l(Time.zone.today, format: :short) unless @public_calculator_page
+        .mobile-status-right
+          - tracked_people = current_user_or_guest_user&.people&.ordered&.to_a || []
+          - if tracked_people.any?
+            .mobile-status-person
+              - if tracked_people.many?
+                .dropdown.mobile-status-person-switcher
+                  %button.btn.btn-outline-primary.btn-sm.dropdown-toggle{type: "button", id: "mobileStatusPersonDropdown", "data-bs-toggle": "dropdown", "aria-haspopup": "true", "aria-expanded": "false", "aria-label": t('common.current_traveler')}
+                    %i.fa.fa-user.me-1{"aria-hidden": "true"}
+                    %span.d-inline-block.text-truncate.align-bottom{dir: "auto"}= current_person.full_name
+                  .dropdown-menu.dropdown-menu-end{"aria-labelledby": "mobileStatusPersonDropdown"}
+                    - tracked_people.each do |person|
+                      = button_to set_current_person_path(locale: I18n.locale, id: person), class: ['dropdown-item', 'text-start', ('active' if person == current_person)], form: { class: 'mobile-status-person-form m-0', data: { turbo: false } } do
+                        - if person == current_person
+                          %i.fa.fa-check.me-2{"aria-hidden": "true"}
+                        - else
+                          %span.d-inline-block.me-4
+                        %span{dir: "auto"}= person.full_name
+              - else
+                .mobile-status-person-name.small.text-muted
                   %i.fa.fa-user.me-1{"aria-hidden": "true"}
-                  %span.d-inline-block.text-truncate.align-bottom{dir: "auto"}= current_person.full_name
-                .dropdown-menu.dropdown-menu-end{"aria-labelledby": "mobileStatusPersonDropdown"}
-                  - tracked_people.each do |person|
-                    = button_to set_current_person_path(locale: I18n.locale, id: person), class: ['dropdown-item', 'text-start', ('active' if person == current_person)], form: { class: 'mobile-status-person-form m-0', data: { turbo: false } } do
-                      - if person == current_person
-                        %i.fa.fa-check.me-2{"aria-hidden": "true"}
-                      - else
-                        %span.d-inline-block.me-4
-                      %span{dir: "auto"}= person.full_name
-            - else
-              .mobile-status-person-name.small.text-muted
-                %i.fa.fa-user.me-1{"aria-hidden": "true"}
-                %strong.text-body{dir: "auto"}= current_person.full_name
-
-      -# Secondary meta row: As-of date on left + Go to Today action on right (always shown so switching tabs never shifts layout)
-      .mobile-status-subrow.mt-1
-        - if freedom_of_movement
-          %span.small.text-muted= t('days.tooltip.no_schengen_limit')
-        - else
-          %small.text-muted.calendar-current-date-container{class: ('d-none' if @public_calculator_page)}
-            = t('common.as_of')
-            %span.calendar-current-date
-              = l(Time.zone.today, format: :short) unless @public_calculator_page
-        - if show_actions
-          = link_to jump_today_path, class: "btn btn-outline-primary btn-sm py-0 px-2 text-nowrap calendar-jump-today ms-auto" do
-            %i.fa.fa-calendar-day.me-1{"aria-hidden" => "true"}
-            = t('days.jump_to_today')
+                  %strong.text-body{dir: "auto"}= current_person.full_name
+          - if show_actions
+            = link_to jump_today_path, class: "btn btn-outline-primary btn-sm py-0 px-2 text-nowrap calendar-jump-today" do
+              %i.fa.fa-calendar-day.me-1{"aria-hidden" => "true"}
+              = t('days.jump_to_today')
 
       - unless freedom_of_movement
         -# Compact single-row metrics + progress bar

@@ -59,8 +59,11 @@ class VisitsManagementTest < JavascriptIntegrationTest
     edit = row.find('.edit-visit-link')
     edit.click
     assert_selector '#visitModal.show form[data-visit-form]'
-    assert_selector '#visitModal .visit-info-outcome', text: I18n.t('visits.not_saved', locale: :en)
+    assert_selector '#visitModal .visit-info-outcome', text: I18n.t('visits.status_within_limit', locale: :en)
+    assert_no_selector '#visitModal .visit-info-unsaved'
     assert_equal visits(:one).entry_date.iso8601, find('#visit_entry_date').value
+    find('#visit_exit_date').set((visits(:one).exit_date + 1.day).iso8601)
+    assert_selector '#visitModal .visit-info-unsaved', text: I18n.t('visits.not_saved', locale: :en)
     within('#visitModal') { find('button.btn-close').click }
     assert_no_selector '#visitModal.show'
     assert_selector '.edit-visit-link:focus'

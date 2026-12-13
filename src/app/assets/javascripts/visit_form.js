@@ -36,6 +36,17 @@
       var maxStayRequest;
       var info = form.querySelector('#entry-date-info');
       if (!info) return;
+      var isPersisted = Boolean(form.dataset.visitId);
+      var initialEntry = entry.value || '';
+      var initialExit = exit.value || '';
+      var initialCountry = $form.find('#visit_country_code').val() || '';
+
+      function hasUnsavedChanges() {
+        if (!isPersisted) return true;
+        return (entry.value || '') !== initialEntry ||
+          (exit.value || '') !== initialExit ||
+          ($form.find('#visit_country_code').val() || '') !== initialCountry;
+      }
 
       function updateEntryInfo(result) {
         var details = result.entry_info;
@@ -65,21 +76,23 @@
         departureWarning.hidden = !departure || !departure.overstay;
 
         var outcome = info.querySelector('[data-visit-outcome]');
+        var unsaved = info.querySelector('[data-visit-unsaved]');
         if (outcome) {
           var overstayText = (departure && departure.overstay) || (details && details.overstay) || '';
-          var notSaved = form.dataset.outcomeNotSaved || '';
           if (overstayText) {
-            outcome.textContent = notSaved ? overstayText + ' · ' + notSaved : overstayText;
+            outcome.textContent = overstayText;
             outcome.className = 'visit-info-outcome is-overstay';
             outcome.hidden = false;
           } else if (details || departure) {
-            var okText = form.dataset.outcomeOk || '';
-            outcome.textContent = notSaved ? okText + ' · ' + notSaved : okText;
+            outcome.textContent = form.dataset.outcomeOk || '';
             outcome.className = 'visit-info-outcome is-ok';
             outcome.hidden = false;
           } else {
             outcome.hidden = true;
           }
+        }
+        if (unsaved) {
+          unsaved.hidden = !hasUnsavedChanges();
         }
 
         info.querySelector('[data-entry-allowance]').hidden = !result.show || result.max_days <= 0;

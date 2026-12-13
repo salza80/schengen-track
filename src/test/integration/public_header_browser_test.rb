@@ -121,7 +121,8 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     assert page.has_css?('.calendar-status-card .mobile-status-person-switcher', visible: true)
     assert page.has_button?('Sally Mclean')
     assert page.has_css?(".mobile-status-person-form[action='#{set_current_person_path(locale: :en, id: people(:sally_person_alt))}']", visible: :all)
-    assert page.has_css?(".calendar-status-card a[href='#{private_visits_path(locale: :en)}']", visible: true)
+    assert page.has_css?('.calendar-status-card .calendar-jump-today', visible: true)
+    assert page.has_css?(".planner-switch a[href='#{private_visits_path(locale: :en)}']", visible: true)
     refute page.has_css?('.calendar-sidebar-col', visible: true)
 
     find('.mobile-status-person-switcher > button').click
@@ -140,7 +141,8 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     page.current_window.resize_to(700, 1000)
     assert page.has_css?('.calendar-status-card .status-metrics', visible: true)
     assert page.has_css?('.calendar-status-card .mobile-status-person-switcher', visible: true)
-    assert page.has_css?(".calendar-status-card a[href='#{private_visits_path(locale: :en)}']", visible: true)
+    assert page.has_css?('.calendar-status-card .calendar-jump-today', visible: true)
+    assert page.has_css?(".planner-switch a[href='#{private_visits_path(locale: :en)}']", visible: true)
 
     page.current_window.resize_to(1200, 1000)
     refute page.has_css?('.calendar-status-card', visible: true)
@@ -860,17 +862,15 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     assert_equal result['uniqueRequests'], result['requests'], 'An ad slot was requested more than once'
   end
 
-  test 'outline calendar controls stay flat and mobile actions have one spacing gap' do
+  test 'outline calendar controls stay flat and mobile status shows compact today action' do
     visit days_path(locale: :en, year: 2027)
     assert_equal 'none', find('.btn-prev-year', match: :first).style('box-shadow')['box-shadow']
 
     page.current_window.resize_to(390, 1000)
     user_login
     visit days_path(locale: :en, year: 2014)
-    actions = all('.calendar-status-card .gap-2 > .btn', count: 2)
-    first_bounds = actions.first.native.rect
-    second_bounds = actions.last.native.rect
-    assert_in_delta 8, second_bounds.y - first_bounds.y - first_bounds.height, 1
+    assert_selector '.calendar-status-card .calendar-jump-today', count: 1
+    assert_no_selector ".calendar-status-card a[href='#{private_visits_path(locale: :en)}']"
   ensure
     page.current_window.resize_to(1400, 1000)
   end

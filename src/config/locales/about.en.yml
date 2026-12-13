@@ -212,7 +212,7 @@ en:
             exit_over: 1 May (91/90)
             result: On 1 May · 1 day over the limit
             result_ok: On 30 Apr · At the 90-day limit
-            tab: Back-to-back trips
+            tab: 90-day limit
             takeaway: Leaving does not reset the clock — exit by 30 April to stay within 90 days.
             toggle_label: 'Compare exit date:'
           rolloff:
@@ -223,18 +223,8 @@ en:
             col3_label: Summer return
             col3_range: 1 Jul–29 Aug
             result: On 29 Aug · 60 earlier days rolled off during this trip
-            tab: Days roll off in July
+            tab: Rolling window
             takeaway: From 1 July, January days drop out of the 180-day window — unlocking 60 fresh days.
-          short:
-            col1_label: Trip 1
-            col1_range: 10 Jan–3 Feb
-            col2_label: Trip 2
-            col2_range: 10 Mar–13 Apr
-            col3_label: Trip 3
-            col3_range: 15 May–3 Jun
-            result: On 3 Jun · 10 days left now
-            tab: Multiple short trips
-            takeaway: 80 days used across 3 trips. You have 10 days left now, and 25 more unlock from 9 July.
         tag: Interactive example · 2027
         title: Two trips, one rolling limit
       eyebrow: Schengen 90/180 planner

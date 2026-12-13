@@ -210,7 +210,7 @@ tr:
             exit_over: 1 May (91/90)
             result: 1 May · Limit 1 gün aşıldı
             result_ok: 30 Nis · 90 gün sınırında
-            tab: Peş peşe seyahatler
+            tab: 90 gün sınırı
             takeaway: Çıkış yapmak sayacı sıfırlamaz — 90 gün sınırında kalmak için 30 Nisan’da çıkış yapın.
             toggle_label: 'Çıkış tarihini karşılaştır:'
           rolloff:
@@ -221,18 +221,8 @@ tr:
             col3_label: Yaz dönüşü
             col3_range: 1 Tem–29 Ağu
             result: 29 Ağu · Bu gezi sırasında önceki 60 gün pencereden düştü
-            tab: Temmuzda gün açılır
+            tab: Kayan pencere
             takeaway: 1 Temmuz’dan itibaren Ocak günleri 180 günlük pencereden çıkar — 60 yeni gün açılır.
-          short:
-            col1_label: Gezi 1
-            col1_range: 10 Oca–3 Şub
-            col2_label: Gezi 2
-            col2_range: 10 Mar–13 Nis
-            col3_label: Gezi 3
-            col3_range: 15 May–3 Haz
-            result: 3 Haz · Şu an 10 gün kaldı
-            tab: Birden fazla kısa gezi
-            takeaway: 3 gezide 80 gün kullanıldı. Şu an 10 gününüz var ve 9 Temmuz’dan itibaren 25 gün daha açılır.
         tag: Etkileşimli örnek · 2027
         title: İki seyahat, tek hareketli sınır
       eyebrow: Schengen 90/180 planlayıcı

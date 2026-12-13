@@ -210,7 +210,7 @@ es:
             exit_over: 1 may (91/90)
             result: El 1 mayo · 1 día por encima
             result_ok: El 30 abr · En el límite de 90 días
-            tab: Viajes seguidos
+            tab: Límite de 90 días
             takeaway: 'Salir no reinicia el contador: sal antes del 30 de abril para mantenerte en 90 días.'
             toggle_label: 'Comparar salida:'
           rolloff:
@@ -221,18 +221,8 @@ es:
             col3_label: Regreso de verano
             col3_range: 1 jul–29 ago
             result: El 29 ago · 60 días anteriores vencieron durante este viaje
-            tab: Días libres en julio
+            tab: Ventana móvil
             takeaway: Desde el 1 de julio, los días de enero salen de la ventana de 180 días y liberan 60 días nuevos.
-          short:
-            col1_label: Viaje 1
-            col1_range: 10 ene–3 feb
-            col2_label: Viaje 2
-            col2_range: 10 mar–13 abr
-            col3_label: Viaje 3
-            col3_range: 15 may–3 jun
-            result: El 3 jun · 10 días restantes
-            tab: Varios viajes cortos
-            takeaway: 80 días usados en 3 viajes. Te quedan 10 días ahora y 25 más se liberan desde el 9 de julio.
         tag: Ejemplo interactivo · 2027
         title: Dos viajes, un límite móvil
       eyebrow: Planificador Schengen 90/180

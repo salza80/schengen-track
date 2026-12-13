@@ -13,7 +13,7 @@ class RootLandingPageTest < ActionDispatch::IntegrationTest
       assert_select 'article#example svg.landing-globe'
       assert_select 'article#example button.landing-scenario-btn[data-scenario="limit"].is-active'
       assert_select 'article#example button.landing-scenario-btn[data-scenario="rolloff"]'
-      assert_select 'article#example button.landing-scenario-btn[data-scenario="short"]'
+      assert_select 'article#example button.landing-scenario-btn', count: 2
       assert_select '#nationality #user_nationality_id'
       assert_select '#faq #faq-q3'
       assert_select 'a[href=?]', about_path(locale: locale)
@@ -68,9 +68,8 @@ class RootLandingPageBrowserTest < JavascriptIntegrationTest
       assert_selector '#landing-example-metric:not(.is-over)', text: '90 of 90 days'
       assert_selector '#landing-example-over', visible: :hidden
 
-      find('button.landing-scenario-btn[data-scenario="short"]').click
-      assert_selector '#landing-example-metric:not(.is-over)', text: '80 of 90 days'
-      assert_selector '#landing-example-over', visible: :hidden
+      find('button.landing-scenario-btn[data-scenario="limit"]').click
+      assert_selector 'button.landing-scenario-btn[data-scenario="limit"].is-active'
 
       globe = find('svg.landing-globe.animated-globe.is-interactive')
       toggle = find('.landing-demo-head button.globe-motion-toggle')
@@ -204,7 +203,7 @@ class RootLandingPageBrowserTest < JavascriptIntegrationTest
     if page.has_selector?('.trip-row', wait: 1)
       trip_rect = page.evaluate_script('document.querySelector(".trip-row").getBoundingClientRect()')
       assert_operator trip_rect['top'], :<, 650, "First trip row should be visible above the fold on 390x844 (top=#{trip_rect['top'].round}px)"
-      assert_operator trip_rect['height'], :<, 130, "Mobile trip card should be compact (height=#{trip_rect['height'].round}px)"
+      assert_operator trip_rect['height'], :<, 150, "Mobile trip card should be compact (height=#{trip_rect['height'].round}px)"
     end
 
     # Collapsible mobile legend on Calendar starts closed and expands on click

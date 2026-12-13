@@ -210,7 +210,7 @@ de:
             exit_over: 1. Mai (91/90)
             result: Am 1. Mai · 1 Tag über dem Limit
             result_ok: Am 30. Apr · Genau am 90-Tage-Limit
-            tab: Direkte Folgereise
+            tab: 90-Tage-Limit
             takeaway: Eine Ausreise setzt das Limit nicht zurück — reisen Sie bis 30. April aus, um bei 90 Tagen zu bleiben.
             toggle_label: 'Ausreisedatum vergleichen:'
           rolloff:
@@ -221,18 +221,8 @@ de:
             col3_label: Sommerreise
             col3_range: 1. Jul–29. Aug
             result: Am 29. Aug · 60 frühere Tage sind während dieser Reise abgelaufen
-            tab: Tage laufen im Juli ab
+            tab: Rollierendes Fenster
             takeaway: Ab dem 1. Juli fallen die Januartage aus dem 180-Tage-Fenster — das schaltet 60 neue Tage frei.
-          short:
-            col1_label: Reise 1
-            col1_range: 10. Jan–3. Feb
-            col2_label: Reise 2
-            col2_range: 10. Mär–13. Apr
-            col3_label: Reise 3
-            col3_range: 15. Mai–3. Jun
-            result: Am 3. Jun · 10 Tage noch frei
-            tab: Mehrere Kurzreisen
-            takeaway: 80 Tage aus 3 Reisen genutzt. 10 Tage bleiben sofort, und ab 9. Juli werden 25 weitere Tage frei.
         tag: Interaktives Beispiel · 2027
         title: Zwei Reisen, ein rollierendes Limit
       eyebrow: Schengen-90/180-Planer

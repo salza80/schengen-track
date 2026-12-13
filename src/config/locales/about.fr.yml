@@ -210,7 +210,7 @@ fr:
             exit_over: 1er mai (91/90)
             result: Le 1er mai · 1 jour de dépassement
             result_ok: Le 30 avr. · À la limite des 90 jours
-            tab: Séjours rapprochés
+            tab: Limite de 90 jours
             takeaway: 'Quitter la zone ne remet pas le compteur à zéro : partez le 30 avril pour rester dans les 90 jours.'
             toggle_label: 'Comparer la sortie :'
           rolloff:
@@ -221,18 +221,8 @@ fr:
             col3_label: Retour d’été
             col3_range: 1 juil.–29 août
             result: Le 29 août · 60 jours antérieurs sont sortis de la fenêtre durant ce séjour
-            tab: Jours libérés en juillet
+            tab: Fenêtre glissante
             takeaway: Dès le 1er juillet, les jours de janvier sortent de la fenêtre de 180 jours — libérant 60 nouveaux jours.
-          short:
-            col1_label: Séjour 1
-            col1_range: 10 janv.–3 févr.
-            col2_label: Séjour 2
-            col2_range: 10 mars–13 avr.
-            col3_label: Séjour 3
-            col3_range: 15 mai–3 juin
-            result: Le 3 juin · 10 jours restants
-            tab: Plusieurs courts séjours
-            takeaway: 80 jours utilisés sur 3 voyages. Il reste 10 jours maintenant, et 25 de plus se libèrent dès le 9 juillet.
         tag: Exemple interactif · 2027
         title: Deux séjours, une limite glissante
       eyebrow: Planificateur Schengen 90/180

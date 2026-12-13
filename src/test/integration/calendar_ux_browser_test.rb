@@ -398,6 +398,9 @@ class CalendarUxBrowserTest < JavascriptIntegrationTest
     JS
     assert_selector '#visitModal.show form[data-visit-form-initialized="true"]', wait: 5
     assert_selector '#visitModal', text: I18n.t('visits.edit_title')
+    within('#visitModal') { click_button 'Cancel' }
+    assert_no_selector '#visitModal.show'
+    assert_no_selector '.modal-backdrop'
 
     # Mobile hamburger button has breathing room from the right viewport edge and collapsible legend opens cleanly
     page.driver.browser.execute_cdp('Emulation.setDeviceMetricsOverride', width: 390, height: 844, deviceScaleFactor: 2, mobile: true)

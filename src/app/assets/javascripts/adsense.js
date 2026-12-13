@@ -2,6 +2,18 @@
   'use strict';
 
   let loading = false;
+  let waitingForVisible = false;
+
+  function isSlotVisible(slot) {
+    return slot.getBoundingClientRect().width > 0 && window.getComputedStyle(slot).visibility === 'visible';
+  }
+
+  function hasVisibleSlot(slots) {
+    for (let i = 0; i < slots.length; i++) {
+      if (isSlotVisible(slots[i])) return true;
+    }
+    return false;
+  }
 
   function initializeSlots() {
     const pending = new Set(document.querySelectorAll('ins.adsense-slot'));
@@ -9,7 +21,7 @@
 
     function requestVisibleAds() {
       pending.forEach(function(slot) {
-        if (slot.getBoundingClientRect().width <= 0 || window.getComputedStyle(slot).visibility !== 'visible') return;
+        if (!isSlotVisible(slot)) return;
 
         pending.delete(slot);
         if (observer) observer.unobserve(slot);
@@ -34,17 +46,40 @@
     requestVisibleAds();
   }
 
+  function injectScript() {
+    if (loading) return;
+    loading = true;
+
+    const script = document.createElement('script');
+    script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8290979932488448';
+    script.async = true;
+    script.crossOrigin = 'anonymous';
+    script.onload = initializeSlots;
+    document.body.appendChild(script);
+  }
+
   window.AdSense = {
     load: function() {
-      if (loading) return;
-      loading = true;
+      if (loading || waitingForVisible) return;
 
-      const script = document.createElement('script');
-      script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8290979932488448';
-      script.async = true;
-      script.crossOrigin = 'anonymous';
-      script.onload = initializeSlots;
-      document.body.appendChild(script);
+      const slots = document.querySelectorAll('ins.adsense-slot');
+      if (slots.length === 0) return;
+
+      if (hasVisibleSlot(slots)) {
+        injectScript();
+        return;
+      }
+
+      // Slots exist but are hidden at the current breakpoint (e.g. mobile).
+      // Wait until a resize makes a slot visible before loading AdSense/CMP.
+      waitingForVisible = true;
+      function onResize() {
+        if (!hasVisibleSlot(document.querySelectorAll('ins.adsense-slot'))) return;
+        waitingForVisible = false;
+        window.removeEventListener('resize', onResize);
+        injectScript();
+      }
+      window.addEventListener('resize', onResize);
     }
   };
 })(window, document);

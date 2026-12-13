@@ -850,19 +850,24 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
       const deadline = performance.now() + 5000;
       window.dispatchEvent(new Event('mousemove'));
       const check = () => {
-        const pending = Array.from(document.querySelectorAll('ins[data-ad-slot]')).filter(slot =>
-          slot.getBoundingClientRect().width > 0 && getComputedStyle(slot).visibility === 'visible' &&
-          !slot.dataset.adsbygoogleStatus);
-        if ((window.adLibraryLoaded && pending.length === 0) || window.adSlotFailures.length || performance.now() >= deadline) {
-          return done({ loaded: window.adLibraryLoaded, pending: pending.length,
-            failures: window.adSlotFailures, requests: window.adSlotRequests.length,
-            uniqueRequests: new Set(window.adSlotRequests).size });
+        const visibleSlots = Array.from(document.querySelectorAll('ins[data-ad-slot]')).filter(slot =>
+          slot.getBoundingClientRect().width > 0 && getComputedStyle(slot).visibility === 'visible');
+        const pending = visibleSlots.filter(slot => !slot.dataset.adsbygoogleStatus);
+        const settled = visibleSlots.length === 0 ? true : (window.adLibraryLoaded && pending.length === 0);
+        if (settled || window.adSlotFailures.length || performance.now() >= deadline) {
+          return done({ loaded: window.adLibraryLoaded, visibleCount: visibleSlots.length,
+            pending: pending.length, failures: window.adSlotFailures,
+            requests: window.adSlotRequests.length, uniqueRequests: new Set(window.adSlotRequests).size });
         }
         requestAnimationFrame(check);
       };
       requestAnimationFrame(check);
     JS
-    assert result['loaded'], 'AdSense library did not load'
+    if result['visibleCount'].positive?
+      assert result['loaded'], 'AdSense library did not load when a visible ad slot is present'
+    elsif result['requests'].zero?
+      assert_not result['loaded'], 'AdSense library should not load when no ad slot is visible'
+    end
     assert_empty result['failures']
     assert_equal 0, result['pending'], 'Visible ad slots were not initialized'
     assert_equal result['uniqueRequests'], result['requests'], 'An ad slot was requested more than once'

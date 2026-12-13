@@ -42,7 +42,6 @@ pt-BR:
     not_saved: Não salvo
     page_description: Rastreie suas viagens para a Área Schengen e monitore sua conformidade com a regra de 90/180 dias. Adicione suas visitas passadas e futuras para ver quantos dias você tem restantes.
     page_title: Rastreie Suas Visitas Schengen
-    past_eyebrow: Viagens salvas
     past_title: Viagens anteriores
     remaining_after_visit: 'Dias restantes após esta viagem: %{count}'
     schengen_visa_list: Vistos
@@ -57,6 +56,5 @@ pt-BR:
     status_within_limit: Dentro do limite
     stay_duration: "%{days} %{unit}, incluindo chegada e partida."
     travel_record: Viagens
-    upcoming_eyebrow: Próximo no seu roteiro
     upcoming_title: Próximas viagens
     visa_required: Visto Necessário!

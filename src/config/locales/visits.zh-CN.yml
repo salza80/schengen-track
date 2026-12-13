@@ -42,7 +42,6 @@ zh-CN:
     not_saved: 未保存
     page_description: 跟踪您到申根区的旅行，并监控您是否遵守 90/180 天规则。添加您过去和即将进行的访问，以查看剩余天数。
     page_title: 跟踪您的申根访问
-    past_eyebrow: 已保存的行程
     past_title: 过往行程
     remaining_after_visit: 本次旅行后的剩余天数：%{count}
     schengen_visa_list: 签证
@@ -57,6 +56,5 @@ zh-CN:
     status_within_limit: 在限额内
     stay_duration: "%{days} %{unit}，包括抵达和离境当天。"
     travel_record: 行程
-    upcoming_eyebrow: 即将到来的行程
     upcoming_title: 即将出行
     visa_required: 需要签证！

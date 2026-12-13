@@ -42,7 +42,6 @@ hi:
     not_saved: सहेजा नहीं गया
     page_description: शेंगेन क्षेत्र में अपनी यात्राओं को ट्रैक करें और 90/180 दिन के नियम के साथ अपने अनुपालन की निगरानी करें। बचे हुए दिनों को देखने के लिए अपनी पिछली और आगामी यात्राओं को जोड़ें।
     page_title: अपनी शेंगेन यात्राओं को ट्रैक करें
-    past_eyebrow: सहेजी गई यात्राएं
     past_title: पिछली यात्राएं
     remaining_after_visit: 'इस यात्रा के बाद शेष दिन: %{count}'
     schengen_visa_list: वीज़ा
@@ -57,6 +56,5 @@ hi:
     status_within_limit: सीमा के भीतर
     stay_duration: आगमन और प्रस्थान सहित %{days} %{unit}।
     travel_record: यात्राएं
-    upcoming_eyebrow: आपकी आगामी यात्रा
     upcoming_title: आगामी यात्राएं
     visa_required: वीजा आवश्यक!

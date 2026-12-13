@@ -42,7 +42,6 @@ fr:
     not_saved: Non enregistré
     page_description: Suivez vos voyages dans l'espace Schengen et surveillez votre conformité avec la règle 90/180 jours. Ajoutez vos visites passées et à venir pour voir combien de jours il vous reste.
     page_title: Suivez vos visites Schengen
-    past_eyebrow: Voyages enregistrés
     past_title: Voyages passés
     remaining_after_visit: 'Jours restants après ce voyage : %{count}'
     schengen_visa_list: Visas
@@ -57,6 +56,5 @@ fr:
     status_within_limit: Dans la limite
     stay_duration: "%{days} %{unit}, arrivée et départ inclus."
     travel_record: Voyages
-    upcoming_eyebrow: Prochain sur votre itinéraire
     upcoming_title: À venir
     visa_required: Visa requis !

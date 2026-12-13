@@ -42,7 +42,6 @@ en:
     not_saved: Not saved
     page_description: Track your trips to the Schengen Area and monitor your compliance with the 90/180 day rule. Add your past and upcoming visits to see how many days you have remaining.
     page_title: Track Your Schengen Visits
-    past_eyebrow: Saved visits
     past_title: Past trips
     remaining_after_visit: 'Days remaining after this visit: %{count}'
     schengen_visa_list: Visas
@@ -57,6 +56,5 @@ en:
     status_within_limit: Within limit
     stay_duration: "%{days} %{unit}, including arrival and departure."
     travel_record: Trips
-    upcoming_eyebrow: Next on your itinerary
     upcoming_title: Upcoming
     visa_required: Visa Required!

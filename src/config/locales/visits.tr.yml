@@ -42,7 +42,6 @@ tr:
     not_saved: Kaydedilmedi
     page_description: Schengen Bölgesi'ne yaptığınız seyahatleri takip edin ve 90/180 gün kuralına uygunluğunuzu izleyin. Geçmiş ve gelecek ziyaretlerinizi ekleyerek kaç gününüzün kaldığını görün.
     page_title: Schengen Ziyaretlerinizi Takip Edin
-    past_eyebrow: Kayıtlı seyahatler
     past_title: Geçmiş seyahatler
     remaining_after_visit: 'Bu seyahatten sonra kalan gün: %{count}'
     schengen_visa_list: Vizeler
@@ -57,6 +56,5 @@ tr:
     status_within_limit: Limit içinde
     stay_duration: Giriş ve çıkış dahil %{days} %{unit}.
     travel_record: Seyahatler
-    upcoming_eyebrow: Sıradaki seyahatiniz
     upcoming_title: Yaklaşan
     visa_required: Vize Gerekli!

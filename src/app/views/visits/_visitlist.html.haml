@@ -13,13 +13,12 @@
   - upcoming_visits = @visits.select { |v| v.exit_date >= today }
   - past_visits = @visits.select { |v| v.exit_date < today }
   - groups = []
-  - groups << { key: :upcoming, eyebrow: t('visits.upcoming_eyebrow'), title: t('visits.upcoming_title'), visits: upcoming_visits, show_export: past_visits.empty? } if upcoming_visits.any?
-  - groups << { key: :past, eyebrow: t('visits.past_eyebrow'), title: t('visits.past_title'), visits: past_visits, show_export: true } if past_visits.any?
+  - groups << { key: :upcoming, title: t('visits.upcoming_title'), visits: upcoming_visits, show_export: past_visits.empty? } if upcoming_visits.any?
+  - groups << { key: :past, title: t('visits.past_title'), visits: past_visits, show_export: true } if past_visits.any?
   - groups.each do |group|
     %section.card.trips-group-card.mb-3{class: "trips-group-#{group[:key]}"}
       .trips-group-header
         .trips-group-heading
-          .trips-group-eyebrow= group[:eyebrow]
           %h2.trips-group-title= group[:title]
         - if group[:show_export]
           = link_to calculator_visits_path(locale: I18n.locale, format: "csv"), class: "btn btn-outline-primary btn-sm trips-export-btn", "aria-label": t('visits.export_to_csv') do

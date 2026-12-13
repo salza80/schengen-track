@@ -46,7 +46,6 @@ ar:
     not_saved: غير محفوظ
     page_description: تتبّع رحلاتك إلى منطقة شنغن وراقب التزامك بقاعدة ٩٠/١٨٠ يوماً. أضف زياراتك السابقة والمخطط لها لمعرفة الأيام المتبقية.
     page_title: تتبّع زياراتك إلى شنغن
-    past_eyebrow: الرحلات المحفوظة
     past_title: الرحلات السابقة
     remaining_after_visit: 'الأيام المتبقية بعد هذه الزيارة: %{count}'
     schengen_visa_list: التأشيرات
@@ -65,6 +64,5 @@ ar:
     status_within_limit: ضمن الحد
     stay_duration: "%{days} %{unit}، بما في ذلك يومَا الوصول والمغادرة."
     travel_record: الرحلات
-    upcoming_eyebrow: القادم في خط سيرك
     upcoming_title: الرحلات القادمة
     visa_required: التأشيرة مطلوبة!

@@ -153,4 +153,51 @@ class RootLandingPageBrowserTest < JavascriptIntegrationTest
     visit '/#unknown-legacy-fragment'
     assert_current_path '/', ignore_query: true
   end
+
+  test 'mobile viewports (320px and 390px) handle homepage toggle, scenario tabs, guide TOC, blog, auth, and header nationality switcher' do
+    [320, 390].each do |width|
+      page.driver.browser.execute_cdp('Emulation.setDeviceMetricsOverride', width: width, height: 844, deviceScaleFactor: 1, mobile: true)
+      page.driver.browser.execute_cdp('Emulation.setTouchEmulationEnabled', enabled: true, maxTouchPoints: 1)
+
+      # 1. Homepage: scenario tabs + direct 30 Apr / 1 May toggle + zero horizontal overflow
+      visit '/'
+      assert_selector '#landing-example-metric:not(.is-over)', text: '90 of 90 days'
+      find('button.landing-exit-btn[data-exit-variant="over"]').click
+      assert_selector '#landing-example-metric.is-over', text: '91 of 90 days'
+      find('button.landing-scenario-btn[data-scenario="rolloff"]').click
+      assert_selector '#landing-example-metric:not(.is-over)', text: '90 of 90 days'
+      overflow = page.evaluate_script('document.documentElement.scrollWidth - document.documentElement.clientWidth')
+      assert_operator overflow, :<=, 1, "Homepage overflowed by #{overflow}px at #{width}px"
+
+      # 2. Guide (with mobile On this page TOC), Blog, and Auth pages: zero horizontal overflow
+      ['/en/about', '/en/blog/extended-schengen-stay', '/en/users/sign_in', '/en/users/sign_up'].each do |path|
+        visit path
+        if path == '/en/about'
+          find('details.guide-mobile-toc summary').click
+          assert_selector 'details.guide-mobile-toc[open] a[href="#faq"]'
+        end
+        overflow = page.evaluate_script('document.documentElement.scrollWidth - document.documentElement.clientWidth')
+        assert_operator overflow, :<=, 1, "#{path} overflowed by #{overflow}px at #{width}px"
+      end
+    end
+
+    # 3. Mobile header native nationality picker updates traveler nationality in place on Trips
+    page.driver.browser.execute_cdp('Emulation.setDeviceMetricsOverride', width: 390, height: 844, deviceScaleFactor: 1, mobile: true)
+    page.driver.browser.execute_cdp('Emulation.setTouchEmulationEnabled', enabled: true, maxTouchPoints: 1)
+    user_login
+    visit private_visits_path(locale: :en)
+    find('button.navbar-toggler').click
+    find('#personDropdown').click
+    assert_selector '#header_nationality_code'
+    select 'India', from: 'header_nationality_code'
+    assert_current_path private_visits_path(locale: :en)
+    # Switching to visa-required nationality (India) immediately surfaces the Visas tab
+    assert_selector 'a[data-planner-switch="visas"]'
+    overflow = page.evaluate_script('document.documentElement.scrollWidth - document.documentElement.clientWidth')
+    assert_operator overflow, :<=, 1, "Trips overflowed by #{overflow}px after mobile nationality switch"
+  ensure
+    page.driver.browser.execute_cdp('Emulation.clearDeviceMetricsOverride')
+    page.driver.browser.execute_cdp('Emulation.setTouchEmulationEnabled', enabled: false)
+    page.current_window.resize_to(1400, 1000)
+  end
 end

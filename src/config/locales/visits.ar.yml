@@ -59,6 +59,7 @@ ar:
       other: تجاوز بـ %{count} يوم في %{date}
       two: تجاوز بـ %{count} يومين في %{date}
       zero: تجاوز بـ %{count} يوم في %{date}
+    status_in_schengen: داخل شنغن
     status_outside_schengen: خارج شنغن
     status_within_limit: ضمن الحد
     stay_duration: "%{days} %{unit}، بما في ذلك يومَا الوصول والمغادرة."

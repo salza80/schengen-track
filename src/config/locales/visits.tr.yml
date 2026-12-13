@@ -51,6 +51,7 @@ tr:
     status_days_over:
       one: "%{date} tarihinde %{count} gün aşım"
       other: "%{date} tarihinde %{count} gün aşım"
+    status_in_schengen: Schengen içinde
     status_outside_schengen: Schengen dışı
     status_within_limit: Limit içinde
     stay_duration: Giriş ve çıkış dahil %{days} %{unit}.

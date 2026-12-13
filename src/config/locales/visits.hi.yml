@@ -51,6 +51,7 @@ hi:
     status_days_over:
       one: "%{date} को %{count} दिन अधिक"
       other: "%{date} को %{count} दिन अधिक"
+    status_in_schengen: शेंगेन के अंदर
     status_outside_schengen: शेंगेन के बाहर
     status_within_limit: सीमा के भीतर
     stay_duration: आगमन और प्रस्थान सहित %{days} %{unit}।

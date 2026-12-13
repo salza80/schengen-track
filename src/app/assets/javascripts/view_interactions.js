@@ -28,10 +28,6 @@
     if (event.target.closest && event.target.closest('.account-nationality-quick')) {
       event.stopPropagation();
     }
-    var switchLink = event.target.closest && event.target.closest('a[data-planner-switch="calendar"]');
-    if (switchLink && window.sessionStorage) {
-      try { window.sessionStorage.setItem('plannerTabSwitch', '1'); } catch (_e) { /* ignore */ }
-    }
   });
 
   function scheduleToastAutoDismiss(root) {
@@ -268,12 +264,6 @@
       document.fonts.ready.then(alignActiveSection);
     });
   }
-  document.addEventListener('click', function(event) {
-    var switchLink = event.target.closest && event.target.closest('a[data-planner-switch="calendar"]');
-    if (switchLink && window.sessionStorage) {
-      try { window.sessionStorage.setItem('plannerTabSwitch', '1'); } catch (_e) { /* ignore */ }
-    }
-  });
 })(window, document);
 
 (function() {

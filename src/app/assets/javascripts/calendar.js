@@ -93,25 +93,14 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   var viewerMonth = normalizeCalendarPart(viewerParams.get('month'), 1, 12);
-  var fromPlannerSwitch = false;
-  try {
-    if (window.sessionStorage && window.sessionStorage.getItem('plannerTabSwitch') === '1') {
-      fromPlannerSwitch = true;
-      window.sessionStorage.removeItem('plannerTabSwitch');
-    }
-  } catch (_e) { /* ignore storage errors */ }
-
   var browserToday = new Date();
-  var selectedYear = calendarRoot && calendarRoot.getAttribute('data-selected-year');
-  var currentMonth = !fromPlannerSwitch && selectedYear === String(browserToday.getFullYear())
-    ? String(browserToday.getMonth() + 1)
-    : null;
   var scrollTargetMonth = normalizeCalendarPart(
     scrollTarget && scrollTarget.getAttribute('data-month'),
     1,
     12
   );
-  var targetMonth = viewerMonth || (fromPlannerSwitch ? null : (scrollTargetMonth || currentMonth));
+  // Only auto-scroll when a specific month/day was explicitly requested (e.g. "Go to Today" or clicking a trip).
+  var targetMonth = viewerMonth || scrollTargetMonth;
   var targetDay = viewerMonth
     ? normalizeCalendarPart(viewerParams.get('day'), 1, 31)
     : normalizeCalendarPart(scrollTarget && scrollTarget.getAttribute('data-day'), 1, 31);
@@ -203,31 +192,11 @@ document.addEventListener('DOMContentLoaded', function() {
       : browserToday.toISOString().split('T')[0];
   }
 
-  // Highlight current day
+  // Highlight current day (without auto-scrolling; "Go to Today" scrolls explicitly)
   var currentDayCell = document.querySelector('[data-date="' + currentDayKey() + '"]');
   
   if (currentDayCell) {
     currentDayCell.classList.add('current-day');
-    
-    // Only scroll to current day if we're NOT scrolling to a specific month
-    // and NOT arriving from the planner Trips | Calendar | Visas switcher
-    if (!targetMonth && !fromPlannerSwitch) {
-      // Use requestAnimationFrame to batch layout reads and avoid forced reflow
-      requestAnimationFrame(function() {
-        setTimeout(function() {
-          if (initialScrollCancelled) return;
-          // Batch all layout reads together
-          var rect = currentDayCell.getBoundingClientRect();
-          var yOffset = -dayScrollOffset();
-          var y = rect.top + window.pageYOffset + yOffset;
-          
-          // Only scroll if current day is not visible
-          if (rect.top < 0 || rect.bottom > window.innerHeight) {
-            window.scrollTo({ top: y, behavior: 'instant' });
-          }
-        }, 500);
-      });
-    }
   }
   window.CalendarPresentation.initializeDayNavigation();
 });

@@ -49,17 +49,9 @@ class DaysController < ApplicationController
     
     @selected_year = requested_year
     
-    # Set month and day for scrolling
-    # Only default to current month if:
-    # 1. Month param is provided, OR
-    # 2. Year is current year (or no year specified)
-    if params[:month].present?
-      @scroll_to_month = params[:month].to_i
-    elsif params[:year].blank? || @selected_year == default_calendar_date.year
-      @scroll_to_month = default_calendar_date.month
-    else
-      @scroll_to_month = nil # Don't scroll if viewing a different year without month param
-    end
+    # Only scroll when an explicit month/day target is requested (e.g. "Go to Today",
+    # clicking a trip row, or deep-linking to a date). Browsing years stays at the top.
+    @scroll_to_month = params[:month].present? ? params[:month].to_i : nil
     
     # Set specific day for scrolling and highlighting
     @scroll_to_day = if params[:day].present?

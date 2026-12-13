@@ -51,6 +51,7 @@ en:
     status_days_over:
       one: "%{count} day over on %{date}"
       other: "%{count} days over on %{date}"
+    status_in_schengen: In Schengen
     status_outside_schengen: Outside Schengen
     status_within_limit: Within limit
     stay_duration: "%{days} %{unit}, including arrival and departure."

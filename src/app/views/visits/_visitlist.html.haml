@@ -45,14 +45,16 @@
               %tr.clickable-visit-row.trip-row{'data-clickable-row': 'true', 'data-entry-year': visit.entry_date.year, 'data-entry-month': visit.entry_date.month, 'data-entry-day': visit.entry_date.day}
                 %th.trip-destination{scope: "row"}
                   %span.trip-country-name= visit.country.name
-                  - if !freedom_of_movement && !visit.schengen?
-                    %small.trip-meta-note= t('visits.status_outside_schengen')
-                  - if current_person.visa_required? && visit.schengen?
-                    - if visit.visa_exists?
-                      %small.trip-meta-note{class: ('text-danger fw-semibold' if visa_entry_issue || visa_days_issue)}
-                        = "#{visit.visa_entry_count} #{t('common.of')} #{visit.visa_entries_allowed == 0 ? t('visits.multi') : visit.visa_entries_allowed}"
-                    - else
-                      %small.trip-meta-note.text-danger.fw-semibold= t('visits.visa_required')
+                  - unless freedom_of_movement
+                    %small.trip-meta-note
+                      = visit.schengen? ? t('visits.status_in_schengen') : t('visits.status_outside_schengen')
+                      - if current_person.visa_required? && visit.schengen?
+                        %span.mx-1{"aria-hidden": "true"} ·
+                        - if visit.visa_exists?
+                          %span{class: ('text-danger fw-semibold' if visa_entry_issue || visa_days_issue)}
+                            = "#{visit.visa_entry_count} #{t('common.of')} #{visit.visa_entries_allowed == 0 ? t('visits.multi') : visit.visa_entries_allowed}"
+                        - else
+                          %span.text-danger.fw-semibold= t('visits.visa_required')
                 %td.trip-dates
                   %span.text-nowrap= l(visit.entry_date, format: :travel)
                   = t('common.to')

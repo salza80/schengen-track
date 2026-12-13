@@ -28,6 +28,13 @@
             $(this).data('opening-focus', event.target);
           }
         })
+        .off('focusout.modalFocusGuard')
+        .on('focusout.modalFocusGuard', function(event) {
+          var modal = bootstrap.Modal.getInstance(this);
+          if (modal && modal._isTransitioning && $(this).data('opening-focus') === event.target && event.relatedTarget !== this) {
+            $(this).removeData('opening-focus');
+          }
+        })
         .off('shown.bs.modal.focusGuard')
         .on('shown.bs.modal.focusGuard', function() {
           // Bootstrap focuses the dialog when the animation finishes. Preserve

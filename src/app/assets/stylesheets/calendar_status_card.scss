@@ -162,11 +162,11 @@
 
     .status-card-globe {
       position: absolute;
-      inset-inline-end: -24px;
+      inset-inline-end: -34px;
       top: -30px;
       width: 152px;
       height: auto;
-      opacity: 0.72;
+      opacity: 0.54;
       z-index: 0;
       pointer-events: auto;
       cursor: grab;
@@ -308,18 +308,15 @@
     &::-webkit-details-marker {
       display: none;
     }
-
-    &::after {
-      content: "\f078";
-      font-family: "Font Awesome 6 Free";
-      font-weight: 900;
-      font-size: 0.7rem;
-      color: $brand-muted;
-      transition: transform 0.15s ease;
-    }
   }
 
-  &[open] .calendar-legend-mobile-summary::after {
+  .calendar-legend-mobile-chevron {
+    font-size: 0.7rem;
+    color: $brand-muted;
+    transition: transform 0.15s ease;
+  }
+
+  &[open] .calendar-legend-mobile-chevron {
     transform: rotate(180deg);
   }
 

@@ -227,7 +227,7 @@ ar:
         title: رحلتان ضمن حد متحرك واحد
       eyebrow: مخطط شنغن 90/180
       faq_subtitle: إجابات سريعة لأكثر الأسئلة شيوعاً حول موعد العودة وحد الأيام.
-      fine_print: مجاني للبدء. لا يلزم إنشاء حساب.
+      fine_print: مجاني · لا يلزم حساب
       guide_bar_text: هل تحتاج الدليل الكامل أو الدول المعفاة من التأشيرة أو تحديثات ETIAS؟
       headline_accent: في منطقة شنغن؟
       headline_prefix: كم يوماً متبقياً لك
@@ -260,6 +260,7 @@ ar:
       european_commision_link: المفوضية الأوروبية
       length_of_stay_calculation_title: كيف يحسب %{nationality_plural} مدة الإقامة؟
       no_additional_visa_waiver_description: لا، %{country} لا يملك اتفاقيات إعفاء إضافية مع دول شنغن.
+      see_details: عرض المتطلبات كاملة
       short_stay_heading: "%{country}: متطلبات تأشيرة الإقامة القصيرة"
       tourist_travel_requirements_title: متطلبات دخول وإقامة السياح لـ %{nationality_plural}
       visa_exempt: لا. مواطنو %{country} معفون من الحصول على تأشيرة قبل الدخول.

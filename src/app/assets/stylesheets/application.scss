@@ -46,19 +46,37 @@
   }
 }
 
-// Bootstrap derives info alerts from $info, which gives the purple theme color
-// a warm pink surface. Keep the purple accent but use the theme's cool lavender
-// information surface for every info alert.
+// Bootstrap derives info alerts from $info (a legacy purple). Use the brand blue
+// accent with the cool information surface so every info callout stays on-palette.
 .alert-info {
   color: $gray-700;
   background-color: $alert-info-bg;
   background-image: none;
   border-color: $alert-info-border;
-  border-inline-start: 4px solid $info;
+  border-inline-start: 4px solid $brand-blue;
 
   i {
-    color: $info;
+    color: $brand-blue;
   }
+}
+
+// $secondary is white in this theme, which made outline/secondary buttons invisible
+// on white cards. Render them as quiet ghost buttons that match the system.
+.btn-secondary,
+.btn-outline-secondary {
+  --bs-btn-color: #{$brand-ink};
+  --bs-btn-bg: #{$white};
+  --bs-btn-border-color: #9bb9d0;
+  --bs-btn-hover-color: #{$brand-blue};
+  --bs-btn-hover-bg: #edf6fd;
+  --bs-btn-hover-border-color: #{$brand-blue};
+  --bs-btn-active-color: #{$brand-blue};
+  --bs-btn-active-bg: #e2effa;
+  --bs-btn-active-border-color: #{$brand-blue};
+  --bs-btn-disabled-color: #{$brand-muted};
+  --bs-btn-disabled-bg: #{$white};
+  --bs-btn-disabled-border-color: #{$brand-line};
+  --bs-btn-focus-shadow-rgb: 7, 93, 168;
 }
 
 .alert-success {
@@ -154,6 +172,25 @@ body {
 
 body > main {
   min-height: calc(100vh - 160px);
+}
+
+// Shared page frame: on very wide screens keep the header content, page grid and
+// footer on one centred 1440px frame so their left edges line up.
+$site-frame-max: 1440px;
+
+body > main.container-fluid,
+.site-footer-inner {
+  max-width: $site-frame-max;
+  margin-inline: auto;
+}
+
+.site-header {
+  padding-inline: max(0px, calc((100% - #{$site-frame-max}) / 2));
+}
+
+// Collapse ad slots that Google leaves unfilled instead of showing an empty band.
+ins.adsense-slot[data-ad-status="unfilled"] {
+  display: none !important;
 }
 
 a:focus-visible,

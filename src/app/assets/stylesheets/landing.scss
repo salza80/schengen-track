@@ -24,7 +24,12 @@
 
     .landing-hero-title {
       margin-top: 0;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+    }
+
+    .landing-fine {
+      margin-top: 8px;
+      font-size: 0.82rem;
     }
   }
 }
@@ -55,12 +60,13 @@
 }
 
 .landing-hero-title {
-  font-size: clamp(2.25rem, 4.6vw, 4rem);
+  font-size: clamp(2rem, 4.6vw, 4rem);
   letter-spacing: -0.045em;
-  line-height: 1.04;
+  line-height: 1.06;
   margin: 18px 0 18px;
   font-weight: 800;
   color: $brand-ink;
+  text-wrap: balance;
 
   span {
     display: block;
@@ -209,27 +215,36 @@ html[dir="rtl"] .landing-globe {
   }
 }
 
+// Pause/resume control sits in the top corner over the globe so it never collides
+// with hero copy or call-to-action buttons; the ::before extends the touch target.
 .globe-motion-toggle {
   position: absolute;
-  inset-inline-end: 0.65rem;
-  bottom: 0.55rem;
+  inset-inline-end: 0.6rem;
+  top: 0.6rem;
+  bottom: auto;
   z-index: 2;
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  background: rgba(16, 47, 87, 0.58);
-  color: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(16, 47, 87, 0.66);
+  color: rgba(255, 255, 255, 0.92);
   font-size: 0.65rem;
   line-height: 1;
   padding: 0;
   cursor: pointer;
-  opacity: 0.45;
+  opacity: 0.7;
   transition: opacity 0.15s ease, background-color 0.15s ease;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -7px;
+  }
 
   &:hover,
   &:focus-visible {

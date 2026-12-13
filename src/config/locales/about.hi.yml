@@ -227,7 +227,7 @@ hi:
         title: दो यात्राएं, एक रोलिंग सीमा
       eyebrow: शेंगेन 90/180 प्लानर
       faq_subtitle: वापसी की तारीख और 90/180 दिन की सीमा से जुड़े सबसे आम सवालों के त्वरित उत्तर।
-      fine_print: शुरू करने के लिए निःशुल्क। खाते की आवश्यकता नहीं।
+      fine_print: निःशुल्क · खाते की आवश्यकता नहीं
       guide_bar_text: क्या आपको पूरी गाइड, वीज़ा-मुक्त देशों की सूची या ETIAS जानकारी चाहिए?
       headline_accent: बचे हैं?
       headline_prefix: आपके पास कितने शेंगेन दिन
@@ -261,6 +261,7 @@ hi:
       european_commision_link: यूरोपीय आयोग
       length_of_stay_calculation_title: "%{nationality_plural} को रहने की अनुमति में अंतराल की गणना करते समय कौनसी गणना का उपयोग करना चाहिए?"
       no_additional_visa_waiver_description: नहीं। %{country} के पास कोई शेंगेन क्षेत्र के देशों के साथ कोई अतिरिक्त वीज़ा छूट समझौते नहीं हैं।
+      see_details: सभी आवश्यकताएँ देखें
       short_stay_heading: "%{country}: शॉर्ट-स्टे वीज़ा आवश्यकताएँ"
       tourist_travel_requirements_title: शेंगेन / यूरोप पर्यटक यात्रा प्रवेश और रहने की आवश्यकताएँ %{nationality_plural} के लिए
       visa_exempt: नहीं। %{country} के लोगों को प्रवेश से पहले शेंगेन वीज़ा प्राप्त करने की ज़रूरत नहीं होती है।

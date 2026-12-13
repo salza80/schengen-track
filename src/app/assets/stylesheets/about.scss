@@ -44,15 +44,6 @@ a.nationality_anchor {
     }
   }
 
-  .guide-hero-eyebrow {
-    font-size: 0.78rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    font-weight: 800;
-    color: $brand-lime;
-    margin: 0 0 0.6rem;
-  }
-
   h1 {
     color: $white;
     font-size: clamp(1.85rem, 3.4vw, 2.75rem);
@@ -130,6 +121,21 @@ a.nationality_anchor {
 
 html[dir="rtl"] .guide-hero-globe {
   mask-image: linear-gradient(270deg, transparent 0%, black 35%);
+}
+
+// On phones, push the globe further into the corner and soften it so the
+// white hero copy keeps full contrast.
+@media (max-width: 575px) {
+  .guide-hero-globe {
+    width: 250px;
+    inset-inline-end: -80px;
+    top: -60px;
+    opacity: 0.5;
+  }
+
+  .guide-hero .guide-hero-actions .btn {
+    width: 100%;
+  }
 }
 
 // Compact mobile "On this page" jump menu

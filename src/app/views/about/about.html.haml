@@ -19,16 +19,25 @@
 
   .col-lg-8{role: "main"}
     .about-section.about-page-section
-      %header.guide-hero.mb-4
+      %header.guide-hero.mb-4{class: ('guide-hero-nationality' if @country)}
         = render 'shared/brand_globe', id_prefix: 'guide', css_class: 'guide-hero-globe'
         .guide-hero-content
-          %p.guide-hero-eyebrow= t('about.home.eyebrow')
-          %h1#intro.mb-2
-            = t('about.about.title')
-          %p.guide-hero-lead.mb-3
-            = t('about.about.calculator_description')
-          .guide-hero-actions
-            = link_to t('about.about.get_started'), days_path(locale: I18n.locale), class: "btn btn-add btn-lg btn-calendar-start", "aria-label": t('about.about.get_started')
+          - if @country
+            - visa_answer_key = { 'F' => 'visa_not_required', 'V' => 'visa_required' }.fetch(@country.visa_required, 'visa_exempt')
+            %h1#intro.mb-2
+              = t('about.nationality.short_stay_heading', country: @country.name)
+            %p.guide-hero-lead.mb-3
+              = t("about.nationality.#{visa_answer_key}", country: @country.name)
+            .guide-hero-actions
+              = link_to t('about.about.get_started'), days_path(locale: I18n.locale), class: "btn btn-add btn-lg btn-calendar-start", "aria-label": t('about.about.get_started')
+              = link_to t('about.nationality.see_details'), '#nationality', class: 'btn btn-outline-light btn-lg guide-hero-secondary'
+          - else
+            %h1#intro.mb-2
+              = t('about.about.title')
+            %p.guide-hero-lead.mb-3
+              = t('about.about.calculator_description')
+            .guide-hero-actions
+              = link_to t('about.about.get_started'), days_path(locale: I18n.locale), class: "btn btn-add btn-lg btn-calendar-start", "aria-label": t('about.about.get_started')
 
       %details.guide-mobile-toc.d-lg-none.mb-4
         %summary.guide-mobile-toc-summary= t('about.about.on_this_page')

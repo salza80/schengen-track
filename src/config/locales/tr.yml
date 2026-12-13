@@ -49,6 +49,7 @@ tr:
     'no': Hayır
     no_account_signed_in: Oturum açılmadı
     of: toplam
+    or: veya
     person_not_set: Belirtilmedi
     planner: Planlayıcı
     privacy_policy: Gizlilik Politikası

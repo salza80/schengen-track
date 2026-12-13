@@ -227,7 +227,7 @@ de:
         title: Zwei Reisen, ein rollierendes Limit
       eyebrow: Schengen-90/180-Planer
       faq_subtitle: Schnelle Antworten auf die häufigsten Fragen zu Rückkehrdatum und Aufenthaltsdauer.
-      fine_print: Kostenlos nutzbar. Kein Konto erforderlich.
+      fine_print: Kostenlos · Kein Konto nötig
       guide_bar_text: Brauchen Sie den vollständigen Leitfaden, visumfreie Länder oder ETIAS-Infos?
       headline_accent: haben Sie noch übrig?
       headline_prefix: Wie viele Schengen-Tage
@@ -261,6 +261,7 @@ de:
       european_commision_link: Europäische Kommission
       length_of_stay_calculation_title: Wie berechnen %{nationality_plural} ihre erlaubte Aufenthaltsdauer?
       no_additional_visa_waiver_description: Nein. %{country} hat keine zusätzlichen Visa-Waiver-Vereinbarungen mit Ländern im Schengen-Raum.
+      see_details: Alle Anforderungen ansehen
       short_stay_heading: "%{country}: Kurzaufenthalts-Visabestimmungen"
       tourist_travel_requirements_title: Schengen / Europäische Touristenreise Einreise- und Aufenthaltsbestimmungen für %{nationality_plural}
       visa_exempt: Nein. Personen aus %{country} sind von der Pflicht befreit, vor der Einreise ein Schengen-Visum zu erhalten.

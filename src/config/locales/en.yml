@@ -44,13 +44,14 @@ en:
     'no': 'No'
     no_account_signed_in: No account signed in
     of: of
+    or: or
     person_not_set: Not set
     planner: Planner
     privacy_policy: Privacy Policy
     register_to_save: Register to keep your plans
     save: Save
     schengen_calculator: Schengen Calculator
-    select_nationality: Select your Nationality
+    select_nationality: Select your nationality
     signed_in_account: Signed in
     to: to
     toggle_navigation: Toggle navigation

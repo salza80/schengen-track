@@ -11,7 +11,7 @@
         <span><%= t('log_in_page.log_in_with_facebook') %></span>
       <% end %>
 
-      <div class="auth-divider" aria-hidden="true"></div>
+      <div class="auth-divider" aria-hidden="true"><%= t('common.or') %></div>
 
       <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { id: 'login' }) do |f| %>
         <div class="mb-3">

@@ -227,7 +227,7 @@ zh-CN:
         title: 两段行程，同一滚动上限
       eyebrow: 申根 90/180 规划工具
       faq_subtitle: 快速解答关于再次入境申根与天数计算的常见问题。
-      fine_print: 免费开始使用，无需注册账号。
+      fine_print: 完全免费 · 无需注册
       guide_bar_text: 需要完整规则指南、免签国家列表或 ETIAS 最新说明？
       headline_accent: 申根停留天数？
       headline_prefix: 您还剩多少
@@ -261,6 +261,7 @@ zh-CN:
       european_commision_link: 欧洲委员会
       length_of_stay_calculation_title: "%{nationality_plural}在计算允许停留期限时需要使用哪种计算方式？"
       no_additional_visa_waiver_description: 没有。%{country}与申根区国家没有签订任何额外的签证豁免协议。
+      see_details: 查看完整要求
       short_stay_heading: "%{country}：短期签证要求"
       tourist_travel_requirements_title: "%{nationality_plural}的申根/欧洲旅游入境和停留要求"
       visa_exempt: 不需要。%{country}的人在入境前免除申请申根签证的要求。

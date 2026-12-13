@@ -227,7 +227,7 @@ tr:
         title: İki seyahat, tek hareketli sınır
       eyebrow: Schengen 90/180 planlayıcı
       faq_subtitle: Schengen dönüş tarihi ve gün limiti hakkında en sık sorulan sorulara hızlı yanıtlar.
-      fine_print: Başlamak ücretsiz. Hesap gerekmez.
+      fine_print: Ücretsiz · Hesap gerekmez
       guide_bar_text: Tam rehbere, vizesiz ülkelere veya ETIAS güncellemelerine mi ihtiyacınız var?
       headline_accent: kaldı?
       headline_prefix: Kaç Schengen gününüz
@@ -261,6 +261,7 @@ tr:
       european_commision_link: Avrupa Komisyonu
       length_of_stay_calculation_title: "%{nationality_plural} için kalış süresi izni hesaplanırken hangi hesaplama kullanılmalıdır?"
       no_additional_visa_waiver_description: Hayır. %{country}, Schengen Bölgesindeki ülkelerle herhangi bir ek vize muafiyet anlaşmasına sahip değildir.
+      see_details: Tüm gereksinimleri görün
       short_stay_heading: "%{country}: kısa süreli vize gereksinimleri"
       tourist_travel_requirements_title: "%{nationality_plural} için Schengen / Avrupa turistik seyahat giriş ve kalış gereksinimleri"
       visa_exempt: Hayır. %{country} vatandaşları, giriş öncesinde Schengen Vizesi almak zorunda değildir.

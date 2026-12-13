@@ -36,7 +36,8 @@
               %i.fa.fa-trash.me-1{"aria-hidden" => "true"}
               = t('common.delete')
             %button#saveVisitButton.btn.btn-primary{type: "button", "aria-label": (nationality_gate ? t('common.continue') : t('common.save'))}
-              %i.fa.fa-save.me-1{"aria-hidden" => "true"}
+              - unless nationality_gate
+                %i.fa.fa-save.me-1{"aria-hidden" => "true"}
               = nationality_gate ? t('common.continue') : t('common.save')
   
   -# Modal for delete confirmation

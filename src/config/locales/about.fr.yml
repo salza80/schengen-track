@@ -227,7 +227,7 @@ fr:
         title: Deux séjours, une limite glissante
       eyebrow: Planificateur Schengen 90/180
       faq_subtitle: Réponses rapides aux questions les plus fréquentes sur la date de retour et le décompte.
-      fine_print: Gratuit pour commencer. Aucun compte requis.
+      fine_print: Gratuit · Sans compte
       guide_bar_text: Besoin du guide complet, des pays exemptés de visa ou des infos ETIAS ?
       headline_accent: vous reste-t-il ?
       headline_prefix: Combien de jours Schengen
@@ -261,6 +261,7 @@ fr:
       european_commision_link: Commission européenne
       length_of_stay_calculation_title: Comment les %{nationality_plural} calculent-ils leur durée de séjour autorisée ?
       no_additional_visa_waiver_description: Non. %{country} n'a aucun accord d'exonération de visa supplémentaire avec les pays de l'espace Schengen.
+      see_details: Voir toutes les exigences
       short_stay_heading: "%{country} : exigences de visa de court séjour"
       tourist_travel_requirements_title: Exigences d'entrée et de durée de séjour touristique Schengen / Europe pour les %{nationality_plural}
       visa_exempt: Non. Les personnes de %{country} sont exemptées d'obtenir un visa Schengen avant d'entrer.

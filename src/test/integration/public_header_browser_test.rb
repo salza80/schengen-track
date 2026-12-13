@@ -108,7 +108,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     assert_equal 'rgba(237, 246, 253, 1)', notice.style('background-color')['background-color']
     assert_equal 'none', notice.style('background-image')['background-image']
     assert_equal 'rgba(197, 218, 236, 1)', notice.style('border-top-color')['border-top-color']
-    assert_equal 'rgba(91, 75, 138, 1)', icon.style('color')['color']
+    assert_equal 'rgba(7, 93, 168, 1)', icon.style('color')['color']
   end
 
   test 'calendar uses one consistent summary until the desktop sidebar appears' do

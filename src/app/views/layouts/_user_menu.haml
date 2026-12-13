@@ -74,6 +74,6 @@
         = t('common.log_out')
 - else
   %li.nav-item.header-auth-item.d-flex.align-items-center.justify-content-end
-    = link_to new_user_session_path(locale: I18n.locale), class: 'btn btn-primary btn-md header-auth-button ms-2' do
+    = link_to new_user_session_path(locale: I18n.locale), class: 'btn btn-outline-primary btn-md header-auth-button ms-2' do
       %i.fa.fa-sign-in-alt.me-2{"aria-hidden": "true"}
       = t('common.login')

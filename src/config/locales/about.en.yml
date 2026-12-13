@@ -229,7 +229,7 @@ en:
         title: Two trips, one rolling limit
       eyebrow: Schengen 90/180 planner
       faq_subtitle: Quick answers to the most common Schengen return-date and allowance questions.
-      fine_print: Free to start. No account required.
+      fine_print: Free · No account needed
       guide_bar_text: Need the complete reference, visa-exempt countries, or ETIAS updates?
       headline_accent: do you have left?
       headline_prefix: How many Schengen days
@@ -263,6 +263,7 @@ en:
       european_commision_link: European Commision
       length_of_stay_calculation_title: How do %{nationality_plural} calculate their allowed length of stay?
       no_additional_visa_waiver_description: No. %{country} does not have any additional visa waiver agreements with countries in the Schengen Area.
+      see_details: See full requirements
       short_stay_heading: "%{country}: short-stay visa requirements"
       tourist_travel_requirements_title: Schengen / Europe tourist travel entry and length of stay requirements for %{nationality_plural}
       visa_exempt: No. People from %{country} are exempt from having to obtain a Schengen Visa prior to entry.

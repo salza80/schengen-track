@@ -8,7 +8,7 @@ en:
     register_link: Register
     remember_me_label: Remember me
     reset_password_link: Reset Password
-    title: Log In
+    title: Log in
   my_details_page:
     delete_account: Delete Account
     delete_account_confirm: Are you sure you want to delete your account? All your data will be lost. This action can not be undone.

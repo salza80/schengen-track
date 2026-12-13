@@ -98,20 +98,21 @@
 
 // Quick nationality switcher inside the header account dropdown
 .account-nationality-quick {
-  padding: 0.45rem 0.9rem 0.65rem;
+  padding: 0.55rem 0.75rem 0.7rem;
 
   .account-menu-sublabel {
     display: block;
     font-size: 0.72rem;
     font-weight: 700;
     color: $brand-muted;
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.35rem;
   }
 
   .header-nationality-select {
-    font-size: 0.84rem;
+    min-height: 38px;
+    font-size: 0.86rem;
     border-color: #9bb9d0;
-    border-radius: 0.45rem;
+    border-radius: 0.5rem;
   }
 }
 
@@ -486,7 +487,7 @@ $header-full-breakpoint: 1280px;
       }
 
       .account-menu-section {
-        padding: 0.45rem 0.5rem;
+        padding: 0.55rem 0.55rem;
         border-top: 1px solid $brand-line;
 
         &:first-of-type {
@@ -495,7 +496,7 @@ $header-full-breakpoint: 1280px;
       }
 
       .account-menu-label {
-        padding: 0.25rem 0.55rem 0.35rem;
+        padding: 0.3rem 0.55rem 0.4rem;
         font-size: 0.7rem;
         font-weight: 800;
         letter-spacing: 0.09em;
@@ -504,7 +505,7 @@ $header-full-breakpoint: 1280px;
       }
 
       .dropdown-item {
-        padding: 0.55rem 0.75rem;
+        padding: 0.6rem 0.75rem;
         border-radius: 0.5rem;
         white-space: nowrap;
 
@@ -628,32 +629,60 @@ $header-full-breakpoint: 1280px;
 
       .person-switcher {
         margin-top: 0.5rem;
+        margin-bottom: 0.75rem;
         padding-top: 0.5rem;
-        
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid $brand-line;
+
         .dropdown-toggle {
           width: 100%;
           max-width: none;
+          min-height: 48px;
           text-align: left;
-          padding: 0.75rem 1rem;
+          padding: 0.65rem 1rem;
 
           &::after {
             margin-left: auto;
           }
         }
-        
+
+        .dropdown-menu {
+          margin-top: 0.5rem;
+          box-shadow: 0 8px 22px rgba($brand-navy, 0.1);
+
+          .dropdown-item {
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+          }
+
+          .header-nationality-select {
+            min-height: 44px;
+            font-size: 1rem;
+          }
+        }
+
         .person-info {
           flex: 1;
-          max-width: 8rem;
+          min-width: 0;
+          max-width: none;
           text-align: left;
-          
+
           .person-name {
             font-size: 1rem;
           }
-          
+
           .person-nationality {
             font-size: 0.85rem;
           }
         }
+      }
+
+      .header-mobile-only .nav-link {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        padding: 0.6rem 0.5rem;
       }
       
       .btn {

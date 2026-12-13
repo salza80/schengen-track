@@ -68,7 +68,7 @@
                 - unless freedom_of_movement
                   %td.trip-status
                     - if !visit.schengen?
-                      %span.trip-status-pill.is-outside= t('visits.status_outside_schengen')
+                      %span.trip-status-pill.is-outside= t('visits.status_not_counted')
                     - elsif visit.schengen_overstay?
                       %span.trip-status-pill.is-overstay= t('visits.status_days_over', count: visit.schengen_overstay_days, date: l(visit.exit_date, format: :short))
                     - elsif visa_missing

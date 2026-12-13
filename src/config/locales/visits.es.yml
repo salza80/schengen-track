@@ -52,6 +52,7 @@ es:
       one: "%{count} día de exceso el %{date}"
       other: "%{count} días de exceso el %{date}"
     status_in_schengen: En Schengen
+    status_not_counted: No cuenta
     status_outside_schengen: Fuera de Schengen
     status_within_limit: Dentro del límite
     stay_duration: "%{days} %{unit}, incluidos la llegada y la salida."

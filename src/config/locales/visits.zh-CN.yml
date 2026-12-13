@@ -52,6 +52,7 @@ zh-CN:
       one: "%{date} 超出 %{count} 天"
       other: "%{date} 超出 %{count} 天"
     status_in_schengen: 申根区内
+    status_not_counted: 不计入
     status_outside_schengen: 申根区外
     status_within_limit: 在限额内
     stay_duration: "%{days} %{unit}，包括抵达和离境当天。"

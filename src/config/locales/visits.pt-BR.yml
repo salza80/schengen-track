@@ -52,6 +52,7 @@ pt-BR:
       one: "%{count} dia acima em %{date}"
       other: "%{count} dias acima em %{date}"
     status_in_schengen: Em Schengen
+    status_not_counted: Não conta
     status_outside_schengen: Fora de Schengen
     status_within_limit: Dentro do limite
     stay_duration: "%{days} %{unit}, incluindo chegada e partida."

@@ -52,6 +52,7 @@ fr:
       one: "%{count} jour dépassé le %{date}"
       other: "%{count} jours dépassés le %{date}"
     status_in_schengen: Dans l'espace Schengen
+    status_not_counted: Non compté
     status_outside_schengen: Hors Schengen
     status_within_limit: Dans la limite
     stay_duration: "%{days} %{unit}, arrivée et départ inclus."

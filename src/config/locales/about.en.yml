@@ -8,15 +8,12 @@ en:
         first_paragraph: Some countries have additional Visa waiver agreements with countries within the Schengen area allowing an additional 90 days in a 180 period stay; however, this will be included in the 90 days for other Schengen countries. These additional agreements are often little known by travellers!
         heading: Additional Visa Waiver agreements
         second_paragraph: Currently, the Schengen calculator does not take into account Additional Visa Waiver agreements. Please follow up on this with your own research.
-      additional_visa_waiver_link: Additional Visa Waiver agreements
       airport_transit_guidance_link: Official airport transit visa guidance
       blog_link_intro: 'For some inspiration on using the calculator for an extended travel in Europe:'
       button_text: Open the Schengen Calendar
       calculation_description:
         paragraph: For travelers subject to the 90/180-day rule, the calculator counts days spent in Schengen in each rolling 180-day period. Try different entry and exit dates to compare your remaining days.
-      calculator_description: Track past and planned trips in the Schengen Area.
-      calendar_highlight: See everything at a glance with the interactive Schengen Calendar.
-      calendar_secondary_cta: Color-coded day cards show travel and overstay days and give you quick links to add or adjust visits.
+      calculator_description: Understand the rolling 90/180-day rule, check visa requirements by nationality, and plan your Schengen trips.
       contents_title: Contents
       countries_in_schengen: 'The countries in the Schengen area include: Austria, Belgium, Bulgaria, Croatia, Czech Republic, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Iceland, Italy, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden, Switzerland.'
       definitions:
@@ -55,7 +52,6 @@ en:
         description: Please read the %{link} before using the Schengen Calculator.
         link_text: Disclaimer
         title: Disclaimer
-      disclaimer_link: Disclaimer
       etias_additional_info: ETIAS does not change the Schengen 90/180-day rule.
       etias_coming_soon: The European Commission is targeting April to June 2027 for the launch of ETIAS. Applications are not open, and the EU has not announced an exact launch date. Check the official ETIAS site for the latest status and rollout rules.
       etias_commission_link: European Commission update on the ETIAS launch target
@@ -64,9 +60,9 @@ en:
       etias_link: Official ETIAS Information
       etias_link_url: https://travel-europe.europa.eu/etias/faq
       etias_not_visa: 'Important: ETIAS is not a visa. It is an electronic travel authorisation.'
-      etias_section_link: ETIAS - Travel Authorization
       etias_title: ETIAS - European Travel Authorization
       etias_who_needs: ETIAS will be required for visa-exempt travelers (including the United States, United Kingdom, Australia, Canada, New Zealand, Japan, and others) traveling to European countries that require ETIAS.
+      eu_visa_policy_link: European Commission’s visa-required and visa-exempt lists
       european_commission_link: European Commission
       european_commission_website_link: European Commission Website
       exempt_countries_conditions: Please be aware that there are conditions on some of these countries. For example, citizens of Albania, Bosnia-Herzegovina, Georgia, Moldova, Montenegro, Serbia, and Ukraine are exempt from visa obligation only if the passport contains biometric data. Kosovo citizens are exempt only with biometric passports issued in line with ICAO standards. For the complete and current list with all conditions, please refer to the official EU regulation.
@@ -80,11 +76,21 @@ en:
         q10:
           answer: Yes, the Schengen Calculator is completely free to use. You can calculate your stays, add unlimited travel records, and even register for a free account to save your trips. No credit card required, no hidden fees.
           question: Is the Schengen Calculator free to use?
+        q11:
+          answer: 'It is 90 days across the entire Schengen Area combined, not per country. For example, spending 30 days in Spain and 30 days in France uses 60 days of the same 90-day allowance. Two easy-to-miss cases: Switzerland is in Schengen so days there count, while Ireland is outside Schengen so days there do not count.'
+          question: Is it 90 days per country or 90 days across all of Schengen?
+        q12:
+          answer: Days authorized under a national long-stay (Type D) visa or residence permit in the issuing Schengen country do not count toward the 90/180-day short-stay limit. However, short visits to other Schengen countries generally count toward the 90/180-day limit, and an expiring permit does not automatically grant a fresh 90-day stay — check with the relevant national authorities before staying on.
+          question: Do days on a residence permit or long-stay visa count toward my 90 days?
+        q13:
+          answer: Our planner calculates from the entry and exit dates you enter, whereas the EU Entry/Exit System (EES) uses official border crossing records. Differences usually come from a typo in your dates, an unrecorded or delayed border scan, or days covered by a national permit. Check the official EES FAQ for how to review or correct your border record.
+          question: Why does the EU’s EES checker show a different number of days?
+          source_link: Official EU Entry/Exit System (EES) FAQ
         q2:
-          answer: For each day you spend in Schengen, count that day and the previous 179 days. Both your entry and exit days count. You must not spend more than 90 days in any such window.
+          answer: For each day you spend in Schengen, count that day and the previous 179 days. Both your entry and exit dates count as full calendar days — not 24-hour blocks (for example, entering on Friday and leaving on Sunday counts as 3 days; entering and leaving on Friday counts as 1 day). You must not exceed 90 days in any such window.
           question: How is the 180-day period calculated?
         q3:
-          answer: If you have days left, you may be able to return to Schengen before spending 90 days away. Leaving does not reset the clock. Each day of your planned stay must fit within the 90-day limit when you count that day and the previous 179 days. For example, 1 January to 1 March 2027 uses 60 days, including entry and exit. With no other stays, a return trip from 1 to 30 April uses the remaining 30 days. Staying through 1 May would bring the total to 91. This checks the day count only, not whether you meet the other entry requirements.
+          answer: Leaving Schengen does not reset your 90 days. If you have days left, you may be able to return before spending 90 days away, as long as each day of your planned stay fits within 90 days when you count that day and the previous 179 days. For example, 1 January to 1 March 2027 uses 60 days, including entry and exit. With no other stays, a return trip from 1 to 30 April uses the remaining 30 days. Staying through 1 May would bring the total to 91. This checks the day count only, not whether you meet the other entry requirements.
           calculator_link: Check your dates with the Schengen Calculator
           question: When can I return to Schengen after leaving?
           source_link: European Commission short-stay calculator and guide
@@ -108,8 +114,7 @@ en:
           question: Can I use the Schengen Calculator if I have a Schengen visa?
         title: Frequently Asked Questions
       faq_link: Frequently Asked Questions
-      field_definitions_link: Field Name Definitions
-      get_started: View the calendar to get started
+      get_started: Check my dates
       how_to_use:
         entry_methods_note: Prefer precision? Use the Trips page for exact entry and exit dates, or click any day in the calendar to add or adjust a trip—both views stay in sync.
         people:
@@ -139,7 +144,6 @@ en:
           title: 'Step 5:'
         title: How to use the Schengen Calculator
       how_to_use_link: How to use the Schengen Calculator
-      introduction: Introduction
       last_updated:
         description: 'Last Updated: %{date}'
         title: Last Updated
@@ -153,7 +157,6 @@ en:
           description: The Schengen Calculator does not give any information on visa, entry requirements, or length of stay requirements for countries outside of the Schengen Area. These will be marked N/A – Not Applicable.
           title: Countries outside of the Schengen Area
         title: Limitations
-      limitations_link: Limitations
       more_information_link: GOV.UK guidance on travelling to the Schengen Area
       nationality_dependent_visa_requirement: 'Depending on your nationality, you may need to apply for a Short Stay Schengen Visa before entering the Schengen area. The EU has a list of countries whose citizens must apply for a visa, and a list of countries that are exempt from this requirement. For the current official list, refer to the EU regulation linked below. The following visa-exempt countries and territories are included in the current data used by this calculator:
 
@@ -163,21 +166,20 @@ en:
         heading: Schengen / Europe tourist travel entry and length of stay requirements for my nationality
         select_prompt: Select your country of citizenship
       new_definition_as_of_2013: New definition as of 2013
-      new_definition_link: New definition as of 2013
-      new_rules_from: New rules from %{date}
-      non_eu_visa_requirement: If you are from any other country (outside of the EU), you will need to apply for a Visa before you travel. The visa will specify the length of time it is valid, and the number of entries (of multi entry – unlimited) that are allowed. Please note that the “90 days in any 180 day period” still applies regardless of the Visa beginning and end dates. Use the Schengen calculator to enter your visa details, and to help calculate your allowed length of stay.
+      non_eu_visa_requirement_html: Whether you need a short-stay Schengen visa depends on your nationality. See the %{link} for the official country lists and exemptions.
+      on_this_page: On this page
+      rule_summary: Most short-stay travelers can spend up to 90 days in the Schengen Area within any rolling 180-day period. Both your entry and exit days count, and leaving does not reset the clock.
       schengen_area_description: The Schengen Area comprises 29 European countries without internal borders. Citizens, as well as many non-EU nationals, business people, and tourists, can freely circulate without facing border checks. Since 1985, it has expanded to include almost all EU states and a few associated non-EU countries.
       schengen_area_link: What is the Schengen Area
-      title: About the Schengen 90/180 Calculator
+      title: Schengen 90/180-day guide
       travelling_in_schengen: Travelling in the Schengen Area
-      travelling_link: Travelling in the Schengen Area
       uk_citizens: UK Citizens / BREXIT
       uk_citizens_can_use: As of %{date}, UK citizens can use the Schengen Calculator to track the 90 days allowed in any 180-day period for tourist visits to the Schengen Area.
-      uk_citizens_link: UK Citizens
-      useful_for_planning: It is especially useful for planning travel in Europe that will likely exceed 90 days. By traveling and spending time in and out of the Schengen Area strategically to lengthen your travels. If you are traveling between countries often it can be difficult to track how long you have spent in the Schengen Area, remember which countries are in the Schengen Area, and to calculate when you are able to return after spending time outside. Just enter your nationality, your previous travel and planned travel into the calculator, and it will work out the rest.
       visa_requirements: Visa Requirements
       visa_requirements_link: Visa Requirements
       what_is_schengen: What is the Schengen Area
+      worked_example_label: 'Worked example:'
+      worked_example_text: Staying 1 January to 1 March 2027 (60 days) and leaving for 30 days leaves 30 days for a return trip from 1 to 30 April 2027. Staying through 1 May would bring the rolling total to 91 days.
     datadeletion:
       conclusion: Your account and all data will be deleted. This action can not be undone.
       step1: Log in to your account
@@ -195,36 +197,48 @@ en:
     home:
       example:
         days_template: "%{count} days"
-        departure_label: Change the planned exit
         disclaimer: Example only. A day-count estimate, not permission to enter.
-        exit_apr_29: 29 April
-        exit_apr_30: 30 April
-        exit_may_1: 1 May
-        first_stay_label: First stay
-        first_stay_range: 1 Jan–1 Mar
         metric_template: "%{used} of 90 days"
-        outside_label: Outside Schengen
-        outside_range: 2–31 Mar
-        planned_label: Planned stay
-        planned_range_apr_29: 1–29 Apr
-        planned_range_apr_30: 1–30 Apr
-        planned_range_may_1: 1 Apr–1 May
-        result_template: Used on %{date} · %{status}
-        status_left: 1 day left
-        status_over: 1 day over the limit
-        status_zero: No days left
+        scenarios:
+          limit:
+            col1_label: First stay
+            col1_range: 1 Jan–1 Mar
+            col2_label: Outside Schengen
+            col2_range: 2 Mar–31 Mar
+            col3_label: Planned return
+            col3_range: 1 Apr–1 May
+            col3_range_ok: 1 Apr–30 Apr
+            exit_ok: 30 Apr (90/90)
+            exit_over: 1 May (91/90)
+            result: On 1 May · 1 day over the limit
+            result_ok: On 30 Apr · At the 90-day limit
+            tab: 90-day limit
+            takeaway: Leaving does not reset the clock — exit by 30 April to stay within 90 days.
+            toggle_label: 'Compare exit date:'
+          rolloff:
+            col1_label: Jan–Apr stays
+            col1_range: 60d + 30d used
+            col2_label: Wait outside
+            col2_range: 1 May–30 Jun
+            col3_label: Summer return
+            col3_range: 1 Jul–29 Aug
+            result: On 29 Aug · 60 earlier days rolled off during this trip
+            tab: Rolling window
+            takeaway: From 1 July, January days drop out of the 180-day window — unlocking 60 fresh days.
         tag: Interactive example · 2027
         title: Two trips, one rolling limit
       eyebrow: Schengen 90/180 planner
       faq_subtitle: Quick answers to the most common Schengen return-date and allowance questions.
-      fine_print: Free to start. No account required.
+      fine_print: Free · No account needed
       guide_bar_text: Need the complete reference, visa-exempt countries, or ETIAS updates?
       headline_accent: do you have left?
       headline_prefix: How many Schengen days
-      lead: Add past stays and future trips. See how many days you’ll have left and when a plan would put you over the rolling limit.
+      lead: Enter past and planned trips to see how many Schengen days you have left.
+      nationality_heading: Do I need a Schengen visa?
       open_calendar: Open the Calendar
       primary_cta: Add your first trip
       read_full_guide: Read the full 90/180 guide
+      returning_cta: Go to my planner
       rules:
         card_1_body: On every day you are in Schengen, count that day and the previous 179 days. Your total must stay at 90 days or fewer.
         card_1_title: Rolling 180-day window
@@ -237,7 +251,7 @@ en:
         heading: How the 90/180-day rule works
         subtitle: The window moves with you every day. Leaving the Schengen Area does not reset it.
       secondary_cta: Try an example
-      see_all_faqs: See all 10 FAQs and full guide
+      see_all_faqs: See all FAQs
     link: About
     nationality:
       additional_visa_waiver_description: "%{country} does have additional visa waiver agreements with some Schengen countries. These agreements may allow you to stay in the Schengen area for longer than 90 days. You should exercise caution if you plan to do this, and seek advice before you travel. Note the Schengen Calculator does not take additional visa waiver agreements into account in its calculations.\n"
@@ -250,7 +264,8 @@ en:
       european_commision_link: European Commision
       length_of_stay_calculation_title: How do %{nationality_plural} calculate their allowed length of stay?
       no_additional_visa_waiver_description: No. %{country} does not have any additional visa waiver agreements with countries in the Schengen Area.
-      schengen_visa_requirement_title: Do %{nationality_plural} need to apply for a Schengen Tourist Visa before entry?
+      see_details: See full requirements
+      short_stay_heading: "%{country}: short-stay visa requirements"
       tourist_travel_requirements_title: Schengen / Europe tourist travel entry and length of stay requirements for %{nationality_plural}
       visa_exempt: No. People from %{country} are exempt from having to obtain a Schengen Visa prior to entry.
       visa_not_required: No. People from %{country} have freedom of movement within the EU.

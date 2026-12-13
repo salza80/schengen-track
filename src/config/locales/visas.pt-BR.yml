@@ -10,4 +10,9 @@ pt-BR:
     edit_title: Editar Visto Schengen
     list_caption: Lista de Vistos Schengen para usar no cálculo.
     no_visas: Nenhum visto ainda
+    page_description: Adicione as datas de validade e o limite de entradas do seu visto Schengen para verificar suas viagens planejadas.
+    page_title: Vistos Schengen
+    status_active: Ativo
+    status_expired: Expirado
+    status_upcoming: Próximo
     to: até

@@ -13,47 +13,50 @@
           %span= t('about.home.headline_accent')
         %p.landing-hero-lead= t('about.home.lead')
         .landing-actions
-          = link_to t('about.home.primary_cta'), calculator_visits_path(locale: I18n.locale, open: 'trip'), class: 'btn btn-primary landing-btn-primary'
+          = link_to t('about.home.primary_cta'), calculator_visits_path(locale: I18n.locale, open: 'trip'), class: 'btn btn-add landing-btn-primary', data: { returning_cta: 'true', returning_label: t('about.home.returning_cta'), returning_href: private_visits_path(locale: I18n.locale) }
         %p.landing-fine= t('about.home.fine_print')
 
-      %article.landing-demo#example{aria: { labelledby: 'landing-example-title' }, data: { metric_template: t('about.home.example.metric_template'), result_template: t('about.home.example.result_template'), status_left: t('about.home.example.status_left'), status_zero: t('about.home.example.status_zero'), status_over: t('about.home.example.status_over'), days_template: t('about.home.example.days_template') }}
+      %article.landing-demo#example{aria: { labelledby: 'landing-example-title' }}
         .landing-demo-head
           = render 'shared/brand_globe', id_prefix: 'landing', css_class: 'landing-globe'
 
           %span.landing-demo-tag= t('about.home.example.tag')
           %div{'aria-live': 'polite', 'aria-atomic': 'true'}
             %p.landing-demo-metric#landing-example-metric= t('about.home.example.metric_template', used: 90)
-            %p.landing-demo-result#landing-example-result-date= t('about.home.example.result_template', date: t('about.home.example.exit_apr_30'), status: t('about.home.example.status_zero'))
+            %p.landing-demo-result#landing-example-result-date= t('about.home.example.scenarios.limit.result_ok')
 
         .landing-demo-body
           %h2#landing-example-title= t('about.home.example.title')
+          .landing-scenario-tabs{role: 'tablist', 'aria-label': t('about.home.example.title')}
+            %button.landing-scenario-btn.is-active{type: 'button', role: 'tab', 'aria-selected': 'true', tabindex: '0', data: { scenario: 'limit', metric: t('about.home.example.metric_template', used: 90), result: t('about.home.example.scenarios.limit.result_ok'), over: 'false', rail_past: '60', rail_away: '15', rail_planned: '25', col1_label: t('about.home.example.scenarios.limit.col1_label'), col1_range: t('about.home.example.scenarios.limit.col1_range'), col1_days: t('about.home.example.days_template', count: 60), col2_label: t('about.home.example.scenarios.limit.col2_label'), col2_range: t('about.home.example.scenarios.limit.col2_range'), col2_days: t('about.home.example.days_template', count: 30), col3_label: t('about.home.example.scenarios.limit.col3_label'), col3_range: t('about.home.example.scenarios.limit.col3_range_ok'), col3_days: t('about.home.example.days_template', count: 30), takeaway: t('about.home.example.scenarios.limit.takeaway') }}= t('about.home.example.scenarios.limit.tab')
+            %button.landing-scenario-btn{type: 'button', role: 'tab', 'aria-selected': 'false', tabindex: '-1', data: { scenario: 'rolloff', metric: t('about.home.example.metric_template', used: 90), result: t('about.home.example.scenarios.rolloff.result'), over: 'false', rail_past: '30', rail_away: '30', rail_planned: '40', col1_label: t('about.home.example.scenarios.rolloff.col1_label'), col1_range: t('about.home.example.scenarios.rolloff.col1_range'), col1_days: t('about.home.example.days_template', count: 90), col2_label: t('about.home.example.scenarios.rolloff.col2_label'), col2_range: t('about.home.example.scenarios.rolloff.col2_range'), col2_days: t('about.home.example.days_template', count: 61), col3_label: t('about.home.example.scenarios.rolloff.col3_label'), col3_range: t('about.home.example.scenarios.rolloff.col3_range'), col3_days: t('about.home.example.days_template', count: 60), takeaway: t('about.home.example.scenarios.rolloff.takeaway') }}= t('about.home.example.scenarios.rolloff.tab')
+          .landing-exit-toggle#landing-exit-toggle
+            %span.landing-exit-label= t('about.home.example.scenarios.limit.toggle_label')
+            .landing-exit-pills
+              %button.landing-exit-btn.is-active{type: 'button', 'aria-pressed': 'true', data: { exit_variant: 'ok', metric: t('about.home.example.metric_template', used: 90), result: t('about.home.example.scenarios.limit.result_ok'), over: 'false', rail_past: '60', rail_away: '15', rail_planned: '25', col3_range: t('about.home.example.scenarios.limit.col3_range_ok'), col3_days: t('about.home.example.days_template', count: 30) }}= t('about.home.example.scenarios.limit.exit_ok')
+              %button.landing-exit-btn{type: 'button', 'aria-pressed': 'false', data: { exit_variant: 'over', metric: t('about.home.example.metric_template', used: 91), result: t('about.home.example.scenarios.limit.result'), over: 'true', rail_past: '58', rail_away: '15', rail_planned: '21', col3_range: t('about.home.example.scenarios.limit.col3_range'), col3_days: t('about.home.example.days_template', count: 31) }}= t('about.home.example.scenarios.limit.exit_over')
           .landing-rail{'aria-hidden': 'true'}
-            %span.rail-past
-            %span.rail-away
-            %span.rail-planned
+            %span.rail-past#landing-rail-past
+            %span.rail-away#landing-rail-away
+            %span.rail-planned#landing-rail-planned
             %span.rail-over#landing-example-over{hidden: true}
           .landing-itinerary
             %div
-              %strong= t('about.home.example.first_stay_label')
-              = t('about.home.example.first_stay_range')
+              %strong#landing-col1-label= t('about.home.example.scenarios.limit.col1_label')
+              %span#landing-col1-range= t('about.home.example.scenarios.limit.col1_range')
               %br
-              = t('about.home.example.days_template', count: 60)
+              %span#landing-col1-days= t('about.home.example.days_template', count: 60)
             %div
-              %strong= t('about.home.example.outside_label')
-              = t('about.home.example.outside_range')
+              %strong#landing-col2-label= t('about.home.example.scenarios.limit.col2_label')
+              %span#landing-col2-range= t('about.home.example.scenarios.limit.col2_range')
               %br
-              = t('about.home.example.days_template', count: 30)
+              %span#landing-col2-days= t('about.home.example.days_template', count: 30)
             %div
-              %strong= t('about.home.example.planned_label')
-              %span#landing-example-trip-range= t('about.home.example.planned_range_apr_30')
+              %strong#landing-col3-label= t('about.home.example.scenarios.limit.col3_label')
+              %span#landing-col3-range= t('about.home.example.scenarios.limit.col3_range_ok')
               %br
-              %span#landing-example-trip-days= t('about.home.example.days_template', count: 30)
-          .landing-controls
-            %label{for: 'landing-example-departure'}= t('about.home.example.departure_label')
-            %select.form-select#landing-example-departure
-              %option{value: '2027-04-29', data: { range: t('about.home.example.planned_range_apr_29') }}= t('about.home.example.exit_apr_29')
-              %option{value: '2027-04-30', selected: true, data: { range: t('about.home.example.planned_range_apr_30') }}= t('about.home.example.exit_apr_30')
-              %option{value: '2027-05-01', data: { range: t('about.home.example.planned_range_may_1') }}= t('about.home.example.exit_may_1')
+              %span#landing-col3-days= t('about.home.example.days_template', count: 30)
+          %p.landing-scenario-takeaway#landing-example-takeaway= t('about.home.example.scenarios.limit.takeaway')
           %p.landing-demo-note= t('about.home.example.disclaimer')
 
 %section.landing-section.landing-section-surface
@@ -84,8 +87,7 @@
 %section.landing-section#nationality
   .landing-wrap
     .landing-nationality-card
-      %h2.landing-section-heading.h4.mb-2= t('about.about.nationality_section.heading')
-      %p.text-muted.mb-3= t('about.about.nationality_dependent_visa_requirement')
+      %h2.landing-section-heading.h4.mb-3= t('about.home.nationality_heading')
       .nationality-selector
         = label_tag :user_nationality_id, t('about.about.nationality_section.select_prompt'), class: 'form-label d-block'
         = collection_select(:user, :nationality_id, CountryCatalog.outside_schengen, :nationality_english, :name, { include_blank: t('about.about.nationality_section.select_prompt') }, { class: 'form-select', data: { about_nationality: true }, 'aria-label' => t('about.about.nationality_section.select_prompt') })
@@ -95,7 +97,11 @@
     %h2.landing-section-heading= t('about.about.faq.title')
     %p.landing-section-sub= t('about.home.faq_subtitle')
     .landing-faq-list
-      %details#faq-q3{open: true}
+      %details#faq-q11{open: true}
+        %summary= t('about.about.faq.q11.question')
+        .landing-faq-answer
+          %p= t('about.about.faq.q11.answer')
+      %details#faq-q3
         %summary= t('about.about.faq.q3.question')
         .landing-faq-answer
           %p= t('about.about.faq.q3.answer')
@@ -105,10 +111,6 @@
         %summary= t('about.about.faq.q2.question')
         .landing-faq-answer
           %p= t('about.about.faq.q2.answer')
-      %details#faq-q4
-        %summary= t('about.about.faq.q4.question')
-        .landing-faq-answer
-          %p= t('about.about.faq.q4.answer')
       %details#etias
         %summary= t('about.about.etias_title')
         .landing-faq-answer

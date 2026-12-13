@@ -12,7 +12,7 @@ class PeopleControllerTest < ActionDispatch::IntegrationTest
   test 'should get index' do
     get people_url(locale: 'en')
     assert_response :success
-    assert_select 'h1', text: /Manage People/
+    assert_select 'h1', text: /Manage travelers/i
   end
 
   test 'should show all user people' do

@@ -12,14 +12,6 @@
       window.clearTimeout(timer);
       events.forEach(function(event) { window.removeEventListener(event, loadOnce); });
 
-      window.fbAsyncInit = function() {
-        window.FB.init({
-          appId: document.body.dataset.facebookAppId,
-          autoLogAppEvents: true,
-          xfbml: true,
-          version: 'v26.0'
-        });
-      };
       window.AdSense.load();
     }
 

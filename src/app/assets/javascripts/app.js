@@ -8,12 +8,6 @@ App.goToNationality = function(nationality, anchor, locale){
   window.location = url
 }
 
-$(window).on('load', function() {
-  setTimeout(function() {
-    $('.alert-dismissible').fadeOut();
-  }, 3000);
-});
-
 // Some calculator controls stop click propagation, which prevents Bootstrap's
 // document handler from closing an open person switcher. Capture outside clicks
 // before page-specific handlers run so the switcher behaves consistently.

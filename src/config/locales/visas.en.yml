@@ -10,4 +10,9 @@ en:
     edit_title: Edit Schengen Visa
     list_caption: List of Schengen Visas to use for calculation.
     no_visas: No visas yet
+    page_description: Add your Schengen visa validity dates and entry limits to check compliance across your planned trips.
+    page_title: Schengen Visas
+    status_active: Active
+    status_expired: Expired
+    status_upcoming: Upcoming
     to: to

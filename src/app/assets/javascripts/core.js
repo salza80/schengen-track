@@ -16,5 +16,3 @@
 //= require current_year
 //= require public_calculator_date_hydration
 //= require view_interactions
-//= require landing_example
-//= require globe_interaction

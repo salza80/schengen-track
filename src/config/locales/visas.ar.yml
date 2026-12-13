@@ -10,4 +10,9 @@ ar:
     edit_title: تعديل تأشيرة شنغن
     list_caption: قائمة التأشيرات المستخدمة في حساباتك.
     no_visas: لا توجد تأشيرات بعد
+    page_description: أضف تواريخ صلاحية تأشيرة شنغن وحدود الدخول للتحقق من الامتثال عبر رحلاتك المخططة.
+    page_title: تأشيرات شنغن
+    status_active: سارية
+    status_expired: منتهية
+    status_upcoming: قادمة
     to: إلى

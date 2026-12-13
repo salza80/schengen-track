@@ -382,7 +382,7 @@
       syncToggleButton();
     }
 
-    if (svg.parentElement && !svg.parentElement.querySelector('.globe-motion-toggle')) {
+    if (svg.parentElement && !svg.classList.contains('mobile-status-globe') && !svg.parentElement.querySelector('.globe-motion-toggle')) {
       toggleBtn = document.createElement('button');
       toggleBtn.type = 'button';
       toggleBtn.className = 'globe-motion-toggle';
@@ -462,6 +462,39 @@
       observer.observe(svg);
     }
 
+    var touchAxis = null;
+    var touchOriginX = 0;
+    var touchOriginY = 0;
+
+    svg.addEventListener('touchstart', function(event) {
+      if (event.touches.length !== 1) {
+        touchAxis = null;
+        return;
+      }
+      touchAxis = null;
+      touchOriginX = event.touches[0].clientX;
+      touchOriginY = event.touches[0].clientY;
+    }, { passive: true });
+
+    svg.addEventListener('touchmove', function(event) {
+      if (event.touches.length !== 1) return;
+      var t = event.touches[0];
+      var dx = t.clientX - touchOriginX;
+      var dy = t.clientY - touchOriginY;
+      if (!touchAxis && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) {
+        touchAxis = Math.abs(dx) >= Math.abs(dy) ? 'spin' : 'scroll';
+      }
+      if (touchAxis === 'spin' && event.cancelable) {
+        event.preventDefault();
+      }
+    }, { passive: false });
+
+    function clearTouchAxis() {
+      touchAxis = null;
+    }
+    svg.addEventListener('touchend', clearTouchAxis, { passive: true });
+    svg.addEventListener('touchcancel', clearTouchAxis, { passive: true });
+
     svg.addEventListener('pointerdown', function(event) {
       if (event.button && event.button !== 0) return;
       dragging = true;
@@ -479,6 +512,7 @@
 
     svg.addEventListener('pointermove', function(event) {
       if (!dragging || event.pointerId !== activePointerId) return;
+      if (event.pointerType === 'touch' && touchAxis === 'scroll') return;
       var dx = event.clientX - lastX;
       var dy = event.clientY - lastY;
       lastX = event.clientX;

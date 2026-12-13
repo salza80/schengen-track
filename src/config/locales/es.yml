@@ -5,7 +5,7 @@ es:
     page_title: Acerca de la Calculadora Schengen
   common:
     account_settings: Ajustes de la cuenta
-    add_person: Agregar nueva persona
+    add_person: Añadir viajero
     as_of: A partir de
     back: Atrás
     blog: Blog
@@ -24,7 +24,6 @@ es:
     delete_warning: "¿Estás seguro de que quieres eliminar esto? Esta acción no se puede deshacer."
     disclaimer: Descargo de responsabilidad
     edit: Editar
-    edit_current_person: Editar persona actual
     edit_my_details: Editar mis datos
     'false': 'No'
     guest_traveler: Viajero invitado
@@ -37,7 +36,7 @@ es:
     login: Iniciar sesión
     main_navigation: Navegación principal
     manage_account: Gestionar cuenta
-    manage_people: Administrar personas
+    manage_people: Gestionar viajeros
     multi_unlimited_entries: "(introduce 0 para entradas múltiples/ilimitadas)"
     nationality: Nacionalidad
     nationality_help: Tu nacionalidad determina qué reglas de Schengen y controles de visado se muestran.
@@ -45,6 +44,7 @@ es:
     'no': 'No'
     no_account_signed_in: Sin cuenta iniciada
     of: de
+    or: o
     person_not_set: Sin definir
     planner: Planificador
     privacy_policy: Política de Privacidad
@@ -55,10 +55,12 @@ es:
     signed_in_account: Sesión iniciada
     to: hasta
     toggle_navigation: Abrir o cerrar el menú de navegación
+    travel_planner: Planificador de viajes
     traveler_settings: Ajustes del viajero
     trips: Viajes
     'true': Sí
     update_nationality: Actualizar nacionalidad
+    visas: Visados
     'yes': Sí
   continents:
     africa: África

@@ -11,8 +11,9 @@ class RootLandingPageTest < ActionDispatch::IntegrationTest
       assert_select 'a.landing-btn-primary[href=?]', "/#{locale}/visits?open=trip",
                     text: I18n.t('about.home.primary_cta', locale: locale)
       assert_select 'article#example svg.landing-globe'
-      assert_select 'select#landing-example-departure option[value="2027-04-30"][selected]'
-      assert_select 'select#landing-example-departure option[value="2027-05-01"]'
+      assert_select 'article#example button.landing-scenario-btn[data-scenario="limit"].is-active'
+      assert_select 'article#example button.landing-scenario-btn[data-scenario="rolloff"]'
+      assert_select 'article#example button.landing-scenario-btn', count: 2
       assert_select '#nationality #user_nationality_id'
       assert_select '#faq #faq-q3'
       assert_select 'a[href=?]', about_path(locale: locale)
@@ -39,10 +40,13 @@ class RootLandingPageTest < ActionDispatch::IntegrationTest
     about_faq = about_schemas.find { |s| s['@type'] == 'FAQPage' }
     assert about_page, 'Expected AboutPage schema on /en/about'
     assert_equal 2, about_page.dig('breadcrumb', 'itemListElement').length
-    assert_equal 10, about_faq['mainEntity'].length
+    assert_equal 13, about_faq['mainEntity'].length
     assert_select 'details#faq-q8'
     assert_select 'details#faq-q9'
     assert_select 'details#faq-q10'
+    assert_select 'details#faq-q11'
+    assert_select 'details#faq-q12'
+    assert_select 'details#faq-q13'
   end
 end
 
@@ -51,21 +55,21 @@ class RootLandingPageBrowserTest < JavascriptIntegrationTest
     assert_no_difference(['User.count', 'Person.count', 'Visit.count']) do
       visit '/'
 
-      assert_selector '#landing-example-metric', text: '90 of 90 days'
-      assert_selector '#landing-example-result-date', text: 'Used on 30 April · No days left'
+      assert_selector '#landing-example-metric:not(.is-over)', text: '90 of 90 days'
       assert_selector '#landing-example-over', visible: :hidden
 
-      select '1 May', from: 'landing-example-departure'
+      find('button.landing-exit-btn[data-exit-variant="over"]').click
       assert_selector '#landing-example-metric.is-over', text: '91 of 90 days'
-      assert_selector '#landing-example-result-date', text: 'Used on 1 May · 1 day over the limit'
-      assert_selector '#landing-example-trip-range', text: '1 Apr–1 May'
-      assert_selector '#landing-example-trip-days', text: '31 days'
       assert_selector '#landing-example-over', visible: true
 
-      select '29 April', from: 'landing-example-departure'
-      assert_selector '#landing-example-metric:not(.is-over)', text: '89 of 90 days'
-      assert_selector '#landing-example-result-date', text: 'Used on 29 April · 1 day left'
+      # Right Arrow moves focus and selects the next scenario tab
+      find('button.landing-scenario-btn[data-scenario="limit"]').send_keys(:arrow_right)
+      assert_selector 'button.landing-scenario-btn[data-scenario="rolloff"].is-active:focus'
+      assert_selector '#landing-example-metric:not(.is-over)', text: '90 of 90 days'
       assert_selector '#landing-example-over', visible: :hidden
+
+      find('button.landing-scenario-btn[data-scenario="limit"]').click
+      assert_selector 'button.landing-scenario-btn[data-scenario="limit"].is-active'
 
       globe = find('svg.landing-globe.animated-globe.is-interactive')
       toggle = find('.landing-demo-head button.globe-motion-toggle')
@@ -97,10 +101,10 @@ class RootLandingPageBrowserTest < JavascriptIntegrationTest
     end
   end
 
-  test 'interactive globe and readable hero pills render on guide and planner pages' do
+  test 'interactive globe and guide navigation render on guide and planner pages' do
     visit '/en/about'
     assert_selector 'header.guide-hero svg.guide-hero-globe.animated-globe.is-interactive'
-    assert_selector 'header.guide-hero .guide-topic-pills a.guide-topic-pill[href="#faq"]'
+    assert_selector '.page-sidebar a[href="#faq"]'
 
     visit '/en/visits'
     assert_selector '.calendar-sidebar-status .planner-status-head svg.status-card-globe.animated-globe.is-interactive'
@@ -147,5 +151,128 @@ class RootLandingPageBrowserTest < JavascriptIntegrationTest
 
     visit '/#unknown-legacy-fragment'
     assert_current_path '/', ignore_query: true
+  end
+
+  test 'mobile viewports (320px and 390px) handle homepage toggle, scenario tabs, guide TOC, blog, auth, and header nationality switcher' do
+    [320, 390].each do |width|
+      page.driver.browser.execute_cdp('Emulation.setDeviceMetricsOverride', width: width, height: 844, deviceScaleFactor: 1, mobile: true)
+      page.driver.browser.execute_cdp('Emulation.setTouchEmulationEnabled', enabled: true, maxTouchPoints: 1)
+
+      # 1. Homepage: scenario tabs + direct 30 Apr / 1 May toggle + zero horizontal overflow
+      visit '/'
+      assert_selector '#landing-example-metric:not(.is-over)', text: '90 of 90 days'
+      find('button.landing-exit-btn[data-exit-variant="over"]').click
+      assert_selector '#landing-example-metric.is-over', text: '91 of 90 days'
+      find('button.landing-scenario-btn[data-scenario="rolloff"]').click
+      assert_selector '#landing-example-metric:not(.is-over)', text: '90 of 90 days'
+      overflow = page.evaluate_script('document.documentElement.scrollWidth - document.documentElement.clientWidth')
+      assert_operator overflow, :<=, 1, "Homepage overflowed by #{overflow}px at #{width}px"
+
+      # 2. Guide (with mobile On this page TOC), Blog, and Auth pages: zero horizontal overflow
+      ['/en/about', '/en/blog/extended-schengen-stay', '/en/users/sign_in', '/en/users/sign_up'].each do |path|
+        visit path
+        if path == '/en/about'
+          find('details.guide-mobile-toc summary').click
+          assert_selector 'details.guide-mobile-toc[open] a[href="#faq"]'
+        end
+        overflow = page.evaluate_script('document.documentElement.scrollWidth - document.documentElement.clientWidth')
+        assert_operator overflow, :<=, 1, "#{path} overflowed by #{overflow}px at #{width}px"
+      end
+    end
+
+    # 3. Mobile header native nationality picker updates traveler nationality in place on Trips
+    page.driver.browser.execute_cdp('Emulation.setDeviceMetricsOverride', width: 390, height: 844, deviceScaleFactor: 1, mobile: true)
+    page.driver.browser.execute_cdp('Emulation.setTouchEmulationEnabled', enabled: true, maxTouchPoints: 1)
+    user_login
+    visit private_visits_path(locale: :en)
+    find('button.navbar-toggler').click
+    find('#personDropdown').click
+    assert_selector '#header_nationality_code'
+    select 'India', from: 'header_nationality_code'
+    assert_current_path private_visits_path(locale: :en)
+    # Switching to visa-required nationality (India) immediately surfaces the Visas tab
+    assert_selector 'a[data-planner-switch="visas"]'
+    overflow = page.evaluate_script('document.documentElement.scrollWidth - document.documentElement.clientWidth')
+    assert_operator overflow, :<=, 1, "Trips overflowed by #{overflow}px after mobile nationality switch"
+
+    # Compact mobile header + status card keep Trips cards compact and above the fold
+    status_height = page.evaluate_script('document.querySelector(".calendar-status-card")?.getBoundingClientRect().height || 0')
+    assert_operator status_height, :>, 0
+    assert_operator status_height, :<, 165, "Mobile status card should be compact (was #{status_height.round}px)"
+
+    if page.has_selector?('.trip-row', wait: 1)
+      trip_rect = page.evaluate_script('document.querySelector(".trip-row").getBoundingClientRect()')
+      assert_operator trip_rect['top'], :<, 650, "First trip row should be visible above the fold on 390x844 (top=#{trip_rect['top'].round}px)"
+      assert_operator trip_rect['height'], :<, 150, "Mobile trip card should be compact (height=#{trip_rect['height'].round}px)"
+    end
+
+    # Collapsible mobile legend on Calendar starts closed and expands to show 4 items
+    visit private_days_path(locale: :en)
+    assert_selector 'details.calendar-legend-mobile:not([open])'
+    find('details.calendar-legend-mobile summary').click
+    assert_selector 'details.calendar-legend-mobile[open] .calendar-legend-item', count: 4
+    cal_overflow = page.evaluate_script('document.documentElement.scrollWidth - document.documentElement.clientWidth')
+    assert_operator cal_overflow, :<=, 1, "Calendar overflowed by #{cal_overflow}px on 390px mobile"
+
+    # Touch-and-hold + drag on mobile Calendar opens Add Visit modal with the dragged date range
+    drag_result = page.evaluate_async_script(<<~JS)
+      const done = arguments[arguments.length - 1];
+      const month = document.querySelector('.calendar-month');
+      const cells = month ? Array.from(month.querySelectorAll('.day-cell[data-date]')) : [];
+      const startCell = cells[9];
+      const endCell = cells[12];
+      if (!startCell || !endCell) return done({ error: 'cells-missing' });
+      startCell.scrollIntoView({ block: 'center', behavior: 'instant' });
+      const makeTouch = (el, rect) => new Touch({
+        identifier: 1,
+        target: el,
+        clientX: rect.left + rect.width / 2,
+        clientY: rect.top + rect.height / 2,
+        pageX: rect.left + rect.width / 2,
+        pageY: rect.top + rect.height / 2
+      });
+      startCell.dispatchEvent(new TouchEvent('touchstart', {
+        bubbles: true, cancelable: true,
+        touches: [makeTouch(startCell, startCell.getBoundingClientRect())]
+      }));
+      setTimeout(() => {
+        const selectingAfterHold = startCell.classList.contains('selecting');
+        endCell.scrollIntoView({ block: 'center', behavior: 'instant' });
+        document.dispatchEvent(new TouchEvent('touchmove', {
+          bubbles: true, cancelable: true,
+          touches: [makeTouch(endCell, endCell.getBoundingClientRect())]
+        }));
+        const selectedCount = document.querySelectorAll('.day-cell.selecting').length;
+        document.dispatchEvent(new TouchEvent('touchend', {
+          bubbles: true, cancelable: true, touches: []
+        }));
+        done({ selectingAfterHold, selectedCount, startDate: startCell.dataset.date, endDate: endCell.dataset.date });
+      }, 420);
+    JS
+    assert drag_result['selectingAfterHold'], 'Long-press should activate selection on starting day cell'
+    assert_equal 4, drag_result['selectedCount'], 'Dragging across 4 days should highlight 4 cells'
+    assert_selector '#visitModal.show'
+    assert_selector '#visit_entry_date'
+    assert_equal drag_result['startDate'], find('#visit_entry_date').value
+    assert_equal drag_result['endDate'], find('#visit_exit_date').value
+    find('#visitModal button.btn-close').click
+    assert_no_selector '#visitModal.show'
+
+    # 4. Freedom of movement nationality (Germany) shows exempt note in Current Status and hides 90/180 limit badges on Trips
+    visit private_visits_path(locale: :en)
+    find('button.navbar-toggler').click
+    find('#personDropdown').click
+    select 'Germany', from: 'header_nationality_code'
+    assert_selector '.calendar-status-card', text: 'The Schengen 90/180-day limit does not apply to your nationality.'
+    within '.calendar-status-card' do
+      assert_no_text '/ 90'
+    end
+    assert_no_selector '.trip-status'
+    assert_no_text 'Within limit'
+    assert_no_text 'of 90'
+  ensure
+    page.driver.browser.execute_cdp('Emulation.clearDeviceMetricsOverride')
+    page.driver.browser.execute_cdp('Emulation.setTouchEmulationEnabled', enabled: false)
+    page.current_window.resize_to(1400, 1000)
   end
 end

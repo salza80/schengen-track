@@ -7,7 +7,11 @@ de:
     add_travel: Reise hinzufügen
     add_visa: Visum hinzufügen
     change_settings: Einstellungen ändern
+    country_badge_outside: Außerhalb
+    country_badge_schengen: Schengen
     country_clear: Land löschen
+    country_group_other: Andere Länder
+    country_group_schengen: Schengen-Raum
     country_no_matches: Keine passenden Länder.
     country_results: 'Passende Länder: %{matches}'
     country_search_placeholder: Länder suchen
@@ -38,17 +42,19 @@ de:
     not_saved: Nicht gespeichert
     page_description: Verfolgen Sie Ihre Reisen in den Schengen-Raum und überwachen Sie Ihre Einhaltung der 90/180-Tage-Regel. Fügen Sie Ihre vergangenen und zukünftigen Besuche hinzu, um zu sehen, wie viele Tage Ihnen noch bleiben.
     page_title: Verfolgen Sie Ihre Schengen-Besuche
-    past_eyebrow: Gespeicherte Reisen
     past_title: Vergangene Reisen
     remaining_after_visit: 'Verbleibende Tage nach dieser Reise: %{count}'
     schengen_visa_list: Visa
     shared_entry_note: Die Schengen-Einreise der nächsten Reise an diesem Datum ist nicht enthalten.
     status: Status
-    status_days_over: "%{count} Tage drüber"
+    status_days_over:
+      one: "%{count} Tag über am %{date}"
+      other: "%{count} Tage über am %{date}"
+    status_in_schengen: Im Schengen-Raum
+    status_not_counted: Nicht gezählt
     status_outside_schengen: Außerhalb Schengens
     status_within_limit: Im Limit
     stay_duration: "%{days} %{unit}, einschließlich An- und Abreise."
     travel_record: Reisen
-    upcoming_eyebrow: Als Nächstes geplant
     upcoming_title: Bevorstehend
     visa_required: Visum erforderlich!

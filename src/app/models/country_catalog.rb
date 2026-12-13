@@ -73,7 +73,8 @@ class CountryCatalog
       all(locale: locale).map do |country|
         {
           country_code: country.country_code,
-          name: country.name
+          name: country.name,
+          schengen: country.schengen?
         }
       end
     end

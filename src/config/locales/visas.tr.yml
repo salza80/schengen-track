@@ -10,4 +10,9 @@ tr:
     edit_title: Schengen Vizesini Düzenle
     list_caption: Hesaplama için kullanılacak Schengen Vizelerinin Listesi.
     no_visas: Henüz vize yok
+    page_description: Planladığınız seyahatlerin uyumluluğunu kontrol etmek için Schengen vizenizin geçerlilik tarihlerini ve giriş sınırlarını ekleyin.
+    page_title: Schengen Vizeleri
+    status_active: Aktif
+    status_expired: Süresi Dolmuş
+    status_upcoming: Yaklaşan
     to: il

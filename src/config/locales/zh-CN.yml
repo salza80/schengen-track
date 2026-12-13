@@ -10,7 +10,7 @@ zh-CN:
         other: 用户
   common:
     account_settings: 账号设置
-    add_person: 添加新人员
+    add_person: 添加旅客
     as_of: 截至
     back: 返回
     blog: 博客
@@ -29,7 +29,6 @@ zh-CN:
     delete_warning: 您确定要删除吗？此操作无法撤销。
     disclaimer: 免责声明
     edit: 编辑
-    edit_current_person: 编辑当前人员
     edit_my_details: 编辑我的详细信息
     'false': 否
     guest_traveler: 访客旅客
@@ -42,7 +41,7 @@ zh-CN:
     login: 登录
     main_navigation: 主导航
     manage_account: 管理账户
-    manage_people: 管理人员
+    manage_people: 管理旅客
     multi_unlimited_entries: "(输入0表示多次/无限次入境)"
     nationality: 国籍
     nationality_help: 您的国籍决定显示哪些申根规则和签证选项。
@@ -50,6 +49,7 @@ zh-CN:
     'no': 否
     no_account_signed_in: 未登录账号
     of: 的
+    or: 或
     person_not_set: 未设置
     planner: 规划器
     privacy_policy: 隐私政策
@@ -60,10 +60,12 @@ zh-CN:
     signed_in_account: 已登录
     to: 至
     toggle_navigation: 展开或收起导航菜单
+    travel_planner: 行程规划
     traveler_settings: 旅客设置
     trips: 行程
     'true': 是
     update_nationality: 更新国籍
+    visas: 签证
     'yes': 是
   continents:
     africa: 非洲

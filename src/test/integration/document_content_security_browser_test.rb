@@ -258,7 +258,7 @@ class DocumentContentSecurityBrowserTest < JavascriptIntegrationTest
     assert_selector '#calendar-day-info', text: I18n.t('days.tooltip.no_visa')
     assert_equal I18n.t('visits.add_visa'), find('[data-day-add-visa]').text
     find('[data-day-add-visa]').click
-    assert_current_path private_visits_path(locale: :en), ignore_query: true
+    assert_current_path private_visas_path(locale: :en), ignore_query: true
     assert_selector '#visaModal.show form', wait: 10
   end
 

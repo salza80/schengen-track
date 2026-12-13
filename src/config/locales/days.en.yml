@@ -5,7 +5,7 @@ en:
       country_change: 'Entered: %{entered_country} · Exited: %{exited_country}'
       same_day_trip: 'Entered and exited: %{country}'
     current_status: Current Status
-    days_remaining: Days Remaining
+    days_remaining: Remaining
     days_used: Days Used
     entry_limit_exceeded: Entry Limit Exceeded
     form_error: The details could not be loaded. Try again.
@@ -13,21 +13,20 @@ en:
     full_stay: Full 90 days!
     go_to_visas: Go to Visas
     jump_to_today: Go to Today
-    learn_about_rule: Learn About the 90/180 Day Rule
+    learn_about_rule: Learn about the 90/180-day rule
     legend: Legend
     legend_no_trip: No trip
     legend_outside: Outside Schengen
     legend_overstay: Overstay
-    legend_safe: In Schengen (Safe)
+    legend_safe: In Schengen
     loading: Loading…
     max_days_reached: Peak
     max_remaining_days: Max remaining days - Is the maximum amount of time you can stay in the Schengen area if you re-enter on this day.
     need_help: Need help understanding the rule?
     next_entry_options: Next entry dates under the 90/180 rule
-    no_visa_entered: No visa entered
     no_visits_this_year: No visits in %{year}
     overstay_tooltip: You have overstayed the 90/180 days
-    reentry_caution: Overstay in the year before entry. Check with the authorities before re-entering.
+    reentry_caution: You have recorded an overstay in the previous year. Check with the authorities before re-entering.
     refresh_error: The calendar could not be refreshed. Try again to show the latest results.
     retry: Try again
     save_error: The changes could not be saved. Check your connection and try again.
@@ -53,10 +52,6 @@ en:
       valid_visa: Valid visa
     until_date: until %{date}
     updating: Saved. Updating totals…
-    view_table: View in Table
-    visa_ok_tooltip: You have a valid visa as at today
-    visa_status_label: Visa Status
-    visa_status_ok: 'Visa Status: OK'
     visa_warning: Visa Required!
     visits_count: Visits
     year_summary: "%{year} Summary"

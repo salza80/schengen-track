@@ -1,0 +1,16 @@
+#deleteModal.modal.fade{"aria-hidden" => "true", "aria-labelledby" => "deleteModalLabel", role: "dialog", tabindex: "-1"}
+  .modal-dialog{role: "document"}
+    .modal-content
+      .modal-header.delete-warning
+        %h5#deleteModalLabel.modal-title
+          %i.fa.fa-exclamation-triangle.me-2{"aria-hidden" => "true"}
+          = t('common.confirm_delete')
+        %button.btn-close.btn-close-white{"aria-label" => "Close", "data-bs-dismiss" => "modal", type: "button"}
+
+      .modal-body
+        %p#deleteModalMessage= t('common.delete_warning')
+      .modal-footer
+        %button.btn.btn-secondary{"data-bs-dismiss" => "modal", type: "button", "aria-label": t('common.cancel')}= t('common.cancel')
+        %a#deleteConfirmButton.btn.btn-danger{href: "#", "aria-label": t('common.delete')}
+          %i.fa.fa-trash.me-2{"aria-hidden" => "true"}
+          = t('common.delete')

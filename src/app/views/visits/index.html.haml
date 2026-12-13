@@ -1,11 +1,10 @@
-.mt-4.mb-3
-  = render 'shared/planner_header', active_view: 'trips', title: t('visits.page_title'), subtitle: t('visits.page_description'), show_add_trip: @visits.any?
-
-.d-lg-none.mb-3
-  = render 'days/calendar_status_summary', show_actions: false
-
-.row
+.row.mt-2.mt-md-4
   .col-lg-9
+    = render 'shared/planner_header', active_view: 'trips', subtitle: (@visits.empty? ? t('visits.page_description') : nil), show_add_trip: @visits.any?
+
+    .d-lg-none.mb-2
+      = render 'days/calendar_status_summary'
+
     - if @visits.count == 0
       .planner-nationality-card.mb-4
         - if anonymous_calculator?
@@ -16,20 +15,6 @@
         - else
           %p.text-muted.mb-0
             = t('visits.nationality_set_to', nationality: current_person.nationality.name, settings_link: link_to(t('visits.change_settings'), edit_person_path(current_person, locale: I18n.locale))).html_safe
-
-    - if current_person.visa_required? && (!anonymous_calculator? || calculator_nationality_selected?)
-      %h3#visas.section-heading.mt-0
-        %i.fa.fa-passport.me-2
-        = t('visits.schengen_visa_list')
-      - if @visas.any?
-        .row.py-1.mb-2
-          .col-md-12.text-end
-            %button.btn.btn-add.btn-md.form-btn{"data-action" => "add-visa", "aria-label": t('visits.add_visa')}
-              %i.fa.fa-plus{"aria-hidden" => "true"}
-              =t('visits.add_visa')
-      .row
-        .col-md-12
-          = render 'visas/visalist'
 
     .row
       .col-md-12
@@ -48,63 +33,6 @@
   .col-12
     = render 'days/calendar_sidebar', sticky_sidebar: false, show_status: false, show_legend: false
 
--# Modal for adding/editing visits
-- nationality_gate = anonymous_calculator? && !calculator_nationality_selected?
-#visitModal.modal.fade{"aria-hidden" => "true", "aria-labelledby" => "visitModalLabel", role: "dialog", tabindex: "-1", data: { nationality_required: nationality_gate, form_error: t('days.form_error') }}
-  .modal-dialog.modal-lg.modal-dialog-scrollable{role: "document"}
-    .modal-content
-      .modal-header
-        %h5#visitModalLabel.modal-title= nationality_gate ? t('common.choose_nationality') : t('visits.add_record')
-        %button.btn-close{"aria-label" => "Close", "data-bs-dismiss" => "modal", type: "button"}
-
-      .modal-body
-        - if nationality_gate
-          = render 'shared/calculator_nationality_step', destination: 'trips'
-        - else
-          -# Form will be loaded here via AJAX
-      .modal-footer.d-flex
-        %button.btn.btn-secondary{"data-bs-dismiss" => "modal", type: "button", "aria-label": t('common.cancel')}= t('common.cancel')
-        .ms-auto
-          %button#deleteVisitButton.btn.btn-danger.me-2{type: "button", style: "display:none;", "aria-label": t('common.delete')}
-            %i.fa.fa-trash.me-1{"aria-hidden" => "true"}
-            = t('common.delete')
-          %button#saveVisitButton.btn.btn-primary{type: "button", "aria-label": (nationality_gate ? t('common.continue') : t('common.save'))}
-            %i.fa.fa-save.me-1{"aria-hidden" => "true"}
-            = nationality_gate ? t('common.continue') : t('common.save')
-
--# Modal for adding/editing visas
-#visaModal.modal.fade{"aria-hidden" => "true", "aria-labelledby" => "visaModalLabel", role: "dialog", tabindex: "-1", data: { form_error: t('days.form_error') }}
-  .modal-dialog.modal-lg{role: "document"}
-    .modal-content
-      .modal-header
-        %h5#visaModalLabel.modal-title= t('visas.add_visa')
-        %button.btn-close{"aria-label" => "Close", "data-bs-dismiss" => "modal", type: "button"}
-
-      .modal-body
-        -# Form will be loaded here via AJAX
-      .modal-footer.d-flex
-        %button.btn.btn-secondary{"data-bs-dismiss" => "modal", type: "button"}= t('common.cancel')
-        .ms-auto
-          %button#deleteVisaButton.btn.btn-danger.me-2{type: "button", style: "display:none;"}
-            %i.fa.fa-trash.me-1{"aria-hidden" => "true"}
-            = t('common.delete')
-          %button#saveVisaButton.btn.btn-primary{type: "button"}
-            %i.fa.fa-save.me-1{"aria-hidden" => "true"}
-            = t('common.save')
-
-#deleteModal.modal.fade{"aria-hidden" => "true", "aria-labelledby" => "deleteModalLabel", role: "dialog", tabindex: "-1"}
-  .modal-dialog{role: "document"}
-    .modal-content
-      .modal-header.delete-warning
-        %h5#deleteModalLabel.modal-title
-          %i.fa.fa-exclamation-triangle.me-2{"aria-hidden" => "true"}
-          = t('common.confirm_delete')
-        %button.btn-close.btn-close-white{"aria-label" => "Close", "data-bs-dismiss" => "modal", type: "button"}
-
-      .modal-body
-        %p#deleteModalMessage= t('common.delete_warning')
-      .modal-footer
-        %button.btn.btn-secondary{"data-bs-dismiss" => "modal", type: "button"}= t('common.cancel')
-        %a#deleteConfirmButton.btn.btn-danger{href: "#"}
-          %i.fa.fa-trash.me-2{"aria-hidden" => "true"}
-          = t('common.delete')
+= render 'shared/visit_modal', destination: 'trips'
+= render 'shared/visa_modal'
+= render 'shared/delete_modal'

@@ -63,8 +63,8 @@ class PublicHeaderTest < ActionDispatch::IntegrationTest
     assert_response :success
     data = response.parsed_body
     assert_includes data['html'], 'Header Guest'
-    assert_includes data['html'], "/fr/people/#{person.id}/edit"
-    assert_not_includes data['html'], "/people/#{people(:sally_person).id}/edit"
+    assert_includes data['html'], "/fr/people/#{person.id}/update_nationality"
+    assert_not_includes data['html'], "/people/#{people(:sally_person).id}/update_nationality"
     assert data['csrf_token'].present?
     assert_includes response.headers['Cache-Control'], 'no-store'
     assert_equal '1', cookies[:has_calculator_session]
@@ -82,7 +82,7 @@ class PublicHeaderTest < ActionDispatch::IntegrationTest
     assert_response :success
     html = response.parsed_body['html']
     assert_includes html, users(:Sally).full_name
-    assert_includes html, "/en/people/#{people(:sally_person).id}/edit"
+    assert_includes html, "/en/people/#{people(:sally_person).id}/update_nationality"
     assert_includes html, 'logout-form'
     fragment = Nokogiri::HTML5.fragment(html)
     assert_equal 'post', fragment.at_css('#logout-form')['method']

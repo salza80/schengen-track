@@ -1,245 +1,15 @@
 @use "bootstrap_compat" as *;
 
-// Breakpoints
-$bp-maggie: 15em; 
-$bp-lisa: 30em;
 $bp-bart: 48em;
-$bp-marge: 62em;
-$bp-homer: 75em;
 
-.responsive-table-container {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  background: $white;
-  border: 1px solid $brand-line;
-  border-radius: 0.85rem;
-  box-shadow: 0 10px 28px rgba($brand-navy, 0.05);
-  padding: 0;
-  margin-bottom: 1.5rem;
-
-  @media (min-width: $bp-bart) {
-    border-radius: 1rem;
-    box-shadow: 0 12px 30px rgba($brand-navy, 0.06);
-  }
-}
-
-.responsive-table {
-  width: 100%;
-  max-width: 100%;
-  margin-bottom: 0;
-  border-collapse: separate;
-  border-spacing: 0;
-  
-  @media (min-width: $bp-bart) {
-    font-size: .9em; 
-  }
-  
-  @media (min-width: $bp-marge) {
-    font-size: 1em; 
-  }
-  
-  thead {
-    // Bootstrap's accessible hiding helper preserves headers for screen readers.
-    @include media-breakpoint-down(md) {
-      @include visually-hidden;
-    }
-
-    @include media-breakpoint-up(md) {
-      background-color: $gray-100;
-    }
-
-    th {
-      text-align: center;
-      font-weight: 600;
-      color: $gray-800;
-      padding: 0.75rem 0.5rem;
-      
-      &:first-of-type {
-        text-align: left;
-      }
-    }
-  }
-  
-  // Set these items to display: block for narrow viewports
-  tbody,
-  tr,
-  th,
-  td {
-    display: block;
-    padding: 0;
-    text-align: left;
-    white-space: normal;
-  }
-  
-  tr {   
-    @media (min-width: $bp-bart) {
-      // Undo display: block 
-      display: table-row; 
-    }
-  }
-  
-  th,
-  td {
-    padding: .5em;
-    vertical-align: middle;
-    // Separate borders must be drawn once, rather than on both adjacent cells.
-    // Set the color explicitly: row border resets otherwise inherit text colors.
-    border: 0;
-    border-bottom: 1px solid var(--bs-table-border-color);
-    
-    @media (min-width: $bp-lisa) {
-      padding: .75em .5em; 
-    }
-    
-    @media (min-width: $bp-bart) {
-      // Undo display: block 
-      display: table-cell;
-      padding: .5em;
-    }
-    
-    @media (min-width: $bp-marge) {
-      padding: .75em .5em; 
-    }
-    
-    @media (min-width: $bp-homer) {
-      padding: .75em; 
-    }
-  }
-
-  @include media-breakpoint-up(md) {
-    thead tr {
-      border: 0;
-    }
-
-    th,
-    td {
-      border-inline-end: 1px solid var(--bs-table-border-color);
-
-      &:first-child {
-        border-inline-start: 1px solid var(--bs-table-border-color);
-      }
-    }
-
-    thead tr:first-child th {
-      border-top: 1px solid var(--bs-table-border-color);
-
-      &:first-child { border-start-start-radius: 0.5rem; }
-      &:last-child { border-start-end-radius: 0.5rem; }
-    }
-
-    tbody tr:last-child > * {
-      border-bottom: 0;
-    }
-  }
-  
-  caption {
-    padding: 1rem;
-    margin-bottom: 0;
-    font-size: 1.1em;
-    font-weight: 600;
-    text-align: left;
-    color: $gray-800;
-    background-color: $gray-100;
-    border-bottom-left-radius: 0.5rem;
-    border-bottom-right-radius: 0.5rem;
-    border-top: 1px solid var(--bs-table-border-color);
-    caption-side: bottom;
-    
-    @media (min-width: $bp-bart) {
-      font-size: 1.25em;
-      padding: 1.25rem 1.5rem;
-    }
-  }
-  
-  tfoot {
-    font-size: .8em;
-    font-style: italic;
-    
-    @media (min-width: $bp-marge) {
-      font-size: .9em;
-    }
-  }
-  
-  tbody {
-    @media (min-width: $bp-bart) {
-      // Undo display: block 
-      display: table-row-group; 
-    }
-    
-    tr {
-      margin-bottom: 1em;
-      background: white;
-      border: 1px solid var(--bs-table-border-color);
-      border-radius: 0.25rem;
-      overflow: hidden;
-      
-      @media (min-width: $bp-bart) {
-        // Undo display: block 
-        display: table-row;
-        border: none;
-        border-radius: 0;
-        
-        &:hover {
-          background-color: rgba($primary, 0.02);
-        }
-      }
-      
-      &:last-of-type {
-        margin-bottom: 0;
-      }
-    }
-
-    @include media-breakpoint-down(md) {
-      tr > :last-child {
-        border-bottom: 0;
-      }
-    }
-    
-    th[scope="row"] {
-      @media (min-width: $bp-bart) {
-        text-align: left;
-      }
-    }
-    
-    td {
-      text-align: right;
-      
-      @media (min-width: $bp-bart) {
-        text-align: center; 
-      }
-    }
-    
-    td[data-type=currency] {
-      text-align: right; 
-    }
-    
-    td[data-title]:before {
-      content: attr(data-title);
-      float: left;
-      font-size: .8em;
-
-      
-      @media (min-width: $bp-lisa) {
-        font-size: .9em; 
-      }
-      
-      @media (min-width: $bp-bart) {
-        // Don’t show data-title labels 
-        content: none; 
-      }
-    } 
-  }
-}
-
-// Modernized Upcoming / Past Trips cards (desktop table rows + mobile stacked cards)
+// Modernized Trips, Visas, and Travelers cards (desktop table rows + mobile stacked cards)
 .trips-group-card {
   background: $white;
   border: 1px solid $brand-line;
   border-radius: 1rem;
   overflow: hidden;
   box-shadow: 0 8px 24px rgba($brand-navy, 0.04);
+  scroll-margin-top: 150px;
 }
 
 .trips-group-header {
@@ -344,7 +114,7 @@ $bp-homer: 75em;
 
     &:hover,
     &:focus {
-      background: #edf6fd;
+      background: $brand-tint;
       border-color: $brand-blue;
       color: $brand-blue;
     }
@@ -358,6 +128,14 @@ $bp-homer: 75em;
 }
 
 @include media-breakpoint-down(md) {
+  .trips-group-header {
+    padding: 0.75rem 0.9rem;
+  }
+
+  .trips-group-body {
+    padding: 0 0.6rem 0.6rem;
+  }
+
   .trips-modern-table {
     thead {
       display: none;
@@ -365,16 +143,17 @@ $bp-homer: 75em;
 
     tbody {
       display: grid;
-      gap: 0.65rem;
+      gap: 0.5rem;
     }
 
     tbody tr {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
-      gap: 0.2rem 0.75rem;
+      gap: 0.2rem 0.6rem;
+      align-items: center;
       border: 1px solid $brand-line;
-      border-radius: 0.85rem;
-      padding: 0.8rem 0.85rem;
+      border-radius: 0.75rem;
+      padding: 0.6rem 0.75rem;
       background: $white;
     }
 
@@ -384,38 +163,115 @@ $bp-homer: 75em;
       padding: 0;
     }
 
-    .trip-destination {
+    .trip-destination,
+    .visa-dates,
+    .person-name-cell {
       grid-column: 1;
       grid-row: 1;
       min-width: 0;
       overflow-wrap: anywhere;
     }
 
-    .trip-dates,
-    .trip-days,
-    .trip-status {
-      grid-column: 1 / -1;
-      min-width: 0;
-    }
-
     .trip-dates {
-      font-size: 0.88rem;
+      grid-column: 1 / -1;
+      grid-row: 2;
+      min-width: 0;
+      font-size: 0.85rem;
       color: $brand-ink;
-      margin-top: 0.25rem;
+      margin-top: 0.1rem;
     }
 
     .trip-days {
-      font-size: 0.84rem;
+      grid-column: 1;
+      grid-row: 3;
+      min-width: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.15rem 0.4rem;
+      font-size: 0.82rem;
+      margin-top: 0.15rem;
+
+      .trip-days-value,
+      .trip-meta-note {
+        display: inline;
+        margin-top: 0;
+      }
+
+      .trip-meta-note:not(.shared-entry-note)::before {
+        content: "·";
+        margin-inline-end: 0.35rem;
+        color: $brand-muted;
+      }
+
+      .shared-entry-note {
+        flex-basis: 100%;
+      }
     }
 
     .trip-status {
-      margin-top: 0.35rem;
+      grid-column: 2;
+      grid-row: 3;
+      justify-self: end;
+      align-self: center;
+      min-width: 0;
+      margin-top: 0.15rem;
+
+      .trip-status-pill {
+        white-space: normal;
+        text-align: end;
+      }
+    }
+
+    .visa-entries {
+      grid-column: 1;
+      grid-row: 2;
+      min-width: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.15rem 0.35rem;
+      font-size: 0.82rem;
+      margin-top: 0.15rem;
+
+      .trip-days-value,
+      .trip-meta-note {
+        display: inline;
+        margin-top: 0;
+      }
+    }
+
+    .visa-status {
+      grid-column: 2;
+      grid-row: 2;
+      justify-self: end;
+      align-self: center;
+      min-width: 0;
+      margin-top: 0.15rem;
+    }
+
+    .person-nationality-cell {
+      grid-column: 1;
+      grid-row: 2;
+      min-width: 0;
+      font-size: 0.85rem;
+      color: $brand-muted;
+      margin-top: 0.1rem;
+    }
+
+    .person-status-cell {
+      grid-column: 2;
+      grid-row: 2;
+      justify-self: end;
+      align-self: center;
+      min-width: 0;
+      margin-top: 0.1rem;
     }
 
     .trip-actions {
       grid-column: 2;
       grid-row: 1;
-      align-self: start;
+      align-self: center;
 
       .d-flex {
         gap: 0.35rem !important;
@@ -431,6 +287,7 @@ $bp-homer: 75em;
       .btn-icon {
         min-height: 44px;
         min-width: 44px;
+        padding: 0.5rem;
       }
     }
   }

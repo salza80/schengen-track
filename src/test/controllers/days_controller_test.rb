@@ -17,7 +17,6 @@ class DaysControllerTest < ActionController::TestCase
     get :index, params: { locale: 'en' }
     assert_response :success
     assert_not_nil assigns(:days)
-    assert_not_nil assigns(:overstay)
     assert_not_nil assigns(:next_entry_days)
   end
 
@@ -26,7 +25,6 @@ class DaysControllerTest < ActionController::TestCase
     get :index, params: { locale: 'en' }
     assert_response :success
     assert_not_nil assigns(:days)
-    assert_not_nil assigns(:overstay)
     assert_not_nil assigns(:next_entry_days)
   end
 

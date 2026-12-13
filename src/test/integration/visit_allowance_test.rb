@@ -80,7 +80,7 @@ class VisitAllowanceTest < ActionDispatch::IntegrationTest
   test 'the post-overstay forecast recovers while the re-entry caution remains' do
     @person.visits.delete_all
     @person.visits.create!(country: countries(:Germany), entry_date: '2026-01-01', exit_date: '2026-04-01')
-    caution = 'Overstay in the year before entry. Check with the authorities before re-entering.'
+    caution = 'You have recorded an overstay in the previous year. Check with the authorities before re-entering.'
 
     get max_stay_info_visits_path(locale: :en, format: :json), params: { date: '2026-06-30', country_code: 'DE' }
     assert_response :success

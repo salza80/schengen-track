@@ -5,7 +5,7 @@ es:
       country_change: 'Entrada: %{entered_country} · Salida: %{exited_country}'
       same_day_trip: 'Entrada y salida: %{country}'
     current_status: Estado actual
-    days_remaining: Días restantes
+    days_remaining: Restantes
     days_used: Días Usados
     entry_limit_exceeded: Límite de entradas excedido
     form_error: No se pudieron cargar los datos. Inténtalo de nuevo.
@@ -18,19 +18,18 @@ es:
     legend_no_trip: Sin viaje
     legend_outside: Fuera de Schengen
     legend_overstay: Exceso de estadía
-    legend_safe: En Schengen (Seguro)
+    legend_safe: En Schengen
     loading: Cargando…
     max_days_reached: Máximo
     max_remaining_days: Días máximos restantes - Es el tiempo máximo que puedes permanecer en el área Schengen si vuelves a entrar en este día.
     meta_description: Calendario Schengen visual para calcular la regla de 90/180 días. Añada viajes, consulte los días utilizados y planifique su próxima entrada.
     need_help: "¿Necesita ayuda para entender la regla?"
     next_entry_options: Próximas fechas de entrada según la regla 90/180
-    no_visa_entered: No se ha ingresado visa
     no_visits_this_year: Sin visitas en %{year}
     overstay_tooltip: Ha excedido los 90/180 días
     page_description: Use este calendario Schengen interactivo para registrar viajes, calcular su límite móvil de 90/180 días y planificar futuros desplazamientos.
     page_title: Calculadora de Días 90/180 Schengen
-    reentry_caution: Superó el límite de estancia en el año anterior a la entrada. Consulte a las autoridades antes de volver a entrar.
+    reentry_caution: Has registrado una estancia excedida en el año anterior. Consulta con las autoridades antes de volver a entrar.
     refresh_error: No se pudo actualizar el calendario. Inténtalo de nuevo para ver los últimos resultados.
     retry: Intentar de nuevo
     save_error: No se pudieron guardar los cambios. Comprueba tu conexión e inténtalo de nuevo.
@@ -56,10 +55,6 @@ es:
       valid_visa: Visa válida
     until_date: hasta %{date}
     updating: Guardado. Actualizando totales…
-    view_table: Ver en tabla
-    visa_ok_tooltip: Tiene una visa válida a la fecha de hoy
-    visa_status_label: Estado de visa
-    visa_status_ok: 'Estado de visa: OK'
     visa_warning: "¡Visa Requerida!"
     visits_count: Visitas
     year_summary: Resumen de %{year}

@@ -1,79 +1,107 @@
-// Interactive 2027 60+30 rolling-window example on the root landing page.
+// Interactive rolling-window scenario switcher on the root landing page.
 // Purely client-side demo isolated from visitor trips; zero inline handlers (CSP-safe).
 (function(document) {
   'use strict';
 
-  var DAY_MS = 864e5;
-
-  function toUtcMs(isoDate) {
-    return Date.parse(isoDate + 'T00:00:00Z');
-  }
-
-  function countInWindow(windowEnd, rangeStart, rangeEnd) {
-    var overlapStart = Math.max(windowEnd - 179 * DAY_MS, rangeStart);
-    var overlapEnd = Math.min(windowEnd, rangeEnd);
-    return Math.max(0, Math.round((overlapEnd - overlapStart) / DAY_MS) + 1);
-  }
-
   function initLandingExample() {
     var container = document.getElementById('example');
-    var select = document.getElementById('landing-example-departure');
-    if (!container || !select || container.dataset.exampleBound === 'true') return;
+    if (!container || container.dataset.exampleBound === 'true') return;
+    var buttons = Array.from(container.querySelectorAll('.landing-scenario-btn'));
+    if (!buttons.length) return;
     container.dataset.exampleBound = 'true';
 
-    var firstStart = toUtcMs('2027-01-01');
-    var firstEnd = toUtcMs('2027-03-01');
-    var returnStart = toUtcMs('2027-04-01');
-
+    var exitToggleEl = document.getElementById('landing-exit-toggle');
+    var exitButtons = Array.from(container.querySelectorAll('.landing-exit-btn'));
     var metricEl = document.getElementById('landing-example-metric');
-    var resultDateEl = document.getElementById('landing-example-result-date');
-    var tripRangeEl = document.getElementById('landing-example-trip-range');
-    var tripDaysEl = document.getElementById('landing-example-trip-days');
+    var resultEl = document.getElementById('landing-example-result-date');
+    var takeawayEl = document.getElementById('landing-example-takeaway');
     var overSegmentEl = document.getElementById('landing-example-over');
+    var railPastEl = document.getElementById('landing-rail-past');
+    var railAwayEl = document.getElementById('landing-rail-away');
+    var railPlannedEl = document.getElementById('landing-rail-planned');
 
-    function render() {
-      var exitIso = select.value;
-      var exitMs = toUtcMs(exitIso);
-      var used = countInWindow(exitMs, firstStart, firstEnd) + countInWindow(exitMs, returnStart, exitMs);
-      var length = Math.round((exitMs - returnStart) / DAY_MS) + 1;
-      var remaining = 90 - used;
-      var selectedOption = select.options[select.selectedIndex];
-      var exitLabel = selectedOption ? selectedOption.textContent : exitIso;
+    function setText(id, value) {
+      var el = document.getElementById(id);
+      if (el && value !== undefined) el.textContent = value;
+    }
 
-      var metricTemplate = container.dataset.metricTemplate || '%{used} of 90 days';
-      metricEl.textContent = metricTemplate.replace('%{used}', String(used));
-      metricEl.classList.toggle('is-over', remaining < 0);
-
-      var statusText;
-      if (remaining < 0) {
-        statusText = container.dataset.statusOver || '1 day over the limit';
-      } else if (remaining === 0) {
-        statusText = container.dataset.statusZero || 'No days left';
-      } else {
-        statusText = container.dataset.statusLeft || '1 day left';
+    function applyMetricAndRail(d) {
+      var isOver = d.over === 'true';
+      if (metricEl) {
+        metricEl.textContent = d.metric;
+        metricEl.classList.toggle('is-over', isOver);
       }
+      if (resultEl) resultEl.textContent = d.result;
+      if (overSegmentEl) overSegmentEl.hidden = !isOver;
+      if (railPastEl && d.railPast) railPastEl.style.flex = d.railPast;
+      if (railAwayEl && d.railAway) railAwayEl.style.flex = d.railAway;
+      if (railPlannedEl && d.railPlanned) railPlannedEl.style.flex = d.railPlanned;
+    }
 
-      var resultTemplate = container.dataset.resultTemplate || 'Used on %{date} · %{status}';
-      resultDateEl.textContent = resultTemplate
-        .replace('%{date}', exitLabel)
-        .replace('%{status}', statusText);
+    function selectExitVariant(exitBtn) {
+      exitButtons.forEach(function(btn) {
+        var active = btn === exitBtn;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      applyMetricAndRail(exitBtn.dataset);
+      setText('landing-col3-range', exitBtn.dataset.col3Range);
+      setText('landing-col3-days', exitBtn.dataset.col3Days);
+    }
 
-      if (tripRangeEl && selectedOption && selectedOption.dataset.range) {
-        tripRangeEl.textContent = selectedOption.dataset.range;
-      }
+    function selectScenario(button, moveFocus) {
+      var d = button.dataset;
 
-      if (tripDaysEl) {
-        var daysTemplate = container.dataset.daysTemplate || '%{count} days';
-        tripDaysEl.textContent = daysTemplate.replace('%{count}', String(length));
-      }
+      buttons.forEach(function(btn) {
+        var active = btn === button;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.tabIndex = active ? 0 : -1;
+      });
+      if (moveFocus) button.focus();
 
-      if (overSegmentEl) {
-        overSegmentEl.hidden = remaining >= 0;
+      applyMetricAndRail(d);
+      if (takeawayEl) takeawayEl.textContent = d.takeaway;
+
+      setText('landing-col1-label', d.col1Label);
+      setText('landing-col1-range', d.col1Range);
+      setText('landing-col1-days', d.col1Days);
+      setText('landing-col2-label', d.col2Label);
+      setText('landing-col2-range', d.col2Range);
+      setText('landing-col2-days', d.col2Days);
+      setText('landing-col3-label', d.col3Label);
+      setText('landing-col3-range', d.col3Range);
+      setText('landing-col3-days', d.col3Days);
+
+      var isLimit = d.scenario === 'limit';
+      if (exitToggleEl) exitToggleEl.hidden = !isLimit;
+      if (isLimit && exitButtons.length) {
+        var activeExit = exitButtons.find(function(btn) { return btn.classList.contains('is-active'); }) || exitButtons[0];
+        selectExitVariant(activeExit);
       }
     }
 
-    select.addEventListener('change', render);
-    render();
+    buttons.forEach(function(button, index) {
+      button.addEventListener('click', function() { selectScenario(button, false); });
+      button.addEventListener('keydown', function(event) {
+        var isRtl = document.documentElement.dir === 'rtl';
+        var nextIndex = null;
+        if (event.key === 'ArrowRight') nextIndex = (index + (isRtl ? -1 : 1) + buttons.length) % buttons.length;
+        else if (event.key === 'ArrowLeft') nextIndex = (index + (isRtl ? 1 : -1) + buttons.length) % buttons.length;
+        else if (event.key === 'Home') nextIndex = 0;
+        else if (event.key === 'End') nextIndex = buttons.length - 1;
+        if (nextIndex === null) return;
+        event.preventDefault();
+        selectScenario(buttons[nextIndex], true);
+      });
+    });
+
+    exitButtons.forEach(function(btn) {
+      btn.addEventListener('click', function() { selectExitVariant(btn); });
+    });
+
+    var initial = buttons.find(function(btn) { return btn.classList.contains('is-active'); }) || buttons[0];
+    selectScenario(initial, false);
   }
 
   if (document.readyState === 'loading') {

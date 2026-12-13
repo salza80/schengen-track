@@ -1,9 +1,11 @@
 //= link_tree ../images
 //= link_tree ../../../vendor/assets/fonts
-//= link application.js
 //= link application.css
 //= link core.js
 //= link calendar_bundle.js
 //= link visits_bundle.js
+//= link modal_interactions.js
+//= link landing_example.js
+//= link globe_interaction.js
 //= link calendar.css
 //= link blog.css

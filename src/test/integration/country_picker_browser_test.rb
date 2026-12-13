@@ -35,6 +35,29 @@ class CountryPickerBrowserTest < JavascriptIntegrationTest
     end
   end
 
+  test 'touch selection releases focus so the mobile keyboard closes, mouse selection keeps it' do
+    user_login
+    visit '/en/my/days?year=2027&month=4&day=12'
+    find('[data-date="2027-04-12"]').click
+    assert_selector '#visitModal.show form[data-visit-form-initialized="true"]'
+
+    fill_in 'visit_country_search', with: 'ger'
+    assert_selector '#visit_country_results [role="option"]', text: 'Germany', exact_text: true
+    page.execute_script(<<~JS)
+      const el = Array.from(document.querySelectorAll('#visit_country_results [role="option"]'))
+        .find((node) => node.textContent.trim() === 'Germany');
+      el.dispatchEvent(new PointerEvent('pointerdown', { pointerType: 'touch', bubbles: true, cancelable: true }));
+      el.click();
+    JS
+    assert_equal 'DE', find('#visit_country_code', visible: :all).value
+    assert_equal false, page.evaluate_script("document.activeElement === document.getElementById('visit_country_search')")
+
+    fill_in 'visit_country_search', with: 'ind'
+    find('#visit_country_results [role="option"]', text: 'India', exact_text: true).click
+    assert_equal 'IN', find('#visit_country_code', visible: :all).value
+    assert_selector '#visit_country_search:focus'
+  end
+
   test 'country search leaves composition Enter to the input method' do
     user_login
     visit '/en/my/days?year=2027&month=4&day=12'
@@ -147,6 +170,47 @@ class CountryPickerBrowserTest < JavascriptIntegrationTest
     find('#visit_country_search').send_keys(:arrow_down, :enter)
     assert_equal 'Germany', find('#visit_country_search').value
     assert_equal 'DE', find('#visit_country_code', visible: :all).value
+  end
+
+  test 'country picker lists Schengen countries first with a separator until a search is typed' do
+    user_login
+    visit '/en/my/days?year=2027&month=4&day=12'
+    find('[data-date="2027-04-12"]').click
+    assert_selector '#visitModal.show form[data-visit-form-initialized="true"]'
+    find('#visit_country_search').click
+
+    assert_selector '#visit_country_results .country-group-header', count: 2
+    assert_selector '#visit_country_results .country-group-separator', text: /\A#{Regexp.escape(I18n.t('visits.country_group_other'))}\z/i
+    # First option is Austria (first Schengen country alphabetically), not Afghanistan
+    assert_selector '#visit_country_results [role="option"]', text: 'Austria'
+    first_option = page.evaluate_script(<<~JS)
+      (() => {
+        const el = document.querySelector('#visit_country_results [role="option"]');
+        return el && { text: el.textContent, schengen: el.dataset.schengen, badge: el.dataset.schengenBadge };
+      })()
+    JS
+    assert_equal 'Austria', first_option['text']
+    assert_equal 'true', first_option['schengen']
+    assert_equal I18n.t('visits.country_badge_schengen'), first_option['badge']
+    # ArrowDown skips group headers and highlights Austria
+    find('#visit_country_search').send_keys(:arrow_down, :enter)
+    assert_equal 'Austria', find('#visit_country_search').value
+    assert_equal 'AT', find('#visit_country_code', visible: :all).value
+
+    # Typing 1+ characters switches to flat best-match ordering without group headers,
+    # while keeping Schengen / Outside indicators on each option
+    fill_in 'visit_country_search', with: 'a'
+    assert_no_selector '#visit_country_results .country-group-header'
+    assert_selector '#visit_country_results [role="option"]', text: 'Afghanistan'
+    first_match = page.evaluate_script(<<~JS)
+      (() => {
+        const el = document.querySelector('#visit_country_results [role="option"]');
+        return el && { text: el.textContent, schengen: el.dataset.schengen, badge: el.dataset.schengenBadge };
+      })()
+    JS
+    assert_equal 'Afghanistan', first_match['text']
+    assert_equal 'false', first_match['schengen']
+    assert_equal I18n.t('visits.country_badge_outside'), first_match['badge']
   end
 
   test 'country search prioritizes name prefixes and exact ISO country codes' do

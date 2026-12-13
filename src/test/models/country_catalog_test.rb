@@ -51,7 +51,7 @@ class CountryCatalogTest < ActiveSupport::TestCase
     queries = capture_database_queries { options = CountryCatalog.country_options(locale: :de) }
     assert_empty queries
     assert_equal CountryCatalog.all(locale: :de).map(&:country_code).sort, options.map { |option| option[:country_code] }.sort
-    assert_equal({ country_code: 'DE', name: 'Deutschland' }, options.find { |option| option[:country_code] == 'DE' })
-    assert_equal({ country_code: 'IN', name: 'Indien' }, options.find { |option| option[:country_code] == 'IN' })
+    assert_equal({ country_code: 'DE', name: 'Deutschland', schengen: true }, options.find { |option| option[:country_code] == 'DE' })
+    assert_equal({ country_code: 'IN', name: 'Indien', schengen: false }, options.find { |option| option[:country_code] == 'IN' })
   end
 end

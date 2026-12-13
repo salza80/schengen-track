@@ -15,8 +15,11 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
       assert faq_question_clears_header?
       if width == 1400
         visit '/en/about'
-        click_link 'When can I return to Schengen after leaving?'
-        assert faq_question_clears_header?
+        find('.page-sidebar a[href="#faq"]').click
+        assert page.evaluate_script(<<~JS)
+          document.querySelector('#faq').getBoundingClientRect().top >=
+            document.querySelector('nav.navbar').getBoundingClientRect().bottom - 1
+        JS
       end
     ensure
       page.driver.browser.execute_cdp('Emulation.clearDeviceMetricsOverride')
@@ -42,7 +45,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     page.execute_script("window.scrollTo({ top: 600, behavior: 'instant' })")
     page.evaluate_async_script('const done = arguments[0]; requestAnimationFrame(() => requestAnimationFrame(done));')
     reading_scroll = page.evaluate_script('window.scrollY')
-    page.execute_script('document.querySelector(\'.page-sidebar a[href="#intro"]\').click()')
+    page.execute_script('document.querySelector(\'.page-sidebar a[href="#length"]\').click()')
     page.evaluate_async_script('const done = arguments[0]; requestAnimationFrame(() => requestAnimationFrame(done));')
     section_scroll = page.evaluate_script('window.scrollY')
     assert_operator section_scroll, :>, 0
@@ -54,7 +57,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
 
     page.go_forward
     page.evaluate_async_script('const done = arguments[0]; requestAnimationFrame(() => requestAnimationFrame(done));')
-    assert_equal '#intro', page.evaluate_script('window.location.hash')
+    assert_equal '#length', page.evaluate_script('window.location.hash')
     assert_in_delta section_scroll, page.evaluate_script('window.scrollY'), 1
   end
 
@@ -105,7 +108,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     assert_equal 'rgba(237, 246, 253, 1)', notice.style('background-color')['background-color']
     assert_equal 'none', notice.style('background-image')['background-image']
     assert_equal 'rgba(197, 218, 236, 1)', notice.style('border-top-color')['border-top-color']
-    assert_equal 'rgba(91, 75, 138, 1)', icon.style('color')['color']
+    assert_equal 'rgba(7, 93, 168, 1)', icon.style('color')['color']
   end
 
   test 'calendar uses one consistent summary until the desktop sidebar appears' do
@@ -118,7 +121,8 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     assert page.has_css?('.calendar-status-card .mobile-status-person-switcher', visible: true)
     assert page.has_button?('Sally Mclean')
     assert page.has_css?(".mobile-status-person-form[action='#{set_current_person_path(locale: :en, id: people(:sally_person_alt))}']", visible: :all)
-    assert page.has_css?(".calendar-status-card a[href='#{private_visits_path(locale: :en)}']", visible: true)
+    assert page.has_css?('.calendar-status-card .calendar-jump-today', visible: true)
+    assert page.has_css?(".planner-switch a[href='#{private_visits_path(locale: :en)}']", visible: true)
     refute page.has_css?('.calendar-sidebar-col', visible: true)
 
     find('.mobile-status-person-switcher > button').click
@@ -137,7 +141,8 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     page.current_window.resize_to(700, 1000)
     assert page.has_css?('.calendar-status-card .status-metrics', visible: true)
     assert page.has_css?('.calendar-status-card .mobile-status-person-switcher', visible: true)
-    assert page.has_css?(".calendar-status-card a[href='#{private_visits_path(locale: :en)}']", visible: true)
+    assert page.has_css?('.calendar-status-card .calendar-jump-today', visible: true)
+    assert page.has_css?(".planner-switch a[href='#{private_visits_path(locale: :en)}']", visible: true)
 
     page.current_window.resize_to(1200, 1000)
     refute page.has_css?('.calendar-status-card', visible: true)
@@ -154,7 +159,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     assert page.has_css?('.calendar-status-card', visible: true)
     assert page.has_css?('.calendar-status-card .mobile-status-person-switcher', visible: true)
     assert page.has_button?('Sally Mclean')
-    refute page.has_css?('.calendar-status-card a', visible: true)
+    assert page.has_css?('.calendar-status-card a.calendar-jump-today', visible: true)
     assert page.evaluate_script(<<~JS)
       document.querySelector('.calendar-status-card').compareDocumentPosition(
         document.querySelector('.trips-group-card')
@@ -330,11 +335,11 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
   test 'how-to steps and FAQ accordions render cleanly with brand blue headings' do
     visit '/en/about'
     assert_selector '.how-to-item', count: 5
-    assert_selector '.about-section > h3', text: 'Multiple People:'
+    assert_selector '.about-section .guide-info-card h3', text: 'Multiple People:'
     assert_no_selector '.how-to-section h3', text: 'Multiple People:'
     assert_selector '.how-to-item:nth-child(3) .step-description p', count: 3
     assert_selector '.step-title', text: 'Step 5: (optional)'
-    assert_selector 'details.faq-item', count: 10
+    assert_selector 'details.faq-item', count: 13
     assert_match(/\Argb(?:a)?\(7, 93, 168(?:, 1)?\)\z/,
                  find('.step-number', match: :first).style('color')['color'])
     assert_selector '.step-summary', text: 'Choose your nationality'
@@ -566,60 +571,27 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     visit visits_path(locale: :en)
 
     assert_selector '.calendar-sidebar .planner-status-head'
-    table_headers = all('.bg-table-header th', minimum: 2)
-
-    table_headers.each do |header|
-      assert_equal 'rgba(7, 93, 168, 1)', header.style('background-color')['background-color']
-    end
-
-    tables = all('table.responsive-table', count: 1)
     assert_selector '.trips-group-card table.trips-modern-table', minimum: 1
-    tables.each do |table|
-      refute_includes table[:class].split, 'table-striped'
-      cells = table.all('tbody tr:first-child > *')
-      cells.each do |cell|
-        assert_equal 'rgba(222, 226, 230, 1)', cell.style('border-right-color')['border-right-color']
-        assert_equal '1px', cell.style('border-right-width')['border-right-width']
-      end
-      cells.drop(1).each do |cell|
-        assert_equal '0px', cell.style('border-left-width')['border-left-width']
-      end
-      table.all('thead tr:nth-child(2) th').each do |cell|
-        assert_equal '0px', cell.style('border-top-left-radius')['border-top-left-radius']
-      end
-    end
 
-    all('table.responsive-table tbody tr', minimum: 2).each do |row|
-      assert_equal 'rgba(255, 255, 255, 1)', row.style('background-color')['background-color']
-    end
+    visit private_visas_path(locale: :en)
+    assert_selector '.calendar-sidebar .planner-status-head'
+    assert_selector '.visas-group-card table.visas-modern-table', minimum: 1
 
     visit people_path(locale: :en)
 
-    people_table = find('table.responsive-table')
-    people_header_blue = find('.bg-table-header th', match: :first).style('background-color')['background-color']
     assert_selector '.calendar-sidebar .planner-status-head'
-    assert_equal 'rgba(7, 93, 168, 1)', people_header_blue
-    refute_includes people_table[:class].split, 'table-striped'
-    assert_no_selector 'table.responsive-table tbody tr.table-active'
-    all('table.responsive-table tbody tr', minimum: 1).each do |row|
-      assert_equal 'rgba(255, 255, 255, 1)', row.style('background-color')['background-color']
-    end
+    assert_selector '.people-group-card table.people-modern-table tbody tr', minimum: 1
+    assert_no_selector 'table.responsive-table'
     all('.people-status-badge', minimum: 2).each do |badge|
-      assert_equal '12.8px', badge.style('font-size')['font-size']
-      assert_operator badge.native.rect.height, :>=, 22
+      assert_operator badge.native.rect.height, :>=, 20
     end
 
-    page.current_window.resize_to(700, 1000)
-    mobile_header = find('table.responsive-table tbody .bg-md-header', match: :first)
-    assert_equal 'rgba(7, 93, 168, 1)', mobile_header.style('background-color')['background-color']
-    assert_equal 'rgba(255, 255, 255, 1)', mobile_header.style('color')['color']
-
-    visit visits_path(locale: :en)
-    all('table.responsive-table', count: 1).each do |table|
-      table.all('tbody tr:first-child > *').each do |cell|
-        assert_equal '0px', cell.style('border-left-width')['border-left-width']
-        assert_equal '0px', cell.style('border-right-width')['border-right-width']
-      end
+    page.current_window.resize_to(390, 844)
+    [people_path(locale: :en), private_visas_path(locale: :en)].each do |path|
+      visit path
+      assert_selector '.trips-group-card table.trips-modern-table tbody tr', minimum: 1
+      overflow = page.evaluate_script('document.documentElement.scrollWidth - document.documentElement.clientWidth')
+      assert_operator overflow, :<=, 1
     end
   ensure
     page.current_window.resize_to(1400, 1000)
@@ -683,18 +655,14 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
 
   test 'Trips visa dialog accepts a corrected create and reloads after an edit' do
     visa_user_login
-    visit visits_path(locale: :en)
+    visit private_visas_path(locale: :en)
 
     find('[data-action="add-visa"]', match: :first).click
     assert_selector '#visaModal.show form[id^="new_visa"]'
 
     within '#visaModal' do
-      select '2027', from: 'visa_start_date_1i'
-      select 'December', from: 'visa_start_date_2i'
-      select '31', from: 'visa_start_date_3i'
-      select '2027', from: 'visa_end_date_1i'
-      select 'January', from: 'visa_end_date_2i'
-      select '1', from: 'visa_end_date_3i'
+      fill_in 'visa_start_date', with: Date.new(2027, 12, 31)
+      fill_in 'visa_end_date', with: Date.new(2027, 1, 1)
       fill_in 'visa_no_entries', with: '1'
       find('#saveVisaButton').click
     end
@@ -705,7 +673,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     page.execute_script('window.tripsBeforeSave = true')
     assert_difference('Visa.count', 1) do
       within '#visaModal' do
-        select '2028', from: 'visa_end_date_1i'
+        fill_in 'visa_end_date', with: Date.new(2028, 1, 1)
         find('#saveVisaButton').click
       end
       assert_selector 'tr', text: '2028', wait: 10
@@ -720,11 +688,11 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
       find('#saveVisaButton').click
     end
     assert_no_selector '#visaModal.show', wait: 10
-    assert_selector 'tr', text: /2028.*3/, wait: 10
+    assert_selector 'tr', text: /2028.*3/m, wait: 10
     assert_equal 3, visa.reload.no_entries
   end
 
-  test 'touch calendar opens the visit modal and day details on the first tap' do
+  test 'touch calendar shows a day popover on first tap and opens the visit modal on Edit' do
     page.driver.browser.execute_cdp('Emulation.setTouchEmulationEnabled', enabled: true, maxTouchPoints: 1)
     page.current_window.resize_to(390, 844)
     user_login
@@ -733,10 +701,14 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
 
     # Dispatch a tap without Selenium moving a mouse over the cell first.
     page.execute_script('arguments[0].click()', cell)
+    assert_selector '.calendar-touch-popover .calendar-touch-popover-details', text: 'Days used:'
+    assert_selector '.calendar-touch-popover .calendar-touch-edit-btn', text: I18n.t('common.edit')
+    assert_no_selector '.tooltip.show'
+    assert_no_selector '#visitModal.show'
+    find('.calendar-touch-popover .calendar-touch-edit-btn').click
     assert_selector '#visitModal.show form', wait: 10
     assert_no_selector '#calendar-day-info'
     assert_selector '#entry-date-info', text: 'Days used:'
-    assert_no_selector '.tooltip.show'
     within('#visitModal') { find('button.btn-close').click }
     assert_no_selector '#visitModal.show'
   ensure
@@ -749,7 +721,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     visit visits_path(locale: :en)
     badge = find('.badge.text-bg-success', match: :first)
     assert_equal 'rgba(232, 245, 217, 1)', badge.style('background-color')['background-color']
-    assert_equal 'rgba(61, 90, 31, 1)', badge.style('color')['color']
+    assert_equal 'rgba(31, 77, 46, 1)', badge.style('color')['color']
   end
 
 
@@ -856,8 +828,10 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
 
     visit new_user_session_path(locale: :en)
     assert_equal 'none', find('.facebook-oauth-form .btn').style('box-shadow')['box-shadow']
-    assert_equal find('main input[type="submit"]').style('color'), find('.header-auth-button').style('color'),
-                 'Button links should use the same contrast colors as form buttons'
+    assert_equal 'rgba(255, 255, 255, 1)', find('main input[type="submit"]').style('color')['color'],
+                 'Primary submit buttons should use white text for contrast'
+    assert_equal 'rgba(7, 93, 168, 1)', find('.header-auth-button').style('color')['color'],
+                 'Outlined header auth button should use brand-blue text for contrast'
 
     checkbox = find('#user_remember_me')
     assert_equal '1px', checkbox.style('border-width')['border-width']
@@ -894,17 +868,15 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     assert_equal result['uniqueRequests'], result['requests'], 'An ad slot was requested more than once'
   end
 
-  test 'outline calendar controls stay flat and mobile actions have one spacing gap' do
+  test 'outline calendar controls stay flat and mobile status shows compact today action' do
     visit days_path(locale: :en, year: 2027)
     assert_equal 'none', find('.btn-prev-year', match: :first).style('box-shadow')['box-shadow']
 
     page.current_window.resize_to(390, 1000)
     user_login
     visit days_path(locale: :en, year: 2014)
-    actions = all('.calendar-status-card .gap-2 > .btn', count: 2)
-    first_bounds = actions.first.native.rect
-    second_bounds = actions.last.native.rect
-    assert_in_delta 8, second_bounds.y - first_bounds.y - first_bounds.height, 1
+    assert_selector '.calendar-status-card .calendar-jump-today', count: 1
+    assert_no_selector ".calendar-status-card a[href='#{private_visits_path(locale: :en)}']"
   ensure
     page.current_window.resize_to(1400, 1000)
   end

@@ -9,17 +9,17 @@
     %span.navbar-toggler-icon
   .collapse.navbar-collapse{id: "navbarContent"}
     %ul.navbar-nav.nav-tabs.mx-auto
-      %li.nav-item{class: ('active' if %w[visits days].include?(controller_name))}
+      %li.nav-item{class: ('active' if %w[visits days visas].include?(controller_name))}
         %a.nav-link{href: calculator_visits_path(locale: I18n.locale)}
           %i.fa.fa-calendar-check.me-2{"aria-hidden": "true"}
           = t('common.planner')
       %li.nav-item{class: ('active' if controller_name == 'about' && action_name == 'about')}
         %a.nav-link{href: about_path(locale: I18n.locale)}
-          %i.fa.fa-compass.me-2{"aria-hidden": "true"}
+          %i.fa.fa-book-open.me-2{"aria-hidden": "true"}
           = t('common.guide')
       %li.nav-item{class: (active_if(controller: 'blogs'))}
         %a.nav-link{href: blog_index_path(locale: I18n.locale)}
-          %i.fa.fa-book.me-2{"aria-hidden": "true"}
+          %i.fa.fa-newspaper.me-2{"aria-hidden": "true"}
           = t('common.blog')
     %ul.navbar-nav.ms-auto.text-end{id: (@public_static_page ? "public-user-menu" : nil), data: (@public_static_page ? {session_header_url: session_header_path(locale: I18n.locale)} : {})}
       - if @public_static_page || anonymous_calculator?
@@ -28,7 +28,7 @@
             %i.fa.fa-plus.me-2{"aria-hidden" => "true"}
             = t('visits.add_travel')
         %li.nav-item.header-auth-item
-          = link_to t('common.login'), new_user_session_path(locale: I18n.locale), class: 'btn btn-primary btn-md header-auth-button ms-2'
+          = link_to t('common.login'), new_user_session_path(locale: I18n.locale), class: 'btn btn-outline-primary btn-md header-auth-button ms-2'
       - else
         = render 'layouts/user_menu'
     %ul.navbar-nav.text-end

@@ -10,4 +10,9 @@ de:
     edit_title: Schengen-Visum bearbeiten
     list_caption: Liste der Schengen-Visa zur Verwendung für die Berechnung.
     no_visas: Noch keine Visa
+    page_description: Fügen Sie die Gültigkeitsdaten und Einreiselimits Ihres Schengen-Visums hinzu, um Ihre geplanten Reisen zu prüfen.
+    page_title: Schengen-Visa
+    status_active: Aktiv
+    status_expired: Abgelaufen
+    status_upcoming: Bevorstehend
     to: bis

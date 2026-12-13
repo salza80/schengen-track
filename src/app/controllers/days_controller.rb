@@ -2,19 +2,16 @@ class DaysController < ApplicationController
   include GuestCalculatorAbuseControl
   include CalculatorVisits
   include CalculatorIndexCache
+  include CalculatorSidebarSummary
   before_action :limit_guest_reads!, only: :index
   before_action :set_private_calculator_cache, except: :index
   
   # GET /days and /my/days
   def index
     @calendar_calculator = Schengen::Days::Calculator.new(current_person, visits: calculator_visits)
-    @days = @calendar_calculator.calculated_days
-    @overstay = @calendar_calculator.schengen_overstay?
     @next_entry_days = @calendar_calculator.next_entry_days
-    @next_entry_after_recent_overstay = @calendar_calculator.next_entry_after_recent_overstay?
-    
+    setup_sidebar_data(@calendar_calculator)
     setup_calendar_view_infinite
-    calculate_status_summary if @days.any?
     
     set_days_meta_tags
 
@@ -49,17 +46,9 @@ class DaysController < ApplicationController
     
     @selected_year = requested_year
     
-    # Set month and day for scrolling
-    # Only default to current month if:
-    # 1. Month param is provided, OR
-    # 2. Year is current year (or no year specified)
-    if params[:month].present?
-      @scroll_to_month = params[:month].to_i
-    elsif params[:year].blank? || @selected_year == default_calendar_date.year
-      @scroll_to_month = default_calendar_date.month
-    else
-      @scroll_to_month = nil # Don't scroll if viewing a different year without month param
-    end
+    # Only scroll when an explicit month/day target is requested (e.g. "Go to Today",
+    # clicking a trip row, or deep-linking to a date). Browsing years stays at the top.
+    @scroll_to_month = params[:month].present? ? params[:month].to_i : nil
     
     # Set specific day for scrolling and highlighting
     @scroll_to_day = if params[:day].present?
@@ -99,59 +88,6 @@ class DaysController < ApplicationController
       schengen_days: schengen_days,
       max_schengen_count: max_count
     }
-  end
-
-  def calculate_status_summary
-    return unless @days.any?
-    
-    # Always use today's date since calculator now extends to today
-    today = Time.zone.today
-    today_day = @days.find { |d| d.the_date == today }
-    
-    # Fallback to latest day if today isn't found (shouldn't happen with new logic)
-    today_day ||= @days.max_by(&:the_date)
-    
-    @status_summary = {
-      current_days: today_day.schengen_days_count || 0,
-      max_days: 90,
-      remaining_days: today_day.max_remaining_days || [90 - (today_day.schengen_days_count || 0), 0].max,
-      status: if today_day.overstay?
-                'overstay'
-              elsif (today_day.schengen_days_count || 0) >= 80
-                'warning'
-              else
-                'safe'
-              end,
-      last_calculated_date: today_day.the_date
-    }
-    
-    # Add visa status for visa-required users ONLY when in Schengen
-    if current_person.visa_required? && today_day.schengen?
-      if today_day.respond_to?(:visa_valid?) && today_day.respond_to?(:visa_entry_valid?)
-        # Check if in Schengen without visa first
-        if today_day.visa.nil?
-          @status_summary[:visa_status] = 'warning'
-          @status_summary[:visa_issue_type] = 'no_visa'
-        elsif !today_day.visa_entry_valid?
-          @status_summary[:visa_status] = 'warning'
-          @status_summary[:visa_issue_type] = 'entry_limit_exceeded'
-        elsif !today_day.visa_valid?
-          @status_summary[:visa_status] = 'warning'
-        else
-          @status_summary[:visa_status] = 'ok'
-        end
-        
-        # Add entry count display if visa has limited entries (regardless of whether exceeded)
-        if today_day.respond_to?(:has_limited_entries?) && today_day.has_limited_entries?
-          @status_summary[:visa_entries_display] = "#{today_day.visa_entry_count}/#{today_day.visa_entries_allowed}"
-          
-          # Add flag if entries exceeded
-          if today_day.respond_to?(:visa_entry_count) && today_day.respond_to?(:visa_entries_allowed)
-            @status_summary[:visa_entries_exceeded] = today_day.visa_entry_count > today_day.visa_entries_allowed
-          end
-        end
-      end
-    end
   end
   
   def format_calendar_data(year_days, year)

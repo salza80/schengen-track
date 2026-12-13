@@ -178,21 +178,7 @@ class DaysHelperTest < ActionView::TestCase
   # ====================
   # C. Status Helper Tests
   # ====================
-  
-  test "status_icon_class returns correct icons for all statuses" do
-    assert_includes status_icon_class('safe'), 'fa-check-circle'
-    assert_includes status_icon_class('safe'), 'text-success'
-    
-    assert_includes status_icon_class('warning'), 'fa-exclamation-triangle'
-    assert_includes status_icon_class('warning'), 'text-warning'
-    
-    assert_includes status_icon_class('overstay'), 'fa-times-circle'
-    assert_includes status_icon_class('overstay'), 'text-danger'
-    
-    assert_includes status_icon_class('unknown'), 'fa-info-circle'
-    assert_includes status_icon_class('unknown'), 'text-info'
-  end
-  
+
   test "status_text_class returns correct bootstrap colors" do
     assert_equal 'success', status_text_class('safe')
     assert_equal 'warning', status_text_class('warning')

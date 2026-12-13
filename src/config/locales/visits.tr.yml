@@ -7,7 +7,11 @@ tr:
     add_travel: Seyahat Ekle
     add_visa: Vize Ekle
     change_settings: Ayarları değiştir
+    country_badge_outside: Dışında
+    country_badge_schengen: Schengen
     country_clear: Ülkeyi temizle
+    country_group_other: Diğer Ülkeler
+    country_group_schengen: Schengen Bölgesi
     country_no_matches: Eşleşen ülke yok.
     country_results: 'Eşleşen ülkeler: %{matches}'
     country_search_placeholder: Ülke ara
@@ -38,17 +42,19 @@ tr:
     not_saved: Kaydedilmedi
     page_description: Schengen Bölgesi'ne yaptığınız seyahatleri takip edin ve 90/180 gün kuralına uygunluğunuzu izleyin. Geçmiş ve gelecek ziyaretlerinizi ekleyerek kaç gününüzün kaldığını görün.
     page_title: Schengen Ziyaretlerinizi Takip Edin
-    past_eyebrow: Kayıtlı seyahatler
     past_title: Geçmiş seyahatler
     remaining_after_visit: 'Bu seyahatten sonra kalan gün: %{count}'
     schengen_visa_list: Vizeler
     shared_entry_note: Bu tarihte sonraki seyahatin Schengen bölgesine girişi dahil değildir.
     status: Durum
-    status_days_over: "%{count} gün aşım"
+    status_days_over:
+      one: "%{date} tarihinde %{count} gün aşım"
+      other: "%{date} tarihinde %{count} gün aşım"
+    status_in_schengen: Schengen içinde
+    status_not_counted: Sayılmaz
     status_outside_schengen: Schengen dışı
     status_within_limit: Limit içinde
     stay_duration: Giriş ve çıkış dahil %{days} %{unit}.
     travel_record: Seyahatler
-    upcoming_eyebrow: Sıradaki seyahatiniz
     upcoming_title: Yaklaşan
     visa_required: Vize Gerekli!

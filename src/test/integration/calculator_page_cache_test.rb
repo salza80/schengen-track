@@ -89,7 +89,7 @@ class CalculatorPageCacheTest < ActionDispatch::IntegrationTest
     get visits_path(locale: :en)
 
     assert_response :success
-    assert_select 'main h1', text: I18n.t('visits.page_title', locale: :en), count: 1
+    assert_select 'main h1', text: I18n.t('common.travel_planner', locale: :en), count: 1
     visits_schema = json_ld_objects.find { |item| item['@type'] == 'WebPage' }
     assert visits_schema
     assert_equal 'UtilitiesApplication', visits_schema.dig('mainEntity', 'applicationCategory')
@@ -99,7 +99,7 @@ class CalculatorPageCacheTest < ActionDispatch::IntegrationTest
     get days_path(locale: :en, year: 2027, month: 4, day: 12)
 
     assert_response :success
-    assert_select '.calendar-public-intro h1', text: I18n.t('days.page_title', locale: :en), count: 1
+    assert_select '.calendar-public-intro h1', text: I18n.t('common.travel_planner', locale: :en), count: 1
     assert_select '.calendar-public-intro p', text: I18n.t('days.page_description', locale: :en), count: 1
     schema_types = json_ld_objects.map { |item| item['@type'] }
     assert_includes schema_types, 'WebApplication'

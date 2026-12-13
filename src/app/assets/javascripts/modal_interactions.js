@@ -28,6 +28,13 @@
             $(this).data('opening-focus', event.target);
           }
         })
+        .off('focusout.modalFocusGuard')
+        .on('focusout.modalFocusGuard', function(event) {
+          var modal = bootstrap.Modal.getInstance(this);
+          if (modal && modal._isTransitioning && $(this).data('opening-focus') === event.target && event.relatedTarget !== this) {
+            $(this).removeData('opening-focus');
+          }
+        })
         .off('shown.bs.modal.focusGuard')
         .on('shown.bs.modal.focusGuard', function() {
           // Bootstrap focuses the dialog when the animation finishes. Preserve
@@ -113,6 +120,19 @@
       } else {
         $modal.modal('hide');
       }
+    },
+
+    renderLoadError: function(container, message, retryLabel, onRetry) {
+      var error = document.createElement('p');
+      error.setAttribute('role', 'alert');
+      error.textContent = message;
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn btn-outline-primary';
+      button.textContent = retryLabel;
+      button.addEventListener('click', onRetry, { once: true });
+      container.replaceChildren(error, button);
+      return button;
     },
 
     renderForm: function(modalSelector, containerSelector, buttonSelector, data) {

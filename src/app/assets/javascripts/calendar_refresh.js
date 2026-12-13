@@ -63,6 +63,9 @@
       var focusedDate = document.activeElement && document.activeElement.getAttribute('data-date');
       var html = fragment(data.html);
 
+      if (window.CalendarInteractions && window.CalendarInteractions.hideTouchDayPopover) {
+        window.CalendarInteractions.hideTouchDayPopover();
+      }
       content.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function(element) {
         var tooltip = bootstrap.Tooltip.getInstance(element);
         if (tooltip) tooltip.dispose();
@@ -148,12 +151,7 @@
       return;
     }
     $modal.one('hidden.bs.modal.calendarRefresh', afterHide);
-    // Fast saves can finish during the opening animation; Bootstrap ignores hide then.
-    if (modal._isShown && modal._isTransitioning) {
-      $modal.one('shown.bs.modal.calendarRefresh', function() { $modal.modal('hide'); });
-    } else {
-      $modal.modal('hide');
-    }
+    window.ModalInteractions.hideModal($modal);
   }
 
   function saveFailed(xhr, version) {

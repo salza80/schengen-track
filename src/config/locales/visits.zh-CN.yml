@@ -7,7 +7,11 @@ zh-CN:
     add_travel: 添加旅行
     add_visa: 添加签证
     change_settings: 更改设置
+    country_badge_outside: 非申根
+    country_badge_schengen: 申根
     country_clear: 清除国家
+    country_group_other: 其他国家/地区
+    country_group_schengen: 申根区
     country_no_matches: 没有匹配的国家。
     country_results: 匹配的国家：%{matches}
     country_search_placeholder: 搜索国家
@@ -38,17 +42,19 @@ zh-CN:
     not_saved: 未保存
     page_description: 跟踪您到申根区的旅行，并监控您是否遵守 90/180 天规则。添加您过去和即将进行的访问，以查看剩余天数。
     page_title: 跟踪您的申根访问
-    past_eyebrow: 已保存的行程
     past_title: 过往行程
     remaining_after_visit: 本次旅行后的剩余天数：%{count}
     schengen_visa_list: 签证
     shared_entry_note: 不包括下一次行程在此日期进入申根区的当天。
     status: 状态
-    status_days_over: 超出 %{count} 天
+    status_days_over:
+      one: "%{date} 超出 %{count} 天"
+      other: "%{date} 超出 %{count} 天"
+    status_in_schengen: 申根区内
+    status_not_counted: 不计入
     status_outside_schengen: 申根区外
     status_within_limit: 在限额内
     stay_duration: "%{days} %{unit}，包括抵达和离境当天。"
     travel_record: 行程
-    upcoming_eyebrow: 即将到来的行程
     upcoming_title: 即将出行
     visa_required: 需要签证！

@@ -7,7 +7,11 @@ hi:
     add_travel: यात्रा जोड़ें
     add_visa: वीज़ा जोड़ें
     change_settings: सेटिंग्स बदलें
+    country_badge_outside: बाहर
+    country_badge_schengen: शेंगेन
     country_clear: देश साफ़ करें
+    country_group_other: अन्य देश
+    country_group_schengen: शेंगेन क्षेत्र
     country_no_matches: कोई मेल खाता देश नहीं मिला।
     country_results: 'मेल खाते देश: %{matches}'
     country_search_placeholder: देश खोजें
@@ -38,17 +42,19 @@ hi:
     not_saved: सहेजा नहीं गया
     page_description: शेंगेन क्षेत्र में अपनी यात्राओं को ट्रैक करें और 90/180 दिन के नियम के साथ अपने अनुपालन की निगरानी करें। बचे हुए दिनों को देखने के लिए अपनी पिछली और आगामी यात्राओं को जोड़ें।
     page_title: अपनी शेंगेन यात्राओं को ट्रैक करें
-    past_eyebrow: सहेजी गई यात्राएं
     past_title: पिछली यात्राएं
     remaining_after_visit: 'इस यात्रा के बाद शेष दिन: %{count}'
     schengen_visa_list: वीज़ा
     shared_entry_note: इस तारीख को अगली यात्रा का शेंगेन प्रवेश इसमें शामिल नहीं है।
     status: स्थिति
-    status_days_over: "%{count} दिन अधिक"
+    status_days_over:
+      one: "%{date} को %{count} दिन अधिक"
+      other: "%{date} को %{count} दिन अधिक"
+    status_in_schengen: शेंगेन के अंदर
+    status_not_counted: गिना नहीं जाता
     status_outside_schengen: शेंगेन के बाहर
     status_within_limit: सीमा के भीतर
     stay_duration: आगमन और प्रस्थान सहित %{days} %{unit}।
     travel_record: यात्राएं
-    upcoming_eyebrow: आपकी आगामी यात्रा
     upcoming_title: आगामी यात्राएं
     visa_required: वीजा आवश्यक!

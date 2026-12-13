@@ -8,10 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   
-  <!-- Third-party services (ads, analytics, social) -->
+  <!-- Third-party services (ads, analytics) -->
   <link rel="preconnect" href="https://pagead2.googlesyndication.com">
   <link rel="preconnect" href="https://www.google-analytics.com">
-  <link rel="preconnect" href="https://connect.facebook.net">
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   
   <!-- Preload critical assets -->
@@ -80,6 +79,11 @@
     <%= trusted_javascript_tag 'calendar_bundle' %>
   <% elsif controller_name == 'visits' || controller_name == 'visas' %>
     <%= trusted_javascript_tag 'visits_bundle' %>
+  <% elsif controller_name == 'about' && %w[home about].include?(action_name) %>
+    <%= trusted_javascript_tag 'globe_interaction' %>
+    <% if action_name == 'home' %>
+      <%= trusted_javascript_tag 'landing_example' %>
+    <% end %>
   <% end %>
   <%= csrf_meta_tags unless @public_static_page %>
   <%= csp_meta_tag unless @public_static_page %>
@@ -125,7 +129,7 @@
     </script>
   <% end %>
 </head>
-<body class="<%= direction == 'rtl' ? 'rtl' : '' %>" data-facebook-app-id="<%= AppConfig.facebook_id %>"<% if @public_calculator_page %> data-public-calculator-page="true"<% end %>>
+<body class="<%= direction == 'rtl' ? 'rtl' : '' %>"<% if @public_calculator_page %> data-public-calculator-page="true"<% end %>>
 
 <%= render 'layouts/header' %>
 

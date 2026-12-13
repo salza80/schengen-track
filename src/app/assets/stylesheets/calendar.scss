@@ -1,5 +1,4 @@
 // Calendar View Styles - Standalone bundle for days#index
-@use "sass:color";
 @use "theme" as *;
 
 // Calendar View Styles
@@ -24,28 +23,6 @@
     font-weight: 800;
     letter-spacing: -0.02em;
     color: $brand-ink;
-  }
-}
-
-// Legend
-.calendar-legend {
-  border: 1px solid $brand-line;
-  border-radius: 0.85rem;
-  background: $white;
-  
-  h5 {
-    font-size: 1rem;
-    font-weight: bold;
-  }
-  
-  .legend-item {
-    .legend-color {
-      width: 30px;
-      height: 30px;
-      border-radius: 4px;
-      border: 1px solid #dee2e6;
-      flex-shrink: 0;
-    }
   }
 }
 
@@ -138,7 +115,16 @@
 .day-cell {
   padding: 0.15rem;
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: border 0.3s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  scroll-margin-block: calc(var(--calendar-header-height, 0px) + var(--calendar-year-nav-height, 0px) + 1rem) 80px;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+
+  &:focus-visible {
+    outline: 3px solid var(--bs-primary);
+    outline-offset: 2px;
+  }
 
   &:hover {
     transform: scale(1.06);
@@ -266,18 +252,6 @@
     .day-number {
       font-size: 0.75rem;
     }
-    
-    .day-country {
-      font-size: 0.6rem;
-    }
-    
-    .day-count {
-      font-size: 0.6rem;
-    }
-    
-    .day-overstay {
-      font-size: 0.55rem;
-    }
   }
 }
 
@@ -331,28 +305,173 @@
   cursor: pointer;
   user-select: none;
   
-  &.clickable {
-    cursor: pointer;
-    
-    &:hover {
-      transform: scale(1.05);
-      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-      z-index: 10;
-    }
-  }
-  
   &.selecting {
     outline: 2px dashed $primary;
     outline-offset: -2px;
   }
-  
+
+  &.touch-popover-active {
+    box-shadow: inset 0 0 0 2px $brand-blue !important;
+    z-index: 12;
+  }
 }
 
-.day-cell {
-  scroll-margin-block: calc(var(--calendar-header-height, 0px) + var(--calendar-year-nav-height, 0px) + 1rem) 80px;
-  &:focus-visible {
-    outline: 3px solid var(--bs-primary);
-    outline-offset: 2px;
+// Touch-device day inspection popover (self-contained; app uses selective Bootstrap without popover.scss)
+.popover.calendar-touch-popover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1065;
+  display: block;
+  width: max-content;
+  max-width: min(290px, calc(100vw - 1.5rem));
+  background-color: $white;
+  background-clip: padding-box;
+  border: 1px solid $brand-line;
+  border-radius: 0.75rem;
+  box-shadow: 0 12px 30px rgba($brand-navy, 0.18);
+  font-family: Roboto, -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  text-align: left;
+  word-wrap: break-word;
+
+  .popover-header {
+    display: none;
+  }
+
+  .popover-body {
+    padding: 0.8rem 0.9rem;
+    color: $brand-ink;
+  }
+
+  .popover-arrow {
+    position: absolute;
+    display: block;
+    width: 1rem;
+    height: 0.5rem;
+
+    &::before,
+    &::after {
+      position: absolute;
+      display: block;
+      content: "";
+      border-color: transparent;
+      border-style: solid;
+      border-width: 0;
+    }
+  }
+
+  &[data-popper-placement^="top"] {
+    margin-bottom: 0.5rem;
+
+    > .popover-arrow {
+      bottom: calc(-0.5rem - 1px);
+
+      &::before {
+        bottom: 0;
+        border-width: 0.5rem 0.5rem 0;
+        border-top-color: $brand-line;
+      }
+
+      &::after {
+        bottom: 1px;
+        border-width: 0.5rem 0.5rem 0;
+        border-top-color: $white;
+      }
+    }
+  }
+
+  &[data-popper-placement^="bottom"] {
+    margin-top: 0.5rem;
+
+    > .popover-arrow {
+      top: calc(-0.5rem - 1px);
+
+      &::before {
+        top: 0;
+        border-width: 0 0.5rem 0.5rem;
+        border-bottom-color: $brand-line;
+      }
+
+      &::after {
+        top: 1px;
+        border-width: 0 0.5rem 0.5rem;
+        border-bottom-color: $white;
+      }
+    }
+  }
+
+  &[data-popper-placement^="right"] {
+    margin-left: 0.5rem;
+
+    > .popover-arrow {
+      left: calc(-0.5rem - 1px);
+      width: 0.5rem;
+      height: 1rem;
+
+      &::before {
+        left: 0;
+        border-width: 0.5rem 0.5rem 0.5rem 0;
+        border-right-color: $brand-line;
+      }
+
+      &::after {
+        left: 1px;
+        border-width: 0.5rem 0.5rem 0.5rem 0;
+        border-right-color: $white;
+      }
+    }
+  }
+
+  &[data-popper-placement^="left"] {
+    margin-right: 0.5rem;
+
+    > .popover-arrow {
+      right: calc(-0.5rem - 1px);
+      width: 0.5rem;
+      height: 1rem;
+
+      &::before {
+        right: 0;
+        border-width: 0.5rem 0 0.5rem 0.5rem;
+        border-left-color: $brand-line;
+      }
+
+      &::after {
+        right: 1px;
+        border-width: 0.5rem 0 0.5rem 0.5rem;
+        border-left-color: $white;
+      }
+    }
+  }
+
+  .calendar-touch-popover-date {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: $brand-muted;
+    margin-bottom: 0.35rem;
+  }
+
+  .calendar-touch-popover-details {
+    font-size: 0.86rem;
+    line-height: 1.5;
+    color: $brand-ink;
+  }
+
+  .calendar-touch-popover-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.65rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid $brand-line;
+
+    .btn {
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      font-weight: 600;
+      padding-inline: 0.75rem;
+    }
   }
 }
 
@@ -378,14 +497,9 @@
 
 .highlight-day {
   animation: highlightPulseGold 1s ease-in-out 3;
-  border: 2px solid #ffc107 !important;
+  border: 2px solid $warning !important;
   position: relative;
   z-index: 10; // Ensure it appears above other cells
-}
-
-// Smooth transition when highlight is removed
-.day-cell {
-  transition: border 0.3s ease, transform 0.3s ease;
 }
 
 // Tooltip layout on narrow screens
@@ -407,22 +521,5 @@
   .day-cell:hover {
     transform: none;
     box-shadow: none;
-  }
-}
-
-// ============================================================================
-// Calculator Page H1
-// ============================================================================
-
-// Calculator page H1
-.calculator-page-title {
-  font-size: 2rem;
-  font-weight: 600;
-  color: $heading-color;
-  margin-top: 1rem;
-  
-  @media (max-width: 768px) {
-    font-size: 1.5rem;
-    margin-top: 0.5rem;
   }
 }

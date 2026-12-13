@@ -1,14 +1,78 @@
 @use "theme" as *;
 
-// Unified planner workspace header & segmented Trips | Calendar switcher
+// Unified planner workspace header & segmented Trips | Calendar | Visas switcher
 .planner-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid $brand-line;
+}
+
+.planner-header-copy {
+  min-width: 0;
+}
+
+.planner-header-controls {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: flex-end;
-  gap: 1rem 1.5rem;
-  padding-bottom: 1.15rem;
-  border-bottom: 1px solid $brand-line;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  max-width: 100%;
+}
+
+.planner-header-cta {
+  flex-shrink: 0;
+  margin-inline-start: auto;
+}
+
+@media (max-width: 575px) {
+  .planner-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.55rem 0.65rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.75rem !important;
+  }
+
+  .planner-header-copy,
+  .planner-header-controls {
+    display: contents;
+  }
+
+  .planner-eyebrow,
+  .planner-lead {
+    display: none;
+  }
+
+  .planner-title {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 1.4rem;
+  }
+
+  .planner-header-cta {
+    grid-column: 2;
+    grid-row: 1;
+    width: auto;
+    margin-inline-start: 0;
+
+    .btn {
+      width: auto;
+      padding: 0.36rem 0.7rem;
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+  }
+
+  .planner-switch,
+  .planner-header-controls > .btn {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+  }
 }
 
 .planner-eyebrow {
@@ -36,15 +100,10 @@
   font-size: 0.98rem;
 }
 
-.planner-header-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-}
-
 .planner-switch {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   background: #edf5fc;
   padding: 0.25rem;
   border-radius: 0.65rem;
@@ -61,6 +120,7 @@
     font-weight: 700;
     color: $brand-muted;
     text-decoration: none;
+    white-space: nowrap;
     transition: background-color 0.15s ease, color 0.15s ease;
 
     &:hover {
@@ -72,6 +132,18 @@
       background: $white;
       color: $brand-blue;
       box-shadow: 0 1px 3px rgba($brand-navy, 0.1);
+    }
+  }
+
+  @media (max-width: 575px) {
+    width: 100%;
+
+    .planner-switch-link,
+    .planner-switch-link:visited {
+      flex: 1 1 auto;
+      justify-content: center;
+      padding: 0.45rem 0.55rem;
+      font-size: 0.85rem;
     }
   }
 }
@@ -90,11 +162,11 @@
 
     .status-card-globe {
       position: absolute;
-      inset-inline-end: -24px;
+      inset-inline-end: -34px;
       top: -30px;
       width: 152px;
       height: auto;
-      opacity: 0.72;
+      opacity: 0.54;
       z-index: 0;
       pointer-events: auto;
       cursor: grab;
@@ -145,7 +217,7 @@
   .planner-meter-fill {
     height: 100%;
     border-radius: 999px;
-    background: #7bb854;
+    background: $brand-green-mid;
     transition: width 0.25s ease;
 
     &.is-warning {
@@ -153,7 +225,7 @@
     }
 
     &.is-overstay {
-      background: #b83a24;
+      background: $danger;
     }
   }
 }
@@ -172,17 +244,126 @@
   box-shadow: 0 8px 24px rgba($brand-navy, 0.04);
 }
 
-// Calendar status card styling for mobile
+// Calendar status card styling for mobile (compact navy+globe header matching desktop sidebar)
 .calendar-status-card {
+  border-radius: 0.85rem;
+  overflow: visible;
+
+  .mobile-status-head {
+    position: relative;
+    overflow: visible;
+    background: radial-gradient(ellipse at 52% 95%, #2471ae, #102f57 78%);
+    color: $white;
+    border-bottom: 0;
+    border-top-left-radius: calc(0.85rem - 1px);
+    border-top-right-radius: calc(0.85rem - 1px);
+    padding: 0.6rem 0.85rem;
+  }
+
+  .mobile-status-globe-clip {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .mobile-status-globe {
+    position: absolute;
+    left: 52%;
+    bottom: -46px;
+    transform: translateX(-50%);
+    width: 108px;
+    height: auto;
+    opacity: 0.46;
+    z-index: 0;
+    pointer-events: none;
+
+    @media (max-width: 359.98px) {
+      display: none;
+    }
+  }
+
+  .mobile-status-top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .mobile-status-left {
+    min-width: 0;
+    text-shadow: 0 1px 4px rgba(10, 30, 58, 0.55);
+
+    .badge {
+      text-shadow: none;
+    }
+  }
+
+  .mobile-status-subtext {
+    color: #d6e9fb;
+  }
+
+  .mobile-status-asof {
+    margin-top: 0.15rem;
+    line-height: 1.2;
+  }
+
+  .mobile-status-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.4rem;
+    flex-shrink: 0;
+
+    .btn-outline-light {
+      background: rgba(16, 47, 87, 0.42);
+      border-color: rgba(255, 255, 255, 0.55);
+      color: $white;
+
+      &:hover,
+      &:focus {
+        background: rgba(255, 255, 255, 0.16);
+        border-color: $white;
+        color: $white;
+      }
+    }
+
+    .calendar-jump-today {
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+  }
+
+  .mobile-status-person-name {
+    color: #e6f2fc;
+    text-shadow: 0 1px 4px rgba(10, 30, 58, 0.55);
+  }
+
+  .mobile-status-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+    font-size: 0.92rem;
+  }
+
   .mobile-status-person-switcher {
     max-width: 100%;
 
     > .btn {
       max-width: 100%;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.8rem;
     }
 
     .dropdown-toggle span {
-      max-width: 14rem;
+      max-width: 9rem;
     }
 
     .dropdown-menu {
@@ -197,34 +378,91 @@
       font-weight: 500;
     }
   }
+}
 
-  // Larger badges for mobile
-  .badge-lg {
-    font-size: 0.95rem;
-    font-weight: 700;
-  }
+// Collapsible compact mobile calendar legend (single row collapsed, 2x2 grid expanded)
+.calendar-legend-mobile {
+  border-radius: 0.75rem;
 
-  // Status metrics styling
-  .status-metrics {
-    .metric-item {
-      small {
-        font-size: 0.75rem;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        font-weight: 600;
-      }
+  .calendar-legend-mobile-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.45rem 0.75rem;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
     }
   }
 
-  // Responsive adjustments
-  @media (max-width: 575px) {
-    .h3 {
-      font-size: 2rem;
+  .calendar-legend-mobile-chevron {
+    font-size: 0.8rem;
+    color: $brand-blue;
+    transition: transform 0.15s ease;
+  }
+
+  &[open] .calendar-legend-mobile-chevron {
+    transform: rotate(180deg);
+  }
+
+  .calendar-legend-mobile-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-inline-start: auto;
+    margin-inline-end: 0.35rem;
+  }
+
+  .calendar-legend-mobile-body {
+    padding: 0.6rem 0.75rem 0.65rem;
+    border-top: 1px solid $brand-line;
+  }
+
+  .calendar-legend-mobile-items {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.45rem;
+
+    @media (max-width: 575.98px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .calendar-legend-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.35rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+
+    &.in-schengen-safe {
+      border: 1px solid $brand-leaf;
     }
 
-    .btn-sm {
-      font-size: 0.875rem;
-      padding: 0.5rem 1rem;
+    &.outside-schengen.has-travel {
+      border: 1px solid #cbd5e1;
+      box-shadow: none;
     }
+
+    &.overstay {
+      border: 1.5px solid #d9534f;
+      box-shadow: none !important;
+    }
+  }
+
+  .legend-dot {
+    display: inline-block;
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 3px;
+    border: 1px solid rgba($brand-navy, 0.22);
+    flex-shrink: 0;
   }
 }

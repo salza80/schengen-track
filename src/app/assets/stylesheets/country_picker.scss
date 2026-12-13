@@ -38,11 +38,65 @@
     box-shadow: 0 10px 26px rgba($brand-navy, 0.1);
     margin-top: 0.35rem;
 
+    .country-group-header {
+      padding: 0.4rem 0.85rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: $brand-blue;
+      background-color: #f3f8fb;
+      border-bottom: 1px solid $brand-line;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .country-group-separator {
+      border-top: 2px solid $brand-line;
+      color: $brand-muted;
+    }
+
     .list-group-item {
       cursor: pointer;
       min-height: 44px;
       border-color: $brand-line;
       color: $brand-ink;
+
+      &.country-option {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.65rem;
+
+        &::after {
+          content: attr(data-schengen-badge);
+          flex-shrink: 0;
+          font-size: 0.7rem;
+          font-weight: 700;
+          line-height: 1.2;
+          padding: 0.2rem 0.55rem;
+          border-radius: 999px;
+          white-space: nowrap;
+        }
+
+        &.is-schengen {
+          border-inline-start: 3px solid $status-ok-text;
+
+          &::after {
+            background-color: $status-ok-bg;
+            color: $status-ok-text;
+          }
+        }
+
+        &.is-non-schengen {
+          border-inline-start: 3px solid #cbd5e1;
+
+          &::after {
+            background-color: $status-outside-bg;
+            color: $status-outside-text;
+          }
+        }
+      }
 
       &:hover,
       &.active {

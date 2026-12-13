@@ -5,7 +5,7 @@ fr:
       country_change: 'Entrée : %{entered_country} · Sortie : %{exited_country}'
       same_day_trip: 'Entrée et sortie : %{country}'
     current_status: Statut actuel
-    days_remaining: Jours restants
+    days_remaining: Restants
     days_used: Jours utilisés
     entry_limit_exceeded: Limite d'entrées dépassée
     form_error: Les informations n’ont pas pu être chargées. Réessayez.
@@ -18,19 +18,18 @@ fr:
     legend_no_trip: Aucun voyage
     legend_outside: Hors Schengen
     legend_overstay: Dépassement de séjour
-    legend_safe: Dans Schengen (Sûr)
+    legend_safe: Dans Schengen
     loading: Chargement…
     max_days_reached: Maximum
     max_remaining_days: Jours maximum restants - C'est le temps maximum que vous pouvez rester dans l'espace Schengen si vous entrez à nouveau ce jour-là.
     meta_description: Calendrier Schengen visuel pour calculer la règle des 90/180 jours. Ajoutez vos voyages, consultez les jours utilisés et planifiez votre prochaine entrée.
     need_help: Besoin d'aide pour comprendre la règle ?
     next_entry_options: Prochaines dates d’entrée selon la règle des 90 jours sur 180
-    no_visa_entered: Aucun visa saisi
     no_visits_this_year: Aucune visite en %{year}
     overstay_tooltip: Vous avez dépassé les 90/180 jours
     page_description: Utilisez ce calendrier Schengen interactif pour enregistrer vos voyages, calculer votre quota glissant de 90/180 jours et planifier vos futurs déplacements.
     page_title: Calculateur de jours Schengen 90/180
-    reentry_caution: Dépassement de la durée de séjour dans l’année précédant l’entrée. Consultez les autorités avant de revenir.
+    reentry_caution: Vous avez enregistré un dépassement de séjour au cours de l’année précédente. Vérifiez auprès des autorités avant de revenir.
     refresh_error: Le calendrier n’a pas pu être actualisé. Réessayez pour afficher les derniers résultats.
     retry: Réessayer
     save_error: Les modifications n’ont pas pu être enregistrées. Vérifiez votre connexion et réessayez.
@@ -56,10 +55,6 @@ fr:
       valid_visa: Visa valide
     until_date: jusqu'au %{date}
     updating: Enregistré. Mise à jour des totaux…
-    view_table: Voir en tableau
-    visa_ok_tooltip: Vous avez un visa valide à la date d'aujourd'hui
-    visa_status_label: Statut du visa
-    visa_status_ok: 'Statut du visa : OK'
     visa_warning: Visa requis !
     visits_count: Visites
     year_summary: Résumé de %{year}

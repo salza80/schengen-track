@@ -156,7 +156,7 @@ class AboutController < ApplicationController
   end
 
   def faq_schema(is_home: false)
-    faq_indices = is_home ? [3, 2, 4] : (1..10).to_a
+    faq_indices = is_home ? [11, 3, 2] : [1, 11, 2, 3, 12, 13, 4, 5, 6, 7, 8, 9, 10]
     {
       "@context" => "https://schema.org",
       "@type" => "FAQPage",

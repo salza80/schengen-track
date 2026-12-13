@@ -1,5 +1,4 @@
 // Application theme, originally based on Bootswatch Materia.
-@use "sass:color";
 
 //
 // Color system
@@ -24,18 +23,25 @@ $brand-navy:      #102f57 !default;
 $brand-blue:      #075da8 !default;
 $brand-logo-blue: #2196f3 !default;
 $brand-paper:     #f6fbff !default;
+$brand-tint:      #edf6fd !default;
 $brand-line:      #d5e5f1 !default;
-$brand-green:     #316341 !default;
-$brand-mint:      #eaf6dc !default;
-$brand-lime:      #def8b9 !default;
+// Unified 4-step green ramp tied to the globe:
+// 1. Tint ($brand-mint): safe calendar days, status pill bg, success toasts, callout surfaces
+// 2. Lime ($brand-lime): primary CTA buttons (.btn-add) — 10:1 AAA contrast with $brand-green-ink
+// 3. Mid ($brand-leaf / $brand-green-mid): globe continents, progress meter, demo rail, CTA borders
+// 4. Ink ($brand-green / $brand-green-ink): readable dark green text & icons on light green
+$brand-green-ink: #17381f !default;
+$brand-green:     #1f4d2e !default;
+$brand-green-mid: #7cb352 !default;
 $brand-leaf:      #a9d77b !default;
+$brand-lime:      #c6ef88 !default;
+$brand-mint:      #e8f5d9 !default;
 
 // Shared color for non-interactive page and section headings.
 $heading-color: $brand-ink !default;
 $content-text-color: $brand-muted !default;
 
 $blue:    $brand-blue !default;
-$blue-dark: #064b87 !default;
 $indigo:  #6610f2 !default;
 $purple:  #6f42c1 !default;
 $pink:    #e83e8c !default;
@@ -56,7 +62,7 @@ $light:         $brand-paper !default;
 $dark:          $brand-navy !default;
 
 // Information alerts use a soft sky-blue surface with a clear accent border.
-$alert-info-bg:     #edf6fd !default;
+$alert-info-bg:     $brand-tint !default;
 $alert-info-border: #c5daec !default;
 
 
@@ -101,7 +107,7 @@ $input-border-radius:            0.5rem !default;
 $input-border-radius-lg:         0.55rem !default;
 $input-border-radius-sm:         0.4rem !default;
 $input-placeholder-color:        rgba($brand-muted, 0.7) !default;
-$input-group-addon-bg:           #edf6fd !default;
+$input-group-addon-bg:           $brand-tint !default;
 $form-check-input-bg: $white !default;
 $form-check-input-border: 1px solid #8aa9c2 !default;
 $form-check-input-border-radius: 0.25rem !default;
@@ -119,8 +125,6 @@ $nav-tabs-border-color:         transparent !default;
 
 $navbar-padding-x:                  1rem !default;
 $navbar-padding-y:                  0.75rem !default;
-$navbar-dark-color:                 rgba($white, .8) !default;
-$navbar-dark-hover-color:           $white !default;
 
 // Cards
 
@@ -138,11 +142,6 @@ $tooltip-bg:                        $brand-navy !default;
 $modal-content-border-color:        $brand-line !default;
 $modal-content-border-radius:       1rem !default;
 
-// Progress bars
-
-$progress-height:               0.45rem !default;
-$progress-border-radius:        999px !default;
-
 // Box shadows
 
 $enable-shadows: true !default;
@@ -151,9 +150,6 @@ $btn-active-box-shadow:  inset 0 1px 2px rgba($brand-navy, .15) !default;
 $btn-focus-box-shadow:   0 0 0 3px rgba($brand-blue, .22) !default;
 $input-box-shadow:       none !default;
 $input-focus-box-shadow: 0 0 0 3px rgba($brand-blue, .18) !default;
-
-// Custom theme colors and Bootstrap overrides.
-$headerGreen: $brand-lime !default;
 
 // Accessible navbar and link colors.
 $navbar-light-color: $brand-ink !default;
@@ -167,8 +163,8 @@ $link-hover-color: #05447a !default;
 $body-secondary-color: $brand-muted !default;
 
 // Semantic status pills & hero surface tokens (single source of truth across Trips, Calendar, Modals, and Heroes)
-$status-ok-bg:        #def0d3 !default;
-$status-ok-text:      #255948 !default;
+$status-ok-bg:        $brand-mint !default;
+$status-ok-text:      $brand-green !default;
 $status-overstay-bg:  #fde4dc !default;
 $status-overstay-text:#823719 !default;
 $status-outside-bg:   #edf3f8 !default;
@@ -176,12 +172,10 @@ $status-outside-text: $brand-muted !default;
 $hero-navy-gradient:  linear-gradient(116deg, #102c53, #134882 76%) !default;
 
 // Semantic calendar status colors.
-$calendar-outside: #eef4f9 !default;
-$calendar-safe: #e8f5d9 !default;
+$calendar-safe: $brand-mint !default;
 $calendar-warning: #fff3cd !default;
 $calendar-overstay: #fde8e2 !default;
-$calendar-outside-text: $brand-muted !default;
-$calendar-safe-text: #3d5a1f !default;
+$calendar-safe-text: $brand-green !default;
 $calendar-warning-text: #7a4b00 !default;
 $calendar-overstay-text: #7a2815 !default;
 
@@ -193,6 +187,5 @@ $theme-colors: (
   "warning": $warning,
   "danger": $danger,
   "light": $light,
-  "dark": $dark,
-  "header": $headerGreen
+  "dark": $dark
 );

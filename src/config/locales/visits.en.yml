@@ -7,7 +7,11 @@ en:
     add_travel: Add Travel
     add_visa: Add Visa
     change_settings: Change settings
+    country_badge_outside: Outside
+    country_badge_schengen: Schengen
     country_clear: Clear country
+    country_group_other: Other Countries
+    country_group_schengen: Schengen Area
     country_no_matches: No matching countries.
     country_results: 'Matching countries: %{matches}'
     country_search_placeholder: Search countries
@@ -38,17 +42,19 @@ en:
     not_saved: Not saved
     page_description: Track your trips to the Schengen Area and monitor your compliance with the 90/180 day rule. Add your past and upcoming visits to see how many days you have remaining.
     page_title: Track Your Schengen Visits
-    past_eyebrow: Saved visits
     past_title: Past trips
     remaining_after_visit: 'Days remaining after this visit: %{count}'
     schengen_visa_list: Visas
     shared_entry_note: Excludes the next visit’s Schengen arrival on this date.
     status: Status
-    status_days_over: "%{count} days over"
+    status_days_over:
+      one: "%{count} day over on %{date}"
+      other: "%{count} days over on %{date}"
+    status_in_schengen: In Schengen
+    status_not_counted: Not counted
     status_outside_schengen: Outside Schengen
     status_within_limit: Within limit
     stay_duration: "%{days} %{unit}, including arrival and departure."
     travel_record: Trips
-    upcoming_eyebrow: Next on your itinerary
     upcoming_title: Upcoming
     visa_required: Visa Required!

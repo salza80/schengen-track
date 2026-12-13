@@ -117,7 +117,7 @@ class CalendarViewTest < ActionDispatch::IntegrationTest
     # Mobile legend should exist (even if hidden on desktop)
     # It has d-lg-none class which hides it on large screens
     assert has_content?('Outside Schengen'), "Should have legend item"
-    assert has_content?('In Schengen (Safe)'), "Should have legend item"
+    assert has_content?('In Schengen'), "Should have legend item"
   end
   
   # ====================

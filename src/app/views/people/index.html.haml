@@ -1,65 +1,71 @@
 .row.mt-4
   .col-lg-9
-    %h1.h3.mb-3
-      %i.fa.fa-users.me-2
-      = t('common.manage_people')
+    .planner-header.mb-4
+      .planner-header-copy
+        %p.planner-eyebrow= t('common.traveler_settings')
+        %h1.planner-title= t('common.manage_people')
+      .planner-header-controls
+        = link_to my_details_path(locale: I18n.locale), class: "btn btn-outline-primary btn-md" do
+          %i.fa.fa-user-cog.me-2{"aria-hidden" => "true"}
+          = t('common.manage_account')
+        .planner-header-cta
+          = link_to new_person_path(locale: I18n.locale), class: "btn btn-add btn-md" do
+            %i.fa.fa-plus.me-2{"aria-hidden" => "true"}
+            = t('common.add_person')
 
     - if @people.count == 1
       .alert.alert-info.people-info-notice{role: 'note'}
-        %i.fa.fa-info-circle.me-2
+        %i.fa.fa-info-circle.me-2{"aria-hidden" => "true"}
         = t('people.index.single_person_notice')
-
-    .row.py-1.mb-3
-      .col-auto
-        = link_to my_details_path(locale: I18n.locale), class: "btn btn-outline-primary btn-md" do
-          %i.fa.fa-user-cog.me-2
-          = t('common.manage_account')
-      .col-auto.ms-auto
-        = link_to new_person_path(locale: I18n.locale), class: "btn btn-add btn-md" do
-          %i.fa.fa-plus.me-2
-          = t('common.add_person')
 
     - if @people.empty?
       .empty-state
         .empty-icon
-          %i.fa.fa-users
+          %i.fa.fa-users{"aria-hidden" => "true"}
         %h4= t('people.index.empty_state.title')
         %p= t('people.index.empty_state.description')
         = link_to new_person_path(locale: I18n.locale), class: "btn btn-add btn-lg" do
-          %i.fa.fa-plus.me-2
+          %i.fa.fa-plus.me-2{"aria-hidden" => "true"}
           = t('common.add_person')
     - else
-      .responsive-table-container
-        %table.table.table-bordered.table-hover.responsive-table
-          %caption= t('people.index.table.caption')
-          %thead.bg-table-header
-            %tr
-              %th.text-white{scope: "col"}= t('people.index.table.columns.name')
-              %th.text-white{scope: "col"}= t('people.index.table.columns.nationality')
-              %th.text-white{scope: "col"}= t('people.index.table.columns.status')
-              %th.text-white{scope: "col", class: 'modify-col'}= t('people.index.table.columns.actions')
-          %tbody
-            - @people.each do |person|
-              %tr{data: {person_url: (set_current_person_path(person) unless person == current_person)}, style: (person == current_person ? '' : 'cursor: pointer;')}
-                %th{scope: "row", class: 'bg-md-header'}
-                  = person.full_name
-                %td{"data-title": t('people.index.table.columns.nationality')}
-                  = person.nationality&.localized_name || t('common.person_not_set')
-                %td{"data-title": t('people.index.table.columns.status'), "data-stop-person-switch": true}
-                  - if person == current_person
-                    %span.badge.text-bg-success.people-status-badge.me-2= t('people.index.table.badges.active')
-                  - if person.is_primary
-                    %span.badge.text-bg-info.people-status-badge= t('people.index.table.badges.primary')
-                  - else
-                    = button_to make_primary_person_path(person, locale: I18n.locale), method: :post, class: "btn btn-sm btn-outline-primary", title: t('people.index.table.make_primary.title'), "aria-label": t('people.index.table.make_primary.aria', name: person.full_name), form: { class: "d-inline" } do
-                      = t('people.index.table.make_primary.label')
-                %td{"data-title": t('people.index.table.columns.actions'), "data-stop-person-switch": true}
-                  .d-flex.gap-2.justify-content-end.justify-content-md-center.align-items-center
-                    = link_to edit_person_path(person, locale: I18n.locale), class: "btn btn-sm btn-icon", title: t('common.edit'), "aria-label": t('people.index.table.actions.edit_aria', name: person.full_name) do
-                      %i.fa.fa-pencil-alt{"aria-hidden": "true"}
-                    - unless person.is_primary
-                      %a.btn.btn-sm.btn-icon.delete-person-link{href: "#", data: {delete_url: person_path(person, locale: I18n.locale), delete_message: t('people.index.delete_person_warning', person: person.full_name)}, title: t('common.delete'), "aria-label": t('people.index.table.actions.delete_aria', name: person.full_name)}
-                        %i.fa.fa-trash{"aria-hidden": "true"}
+      %section.card.trips-group-card.people-group-card.mb-3
+        .trips-group-header
+          .trips-group-heading
+            .trips-group-eyebrow= t('common.traveler_settings')
+            %h2.trips-group-title= t('people.index.table.caption')
+        .trips-group-body
+          %table.table.trips-table.trips-modern-table.people-modern-table.mb-0
+            %caption.visually-hidden= t('people.index.table.caption')
+            %thead
+              %tr
+                %th{scope: "col"}= t('people.index.table.columns.name')
+                %th{scope: "col"}= t('people.index.table.columns.nationality')
+                %th{scope: "col"}= t('people.index.table.columns.status')
+                %th.text-end{scope: "col"}
+                  %span.visually-hidden= t('people.index.table.columns.actions')
+            %tbody
+              - @people.each do |person|
+                %tr{class: ('clickable-visit-row' unless person == current_person), data: {person_url: (set_current_person_path(person) unless person == current_person)}}
+                  %th.person-name-cell{scope: "row"}
+                    %span.trip-country-name{dir: "auto"}= person.full_name
+                  %td.person-nationality-cell
+                    %span{dir: "auto"}= person.nationality&.localized_name || t('common.person_not_set')
+                  %td.person-status-cell{"data-stop-person-switch": true}
+                    .d-flex.flex-wrap.gap-2.align-items-center
+                      - if person == current_person
+                        %span.trip-status-pill.is-ok.people-status-badge= t('people.index.table.badges.active')
+                      - if person.is_primary
+                        %span.trip-status-pill.is-upcoming.people-status-badge= t('people.index.table.badges.primary')
+                      - else
+                        = button_to make_primary_person_path(person, locale: I18n.locale), method: :post, class: "btn btn-sm btn-outline-primary", title: t('people.index.table.make_primary.title'), "aria-label": t('people.index.table.make_primary.aria', name: person.full_name), form: { class: "d-inline" } do
+                          = t('people.index.table.make_primary.label')
+                  %td.trip-actions{"data-stop-person-switch": true}
+                    .d-flex.gap-2.justify-content-end.align-items-center
+                      = link_to edit_person_path(person, locale: I18n.locale), class: "btn btn-sm trip-edit-btn", title: t('common.edit'), "aria-label": t('people.index.table.actions.edit_aria', name: person.full_name) do
+                        = t('common.edit')
+                      - unless person.is_primary
+                        %a.btn.btn-sm.btn-icon.delete-person-link{href: "#", data: {delete_url: person_path(person, locale: I18n.locale), delete_message: t('people.index.delete_person_warning', person: person.full_name)}, title: t('common.delete'), "aria-label": t('people.index.table.actions.delete_aria', name: person.full_name)}
+                          %i.fa.fa-trash{"aria-hidden" => "true"}
 
     .row
       .col-lg-10.col-md-12

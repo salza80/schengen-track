@@ -7,7 +7,11 @@ ar:
     add_travel: إضافة رحلة
     add_visa: إضافة تأشيرة
     change_settings: تغيير الإعدادات
+    country_badge_outside: خارج شنغن
+    country_badge_schengen: شنغن
     country_clear: مسح الدولة
+    country_group_other: دول أخرى
+    country_group_schengen: منطقة شنغن
     country_no_matches: لا توجد دول مطابقة.
     country_results: 'الدول المطابقة: %{matches}'
     country_search_placeholder: البحث عن دولة
@@ -42,17 +46,23 @@ ar:
     not_saved: غير محفوظ
     page_description: تتبّع رحلاتك إلى منطقة شنغن وراقب التزامك بقاعدة ٩٠/١٨٠ يوماً. أضف زياراتك السابقة والمخطط لها لمعرفة الأيام المتبقية.
     page_title: تتبّع زياراتك إلى شنغن
-    past_eyebrow: الرحلات المحفوظة
     past_title: الرحلات السابقة
     remaining_after_visit: 'الأيام المتبقية بعد هذه الزيارة: %{count}'
     schengen_visa_list: التأشيرات
     shared_entry_note: لا يشمل يوم دخول شنغن للرحلة التالية في هذا التاريخ.
     status: الحالة
-    status_days_over: تجاوز %{count} يوم
+    status_days_over:
+      few: تجاوز بـ %{count} أيام في %{date}
+      many: تجاوز بـ %{count} يوماً في %{date}
+      one: تجاوز بـ %{count} يوم في %{date}
+      other: تجاوز بـ %{count} يوم في %{date}
+      two: تجاوز بـ %{count} يومين في %{date}
+      zero: تجاوز بـ %{count} يوم في %{date}
+    status_in_schengen: داخل شنغن
+    status_not_counted: غير محتسب
     status_outside_schengen: خارج شنغن
     status_within_limit: ضمن الحد
     stay_duration: "%{days} %{unit}، بما في ذلك يومَا الوصول والمغادرة."
     travel_record: الرحلات
-    upcoming_eyebrow: القادم في خط سيرك
     upcoming_title: الرحلات القادمة
     visa_required: التأشيرة مطلوبة!

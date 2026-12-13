@@ -5,7 +5,7 @@ ar:
       country_change: 'الدخول: %{entered_country} · الخروج: %{exited_country}'
       same_day_trip: 'الدخول والخروج: %{country}'
     current_status: الحالة الحالية
-    days_remaining: الأيام المتبقية
+    days_remaining: المتبقي
     days_used: الأيام المستخدمة
     entry_limit_exceeded: تم تجاوز حد الدخول
     form_error: تعذّر تحميل المعلومات. حاول مرة أخرى.
@@ -18,16 +18,15 @@ ar:
     legend_no_trip: لا توجد رحلة
     legend_outside: خارج شنغن
     legend_overstay: إقامة زائدة
-    legend_safe: داخل شنغن (آمن)
+    legend_safe: داخل شنغن
     loading: جارٍ التحميل…
     max_days_reached: الحد الأقصى
     max_remaining_days: الحد الأقصى للأيام المتبقية هو أطول مدة يمكنك قضاؤها داخل شنغن إذا دخلت في هذا اليوم.
     need_help: هل تحتاج إلى مساعدة لفهم القاعدة؟
     next_entry_options: تواريخ الدخول التالية وفق قاعدة 90/180 يوماً
-    no_visa_entered: لم يتم إدخال تأشيرة
     no_visits_this_year: لا توجد زيارات في %{year}
     overstay_tooltip: لقد تجاوزت حد ٩٠/١٨٠ يوماً
-    reentry_caution: تجاوز لمدة الإقامة في السنة السابقة للدخول. راجع السلطات قبل العودة.
+    reentry_caution: لقد سجلت تجاوزاً لمدة الإقامة في العام السابق. تحقق مع السلطات قبل إعادة الدخول.
     refresh_error: تعذر تحديث التقويم. حاول مجددًا لعرض أحدث النتائج.
     retry: حاول مجددًا
     save_error: تعذّر حفظ التغييرات. تحقّق من اتصالك وحاول مرة أخرى.
@@ -57,10 +56,6 @@ ar:
       valid_visa: تأشيرة صالحة
     until_date: حتى %{date}
     updating: تم الحفظ. جارٍ تحديث الإجماليات…
-    view_table: عرض في جدول
-    visa_ok_tooltip: لديك تأشيرة سارية حتى اليوم
-    visa_status_label: حالة التأشيرة
-    visa_status_ok: 'حالة التأشيرة: صالحة'
     visa_warning: التأشيرة مطلوبة!
     visits_count: الزيارات
     year_summary: ملخص %{year}

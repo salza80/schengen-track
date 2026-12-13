@@ -1,14 +1,17 @@
-.calendar-legend-mobile.card.mb-3{role: "region", "aria-label": t('days.legend')}
-  .card-body.p-2
-    %h6.text-center.mb-2
-      %i.fa.fa-palette{"aria-hidden": "true"}
-      = t('days.legend')
-    .legend-pills.d-flex.flex-wrap.justify-content-center
-      %span.badge.rounded-pill.px-3.py-2.m-1.legend-no-trip
-        = t('days.legend_no_trip')
-      %span.badge.rounded-pill.px-3.py-2.m-1.outside-schengen.has-travel
-        = t('days.legend_outside')
-      %span.badge.rounded-pill.px-3.py-2.m-1{class: "in-schengen-safe"}
-        = t('days.legend_safe')
-      %span.badge.rounded-pill.px-3.py-2.m-1{class: "overstay"}
-        = t('days.legend_overstay')
+%details.calendar-legend-mobile.card.mb-2{role: "region", "aria-label": t('days.legend')}
+  %summary.calendar-legend-mobile-summary
+    %span.d-inline-flex.align-items-center.gap-2
+      %i.fa.fa-palette.text-primary{"aria-hidden": "true"}
+      %strong.small= t('days.legend')
+    %span.calendar-legend-mobile-dots{"aria-hidden": "true"}
+      %span.legend-dot.legend-no-trip
+      %span.legend-dot.outside-schengen.has-travel
+      %span.legend-dot.in-schengen-safe
+      %span.legend-dot.overstay
+    %i.fa.fa-chevron-down.calendar-legend-mobile-chevron{"aria-hidden": "true"}
+  .calendar-legend-mobile-body
+    .calendar-legend-mobile-items
+      %span.calendar-legend-item.legend-no-trip= t('days.legend_no_trip')
+      %span.calendar-legend-item.outside-schengen.has-travel= t('days.legend_outside')
+      %span.calendar-legend-item.in-schengen-safe= t('days.legend_safe')
+      %span.calendar-legend-item.overstay= t('days.legend_overstay')

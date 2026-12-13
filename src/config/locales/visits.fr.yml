@@ -7,7 +7,11 @@ fr:
     add_travel: Ajouter un voyage
     add_visa: Ajouter un visa
     change_settings: Modifier les paramètres
+    country_badge_outside: Hors Schengen
+    country_badge_schengen: Schengen
     country_clear: Effacer le pays
+    country_group_other: Autres pays
+    country_group_schengen: Espace Schengen
     country_no_matches: Aucun pays correspondant.
     country_results: 'Pays correspondants : %{matches}'
     country_search_placeholder: Rechercher un pays
@@ -38,17 +42,19 @@ fr:
     not_saved: Non enregistré
     page_description: Suivez vos voyages dans l'espace Schengen et surveillez votre conformité avec la règle 90/180 jours. Ajoutez vos visites passées et à venir pour voir combien de jours il vous reste.
     page_title: Suivez vos visites Schengen
-    past_eyebrow: Voyages enregistrés
     past_title: Voyages passés
     remaining_after_visit: 'Jours restants après ce voyage : %{count}'
     schengen_visa_list: Visas
     shared_entry_note: N’inclut pas l’entrée dans Schengen du voyage suivant à cette date.
     status: Statut
-    status_days_over: "%{count} jours de dépassement"
+    status_days_over:
+      one: "%{count} jour dépassé le %{date}"
+      other: "%{count} jours dépassés le %{date}"
+    status_in_schengen: Dans l'espace Schengen
+    status_not_counted: Non compté
     status_outside_schengen: Hors Schengen
     status_within_limit: Dans la limite
     stay_duration: "%{days} %{unit}, arrivée et départ inclus."
     travel_record: Voyages
-    upcoming_eyebrow: Prochain sur votre itinéraire
     upcoming_title: À venir
     visa_required: Visa requis !

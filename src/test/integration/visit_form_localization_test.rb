@@ -37,7 +37,12 @@ class VisitFormLocalizationTest < ActionDispatch::IntegrationTest
       assert_response :success
       [expected_dates.fetch(locale), I18n.l(dates[:exit_date], locale: locale, format: :travel)].each do |date|
         assert_select '.trips-table .trip-dates .text-nowrap', text: date, count: 1
-        assert_select '.responsive-table:not(.trips-table) tbody th .text-nowrap', text: date, count: 1
+      end
+
+      get private_visas_path(locale: locale)
+      assert_response :success
+      [expected_dates.fetch(locale), I18n.l(dates[:exit_date], locale: locale, format: :travel)].each do |date|
+        assert_select '.visas-modern-table .visa-dates .text-nowrap', text: date, count: 1
       end
     end
   end
@@ -124,8 +129,8 @@ class VisitFormLocalizationTest < ActionDispatch::IntegrationTest
       assert_response :success
       html = Nokogiri::HTML(response.parsed_body['html'])
       assert_includes html.text, CountryCatalog.find_by_code('IN', locale: locale).name
-      assert_equal '2027', html.at_css('#visa_start_date_1i option[selected]')['value']
-      assert_equal '16', html.at_css('#visa_end_date_3i option[selected]')['value']
+      assert_equal '2027-04-12', html.at_css('#visa_start_date')['value']
+      assert_equal '2027-04-16', html.at_css('#visa_end_date')['value']
     end
   end
 end

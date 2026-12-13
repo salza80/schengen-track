@@ -1,62 +1,54 @@
-<div class="card">
-  <div class="card-body">
-    <div class="row card-title">
-      <div class="col-md-5">
-        <h3>Edit <%= resource_name.to_s.humanize %></h3>
-      </div>
-      <div class="col-md-7">
-        <%= image_tag("facebook_icon.png", alt: "Facebook", class: "me-2") %>
-      </div>
+<div class="auth-shell">
+  <section class="auth-card">
+    <div class="auth-card-header">
+      <p class="auth-eyebrow"><%= t('common.schengen_calculator') %></p>
+      <h1 class="auth-card-title">Edit <%= resource_name.to_s.humanize %></h1>
     </div>
-    <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
-      <%= render "devise/shared/error_messages", resource: resource %>
 
-      <div class="mb-3">
-        <%= f.label :email, class: "col-sm-2 col-form-label" %>
-        <div class="col-sm-10">
-          <%= f.email_field :email, autofocus: true, class: "form-control" %>
+    <div class="auth-card-body">
+      <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
+        <%= render "devise/shared/error_messages", resource: resource %>
+
+        <div class="mb-3">
+          <%= f.label :email, class: "form-label" %>
+          <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control" %>
         </div>
-      </div>
 
-      <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-        <div class="alert alert-info">
-          Currently waiting confirmation for: <%= resource.unconfirmed_email %>
+        <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+          <div class="alert alert-info">
+            Currently waiting confirmation for: <%= resource.unconfirmed_email %>
+          </div>
+        <% end %>
+
+        <div class="mb-3">
+          <%= f.label :password, class: "form-label" %>
+          <div class="form-text mt-0 mb-1">(leave blank if you don't want to change it)</div>
+          <%= f.password_field :password, autocomplete: "new-password", class: "form-control" %>
+        </div>
+
+        <div class="mb-3">
+          <%= f.label :password_confirmation, class: "form-label" %>
+          <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-control" %>
+        </div>
+
+        <div class="mb-3">
+          <%= f.label :current_password, class: "form-label" %>
+          <div class="form-text mt-0 mb-1">(we need your current password to confirm your changes)</div>
+          <%= f.password_field :current_password, autocomplete: "current-password", class: "form-control" %>
+        </div>
+
+        <div class="auth-actions">
+          <%= link_to "Back", :back, class: "btn btn-outline-secondary" %>
+          <%= f.submit "Update", class: "btn btn-primary form-btn" %>
         </div>
       <% end %>
+    </div>
 
-      <div class="mb-3">
-        <%= f.label :password, class: "col-sm-2 col-form-label" %> 
-        <i>(leave blank if you don't want to change it)</i>
-        <div class="col-sm-10">
-          <%= f.password_field :password, autocomplete: "off", class: "form-control" %>
-        </div>
+    <div class="auth-card-footer">
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+        <span>Unhappy?</span>
+        <%= button_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?" }, method: :delete, class: "btn btn-outline-danger btn-sm" %>
       </div>
-
-      <div class="mb-3">
-        <%= f.label :password_confirmation, class: "col-sm-2 col-form-label" %>
-        <div class="col-sm-10">
-          <%= f.password_field :password_confirmation, autocomplete: "off", class: "form-control" %>
-        </div>
-      </div>
-
-      <div class="mb-3">
-        <%= f.label :current_password, class: "col-sm-2 col-form-label" %>
-        <i>(we need your current password to confirm your changes)</i>
-        <div class="col-sm-10">
-          <%= f.password_field :current_password, autocomplete: "off", class: "form-control" %>
-        </div>
-      </div>
-
-      <div class="mb-3">
-        <div class="col-sm-12">
-          <%= f.submit "Update", class: "btn btn-primary form-btn float-end" %>
-        </div>
-      </div>
-    <% end %>
-  </div>
-  <div class="card-footer">
-    <p>Unhappy? <%= button_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?" }, method: :delete, class: "btn btn-danger" %></p>
-  </div>
+    </div>
+  </section>
 </div>
-
-<%= link_to "Back", :back, class: "btn btn-secondary" %>

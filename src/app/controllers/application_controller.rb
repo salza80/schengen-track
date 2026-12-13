@@ -4,6 +4,7 @@ class ApplicationController < ActionController::Base
   SEO_LOCALE_PREFIX_PATTERN = %r{\A/(?:#{Regexp.union(I18n.available_locales.map(&:to_s))})(?=/|\z)}.freeze
   SCHENGEN_AREA_SOURCE_URL = 'https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en'.freeze
   VISA_REQUIREMENTS_SOURCE_URL = 'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02018R1806-20251230'.freeze
+  EU_VISA_POLICY_SOURCE_URL = 'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/eu-visa-policy_en'.freeze
   ETIAS_FAQ_SOURCE_URL = 'https://travel-europe.europa.eu/en/etias/faq'.freeze
   ETIAS_OVERVIEW_SOURCE_URL = 'https://travel-europe.europa.eu/en/etias/about-etias/what-is-etias'.freeze
   ETIAS_FEE_SOURCE_URL = 'https://travel-europe.europa.eu/en/etias/about-etias/news-corner/ETIAS-will-cost-EUR-20'.freeze
@@ -11,6 +12,7 @@ class ApplicationController < ActionController::Base
   AIRPORT_TRANSIT_SOURCE_URL = 'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/applying-schengen-visa_en'.freeze
   UK_SCHENGEN_TRAVEL_SOURCE_URL = 'https://www.gov.uk/travel-to-eu-schengen-area'.freeze
   ETIAS_LAUNCH_SOURCE_URL = 'https://publications.europa.eu/resource/cellar/43630bfa-ed7f-11f1-a9c0-01aa75ed71a1.0001.03/DOC_1'.freeze
+  EES_FAQ_SOURCE_URL = 'https://travel-europe.europa.eu/en/ees/faq'.freeze
 
   BLOG_OFFICIAL_SOURCE_URLS = [
     SCHENGEN_AREA_SOURCE_URL,
@@ -21,10 +23,12 @@ class ApplicationController < ActionController::Base
   ABOUT_OFFICIAL_SOURCE_URLS = [
     SCHENGEN_AREA_SOURCE_URL,
     VISA_REQUIREMENTS_SOURCE_URL,
+    EU_VISA_POLICY_SOURCE_URL,
     ETIAS_FAQ_SOURCE_URL,
     ETIAS_OVERVIEW_SOURCE_URL,
     ETIAS_FEE_SOURCE_URL,
     ETIAS_LAUNCH_SOURCE_URL,
+    EES_FAQ_SOURCE_URL,
     AIRPORT_TRANSIT_SOURCE_URL,
     UK_SCHENGEN_TRAVEL_SOURCE_URL
   ].freeze
@@ -38,8 +42,8 @@ class ApplicationController < ActionController::Base
   # skip_before_action :verify_authenticity_token
 
   helper_method :current_user_or_guest_user, :current_person, :anonymous_calculator?,
-                :calculator_nationality_selected?, :seo_canonical_path,
-                :calculator_visits_path, :calculator_days_path
+                :calculator_nationality_selected?, :visas_tab_available?, :seo_canonical_path,
+                :calculator_visits_path, :calculator_days_path, :calculator_visas_path
   around_action :switch_locale
 
   def default_url_options
@@ -126,6 +130,10 @@ class ApplicationController < ActionController::Base
     current_user_or_guest_user.present? || selected_calculator_nationality.present?
   end
 
+  def visas_tab_available?
+    current_person.visa_required? && (!anonymous_calculator? || calculator_nationality_selected?)
+  end
+
   def calculator_visits_path(options = {})
     return visits_path(options) if public_static_page?
 
@@ -136,6 +144,10 @@ class ApplicationController < ActionController::Base
     return days_path(options) if public_static_page?
 
     active_calculator_context? ? private_days_path(options) : days_path(options)
+  end
+
+  def calculator_visas_path(options = {})
+    private_visas_path(options)
   end
 
   def calculator_nationality_selected?

@@ -9,16 +9,16 @@
       = t('visits.add_travel')
 - else
   - today = Time.zone.today
+  - freedom_of_movement = current_person.freedom_of_movement?
   - upcoming_visits = @visits.select { |v| v.exit_date >= today }
   - past_visits = @visits.select { |v| v.exit_date < today }
   - groups = []
-  - groups << { key: :upcoming, eyebrow: t('visits.upcoming_eyebrow'), title: t('visits.upcoming_title'), visits: upcoming_visits, show_export: past_visits.empty? } if upcoming_visits.any?
-  - groups << { key: :past, eyebrow: t('visits.past_eyebrow'), title: t('visits.past_title'), visits: past_visits, show_export: true } if past_visits.any?
+  - groups << { key: :upcoming, title: t('visits.upcoming_title'), visits: upcoming_visits, show_export: past_visits.empty? } if upcoming_visits.any?
+  - groups << { key: :past, title: t('visits.past_title'), visits: past_visits, show_export: true } if past_visits.any?
   - groups.each do |group|
     %section.card.trips-group-card.mb-3{class: "trips-group-#{group[:key]}"}
       .trips-group-header
         .trips-group-heading
-          .trips-group-eyebrow= group[:eyebrow]
           %h2.trips-group-title= group[:title]
         - if group[:show_export]
           = link_to calculator_visits_path(locale: I18n.locale, format: "csv"), class: "btn btn-outline-primary btn-sm trips-export-btn", "aria-label": t('visits.export_to_csv') do
@@ -32,7 +32,8 @@
               %th{scope: "col"}= t('visits.destination')
               %th{scope: "col"}= t('visits.dates')
               %th{scope: "col"}= t('visits.days')
-              %th{scope: "col"}= t('visits.status')
+              - unless freedom_of_movement
+                %th{scope: "col"}= t('visits.status')
               %th.text-end{scope: "col"}
                 %span.visually-hidden= t('visits.modify')
           %tbody
@@ -43,35 +44,38 @@
               %tr.clickable-visit-row.trip-row{'data-clickable-row': 'true', 'data-entry-year': visit.entry_date.year, 'data-entry-month': visit.entry_date.month, 'data-entry-day': visit.entry_date.day}
                 %th.trip-destination{scope: "row"}
                   %span.trip-country-name= visit.country.name
-                  - unless visit.schengen?
-                    %small.trip-meta-note= t('visits.status_outside_schengen')
-                  - if current_person.visa_required? && visit.schengen?
-                    - if visit.visa_exists?
-                      %small.trip-meta-note{class: ('text-danger fw-semibold' if visa_entry_issue || visa_days_issue)}
-                        = "#{visit.visa_entry_count} #{t('common.of')} #{visit.visa_entries_allowed == 0 ? t('visits.multi') : visit.visa_entries_allowed}"
-                    - else
-                      %small.trip-meta-note.text-danger.fw-semibold= t('visits.visa_required')
+                  - unless freedom_of_movement
+                    %small.trip-meta-note
+                      = visit.schengen? ? t('visits.status_in_schengen') : t('visits.status_outside_schengen')
+                      - if current_person.visa_required? && visit.schengen?
+                        %span.mx-1{"aria-hidden": "true"} ·
+                        - if visit.visa_exists?
+                          %span{class: ('text-danger fw-semibold' if visa_entry_issue || visa_days_issue)}
+                            = "#{visit.visa_entry_count} #{t('common.of')} #{visit.visa_entries_allowed == 0 ? t('visits.multi') : visit.visa_entries_allowed}"
+                        - else
+                          %span.text-danger.fw-semibold= t('visits.visa_required')
                 %td.trip-dates
                   %span.text-nowrap= l(visit.entry_date, format: :travel)
                   = t('common.to')
                   %span.text-nowrap= l(visit.exit_date, format: :travel)
                 %td.trip-days
                   %span.trip-days-value= "#{visit.no_days} #{t('visits.days')}"
-                  - if visit.schengen?
+                  - if !freedom_of_movement && visit.schengen?
                     %small.trip-meta-note= "#{visit.schengen_days} #{t('common.of')} 90"
-                  - if visit.schengen_days_exclude_shared_entry
+                  - if !freedom_of_movement && visit.schengen_days_exclude_shared_entry
                     %small.trip-meta-note.shared-entry-note= t('visits.shared_entry_note')
-                %td.trip-status
-                  - if !visit.schengen?
-                    %span.trip-status-pill.is-outside= t('visits.status_outside_schengen')
-                  - elsif visit.schengen_overstay?
-                    %span.trip-status-pill.is-overstay= t('visits.status_days_over', count: visit.schengen_overstay_days)
-                  - elsif visa_missing
-                    %span.trip-status-pill.is-overstay= t('visits.visa_required')
-                  - elsif visa_entry_issue || visa_days_issue
-                    %span.trip-status-pill.is-overstay= t('days.visa_warning')
-                  - else
-                    %span.trip-status-pill.is-ok= t('visits.status_within_limit')
+                - unless freedom_of_movement
+                  %td.trip-status
+                    - if !visit.schengen?
+                      %span.trip-status-pill.is-outside= t('visits.status_not_counted')
+                    - elsif visit.schengen_overstay?
+                      %span.trip-status-pill.is-overstay= t('visits.status_days_over', count: visit.schengen_overstay_days, date: l(visit.exit_date, format: :short))
+                    - elsif visa_missing
+                      %span.trip-status-pill.is-overstay= t('visits.visa_required')
+                    - elsif visa_entry_issue || visa_days_issue
+                      %span.trip-status-pill.is-overstay= t('days.visa_warning')
+                    - else
+                      %span.trip-status-pill.is-ok= t('visits.status_within_limit')
                 %td.trip-actions
                   .d-flex.gap-2.justify-content-end.align-items-center
                     %a.btn.btn-sm.trip-edit-btn.edit-visit-link{href: "#", "data-visit-id" => visit.id, title: t('common.edit'), "aria-label": "#{t('common.edit')} #{visit.country.name} #{t('visits.travel_record')}"}

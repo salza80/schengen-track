@@ -5,7 +5,7 @@ tr:
       country_change: 'Giriş: %{entered_country} · Çıkış: %{exited_country}'
       same_day_trip: 'Giriş ve çıkış: %{country}'
     current_status: Mevcut Durum
-    days_remaining: Kalan Günler
+    days_remaining: Kalan
     days_used: Kullanılan Günler
     entry_limit_exceeded: Giriş Limiti Aşıldı
     form_error: Bilgiler yüklenemedi. Tekrar deneyin.
@@ -18,19 +18,18 @@ tr:
     legend_no_trip: Seyahat yok
     legend_outside: Schengen Dışında
     legend_overstay: Süre Aşımı
-    legend_safe: Schengen'de (Güvenli)
+    legend_safe: Schengen'de
     loading: Yükleniyor…
     max_days_reached: Zirve
     max_remaining_days: Maksimum kalan günler - Bu günde yeniden girdiğinizde Schengen alanında kalabileceğiniz maksimum süre.
     meta_description: 90/180 gün kuralını hesaplamak için görsel Schengen takvimi. Seyahatlerinizi ekleyin, kullandığınız günleri görün ve sonraki girişinizi planlayın.
     need_help: Kuralı anlamak için yardıma mı ihtiyacınız var?
     next_entry_options: 90/180 gün kuralına göre sonraki giriş tarihleri
-    no_visa_entered: Vize girilmedi
     no_visits_this_year: "%{year} yılında ziyaret yok"
     overstay_tooltip: 90/180 günü aştınız
     page_description: Seyahatlerinizi kaydetmek, 90/180 günlük hareketli hakkınızı hesaplamak ve gelecek seyahatleri planlamak için bu etkileşimli Schengen takvimini kullanın.
     page_title: Schengen 90/180 Gün Hesaplayıcı
-    reentry_caution: Girişten önceki bir yıl içinde kalış süresini aştınız. Yeniden girişten önce yetkili makamlara danışın.
+    reentry_caution: Önceki yılda bir kalış süresi aşımı kaydettiniz. Tekrar giriş yapmadan önce yetkililerle kontrol edin.
     refresh_error: Takvim yenilenemedi. Son sonuçları görmek için tekrar deneyin.
     retry: Tekrar dene
     save_error: Değişiklikler kaydedilemedi. Bağlantınızı kontrol edip tekrar deneyin.
@@ -56,10 +55,6 @@ tr:
       valid_visa: Geçerli vize
     until_date: "%{date} tarihine kadar"
     updating: Kaydedildi. Toplamlar güncelleniyor…
-    view_table: Tabloda Görüntüle
-    visa_ok_tooltip: Bugün itibariyle geçerli bir vizeniz var
-    visa_status_label: Vize Durumu
-    visa_status_ok: 'Vize Durumu: Tamam'
     visa_warning: Vize Gerekli!
     visits_count: Ziyaretler
     year_summary: "%{year} Özeti"

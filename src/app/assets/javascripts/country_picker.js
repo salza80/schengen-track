@@ -16,6 +16,7 @@
     var active = -1;
     var matches = [];
     var dismissed = false;
+    var lastPointerType = '';
 
     function updateClearButton() {
       clear.hidden = !input.value;
@@ -37,12 +38,14 @@
       if (changed) code.dispatchEvent(new Event('change', { bubbles: true }));
     }
 
-    function choose(country) {
+    function choose(country, options) {
       input.value = country.name;
       updateClearButton();
       setCode(country);
       close();
       dismissed = true;
+      // On touch devices, release focus so the on-screen keyboard closes after picking a country.
+      if (options && options.releaseFocus) input.blur();
     }
 
     function highlight(index) {
@@ -101,9 +104,16 @@
         }
         option.textContent = country.name;
         // Keep focus on the combobox through touch, pen and mouse selection.
-        option.addEventListener('pointerdown', function(event) { event.preventDefault(); });
+        option.addEventListener('pointerdown', function(event) {
+          lastPointerType = event.pointerType || '';
+          event.preventDefault();
+        });
         option.addEventListener('mousedown', function(event) { event.preventDefault(); });
-        option.addEventListener('click', function() { choose(country); });
+        option.addEventListener('click', function() {
+          var touchLike = lastPointerType === 'touch' || lastPointerType === 'pen';
+          lastPointerType = '';
+          choose(country, { releaseFocus: touchLike });
+        });
         nodes.appendChild(option);
       });
       list.replaceChildren(nodes);

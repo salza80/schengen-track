@@ -35,6 +35,28 @@ class CountryPickerBrowserTest < JavascriptIntegrationTest
     end
   end
 
+  test 'touch selection releases focus so the mobile keyboard closes, mouse selection keeps it' do
+    user_login
+    visit '/en/my/days?year=2027&month=4&day=12'
+    find('[data-date="2027-04-12"]').click
+    assert_selector '#visitModal.show form[data-visit-form-initialized="true"]'
+
+    fill_in 'visit_country_search', with: 'ger'
+    option = find('#visit_country_results [role="option"]', text: 'Germany', exact_text: true)
+    page.execute_script(<<~JS, option)
+      const el = arguments[0];
+      el.dispatchEvent(new PointerEvent('pointerdown', { pointerType: 'touch', bubbles: true, cancelable: true }));
+      el.click();
+    JS
+    assert_equal 'DE', find('#visit_country_code', visible: :all).value
+    assert_equal false, page.evaluate_script("document.activeElement === document.getElementById('visit_country_search')")
+
+    fill_in 'visit_country_search', with: 'ind'
+    find('#visit_country_results [role="option"]', text: 'India', exact_text: true).click
+    assert_equal 'IN', find('#visit_country_code', visible: :all).value
+    assert_selector '#visit_country_search:focus'
+  end
+
   test 'country search leaves composition Enter to the input method' do
     user_login
     visit '/en/my/days?year=2027&month=4&day=12'

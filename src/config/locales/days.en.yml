@@ -5,7 +5,7 @@ en:
       country_change: 'Entered: %{entered_country} · Exited: %{exited_country}'
       same_day_trip: 'Entered and exited: %{country}'
     current_status: Current Status
-    days_remaining: Days left today
+    days_remaining: Remaining
     days_used: Days Used
     entry_limit_exceeded: Entry Limit Exceeded
     form_error: The details could not be loaded. Try again.

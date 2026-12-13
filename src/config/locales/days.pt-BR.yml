@@ -5,7 +5,7 @@ pt-BR:
       country_change: 'Entrada: %{entered_country} · Saída: %{exited_country}'
       same_day_trip: 'Entrada e saída: %{country}'
     current_status: Status Atual
-    days_remaining: Dias restantes hoje
+    days_remaining: Restantes
     days_used: Dias Usados
     entry_limit_exceeded: Limite de Entradas Excedido
     form_error: Não foi possível carregar os dados. Tente novamente.

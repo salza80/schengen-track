@@ -33,7 +33,7 @@
             %small.d-block.mobile-status-asof.mobile-status-subtext.calendar-current-date-container{class: ('d-none' if @public_calculator_page)}
               = t('common.as_of')
               %span.calendar-current-date
-                = l(Time.zone.today, format: :short) unless @public_calculator_page
+                = l(Time.zone.today, format: :travel) unless @public_calculator_page
         .mobile-status-right
           - tracked_people = current_user_or_guest_user&.people&.ordered&.to_a || []
           - if tracked_people.any?

@@ -5,7 +5,7 @@ hi:
       country_change: 'प्रवेश: %{entered_country} · प्रस्थान: %{exited_country}'
       same_day_trip: 'प्रवेश और प्रस्थान: %{country}'
     current_status: वर्तमान स्थिति
-    days_remaining: आज शेष दिन
+    days_remaining: शेष
     days_used: उपयोग किए गए दिन
     entry_limit_exceeded: प्रवेश सीमा पार हो गई
     form_error: जानकारी लोड नहीं हो सकी। फिर से कोशिश करें।

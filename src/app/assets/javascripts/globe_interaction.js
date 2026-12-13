@@ -382,7 +382,7 @@
       syncToggleButton();
     }
 
-    if (svg.parentElement && !svg.parentElement.querySelector('.globe-motion-toggle')) {
+    if (svg.parentElement && !svg.classList.contains('mobile-status-globe') && !svg.parentElement.querySelector('.globe-motion-toggle')) {
       toggleBtn = document.createElement('button');
       toggleBtn.type = 'button';
       toggleBtn.className = 'globe-motion-toggle';

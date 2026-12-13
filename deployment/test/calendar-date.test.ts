@@ -51,7 +51,7 @@ function runCalendar(publicCalculator: boolean, keyboardDuringStartup = false) {
     Date: FakeDate,
     URL,
     window: {
-      location: { href: 'https://example.com/en/days' },
+      location: { href: keyboardDuringStartup ? 'https://example.com/en/days?month=1' : 'https://example.com/en/days' },
       pageYOffset: 0,
       innerHeight: 800,
       scrollTo

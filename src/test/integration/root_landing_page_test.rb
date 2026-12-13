@@ -206,9 +206,11 @@ class RootLandingPageBrowserTest < JavascriptIntegrationTest
       assert_operator trip_rect['height'], :<, 150, "Mobile trip card should be compact (height=#{trip_rect['height'].round}px)"
     end
 
-    # Compact always-visible mobile legend strip on Calendar
+    # Collapsible mobile legend on Calendar starts closed and expands to show 4 items
     visit private_days_path(locale: :en)
-    assert_selector '.calendar-legend-mobile .calendar-legend-item', count: 4
+    assert_selector 'details.calendar-legend-mobile:not([open])'
+    find('details.calendar-legend-mobile summary').click
+    assert_selector 'details.calendar-legend-mobile[open] .calendar-legend-item', count: 4
     cal_overflow = page.evaluate_script('document.documentElement.scrollWidth - document.documentElement.clientWidth')
     assert_operator cal_overflow, :<=, 1, "Calendar overflowed by #{cal_overflow}px on 390px mobile"
 

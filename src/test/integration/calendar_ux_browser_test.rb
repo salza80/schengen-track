@@ -398,11 +398,13 @@ class CalendarUxBrowserTest < JavascriptIntegrationTest
     assert_selector '#visitModal.show form[data-visit-form-initialized="true"]', wait: 5
     assert_selector '#visitModal', text: I18n.t('visits.edit_title')
 
-    # Mobile hamburger button has breathing room from the right viewport edge and legend strip is directly readable
+    # Mobile hamburger button has breathing room from the right viewport edge and collapsible legend opens cleanly
     page.driver.browser.execute_cdp('Emulation.setDeviceMetricsOverride', width: 390, height: 844, deviceScaleFactor: 2, mobile: true)
     toggler_right = page.evaluate_script('document.querySelector(".site-header .navbar-toggler").getBoundingClientRect().right')
     assert_operator 390 - toggler_right, :>=, 8, 'Hamburger button should have padding from the right screen edge'
-    assert_selector '.calendar-legend-mobile .calendar-legend-item', count: 4
+    assert_selector 'details.calendar-legend-mobile:not([open])'
+    find('details.calendar-legend-mobile summary').click
+    assert_selector 'details.calendar-legend-mobile[open] .calendar-legend-item', count: 4
   ensure
     page.driver.browser.execute_cdp('Emulation.setTouchEmulationEnabled', enabled: false)
     page.driver.browser.execute_cdp('Emulation.clearDeviceMetricsOverride')

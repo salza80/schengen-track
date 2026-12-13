@@ -80,7 +80,7 @@
 }
 
 .alert-success {
-  color: #1d3c16;
+  color: $brand-green-ink;
   background-color: $brand-mint;
   background-image: none;
   border-color: $brand-leaf;
@@ -560,8 +560,8 @@ $header-full-breakpoint: 1280px;
 
           &:hover,
           &:focus {
-            background-color: #cde6be;
-            color: #16362a;
+            background-color: $brand-lime;
+            color: $brand-green-ink;
           }
         }
 
@@ -1007,11 +1007,11 @@ html[dir='rtl'] {
   border-bottom: 1px solid color.adjust($calendar-overstay, $lightness: -5%);
 }
 
-// Custom button for add/create actions using refined green brand accent
+// Custom button for add/create actions using refined lime brand accent (10:1 AAA contrast)
 .btn-add {
   background-color: $brand-lime;
-  border: 1px solid #b5da8a;
-  color: #1d3c16;
+  border: 1px solid $brand-green-mid;
+  color: $brand-green-ink;
   font-weight: 700;
   box-shadow: 0 1px 3px rgba($brand-navy, 0.08);
   transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
@@ -1019,16 +1019,16 @@ html[dir='rtl'] {
   &:hover,
   &:focus {
     background-color: color.adjust($brand-lime, $lightness: -6%);
-    border-color: #9dc86d;
-    color: #173311;
+    border-color: color.adjust($brand-green-mid, $lightness: -8%);
+    color: $brand-green-ink;
     box-shadow: 0 4px 10px rgba($brand-navy, 0.12);
     transform: translateY(-1px);
   }
 
   &:active {
     background-color: color.adjust($brand-lime, $lightness: -11%);
-    border-color: #8ab957;
-    color: #173311;
+    border-color: color.adjust($brand-green-mid, $lightness: -13%);
+    color: $brand-green-ink;
     box-shadow: 0 1px 2px rgba($brand-navy, 0.1);
     transform: translateY(0);
   }

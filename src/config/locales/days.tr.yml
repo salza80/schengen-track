@@ -56,7 +56,6 @@ tr:
       valid_visa: Geçerli vize
     until_date: "%{date} tarihine kadar"
     updating: Kaydedildi. Toplamlar güncelleniyor…
-    view_table: Tabloda Görüntüle
     visa_ok_tooltip: Bugün itibariyle geçerli bir vizeniz var
     visa_status_label: Vize Durumu
     visa_status_ok: 'Vize Durumu: Tamam'

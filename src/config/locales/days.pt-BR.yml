@@ -53,7 +53,6 @@ pt-BR:
       valid_visa: Visto válido
     until_date: até %{date}
     updating: Salvo. Atualizando totais…
-    view_table: Ver em Tabela
     visa_ok_tooltip: Você tem um visto válido hoje
     visa_status_label: Status do Visto
     visa_status_ok: 'Status do Visto: OK'

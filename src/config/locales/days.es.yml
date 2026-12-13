@@ -56,7 +56,6 @@ es:
       valid_visa: Visa válida
     until_date: hasta %{date}
     updating: Guardado. Actualizando totales…
-    view_table: Ver en tabla
     visa_ok_tooltip: Tiene una visa válida a la fecha de hoy
     visa_status_label: Estado de visa
     visa_status_ok: 'Estado de visa: OK'

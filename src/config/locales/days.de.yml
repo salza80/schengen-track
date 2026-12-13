@@ -56,7 +56,6 @@ de:
       valid_visa: Gültiges Visum
     until_date: bis %{date}
     updating: Gespeichert. Summen werden aktualisiert…
-    view_table: In Tabelle anzeigen
     visa_ok_tooltip: Sie haben ein gültiges Visum zum heutigen Tag
     visa_status_label: Visumstatus
     visa_status_ok: 'Visumstatus: OK'

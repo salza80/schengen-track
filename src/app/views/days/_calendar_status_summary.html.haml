@@ -1,28 +1,43 @@
-- if @status_summary
+- freedom_of_movement = current_person.freedom_of_movement?
+- if @status_summary || freedom_of_movement
   - show_actions = local_assigns.fetch(:show_actions, true)
-  .calendar-status-card.card.mb-3.d-lg-none{class: "border-#{status_text_class(@status_summary[:status])}", role: "region", "aria-label": t('days.current_status')}
-    .card-body.p-3
-      -# Responsive replacement for the desktop sidebar (< lg)
-      %div
-        -# Header with date
-        .text-center.mb-3
-          %h5.mb-1
-            %i.fa{class: status_icon_class(@status_summary[:status]), "aria-hidden": "true"}
-            = t('days.current_status')
-          %small.text-muted.calendar-current-date-container{class: ('d-none' if @public_calculator_page)}
-            = t('common.as_of')
-            %span.calendar-current-date
-              = l(Time.zone.today, format: :long) unless @public_calculator_page
+  - used_days = @status_summary ? @status_summary[:current_days].to_i : 0
+  - max_days = @status_summary ? @status_summary[:max_days].to_i : 90
+  - fill_pct = max_days > 0 ? [[(used_days.to_f / max_days * 100).round, 0].max, 100].min : 0
+  - fill_state = @status_summary && @status_summary[:status] == 'overstay' ? 'is-overstay' : (@status_summary && @status_summary[:status] == 'warning' ? 'is-warning' : nil)
+  - card_border_class = freedom_of_movement ? 'border-info' : "border-#{status_text_class(@status_summary[:status])}"
+  .calendar-status-card.card.mb-2.d-lg-none{class: card_border_class, role: "region", "aria-label": t('days.current_status')}
+    .card-body.p-2.px-3
+      -# Compact mobile header row: status title + badge on left, traveler switcher / jump-to-today on right
+      .mobile-status-top
+        .mobile-status-title
+          .d-flex.align-items-center.flex-wrap.gap-2
+            %strong.small
+              - if freedom_of_movement
+                %i.fa.fa-info-circle.me-1.text-primary{"aria-hidden": "true"}
+              - else
+                %i.fa.me-1{class: status_icon_class(@status_summary[:status]), "aria-hidden": "true"}
+              = t('days.current_status')
+            - unless freedom_of_movement
+              - if defined?(@visits) && @visits.empty?
+                %span.badge.status-badge-empty= t('visits.no_trips')
+              - else
+                %span.badge{class: status_badge_class(@status_summary[:status])}= t("days.status_#{@status_summary[:status]}")
+          - unless freedom_of_movement
+            %small.text-muted.d-block.calendar-current-date-container{class: ('d-none' if @public_calculator_page)}
+              = t('common.as_of')
+              %span.calendar-current-date
+                = l(Time.zone.today, format: :short) unless @public_calculator_page
+        .mobile-status-right.d-flex.align-items-center.gap-2
           - tracked_people = current_user_or_guest_user&.people&.ordered&.to_a || []
           - if tracked_people.any?
-            .mobile-status-person.mt-2
-              %small.text-muted.d-block.mb-1= t('common.current_traveler')
+            .mobile-status-person
               - if tracked_people.many?
-                .dropdown.mobile-status-person-switcher.d-inline-block
-                  %button.btn.btn-outline-primary.btn-sm.dropdown-toggle{type: "button", id: "mobileStatusPersonDropdown", "data-bs-toggle": "dropdown", "aria-haspopup": "true", "aria-expanded": "false"}
+                .dropdown.mobile-status-person-switcher
+                  %button.btn.btn-outline-primary.btn-sm.dropdown-toggle{type: "button", id: "mobileStatusPersonDropdown", "data-bs-toggle": "dropdown", "aria-haspopup": "true", "aria-expanded": "false", "aria-label": t('common.current_traveler')}
                     %i.fa.fa-user.me-1{"aria-hidden": "true"}
                     %span.d-inline-block.text-truncate.align-bottom{dir: "auto"}= current_person.full_name
-                  .dropdown-menu{"aria-labelledby": "mobileStatusPersonDropdown"}
+                  .dropdown-menu.dropdown-menu-end{"aria-labelledby": "mobileStatusPersonDropdown"}
                     - tracked_people.each do |person|
                       = button_to set_current_person_path(locale: I18n.locale, id: person), class: ['dropdown-item', 'text-start', ('active' if person == current_person)], form: { class: 'mobile-status-person-form m-0', data: { turbo: false } } do
                         - if person == current_person
@@ -31,59 +46,44 @@
                           %span.d-inline-block.me-4
                         %span{dir: "auto"}= person.full_name
               - else
-                .mobile-status-person-name
+                .mobile-status-person-name.small.text-muted
                   %i.fa.fa-user.me-1{"aria-hidden": "true"}
-                  %strong{dir: "auto"}= current_person.full_name
-        
-        -# Status badge (prominent)
-        .text-center.mb-3
-          - if defined?(@visits) && @visits.empty?
-            %span.badge.badge-lg.status-badge-empty.px-3.py-2
-              = t('visits.no_trips')
-          - else
-            %span.badge.badge-lg.px-3.py-2{class: status_badge_class(@status_summary[:status])}
-              = t("days.status_#{@status_summary[:status]}")
-        
-        -# Days information (two columns, compact)
-        .status-metrics.mb-3
-          .row
-            .col-6.text-center.border-end
-              %small.text-muted.d-block.mb-1= t('days.days_used')
-              .h3.mb-0
-                %strong= @status_summary[:current_days]
-              %small.text-muted / #{@status_summary[:max_days]}
-            
-            .col-6.text-center
-              %small.text-muted.d-block.mb-1= t('days.days_remaining')
-              .h3.mb-0{class: "text-#{status_text_class(@status_summary[:status])}"}
-                %strong= @status_summary[:remaining_days]
-        
-        -# Visa status (if applicable)
+                  %strong.text-body{dir: "auto"}= current_person.full_name
+          - if show_actions
+            - jump_today_path = @public_calculator_page ? calculator_days_path(locale: I18n.locale) : calculator_days_path(year: Time.zone.today.year, month: Time.zone.today.month, day: Time.zone.today.day, locale: I18n.locale)
+            = link_to jump_today_path, class: "btn btn-outline-primary btn-sm py-1 px-2 text-nowrap calendar-jump-today" do
+              %i.fa.fa-calendar-day.me-1{"aria-hidden" => "true"}
+              = t('days.jump_to_today')
+
+      - if freedom_of_movement
+        %p.small.text-muted.mb-0.mt-1= t('days.tooltip.no_schengen_limit')
+      - else
+        -# Compact single-row metrics + progress bar
+        .status-metrics.mobile-status-metrics.mt-2
+          .mobile-metric
+            %span.text-muted.small= t('days.days_used')
+            %strong.ms-1= @status_summary[:current_days]
+            %span.text-muted.small / #{@status_summary[:max_days]}
+          .mobile-metric
+            %span.text-muted.small= t('days.days_remaining')
+            %strong.ms-1{class: "text-#{status_text_class(@status_summary[:status])}"}= @status_summary[:remaining_days]
+        .planner-meter.mt-1.mb-0{'aria-hidden': 'true'}
+          .planner-meter-fill{class: fill_state, style: "width: #{fill_pct}%;"}
+
+        -# Compact inline visa status row (if applicable)
         - if current_person.visa_required? && @status_summary[:visa_status]
-          .visa-status-info.text-center.mb-3.pb-3.border-bottom
-            - if @status_summary[:visa_status] == 'ok'
-              %span.badge.text-bg-success.px-3.py-2
-                %i.fa.fa-check
-                = t('days.visa_status_ok')
-            - else
-              %span.badge.text-bg-danger.px-3.py-2
-                %i.fa.fa-exclamation-triangle
-                = t('days.visa_warning')
-            - if @status_summary[:visa_entries_display]
-              %div.mt-2
+          .visa-status-info.d-flex.flex-wrap.align-items-center.justify-content-between.gap-2.mt-2.pt-2.border-top
+            .d-flex.align-items-center.gap-2
+              - if @status_summary[:visa_status] == 'ok'
+                %span.badge.text-bg-success
+                  %i.fa.fa-check
+                  = t('days.visa_status_ok')
+              - else
+                %span.badge.text-bg-danger
+                  %i.fa.fa-exclamation-triangle
+                  = t('days.visa_warning')
+              - if @status_summary[:visa_entries_display]
                 %small{class: (@status_summary[:visa_entries_exceeded] ? 'text-danger fw-bold' : 'text-muted')}
                   = @status_summary[:visa_entries_display]
             - if @status_summary[:visa_status] != 'ok' && controller_name != 'visas'
-              .mt-2
-                = link_to t('days.go_to_visas'), calculator_visas_path(locale: I18n.locale), class: 'btn btn-outline-primary btn-sm'
-        
-        - if show_actions
-          -# Action buttons (responsive stacking)
-          .d-flex.flex-column.flex-sm-row.justify-content-center.gap-2
-            = link_to calculator_visits_path(locale: I18n.locale), class: "btn btn-outline-primary btn-sm flex-grow-1" do
-              %i.fa.fa-list.me-1{"aria-hidden" => "true"}
-              = t('days.view_table')
-            - jump_today_path = @public_calculator_page ? calculator_days_path(locale: I18n.locale) : calculator_days_path(year: Time.zone.today.year, month: Time.zone.today.month, day: Time.zone.today.day, locale: I18n.locale)
-            = link_to jump_today_path, class: "btn btn-outline-primary btn-sm flex-grow-1 calendar-jump-today" do
-              %i.fa.fa-calendar-day.me-1{"aria-hidden" => "true"}
-              = t('days.jump_to_today')
+              = link_to t('days.go_to_visas'), calculator_visas_path(locale: I18n.locale), class: 'btn btn-outline-primary btn-sm py-0 px-2'

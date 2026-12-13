@@ -56,7 +56,6 @@ zh-CN:
       valid_visa: 签证有效
     until_date: 直到 %{date}
     updating: 已保存。正在更新总计…
-    view_table: 表格视图
     visa_ok_tooltip: 您截至今天拥有有效签证
     visa_status_label: 签证状态
     visa_status_ok: 签证状态：正常

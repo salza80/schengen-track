@@ -195,6 +195,38 @@ class RootLandingPageBrowserTest < JavascriptIntegrationTest
     assert_selector 'a[data-planner-switch="visas"]'
     overflow = page.evaluate_script('document.documentElement.scrollWidth - document.documentElement.clientWidth')
     assert_operator overflow, :<=, 1, "Trips overflowed by #{overflow}px after mobile nationality switch"
+
+    # Compact mobile header + status card keep Trips cards compact and above the fold
+    status_height = page.evaluate_script('document.querySelector(".calendar-status-card")?.getBoundingClientRect().height || 0')
+    assert_operator status_height, :>, 0
+    assert_operator status_height, :<, 165, "Mobile status card should be compact (was #{status_height.round}px)"
+
+    if page.has_selector?('.trip-row', wait: 1)
+      trip_rect = page.evaluate_script('document.querySelector(".trip-row").getBoundingClientRect()')
+      assert_operator trip_rect['top'], :<, 650, "First trip row should be visible above the fold on 390x844 (top=#{trip_rect['top'].round}px)"
+      assert_operator trip_rect['height'], :<, 130, "Mobile trip card should be compact (height=#{trip_rect['height'].round}px)"
+    end
+
+    # Collapsible mobile legend on Calendar starts closed and expands on click
+    visit private_days_path(locale: :en)
+    assert_selector 'details.calendar-legend-mobile:not([open])'
+    find('details.calendar-legend-mobile summary').click
+    assert_selector 'details.calendar-legend-mobile[open]'
+    cal_overflow = page.evaluate_script('document.documentElement.scrollWidth - document.documentElement.clientWidth')
+    assert_operator cal_overflow, :<=, 1, "Calendar overflowed by #{cal_overflow}px on 390px mobile"
+
+    # 4. Freedom of movement nationality (Germany) shows exempt note in Current Status and hides 90/180 limit badges on Trips
+    visit private_visits_path(locale: :en)
+    find('button.navbar-toggler').click
+    find('#personDropdown').click
+    select 'Germany', from: 'header_nationality_code'
+    assert_selector '.calendar-status-card', text: 'The Schengen 90/180-day limit does not apply to your nationality.'
+    within '.calendar-status-card' do
+      assert_no_text '/ 90'
+    end
+    assert_no_selector '.trip-status'
+    assert_no_text 'Within limit'
+    assert_no_text 'of 90'
   ensure
     page.driver.browser.execute_cdp('Emulation.clearDeviceMetricsOverride')
     page.driver.browser.execute_cdp('Emulation.setTouchEmulationEnabled', enabled: false)

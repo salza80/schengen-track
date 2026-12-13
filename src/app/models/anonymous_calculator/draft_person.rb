@@ -51,6 +51,10 @@ module AnonymousCalculator
       nationality.visa_required == 'V'
     end
 
+    def freedom_of_movement?
+      nationality.visa_required == 'F'
+    end
+
     def persisted?
       false
     end

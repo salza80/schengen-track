@@ -53,7 +53,6 @@ en:
       valid_visa: Valid visa
     until_date: until %{date}
     updating: Saved. Updating totals…
-    view_table: View in Table
     visa_ok_tooltip: You have a valid visa as at today
     visa_status_label: Visa Status
     visa_status_ok: 'Visa Status: OK'

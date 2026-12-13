@@ -56,7 +56,6 @@ hi:
       valid_visa: मान्य वीज़ा
     until_date: "%{date} तक"
     updating: सहेजा गया। कुल गणना अपडेट हो रही है…
-    view_table: तालिका में देखें
     visa_ok_tooltip: आज की तारीख तक आपके पास वैध वीजा है
     visa_status_label: वीज़ा स्थिति
     visa_status_ok: 'वीज़ा स्थिति: ठीक है'

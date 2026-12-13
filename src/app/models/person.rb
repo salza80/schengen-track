@@ -26,6 +26,10 @@ class Person < ApplicationRecord
     nationality_with_default.visa_required == 'V'
   end
 
+  def freedom_of_movement?
+    nationality_with_default.visa_required == 'F'
+  end
+
   private
 
   def becoming_primary?

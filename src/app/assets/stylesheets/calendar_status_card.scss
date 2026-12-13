@@ -25,14 +25,53 @@
 .planner-header-cta {
   flex-shrink: 0;
   margin-inline-start: auto;
+}
 
-  @media (max-width: 575px) {
-    width: 100%;
+@media (max-width: 575px) {
+  .planner-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.55rem 0.65rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.75rem !important;
+  }
+
+  .planner-header-copy,
+  .planner-header-controls {
+    display: contents;
+  }
+
+  .planner-eyebrow,
+  .planner-lead {
+    display: none;
+  }
+
+  .planner-title {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 1.4rem;
+  }
+
+  .planner-header-cta {
+    grid-column: 2;
+    grid-row: 1;
+    width: auto;
     margin-inline-start: 0;
 
     .btn {
-      width: 100%;
+      width: auto;
+      padding: 0.36rem 0.7rem;
+      font-size: 0.84rem;
+      white-space: nowrap;
     }
+  }
+
+  .planner-switch,
+  .planner-header-controls > .btn {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
   }
 }
 
@@ -205,17 +244,38 @@
   box-shadow: 0 8px 24px rgba($brand-navy, 0.04);
 }
 
-// Calendar status card styling for mobile
+// Calendar status card styling for mobile (compact to keep Trips/Calendar above the fold)
 .calendar-status-card {
+  border-radius: 0.85rem;
+
+  .mobile-status-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 0.75rem;
+  }
+
+  .mobile-status-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 0.75rem;
+    font-size: 0.92rem;
+  }
+
   .mobile-status-person-switcher {
     max-width: 100%;
 
     > .btn {
       max-width: 100%;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.8rem;
     }
 
     .dropdown-toggle span {
-      max-width: 14rem;
+      max-width: 9rem;
     }
 
     .dropdown-menu {
@@ -230,34 +290,58 @@
       font-weight: 500;
     }
   }
+}
 
-  // Larger badges for mobile
-  .badge-lg {
-    font-size: 0.95rem;
-    font-weight: 700;
-  }
+// Collapsible compact mobile calendar legend
+.calendar-legend-mobile {
+  border-radius: 0.75rem;
 
-  // Status metrics styling
-  .status-metrics {
-    .metric-item {
-      small {
-        font-size: 0.75rem;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        font-weight: 600;
-      }
+  .calendar-legend-mobile-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.45rem 0.75rem;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &::after {
+      content: "\f078";
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      font-size: 0.7rem;
+      color: $brand-muted;
+      transition: transform 0.15s ease;
     }
   }
 
-  // Responsive adjustments
-  @media (max-width: 575px) {
-    .h3 {
-      font-size: 2rem;
-    }
+  &[open] .calendar-legend-mobile-summary::after {
+    transform: rotate(180deg);
+  }
 
-    .btn-sm {
-      font-size: 0.875rem;
-      padding: 0.5rem 1rem;
-    }
+  .calendar-legend-mobile-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-inline-start: auto;
+    margin-inline-end: 0.25rem;
+  }
+
+  .legend-dot {
+    display: inline-block;
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 999px;
+    border: 1px solid rgba($brand-navy, 0.2);
+  }
+
+  .calendar-legend-mobile-body {
+    padding: 0 0.65rem 0.55rem;
+    border-top: 1px solid $brand-line;
+    padding-top: 0.5rem;
   }
 }

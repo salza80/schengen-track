@@ -56,7 +56,6 @@ fr:
       valid_visa: Visa valide
     until_date: jusqu'au %{date}
     updating: Enregistré. Mise à jour des totaux…
-    view_table: Voir en tableau
     visa_ok_tooltip: Vous avez un visa valide à la date d'aujourd'hui
     visa_status_label: Statut du visa
     visa_status_ok: 'Statut du visa : OK'

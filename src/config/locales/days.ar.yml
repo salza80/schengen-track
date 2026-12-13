@@ -57,7 +57,6 @@ ar:
       valid_visa: تأشيرة صالحة
     until_date: حتى %{date}
     updating: تم الحفظ. جارٍ تحديث الإجماليات…
-    view_table: عرض في جدول
     visa_ok_tooltip: لديك تأشيرة سارية حتى اليوم
     visa_status_label: حالة التأشيرة
     visa_status_ok: 'حالة التأشيرة: صالحة'

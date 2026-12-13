@@ -335,7 +335,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
   test 'how-to steps and FAQ accordions render cleanly with brand blue headings' do
     visit '/en/about'
     assert_selector '.how-to-item', count: 5
-    assert_selector '.about-section > h3', text: 'Multiple People:'
+    assert_selector '.about-section .guide-info-card h3', text: 'Multiple People:'
     assert_no_selector '.how-to-section h3', text: 'Multiple People:'
     assert_selector '.how-to-item:nth-child(3) .step-description p', count: 3
     assert_selector '.step-title', text: 'Step 5: (optional)'

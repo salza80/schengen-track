@@ -244,11 +244,50 @@
   box-shadow: 0 8px 24px rgba($brand-navy, 0.04);
 }
 
-// Calendar status card styling for mobile (compact to keep Trips/Calendar above the fold)
+// Calendar status card styling for mobile (compact navy+globe header matching desktop sidebar)
 .calendar-status-card {
   border-radius: 0.85rem;
+  overflow: visible;
+
+  .mobile-status-head {
+    position: relative;
+    overflow: visible;
+    background: radial-gradient(ellipse at 52% 95%, #2471ae, #102f57 78%);
+    color: $white;
+    border-bottom: 0;
+    border-top-left-radius: calc(0.85rem - 1px);
+    border-top-right-radius: calc(0.85rem - 1px);
+    padding: 0.6rem 0.85rem;
+  }
+
+  .mobile-status-globe-clip {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .mobile-status-globe {
+    position: absolute;
+    left: 52%;
+    bottom: -46px;
+    transform: translateX(-50%);
+    width: 108px;
+    height: auto;
+    opacity: 0.46;
+    z-index: 0;
+    pointer-events: none;
+
+    @media (max-width: 359.98px) {
+      display: none;
+    }
+  }
 
   .mobile-status-top {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-wrap: nowrap;
     align-items: flex-start;
@@ -258,6 +297,15 @@
 
   .mobile-status-left {
     min-width: 0;
+    text-shadow: 0 1px 4px rgba(10, 30, 58, 0.55);
+
+    .badge {
+      text-shadow: none;
+    }
+  }
+
+  .mobile-status-subtext {
+    color: #d6e9fb;
   }
 
   .mobile-status-asof {
@@ -272,10 +320,28 @@
     gap: 0.4rem;
     flex-shrink: 0;
 
+    .btn-outline-light {
+      background: rgba(16, 47, 87, 0.42);
+      border-color: rgba(255, 255, 255, 0.55);
+      color: $white;
+
+      &:hover,
+      &:focus {
+        background: rgba(255, 255, 255, 0.16);
+        border-color: $white;
+        color: $white;
+      }
+    }
+
     .calendar-jump-today {
       font-size: 0.78rem;
       line-height: 1.5;
     }
+  }
+
+  .mobile-status-person-name {
+    color: #e6f2fc;
+    text-shadow: 0 1px 4px rgba(10, 30, 58, 0.55);
   }
 
   .mobile-status-metrics {

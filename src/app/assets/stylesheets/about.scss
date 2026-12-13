@@ -517,10 +517,6 @@ html[dir="rtl"] .guide-hero-globe {
     }
 
     .step-title {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
       font-size: 1.12rem;
       font-weight: 700;
       color: $heading-color;
@@ -530,9 +526,10 @@ html[dir="rtl"] .guide-hero-globe {
     }
 
     .step-number {
-      display: inline-flex;
-      align-items: center;
-      padding: 0.15rem 0.6rem;
+      display: inline-block;
+      padding: 0.12rem 0.55rem;
+      margin-inline-end: 0.45rem;
+      vertical-align: 1px;
       border-radius: 999px;
       background: #edf6fd;
       border: 1px solid $brand-line;
@@ -546,6 +543,7 @@ html[dir="rtl"] .guide-hero-globe {
       color: $brand-green;
       font-size: 0.85rem;
       font-weight: 700;
+      margin-inline-end: 0.35rem;
     }
 
     .step-description {
@@ -578,7 +576,7 @@ html[dir="rtl"] .guide-hero-globe {
   }
 
   h4 {
-    font-size: 1rem;
+    font-size: 1.12rem;
     font-weight: 700;
     color: $heading-color;
   }

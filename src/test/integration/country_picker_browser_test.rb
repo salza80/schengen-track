@@ -42,9 +42,10 @@ class CountryPickerBrowserTest < JavascriptIntegrationTest
     assert_selector '#visitModal.show form[data-visit-form-initialized="true"]'
 
     fill_in 'visit_country_search', with: 'ger'
-    option = find('#visit_country_results [role="option"]', text: 'Germany', exact_text: true)
-    page.execute_script(<<~JS, option)
-      const el = arguments[0];
+    assert_selector '#visit_country_results [role="option"]', text: 'Germany', exact_text: true
+    page.execute_script(<<~JS)
+      const el = Array.from(document.querySelectorAll('#visit_country_results [role="option"]'))
+        .find((node) => node.textContent.trim() === 'Germany');
       el.dispatchEvent(new PointerEvent('pointerdown', { pointerType: 'touch', bubbles: true, cancelable: true }));
       el.click();
     JS

@@ -219,9 +219,23 @@
         notifySettled();
       });
   }
+  function isHeaderMutatingForm(form) {
+    if (!form) return false;
+    if (form.id === 'logout-form') return true;
+    var action = typeof form.getAttribute === 'function' ? form.getAttribute('action') : '';
+    if (!action) return false;
+    try {
+      var pathname = new URL(action, window.location.href).pathname;
+      return /(?:^|\/)users(?:$|\/(?:sign_in|sign_out|auth\/))/.test(pathname) ||
+        /\/people\/\d+\/(?:set_current|update_nationality)$/.test(pathname);
+    } catch (_) {
+      return false;
+    }
+  }
+
   if (typeof document.addEventListener === 'function') {
     document.addEventListener('submit', function (event) {
-      if (event.target && event.target.id === 'logout-form') clearCachedHeaders();
+      if (isHeaderMutatingForm(event.target)) clearCachedHeaders();
     });
   }
   window.PublicHeader = { refresh: hydratePublicHeader };

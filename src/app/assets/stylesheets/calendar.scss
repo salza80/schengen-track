@@ -139,6 +139,9 @@
   padding: 0.15rem;
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 
   &:hover {
     transform: scale(1.06);

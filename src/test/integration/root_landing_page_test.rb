@@ -215,6 +215,50 @@ class RootLandingPageBrowserTest < JavascriptIntegrationTest
     cal_overflow = page.evaluate_script('document.documentElement.scrollWidth - document.documentElement.clientWidth')
     assert_operator cal_overflow, :<=, 1, "Calendar overflowed by #{cal_overflow}px on 390px mobile"
 
+    # Touch-and-hold + drag on mobile Calendar opens Add Visit modal with the dragged date range
+    drag_result = page.evaluate_async_script(<<~JS)
+      const done = arguments[arguments.length - 1];
+      const month = document.querySelector('.calendar-month');
+      const cells = month ? Array.from(month.querySelectorAll('.day-cell[data-date]')) : [];
+      const startCell = cells[9];
+      const endCell = cells[12];
+      if (!startCell || !endCell) return done({ error: 'cells-missing' });
+      startCell.scrollIntoView({ block: 'center', behavior: 'instant' });
+      const makeTouch = (el, rect) => new Touch({
+        identifier: 1,
+        target: el,
+        clientX: rect.left + rect.width / 2,
+        clientY: rect.top + rect.height / 2,
+        pageX: rect.left + rect.width / 2,
+        pageY: rect.top + rect.height / 2
+      });
+      startCell.dispatchEvent(new TouchEvent('touchstart', {
+        bubbles: true, cancelable: true,
+        touches: [makeTouch(startCell, startCell.getBoundingClientRect())]
+      }));
+      setTimeout(() => {
+        const selectingAfterHold = startCell.classList.contains('selecting');
+        endCell.scrollIntoView({ block: 'center', behavior: 'instant' });
+        document.dispatchEvent(new TouchEvent('touchmove', {
+          bubbles: true, cancelable: true,
+          touches: [makeTouch(endCell, endCell.getBoundingClientRect())]
+        }));
+        const selectedCount = document.querySelectorAll('.day-cell.selecting').length;
+        document.dispatchEvent(new TouchEvent('touchend', {
+          bubbles: true, cancelable: true, touches: []
+        }));
+        done({ selectingAfterHold, selectedCount, startDate: startCell.dataset.date, endDate: endCell.dataset.date });
+      }, 420);
+    JS
+    assert drag_result['selectingAfterHold'], 'Long-press should activate selection on starting day cell'
+    assert_equal 4, drag_result['selectedCount'], 'Dragging across 4 days should highlight 4 cells'
+    assert_selector '#visitModal.show'
+    assert_selector '#visit_entry_date'
+    assert_equal drag_result['startDate'], find('#visit_entry_date').value
+    assert_equal drag_result['endDate'], find('#visit_exit_date').value
+    find('#visitModal button.btn-close').click
+    assert_no_selector '#visitModal.show'
+
     # 4. Freedom of movement nationality (Germany) shows exempt note in Current Status and hides 90/180 limit badges on Trips
     visit private_visits_path(locale: :en)
     find('button.navbar-toggler').click

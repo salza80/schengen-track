@@ -204,6 +204,121 @@
         if ((e.originalEvent || e).pointerType === 'mouse') cancelDrag();
       });
       $(window).on('blur', cancelDrag);
+
+      // Mobile touch-and-hold + drag date range selection
+      var LONG_PRESS_MS = 350;
+      var MOVE_CANCEL_PX = 10;
+      var touchTimer = null;
+      var touchSelecting = false;
+      var touchStartX = 0;
+      var touchStartY = 0;
+      var touchStartCell = null;
+
+      function clearTouchTimer() {
+        if (touchTimer) {
+          clearTimeout(touchTimer);
+          touchTimer = null;
+        }
+      }
+
+      function cancelTouchDrag() {
+        clearTouchTimer();
+        if (touchSelecting) {
+          touchSelecting = false;
+          $('.calendar-view-container').removeClass('is-touch-selecting');
+          self.resetSelection();
+        }
+        touchStartCell = null;
+      }
+
+      document.addEventListener('touchstart', function(e) {
+        if (e.touches.length !== 1) {
+          cancelTouchDrag();
+          return;
+        }
+        var cell = e.target && e.target.closest ? e.target.closest('.day-cell') : null;
+        if (!cell || !cell.getAttribute('data-date')) return;
+
+        clearTouchTimer();
+        var touch = e.touches[0];
+        touchStartX = touch.clientX;
+        touchStartY = touch.clientY;
+        touchStartCell = cell;
+
+        touchTimer = setTimeout(function() {
+          touchTimer = null;
+          if (!touchStartCell) return;
+          touchSelecting = true;
+          self.suppressNextClick = true;
+          self.state.isSelecting = true;
+          self.state.startDate = $(touchStartCell).data('date');
+          self.state.endDate = self.state.startDate;
+          self.state.selectedCells = [touchStartCell];
+          $(touchStartCell).addClass('selecting');
+          $('.calendar-view-container').addClass('is-touch-selecting');
+          if (navigator.vibrate) {
+            try { navigator.vibrate(15); } catch (_) {}
+          }
+        }, LONG_PRESS_MS);
+      }, { passive: true });
+
+      document.addEventListener('touchmove', function(e) {
+        if (!touchStartCell && !touchSelecting) return;
+        if (e.touches.length !== 1) {
+          cancelTouchDrag();
+          return;
+        }
+        var touch = e.touches[0];
+
+        if (!touchSelecting) {
+          var dx = touch.clientX - touchStartX;
+          var dy = touch.clientY - touchStartY;
+          if (Math.hypot(dx, dy) > MOVE_CANCEL_PX) {
+            clearTouchTimer();
+            touchStartCell = null;
+          }
+          return;
+        }
+
+        // Active touch drag selection: lock page scroll and track cell under finger
+        if (e.cancelable) e.preventDefault();
+        var el = document.elementFromPoint(touch.clientX, touch.clientY);
+        var cell = el && el.closest ? el.closest('.day-cell') : null;
+        if (!cell) return;
+        var currentDate = $(cell).data('date');
+        if (currentDate && currentDate !== self.state.endDate) {
+          self.updateSelection(self.state.startDate, currentDate);
+        }
+      }, { passive: false });
+
+      document.addEventListener('touchend', function() {
+        clearTouchTimer();
+        if (!touchSelecting) {
+          touchStartCell = null;
+          return;
+        }
+        touchSelecting = false;
+        $('.calendar-view-container').removeClass('is-touch-selecting');
+
+        if (self.state.isSelecting && self.state.startDate) {
+          var dates = self.getSelectedDateRange();
+          $('#visitModal').data('focus-return', touchStartCell || self.state.selectedCells[0]);
+          self.suppressNextClick = true;
+          setTimeout(function() { self.suppressNextClick = false; }, 400);
+          self.openAddModal(dates.start, dates.end);
+        }
+
+        touchStartCell = null;
+        self.resetSelection();
+      }, { passive: true });
+
+      document.addEventListener('touchcancel', cancelTouchDrag, { passive: true });
+
+      $(document).on('contextmenu', '.day-cell', function(e) {
+        if (touchSelecting || touchTimer) {
+          e.preventDefault();
+        }
+      });
     },
     
     // Update visual selection during drag

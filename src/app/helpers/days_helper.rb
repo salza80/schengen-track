@@ -129,29 +129,6 @@ module DaysHelper
     }.compact
   end
 
-  # Extracts 2-letter ISO code from day's country
-  def country_iso_code(day)
-    country = day.stayed_country || day.entered_country || day.exited_country
-    return '' unless country
-
-    # Use country_code field if available, otherwise extract first 2 letters of name
-    country.country_code&.upcase || country.name[0..1].upcase
-  end
-
-  # Returns Bootstrap icon class for status
-  def status_icon_class(status)
-    case status.to_s
-    when 'safe'
-      'fa-check-circle text-success'
-    when 'warning'
-      'fa-exclamation-triangle text-warning'
-    when 'overstay'
-      'fa-times-circle text-danger'
-    else
-      'fa-info-circle text-info'
-    end
-  end
-
   # Returns Bootstrap text color class for status
   def status_text_class(status)
     case status.to_s
@@ -175,5 +152,33 @@ module DaysHelper
   # Checks if a day is today
   def is_today?(day)
     day && day.the_date == Time.zone.today
+  end
+
+  def status_summary_display(summary, person)
+    used_days = summary ? summary[:current_days].to_i : 0
+    max_days = summary ? summary[:max_days].to_i : 90
+    status = summary&.dig(:status)
+    fill_pct = max_days.positive? ? [[(used_days.to_f / max_days * 100).round, 0].max, 100].min : 0
+    fill_state = status == 'overstay' ? 'is-overstay' : (status == 'warning' ? 'is-warning' : nil)
+    visa_issue = person.visa_required? && summary && summary[:visa_status].present? && summary[:visa_status] != 'ok'
+    visa_label = summary&.dig(:visa_issue_type) == 'entry_limit_exceeded' ? t('days.entry_limit_exceeded') : t('days.visa_warning')
+
+    {
+      used_days: used_days,
+      max_days: max_days,
+      fill_pct: fill_pct,
+      fill_state: fill_state,
+      visa_issue: visa_issue,
+      visa_label: visa_label
+    }
+  end
+
+  def jump_to_today_path
+    if @public_calculator_page
+      calculator_days_path(locale: I18n.locale)
+    else
+      today = Time.zone.today
+      calculator_days_path(year: today.year, month: today.month, day: today.day, locale: I18n.locale)
+    end
   end
 end

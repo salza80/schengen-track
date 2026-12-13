@@ -77,29 +77,6 @@ a.nationality_anchor {
       color: $white;
     }
   }
-
-  .guide-topic-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-
-    a,
-    a:visited {
-      color: $white;
-      border: 1px solid rgba(185, 217, 245, 0.55);
-      border-radius: 999px;
-      padding: 0.25rem 0.85rem;
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-decoration: none;
-
-      &:hover,
-      &:focus {
-        background-color: rgba(255, 255, 255, 0.16);
-        color: $white;
-      }
-    }
-  }
 }
 
 .guide-hero-globe {
@@ -195,7 +172,7 @@ html[dir="rtl"] .guide-hero-globe {
       &:hover,
       &:focus,
       &:active {
-        background-color: #edf6fd;
+        background-color: $brand-tint;
         color: $brand-blue;
         border-inline-start-color: $brand-blue;
         text-decoration: none;
@@ -217,7 +194,7 @@ html[dir="rtl"] .guide-hero-globe {
 }
 
 .guide-worked-example {
-  background: #edf6fd;
+  background: $brand-tint;
   border: 1px solid $brand-line;
   border-inline-start: 4px solid $brand-blue;
   border-radius: 0.65rem;
@@ -321,30 +298,6 @@ html[dir="rtl"] .guide-hero-globe {
   // Keep this call to action's text dark in all interaction states.
   a.btn-calendar-start {
     color: $brand-green-ink;
-  }
-
-  .info-box {
-    background-color: #edf6fd;
-    border-inline-start: 4px solid $brand-blue;
-    padding: 1.25rem 1.5rem;
-    margin: 1.75rem 0;
-    border-radius: 0.75rem;
-
-    p:last-child {
-      margin-bottom: 0;
-    }
-  }
-
-  .warning-box {
-    background-color: #fff3cd;
-    border-inline-start: 4px solid #ffc107;
-    padding: 1.25rem 1.5rem;
-    margin: 1.75rem 0;
-    border-radius: 0.75rem;
-
-    p:last-child {
-      margin-bottom: 0;
-    }
   }
 }
 
@@ -531,7 +484,7 @@ html[dir="rtl"] .guide-hero-globe {
       margin-inline-end: 0.45rem;
       vertical-align: 1px;
       border-radius: 999px;
-      background: #edf6fd;
+      background: $brand-tint;
       border: 1px solid $brand-line;
       color: $brand-blue;
       font-size: 0.78rem;

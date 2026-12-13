@@ -13,13 +13,9 @@
     init: function() {
       var self = this;
       
-      // Only run on visits or visas pages
-      var controller = $('body').data('controller');
-      if (!controller || (controller !== 'visits' && controller !== 'visas')) {
-        // Fallback: check if we're on a visits/visas page by presence of either modal
-        if (!$('#visitModal').length && !$('#visaModal').length) {
-          return;
-        }
+      // Only run on pages that render the visit or visa modal
+      if (!$('#visitModal').length && !$('#visaModal').length) {
+        return;
       }
 
       ModalInteractions.bindFocusGuard('#visitModal, #visaModal');

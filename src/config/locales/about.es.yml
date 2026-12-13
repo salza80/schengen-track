@@ -236,6 +236,7 @@ es:
       open_calendar: Abrir el calendario
       primary_cta: Añadir tu primer viaje
       read_full_guide: Leer la guía completa 90/180
+      returning_cta: Ir a mi planificador
       rules:
         card_1_body: Para cada día en Schengen, cuenta ese día y los 179 anteriores. El total no puede superar los 90 días.
         card_1_title: Ventana móvil de 180 días

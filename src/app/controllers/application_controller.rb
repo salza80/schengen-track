@@ -42,7 +42,7 @@ class ApplicationController < ActionController::Base
   # skip_before_action :verify_authenticity_token
 
   helper_method :current_user_or_guest_user, :current_person, :anonymous_calculator?,
-                :calculator_nationality_selected?, :seo_canonical_path,
+                :calculator_nationality_selected?, :visas_tab_available?, :seo_canonical_path,
                 :calculator_visits_path, :calculator_days_path, :calculator_visas_path
   around_action :switch_locale
 
@@ -128,6 +128,10 @@ class ApplicationController < ActionController::Base
 
   def active_calculator_context?
     current_user_or_guest_user.present? || selected_calculator_nationality.present?
+  end
+
+  def visas_tab_available?
+    current_person.visa_required? && (!anonymous_calculator? || calculator_nationality_selected?)
   end
 
   def calculator_visits_path(options = {})

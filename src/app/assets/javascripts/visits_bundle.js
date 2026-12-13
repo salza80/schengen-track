@@ -3,5 +3,6 @@
 
 //= require modal_interactions
 //= require visits_page_modals
+//= require globe_interaction
 
 //= require visit_form

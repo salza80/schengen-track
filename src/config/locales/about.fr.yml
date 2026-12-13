@@ -236,6 +236,7 @@ fr:
       open_calendar: Ouvrir le calendrier
       primary_cta: Ajouter votre premier voyage
       read_full_guide: Lire le guide complet 90/180
+      returning_cta: Accéder à mon planificateur
       rules:
         card_1_body: Pour chaque jour dans l’espace Schengen, comptez ce jour et les 179 précédents. Le total ne doit pas dépasser 90 jours.
         card_1_title: Fenêtre glissante de 180 jours

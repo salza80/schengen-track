@@ -236,6 +236,7 @@ zh-CN:
       open_calendar: 打开日历
       primary_cta: 添加首段行程
       read_full_guide: 阅读完整 90/180 指南
+      returning_cta: 前往我的行程规划
       rules:
         card_1_body: 在申根区停留的每一天，都要计入当天及之前 179 天，累计不得超过 90 天。
         card_1_title: 滚动 180 天窗口

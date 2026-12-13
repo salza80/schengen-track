@@ -127,6 +127,21 @@
     else container.classList.remove('header-hydrating');
   }
 
+  function updateReturningCtas(active) {
+    if (typeof document.querySelectorAll !== 'function') return;
+    document.querySelectorAll('[data-returning-cta="true"]').forEach(function (link) {
+      if (active) {
+        if (!link.dataset.originalLabel) link.dataset.originalLabel = link.textContent;
+        if (!link.dataset.originalHref) link.dataset.originalHref = link.getAttribute('href') || '';
+        if (link.dataset.returningLabel) link.textContent = link.dataset.returningLabel;
+        if (link.dataset.returningHref) link.setAttribute('href', link.dataset.returningHref);
+      } else if (link.dataset.originalLabel || link.dataset.originalHref) {
+        if (link.dataset.originalLabel) link.textContent = link.dataset.originalLabel;
+        if (link.dataset.originalHref) link.setAttribute('href', link.dataset.originalHref);
+      }
+    });
+  }
+
   function notifySettled() {
     if (typeof document.dispatchEvent === 'function' && typeof window.CustomEvent === 'function') {
       document.dispatchEvent(new window.CustomEvent('public-header:settled'));
@@ -150,6 +165,7 @@
     // Paint cached signed-in menu immediately (zero flash) or hide anonymous buttons until fetch settles.
     var appliedCachedHtml = null;
     if (hasSession) {
+      updateReturningCtas(true);
       var cachedHtml = readCachedHeader();
       if (cachedHtml) {
         var cachedMenu = sanitizedMenu(cachedHtml, container.dataset.sessionHeaderUrl);
@@ -177,6 +193,7 @@
       .then(function (data) {
         if (!data) {
           clearCachedHeaders();
+          updateReturningCtas(false);
           setHydrating(container, false);
           notifySettled();
           return;

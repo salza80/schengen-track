@@ -49,7 +49,7 @@
 
 // Article container
 .blog-article {
-  max-width: 820px;
+  max-width: 100%;
   margin: 0 auto;
   padding: clamp(1.5rem, 3vw, 2.5rem);
   background: $white;
@@ -92,14 +92,6 @@
           color: $brand-blue;
         }
       }
-    }
-
-    .article-excerpt {
-      font-size: 1.15rem;
-      color: $content-text-color;
-      line-height: 1.65;
-      margin-top: 1.25rem;
-      font-weight: 400;
     }
   }
 
@@ -285,7 +277,7 @@
           width: 1.6rem;
           height: 1.6rem;
           border-radius: 999px;
-          background: #edf6fd;
+          background: $brand-tint;
           border: 1px solid $brand-line;
           color: $brand-blue;
           font-size: 0.85rem;
@@ -456,16 +448,6 @@
             }
           }
 
-          &.twitter {
-            background-color: #000000;
-            color: white;
-
-            &:hover {
-              background-color: #333333;
-              transform: translateY(-2px);
-            }
-          }
-
           &.facebook {
             background-color: #1877f2;
             color: white;
@@ -490,40 +472,6 @@
             display: flex;
             align-items: center;
             justify-content: center;
-          }
-        }
-      }
-    }
-
-    .related-links {
-      margin-top: 3rem;
-      padding: 2rem;
-      background-color: #f8f9fa;
-      border-radius: 8px;
-
-      h4 {
-        font-size: 1.5rem;
-        color: $heading-color;
-        margin-bottom: 1.5rem;
-      }
-
-      ul {
-        list-style: none;
-        padding: 0;
-
-        li {
-          margin-bottom: 0.75rem;
-
-          a {
-            color: #3498db;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.2s ease;
-
-            &:hover {
-              color: #2980b9;
-              text-decoration: underline;
-            }
           }
         }
       }
@@ -624,11 +572,6 @@
       text-decoration: none;
     }
   }
-}
-
-// Adjust blog article for sidebar layout
-.blog-article {
-  max-width: 100%; // Remove fixed width since we have sidebar
 }
 
 // Responsive - blog on mobile

@@ -114,7 +114,7 @@ $bp-bart: 48em;
 
     &:hover,
     &:focus {
-      background: #edf6fd;
+      background: $brand-tint;
       border-color: $brand-blue;
       color: $brand-blue;
     }

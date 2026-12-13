@@ -354,7 +354,7 @@ html[dir="rtl"] .landing-globe {
 .landing-scenario-takeaway {
   margin: 12px 0 8px;
   padding: 0.65rem 0.85rem;
-  background: #edf6fd;
+  background: $brand-tint;
   border-inline-start: 3px solid $brand-blue;
   border-radius: 0.45rem;
   font-size: 0.86rem;
@@ -450,33 +450,6 @@ html[dir="rtl"] .landing-globe {
     color: $brand-ink;
     font-size: 0.87rem;
     margin-bottom: 2px;
-  }
-}
-
-.landing-controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 18px;
-  border-top: 1px solid $brand-line;
-  padding-top: 14px;
-
-  label {
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: $brand-ink;
-    margin: 0;
-  }
-
-  select {
-    width: auto;
-    min-height: 42px;
-    background: $white;
-    color: $brand-ink;
-    padding: 0.4rem 2rem 0.4rem 0.75rem;
-    border: 1px solid #98b8d2;
-    border-radius: 0.5rem;
   }
 }
 
@@ -692,15 +665,6 @@ html[dir="rtl"] .landing-globe {
     div,
     strong {
       font-size: 0.8rem;
-    }
-  }
-
-  .landing-controls {
-    flex-direction: column;
-    align-items: stretch;
-
-    select {
-      width: 100%;
     }
   }
 }

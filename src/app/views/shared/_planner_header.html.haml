@@ -1,7 +1,7 @@
 - active_view = local_assigns.fetch(:active_view, 'trips')
 - show_add_trip = local_assigns.fetch(:show_add_trip, false)
 - show_add_visa = local_assigns.fetch(:show_add_visa, false)
-- show_visas_tab = current_person.visa_required? && (!anonymous_calculator? || calculator_nationality_selected?)
+- show_visas_tab = visas_tab_available?
 .planner-header.mb-4
   .planner-header-copy
     %h1.planner-title= local_assigns.fetch(:title, t('common.travel_planner'))

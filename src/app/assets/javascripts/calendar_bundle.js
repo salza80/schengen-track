@@ -6,5 +6,6 @@
 //= require modal_interactions
 //= require calendar_refresh
 //= require calendar_interactions
+//= require globe_interaction
 
 //= require visit_form

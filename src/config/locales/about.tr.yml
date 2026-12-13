@@ -236,6 +236,7 @@ tr:
       open_calendar: Takvimi aç
       primary_cta: İlk seyahatinizi ekleyin
       read_full_guide: Tam 90/180 rehberini okuyun
+      returning_cta: Planlayıcıma git
       rules:
         card_1_body: Schengen’deki her gün için o günü ve önceki 179 günü sayın. Toplam 90 günü aşmamalıdır.
         card_1_title: Hareketli 180 günlük pencere

@@ -10,7 +10,7 @@ class VisasController < ApplicationController
 
   # GET /my/visas
   def index
-    unless current_person.visa_required? && (!anonymous_calculator? || calculator_nationality_selected?)
+    unless visas_tab_available?
       return redirect_to calculator_visits_path(locale: I18n.locale)
     end
 

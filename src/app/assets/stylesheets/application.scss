@@ -28,12 +28,6 @@
   .h#{$level} { @extend h#{$level}; }
 }
 .small { @extend small; }
-.mark { @extend mark; }
-.btn-group-sm > .btn { @extend .btn-sm; }
-.btn-group-lg > .btn { @extend .btn-lg; }
-@each $breakpoint, $width in $container-max-widths {
-  .container-#{$breakpoint} { @extend .container-fluid; }
-}
 
 // Bootstrap 5 applies $btn-box-shadow to the base .btn. Previously only filled
 // variants had it; keep outline, link, and unstyled OAuth buttons flat.
@@ -68,7 +62,7 @@
   --bs-btn-bg: #{$white};
   --bs-btn-border-color: #9bb9d0;
   --bs-btn-hover-color: #{$brand-blue};
-  --bs-btn-hover-bg: #edf6fd;
+  --bs-btn-hover-bg: $brand-tint;
   --bs-btn-hover-border-color: #{$brand-blue};
   --bs-btn-active-color: #{$brand-blue};
   --bs-btn-active-bg: #e2effa;
@@ -385,7 +379,7 @@ $header-full-breakpoint: 1280px;
     border-radius: 0.5rem;
 
     &:hover {
-      background-color: #edf6fd;
+      background-color: $brand-tint;
       color: $brand-blue;
     }
 
@@ -465,20 +459,6 @@ $header-full-breakpoint: 1280px;
         border-right-width: 0.4em;
         border-left-width: 0.4em;
       }
-    }
-
-    .account-avatar {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background-color: #c9e6d7;
-      color: #194937;
-      font-size: 0.72rem;
-      font-weight: 800;
-      flex: 0 0 auto;
     }
 
     .person-info {
@@ -654,9 +634,31 @@ $header-full-breakpoint: 1280px;
       }
 
       .nav-tabs {
-        padding-bottom: 0.5rem;
-        margin-bottom: 0.5rem;
+        gap: 0.25rem;
+        padding-bottom: 0.65rem;
+        margin-bottom: 0.65rem;
         border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+
+        .nav-link {
+          display: flex;
+          align-items: center;
+          min-height: 46px;
+          padding: 0.625rem 0.9rem;
+          font-size: 1rem;
+          font-weight: 700;
+          border-radius: 0.65rem;
+
+          > i:first-child {
+            color: $brand-blue;
+          }
+        }
+
+        .nav-item.active .nav-link {
+          background-color: $brand-tint;
+          color: $brand-blue;
+          border-radius: 0.65rem;
+          box-shadow: none;
+        }
       }
 
       .nav-link {
@@ -724,7 +726,10 @@ $header-full-breakpoint: 1280px;
         min-height: 44px;
         display: flex;
         align-items: center;
-        padding: 0.6rem 0.5rem;
+        padding: 0.55rem 0.65rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: $brand-muted;
       }
       
       .btn {
@@ -752,7 +757,7 @@ $header-full-breakpoint: 1280px;
       }
       
       &:hover {
-        background-color: rgba($headerGreen, 0.2);
+        background-color: rgba($brand-lime, 0.2);
       }
     }
   }
@@ -811,11 +816,6 @@ $header-full-breakpoint: 1280px;
   }
 }
 
-.auth-card {
-  max-width: 580px;
-  margin-inline: auto;
-}
-
 .modal-content {
   border: 1px solid $brand-line;
   border-radius: 1rem;
@@ -825,16 +825,6 @@ $header-full-breakpoint: 1280px;
 // Collapse unfilled AdSense slots so blocked or empty ads never leave a dark rectangle
 ins.adsense-slot {
   background: transparent;
-}
-
-ins.adsense-slot[data-ad-status="unfilled"] {
-  display: none !important;
-}
-
-// Use Bootstrap's table variables so cell backgrounds and text stay in sync.
-.table-danger {
-  --bs-table-bg: #{$calendar-overstay};
-  --bs-table-color: #{$calendar-overstay-text};
 }
 
 // RTL helpers for Arabic locale
@@ -923,8 +913,6 @@ html[dir='rtl'] {
 // Exclude navigation, buttons, and UI elements
 .container-fluid:not(.navbar):not(.footer) p a:not(.btn),
 .about-section a:not(.btn),
-.blog-content a:not(.btn),
-.info-message a,
 .empty-state a:not(.btn) {
   text-decoration: underline;
   
@@ -959,9 +947,9 @@ html[dir='rtl'] {
 
 // Visited link color - scoped to content areas only (not nav/footer/buttons/dark hero pills)
 // This prevents navigation links, hero pills, and buttons from turning purple after being clicked
-.container-fluid:not(.footer .container-fluid), .page-sidebar, .blog-content {
-  a:visited:not(.btn):not(.next-entry-link-text):not(.guide-topic-pill):not(.planner-switch-link) {
-    color: #6610f2; // Purple for visited links (sufficient contrast)
+.container-fluid:not(.footer .container-fluid), .page-sidebar {
+  a:visited:not(.btn):not(.next-entry-link-text):not(.planner-switch-link) {
+    color: $indigo; // Purple for visited links (sufficient contrast)
   }
 }
 
@@ -1066,7 +1054,7 @@ html[dir='rtl'] {
     height: 60px;
     margin: 0 auto 1rem;
     border-radius: 50%;
-    background: #edf6fd;
+    background: $brand-tint;
     color: $brand-blue;
     display: inline-flex;
     align-items: center;
@@ -1089,28 +1077,6 @@ html[dir='rtl'] {
 
   .btn {
     margin-top: 0.25rem;
-  }
-}
-
-.info-message {
-  background-color: color.adjust($headerGreen, $lightness: 35%);
-  border-left: 4px solid $headerGreen;
-  padding: 1rem 1.25rem;
-  margin-bottom: 1.5rem;
-  border-radius: 4px;
-  font-size: 0.9rem;
-  
-  p {
-    margin-bottom: 0.5rem;
-    color: $gray-700;
-    
-    &:last-child {
-      margin-bottom: 0;
-    }
-  }
-  
-  a {
-    font-weight: 500;
   }
 }
 
@@ -1210,13 +1176,13 @@ nav.page-sidebar {
         line-height: 1.35;
 
         &:hover {
-          background-color: #edf6fd;
+          background-color: $brand-tint;
           color: $brand-blue;
           text-decoration: none;
         }
 
         &.active {
-          background-color: #edf6fd;
+          background-color: $brand-tint;
           color: $brand-blue;
           border-inline-start-color: $brand-blue;
           font-weight: 700;

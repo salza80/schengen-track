@@ -67,15 +67,10 @@
       deleteButtonSelector: '#deleteVisitButton', showDeleteButton: false,
       onSuccess: render,
       onError: function() {
-        var error = document.createElement('p');
-        error.setAttribute('role', 'alert');
-        error.textContent = draft.form.dataset.formError;
-        var retry = document.createElement('button');
-        retry.type = 'button';
-        retry.className = 'btn btn-outline-primary';
-        retry.textContent = draft.form.dataset.retryLabel;
-        retry.addEventListener('click', function() { load(intent); }, { once: true });
-        document.querySelector(slot).replaceChildren(error, retry);
+        var retry = window.ModalInteractions.renderLoadError(
+          document.querySelector(slot), draft.form.dataset.formError, draft.form.dataset.retryLabel,
+          function() { load(intent); }
+        );
         retry.focus({ preventScroll: true });
       }
     });

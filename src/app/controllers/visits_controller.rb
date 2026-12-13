@@ -18,7 +18,7 @@ class VisitsController < ApplicationController
   # GET /visits
   # GET /visits.json
   def index
-    if params[:open] == 'visa' && current_person.visa_required? && (!anonymous_calculator? || calculator_nationality_selected?)
+    if params[:open] == 'visa' && visas_tab_available?
       return redirect_to calculator_visas_path(locale: I18n.locale, open: 'visa')
     end
 

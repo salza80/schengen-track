@@ -171,22 +171,15 @@
       wrapper.className = 'calendar-touch-popover-body';
 
       if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
-        var parts = date.split('-').map(Number);
         var dateHeading = document.createElement('div');
         dateHeading.className = 'calendar-touch-popover-date';
-        dateHeading.textContent = new Intl.DateTimeFormat(
-          document.documentElement.lang, { dateStyle: 'long' }
-        ).format(new Date(parts[0], parts[1] - 1, parts[2]));
+        dateHeading.textContent = this.formatDayDate(date);
         wrapper.appendChild(dateHeading);
       }
 
       var details = document.createElement('div');
       details.className = 'calendar-touch-popover-details';
-      details.replaceChildren(window.DOMPurify.sanitize(
-        cell.getAttribute('data-bs-title') || '', {
-          ALLOWED_TAGS: ['strong', 'span', 'br'], ALLOWED_ATTR: ['class'], RETURN_DOM_FRAGMENT: true
-        }
-      ));
+      details.replaceChildren(this.sanitizeTooltipFragment(cell));
       wrapper.appendChild(details);
 
       var actions = document.createElement('div');
@@ -533,6 +526,21 @@
       $('.day-cell').removeClass('selecting');
     },
     
+    formatDayDate: function(date) {
+      var parts = date.split('-').map(Number);
+      return new Intl.DateTimeFormat(
+        document.documentElement.lang, { dateStyle: 'long' }
+      ).format(new Date(parts[0], parts[1] - 1, parts[2]));
+    },
+
+    sanitizeTooltipFragment: function(cell) {
+      return window.DOMPurify.sanitize(
+        cell.getAttribute('data-bs-title') || '', {
+          ALLOWED_TAGS: ['strong', 'span', 'br'], ALLOWED_ATTR: ['class'], RETURN_DOM_FRAGMENT: true
+        }
+      );
+    },
+
     showDayInfo: function(date, activateDay) {
       this.selectedDate = date;
       var cell = /^\d{4}-\d{2}-\d{2}$/.test(date || '') && document.querySelector('.day-cell[data-date="' + date + '"]');
@@ -541,15 +549,8 @@
       summary.querySelector('[data-day-add-visa]').hidden = !cell || !cell.hasAttribute('data-visa-missing');
       if (!cell) return;
       if (activateDay !== false) window.CalendarPresentation.setActiveDay(cell);
-      var parts = date.split('-').map(Number);
-      document.getElementById('calendar-day-info-date').textContent = new Intl.DateTimeFormat(
-        document.documentElement.lang, { dateStyle: 'long' }
-      ).format(new Date(parts[0], parts[1] - 1, parts[2]));
-      document.getElementById('calendar-day-info-content').replaceChildren(window.DOMPurify.sanitize(
-        cell.getAttribute('data-bs-title'), {
-          ALLOWED_TAGS: ['strong', 'span', 'br'], ALLOWED_ATTR: ['class'], RETURN_DOM_FRAGMENT: true
-        }
-      ));
+      document.getElementById('calendar-day-info-date').textContent = this.formatDayDate(date);
+      document.getElementById('calendar-day-info-content').replaceChildren(this.sanitizeTooltipFragment(cell));
     },
 
     showLoading: function() {
@@ -649,16 +650,9 @@
 
     showLoadError: function(retry) {
       var messages = document.getElementById('calendar-content').dataset;
-      var container = document.getElementById('calendar-visit-form');
-      var error = document.createElement('p');
-      error.setAttribute('role', 'alert');
-      error.textContent = messages.formError;
-      var button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'btn btn-outline-primary';
-      button.textContent = messages.retry;
-      button.addEventListener('click', retry, { once: true });
-      container.replaceChildren(error, button);
+      window.ModalInteractions.renderLoadError(
+        document.getElementById('calendar-visit-form'), messages.formError, messages.retry, retry
+      );
       $('#saveVisitButton').prop('disabled', true);
       $('#deleteVisitButton').hide();
     },

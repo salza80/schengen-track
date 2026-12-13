@@ -122,6 +122,19 @@
       }
     },
 
+    renderLoadError: function(container, message, retryLabel, onRetry) {
+      var error = document.createElement('p');
+      error.setAttribute('role', 'alert');
+      error.textContent = message;
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn btn-outline-primary';
+      button.textContent = retryLabel;
+      button.addEventListener('click', onRetry, { once: true });
+      container.replaceChildren(error, button);
+      return button;
+    },
+
     renderForm: function(modalSelector, containerSelector, buttonSelector, data) {
       document.querySelector(containerSelector).replaceChildren(window.DOMPurify.sanitize(
         data.html, { USE_PROFILES: { html: true }, RETURN_DOM_FRAGMENT: true }

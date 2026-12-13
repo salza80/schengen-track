@@ -151,12 +151,7 @@
       return;
     }
     $modal.one('hidden.bs.modal.calendarRefresh', afterHide);
-    // Fast saves can finish during the opening animation; Bootstrap ignores hide then.
-    if (modal._isShown && modal._isTransitioning) {
-      $modal.one('shown.bs.modal.calendarRefresh', function() { $modal.modal('hide'); });
-    } else {
-      $modal.modal('hide');
-    }
+    window.ModalInteractions.hideModal($modal);
   }
 
   function saveFailed(xhr, version) {

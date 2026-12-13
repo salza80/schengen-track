@@ -44,6 +44,8 @@
 }
 
 .auth-card {
+  max-width: 580px;
+  margin-inline: auto;
   background: $white;
   border: 1px solid $brand-line;
   border-radius: 1rem;
@@ -115,7 +117,7 @@
 
     &:hover,
     &:focus {
-      background-color: #edf6fd;
+      background-color: $brand-tint;
       border-color: $brand-blue;
       color: $brand-blue;
     }
@@ -195,23 +197,6 @@
     border-top: 1px solid $brand-line;
     padding: 0.9rem 1.35rem;
   }
-
-  .visa-date-inputs {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr);
-    gap: 0.4rem;
-
-    .form-select {
-      min-width: 0;
-      width: 100% !important;
-      padding-inline: 0.5rem 1.75rem;
-      background-position: right 0.5rem center;
-
-      &:dir(rtl) {
-        background-position: left 0.5rem center;
-      }
-    }
-  }
 }
 
 .visit-info-panel {
@@ -219,7 +204,7 @@
   border: 1px solid $brand-line;
   border-inline-start: 4px solid $brand-blue;
   border-radius: 0.65rem;
-  background: #edf6fd;
+  background: $brand-tint;
   color: $brand-ink;
   font-size: 0.9rem;
   line-height: 1.6;

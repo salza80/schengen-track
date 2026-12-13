@@ -1,13 +1,9 @@
 - freedom_of_movement = current_person.freedom_of_movement?
 - if @status_summary || freedom_of_movement
   - show_actions = local_assigns.fetch(:show_actions, true)
-  - used_days = @status_summary ? @status_summary[:current_days].to_i : 0
-  - max_days = @status_summary ? @status_summary[:max_days].to_i : 90
-  - fill_pct = max_days > 0 ? [[(used_days.to_f / max_days * 100).round, 0].max, 100].min : 0
-  - fill_state = @status_summary && @status_summary[:status] == 'overstay' ? 'is-overstay' : (@status_summary && @status_summary[:status] == 'warning' ? 'is-warning' : nil)
-  - visa_issue = current_person.visa_required? && @status_summary && @status_summary[:visa_status].present? && @status_summary[:visa_status] != 'ok'
+  - display = status_summary_display(@status_summary, current_person)
+  - visa_issue = display[:visa_issue]
   - card_border_class = (visa_issue || (@status_summary && @status_summary[:status] == 'overstay')) ? 'border-danger' : nil
-  - jump_today_path = @public_calculator_page ? calculator_days_path(locale: I18n.locale) : calculator_days_path(year: Time.zone.today.year, month: Time.zone.today.month, day: Time.zone.today.day, locale: I18n.locale)
   .calendar-status-card.card.mb-2.d-lg-none{class: card_border_class, role: "region", "aria-label": t('days.current_status')}
     -# Deep-navy header with center-peek animated globe matching desktop Current Status card
     .card-header.mobile-status-head.text-white
@@ -26,7 +22,7 @@
                 - if visa_issue
                   %span.badge.text-bg-danger
                     %i.fa.fa-exclamation-triangle{"aria-hidden": "true"}
-                    = @status_summary[:visa_issue_type] == 'entry_limit_exceeded' ? t('days.entry_limit_exceeded') : t('days.visa_warning')
+                    = display[:visa_label]
           - if freedom_of_movement
             %span.small.d-block.mt-1.mobile-status-subtext= t('days.tooltip.no_schengen_limit')
           - else
@@ -56,7 +52,7 @@
                   %i.fa.fa-user.me-1{"aria-hidden": "true"}
                   %strong{dir: "auto"}= current_person.full_name
           - if show_actions
-            = link_to jump_today_path, class: "btn btn-outline-light btn-sm py-0 px-2 text-nowrap calendar-jump-today" do
+            = link_to jump_to_today_path, class: "btn btn-outline-light btn-sm py-0 px-2 text-nowrap calendar-jump-today" do
               %i.fa.fa-calendar-day.me-1{"aria-hidden" => "true"}
               = t('days.jump_to_today')
 
@@ -72,7 +68,7 @@
             %span.text-muted.small= t('days.days_remaining')
             %strong.ms-1{class: "text-#{status_text_class(@status_summary[:status])}"}= @status_summary[:remaining_days]
         .planner-meter.mt-1.mb-0{'aria-hidden': 'true'}
-          .planner-meter-fill{class: fill_state, style: "width: #{fill_pct}%;"}
+          .planner-meter-fill{class: display[:fill_state], style: "width: #{display[:fill_pct]}%;"}
 
         -# Only show extra visa action row when there is a visa problem (or subtle entries count for limited-entry visas)
         - if visa_issue

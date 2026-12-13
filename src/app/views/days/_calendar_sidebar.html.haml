@@ -33,12 +33,12 @@
             %i.fa.fa-info-circle.me-1.text-primary{"aria-hidden": "true"}
             = t('days.tooltip.no_schengen_limit')
         - else
-          .mb-2
-            %small.text-muted= t('days.days_used')
-            .h5.mb-0.d-flex.flex-wrap.align-items-center.gap-2
-              %span
-                %strong= @status_summary ? @status_summary[:current_days] : 0
-                %span.text-muted / 90
+          .d-flex.flex-wrap.align-items-center.justify-content-between.gap-2.mb-1
+            .d-flex.align-items-baseline.gap-1
+              %strong.h4.mb-0= @status_summary ? @status_summary[:current_days] : 0
+              %span.text-muted.small / 90
+              %small.text-muted.ms-1= t('days.days_used')
+            .d-flex.flex-wrap.align-items-center.gap-1
               - if defined?(@visits) && @visits.empty?
                 %span.badge.status-badge-empty= t('visits.no_trips')
               - elsif @status_summary
@@ -53,12 +53,11 @@
                     = @status_summary[:visa_issue_type] == 'entry_limit_exceeded' ? t('days.entry_limit_exceeded') : t('days.visa_warning')
               - else
                 %span.badge.status-badge-empty= t('visits.no_trips')
-            .planner-meter{'aria-hidden': 'true'}
-              .planner-meter-fill{class: fill_state, style: "width: #{fill_pct}%;"}
-          .mb-2
+          .planner-meter.mb-2{'aria-hidden': 'true'}
+            .planner-meter-fill{class: fill_state, style: "width: #{fill_pct}%;"}
+          .d-flex.align-items-baseline.justify-content-between.gap-2
             %small.text-muted= t('days.days_remaining')
-            .h5.mb-0{class: @status_summary ? "text-#{status_text_class(@status_summary[:status])}" : "text-success"}
-              %strong= @status_summary ? @status_summary[:remaining_days] : 90
+            %strong{class: @status_summary ? "text-#{status_text_class(@status_summary[:status])}" : "text-success"}= @status_summary ? @status_summary[:remaining_days] : 90
         - if visa_issue
           .d-flex.flex-wrap.align-items-center.justify-content-between.gap-2.mt-2.pt-2.border-top
             - if @status_summary[:visa_entries_display]

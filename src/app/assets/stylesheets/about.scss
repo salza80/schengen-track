@@ -517,7 +517,11 @@ html[dir="rtl"] .guide-hero-globe {
     }
 
     .step-title {
-      font-size: 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.12rem;
       font-weight: 700;
       color: $heading-color;
       margin-top: 0;
@@ -526,15 +530,22 @@ html[dir="rtl"] .guide-hero-globe {
     }
 
     .step-number {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      background: #edf6fd;
+      border: 1px solid $brand-line;
       color: $brand-blue;
+      font-size: 0.78rem;
       font-weight: 800;
-      margin-inline-end: 0.45rem;
+      letter-spacing: 0.02em;
     }
 
     .step-optional {
       color: $brand-green;
+      font-size: 0.85rem;
       font-weight: 700;
-      margin-inline-end: 0.45rem;
     }
 
     .step-description {
@@ -550,6 +561,123 @@ html[dir="rtl"] .guide-hero-globe {
         margin-top: 0.75rem;
       }
     }
+  }
+}
+
+// Reference cards for Multiple people, Limitations, Definitions, and Guide footer note
+.guide-info-card {
+  background: $white;
+  border: 1px solid $brand-line;
+  border-radius: 0.9rem;
+  padding: 1.25rem 1.4rem;
+  box-shadow: 0 6px 18px rgba($brand-navy, 0.03);
+
+  h3 {
+    font-size: 1.2rem;
+    margin-top: 0;
+  }
+
+  h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: $heading-color;
+  }
+
+  p {
+    font-size: 0.97rem;
+    line-height: 1.65;
+  }
+}
+
+.guide-limitations-card {
+  border-inline-start: 4px solid $brand-blue;
+}
+
+.guide-glossary-card {
+  background: $white;
+  border: 1px solid $brand-line;
+  border-radius: 0.9rem;
+  padding: 1.2rem 1.4rem;
+  box-shadow: 0 6px 18px rgba($brand-navy, 0.03);
+
+  .guide-glossary-title {
+    font-size: 1.1rem;
+    font-weight: 750;
+    color: $heading-color;
+    margin-top: 0;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid $brand-line;
+  }
+
+  .guide-glossary {
+    margin: 0;
+  }
+
+  .guide-glossary-row {
+    display: grid;
+    grid-template-columns: minmax(150px, 210px) minmax(0, 1fr);
+    gap: 0.25rem 1.25rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid rgba($brand-line, 0.75);
+
+    &:first-child {
+      padding-top: 0.2rem;
+    }
+
+    &:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    @media (max-width: 575.98px) {
+      grid-template-columns: 1fr;
+    }
+
+    dt {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: $heading-color;
+    }
+
+    dd {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      color: $content-text-color;
+    }
+  }
+}
+
+.guide-footer-note {
+  margin-top: 2.25rem;
+  padding: 1.15rem 1.35rem;
+  background: #f8fbfd;
+  border: 1px solid $brand-line;
+  border-radius: 0.85rem;
+
+  .guide-footer-heading {
+    font-size: 1rem;
+    font-weight: 750;
+    color: $heading-color;
+    margin: 0 0 0.45rem;
+    padding: 0;
+    border-bottom: 0;
+  }
+
+  .guide-footer-subheading {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: $brand-muted;
+    margin: 0 0 0.25rem;
+  }
+
+  p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: $brand-muted;
   }
 }
 

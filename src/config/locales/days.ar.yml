@@ -18,7 +18,7 @@ ar:
     legend_no_trip: لا توجد رحلة
     legend_outside: خارج شنغن
     legend_overstay: إقامة زائدة
-    legend_safe: داخل شنغن (آمن)
+    legend_safe: داخل شنغن
     loading: جارٍ التحميل…
     max_days_reached: الحد الأقصى
     max_remaining_days: الحد الأقصى للأيام المتبقية هو أطول مدة يمكنك قضاؤها داخل شنغن إذا دخلت في هذا اليوم.

@@ -1,13 +1,15 @@
 .calendar-legend-mobile.mb-2{role: "region", "aria-label": t('days.legend')}
-  %span.calendar-legend-item
-    %span.legend-dot.legend-no-trip{"aria-hidden": "true"}
-    %span= t('days.legend_no_trip')
-  %span.calendar-legend-item
-    %span.legend-dot.outside-schengen.has-travel{"aria-hidden": "true"}
-    %span= t('days.legend_outside')
-  %span.calendar-legend-item
-    %span.legend-dot.in-schengen-safe{"aria-hidden": "true"}
-    %span= t('days.legend_safe')
-  %span.calendar-legend-item
-    %span.legend-dot.overstay{"aria-hidden": "true"}
-    %span= t('days.legend_overstay')
+  .calendar-legend-mobile-heading= t('days.legend')
+  .calendar-legend-mobile-items
+    %span.calendar-legend-item
+      %span.legend-dot.legend-no-trip{"aria-hidden": "true"}
+      %span= t('days.legend_no_trip')
+    %span.calendar-legend-item
+      %span.legend-dot.outside-schengen.has-travel{"aria-hidden": "true"}
+      %span= t('days.legend_outside')
+    %span.calendar-legend-item
+      %span.legend-dot.in-schengen-safe{"aria-hidden": "true"}
+      %span= t('days.legend_safe')
+    %span.calendar-legend-item
+      %span.legend-dot.overstay{"aria-hidden": "true"}
+      %span= t('days.legend_overstay')

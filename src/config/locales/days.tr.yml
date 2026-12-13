@@ -18,7 +18,7 @@ tr:
     legend_no_trip: Seyahat yok
     legend_outside: Schengen Dışında
     legend_overstay: Süre Aşımı
-    legend_safe: Schengen'de (Güvenli)
+    legend_safe: Schengen'de
     loading: Yükleniyor…
     max_days_reached: Zirve
     max_remaining_days: Maksimum kalan günler - Bu günde yeniden girdiğinizde Schengen alanında kalabileceğiniz maksimum süre.

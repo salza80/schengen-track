@@ -18,7 +18,7 @@ zh-CN:
     legend_no_trip: 无行程
     legend_outside: 申根区外
     legend_overstay: 超期停留
-    legend_safe: 在申根区（安全）
+    legend_safe: 在申根区
     loading: 正在加载…
     max_days_reached: 峰值
     max_remaining_days: 最大剩余天数 - 如果您在此日期重新进入，您可以在申根区停留的最长时间。

@@ -18,7 +18,7 @@ es:
     legend_no_trip: Sin viaje
     legend_outside: Fuera de Schengen
     legend_overstay: Exceso de estadía
-    legend_safe: En Schengen (Seguro)
+    legend_safe: En Schengen
     loading: Cargando…
     max_days_reached: Máximo
     max_remaining_days: Días máximos restantes - Es el tiempo máximo que puedes permanecer en el área Schengen si vuelves a entrar en este día.

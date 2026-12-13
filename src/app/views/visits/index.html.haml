@@ -1,6 +1,6 @@
 .row.mt-2.mt-md-4
   .col-lg-9
-    = render 'shared/planner_header', active_view: 'trips', title: t('visits.page_title'), subtitle: t('visits.page_description'), show_add_trip: @visits.any?
+    = render 'shared/planner_header', active_view: 'trips', subtitle: t('visits.page_description'), show_add_trip: @visits.any?
 
     .d-lg-none.mb-2
       = render 'days/calendar_status_summary', show_actions: false

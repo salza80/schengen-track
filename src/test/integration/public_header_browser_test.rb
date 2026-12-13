@@ -717,7 +717,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     visit visits_path(locale: :en)
     badge = find('.badge.text-bg-success', match: :first)
     assert_equal 'rgba(232, 245, 217, 1)', badge.style('background-color')['background-color']
-    assert_equal 'rgba(61, 90, 31, 1)', badge.style('color')['color']
+    assert_equal 'rgba(31, 77, 46, 1)', badge.style('color')['color']
   end
 
 
@@ -824,8 +824,10 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
 
     visit new_user_session_path(locale: :en)
     assert_equal 'none', find('.facebook-oauth-form .btn').style('box-shadow')['box-shadow']
-    assert_equal find('main input[type="submit"]').style('color'), find('.header-auth-button').style('color'),
-                 'Button links should use the same contrast colors as form buttons'
+    assert_equal 'rgba(255, 255, 255, 1)', find('main input[type="submit"]').style('color')['color'],
+                 'Primary submit buttons should use white text for contrast'
+    assert_equal 'rgba(7, 93, 168, 1)', find('.header-auth-button').style('color')['color'],
+                 'Outlined header auth button should use brand-blue text for contrast'
 
     checkbox = find('#user_remember_me')
     assert_equal '1px', checkbox.style('border-width')['border-width']

@@ -16,6 +16,9 @@
     // Store current visit ID for edit mode
     currentVisitId: null,
     dialogVersion: 0,
+    lastTouchTime: 0,
+    activeTouchPopoverCell: null,
+    activeTouchPopover: null,
     
     // Initialize on page load
     init: function() {
@@ -32,6 +35,33 @@
         document.getElementById('calendar-day-info').hidden = true;
       });
       
+      // Track touch vs mouse input so touch behavior follows input capability, not viewport width.
+      document.addEventListener('touchstart', function() {
+        self.lastTouchTime = Date.now();
+      }, { passive: true });
+      document.addEventListener('pointerdown', function(e) {
+        if (e.pointerType === 'touch' || e.pointerType === 'pen') {
+          self.lastTouchTime = Date.now();
+        } else if (e.pointerType === 'mouse') {
+          self.lastTouchTime = 0;
+        }
+      }, { passive: true });
+
+      // Dismiss touch day popover on outside tap, Escape, or modal open.
+      $(document).on('click', function(e) {
+        if (!self.activeTouchPopoverCell) return;
+        if ($(e.target).closest('.calendar-touch-popover, .day-cell').length) return;
+        self.hideTouchDayPopover();
+      });
+      $(document).on('keydown', function(e) {
+        if (e.key === 'Escape' && self.activeTouchPopoverCell) {
+          self.hideTouchDayPopover();
+        }
+      });
+      $('#visitModal').on('show.bs.modal', function() {
+        self.hideTouchDayPopover();
+      });
+
       // Bind click handlers to day cells
       self.bindDayCellClicks();
 
@@ -93,6 +123,155 @@
       }
     },
     
+    isTouchInteraction: function(e) {
+      if (e && e.type === 'keydown') return false;
+      if (Date.now() - this.lastTouchTime < 1000) return true;
+      if (window.matchMedia && !window.matchMedia('(hover: hover) and (pointer: fine)').matches && e && e.type === 'click') {
+        return true;
+      }
+      return false;
+    },
+
+    hideTouchDayPopover: function() {
+      if (this.activeTouchPopover) {
+        this.activeTouchPopover.dispose();
+        this.activeTouchPopover = null;
+      }
+      if (this.activeTouchPopoverCell) {
+        $(this.activeTouchPopoverCell).removeClass('touch-popover-active');
+        this.activeTouchPopoverCell = null;
+      }
+    },
+
+    showTouchDayPopover: function(cell) {
+      var self = this;
+      if (typeof bootstrap === 'undefined' || !bootstrap.Popover) {
+        self.openDayModal(cell);
+        return;
+      }
+      if (self.activeTouchPopoverCell === cell) {
+        self.hideTouchDayPopover();
+        return;
+      }
+      self.hideTouchDayPopover();
+
+      var hoverTooltip = bootstrap.Tooltip.getInstance(cell);
+      if (hoverTooltip) hoverTooltip.hide();
+
+      var date = cell.getAttribute('data-date');
+      var contentEl = document.getElementById('calendar-content');
+      var dataset = contentEl ? contentEl.dataset : {};
+
+      var wrapper = document.createElement('div');
+      wrapper.className = 'calendar-touch-popover-body';
+
+      if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) {
+        var parts = date.split('-').map(Number);
+        var dateHeading = document.createElement('div');
+        dateHeading.className = 'calendar-touch-popover-date';
+        dateHeading.textContent = new Intl.DateTimeFormat(
+          document.documentElement.lang, { dateStyle: 'long' }
+        ).format(new Date(parts[0], parts[1] - 1, parts[2]));
+        wrapper.appendChild(dateHeading);
+      }
+
+      var details = document.createElement('div');
+      details.className = 'calendar-touch-popover-details';
+      details.replaceChildren(window.DOMPurify.sanitize(
+        cell.getAttribute('data-bs-title') || '', {
+          ALLOWED_TAGS: ['strong', 'span', 'br'], ALLOWED_ATTR: ['class'], RETURN_DOM_FRAGMENT: true
+        }
+      ));
+      wrapper.appendChild(details);
+
+      var actions = document.createElement('div');
+      actions.className = 'calendar-touch-popover-actions';
+
+      var editButton = document.createElement('button');
+      editButton.type = 'button';
+      editButton.className = 'btn btn-sm btn-primary calendar-touch-edit-btn';
+      var editIcon = document.createElement('i');
+      editIcon.className = 'fa fa-pen me-1';
+      editIcon.setAttribute('aria-hidden', 'true');
+      editButton.appendChild(editIcon);
+      editButton.appendChild(document.createTextNode(dataset.editLabel || 'Edit'));
+      editButton.addEventListener('click', function(ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        self.hideTouchDayPopover();
+        self.openDayModal(cell);
+      });
+      actions.appendChild(editButton);
+
+      if (cell.hasAttribute('data-visa-missing') && dataset.addVisaUrl) {
+        var visaLink = document.createElement('a');
+        visaLink.className = 'btn btn-sm btn-outline-primary';
+        visaLink.href = dataset.addVisaUrl;
+        visaLink.textContent = dataset.addVisaLabel || 'Add Visa';
+        actions.appendChild(visaLink);
+      }
+
+      wrapper.appendChild(actions);
+
+      var popover = new bootstrap.Popover(cell, {
+        html: true,
+        sanitize: false,
+        trigger: 'manual',
+        placement: 'auto',
+        boundary: document.body,
+        customClass: 'calendar-touch-popover',
+        content: wrapper
+      });
+      popover.show();
+      $(cell).addClass('touch-popover-active');
+      self.activeTouchPopover = popover;
+      self.activeTouchPopoverCell = cell;
+    },
+
+    openDayModal: function(cell) {
+      var self = this;
+      var $cell = $(cell);
+      var version = ++self.dialogVersion;
+      window.CalendarPresentation.setActiveDay(cell);
+      $('#visitModal').data('focus-return', cell);
+      if (!$('#visitModal').is('[data-nationality-required]')) self.showLoading();
+      self.showDayInfo($cell.data('date'));
+      $('.day-cell').each(function() {
+        var tooltip = bootstrap.Tooltip.getInstance(this);
+        if (tooltip) tooltip.hide();
+      });
+      $('#visitModal').modal('show');
+
+      var date = $cell.data('date');
+      if (!date) return;
+
+      if ($('#visitModal').is('[data-nationality-required]')) {
+        self.openAddModal(date, date);
+        return;
+      }
+      // Check if this day has visits
+      self.checkVisitsForDate(date, function(visits, error) {
+        var modal = bootstrap.Modal.getInstance(document.getElementById('visitModal'));
+        if (self.dialogVersion !== version || self.selectedDate !== date || !modal || !modal._isShown) return;
+        if (error) {
+          self.showLoadError(function() {
+            document.querySelector('.day-cell[data-date="' + date + '"]').click();
+          });
+          return;
+        }
+        if (visits.length === 0) {
+          // No visits - open ADD modal
+          self.openAddModal(date, date);
+        } else if (visits.length === 1) {
+          // Single visit - open EDIT modal
+          self.openEditModal(visits[0].id);
+        } else {
+          // Border day - choose a visit in the dialog
+          self.showVisitChoices(visits);
+        }
+      });
+    },
+
     // Bind click handlers to day cells
     bindDayCellClicks: function() {
       var self = this;
@@ -104,50 +283,18 @@
           self.suppressNextClick = false;
           return;
         }
-        var $cell = $(this);
-        var version = ++self.dialogVersion;
-        window.CalendarPresentation.setActiveDay(this);
-        $('#visitModal').data('focus-return', this);
-        if (!$('#visitModal').is('[data-nationality-required]')) self.showLoading();
-        self.showDayInfo($cell.data('date'));
-        $('.day-cell').each(function() {
-          var tooltip = bootstrap.Tooltip.getInstance(this);
-          if (tooltip) tooltip.hide();
-        });
-        $('#visitModal').modal('show');
 
         e.preventDefault();
         e.stopPropagation();
-        
-        var date = $cell.data('date');
-        
-        if (!date) return;
-        
-        if ($('#visitModal').is('[data-nationality-required]')) {
-          self.openAddModal(date, date);
+
+        if (self.isTouchInteraction(e) && $(this).hasClass('has-travel')) {
+          window.CalendarPresentation.setActiveDay(this);
+          self.showTouchDayPopover(this);
           return;
         }
-        // Check if this day has visits
-        self.checkVisitsForDate(date, function(visits, error) {
-          var modal = bootstrap.Modal.getInstance(document.getElementById('visitModal'));
-          if (self.dialogVersion !== version || self.selectedDate !== date || !modal || !modal._isShown) return;
-          if (error) {
-            self.showLoadError(function() {
-              document.querySelector('.day-cell[data-date="' + date + '"]').click();
-            });
-            return;
-          }
-          if (visits.length === 0) {
-            // No visits - open ADD modal
-            self.openAddModal(date, date);
-          } else if (visits.length === 1) {
-            // Single visit - open EDIT modal
-            self.openEditModal(visits[0].id);
-          } else {
-            // Border day - choose a visit in the dialog
-            self.showVisitChoices(visits);
-          }
-        });
+
+        self.hideTouchDayPopover();
+        self.openDayModal(this);
       });
       $(document).on('focusin', '.day-cell', function() {
         window.CalendarPresentation.setActiveDay(this);
@@ -157,12 +304,14 @@
     // Bind drag-to-select functionality
     bindDragToSelect: function() {
       var self = this;
+      var mouseSelecting = false;
 
       $(document).on('pointerdown', '.day-cell', function(e) {
         var pointer = e.originalEvent || e;
         if (pointer.pointerType !== 'mouse' || pointer.button !== 0) return;
         self.suppressNextClick = false;
         
+        mouseSelecting = true;
         self.state.isSelecting = true;
         self.state.startDate = $(this).data('date');
         self.state.selectedCells = [this];
@@ -172,7 +321,7 @@
       });
       
       $(document).on('pointerover', '.day-cell', function(e) {
-        if (!self.state.isSelecting || (e.originalEvent || e).pointerType !== 'mouse') return;
+        if (!mouseSelecting || !self.state.isSelecting || (e.originalEvent || e).pointerType !== 'mouse') return;
         
         var currentDate = $(this).data('date');
         if (!currentDate) return;
@@ -182,7 +331,8 @@
       });
       
       $(document).on('pointerup', function(e) {
-        if (!self.state.isSelecting || (e.originalEvent || e).pointerType !== 'mouse') return;
+        if (!mouseSelecting || !self.state.isSelecting || (e.originalEvent || e).pointerType !== 'mouse') return;
+        mouseSelecting = false;
         
         if (self.state.isSelecting && self.state.selectedCells.length > 1) {
           // Multi-day selection completed
@@ -198,6 +348,7 @@
       });
 
       function cancelDrag() {
+        mouseSelecting = false;
         if (self.state.isSelecting) self.resetSelection();
       }
       $(document).on('pointercancel', function(e) {
@@ -248,6 +399,7 @@
         touchTimer = setTimeout(function() {
           touchTimer = null;
           if (!touchStartCell) return;
+          self.hideTouchDayPopover();
           touchSelecting = true;
           self.suppressNextClick = true;
           self.state.isSelecting = true;
@@ -301,11 +453,18 @@
         $('.calendar-view-container').removeClass('is-touch-selecting');
 
         if (self.state.isSelecting && self.state.startDate) {
+          var heldVisitCell = self.state.selectedCells.length === 1 && touchStartCell && $(touchStartCell).hasClass('has-travel')
+            ? touchStartCell
+            : null;
           var dates = self.getSelectedDateRange();
           $('#visitModal').data('focus-return', touchStartCell || self.state.selectedCells[0]);
           self.suppressNextClick = true;
           setTimeout(function() { self.suppressNextClick = false; }, 400);
-          self.openAddModal(dates.start, dates.end);
+          if (heldVisitCell) {
+            self.openDayModal(heldVisitCell);
+          } else {
+            self.openAddModal(dates.start, dates.end);
+          }
         }
 
         touchStartCell = null;

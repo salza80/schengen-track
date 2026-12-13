@@ -24,7 +24,6 @@ ar:
     max_remaining_days: الحد الأقصى للأيام المتبقية هو أطول مدة يمكنك قضاؤها داخل شنغن إذا دخلت في هذا اليوم.
     need_help: هل تحتاج إلى مساعدة لفهم القاعدة؟
     next_entry_options: تواريخ الدخول التالية وفق قاعدة 90/180 يوماً
-    no_visa_entered: لم يتم إدخال تأشيرة
     no_visits_this_year: لا توجد زيارات في %{year}
     overstay_tooltip: لقد تجاوزت حد ٩٠/١٨٠ يوماً
     reentry_caution: لقد سجلت تجاوزاً لمدة الإقامة في العام السابق. تحقق مع السلطات قبل إعادة الدخول.
@@ -57,9 +56,6 @@ ar:
       valid_visa: تأشيرة صالحة
     until_date: حتى %{date}
     updating: تم الحفظ. جارٍ تحديث الإجماليات…
-    visa_ok_tooltip: لديك تأشيرة سارية حتى اليوم
-    visa_status_label: حالة التأشيرة
-    visa_status_ok: 'حالة التأشيرة: صالحة'
     visa_warning: التأشيرة مطلوبة!
     visits_count: الزيارات
     year_summary: ملخص %{year}

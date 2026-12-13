@@ -25,7 +25,6 @@ tr:
     meta_description: 90/180 gün kuralını hesaplamak için görsel Schengen takvimi. Seyahatlerinizi ekleyin, kullandığınız günleri görün ve sonraki girişinizi planlayın.
     need_help: Kuralı anlamak için yardıma mı ihtiyacınız var?
     next_entry_options: 90/180 gün kuralına göre sonraki giriş tarihleri
-    no_visa_entered: Vize girilmedi
     no_visits_this_year: "%{year} yılında ziyaret yok"
     overstay_tooltip: 90/180 günü aştınız
     page_description: Seyahatlerinizi kaydetmek, 90/180 günlük hareketli hakkınızı hesaplamak ve gelecek seyahatleri planlamak için bu etkileşimli Schengen takvimini kullanın.
@@ -56,9 +55,6 @@ tr:
       valid_visa: Geçerli vize
     until_date: "%{date} tarihine kadar"
     updating: Kaydedildi. Toplamlar güncelleniyor…
-    visa_ok_tooltip: Bugün itibariyle geçerli bir vizeniz var
-    visa_status_label: Vize Durumu
-    visa_status_ok: 'Vize Durumu: Tamam'
     visa_warning: Vize Gerekli!
     visits_count: Ziyaretler
     year_summary: "%{year} Özeti"

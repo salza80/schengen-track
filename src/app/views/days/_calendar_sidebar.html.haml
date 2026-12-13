@@ -27,6 +27,7 @@
           %span= t('days.jump_to_today')
     .card-body.p-3
       .status-info{"aria-live": "polite", "aria-atomic": "true"}
+        - visa_issue = current_person.visa_required? && @status_summary && @status_summary[:visa_status].present? && @status_summary[:visa_status] != 'ok'
         - if current_person.freedom_of_movement?
           %p.small.text-muted.mb-0
             %i.fa.fa-info-circle.me-1.text-primary{"aria-hidden": "true"}
@@ -34,56 +35,40 @@
         - else
           .mb-2
             %small.text-muted= t('days.days_used')
-            .h5.mb-0
-              %strong= @status_summary ? @status_summary[:current_days] : 0
-              %span.text-muted / 90
+            .h5.mb-0.d-flex.flex-wrap.align-items-center.gap-2
+              %span
+                %strong= @status_summary ? @status_summary[:current_days] : 0
+                %span.text-muted / 90
               - if defined?(@visits) && @visits.empty?
-                %span.badge.status-badge-empty.ms-2= t('visits.no_trips')
+                %span.badge.status-badge-empty= t('visits.no_trips')
               - elsif @status_summary
-                %span.badge.ms-2{class: status_badge_class(@status_summary[:status]), title: (@status_summary[:status] == 'overstay' ? t('days.overstay_tooltip') : nil), data: (@status_summary[:status] == 'overstay' ? {bs_toggle: 'tooltip', bs_placement: 'top'} : {})}
-                  - if @status_summary[:status] == 'overstay'
-                    %i.fa.fa-exclamation-triangle
-                  = t("days.status_#{@status_summary[:status]}")
+                - if !visa_issue || @status_summary[:status] == 'overstay'
+                  %span.badge{class: status_badge_class(@status_summary[:status]), title: (@status_summary[:status] == 'overstay' ? t('days.overstay_tooltip') : nil), data: (@status_summary[:status] == 'overstay' ? {bs_toggle: 'tooltip', bs_placement: 'top'} : {})}
+                    - if @status_summary[:status] == 'overstay'
+                      %i.fa.fa-exclamation-triangle
+                    = t("days.status_#{@status_summary[:status]}")
+                - if visa_issue
+                  %span.badge.text-bg-danger
+                    %i.fa.fa-exclamation-triangle{"aria-hidden": "true"}
+                    = @status_summary[:visa_issue_type] == 'entry_limit_exceeded' ? t('days.entry_limit_exceeded') : t('days.visa_warning')
               - else
-                %span.badge.status-badge-empty.ms-2= t('visits.no_trips')
+                %span.badge.status-badge-empty= t('visits.no_trips')
             .planner-meter{'aria-hidden': 'true'}
               .planner-meter-fill{class: fill_state, style: "width: #{fill_pct}%;"}
           .mb-2
             %small.text-muted= t('days.days_remaining')
             .h5.mb-0{class: @status_summary ? "text-#{status_text_class(@status_summary[:status])}" : "text-success"}
               %strong= @status_summary ? @status_summary[:remaining_days] : 90
-        - if current_person.visa_required?
-          .mb-2.mt-3.pt-3.border-top
-            .d-flex.justify-content-between.align-items-center.mb-2
-              %small.text-muted= t('days.visa_status_label')
-              - if controller_name != 'visas'
-                = link_to calculator_visas_path(locale: I18n.locale), class: "btn btn-outline-primary btn-sm", "aria-label": t('days.go_to_visas') do
-                  %i.fa.fa-passport.me-1{"aria-hidden": "true"}
-                  = t('days.go_to_visas')
-            - if @status_summary && @status_summary[:visa_status]
-              .h5.mb-0
-                - if @status_summary[:visa_status] == 'ok'
-                  %span.badge.text-bg-success{title: t('days.visa_ok_tooltip'), data: {bs_toggle: 'tooltip', bs_placement: 'top'}}
-                    %i.fa.fa-check
-                    = t('days.visa_status_ok')
-                  - if @status_summary[:visa_entries_display]
-                    %small.ms-2.text-muted
-                      = @status_summary[:visa_entries_display]
-                - elsif @status_summary[:visa_issue_type] == 'entry_limit_exceeded'
-                  - if @status_summary[:visa_entries_display]
-                    %strong.me-2= @status_summary[:visa_entries_display]
-                  %span.badge.text-bg-danger
-                    %i.fa.fa-exclamation-triangle
-                    = t('days.entry_limit_exceeded')
-                - else
-                  %span.badge.text-bg-danger
-                    %i.fa.fa-exclamation-triangle
-                    = t('days.visa_warning')
-            - else
-              .h5.mb-0
-                %span.badge.text-bg-info
-                  %i.fa.fa-info-circle
-                  = t('days.no_visa_entered')
+        - if visa_issue
+          .d-flex.flex-wrap.align-items-center.justify-content-between.gap-2.mt-2.pt-2.border-top
+            - if @status_summary[:visa_entries_display]
+              %small.text-danger.fw-bold= @status_summary[:visa_entries_display]
+            - if controller_name != 'visas'
+              = link_to calculator_visas_path(locale: I18n.locale), class: "btn btn-outline-primary btn-sm ms-auto", "aria-label": t('days.go_to_visas') do
+                %i.fa.fa-passport.me-1{"aria-hidden": "true"}
+                = t('days.go_to_visas')
+        - elsif current_person.visa_required? && @status_summary && @status_summary[:visa_entries_display].present?
+          %small.text-muted.d-block.mt-1= @status_summary[:visa_entries_display]
   -# Legend
   - if show_legend && (@show_sidebar_legend.nil? || @show_sidebar_legend)
     .sidebar-section.card

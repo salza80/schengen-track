@@ -17,6 +17,7 @@ class CalendarUxBrowserTest < JavascriptIntegrationTest
     assert_equal '2027-04-14', find('#visit_exit_date').value
     within('#visitModal') { click_button 'Cancel' }
     assert_no_selector '#visitModal.show'
+    assert_no_selector '.modal-backdrop'
     find('[data-date="2027-04-20"]').click
     assert_selector '#visitModal.show form[data-visit-form-initialized="true"]'
     assert_equal '2027-04-20', find('#visit_entry_date').value
@@ -39,6 +40,7 @@ class CalendarUxBrowserTest < JavascriptIntegrationTest
     assert_selector '#calendar-visit-form', text: I18n.t('days.loading')
     within('#visitModal') { click_button 'Cancel' }
     assert_no_selector '#visitModal.show'
+    assert_no_selector '.modal-backdrop'
     assert_current_path private_days_path(locale: :en), ignore_query: true, wait: 6
     assert_no_selector '#calendar-content[aria-busy="true"]'
     assert_no_selector '#visitModal.show'
@@ -303,6 +305,7 @@ class CalendarUxBrowserTest < JavascriptIntegrationTest
     assert_selector '#saveVisitButton[disabled]', text: I18n.t('days.saving')
     within('#visitModal') { click_button 'Cancel' }
     assert_no_selector '#visitModal.show'
+    assert_no_selector '.modal-backdrop'
     find('[data-date="2014-04-12"]').click
     assert_selector '#visitModal.show form[data-visit-form-initialized="true"]'
     choose_visit_country('India')
@@ -344,5 +347,63 @@ class CalendarUxBrowserTest < JavascriptIntegrationTest
     ensure
       VisitsController.define_method(action, original_action) if original_action
     end
+  end
+
+  test 'touch tap on a visit day shows a popover with Edit and hold opens edit directly' do
+    user_login
+    page.driver.browser.execute_cdp('Emulation.setDeviceMetricsOverride', width: 1024, height: 900, deviceScaleFactor: 1, mobile: false)
+    page.driver.browser.execute_cdp('Emulation.setTouchEmulationEnabled', enabled: true, maxTouchPoints: 5)
+    visit '/en/my/days?year=2014&month=3&day=10'
+
+    # Simulate a touch tap on an existing visit day (even at 1024px tablet width)
+    page.execute_script(<<~JS)
+      const cell = document.querySelector('.day-cell.has-travel[data-date="2014-03-10"]');
+      const rect = cell.getBoundingClientRect();
+      const touch = new Touch({
+        identifier: 1, target: cell,
+        clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2
+      });
+      cell.dispatchEvent(new TouchEvent('touchstart', { touches: [touch], targetTouches: [touch], changedTouches: [touch], bubbles: true, cancelable: true }));
+      cell.dispatchEvent(new TouchEvent('touchend', { touches: [], targetTouches: [], changedTouches: [touch], bubbles: true, cancelable: true }));
+      cell.click();
+    JS
+
+    assert_selector '.calendar-touch-popover .calendar-touch-popover-details', text: 'Germany'
+    assert_selector '.calendar-touch-popover .calendar-touch-edit-btn', text: I18n.t('common.edit')
+    assert_no_selector '#visitModal.show'
+
+    # Clicking Edit inside the popover opens the edit modal
+    find('.calendar-touch-popover .calendar-touch-edit-btn').click
+    assert_no_selector '.calendar-touch-popover'
+    assert_selector '#visitModal.show form[data-visit-form-initialized="true"]'
+    assert_selector '#visitModal', text: I18n.t('visits.edit_title')
+    within('#visitModal') { click_button 'Cancel' }
+    assert_no_selector '#visitModal.show'
+    assert_no_selector '.modal-backdrop'
+
+    # Touch-and-hold (without dragging) on a visit day opens the edit modal directly
+    page.execute_script(<<~JS)
+      const cell = document.querySelector('.day-cell.has-travel[data-date="2014-03-10"]');
+      const rect = cell.getBoundingClientRect();
+      const touch = new Touch({
+        identifier: 2, target: cell,
+        clientX: rect.left + rect.width / 2, clientY: rect.top + rect.height / 2
+      });
+      cell.dispatchEvent(new TouchEvent('touchstart', { touches: [touch], targetTouches: [touch], changedTouches: [touch], bubbles: true, cancelable: true }));
+      setTimeout(() => {
+        cell.dispatchEvent(new TouchEvent('touchend', { touches: [], targetTouches: [], changedTouches: [touch], bubbles: true, cancelable: true }));
+      }, 420);
+    JS
+    assert_selector '#visitModal.show form[data-visit-form-initialized="true"]', wait: 5
+    assert_selector '#visitModal', text: I18n.t('visits.edit_title')
+
+    # Mobile hamburger button has breathing room from the right viewport edge and legend strip is directly readable
+    page.driver.browser.execute_cdp('Emulation.setDeviceMetricsOverride', width: 390, height: 844, deviceScaleFactor: 2, mobile: true)
+    toggler_right = page.evaluate_script('document.querySelector(".site-header .navbar-toggler").getBoundingClientRect().right')
+    assert_operator 390 - toggler_right, :>=, 8, 'Hamburger button should have padding from the right screen edge'
+    assert_selector '.calendar-legend-mobile .calendar-legend-item', count: 4
+  ensure
+    page.driver.browser.execute_cdp('Emulation.setTouchEmulationEnabled', enabled: false)
+    page.driver.browser.execute_cdp('Emulation.clearDeviceMetricsOverride')
   end
 end

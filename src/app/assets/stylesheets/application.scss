@@ -185,7 +185,7 @@ body > main.container-fluid,
 }
 
 .site-header {
-  padding-inline: max(0px, calc((100% - #{$site-frame-max}) / 2));
+  padding-inline: max(0.75rem, calc((100% - #{$site-frame-max}) / 2 + 0.75rem));
 }
 
 // Collapse ad slots that Google leaves unfilled instead of showing an empty band.

@@ -25,7 +25,6 @@ es:
     meta_description: Calendario Schengen visual para calcular la regla de 90/180 días. Añada viajes, consulte los días utilizados y planifique su próxima entrada.
     need_help: "¿Necesita ayuda para entender la regla?"
     next_entry_options: Próximas fechas de entrada según la regla 90/180
-    no_visa_entered: No se ha ingresado visa
     no_visits_this_year: Sin visitas en %{year}
     overstay_tooltip: Ha excedido los 90/180 días
     page_description: Use este calendario Schengen interactivo para registrar viajes, calcular su límite móvil de 90/180 días y planificar futuros desplazamientos.
@@ -56,9 +55,6 @@ es:
       valid_visa: Visa válida
     until_date: hasta %{date}
     updating: Guardado. Actualizando totales…
-    visa_ok_tooltip: Tiene una visa válida a la fecha de hoy
-    visa_status_label: Estado de visa
-    visa_status_ok: 'Estado de visa: OK'
     visa_warning: "¡Visa Requerida!"
     visits_count: Visitas
     year_summary: Resumen de %{year}

@@ -3,7 +3,7 @@
     = render 'shared/planner_header', active_view: 'trips', subtitle: (@visits.empty? ? t('visits.page_description') : nil), show_add_trip: @visits.any?
 
     .d-lg-none.mb-2
-      = render 'days/calendar_status_summary', show_actions: false
+      = render 'days/calendar_status_summary'
 
     - if @visits.count == 0
       .planner-nationality-card.mb-4

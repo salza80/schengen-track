@@ -25,7 +25,6 @@ de:
     meta_description: Visueller Schengen-Kalender zur Berechnung der 90/180-Tage-Regel. Erfassen Sie Reisen, prüfen Sie verbrauchte Tage und planen Sie Ihre nächste Einreise.
     need_help: Brauchen Sie Hilfe, die Regel zu verstehen?
     next_entry_options: Nächste Einreisedaten nach der 90/180-Tage-Regel
-    no_visa_entered: Kein Visum eingegeben
     no_visits_this_year: Keine Besuche im Jahr %{year}
     overstay_tooltip: Sie haben die 90/180-Tage-Regel überschritten
     page_description: Nutzen Sie diesen interaktiven Schengen-Kalender, um Reisen zu erfassen, Ihr rollierendes 90/180-Tage-Kontingent zu berechnen und weitere Reisen zu planen.
@@ -56,9 +55,6 @@ de:
       valid_visa: Gültiges Visum
     until_date: bis %{date}
     updating: Gespeichert. Summen werden aktualisiert…
-    visa_ok_tooltip: Sie haben ein gültiges Visum zum heutigen Tag
-    visa_status_label: Visumstatus
-    visa_status_ok: 'Visumstatus: OK'
     visa_warning: Visum erforderlich!
     visits_count: Besuche
     year_summary: "%{year} Zusammenfassung"

@@ -8,7 +8,7 @@
   - if @scroll_to_month
     #calendar-scroll-target{data: {month: @scroll_to_month, day: @scroll_to_day}, style: 'display:none'}
   
-  #calendar-content{data: {form_error: t('days.form_error'), refresh_error: t('days.refresh_error'), saved_refresh_error: t('days.saved_refresh_error'), save_error: t('days.save_error'), saving: t('days.saving'), updating: t('days.updating'), retry: t('days.retry'), saved: t('days.saved'), loading: t('days.loading')}}
+  #calendar-content{data: {form_error: t('days.form_error'), refresh_error: t('days.refresh_error'), saved_refresh_error: t('days.saved_refresh_error'), save_error: t('days.save_error'), saving: t('days.saving'), updating: t('days.updating'), retry: t('days.retry'), saved: t('days.saved'), loading: t('days.loading'), edit_label: t('common.edit'), add_visa_label: t('visits.add_visa'), add_visa_url: calculator_visas_path(locale: I18n.locale, open: 'visa')}}
     = render 'content'
   #calendar-feedback{role: 'status', 'aria-live': 'polite'}
 

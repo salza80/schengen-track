@@ -121,6 +121,12 @@
     }
   }
 
+  function setHydrating(container, active) {
+    if (!container || !container.classList) return;
+    if (active) container.classList.add('header-hydrating');
+    else container.classList.remove('header-hydrating');
+  }
+
   function notifySettled() {
     if (typeof document.dispatchEvent === 'function' && typeof window.CustomEvent === 'function') {
       document.dispatchEvent(new window.CustomEvent('public-header:settled'));
@@ -153,7 +159,7 @@
         }
       }
       if (!appliedCachedHtml) {
-        container.classList.add('header-hydrating');
+        setHydrating(container, true);
       }
     }
 
@@ -171,7 +177,7 @@
       .then(function (data) {
         if (!data) {
           clearCachedHeaders();
-          container.classList.remove('header-hydrating');
+          setHydrating(container, false);
           notifySettled();
           return;
         }
@@ -191,7 +197,8 @@
         renderMessages(document.getElementById('public-notices'), data.messages);
         if (typeof data.html === 'string' && data.html) {
           writeCachedHeader(data.html);
-          var dropdownOpen = container.querySelector('#personDropdown[aria-expanded="true"]');
+          var dropdownOpen = typeof container.querySelector === 'function' &&
+            container.querySelector('#personDropdown[aria-expanded="true"]');
           if (!dropdownOpen && data.html !== appliedCachedHtml) {
             var menu = sanitizedMenu(data.html, container.dataset.sessionHeaderUrl);
             if (menu) container.replaceChildren(menu);
@@ -203,18 +210,20 @@
             token: data.csrf_token
           });
         }
-        container.classList.remove('header-hydrating');
+        setHydrating(container, false);
         notifySettled();
       })
       .catch(function () {
         /* Keep the public navigation usable on failure. */
-        container.classList.remove('header-hydrating');
+        setHydrating(container, false);
         notifySettled();
       });
   }
-  document.addEventListener('submit', function (event) {
-    if (event.target && event.target.id === 'logout-form') clearCachedHeaders();
-  });
+  if (typeof document.addEventListener === 'function') {
+    document.addEventListener('submit', function (event) {
+      if (event.target && event.target.id === 'logout-form') clearCachedHeaders();
+    });
+  }
   window.PublicHeader = { refresh: hydratePublicHeader };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hydratePublicHeader);
   else hydratePublicHeader();

@@ -65,7 +65,10 @@
       }
     });
     fragment.querySelectorAll('[id]').forEach(function (element) {
-      if (element.id !== 'personDropdown' && element.id !== 'logout-form' && element.id !== 'header_nationality_code') element.removeAttribute('id');
+      if (element.id !== 'personDropdown' && element.id !== 'logout-form' &&
+          element.id !== 'header_nationality_code' && element.id !== 'mobile_header_nationality_code') {
+        element.removeAttribute('id');
+      }
     });
     fragment.querySelectorAll('[name], input, select').forEach(function (element) {
       if (element.tagName === 'SELECT' && element.name === 'nationality_code') return;

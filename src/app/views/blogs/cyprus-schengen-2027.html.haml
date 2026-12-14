@@ -29,24 +29,24 @@
               %i.fa.fa-sync{"aria-hidden" => "true"}
               %time{datetime: modified_date.iso8601}= t('about.about.last_updated.description', date: l(modified_date, format: :long))
 
-        = render 'blogs/responsive_image',
-          variant: :hero,
-          base_name: 'cyprus-coast',
-          alt: t('blog.cyprusSchengen.hero_alt'),
-          width: 1344,
-          height: 756,
-          caption: t('blog.cyprusSchengen.hero_caption'),
-          **@current_post.fetch(:hero_credit)
-
         .article-content
+          .info-box
+            %h2.h4
+              %i.fa.fa-info-circle{"aria-hidden" => "true"}
+              = t('blog.cyprusSchengen.status_box_title')
+            %p= t('blog.cyprusSchengen.status_box_body')
+
+          = render 'blogs/responsive_image',
+            variant: :hero,
+            base_name: 'cyprus-coast',
+            alt: t('blog.cyprusSchengen.hero_alt'),
+            width: 1344,
+            height: 756,
+            caption: t('blog.cyprusSchengen.hero_caption'),
+            **@current_post.fetch(:hero_credit)
+
           %section.intro-section
             %p.lead= t('blog.cyprusSchengen.lead')
-
-            .info-box
-              %h4
-                %i.fa.fa-info-circle{"aria-hidden" => "true"}
-                = t('blog.cyprusSchengen.status_box_title')
-              %p= t('blog.cyprusSchengen.status_box_body')
 
           %section
             %h2= t('blog.cyprusSchengen.news_heading')

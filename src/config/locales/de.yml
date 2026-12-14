@@ -54,6 +54,7 @@ de:
     schengen_calculator: Schengen-Rechner
     select_nationality: Wählen Sie Ihre Nationalität
     signed_in_account: Angemeldet
+    skip_to_content: Zum Hauptinhalt springen
     to: bis
     toggle_navigation: Navigationsmenü ein- oder ausblenden
     travel_planner: Reiseplaner
@@ -132,7 +133,7 @@ de:
       entries_unit: Einreisen
       overstay: "+%{count} %{unit}"
       per_limit: "/%{limit} %{unit}"
-  default_description: Berechnen Sie Ihre visafreien Schengen-Tage mit unserem kostenlosen 90/180-Tage-Tracker. Planen Sie Reisen nach der 180-Tage-Regel in 29 Ländern.
+  default_description: Prüfen Sie mit unserem kostenlosen 90/180-Tage-Rechner, wie viele Schengen-Tage übrig sind. Vergangene und geplante Reisen ohne Konto eingeben.
   default_title: Schengen Rechner | 90/180-Tage-Regel Tracker | Kostenlos
   errors:
     prohibited_saving_visa: "%{count} Fehler verhinderten das Speichern dieses Visums:"

@@ -17,7 +17,7 @@ module ApplicationHelper
   end
 
   def default_social_image_url
-    "https://#{request.host_with_port}#{asset_path('med.png')}"
+    "https://#{request.host_with_port}#{asset_path('og-card.png')}"
   end
 
   def canonical_social_image_url
@@ -51,6 +51,7 @@ module ApplicationHelper
         "url" => canonical_social_image_url
       },
       "sameAs" => [
+        "https://www.facebook.com/schengencalculator",
         "https://www.buymeacoffee.com/smclean17d"
       ]
     }.to_json.html_safe

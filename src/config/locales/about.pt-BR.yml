@@ -213,7 +213,7 @@ pt-BR:
             result: Em 1º mai · 1 dia acima do limite
             result_ok: Em 30 abr · No limite de 90 dias
             tab: Limite de 90 dias
-            takeaway: Sair não zera a contagem — saia até 30 de abril para permanecer dentro dos 90 dias.
+            takeaway: 'Exemplo: 60 dias (1 jan–1 mar) mais 30 dias (1 abr–30 abr) usam todos os 90 dias na janela de 180 dias — ficar até 1º de maio excede o limite em 1 dia.'
             toggle_label: 'Comparar data de saída:'
           rolloff:
             col1_label: Estadias jan–abr
@@ -249,7 +249,7 @@ pt-BR:
         card_3_body: Sair não zera a contagem. Cada dia anterior só sai do cálculo depois de mais de 180 dias.
         card_3_title: Dias antigos saem após 180 dias
         heading: Como funciona a regra de 90/180 dias
-        subtitle: A janela avança todos os dias. Sair do Espaço Schengen não a reinicia.
+        subtitle: Pela regra Schengen de 90/180 dias, viajantes de fora da UE isentos de visto podem ficar até 90 dias em qualquer período móvel de 180 dias nos 29 países Schengen, contando os dias de entrada e saída.
       secondary_cta: Testar um exemplo
       see_all_faqs: Ver todas as perguntas frequentes
     link: Sobre

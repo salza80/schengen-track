@@ -332,7 +332,7 @@ class VisitsController < ApplicationController
       @og_type = 'website'
       @og_url = "https://#{request.host_with_port}#{seo_canonical_path}"
       # Use schengen map image for visits page
-      image_path = view_context.asset_path('schengen_area_eu_countries.webp')
+      image_path = view_context.asset_path('og-card.png')
       @og_image = "https://#{request.host_with_port}#{image_path}"
       @og_site_name = I18n.t('common.schengen_calculator')
       localized_home_url = view_context.seo_url('/', locale: I18n.locale)

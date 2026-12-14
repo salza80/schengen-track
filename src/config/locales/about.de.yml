@@ -211,7 +211,7 @@ de:
             result: Am 1. Mai · 1 Tag über dem Limit
             result_ok: Am 30. Apr · Genau am 90-Tage-Limit
             tab: 90-Tage-Limit
-            takeaway: Eine Ausreise setzt das Limit nicht zurück — reisen Sie bis 30. April aus, um bei 90 Tagen zu bleiben.
+            takeaway: 'Beispiel: 60 Tage (1. Jan.–1. Mär.) plus 30 Tage (1. Apr.–30. Apr.) nutzen alle 90 Tage im 180-Tage-Fenster — bis zum 1. Mai zu bleiben ist 1 Tag Überziehung.'
             toggle_label: 'Ausreisedatum vergleichen:'
           rolloff:
             col1_label: Aufenthalte Jan–Apr
@@ -247,7 +247,7 @@ de:
         card_3_body: Das Verlassen setzt Ihr Kontingent nicht zurück. Vergangene Tage werden erst nach mehr als 180 Tagen wieder frei.
         card_3_title: Ältere Tage fallen nach 180 Tagen heraus
         heading: So funktioniert die 90/180-Tage-Regel
-        subtitle: Das Zeitfenster verschiebt sich jeden Tag. Eine Ausreise setzt es nicht zurück.
+        subtitle: Nach der Schengen-90/180-Tage-Regel dürfen visafreie Nicht-EU-Reisende bis zu 90 Tage innerhalb eines beliebigen gleitenden 180-Tage-Zeitraums in den 29 Schengen-Ländern bleiben, wobei Ein- und Ausreisetag mitzählen.
       secondary_cta: Beispiel testen
       see_all_faqs: Alle FAQs ansehen
     link: Über uns

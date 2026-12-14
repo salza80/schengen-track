@@ -29,10 +29,16 @@
               %i.fa.fa-sync{"aria-hidden" => "true"}
               %time{datetime: modified_date.iso8601}= t('about.about.last_updated.description', date: l(modified_date, format: :long))
 
-        .article-hero
+        %figure.article-hero
           %picture
             %source{srcset: "#{image_path('cyprus-coast-400w.webp')} 400w, #{image_path('cyprus-coast-800w.webp')} 800w, #{image_path('cyprus-coast.webp')} 1344w", type: "image/webp", sizes: "(max-width: 576px) 100vw, (max-width: 992px) 90vw, 1200px"}
             = image_tag("cyprus-coast.jpg", class: "hero-image", alt: t('blog.cyprusSchengen.hero_alt'), loading: "eager", fetchpriority: "high", width: 1344, height: 756, srcset: "#{image_path('cyprus-coast-400w.jpg')} 400w, #{image_path('cyprus-coast-800w.jpg')} 800w, #{image_path('cyprus-coast.jpg')} 1344w", sizes: "(max-width: 576px) 100vw, (max-width: 992px) 90vw, 1200px")
+          %figcaption.small.text-muted.mt-2
+            = t('blog.cyprusSchengen.hero_caption')
+            ·
+            = link_to "kallerna / Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Cape_Greco_view_1.jpg", target: "_blank", rel: "noopener noreferrer"
+            ·
+            = link_to "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/", target: "_blank", rel: "noopener noreferrer"
 
         .article-content
           %section.intro-section

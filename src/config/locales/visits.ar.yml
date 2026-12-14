@@ -52,13 +52,6 @@ ar:
     schengen_visa_list: التأشيرات
     shared_entry_note: لا يشمل يوم دخول شنغن للرحلة التالية في هذا التاريخ.
     status: الحالة
-    status_days_over:
-      few: تجاوز بـ %{count} أيام في %{date}
-      many: تجاوز بـ %{count} يوماً في %{date}
-      one: تجاوز بـ %{count} يوم في %{date}
-      other: تجاوز بـ %{count} يوم في %{date}
-      two: تجاوز بـ %{count} يومين في %{date}
-      zero: تجاوز بـ %{count} يوم في %{date}
     status_in_schengen: داخل شنغن
     status_not_counted: غير محتسب
     status_outside_schengen: خارج شنغن

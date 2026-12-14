@@ -18,7 +18,6 @@ class VisasController < ApplicationController
     calc = Schengen::Calculator.new(current_person, visits: calculator_visits)
     @visits = calc.visits
     @visas = current_person.visas.all
-    @next_entry_days = calc.next_entry_days
     setup_sidebar_data(calc)
     @show_sidebar_legend = false
     @meta_title = "#{I18n.t('visas.page_title')} | #{I18n.t('common.schengen_calculator')}"

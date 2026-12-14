@@ -121,6 +121,12 @@ module DaysHelper
   end
 
   # Shared presentation for calendar tooltips and the editable visit's entry date.
+  def trip_overstay_text(stats)
+    return unless stats
+
+    t('planner.trip_over', total: stats[:total], forecast: stats[:forecast], first: l(stats[:first], format: :travel))
+  end
+
   def day_warnings(day)
     return {} unless day
 

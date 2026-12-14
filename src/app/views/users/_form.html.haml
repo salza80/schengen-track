@@ -36,3 +36,4 @@
     .mb-3.row
       .col-sm-12
         = f.submit 'Save', class: "btn btn-primary form-btn float-end"
+  %p= link_to t('common.privacy_policy'), privacy_path(locale: I18n.locale)

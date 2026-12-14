@@ -5,7 +5,16 @@ module CalculatorSidebarSummary
 
   def setup_sidebar_data(calc)
     @days = calc.calculated_days
-    @next_entry_after_recent_overstay = calc.next_entry_after_recent_overstay?
+    today = Time.zone.today
+    options = Array(calc.next_entry_days)
+    @next_entry_days = options.drop_while { |day| day.the_date < today }
+    if options.first && options.first.the_date < today
+      current = @days.find { |day| day.the_date == today }
+      if current && current.max_remaining_days.positive? && @next_entry_days.first != current
+        @next_entry_days.unshift(current)
+      end
+    end
+    @next_entry_after_recent_overstay = @next_entry_days.any? { |day| calc.recent_schengen_overstay?(before: day.the_date) }
     calculate_status_summary_for_visits
   end
 
@@ -13,7 +22,12 @@ module CalculatorSidebarSummary
     return unless @days&.any?
 
     today = Time.zone.today
-    today_day = @days.find { |d| d.the_date == today } || @days.max_by(&:the_date)
+    today_day = @days.find { |d| d.the_date == today }
+    unless today_day
+      # Future-only plans do not consume today's allowance.
+      @status_summary = { current_days: 0, max_days: 90, remaining_days: 90, status: 'safe', last_calculated_date: today }
+      return
+    end
 
     @status_summary = {
       current_days: today_day.schengen_days_count || 0,

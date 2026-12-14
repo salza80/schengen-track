@@ -37,6 +37,9 @@
           = link_to "https://www.buymeacoffee.com/smclean17d", target: "_blank", rel: "noopener noreferrer", class: "footer-link footer-coffee-link text-nowrap" do
             %i.fa.fa-coffee.me-1{"aria-hidden" => "true"}
             Buy me a coffee
+      .col-auto.text-center
+        = link_to t('common.privacy_policy'), privacy_path(locale: I18n.locale), class: 'footer-link d-md-none'
+        %button.btn.btn-link.btn-sm{type: 'button', hidden: true, data: {privacy_open: true}}= t('planner.settings')
       .col-auto.text-center.text-lg-end
         .language-selector-wrapper
           %i.fa.fa-globe.me-2.text-primary.d-none.d-md-inline{"aria-hidden" => "true"}

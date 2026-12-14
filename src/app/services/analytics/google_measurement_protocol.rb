@@ -17,6 +17,10 @@ module Analytics
     end
 
     def track(event_name, request: nil, client_id: nil, params: {})
+      # Browser events require a positive choice. CloudFront strips cookies on
+      # public pages, so missing consent must never be treated as permission.
+      return unless request
+      return unless request.path.start_with?('/api/') || %w[analytics both].include?(request.cookies['planner_services'])
       return unless configured?
 
       uri = URI(ENDPOINT)

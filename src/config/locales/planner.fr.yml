@@ -1,0 +1,19 @@
+---
+fr:
+  planner:
+    choose: Choisir les services
+    conflict: Ces dates chevauchent votre voyage en %{country} (%{start} – %{finish}). Changez les dates ou modifiez ce voyage.
+    facebook: Avec Facebook, nous recevons un identifiant et parfois votre nom et votre adresse électronique pour créer ou retrouver le compte.
+    invalid_dates: Vérifiez les dates. La sortie ne peut précéder l’entrée et les deux dates doivent être à 20 ans au plus d’aujourd’hui.
+    manual: Manuel du calculateur de l’UE
+    ongoing: En cours
+    partners: Partenaires publicitaires
+    reject: Refuser les services facultatifs
+    retention: Les données invité sont sur nos serveurs. La perte de session peut interrompre l’accès. Le nettoyage hebdomadaire vise les profils sans mise à jour depuis au moins 30 jours. Consulter ou enregistrer un voyage ne prolonge pas forcément l’accès. Supprimez les éléments dans le planificateur.
+    rolling: La durée maximale inclut le jour d’entrée. Quand des jours anciens sortent de la période de 180 jours, le séjour possible peut dépasser le solde actuel.
+    services: Google Analytics mesure la fréquentation. Google AdSense et ses partenaires peuvent utiliser des cookies et des données de l’appareil à des fins publicitaires. Google peut proposer d’autres choix. Sur les pages avec publicité, gérez le consentement et l’opposition à l’intérêt légitime dans les paramètres Google.
+    settings: Choix de confidentialité
+    storage: Nous utilisons des cookies de session et conservons vos choix 180 jours. Le refus empêche le chargement des services facultatifs sans effacer les données antérieures ni modifier vos choix chez Google.
+    storage_error: Choix non enregistré. Vérifiez les cookies du navigateur.
+    trip_over: 'Jours au-delà de la limite de 90 pour ce voyage : %{total} (dont %{forecast} prévus après aujourd’hui). Premier jour de dépassement : %{first}.'
+    window_over: 'Dépassement sur ces 180 jours : %{excess} jours'

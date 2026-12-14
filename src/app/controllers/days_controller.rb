@@ -9,7 +9,6 @@ class DaysController < ApplicationController
   # GET /days and /my/days
   def index
     @calendar_calculator = Schengen::Days::Calculator.new(current_person, visits: calculator_visits)
-    @next_entry_days = @calendar_calculator.next_entry_days
     setup_sidebar_data(@calendar_calculator)
     setup_calendar_view_infinite
     

@@ -24,7 +24,6 @@ class VisitsController < ApplicationController
 
     calc = Schengen::Calculator.new(current_person, visits: calculator_visits)
     @visits = calc.visits
-    @next_entry_days = calc.next_entry_days
     setup_sidebar_data(calc)
     @show_sidebar_legend = false
     
@@ -209,7 +208,10 @@ class VisitsController < ApplicationController
   # Returns max stay information for a given entry date and country
   # Accepts legacy country_id as well; no country defaults to Schengen.
   def max_stay_info
-    date = Date.parse(params[:date])
+    date = preview_date(params[:date])
+    unless date && Visit.allowed_date_range.cover?(date)
+      return render json: { show: false, validation_error: t('planner.invalid_dates') }
+    end
     source = calculator_visits
     source = source.where.not(id: params[:visit_id]) if params[:visit_id].present?
     next_visit = source.where('entry_date > ?', date).order(:entry_date).first
@@ -219,7 +221,8 @@ class VisitsController < ApplicationController
               elsif params[:country_id].present?
                 Country.find(params[:country_id])
               end
-    preview = visit_allowance_preview(country, date, source) unless current_person.freedom_of_movement?
+    draft = visit_allowance_preview(country, date)
+    preview = draft if draft && draft.errors.empty? && draft.schengen? && !current_person.freedom_of_movement?
     first_counted = preview&.schengen_entry_date || date
     is_schengen = country.nil? || country.schengen?(first_counted)
     entry_info = nil
@@ -248,6 +251,9 @@ class VisitsController < ApplicationController
         departure = calculator.find_by_date(preview.exit_date)
         used = departure.schengen_days_count
         departure_info = {
+          date: I18n.l(preview.exit_date, format: :travel),
+          trip_overstay: helpers.trip_overstay_text(calculator.trip_overstay(preview)),
+          window_over: (t('planner.window_over', excess: used - 90) if used > 90),
           days_used: t('days.tooltip.days_used', count: used),
           remaining: t('visits.remaining_after_visit', count: [90 - used, 0].max)
         }.merge(helpers.day_warnings(departure))
@@ -256,6 +262,7 @@ class VisitsController < ApplicationController
 
     exit_date = first_counted + (remaining - 1).days if remaining&.positive?
     result = { show: false, outside_schengen: !is_schengen, entry_info: entry_info, departure_info: departure_info }
+    result[:validation_error] = draft.errors.full_messages.first if draft&.errors&.any?
     # A later trip cannot grant days when the Schengen allowance is exhausted.
     blocked = remaining && remaining <= 0
     if !blocked && next_visit && (exit_date.nil? || exit_date >= next_visit.entry_date)
@@ -272,21 +279,28 @@ class VisitsController < ApplicationController
   end
 
   private
-    def visit_allowance_preview(country, entry_date, visits)
-      return unless country && params[:exit_date].is_a?(String) && params[:exit_date].present?
-
-      exit_date = Date.iso8601(params[:exit_date])
-      allowed_dates = Visit.allowed_date_range
-      return unless exit_date >= entry_date && allowed_dates.cover?(entry_date) && allowed_dates.cover?(exit_date)
-
-      preview = Visit.new(country: country, entry_date: entry_date, exit_date: exit_date)
-      preview if preview.schengen? && !preview.date_overlap?(visits: visits)
+    def preview_date(value)
+      Date.iso8601(value) if value.is_a?(String)
     rescue Date::Error
       nil
     end
 
+    def visit_allowance_preview(country, entry_date)
+      return if params[:exit_date].blank?
+
+      draft = Visit.new(country: country, entry_date: entry_date, exit_date: preview_date(params[:exit_date]))
+      if !draft.exit_date || !Visit.allowed_date_range.cover?(draft.exit_date)
+        draft.errors.add(:base, t('planner.invalid_dates'))
+      else
+        visits = current_person.visits
+        visits = visits.where.not(id: params[:visit_id]) if params[:visit_id].present?
+        draft.validate_dates(visits: visits)
+      end
+      draft
+    end
+
     def visit_entry_info(date, day, visa_history, preview)
-      info = { days_used: t('days.tooltip.days_used', count: day&.schengen_days_count || 0) }
+      info = { date: I18n.l(date, format: :travel), days_used: t('days.tooltip.days_used', count: day&.schengen_days_count || 0) }
         .merge(helpers.day_warnings(day))
       return info unless visa_history
 

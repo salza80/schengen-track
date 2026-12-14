@@ -138,7 +138,6 @@ es:
           summary: Consulte sus días restantes
           title: 'Paso 4:'
         step_5:
-          description: Tu primer viaje válido crea automáticamente un perfil temporal de invitado, por lo que puedes usar la calculadora sin registrarte. Crea una cuenta gratuita para guardar tus viajes. Al registrarte, todos los viajeros invitados y sus viajes y visados se transfieren a la cuenta nueva. Al iniciar sesión en una cuenta existente, sus datos permanecen separados de los datos de invitado.
           optional: "(opcional)"
           summary: Guarda tus viajes
           title: 'Paso 5:'

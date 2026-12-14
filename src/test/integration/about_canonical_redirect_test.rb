@@ -129,9 +129,7 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select '.step-summary', text: 'Save your trips'
-    assert_select '.step-description', text: /Create a free account to save your trips\./
-    assert_select '.step-description', text: /Registration transfers every guest traveler/
-    assert_select '.step-description', text: /Logging in to an existing account keeps its data separate/
+    assert_select '.step-description', text: I18n.t('common.keep_plans_description')
   end
 
   test 'citizenship selector precedes the country information and selects the page country in every locale' do

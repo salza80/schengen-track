@@ -1,0 +1,133 @@
+require 'test_helper'
+
+class PlannerConsistencyTest < ActionDispatch::IntegrationTest
+  include Devise::Test::IntegrationHelpers
+
+  setup do
+    travel_to Time.zone.local(2026, 12, 14, 12)
+    @person = people(:sally_person)
+    @person.visits.delete_all
+    @person.update!(nationality: countries(:USA))
+    sign_in users(:Sally)
+    @france = countries(:Germany)
+    @france.update!(name: 'France', country_code: 'FR')
+  end
+
+  def trip(start, finish, country = @france)
+    @person.visits.create!(entry_date: start, exit_date: finish, country: country)
+  end
+
+  def preview(start, finish, **extra)
+    get max_stay_info_visits_path(locale: :en, format: :json),
+        params: { date: start, exit_date: finish, country_code: 'FR' }.merge(extra)
+    assert_response :success
+    response.parsed_body
+  end
+
+  test 'guest and signed-in people show the active history on both layouts and switch to empty' do
+    [false, true].each do |guest|
+      if guest
+        sign_out users(:Sally)
+        reset!
+        patch calculator_preferences_path(locale: :en), params: { nationality_code: 'US', destination: 'trips' }
+        post visits_path(locale: :en), params: { visit: { entry_date: '2026-09-01', exit_date: '2026-10-30', country_code: 'FR' } }
+        @person = User.find(session[:guest_user_id]).people.first
+      else
+        trip('2026-09-01', '2026-10-30')
+      end
+      get people_path(locale: :en)
+      assert_select '.calendar-sidebar-status .status-info strong.h4', text: '60', count: 2
+      assert_select '.calendar-sidebar-status .status-info strong', text: '30', count: 2
+      assert_select '.next-entry-item:first-of-type .entry-date', text: /December 14, 2026/
+      assert_select '.next-entry-item:first-of-type .entry-until', text: /January 12, 2027/
+      empty = @person.user.people.create!(first_name: 'Other', nationality: countries(:USA))
+      post set_current_person_path(empty, locale: :en)
+      get people_path(locale: :en)
+      assert_select '.calendar-sidebar-status .status-badge-empty', count: 2
+      assert_nil preview('2026-09-04', '2026-09-08')['validation_error']
+    end
+  end
+
+  test 'shared dates, defaults and inclusive grouping preserve totals and export' do
+    trip('2026-09-01', '2026-10-30')
+    assert_equal Date.new(2026, 10, 31), Visit.with_default(@person).entry_date
+    assert_equal 31, preview('2026-10-30', '2026-10-31')['max_days']
+    assert_equal 'Days used: 61/90', preview('2026-10-30', '2026-10-31').dig('departure_info', 'days_used')
+    draft = preview('2026-10-31', '2026-12-15')
+    assert_equal 30, draft['max_days']
+    assert_equal '2026-11-29', draft['exit_date_iso']
+    assert_equal 'Days used: 106/90', draft.dig('departure_info', 'days_used')
+    assert_match /16 .*1 projected/, draft.dig('departure_info', 'trip_overstay')
+    trip('2026-10-31', '2026-12-15')
+    get private_visits_path(locale: :en)
+    assert_select '.trips-group-ongoing .trip-days', text: /106 of 90/
+    assert_select '.calendar-sidebar-status .status-info', text: /105.*window: 15/m
+    assert_select '.trips-export-btn', count: 1
+    assert_select '.trips-group-upcoming', count: 0
+    @person.visits.delete_all
+    trip('2026-12-14', '2026-12-14')
+    trip('2026-12-31', '2026-12-31')
+    assert_equal Date.new(2027, 1, 1), Visit.with_default(@person).entry_date
+    get private_visits_path(locale: :en)
+    assert_select '.trips-group-ongoing .trip-row', count: 1
+    assert_select '.trips-group-upcoming .trip-row', count: 1
+    assert_select '.trips-export-btn', count: 1
+  end
+
+  test 'conflicts are scoped, localized and use the same boundary rules as saving' do
+    saved = trip('2026-09-01', '2026-10-30')
+    [%w[09-10 09-15], %w[08-30 11-01], %w[08-20 09-05], %w[10-15 11-04]].each do |start, finish|
+      result = preview("2026-#{start}", "2026-#{finish}", country_code: 'AU')
+      assert_match /France.*1 Sep 2026.*30 Oct 2026/, result['validation_error']
+      assert_nil result['departure_info']
+    end
+    assert_nil preview('2026-09-01', '2026-10-30', visit_id: saved.id)['validation_error']
+    assert_nil preview('2026-08-01', '2026-09-01')['validation_error']
+    assert_nil preview('2026-10-31', '2026-11-01')['validation_error']
+    assert preview('2026-11-02', '2026-11-01')['validation_error']
+  end
+
+  test 'losing the browser session leaves the server record private' do
+    sign_out users(:Sally)
+    reset!
+    patch calculator_preferences_path(locale: :en), params: { nationality_code: 'US', destination: 'trips' }
+    post visits_path(locale: :en), params: { visit: { country_code: 'FR', entry_date: '2026-09-01', exit_date: '2026-09-02' } }
+    guest = User.find(session[:guest_user_id])
+    saved = guest.people.first.visits.first
+    reset!
+    get visits_path(locale: :en)
+    assert_select '.trip-row', count: 0
+    assert_nil session[:guest_user_id]
+    assert Visit.exists?(saved.id)
+  end
+
+  test 'future plans and inclusive arrival and departure dates' do
+    future = trip('2026-12-20', '2026-12-27')
+    get people_path(locale: :en)
+    assert_select '.calendar-sidebar-status .status-info strong.h4', text: '0'
+    assert_select '.status-badge-empty', count: 0
+    assert_select '.next-entry-item:first-of-type .entry-date', text: /December 28, 2026/
+    [future.entry_date, future.exit_date].each do |date|
+      travel_to date
+      get private_visits_path(locale: :de)
+      assert_select '.trips-group-ongoing h2', text: I18n.t('planner.ongoing', locale: :de)
+      assert_select '.trips-export-btn', count: 1
+    end
+  end
+
+  test 'the rolling allowance and whole trip excess are distinct' do
+    trip('2026-01-01', '2026-02-17')
+    forecast = preview('2026-05-19', '2026-08-16')
+    assert_equal 'Days used: 49/90', forecast.dig('entry_info', 'days_used')
+    assert_equal 90, forecast['max_days']
+    assert_equal 'Days used: 90/90', forecast.dig('departure_info', 'days_used')
+    @person.visits.delete_all
+    long = preview('2026-01-01', '2026-08-02')['departure_info']
+    assert_match /90 days/, long['overstay']
+    assert_match /124 .*1 Apr 2026/, long['trip_overstay']
+    trip('2026-01-01', '2026-08-02')
+    visit = Schengen::Calculator.new(@person).visits.first
+    assert_equal 90, visit.schengen_overstay_days
+    assert_equal 124, visit.trip_overstay[:total]
+  end
+end

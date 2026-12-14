@@ -138,7 +138,6 @@ fr:
           summary: Vérifiez vos jours restants
           title: 'Étape 4 :'
         step_5:
-          description: Votre premier voyage valide crée automatiquement un profil invité temporaire ; vous pouvez donc utiliser la calculatrice sans vous inscrire. Créez un compte gratuit pour enregistrer vos voyages. L’inscription transfère tous les voyageurs invités, ainsi que leurs voyages et visas, vers le nouveau compte. La connexion à un compte existant conserve ses données séparées de vos données invitées.
           optional: "(facultatif)"
           summary: Enregistrez vos voyages
           title: 'Étape 5 :'

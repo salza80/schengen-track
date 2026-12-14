@@ -5,10 +5,9 @@
       %h3= t('about.privacy.introduction_title')
       %p= t('about.privacy.introduction_content')
       %h3= t('planner.settings')
-      %p= t('planner.storage')
       %p= t('planner.services')
       %p
-        %button.btn.btn-outline-primary.btn-sm{type: 'button', hidden: true, data: {privacy_open: true}}= t('planner.settings')
+        = link_to t('planner.settings'), root_path(locale: I18n.locale, anchor: 'privacy-settings'), class: 'btn btn-outline-primary btn-sm'
         = link_to t('planner.partners'), 'https://support.google.com/adsense/answer/9012903', rel: 'noopener noreferrer'
       %h3= t('common.keep_plans_title')
       %p= t('common.keep_plans_description')

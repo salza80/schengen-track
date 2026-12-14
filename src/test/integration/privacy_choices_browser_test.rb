@@ -2,49 +2,84 @@ require 'test_helper'
 
 class PrivacyChoicesBrowserTest < JavascriptIntegrationTest
   [390, 1400].each do |width|
-    test "optional services stay off until enabled and can be withdrawn at #{width}px" do
+    test "Google controls analytics and revocation without a second prompt at #{width}px" do
       browser = page.driver.browser
       browser.execute_cdp('Emulation.setDeviceMetricsOverride', width: width, height: 900, deviceScaleFactor: 1, mobile: width == 390)
       browser.execute_cdp('Network.enable')
       browser.execute_cdp('Network.setBlockedURLs', urls: ['*googletagmanager.com/*', '*googlesyndication.com/*'])
-      scripts = 'script[src*="googletagmanager.com"], script[src*="googlesyndication.com"]'
+      analytics = 'script[src*="googletagmanager.com"]'
       visit '/en'
-      assert_selector '[data-privacy-reject]'
-      assert_no_selector scripts, visible: :all
-      find('[data-privacy-reject]').click
-      page.refresh
-      assert_no_selector '#privacy-choices'
-      assert_no_selector scripts, visible: :all
-      assert_equal 'none', browser.manage.cookie_named('planner_services')[:value]
-      find('footer [data-privacy-open]').click
-      assert_unchecked_field 'allow-analytics'
-      assert_unchecked_field 'allow-ads'
-      check 'allow-analytics'
-      check 'allow-ads'
-      find('[data-privacy-save]').click
-      assert_selector 'script[src*="googletagmanager.com"]', visible: :all
+      page.execute_script("window.dispatchEvent(new Event('mousemove'))")
       assert_selector 'script[src*="googlesyndication.com"]', visible: :all
-      assert_equal 'both', browser.manage.cookie_named('planner_services')[:value]
-      page.execute_script(<<~JS)
-        googlefc.showRevocationMessage = function() { document.body.dataset.revoked = 'true'; };
-        googlefc.callbackQueue.forEach(function(item) { item.CONSENT_API_READY(); });
-      JS
+      assert_no_selector '#privacy-choices', visible: :all
+      assert_no_selector analytics, visible: :all
+      simulate_google
+      assert_nil measurement_header
+      %w[UNKNOWN NOT_CONFIGURED DENIED].each do |status|
+        signal(status)
+        assert_nil measurement_header
+        assert_no_selector analytics, visible: :all
+      end
+      page.execute_script("googlefc.getGoogleConsentModeValues = () => { throw new Error('unavailable'); }")
+      assert_nil measurement_header
+      signal('GRANTED')
+      signal('GRANTED')
+      assert_selector analytics, visible: :all, count: 1
+      assert_equal '1', measurement_header
+      assert_nil measurement_header('https://example.org/')
       find('footer [data-privacy-open]').click
-      find('[data-privacy-partners]').click
       assert_selector 'body[data-revoked]'
-      find('[data-privacy-reject]').click
-      assert_no_selector scripts, visible: :all
-      assert_equal 'none', browser.manage.cookie_named('planner_services')[:value]
+      assert_nil measurement_header
+      signal('DENIED')
+      assert page.evaluate_script("window['ga-disable-G-E9CCZDHLJF']")
+      assert_nil measurement_header
       page.refresh
-      assert_no_selector scripts, visible: :all
+      simulate_google
+      signal('DENIED')
+      assert_no_selector analytics, visible: :all
+      signal('NOT_APPLICABLE')
+      assert_selector analytics, visible: :all, count: 1
+      refute_includes browser.manage.all_cookies.map { |cookie| cookie[:name] }, 'planner_services'
       visit '/en/privacy'
       assert_text '30 days'
       assert_selector 'a[href*="adsense/answer/9012903"]'
-      find('main [data-privacy-open]').click
-      assert_unchecked_field 'allow-analytics'
+      assert_selector 'main a[href$="#privacy-settings"]'
+      assert_no_selector 'script[src*="googlesyndication.com"]', visible: :all
     ensure
       browser.execute_cdp('Network.setBlockedURLs', urls: [])
       browser.execute_cdp('Emulation.clearDeviceMetricsOverride')
     end
+  end
+
+  private
+
+  def simulate_google
+    page.execute_script(<<~JS)
+      googlefc.ConsentModePurposeStatusEnum = {};
+      ['UNKNOWN','GRANTED','DENIED','NOT_CONFIGURED','NOT_APPLICABLE'].forEach(function(key, i) {
+        googlefc.ConsentModePurposeStatusEnum['CONSENT_MODE_PURPOSE_STATUS_' + key] = i;
+      });
+      googlefc.showRevocationMessage = function() { document.body.dataset.revoked = 'true'; };
+      googlefc.callbackQueue.forEach(function(item) { if (item.CONSENT_API_READY) item.CONSENT_API_READY(); });
+      jQuery.ajaxTransport('+*', function() {
+        return { send: function(headers, done) {
+          window.sentHeaders = headers;
+          done(204, 'ok');
+        }, abort: function() {} };
+      });
+    JS
+  end
+
+  def signal(status)
+    page.execute_script(<<~JS, status)
+      const value = googlefc.ConsentModePurposeStatusEnum['CONSENT_MODE_PURPOSE_STATUS_' + arguments[0]];
+      googlefc.getGoogleConsentModeValues = () => ({analyticsStoragePurposeConsentStatus: value});
+      googlefc.callbackQueue.forEach(function(item) { if (item.CONSENT_MODE_DATA_READY) item.CONSENT_MODE_DATA_READY(); });
+    JS
+  end
+
+  def measurement_header(url = '/en/visits')
+    page.execute_script("jQuery.ajax({url: arguments[0], type: 'POST'})", url)
+    page.evaluate_script("window.sentHeaders['X-Analytics-Allowed'] || null")
   end
 end

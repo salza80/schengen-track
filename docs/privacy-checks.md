@@ -1,27 +1,31 @@
 # Privacy and guest storage checks
 
-## Site controls
+## Google Privacy & messaging
 
-The browser reads the first-party `planner_services` preference on page load. Public
-HTML stays cacheable and contains no visitor-specific choice. The preference lasts
-180 days. Missing, invalid and rejected choices leave AdSense and Analytics off.
-Footer and policy controls reopen the settings. Changing an active service reloads
-the page. Browser extensions, other open tabs and previously stored provider data
-are outside this control. Reload other tabs after changing preferences.
+The AdSense European regulations message is the only consent prompt. AdSense loads
+when there is a visible ad slot and handles its own advertising choices. The web
+app does not store a separate consent cookie, parse Google cookies, or set ad
+consent. Ads may still appear after refusal, depending on Google's configuration.
 
-AdSense opt-in enables the Google script on pages with a visible ad slot.
-Google's message can still ask for regional partner choices. The site's reject
-button prevents optional services loading here. It cannot revoke a previously
-recorded vendor consent or lodge an objection for a visitor. When Google's
-[Privacy & Messaging API](https://developers.google.com/funding-choices/fc-api-docs)
-is ready, the advertising partners button invokes its revocation flow.
-Google's [partner directory](https://support.google.com/adsense/answer/9012903)
-covers potential providers. The actual list depends on publisher settings and region.
+Enable advertising consent mode, then analytics consent mode under AdSense →
+Privacy & messaging → European regulations → Settings. These [Google settings](https://support.google.com/adsense/answer/16053245?hl=en)
+apply across configured sites and apps. Set up first-screen refusal in the message
+itself and publish the changes. No dashboard changes are made by this repository.
 
-Web measurement events require an analytics opt-in cookie on the request. Routes
-where CloudFront strips cookies and events with no request skip those events.
-Direct API traffic keeps its existing separate measurement behavior. The preference
-does not control session security, hosting logs or font requests.
+The [Basic Consent Mode integration](https://developers.google.com/funding-choices/fc-api-docs)
+waits for CONSENT_MODE_DATA_READY. GA4 loads only when Google reports analytics
+storage as granted or not applicable. A missing, unknown or unconfigured decision
+keeps it off. This includes pages without a visible ad slot where the provider
+never loads. The footer exposes Google's revocation control once its API is ready.
+The ad-free policy page links to the homepage footer. Reopening the settings
+disables measurement pending a new decision. Google's [partner directory](https://support.google.com/adsense/answer/9012903)
+covers potential providers. Actual partners vary by publisher configuration and region.
+
+Same-origin jQuery writes forward an affirmative Google analytics decision for
+that request only. Rails skips browser events without that signal, including
+ordinary navigation, form submissions without AJAX and events with no request.
+Direct API traffic keeps its separate measurement behavior. Session security,
+hosting logs and font requests are independent of this integration.
 
 ## Evidence and limits
 
@@ -32,16 +36,16 @@ Analytics, DoubleClick, AdSense and Funding Choices. No cookie values or identif
 are recorded here. This observation does not establish personalization or the content
 of an ad after rejection.
 
-The Chrome regression tests use 390 and 1400 pixel widths and block vendor downloads.
-They inspect script elements and the preference cookie, and simulate provider readiness.
-They test site behavior only. They do not measure live partner activity.
+Chrome regression tests at 390 and 1400 pixels block vendor downloads and
+simulate Google's documented callbacks. They check the GA4 loader, the request
+header and the revocation action. They do not measure live partner activity.
 
-| State | Site preference | Expected optional scripts |
-| --- | --- | --- |
-| Fresh | absent | Neither |
-| Reject and reload | none | Neither |
-| Select both | both | Analytics and AdSense when a slot is visible |
-| Withdraw and reload | none | Neither |
+| Google state | Analytics behavior |
+| --- | --- |
+| Fresh, blocked, unknown, denied or unconfigured | No GA4 loader or affirmative signal |
+| Granted or not applicable | Load once and allow the same-origin write signal |
+| Reopen preferences | Pause GA4 and stop forwarding the signal |
+| Reload after denial | Wait for Google again and keep GA4 off |
 
 ## Publisher review before rollout
 

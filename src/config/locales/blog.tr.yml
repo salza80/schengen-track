@@ -104,18 +104,21 @@ tr:
       - name: Fas
         description: Kuzey Afrika'nın tadını çıkaran Fas, canlı pazarları, tarihi şehirleri ve çeşitli manzaralarıyla tanınır.
       ctaTitle: Uzatılmış Avrupa maceranızı planlamaya hazır mısınız?
+      hero_alt: İsviçre Alpleri’nden bir dağ manzarası
       introduction: Avrupa seyahati birçok insanın hayalidir, ancak Schengen Alanı'ndaki 90 günlük sınırlama sık ​​sık seyahat edenleri daha fazlasını istemeye yönlendirir. Korkmayın, yol arkadaşı, Avrupa yolculuğunuzu tipik 90 günlük sürenin ötesine yasal olarak uzatmanın sırlarını açığa çıkarıyoruz. Stratejik planlamaya dalmadan önce, Schengen Alanı dışındaki ülkelerle tanışmanız önemlidir. Burada, İrlanda, Birleşik Krallık, Karadağ, Arnavutluk ve Fas gibi anahtar ulusları listeliyoruz; bunlar Avrupa'daki zamanınızı maksimize etmek için önemli olabilir.
       mapCaption: Schengen Bölgesi ve çevresindeki Schengen dışı ülkeler.
       mapCredit_prefix: 'Harita: %{author},'
       mapCredit_source: Political Geography Now
       mapLicense_label: 'Lisans:'
       mapLicense_name: CC BY-SA
+      map_alt: 2025 yılında 29 Schengen ülkesini ve komşularını gösteren harita
       maximizingContent: 'Şimdi Schengen dışındaki ülkelerle tanıştığınıza göre, stratejik planlama esastır:'
       maximizingContentContinued: |
         <p> <strong>Bir Schengen Merkezinden Başlayın:</strong> Paris, İtalya veya İspanya gibi tercih ettiğiniz bir Schengen ülkesinde yolculuğunuza başlayın. İlk haftaları yerel kültüre ve çevreye dalmakla geçirin.</p>
          <p> <strong>Schengen Dışı Ara Dönem:</strong> İrlanda veya Birleşik Krallık gibi destinasyonların bilgisinden yararlanarak, Schengen dışı bir ülkeye sapın ve yolculuğunuzun önemli bir kısmını burada geçirin.</p>
          <p> <strong>Schengen'ı Keşfedin ve Çıkış Yapın:</strong> Yolculuğunuzun bir başka segmenti için Schengen Alanı'na geri dönün. Fransa veya İtalya gibi ülkeleri keşfedin ve 90 günlük sınırınızı aşmadan önce Schengen Alanı'ndan çıkın."
       maximizingTitle: Avrupa Kalışınızı Maksimize Etmek
+      meta_description: Avrupa’da 90 günden fazla mı kalacaksınız? 180 günde 90 gün kuralını ve iki ziyaret arasında Schengen dışında nerelere gidebileceğinizi öğrenin.
       nearbyContent: 'Seyahat planlarınıza dalmadan önce, Schengen Alanı dışındaki erişilebilir ülkeleri tanıyın. Bu ülkeler, Avrupa maceranızı genişletmede hayati bir rol oynar. Bazı ana örnekler şunları içerir:'
       nearbyTitle: Schengen Alanı Dışındaki Yakın Ülkeler
       repeatPatternContent: Bu deseni seyahatiniz boyunca devam ettirin, Schengen Alanı'ndan içeri ve dışarı stratejik bir şekilde girin. Karadağ, Arnavutluk ve Fas gibi Schengen dışı ülkelerde zamanınızı optimize ederek Avrupa seyahatinizi uzatın.
@@ -129,5 +132,7 @@ tr:
       understandingContent: Schengen Alanı, iç sınırlar olmadan sorunsuz bir seyahat deneyimi sunan 29 Avrupa ülkesinden oluşur. Ancak, 90/180 kuralı, herhangi bir 180 günlük dönem içinde Schengen Alanı'nda kalışınızın 90 günü aşamayacağını zorunlu kılar. Bu kural, bir devirli hesaplamada işler, her gün toplam kalışınıza katkıda bulunur.
       understandingTitle: 'Schengen Alanı ve 90/180 Kuralını Anlama:'
     index:
+      description: Schengen Bölgesi’ndeki değişiklikleri takip edin, yeni yerler keşfedin ve seyahatinizi 180 günde 90 gün kuralına göre planlayın.
+      heading: Schengen seyahat haberleri ve rehberleri
       reading_time: "%{minutes} dk okuma"
       title: Blog Yazıları

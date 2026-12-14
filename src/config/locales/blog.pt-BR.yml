@@ -104,18 +104,21 @@ pt-BR:
       - name: Marrocos
         description: Oferecendo um sabor do Norte da África, Marrocos é conhecido por seus mercados vibrantes, cidades históricas e paisagens diversas.
       ctaTitle: Pronto para planejar sua aventura europeia estendida?
+      hero_alt: Paisagem dos Alpes suíços
       introduction: Embarcar em uma odisseia europeia é um sonho para muitos, mas o limite de 90 dias dentro da Área Schengen frequentemente deixa os viajantes desejando mais. Não tema, companheiro explorador, pois revelamos os segredos para estender legalmente sua jornada europeia além dos típicos 90 dias. Antes de mergulhar no planejamento estratégico, é crucial se familiarizar com os países fora da Área Schengen. Aqui, listaremos algumas nações-chave, como Irlanda, Reino Unido, Montenegro, Albânia e Marrocos, que podem se tornar fundamentais para maximizar seu tempo na Europa.
       mapCaption: Área Schengen e países vizinhos fora do bloco.
       mapCredit_prefix: Mapa por %{author},
       mapCredit_source: Political Geography Now
       mapLicense_label: 'Licença:'
       mapLicense_name: CC BY-SA
+      map_alt: Mapa dos 29 países do Espaço Schengen e seus vizinhos em 2025
       maximizingContent: 'Agora que você está familiarizado com os países não-Schengen, o planejamento estratégico torna-se essencial:'
       maximizingContentContinued: |
         <p> <strong>Comece em um Hub Schengen:</strong> Inicie sua jornada em um país Schengen de sua escolha, como Paris, Itália ou Espanha. Passe as semanas iniciais mergulhando na cultura e arredores locais.</p>
          <p> <strong>Interlúdio Não-Schengen:</strong> Faça um desvio para um país não-Schengen, aproveitando seu conhecimento de destinos como Irlanda ou Reino Unido para uma parcela substancial de sua viagem.</p>
          <p> <strong>Bis Schengen - Explorar e Sair:</strong> Retorne à Área Schengen para outro segmento de sua jornada. Explore países como França ou Itália, garantindo que você saia da Área Schengen antes do limite de 90 dias."
       maximizingTitle: Maximizando Sua Estadia Europeia
+      meta_description: Mais de 90 dias na Europa? Entenda a regra dos 90 dias em 180 e descubra destinos fora do Espaço Schengen para visitar entre estadias.
       nearbyContent: 'Antes de mergulhar em seus planos de viagem, familiarize-se com países facilmente acessíveis fora da Área Schengen. Essas nações desempenham um papel crucial na extensão de sua aventura europeia. Alguns exemplos-chave incluem:'
       nearbyTitle: Países Próximos Fora da Área Schengen
       repeatPatternContent: Continue esse padrão ao longo de suas viagens, tecendo estrategicamente dentro e fora da Área Schengen. Otimize seu tempo em países não-Schengen como Montenegro, Albânia e Marrocos para estender sua estadia europeia.
@@ -129,5 +132,7 @@ pt-BR:
       understandingContent: A Área Schengen compreende 29 países europeus, oferecendo uma experiência de viagem sem fronteiras internas. No entanto, a regra 90/180 determina que dentro de qualquer período de 180 dias, sua estadia na Área Schengen não pode exceder 90 dias. Esta regra opera de forma contínua, o que significa que cada dia conta para sua estadia total.
       understandingTitle: 'Entendendo a Área Schengen e a Regra 90/180:'
     index:
+      description: Acompanhe as mudanças no Espaço Schengen, descubra destinos e planeje viagens com a regra dos 90 dias em 180.
+      heading: Notícias e guias de viagem sobre o Espaço Schengen
       reading_time: "%{minutes} min de leitura"
       title: Posts do Blog

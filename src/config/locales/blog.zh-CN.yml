@@ -104,18 +104,21 @@ zh-CN:
       - name: 摩洛哥
         description: 摩洛哥提供了北非的味道，以其充满活力的市场、历史悠久的城市和多样化的风景而闻名。
       ctaTitle: 准备好规划您延长的欧洲冒险了吗？
+      hero_alt: 瑞士阿尔卑斯山风光
       introduction: 踏上欧洲之旅是许多人的梦想，但申根区内的90天限制常常让旅行者渴望更多。不用担心，同伴们，我们将揭示合法延长欧洲之旅超出典型90天的秘密。在进行战略规划之前，熟悉申根区外的国家至关重要。在这里，我们将列出一些关键的国家，如爱尔兰、英国、黑山、阿尔巴尼亚和摩洛哥，它们可以在欧洲扩展您的时间中发挥关键作用。
       mapCaption: 申根区及其周边的非申根国家。
       mapCredit_prefix: 制图：%{author},
       mapCredit_source: Political Geography Now
       mapLicense_label: 许可：
       mapLicense_name: CC BY-SA
+      map_alt: 2025 年申根区 29 个成员国及邻国地图
       maximizingContent: 现在您已经熟悉了非申根国家，战略规划变得至关重要：
       maximizingContentContinued: |
         <p> <strong>从申根枢纽开始：</strong>选择在巴黎、意大利或西班牙等申根国家开始您的旅程。花费最初几周沉浸在当地文化和环境中。</p>
          <p> <strong>非申根国家之行：</strong>偏离一下去往非申根国家，利用您对爱尔兰或英国等目的地的了解，为您的旅程增添更多的内容。</p>
          <p> <strong>申根再探索和离开：</strong>返回申根区进行您旅程的另一段。探索法国或意大利等国家，确保您在90天限制之前离开申根区。</p>
       maximizingTitle: 最大化您的欧洲停留时间
+      meta_description: 想在欧洲停留超过 90 天？了解申根区每 180 天内最多停留 90 天的规定，以及两次入境之间可以前往哪些申根区以外的目的地。
       nearbyContent: 在制定您的旅行计划之前，熟悉申根区外的易于访问的国家至关重要。这些国家在延长您的欧洲冒险中起着至关重要的作用。一些关键的例子包括：
       nearbyTitle: 申根区外的附近国家
       repeatPatternContent: 在您的旅行中持续这个模式，战略性地在申根区内外穿梭。优化您在黑山、阿尔巴尼亚和摩洛哥等非申根国家的时间，以延长您的欧洲旅程。
@@ -129,5 +132,7 @@ zh-CN:
       understandingContent: 申根区包括29个欧洲国家，提供无内部边界的无缝旅行体验。然而，90/180规则规定，在任何180天内，您在申根区的停留时间不能超过90天。这一规则是基于滚动的，意味着每一天都计入您的总停留时间。
       understandingTitle: 了解申根区和90/180规则：
     index:
+      description: 了解申根区的最新变化，探索旅行目的地，按照每 180 天内最多停留 90 天的规定安排行程。
+      heading: 申根旅行资讯与指南
       reading_time: "%{minutes}分钟阅读"
       title: 博客文章

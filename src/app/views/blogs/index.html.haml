@@ -1,2 +1,12 @@
-- @blog_posts.each do |post|
-  %p= link_to post[:title], blog_path(locale: I18n.locale, slug: post[:slug])
+%section.container.py-4
+  %h1= t('blog.index.heading')
+  %p.lead.mb-4= t('blog.index.description')
+  .row.g-4
+    - @blog_posts.each do |post|
+      .col-md-6
+        %article.card.h-100.shadow-sm
+          = image_tag post.fetch(:hero_image), alt: "", class: "card-img-top h-auto", width: 1344, height: 756
+          .card-body
+            %time.small.text-muted{datetime: post[:published_date].iso8601}= l(post[:published_date], format: :long)
+            %h2.h4.mt-2= link_to post[:title], blog_path(locale: blog_locale, slug: post[:slug]), class: "stretched-link"
+            %p.card-text= post[:description]

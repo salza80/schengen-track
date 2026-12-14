@@ -104,18 +104,21 @@ en:
       - name: Morocco
         description: Offering a taste of North Africa, Morocco is known for its vibrant markets, historic cities, and diverse landscapes.
       ctaTitle: Ready to Plan Your Extended European Adventure?
+      hero_alt: Mountain landscape in the Swiss Alps
       introduction: Embarking on a European odyssey is a dream for many, but the 90-day limit within the Schengen Area often leaves travelers yearning for more. Fear not, fellow explorer, as we unveil the secrets to legally extend your European journey beyond the typical 90-day span. Before diving into strategic planning, it's crucial to familiarize yourself with countries outside the Schengen Area. Here, we'll list some key nations, such as Ireland, the United Kingdom, Montenegro, Albania, and Morocco, that can become pivotal in maximizing your time in Europe.
       mapCaption: Schengen Area and surrounding non-Schengen countries.
       mapCredit_prefix: Map by %{author},
       mapCredit_source: Political Geography Now
       mapLicense_label: 'License:'
       mapLicense_name: CC BY-SA
+      map_alt: Map of the 29 Schengen countries and their neighbours in 2025
       maximizingContent: 'Now that you''re acquainted with non-Schengen countries, strategic planning becomes essential:'
       maximizingContentContinued: |
         <p> <strong>Commence in a Schengen Hub:</strong> Begin your journey in a Schengen country of your choice, such as Paris, Italy, or Spain. Spend the initial weeks immersing yourself in the local culture and surroundings.</p>
          <p> <strong>Non-Schengen Interlude:</strong> Take a detour to a non-Schengen country, leveraging your knowledge of destinations like Ireland or the UK for a substantial portion of your trip.</p>
          <p> <strong>Schengen Encore Explore and Exit:</strong> Return to the Schengen Area for another segment of your journey. Explore countries like France or Italy, ensuring you exit the Schengen Area before your 90-day limit.</p>
       maximizingTitle: Maximizing Your European Stay
+      meta_description: Planning more than 90 days in Europe? See how the Schengen 90/180-day rule works and where to travel outside the area between visits.
       nearbyContent: 'Before diving into your travel plans, familiarize yourself with easily accessible countries outside the Schengen Area. These nations play a crucial role in extending your European adventure. Some key examples include:'
       nearbyTitle: Nearby Countries Outside the Schengen Area
       repeatPatternContent: Continue this pattern throughout your travels, strategically weaving in and out of the Schengen Area. Optimize your time in non-Schengen countries like Montenegro, Albania, and Morocco to extend your European sojourn.
@@ -129,5 +132,7 @@ en:
       understandingContent: The Schengen Area comprises 29 European countries, offering a seamless travel experience without internal borders. However, the 90/180 rule mandates that within any 180-day period, your stay in the Schengen Area cannot exceed 90 days. This rule operates on a rolling basis, meaning each day counts towards your total stay.
       understandingTitle: 'Understanding the Schengen Area and the 90/180 Rule:'
     index:
+      description: Follow changes to the Schengen Area, explore destinations and plan trips around the 90/180-day rule.
+      heading: Schengen travel news and guides
       reading_time: "%{minutes} min read"
       title: Blog Posts

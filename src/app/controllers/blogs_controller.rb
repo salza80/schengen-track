@@ -11,7 +11,7 @@ class BlogsController < ApplicationController
       modified_date: Date.new(2026, 12, 14),
       reading_time: 5,
       title_key: 'blog.cyprusSchengen.title',
-      description_key: 'blog.cyprusSchengen.meta_description',
+      description: -> { I18n.t('blog.cyprusSchengen.meta_description') },
       hero_image: 'cyprus-coast.jpg',
       citations: [
         ApplicationController::CYPRUS_SCHENGEN_READINESS_SOURCE_URL,
@@ -25,57 +25,49 @@ class BlogsController < ApplicationController
     {
       slug: 'extended-schengen-stay',
       published_date: Date.new(2026, 12, 4),
-      modified_date: Date.new(2026, 12, 5),
+      modified_date: Date.new(2026, 12, 14),
       reading_time: 8,
       title_key: 'blog.extendedTravel.title',
-      description_key: 'blog.extendedTravel.introduction',
+      description: -> { I18n.t('blog.extendedTravel.meta_description') },
       hero_image: 'switzerland.jpg'
     }
   ].freeze
   
   def index
     @blog_posts = blog_posts_for_locale
-    
-    # Redirect to most recent post
-    if @blog_posts.any?
-      redirect_to blog_path(locale: I18n.locale, slug: @blog_posts.first[:slug])
-    else
-      render plain: 'No blog posts available', status: :not_found
-    end
+    @meta_title = t('blog.index.heading')
+    @meta_description = t('blog.index.description')
   end
 
   def show
     @blog_posts = blog_posts_for_locale
     @current_slug = params[:slug]
     @current_post = @blog_posts.find { |post| post[:slug] == @current_slug }
-    
-    # Set blog-specific meta tags
+    return head :not_found unless @current_post
+
     set_blog_meta_tags(@current_slug)
-    
     render "blogs/#{@current_slug}", layout: 'application'
-  rescue ActionView::MissingTemplate
-    render file: 'public/404.html', status: :not_found
   end
-  
+
   private
   
   def blog_posts_for_locale
     BLOG_POSTS.sort_by { |post| [-post.fetch(:published_date).jd, post.fetch(:slug)] }.map do |post|
       post.merge(
         title: I18n.t(post[:title_key]),
-        description: I18n.t(post[:description_key]).truncate(160)
+        description: post.fetch(:description).call
       )
     end
   end
   
   def set_blog_meta_tags(slug)
-    return unless @current_post
-
     article_url = canonical_url(seo_canonical_path)
     hero_image = @current_post.fetch(:hero_image)
 
-    @meta_description = I18n.t(@current_post[:description_key]).truncate(160)
-    @meta_title = I18n.t(@current_post[:title_key])
+    @meta_description = @current_post.fetch(:description)
+    @meta_title = @current_post.fetch(:title)
+    @og_image_width = 1344
+    @og_image_height = 756
     @og_type = 'article'
     @og_url = "https://#{request.host_with_port}#{seo_canonical_path}"
     # Use full URL for og:image (required for Facebook)

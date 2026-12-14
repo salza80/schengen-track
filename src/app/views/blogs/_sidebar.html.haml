@@ -4,7 +4,7 @@
   %ul.nav.flex-column.page-sidenav
     - @blog_posts.each do |post|
       %li{class: ('active bg-white' if post[:slug] == @current_slug)}
-        = link_to blog_path(locale: I18n.locale, slug: post[:slug]), class: "text-dark" do
+        = link_to blog_path(locale: blog_locale, slug: post[:slug]), class: "text-dark" do
           .post-date
             = l(post[:published_date], format: :short)
           .post-title

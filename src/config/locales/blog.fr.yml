@@ -104,12 +104,14 @@ fr:
       - name: Maroc
         description: Offrant un avant-goût de l'Afrique du Nord, le Maroc est connu pour ses marchés vibrants, ses villes historiques et ses paysages diversifiés.
       ctaTitle: Prêt à planifier votre aventure européenne prolongée ?
+      hero_alt: Paysage des Alpes suisses
       introduction: Se lancer dans une odyssée européenne est un rêve pour beaucoup, mais la limite de 90 jours dans l'espace Schengen laisse souvent les voyageurs désireux d'en profiter davantage. Ne craignez rien, cher explorateur, car nous révélons les secrets pour prolonger légalement votre voyage européen au-delà de la période typique de 90 jours. Avant de vous plonger dans la planification stratégique, il est crucial de vous familiariser avec les pays hors de l'espace Schengen. Ici, nous énumérerons quelques nations clés, comme l'Irlande, le Royaume-Uni, le Monténégro, l’Albanie et le Maroc, qui peuvent devenir des pièces maîtresses pour maximiser votre temps en Europe.
       mapCaption: Espace Schengen et pays voisins hors Schengen.
       mapCredit_prefix: Carte de %{author},
       mapCredit_source: Political Geography Now
       mapLicense_label: 'Licence :'
       mapLicense_name: CC BY-SA
+      map_alt: Carte des 29 pays de l’espace Schengen et de leurs voisins en 2025
       maximizingContent: 'Maintenant que vous êtes familiarisé avec les pays hors de l''espace Schengen, la planification stratégique devient essentielle :'
       maximizingContentContinued: |
         <p> <strong>Commencez dans un Centre Schengen :</strong> Commencez votre voyage dans un pays Schengen de votre choix, comme Paris, l'Italie ou l'Espagne. Consacrez les premières semaines à vous immerger dans la culture locale et les environs.</p>
@@ -118,6 +120,7 @@ fr:
 
         <p> <strong>Explorez et Sortez de l'Espace Schengen :</strong> Revenez dans l'espace Schengen pour un autre segment de votre voyage. Explorez des pays comme la France ou l'Italie, en vous assurant de quitter l'espace Schengen avant votre limite de 90 jours.</p>
       maximizingTitle: Maximiser votre Séjour Européen
+      meta_description: Plus de 90 jours en Europe ? Découvrez la règle des 90 jours sur 180 et les destinations à visiter hors de l’espace Schengen entre deux séjours.
       nearbyContent: 'Avant de vous plonger dans vos plans de voyage, familiarisez-vous avec les pays facilement accessibles hors de l''espace Schengen. Ces nations jouent un rôle crucial dans l''extension de votre aventure européenne. Quelques exemples clés incluent :'
       nearbyTitle: Pays Voisins Hors de l'Espace Schengen
       repeatPatternContent: Continuez ce modèle tout au long de vos voyages, en tissant stratégiquement à l'intérieur et à l'extérieur de l'espace Schengen. Optimisez votre temps dans les pays non Schengen comme le Monténégro, l’Albanie et le Maroc pour prolonger votre séjour européen.
@@ -131,5 +134,7 @@ fr:
       understandingContent: L'espace Schengen comprend 29 pays européens, offrant une expérience de voyage sans frontières internes. Cependant, la règle de 90/180 stipule que dans toute période de 180 jours, votre séjour dans l'espace Schengen ne peut pas dépasser 90 jours. Cette règle fonctionne de manière continue, ce qui signifie que chaque jour compte pour votre séjour total.
       understandingTitle: 'Comprendre l''Espace Schengen et la Règle de 90/180 :'
     index:
+      description: Suivez les évolutions de l’espace Schengen, découvrez des destinations et planifiez vos voyages selon la règle des 90 jours sur 180.
+      heading: Espace Schengen – Actualités et guides de voyage
       reading_time: "%{minutes} min de lecture"
       title: Articles du Blog

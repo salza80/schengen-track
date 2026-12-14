@@ -25,7 +25,7 @@ test.each(['prod', 'staging'])('warm-up covers public pages and eligible nationa
     const { locale } = JSON.parse(fs.readFileSync(path.join(catalogDirectory, file), 'utf8'));
     expect(urls).toContain(`${origin}/sitemap-${locale}.xml`);
     expect(urls).toContain(`${origin}/${locale}`);
-    for (const page of ['privacy', 'disclaimer', 'datadeletion', 'visits', 'days', 'about', 'blog/extended-schengen-stay']) {
+    for (const page of ['privacy', 'disclaimer', 'datadeletion', 'visits', 'days', 'about', 'blog', 'blog/cyprus-schengen-2027', 'blog/extended-schengen-stay']) {
       expect(urls).toContain(`${origin}/${locale}/${page}`);
     }
     expect(urls).toContain(`${origin}/${locale}/about/American`);

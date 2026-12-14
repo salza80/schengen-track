@@ -51,10 +51,10 @@ class BlogsTest < ActionDispatch::IntegrationTest
         end
       end
       assert_select 'meta[property="article:published_time"][content="2026-12-04T00:00:00Z"]'
-      assert_select 'meta[property="article:modified_time"][content="2026-12-05T00:00:00Z"]'
+      assert_select 'meta[property="article:modified_time"][content="2026-12-14T00:00:00Z"]'
       article = json_ld_documents.flatten.find { |item| item['@type'] == 'BlogPosting' }
       assert_equal '2026-12-04', article.fetch('datePublished')
-      assert_equal '2026-12-05', article.fetch('dateModified')
+      assert_equal '2026-12-14', article.fetch('dateModified')
     end
   end
 
@@ -64,8 +64,8 @@ class BlogsTest < ActionDispatch::IntegrationTest
       assert_response :success
       assert_select 'article h1.article-title', text: I18n.t('blog.cyprusSchengen.title', locale: locale)
       assert_select 'article time[datetime="2026-12-06"]'
-      assert_select 'nav.page-sidebar a[href=?]', blog_path(locale: locale, slug: 'extended-schengen-stay')
-      assert_select 'nav.page-sidebar a[href=?]', blog_path(locale: locale, slug: 'cyprus-schengen-2027')
+      assert_select 'nav.page-sidebar a[href=?]', blog_path(locale: (locale unless locale == :en), slug: 'extended-schengen-stay')
+      assert_select 'nav.page-sidebar a[href=?]', blog_path(locale: (locale unless locale == :en), slug: 'cyprus-schengen-2027')
       assert_select '#faq .landing-faq-list details summary h3', count: 4
       assert_select 'article .article-updated time[datetime="2026-12-14"]'
       assert_select 'article h3.cyprus-highlight', count: 7
@@ -88,13 +88,14 @@ class BlogsTest < ActionDispatch::IntegrationTest
 
   test 'blog index and sidebar use newest publication date first regardless of registry order' do
     oldest_first = BlogsController::BLOG_POSTS.sort_by { |post| post.fetch(:published_date) }
-    newest_first_paths = oldest_first.reverse.map { |post| blog_path(locale: :en, slug: post.fetch(:slug)) }
+    newest_first_paths = oldest_first.reverse.map { |post| blog_path(locale: nil, slug: post.fetch(:slug)) }
 
     stub_const(BlogsController, :BLOG_POSTS, oldest_first) do
       get blog_index_path(locale: :en)
-      assert_redirected_to newest_first_paths.first
+      assert_response :success
+      assert_equal newest_first_paths, css_select('article h2 a').map { |link| link['href'] }
 
-      follow_redirect!
+      get newest_first_paths.first
       assert_response :success
       assert_select 'nav.page-sidebar ul.page-sidenav > li > a', count: newest_first_paths.size do |links|
         assert_equal newest_first_paths, links.map { |link| link['href'] }
@@ -102,9 +103,28 @@ class BlogsTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'localized blog directories link directly to canonical articles' do
+    I18n.available_locales.each do |locale|
+      prefix = locale == I18n.default_locale ? '' : "/#{locale}"
+      get "#{prefix}/blog"
+      assert_response :success
+      assert_select 'h1', text: I18n.t('blog.index.heading', locale: locale)
+      assert_select 'link[rel=canonical][href=?]', "https://www.example.com#{prefix}/blog"
+      assert_select 'link[hreflang=x-default][href=?]', 'https://www.example.com/blog'
+      %w[extended-schengen-stay cyprus-schengen-2027].each do |slug|
+        assert_select 'article h2 a[href=?]', "#{prefix}/blog/#{slug}"
+      end
+    end
+  end
+
+  test 'unregistered templates are not article pages' do
+    get '/blog/index'
+    assert_response :not_found
+  end
+
   test 'extended stay post links to the Cyprus news near the top' do
     get blog_path(locale: :en, slug: 'extended-schengen-stay')
-    assert_select '.intro-section .tip-box a[href=?]', blog_path(locale: :en, slug: 'cyprus-schengen-2027')
+    assert_select '.intro-section .tip-box a[href=?]', blog_path(locale: nil, slug: 'cyprus-schengen-2027')
   end
 
   private

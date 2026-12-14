@@ -18,7 +18,7 @@
           %i.fa.fa-book-open.me-2{"aria-hidden": "true"}
           = t('common.guide')
       %li.nav-item{class: (active_if(controller: 'blogs'))}
-        %a.nav-link{href: blog_index_path(locale: I18n.locale)}
+        %a.nav-link{href: blog_index_path(locale: blog_locale)}
           %i.fa.fa-newspaper.me-2{"aria-hidden": "true"}
           = t('common.blog')
     %ul.navbar-nav.ms-auto.text-end{id: (@public_static_page ? "public-user-menu" : nil), data: (@public_static_page ? {session_header_url: session_header_path(locale: I18n.locale)} : {})}

@@ -22,6 +22,10 @@
   
   <!-- Portuguese Blog -->
   <url>
+    <loc>https://schengen-calculator.com/pt-BR/blog</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
     <loc>https://schengen-calculator.com/pt-BR/blog/cyprus-schengen-2027</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
@@ -29,7 +33,7 @@
   </url>
   <url>
     <loc>https://schengen-calculator.com/pt-BR/blog/extended-schengen-stay</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>

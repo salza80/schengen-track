@@ -3,7 +3,7 @@ const path = require('node:path');
 
 // Declare each route once; catalogue locales supply all language variants.
 const PUBLIC_PAGE_PATHS = [
-  '', '/visits', '/days', '/about', '/blog/extended-schengen-stay',
+  '', '/visits', '/days', '/about', '/blog', '/blog/cyprus-schengen-2027', '/blog/extended-schengen-stay',
   '/privacy', '/disclaimer', '/datadeletion'
 ];
 const PUBLIC_DOCUMENT_PATHS = [

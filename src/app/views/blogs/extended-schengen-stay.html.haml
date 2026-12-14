@@ -1,6 +1,3 @@
-- title t('blog.extendedTravel.title')
-- content_for :meta_description, t('blog.extendedTravel.introduction').truncate(160)
-
 - has_multiple_posts = @blog_posts.size > 1
 .row.justify-content-center
   - if has_multiple_posts
@@ -11,7 +8,7 @@
     .blog-article
       -# Breadcrumb navigation and schema (hidden but accessible)
       .visually-hidden
-        - breadcrumbs = [{ :name => t('common.home'), :url => root_url(:locale => I18n.locale) }, { :name => t('common.blog'), :url => blog_index_url(:locale => I18n.locale) }, { :name => t('blog.extendedTravel.title'), :url => blog_url(:slug => 'extended-schengen-stay', :locale => I18n.locale) }]
+        - breadcrumbs = [{ :name => t('common.home'), :url => root_url(:locale => blog_locale) }, { :name => t('common.blog'), :url => blog_index_url(:locale => blog_locale) }, { :name => t('blog.extendedTravel.title'), :url => blog_url(:slug => 'extended-schengen-stay', :locale => blog_locale) }]
         = render_breadcrumbs(breadcrumbs)
       
       %article
@@ -31,7 +28,7 @@
         .article-hero
           %picture
             %source{srcset: "#{image_path('switzerland-400w.webp')} 400w, #{image_path('switzerland-800w.webp')} 800w, #{image_path('switzerland.webp')} 1344w", type: "image/webp", sizes: "(max-width: 576px) 100vw, (max-width: 992px) 90vw, 1200px"}
-            = image_tag("switzerland.jpg", class: "hero-image", alt: "Swiss Alps mountain landscape - Extended European travel guide for maximizing your 90 days in Schengen Area", loading: "eager", fetchpriority: "high", width: 1344, height: 756, srcset: "#{image_path('switzerland-400w.jpg')} 400w, #{image_path('switzerland-800w.jpg')} 800w, #{image_path('switzerland.jpg')} 1344w", sizes: "(max-width: 576px) 100vw, (max-width: 992px) 90vw, 1200px")
+            = image_tag("switzerland.jpg", class: "hero-image", alt: t('blog.extendedTravel.hero_alt'), loading: "eager", fetchpriority: "high", width: 1344, height: 756, srcset: "#{image_path('switzerland-400w.jpg')} 400w, #{image_path('switzerland-800w.jpg')} 800w, #{image_path('switzerland.jpg')} 1344w", sizes: "(max-width: 576px) 100vw, (max-width: 992px) 90vw, 1200px")
         
         .article-content
           %section.intro-section
@@ -43,7 +40,7 @@
                 = t('blog.cyprusSchengen.callout_title')
               %p
                 = t('blog.cyprusSchengen.callout_body')
-                = link_to t('blog.cyprusSchengen.callout_link'), blog_path(locale: I18n.locale, slug: 'cyprus-schengen-2027'), class: "fw-bold text-decoration-underline"
+                = link_to t('blog.cyprusSchengen.callout_link'), blog_path(locale: blog_locale, slug: 'cyprus-schengen-2027'), class: "fw-bold text-decoration-underline"
           
           %section
             %h2= t('blog.extendedTravel.understandingTitle')
@@ -70,7 +67,7 @@
             .figure
               %picture
                 %source{srcset: "#{image_path('schengen-countries-map-2025-400w.webp')} 400w, #{image_path('schengen-countries-map-2025-800w.webp')} 800w, #{image_path('schengen-countries-map-2025.webp')} 1600w", type: "image/webp", sizes: "(max-width: 576px) 100vw, (max-width: 992px) 90vw, 1200px"}
-                = image_tag("schengen-countries-map-2025.png", class: "img-fluid", alt: "2025 Schengen Area map showing all 29 member countries including Bulgaria, Romania, and neighboring non-Schengen European countries", loading: "lazy", width: 1600, height: 1365, srcset: "#{image_path('schengen-countries-map-2025-400w.png')} 400w, #{image_path('schengen-countries-map-2025-800w.png')} 800w, #{image_path('schengen-countries-map-2025.png')} 1600w", sizes: "(max-width: 576px) 100vw, (max-width: 992px) 90vw, 1200px")
+                = image_tag("schengen-countries-map-2025.png", class: "img-fluid", alt: t('blog.extendedTravel.map_alt'), loading: "lazy", width: 1600, height: 1365, srcset: "#{image_path('schengen-countries-map-2025-400w.png')} 400w, #{image_path('schengen-countries-map-2025-800w.png')} 800w, #{image_path('schengen-countries-map-2025.png')} 1600w", sizes: "(max-width: 576px) 100vw, (max-width: 992px) 90vw, 1200px")
               %figcaption
                 = t('blog.extendedTravel.mapCaption')
                 %br

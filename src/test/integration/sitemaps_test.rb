@@ -9,7 +9,8 @@ class SitemapsTest < ActionDispatch::IntegrationTest
       assert_operator index.fetch(path), :>=, pages.values.max, path
 
       prefix = locale == I18n.default_locale ? '' : "/#{locale}"
-      { '/about' => 'AboutPage', '/blog/extended-schengen-stay' => 'BlogPosting' }.each do |suffix, type|
+      assert_includes pages, "#{prefix}/blog"
+      { '/blog/cyprus-schengen-2027' => 'BlogPosting', '/about' => 'AboutPage', '/blog/extended-schengen-stay' => 'BlogPosting' }.each do |suffix, type|
         page_path = "#{prefix}#{suffix}"
         get page_path
         assert_response :success

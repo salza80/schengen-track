@@ -15,10 +15,10 @@ de:
           answer: Angestrebt wird der 1. Juli 2027. Offiziell wird das Datum erst, wenn die EU-Mitgliedstaaten im Rat der EU einstimmig zustimmen.
           question: Wann tritt Zypern Schengen bei?
         q3:
-          answer: "Nein. Nach den derzeitigen Regeln zählen Tage auf Zypern nicht zu Ihren Schengen-Tagen. Zypern hat eigene Regeln für Kurzaufenthalte. Wenn Ihre Reise über den künftigen Beitrittstermin hinausgeht, prüfen Sie vor der Buchung die endgültigen Übergangsregeln."
+          answer: Nein. Nach den derzeitigen Regeln zählen Tage auf Zypern nicht zu Ihren Schengen-Tagen. Zypern hat eigene Regeln für Kurzaufenthalte. Wenn Ihre Reise über den künftigen Beitrittstermin hinausgeht, prüfen Sie vor der Buchung die endgültigen Übergangsregeln.
           question: Zählen Tage auf Zypern zu meinen 90 Schengen-Tagen?
         q4:
-          answer: "ETIAS ist noch nicht in Betrieb und wird derzeit nicht benötigt. Sobald die Pflicht gilt, brauchen Reisende, die für Kurzaufenthalte visumfrei einreisen dürfen und unter die ETIAS-Regeln fallen, eine Genehmigung für Zypern. Ob Sie heute ein Visum brauchen, hängt von Ihrem Pass ab. Zypern akzeptiert mit einigen Ausnahmen bereits gültige Schengen-Visa für zwei oder mehrere Einreisen. Prüfen Sie vor der Reise die offiziellen Einreiseregeln."
+          answer: ETIAS ist noch nicht in Betrieb und wird derzeit nicht benötigt. Sobald die Pflicht gilt, brauchen Reisende, die für Kurzaufenthalte visumfrei einreisen dürfen und unter die ETIAS-Regeln fallen, eine Genehmigung für Zypern. Ob Sie heute ein Visum brauchen, hängt von Ihrem Pass ab. Zypern akzeptiert mit einigen Ausnahmen bereits gültige Schengen-Visa für zwei oder mehrere Einreisen. Prüfen Sie vor der Reise die offiziellen Einreiseregeln.
           question: Brauche ich für Zypern ein Visum oder ETIAS?
       faq_heading: 'Zypern und Schengen: kurz beantwortet'
       food_body: 'Bestellen Sie eine Meze und lassen Sie die kleinen Teller kommen: gegrillter Halloumi, Souvlaki, frischer Fisch und Dips. Zum Abschluss ein Glas Commandaria, ein süßer Dessertwein, der auf der Insel seit Jahrhunderten hergestellt wird.'
@@ -53,6 +53,9 @@ de:
       - title: Digitale Grenzkontrollen
         text: Zypern würde das EU-Einreise-/Ausreisesystem (EES) nutzen, das Passstempel durch digitale Einträge ersetzt. Zypern gehört außerdem zu den Ländern, die ETIAS nach dem Start verlangen werden.
       meta_description: Zypern steht vor dem Schengen-Beitritt, Ziel ist Juli 2027. Aktuelle News, was das für Reisende bedeutet, und die schönsten Highlights der Insel.
+      mosaic_alt: Porträts und Vögel in geometrischen Rahmen auf einem römischen Bodenmosaik
+      mosaic_caption: Das Jahreszeitenmosaik im Haus des Dionysos in Paphos
+      mosaic_credit: Foto für das Web verkleinert
       news_heading: 'Die neuesten Entwicklungen: Zypern nimmt eine wichtige Hürde'
       news_intro: 'Zypern trat 2004 der EU bei, blieb aber außerhalb von Schengen, während es seine Grenz- und Sicherheitssysteme vorbereitete. So hat sich die Lage entwickelt:'
       news_items:

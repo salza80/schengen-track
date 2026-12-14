@@ -15,10 +15,10 @@ es:
           answer: El objetivo es el 1 de julio de 2027, pero la fecha solo será oficial cuando los Estados miembros voten por unanimidad en el Consejo de la UE.
           question: "¿Cuándo entrará Chipre en Schengen?"
         q3:
-          answer: "No. Según las normas actuales, los días en Chipre no cuentan para tu límite de estancia en Schengen. Chipre tiene sus propias normas para estancias cortas. Si tu viaje abarca la fecha de adhesión, consulta las normas transitorias definitivas antes de reservar."
+          answer: No. Según las normas actuales, los días en Chipre no cuentan para tu límite de estancia en Schengen. Chipre tiene sus propias normas para estancias cortas. Si tu viaje abarca la fecha de adhesión, consulta las normas transitorias definitivas antes de reservar.
           question: "¿Cuentan los días en Chipre para mis 90 días Schengen?"
         q4:
-          answer: "ETIAS todavía no está en funcionamiento, así que hoy no lo necesitas. Cuando la obligación entre en vigor, los viajeros exentos de visado a los que se aplique ETIAS necesitarán una autorización para estancias cortas en Chipre. Si hoy necesitas un visado depende de tu pasaporte. Chipre ya acepta visados Schengen válidos de doble o múltiple entrada, con algunas excepciones. Consulta las normas oficiales antes de viajar."
+          answer: ETIAS todavía no está en funcionamiento, así que hoy no lo necesitas. Cuando la obligación entre en vigor, los viajeros exentos de visado a los que se aplique ETIAS necesitarán una autorización para estancias cortas en Chipre. Si hoy necesitas un visado depende de tu pasaporte. Chipre ya acepta visados Schengen válidos de doble o múltiple entrada, con algunas excepciones. Consulta las normas oficiales antes de viajar.
           question: "¿Necesito visado o ETIAS para viajar a Chipre?"
       faq_heading: 'Chipre y Schengen: respuestas rápidas'
       food_body: 'Pide un meze y deja que lleguen los platitos: halloumi a la parrilla, souvlaki, pescado fresco y salsas. Termina con una copa de Commandaria, un vino dulce de postre que se elabora en la isla desde hace siglos.'
@@ -53,6 +53,9 @@ es:
       - title: Controles fronterizos digitales
         text: Chipre se incorporaría al Sistema de Entradas y Salidas de la UE (EES), que sustituye los sellos del pasaporte por registros digitales. Chipre es también uno de los países que exigirán ETIAS cuando entre en funcionamiento.
       meta_description: Chipre va camino de entrar en Schengen, con julio de 2027 como objetivo. Últimas noticias, qué cambia para los viajeros y lo mejor de la isla.
+      mosaic_alt: Retratos y aves con marcos geométricos en un mosaico romano de suelo
+      mosaic_caption: El mosaico de las Cuatro Estaciones en la Casa de Dioniso, Pafos
+      mosaic_credit: Foto reducida para la web
       news_heading: 'Últimas noticias: Chipre supera un obstáculo importante'
       news_intro: 'Chipre entró en la UE en 2004, pero se ha mantenido fuera de Schengen mientras preparaba sus fronteras y sistemas de seguridad. Así ha avanzado la historia:'
       news_items:

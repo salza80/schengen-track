@@ -15,10 +15,10 @@ fr:
           answer: L’objectif est le 1er juillet 2027, mais cette date ne deviendra officielle qu’après un vote unanime des États membres au Conseil de l’UE.
           question: Quand Chypre rejoindra-t-elle Schengen ?
         q3:
-          answer: "Non. Selon les règles actuelles, les jours passés à Chypre ne comptent pas dans votre limite de séjour dans l’espace Schengen. Chypre applique ses propres règles de court séjour. Si votre voyage chevauche la date d’adhésion, consultez les règles transitoires définitives avant de réserver."
+          answer: Non. Selon les règles actuelles, les jours passés à Chypre ne comptent pas dans votre limite de séjour dans l’espace Schengen. Chypre applique ses propres règles de court séjour. Si votre voyage chevauche la date d’adhésion, consultez les règles transitoires définitives avant de réserver.
           question: Les jours passés à Chypre comptent-ils dans mes 90 jours Schengen ?
         q4:
-          answer: "L’ETIAS n’est pas encore en service et n’est donc pas nécessaire aujourd’hui. Lorsque l’obligation entrera en vigueur, les voyageurs concernés qui sont dispensés de visa auront besoin d’une autorisation ETIAS pour un court séjour à Chypre. Pour l’instant, le besoin d’un visa dépend de votre passeport. Chypre accepte déjà, sauf exceptions, les visas Schengen valides à deux entrées ou à entrées multiples. Vérifiez les règles officielles avant de partir."
+          answer: L’ETIAS n’est pas encore en service et n’est donc pas nécessaire aujourd’hui. Lorsque l’obligation entrera en vigueur, les voyageurs concernés qui sont dispensés de visa auront besoin d’une autorisation ETIAS pour un court séjour à Chypre. Pour l’instant, le besoin d’un visa dépend de votre passeport. Chypre accepte déjà, sauf exceptions, les visas Schengen valides à deux entrées ou à entrées multiples. Vérifiez les règles officielles avant de partir.
           question: Ai-je besoin d’un visa ou d’ETIAS pour Chypre ?
       faq_heading: 'Chypre et Schengen : réponses rapides'
       food_body: 'Commandez un meze et laissez venir les petites assiettes : halloumi grillé, souvlaki, poisson frais et sauces. Terminez par un verre de Commandaria, un vin doux de dessert produit sur l’île depuis des siècles.'
@@ -53,6 +53,9 @@ fr:
       - title: Des contrôles aux frontières numériques
         text: Chypre rejoindrait le système d’entrée/sortie de l’UE (EES), qui remplace les tampons sur le passeport par des enregistrements numériques. Chypre fait aussi partie des pays qui exigeront ETIAS dès son lancement.
       meta_description: Chypre est en route vers Schengen, avec juillet 2027 comme objectif. Dernières actualités, ce qui change pour les voyageurs et les incontournables de l’île.
+      mosaic_alt: Portraits et oiseaux encadrés de motifs géométriques sur une mosaïque romaine au sol
+      mosaic_caption: La mosaïque des Quatre Saisons dans la maison de Dionysos à Paphos
+      mosaic_credit: Photo redimensionnée pour le web
       news_heading: 'Dernières actualités : Chypre franchit une étape importante'
       news_intro: 'Chypre a rejoint l’UE en 2004, mais elle est restée hors Schengen le temps de préparer ses frontières et ses systèmes de sécurité. Voici les grandes étapes :'
       news_items:

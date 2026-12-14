@@ -65,9 +65,20 @@
           %section
             %h2= t('blog.cyprusSchengen.highlights_heading')
             %p= t('blog.cyprusSchengen.highlights_intro')
-            - t('blog.cyprusSchengen.highlights').each do |highlight|
+            - t('blog.cyprusSchengen.highlights').each_with_index do |highlight, index|
               %h3.cyprus-highlight= highlight[:name]
               %p= highlight[:description]
+              - if index.zero?
+                %figure.my-4
+                  = image_tag "paphos-four-seasons-800w.webp", alt: t('blog.cyprusSchengen.mosaic_alt'), class: "img-fluid rounded", width: 800, height: 600, loading: "lazy", srcset: { "paphos-four-seasons-400w.webp" => "400w", "paphos-four-seasons-800w.webp" => "800w", "paphos-four-seasons-1440w.webp" => "1440w" }, sizes: "(max-width: 860px) 90vw, 800px"
+                  %figcaption.small.text-muted.mt-2
+                    = t('blog.cyprusSchengen.mosaic_caption')
+                    %br
+                    = link_to "Punteador / Wikimedia Commons", "https://commons.wikimedia.org/wiki/File:Paphos_%E2%80%93_House_of_Dionysos,_Four_Seasons_mosaic.jpg"
+                    ·
+                    = link_to "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"
+                    ·
+                    = t('blog.cyprusSchengen.mosaic_credit')
 
             .tip-box
               %h4

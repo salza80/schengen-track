@@ -15,10 +15,10 @@ tr:
           answer: Hedef 1 Temmuz 2027, ancak bu tarih ancak AB üye devletleri AB Konseyi'nde oybirliğiyle onay verdiğinde resmîleşir.
           question: Kıbrıs Cumhuriyeti Schengen'e ne zaman katılacak?
         q3:
-          answer: "Hayır. Mevcut kurallara göre Kıbrıs Cumhuriyeti’nde geçirdiğiniz günler Schengen kalış sürenize dahil edilmez. Kıbrıs Cumhuriyeti’nin kısa süreli kalışlar için kendi kuralları vardır. Seyahatiniz katılım tarihinden önce başlayıp sonrasında devam edecekse rezervasyon yapmadan önce kesinleşen geçiş kurallarını kontrol edin."
+          answer: Hayır. Mevcut kurallara göre Kıbrıs Cumhuriyeti’nde geçirdiğiniz günler Schengen kalış sürenize dahil edilmez. Kıbrıs Cumhuriyeti’nin kısa süreli kalışlar için kendi kuralları vardır. Seyahatiniz katılım tarihinden önce başlayıp sonrasında devam edecekse rezervasyon yapmadan önce kesinleşen geçiş kurallarını kontrol edin.
           question: Kıbrıs'ta geçirilen günler 90 Schengen günüme sayılır mı?
         q4:
-          answer: "ETIAS henüz yürürlükte değil, bu nedenle şu anda ETIAS izni gerekmiyor. Zorunluluk yürürlüğe girdiğinde kapsama giren vizeden muaf yolcuların Kıbrıs Cumhuriyeti’ne kısa ziyaretler için ETIAS izni alması gerekecek. Şu anda vizeye ihtiyacınız olup olmadığı pasaportunuza bağlıdır. Kıbrıs Cumhuriyeti bazı istisnalar dışında geçerli çift veya çok girişli Schengen vizelerini zaten kabul ediyor. Seyahatten önce resmî giriş kurallarını kontrol edin."
+          answer: ETIAS henüz yürürlükte değil, bu nedenle şu anda ETIAS izni gerekmiyor. Zorunluluk yürürlüğe girdiğinde kapsama giren vizeden muaf yolcuların Kıbrıs Cumhuriyeti’ne kısa ziyaretler için ETIAS izni alması gerekecek. Şu anda vizeye ihtiyacınız olup olmadığı pasaportunuza bağlıdır. Kıbrıs Cumhuriyeti bazı istisnalar dışında geçerli çift veya çok girişli Schengen vizelerini zaten kabul ediyor. Seyahatten önce resmî giriş kurallarını kontrol edin.
           question: Kıbrıs için vize ya da ETIAS gerekir mi?
       faq_heading: 'Kıbrıs ve Schengen: kısa yanıtlar'
       food_body: 'Bir meze sipariş edin ve küçük tabakların gelmesine izin verin: ızgara hellim, şiş, taze balık ve mezeler. Sofrayı, adada yüzyıllardır üretilen tatlı bir tatlı şarabı olan Commandaria ile kapatın.'
@@ -53,6 +53,9 @@ tr:
       - title: Dijital sınır kontrolleri
         text: Kıbrıs Cumhuriyeti, pasaport damgalarının yerini dijital kayıtların aldığı AB Giriş/Çıkış Sistemi'ne (EES) katılır. Ayrıca ETIAS başladığında bunu şart koşacak ülkeler arasındadır.
       meta_description: Kıbrıs Cumhuriyeti Schengen'e katılma yolunda, hedef Temmuz 2027. Son haberler, yolcular için değişenler ve adanın öne çıkan güzellikleri.
+      mosaic_alt: Roma dönemi zemin mozaiğinde geometrik desenlerle çevrili portreler ve kuşlar
+      mosaic_caption: Baf’taki Dionysos Evi’nde Dört Mevsim mozaiği
+      mosaic_credit: Fotoğraf web için küçültüldü
       news_heading: 'Son haberler: Kıbrıs önemli bir engeli aştı'
       news_intro: 'Kıbrıs Cumhuriyeti 2004''te AB''ye katıldı, ancak sınır ve güvenlik sistemlerini hazırlarken Schengen dışında kaldı. Süreç şöyle ilerledi:'
       news_items:

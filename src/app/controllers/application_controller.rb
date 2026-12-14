@@ -135,10 +135,7 @@ class ApplicationController < ActionController::Base
   end
 
   def visas_tab_available?
-    return calculator_nationality_selected? && current_person.visa_required? if anonymous_calculator?
-
-    # Keep stored visas manageable after a change in the traveler's classification.
-    current_person.visa_required? || current_person.visas.exists?
+    current_person.visa_required? && (!anonymous_calculator? || calculator_nationality_selected?)
   end
 
   def calculator_visits_path(options = {})

@@ -12,7 +12,6 @@ zh-CN:
     no_visas: 还没有签证
     page_description: 添加您的申根签证有效期和入境次数限制，以检查计划行程是否合规。
     page_title: 申根签证
-    saved_only: 您可以在此管理已保存的签证。对于当前选择的国籍，计算器仅计算停留天数。
     status_active: 有效
     status_expired: 已过期
     status_upcoming: 即将生效

@@ -3,18 +3,17 @@ require 'test_helper'
 class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
 
-  test 'saved visas remain accessible after a nationality becomes exempt' do
+  test 'exempt travelers do not see visa controls even with saved visas' do
     sign_in users(:Sally)
     person = people(:sally_person)
-    person.visas.create!(visa_type: 'S', no_entries: 1, start_date: '2024-01-01', end_date: '2024-02-01')
+    visa = person.visas.create!(visa_type: 'S', no_entries: 1, start_date: '2024-01-01', end_date: '2024-02-01')
     refute person.visa_required?
     get private_visits_path(locale: :en)
-    assert_select '[data-planner-switch="visas"]'
-    get private_visas_path(locale: :en)
-    assert_response :success
-    assert_select '.visa-row .delete-visa-link'
+    assert_select '[data-planner-switch="visas"]', count: 0
     assert_select '[data-action="add-visa"]', count: 0
-    assert_select '.alert-info', text: I18n.t('visas.saved_only')
+    get private_visas_path(locale: :en)
+    assert_redirected_to private_visits_path(locale: :en)
+    assert person.visas.exists?(visa.id)
   end
 
   test 'saved travelers use the passport requirement on their database country' do

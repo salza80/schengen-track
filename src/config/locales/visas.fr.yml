@@ -12,7 +12,6 @@ fr:
     no_visas: Pas encore de visas
     page_description: Ajoutez les dates de validité et la limite d'entrées de votre visa Schengen pour vérifier vos voyages prévus.
     page_title: Visas Schengen
-    saved_only: Vous pouvez gérer ici les visas enregistrés. Pour la nationalité sélectionnée, le calculateur compte uniquement les jours.
     status_active: Actif
     status_expired: Expiré
     status_upcoming: À venir

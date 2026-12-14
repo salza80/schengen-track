@@ -38,7 +38,7 @@ See [CloudFront cache and forwarding rules](../deployment/docs/cloudfront.md) an
   checks membership on the selected day. Visa coverage, preview and maximum stay start
   on the first counted day. The full itinerary duration still includes earlier days.
 - A change in the [country classification](visa-country-data.md) can stop visa checks.
-  Travelers can still manage existing visas in that case.
+  The planner hides the Visas tab for exempt travelers and retains any saved visas.
 - The [allowance preview](../src/app/controllers/visits_controller.rb) substitutes an unsaved
   draft for an edited visit. It omits departure details for overlapping drafts. The next-trip
   constraint includes a shared departure/entry date and cannot grant days after the Schengen

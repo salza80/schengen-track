@@ -23,7 +23,7 @@ class PwaTest < ActionDispatch::IntegrationTest
     sizes = manifest['icons'].map { |icon| icon['sizes'] }
     assert_includes sizes, '192x192'
     assert_includes sizes, '512x512'
-    assert manifest['icons'].any? { |icon| icon['purpose'].to_s.include?('maskable') }
+    assert manifest['icons'].all? { |icon| icon['purpose'] == 'any' }
   end
 
   test 'sw.js serves uncached service worker script without session cookies' do
@@ -46,7 +46,7 @@ class PwaTest < ActionDispatch::IntegrationTest
     assert_select 'link[rel="manifest"][href="/manifest.webmanifest"]'
     assert_select 'meta[name="theme-color"][content="#102f57"]'
     assert_select 'meta[name="apple-mobile-web-app-capable"][content="yes"]'
-    assert_select 'meta[name="apple-mobile-web-app-status-bar-style"][content="black-translucent"]'
+    assert_select 'meta[name="apple-mobile-web-app-status-bar-style"][content="default"]'
     assert_select 'meta[name="apple-mobile-web-app-title"][content="Schengen"]'
 
     csp = response.headers['Content-Security-Policy'].to_s

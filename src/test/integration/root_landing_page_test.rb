@@ -51,6 +51,12 @@ class RootLandingPageTest < ActionDispatch::IntegrationTest
     assert_includes org['sameAs'], 'https://www.linkedin.com/in/sally-m-15793532'
     assert_includes org['sameAs'], 'https://github.com/salza80'
 
+    get '/en/privacy'
+    assert_response :success
+    assert_select 'a[href="https://www.linkedin.com/in/sally-m-15793532"]'
+    assert_select 'a[href="https://x.com/salza80"]'
+    assert_select 'a[href="https://github.com/salza80"]'
+
     get '/en/about'
     assert_response :success
     about_schemas = css_select('script[type="application/ld+json"]').flat_map { |node| Array.wrap(JSON.parse(node.text)) }

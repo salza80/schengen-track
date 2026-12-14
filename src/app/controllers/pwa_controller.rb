@@ -26,7 +26,7 @@ class PwaController < ApplicationController
           src: view_context.asset_path('android-chrome-512x512.png'),
           sizes: '512x512',
           type: 'image/png',
-          purpose: 'any maskable'
+          purpose: 'any'
         }
       ]
     }
@@ -47,7 +47,8 @@ class PwaController < ApplicationController
 
       var CACHE_NAME = '#{CACHE_VERSION}';
       var OFFLINE_URL = '/offline.html';
-      var PRIVATE_PATH_RE = /^\\/(?:(?:en|de|es|fr|ar|hi|pt-BR|tr|zh-CN)\\/)?(?:my(?:\\/|$)|session_header$|csrf_token$|users(?:\\/|$)|calculations(?:\\/|$)|api(?:\\/|$))/;
+      // Never intercept auth/OAuth redirects, API/CSRF/session endpoints, or the service worker itself.
+      var BYPASS_PATH_RE = /^\\/(?:(?:en|de|es|fr|ar|hi|pt-BR|tr|zh-CN)\\/)?(?:sw\\.js$|session_header$|csrf_token$|users(?:\\/|$)|calculations(?:\\/|$)|api(?:\\/|$))/;
 
       self.addEventListener('install', function (event) {
         event.waitUntil(
@@ -78,9 +79,9 @@ class PwaController < ApplicationController
 
         var url = new URL(req.url);
         if (url.origin !== self.location.origin) return;
-        if (url.pathname === '/sw.js' || PRIVATE_PATH_RE.test(url.pathname)) return;
+        if (BYPASS_PATH_RE.test(url.pathname)) return;
 
-        // Cache-first for immutable fingerprinted Sprockets assets.
+        // Cache-first strictly for immutable fingerprinted Sprockets assets.
         if (url.pathname.indexOf('/assets/') === 0) {
           event.respondWith(
             caches.match(req).then(function (cached) {
@@ -97,7 +98,7 @@ class PwaController < ApplicationController
           return;
         }
 
-        // Network-first with offline fallback for page navigations.
+        // Network-only with branded offline fallback for page navigations (never caches HTML or private data).
         if (req.mode === 'navigate') {
           event.respondWith(
             fetch(req).catch(function () {

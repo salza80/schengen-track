@@ -12,6 +12,7 @@ en:
     no_visas: No visas yet
     page_description: Add your Schengen visa validity dates and entry limits to check compliance across your planned trips.
     page_title: Schengen Visas
+    saved_only: You can manage saved visas here. The calculator only checks days for your current nationality selection.
     status_active: Active
     status_expired: Expired
     status_upcoming: Upcoming

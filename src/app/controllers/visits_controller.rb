@@ -18,7 +18,7 @@ class VisitsController < ApplicationController
   # GET /visits
   # GET /visits.json
   def index
-    if params[:open] == 'visa' && current_person.visa_required? && visas_tab_available?
+    if params[:open] == 'visa' && visa_creation_available?
       return redirect_to calculator_visas_path(locale: I18n.locale, open: 'visa')
     end
 
@@ -227,14 +227,16 @@ class VisitsController < ApplicationController
     remaining = nil
 
     if is_schengen && !current_person.freedom_of_movement?
-      visa_history = Schengen::VisaHistory.new(current_person) if current_person.visa_required?
       source = source.includes(:country) if source.is_a?(ActiveRecord::Relation)
       history = source.to_a
       records = preview ? (history + [preview]).sort_by { |visit| [visit.entry_date, visit.exit_date, visit.id || 0] } : history
+      if current_person.visa_required?
+        visa_history = Schengen::VisaHistory.new(current_person, preview: preview, replacing_id: params[:visit_id].presence)
+      end
       calculator = Schengen::Days::Calculator.new(current_person, visits: records, visa_history: visa_history)
       day = calculator.find_by_date(first_counted)
       remaining = calculator.maximum_stay_from(first_counted)
-      entry_info = visit_entry_info(first_counted, day, visa_history)
+      entry_info = visit_entry_info(first_counted, day, visa_history, preview)
       if first_counted != date
         entry_info[:counted_from_iso] = first_counted.iso8601
         entry_info[:counted_from] = t('visits.schengen_from', date: I18n.l(first_counted, format: :long))
@@ -283,7 +285,7 @@ class VisitsController < ApplicationController
       nil
     end
 
-    def visit_entry_info(date, day, visa_history)
+    def visit_entry_info(date, day, visa_history, preview)
       info = { days_used: t('days.tooltip.days_used', count: day&.schengen_days_count || 0) }
         .merge(helpers.day_warnings(day))
       return info unless visa_history
@@ -292,8 +294,9 @@ class VisitsController < ApplicationController
       info[:visa_missing] = visa.nil?
       info[:visa_status] = visa ? t('days.tooltip.valid_visa') : t('visits.no_visa_for_date')
       if visa && visa.no_entries.positive?
-        count = visa_history.entry_count_on(date, visa)
+        count = preview ? visa_history.entry_count_for(preview) : visa_history.entry_count_on(date, visa)
         info[:visa_entries_exceeded] = count > visa.no_entries
+        info.delete(:visa_status) if info[:visa_entries_exceeded]
         key = info[:visa_entries_exceeded] ? 'days.tooltip.entries_exceeded' : 'days.tooltip.entries'
         info[:visa_entries] = t(key, count: count, total: visa.no_entries)
       end

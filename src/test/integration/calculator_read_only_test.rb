@@ -72,8 +72,8 @@ class CalculatorReadOnlyTest < ActionDispatch::IntegrationTest
     countries(:Germany).update!(schengen_start_date: old.entry_date - 1.year)
     active = @person.visits.create!(country: countries(:Germany), entry_date: Date.today + 5.days,
                                     exit_date: Date.today + 10.days)
-    @person.visas.create!(visa_type: 'S', no_entries: 0, start_date: old.entry_date - 1.day,
-                         end_date: active.exit_date + 30.days)
+    visa = @person.visas.create!(visa_type: 'S', no_entries: 0, start_date: old.entry_date - 1.day,
+                                end_date: active.exit_date + 30.days)
     calc = Schengen::Days::Calculator.new(@person, visits: @person.visits.where(id: active.id))
     assert_equal 2, active.visa_entry_count
     assert_equal active.visa_entry_count, calc.find_by_date(active.entry_date).visa_entry_count
@@ -84,6 +84,12 @@ class CalculatorReadOnlyTest < ActionDispatch::IntegrationTest
     assert_includes response.body, '2 of Multi'
     assert_not_includes response.body, old.entry_date.iso8601
     assert Visit.exists?(old.id)
+
+    visa.update!(no_entries: 2)
+    get max_stay_info_visits_path(locale: :en, format: :json), params: {
+      date: (active.exit_date + 5).iso8601, exit_date: (active.exit_date + 6).iso8601, country_code: 'DE'
+    }
+    assert_equal I18n.t('days.tooltip.entries_exceeded', count: 3, total: 2), response.parsed_body.dig('entry_info', 'visa_entries')
   end
 
   test 'an empty calendar window does not load archived visit rows' do

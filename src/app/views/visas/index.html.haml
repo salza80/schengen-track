@@ -1,7 +1,7 @@
 .row.mt-2.mt-md-4
   .col-lg-9
-    = render 'shared/planner_header', active_view: 'visas', subtitle: (@visas.empty? ? t('visas.page_description') : nil), show_add_visa: (current_person.visa_required? && @visas.any?)
-    - unless current_person.visa_required?
+    = render 'shared/planner_header', active_view: 'visas', subtitle: (@visas.empty? ? t('visas.page_description') : nil), show_add_visa: (visa_creation_available? && @visas.any?)
+    - unless visa_creation_available?
       %p.alert.alert-info= t('visas.saved_only')
 
     .d-lg-none.mb-2

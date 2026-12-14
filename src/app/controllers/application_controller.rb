@@ -46,7 +46,7 @@ class ApplicationController < ActionController::Base
   # skip_before_action :verify_authenticity_token
 
   helper_method :current_user_or_guest_user, :current_person, :anonymous_calculator?,
-                :calculator_nationality_selected?, :visas_tab_available?, :seo_canonical_path,
+                :calculator_nationality_selected?, :visa_creation_available?, :visas_tab_available?, :seo_canonical_path,
                 :calculator_visits_path, :calculator_days_path, :calculator_visas_path
   around_action :switch_locale
 
@@ -134,11 +134,13 @@ class ApplicationController < ActionController::Base
     current_user_or_guest_user.present? || selected_calculator_nationality.present?
   end
 
-  def visas_tab_available?
-    return calculator_nationality_selected? && current_person.visa_required? if anonymous_calculator?
+  def visa_creation_available?
+    (!anonymous_calculator? || calculator_nationality_selected?) && current_person.visa_required?
+  end
 
+  def visas_tab_available?
     # Keep stored visas manageable after a change in the traveler's classification.
-    current_person.visa_required? || current_person.visas.exists?
+    visa_creation_available? || (!anonymous_calculator? && current_person.visas.exists?)
   end
 
   def calculator_visits_path(options = {})

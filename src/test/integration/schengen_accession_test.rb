@@ -13,6 +13,33 @@ class SchengenAccessionTest < ActionDispatch::IntegrationTest
     @country.update!(name: 'Romania', country_code: 'RO', schengen_start_date: @start)
   end
 
+  test 'limited visa preview counts the proposed entry once and replaces an edited trip' do
+    @person.update!(nationality: countries(:India))
+    @person.visas.create!(visa_type: 'S', no_entries: 1, start_date: @start, end_date: @start + 30)
+    path = max_stay_info_visits_path(locale: :en, format: :json)
+    params = { date: '2024-03-25', country_code: 'RO', exit_date: '2024-04-05' }
+    get path, params: params
+    assert_equal I18n.t('days.tooltip.entries', count: 1, total: 1), response.parsed_body.dig('entry_info', 'visa_entries')
+
+    @person.visits.create!(country: @country, entry_date: @start - 6, exit_date: @start + 5)
+    params.merge!(date: '2024-04-10', exit_date: '2024-04-11')
+    get path, params: params
+    info = response.parsed_body.fetch('entry_info')
+    assert info['visa_entries_exceeded']
+    assert_nil info['visa_status']
+    assert_equal I18n.t('days.tooltip.entries_exceeded', count: 2, total: 1), info['visa_entries']
+    second = @person.visits.create!(country: @country, entry_date: @start + 10, exit_date: @start + 11)
+    assert Schengen::Calculator.new(@person).visits.last.visa_entry_overstay?
+
+    get path, params: params.merge(visit_id: second.id, date: '2024-04-15', exit_date: '2024-04-16')
+    assert_equal info['visa_entries'], response.parsed_body.dig('entry_info', 'visa_entries')
+
+    get path, params: params.merge(visit_id: second.id, date: '2024-04-06')
+    info = response.parsed_body.fetch('entry_info')
+    assert_equal false, info['visa_entries_exceeded']
+    assert_equal I18n.t('days.tooltip.entries', count: 1, total: 1), info['visa_entries']
+  end
+
   test 'the last day determines whether a visit contains any Schengen days' do
     visit = Visit.new(country: @country, entry_date: @start - 6, exit_date: @start - 1)
     refute visit.schengen?

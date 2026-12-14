@@ -38,13 +38,14 @@ See [CloudFront cache and forwarding rules](../deployment/docs/cloudfront.md) an
   checks membership on the selected day. Visa coverage, preview and maximum stay start
   on the first counted day. The full itinerary duration still includes earlier days.
 - A change in the [country classification](visa-country-data.md) can stop visa checks.
-  Exempt travelers can manage saved visas until they delete the last one. The planner
+  Exempt travelers can edit and delete saved visas until they delete the last one.
+  Only travelers who require a visa can add one. The planner
   uses the current classification for all visits and does not infer past rules from trip dates.
 - The [allowance preview](../src/app/controllers/visits_controller.rb) substitutes an unsaved
-  draft for an edited visit. It omits departure details for overlapping drafts. The next-trip
-  constraint includes a shared departure/entry date and cannot grant days after the Schengen
-  allowance is exhausted. A trip total that excludes a same-day arrival in Schengen carries a
-  note.
+  draft for an edited visit in both day and visa entry counts. It omits departure details
+  for overlapping drafts. The next-trip constraint includes a shared departure/entry date
+  and cannot grant days after the Schengen allowance is exhausted. A trip total that
+  excludes a same-day arrival in Schengen carries a note.
 - The web calculator displays and validates visits within ±20 years. It preserves older and
   out-of-window records, and retained history counts toward visa entry limits. Day generation
   has a hard bound covering the 40-year window plus 190 days.

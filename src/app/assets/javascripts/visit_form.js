@@ -98,6 +98,8 @@
             outcome.textContent = overstayText;
             outcome.className = 'visit-info-outcome is-overstay';
             outcome.hidden = false;
+          } else if (details && details.visa_entries_exceeded) {
+            outcome.hidden = true;
           } else if (details || departure) {
             outcome.textContent = form.dataset.outcomeOk || '';
             outcome.className = 'visit-info-outcome is-ok';

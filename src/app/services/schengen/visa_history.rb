@@ -4,7 +4,9 @@ module Schengen
   # Request-local visa lookups and entry counts, shared by Trips and Calendar.
   # Never memoize these derived values on a persistent Active Record instance.
   class VisaHistory
-    def initialize(person)
+    def initialize(person, preview: nil, replacing_id: nil)
+      @preview = preview
+      @replacing_id = replacing_id
       @person = person
       @visa_by_date = {}
     end
@@ -49,13 +51,23 @@ module Schengen
       end
     end
 
+    # Apply the same draft as the day preview, retaining older entries outside
+    # the calendar window that still count against a limited-entry visa.
+    def visits_for_entries
+      visits = @person.visits.includes(:country)
+      visits = visits.where.not(id: @replacing_id) if @replacing_id
+      return visits unless @preview
+
+      (visits.to_a + [@preview]).sort_by { |visit| [visit.entry_date, visit.exit_date, visit.id || 0] }
+    end
+
     def build_entries
       return if @visit_entries
 
       @visit_entries, @day_entries = {}, {}
       records_by_visa = Hash.new { |hash, key| hash[key] = [] }
       previous_schengen, day_counts = {}, Hash.new(0)
-      @person.visits.includes(:country).each do |visit|
+      visits_for_entries.each do |visit|
         visa = visa_for_date(visit.visa_check_date)
         unless visa
           @visit_entries[visit.id] = visit.schengen? ? 1 : 0

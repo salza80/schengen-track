@@ -1,6 +1,38 @@
 require 'test_helper'
 
 class VisitVisaFlowBrowserTest < JavascriptIntegrationTest
+  test 'an exempt traveler can edit stored visas but cannot open Add Visa by URL' do
+    visa = people(:sally_person).visas.create!(visa_type: 'S', no_entries: 1,
+                                             start_date: '2024-01-01', end_date: '2024-02-01')
+    user_login
+    visit '/en/my/visas?open=visa'
+    assert_current_path '/en/my/visas'
+    assert_no_selector '#visaModal.show'
+    find(".edit-visa-link[data-visa-id='#{visa.id}']").click
+    assert_selector '#visaModal.show #visa_start_date'
+  end
+
+  test 'visa-required travelers can open Add Visa by URL' do
+    visa_user_login
+    visit '/en/my/visas?open=visa'
+    assert_selector '#visaModal.show #visa_start_date'
+  end
+
+  test 'a draft second entry warns without a valid visa or within-limit message' do
+    person = people(:visa_required_person)
+    person.visas.create!(visa_type: 'S', no_entries: 1, start_date: '2027-04-01', end_date: '2027-04-30')
+    person.visits.create!(country: countries(:Germany), entry_date: '2027-04-01', exit_date: '2027-04-05')
+    visa_user_login
+    visit '/en/my/days?year=2027&month=4&day=12'
+    find('[data-date="2027-04-12"]').click
+    assert_selector '#visitModal.show form[data-visit-form-initialized="true"]'
+    fill_in 'visit_exit_date', with: Date.new(2027, 4, 16)
+    choose_visit_country('Germany')
+    assert_selector '[data-entry-visa-entries]', text: I18n.t('days.tooltip.entries_exceeded', count: 2, total: 1)
+    assert_no_selector '[data-entry-visa-status]', text: I18n.t('days.tooltip.valid_visa')
+    assert_no_selector '[data-visit-outcome].is-ok'
+  end
+
   test 'inline visa dates start at accession and reset when the draft changes' do
     countries(:Germany).update!(name: 'Romania', country_code: 'RO', schengen_start_date: Date.new(2024, 3, 31))
     visa_user_login

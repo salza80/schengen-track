@@ -3,6 +3,18 @@ require 'test_helper'
 class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
 
+  test 'exempt guests cannot open or create a visa directly' do
+    patch calculator_preferences_path(locale: :en), params: { nationality_code: 'AU', destination: 'trips' }
+    get new_visa_path(locale: :en, format: :json), xhr: true
+    assert_response :forbidden
+    assert_no_difference(['User.count', 'Person.count', 'Visa.count']) do
+      post visas_path(locale: :en, format: :json), params: {
+        visa: { start_date: '2027-01-01', end_date: '2027-06-01', no_entries: 1 }
+      }
+      assert_response :forbidden
+    end
+  end
+
   test 'exempt travelers can manage saved visas until the last one is deleted' do
     sign_in users(:Sally)
     person = people(:sally_person)
@@ -16,6 +28,17 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
     assert_select '[data-action="add-visa"]', count: 0
     assert_select '.alert-info', text: I18n.t('visas.saved_only')
 
+    get new_visa_path(locale: :en, format: :json)
+    assert_response :forbidden
+    assert_no_difference('Visa.count') do
+      post visas_path(locale: :en), params: {
+        visa: { start_date: '2027-01-01', end_date: '2027-06-01', no_entries: 1 }
+      }
+      assert_response :forbidden
+    end
+    patch visa_path(visa, locale: :en, format: :json), params: { visa: { no_entries: 2 } }
+    assert_response :ok
+    assert_equal 2, visa.reload.no_entries
     delete visa_path(visa, locale: :en, format: :json)
     assert_response :no_content
     get private_visas_path(locale: :en)

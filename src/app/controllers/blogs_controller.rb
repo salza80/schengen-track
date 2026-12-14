@@ -9,10 +9,16 @@ class BlogsController < ApplicationController
       slug: 'cyprus-schengen-2027',
       published_date: Date.new(2026, 12, 14),
       modified_date: Date.new(2026, 12, 14),
-      reading_time: 6,
+      reading_time: 5,
       title_key: 'blog.cyprusSchengen.title',
       description_key: 'blog.cyprusSchengen.meta_description',
-      hero_image: 'cyprus-coast.jpg'
+      hero_image: 'cyprus-coast.jpg',
+      citations: [
+        ApplicationController::CYPRUS_SCHENGEN_READINESS_SOURCE_URL,
+        ApplicationController::SCHENGEN_AREA_SOURCE_URL,
+        ApplicationController::CYPRUS_VISA_SOURCE_URL,
+        ApplicationController::ETIAS_OVERVIEW_SOURCE_URL
+      ]
     },
     {
       slug: 'extended-schengen-stay',
@@ -97,7 +103,7 @@ class BlogsController < ApplicationController
         "datePublished" => published_date.iso8601,
         "dateModified" => modified_date.iso8601,
         "inLanguage" => I18n.locale.to_s,
-        "citation" => BLOG_OFFICIAL_SOURCE_URLS
+        "citation" => @current_post.fetch(:citations, BLOG_OFFICIAL_SOURCE_URLS)
       }
     ]
 

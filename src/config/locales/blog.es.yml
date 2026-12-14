@@ -2,47 +2,89 @@
 es:
   blog:
     cyprusSchengen:
-      borders_heading: "¿Qué pasa con la Línea Verde, las bases británicas y el EES?"
-      borders_p1: Chipre cuenta con normas fronterizas específicas por la Línea Verde supervisada por la ONU y las bases soberanas británicas de Akrotiri y Dhekelia. La Comisión Europea confirmó que Chipre cumplió estos requisitos técnicos y el Consejo de la UE formalizará los controles en la decisión final de adhesión.
-      borders_p2: Hoy Chipre todavía no utiliza el Sistema de Entradas y Salidas (EES), por lo que los pasaportes no comunitarios siguen sellándose manualmente. Cuando se incorpore plenamente a Schengen, sus fronteras exteriores pasarán al mismo registro digital EES que los otros 29 países.
-      callout_body: "¿Planeas viajar en 2027? Chipre superó los controles técnicos de Schengen en diciembre de 2026 y apunta a julio de 2027 — "
-      callout_link: lee nuestra guía sobre Chipre y Schengen 2027
-      callout_title: 'Actualización 2027: Chipre y el espacio Schengen'
-      cta_body: Introduce tus viajes pasados y planeados dentro y fuera de Schengen (incluido Chipre) para ver tus días restantes exactos bajo la regla 90/180.
-      cta_title: Planifica tus viajes por Europa en 2027 con seguridad
-      example_body: 'Ejemplo práctico: si pasas 90 días en España e Italia del 1 de enero al 31 de marzo de 2027, hoy puedes pasar de abril a junio en Chipre (fuera de Schengen) mientras esos días salen de tu ventana de 180 días. Si Chipre se une el 1 de julio de 2027, las estancias a partir de esa fecha contarían dentro del límite común de 90 días.'
-      example_title: 'Ejemplo 2027: Usar Chipre hoy vs. tras la adhesión'
+      callout_body: 'La UE confirmó en diciembre de 2026 que Chipre está lista para unirse al espacio Schengen, con julio de 2027 como objetivo. Hasta entonces, Chipre sigue fuera de Schengen. '
+      callout_link: Lee las últimas noticias y la guía de viaje de Chipre
+      callout_title: 'Noticia: Chipre se prepara para entrar en Schengen'
+      cta_body: Añade tus viajes a la Calculadora Schengen para ver cuántos días Schengen te quedan antes, durante y después de tus vacaciones en Chipre.
+      cta_title: "¿Planeas un viaje a Chipre y Europa?"
       faq:
         q1:
-          answer: No. A diciembre de 2026, Chipre es miembro de la UE fuera del espacio Schengen, por lo que las estancias en Chipre todavía no cuentan para tus 90 días en 180 días.
-          question: "¿Está Chipre en el espacio Schengen ahora mismo?"
+          answer: Todavía no. A diciembre de 2026, Chipre es miembro de la UE pero no forma parte de Schengen. La Comisión Europea ha confirmado que está lista, pero los Estados miembros aún deben aprobar su entrada.
+          question: "¿Está Chipre en el espacio Schengen?"
         q2:
-          answer: El 1 de diciembre de 2026 la Comisión Europea confirmó que Chipre cumplió las 120 recomendaciones técnicas. Los líderes políticos apuntan al 1 de julio de 2027, pero la entrada requiere una votación unánime del Consejo de la UE tras consultar al Parlamento Europeo.
-          question: "¿Cuándo entrará Chipre en el espacio Schengen?"
+          answer: El objetivo es el 1 de julio de 2027, pero la fecha solo será oficial cuando los Estados miembros voten por unanimidad en el Consejo de la UE.
+          question: "¿Cuándo entrará Chipre en Schengen?"
         q3:
-          answer: Los días pasados en Chipre antes de la fecha oficial de adhesión no cuentan retroactivamente. Una vez entre formalmente, los días en Chipre compartirán el mismo límite de 90 días en 180 con los otros 29 países Schengen.
-          question: "¿Cuentan las estancias pasadas o planeadas en Chipre para mis 90 días Schengen?"
+          answer: Hoy no. Chipre aplica sus propias normas de estancia corta, normalmente hasta 90 días en cualquier periodo de 180 días. Cuando entre en Schengen, los días pasados allí desde la fecha oficial contarán para el mismo límite de 90 días. Las estancias anteriores no contarán de forma retroactiva.
+          question: "¿Cuentan los días en Chipre para mis 90 días Schengen?"
         q4:
-          answer: Sí. Chipre mantiene su propio límite independiente de estancia corta (normalmente hasta 90 días en 180 días para viajeros exentos de visa) y sigue sellando pasaportes manualmente hasta su adhesión.
-          question: "¿Tiene Chipre su propio límite de estancia antes de entrar en Schengen?"
-      faq_heading: Preguntas frecuentes sobre Chipre y Schengen
-      hero_alt: Costa mediterránea y puerto en Chipre con agua turquesa y acantilados soleados
-      impact_heading: Qué cambia para tu límite de 90/180 días
-      impact_p1: Durante años, viajeros exentos de visa han usado Chipre como destino soleado fuera de Schengen para pausar su contador mientras vencen días anteriores. Hoy Chipre sigue teniendo su propio límite independiente y no consume tus 90 días Schengen.
-      impact_p2: Cuando el Consejo de la UE fije una fecha oficial y Chipre se convierta en el miembro número 30, las estancias desde esa fecha compartirán el mismo límite de 90 días con Francia, España, Italia, Grecia y el resto de Schengen. Hasta entonces, la Calculadora Schengen mantiene a Chipre como no Schengen.
-      lead: El 1 de diciembre de 2026, la Comisión Europea concluyó que Chipre cumple todos los requisitos técnicos para unirse al espacio Schengen. Con el objetivo político puesto en el 1 de julio de 2027, te explicamos qué está confirmado y cómo afecta a tus días 90/180.
-      meta_description: Chipre superó los controles técnicos de Schengen en dic. 2026 con meta en julio 2027. Descubre si Chipre cuenta hoy para tus 90/180 días.
+          answer: Depende de tu pasaporte. Muchos viajeros, por ejemplo del Reino Unido, Estados Unidos, Canadá y Australia, pueden visitar Chipre sin visado para estancias cortas. Chipre exigirá ETIAS cuando entre en funcionamiento y ya acepta visados Schengen válidos de doble o múltiple entrada para estancias cortas, con algunas excepciones. Consulta siempre las normas oficiales antes de viajar.
+          question: "¿Necesito visado o ETIAS para viajar a Chipre?"
+      faq_heading: 'Chipre y Schengen: respuestas rápidas'
+      food_body: 'Pide un meze y deja que lleguen los platitos: halloumi a la parrilla, souvlaki, pescado fresco y salsas. Termina con una copa de Commandaria, un vino dulce de postre que se elabora en la isla desde hace siglos.'
+      food_title: No te pierdas la gastronomía
+      hero_alt: Costa mediterránea y puerto en Chipre con agua turquesa y acantilados de piedra caliza al sol
+      highlights:
+      - name: Pafos
+        description: Recorre el parque arqueológico declarado Patrimonio de la UNESCO y sus detallados mosaicos romanos, explora las Tumbas de los Reyes excavadas en la roca y despide el día en la Roca de Afrodita.
+      - name: Península de Akamas y la Laguna Azul
+        description: Una costa salvaje y protegida en el extremo oeste. Haz una excursión en barco desde Latchi para bañarte en las aguas cristalinas de la Laguna Azul o recorre los senderos sobre el mar.
+      - name: Montes Troodos
+        description: Frescos pinares, pueblos de piedra como Omodos y Kakopetria y diez iglesias bizantinas pintadas declaradas Patrimonio de la UNESCO. En invierno incluso nieva en el monte Olimpo.
+      - name: Limasol y Kourion
+        description: Un paseo marítimo animado, puerto deportivo y casco antiguo, con el antiguo teatro de Kourion sobre los acantilados a poca distancia en coche.
+      - name: Nicosia
+        description: La capital combina murallas venecianas, museos y cafés en el casco antiguo. Es además la última capital dividida del mundo, un lugar fascinante para entender la historia de la isla.
+      - name: Lárnaca
+        description: Aquí están el aeropuerto principal, un paseo marítimo con palmeras y un lago salado donde se reúnen flamencos en invierno.
+      - name: Ayia Napa y Cabo Greco
+        description: Famosa por playas de arena blanca como Nissi Beach, además de cuevas marinas y paseos por los acantilados del Cabo Greco.
+      highlights_heading: 'Por qué visitar Chipre: lo mejor de la isla'
+      highlights_intro: 'Con o sin Schengen, Chipre ofrece mucho en poco espacio: historia antigua, pueblos de montaña y uno de los mares más cálidos de Europa.'
+      lead: Sol, halloumi, mosaicos antiguos y, quizá pronto, el espacio Schengen. En diciembre de 2026, la Comisión Europea confirmó que Chipre está lista para unirse a la zona europea de viaje sin pasaporte, con julio de 2027 como fecha objetivo. Te contamos las últimas noticias, qué significaría para tu viaje y por qué Chipre merece un lugar en tu ruta por Europa en cualquier caso.
+      meaning_heading: Qué supondría la entrada en Schengen para los viajeros
+      meaning_items:
+      - title: Viajar más fácil desde el resto de Europa
+        text: Los vuelos entre Chipre y otros países Schengen ya no pasarían por control de pasaportes, igual que hoy un vuelo de París a Atenas.
+      - title: Un único límite de 90 días
+        text: Para quienes viajan sin visado, los días en Chipre contarían para los mismos 90 días en cualquier periodo de 180 días que el resto de Schengen, en lugar de contarse por separado.
+      - title: Un solo visado para todo el viaje
+        text: Quienes necesitan visado podrían visitar Chipre y el resto de Schengen con un único visado Schengen de corta estancia. Chipre ya acepta hoy visados Schengen válidos de doble o múltiple entrada para estancias cortas, con algunas excepciones.
+      - title: Controles fronterizos digitales
+        text: Chipre se incorporaría al Sistema de Entradas y Salidas de la UE (EES), que sustituye los sellos del pasaporte por registros digitales. Chipre es también uno de los países que exigirán ETIAS cuando entre en funcionamiento.
+      meta_description: Chipre va camino de entrar en Schengen, con julio de 2027 como objetivo. Últimas noticias, qué cambia para los viajeros y lo mejor de la isla.
+      news_heading: 'Últimas noticias: luz verde para Chipre'
+      news_intro: 'Chipre entró en la UE en 2004, pero se ha mantenido fuera de Schengen mientras preparaba sus fronteras y sistemas de seguridad. Así ha avanzado la historia:'
+      news_items:
+      - date: '2004'
+        text: Chipre entra en la Unión Europea, pero todavía no en el espacio Schengen.
+      - date: 2019–2023
+        text: Expertos de la UE evalúan la gestión de fronteras, la cooperación policial, la protección de datos y la política de visados de Chipre.
+      - date: 1 de diciembre de 2026
+        text: La Comisión Europea anuncia que Chipre cumple todas las condiciones para unirse plenamente a Schengen y pide a los países de la UE que tomen la decisión final.
+      - date: Próximo paso
+        text: Los Estados miembros deben aprobar la entrada por unanimidad en el Consejo de la UE, tras consultar al Parlamento Europeo, y fijar la fecha en que terminan los controles fronterizos.
+      - date: 'Objetivo: 1 de julio de 2027'
+        text: Los líderes de Chipre y Grecia han fijado públicamente el 1 de julio de 2027, día en que Grecia asume la presidencia del Consejo de la UE. Hasta que vote el Consejo, es un objetivo, no una fecha confirmada.
+      news_outro: Si se aprueba, Chipre se convertiría en el país número 30 de Schengen. Actualizaremos este artículo en cuanto haya una fecha oficial.
+      plan_body: Los viajes a Chipre antes de su entrada oficial no consumen tus días Schengen. Si tu viaje se extiende más allá de mediados de 2027, planifica como si los días en Chipre pudieran empezar a contar y mantén reservas flexibles hasta que se confirme la fecha. La Calculadora Schengen trata a Chipre como país no Schengen hasta que se adopte una fecha oficial, y la actualizaremos en cuanto ocurra.
+      plan_title: "¿Planeas un viaje en torno a julio de 2027?"
+      practical_heading: Consejos prácticos para tu viaje
+      practical_items:
+      - 'Mejor época: de abril a junio y de septiembre a noviembre hace calor sin el pico del verano. En julio y agosto se superan a menudo los 35 °C.'
+      - 'Cómo llegar: la mayoría de los visitantes vuela a Lárnaca (LCA) o Pafos (PFO).'
+      - 'Dinero y conducción: Chipre usa el euro y se conduce por la izquierda.'
+      - 'Idioma y enchufes: el inglés está muy extendido y los enchufes son de tres clavijas tipo británico.'
+      - 'Cruzar la Línea Verde: los pasos hacia el norte están abiertos, pero las normas de entrada allí pueden ser distintas. Consulta las recomendaciones de viaje de tu gobierno antes de ir.'
       related_extended_link: Leer nuestra guía para estancias largas en Europa
-      source_calculator: Calculadora y guía oficial de estancia corta de la Comisión Europea
-      source_schengen_area: Comisión Europea — Información sobre el espacio Schengen
-      source_visa_reg: Reglamento oficial (UE) 2018/1806 sobre requisitos de visado
+      source_cyprus_mfa: 'Ministerio de Asuntos Exteriores de la República de Chipre: requisitos de visado'
+      source_etias: Información oficial de la UE sobre ETIAS
+      source_press_release: 'Comisión Europea: Chipre, lista para integrarse plenamente en el espacio Schengen (1 de diciembre de 2026)'
+      source_schengen_area: 'Comisión Europea: el espacio Schengen'
       sources_heading: Fuentes oficiales
-      status_box_body: A diciembre de 2026, Chipre TODAVÍA NO forma parte del espacio Schengen. Las estancias allí no cuentan hoy para tus 90/180 días. La adhesión aún requiere voto unánime del Consejo de la UE.
-      status_box_title: 'Estado actual (diciembre 2026): Aún fuera de Schengen'
-      timeline_heading: 'Calendario: Luz verde técnica vs. aprobación final'
-      timeline_p1: Entre 2019 y 2023, Chipre completó evaluaciones Schengen sobre fronteras exteriores, SIS, protección de datos y política de visados. El 1 de diciembre de 2026, la Comisión confirmó que se cumplieron las 120 recomendaciones técnicas.
-      timeline_p2: Sin embargo, el paso legal definitivo exige una decisión unánime del Consejo de la Unión Europea previa consulta al Parlamento Europeo. El 1 de julio de 2027 es un objetivo político, no una fecha vinculante hasta que vote el Consejo.
-      title: 'Chipre y Schengen (2027): Guía de la regla 90/180 días'
+      status_box_body: Chipre todavía no forma parte del espacio Schengen. La UE ha confirmado que está preparada técnicamente, pero los Estados miembros aún deben aprobar su entrada por unanimidad y fijar una fecha oficial.
+      status_box_title: Situación actual (diciembre de 2026)
+      title: 'Chipre y Schengen 2027: noticias y guía de viaje'
     extendedTravel:
       accessibilityContent: Antes de reservar, consulta las recomendaciones de viaje de tu gobierno y los requisitos de entrada del destino para tu pasaporte.
       conclusionContent: Armado con una planificación estratégica y un claro entendimiento de las regulaciones de Schengen, puedes transformar tu sueño europeo en una realidad duradera. Sumérgete en la rica diversidad de Europa mientras te mantienes dentro de los límites legales de tu visa de turista Schengen. ¡Aquí hay una aventura extendida llena de momentos inolvidables!

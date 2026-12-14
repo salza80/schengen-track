@@ -36,6 +36,14 @@
         .article-content
           %section.intro-section
             %p.lead= t('blog.extendedTravel.introduction')
+
+            .tip-box
+              %h4
+                %i.fa.fa-newspaper{"aria-hidden" => "true"}
+                = t('blog.cyprusSchengen.callout_title')
+              %p
+                = t('blog.cyprusSchengen.callout_body')
+                = link_to t('blog.cyprusSchengen.callout_link'), blog_path(locale: I18n.locale, slug: 'cyprus-schengen-2027'), class: "fw-bold text-decoration-underline"
           
           %section
             %h2= t('blog.extendedTravel.understandingTitle')
@@ -103,14 +111,6 @@
           %section.conclusion
             %h2= t('blog.extendedTravel.conclusionTitle')
             %p= t('blog.extendedTravel.conclusionContent')
-
-            .info-box.mt-4
-              %h4
-                %i.fa.fa-info-circle{"aria-hidden" => "true"}
-                = t('blog.cyprusSchengen.callout_title')
-              %p
-                = t('blog.cyprusSchengen.callout_body')
-                = link_to t('blog.cyprusSchengen.callout_link'), blog_path(locale: I18n.locale, slug: 'cyprus-schengen-2027'), class: "fw-bold text-decoration-underline"
         
         %footer.article-footer
           .share-section

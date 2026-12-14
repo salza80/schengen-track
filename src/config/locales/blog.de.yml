@@ -2,47 +2,89 @@
 de:
   blog:
     cyprusSchengen:
-      borders_heading: Was gilt für die Grüne Linie, britische Militärbasen und EES?
-      borders_p1: Zypern hat aufgrund der UN-überwachten Grünen Linie sowie der britischen Hoheitsgebiete Akrotiri und Dhekelia besondere Grenzregelungen. Die Europäische Kommission bestätigte, dass Zypern diese technischen Anforderungen erfüllt hat; der Rat der EU legt die genauen Kontrollstandards mit dem endgültigen Beitrittsbeschluss fest.
-      borders_p2: Derzeit nutzt Zypern noch nicht das EU-Einreise-/Ausreisesystem (EES), sodass Nicht-EU-Pässe weiterhin manuell gestempelt werden. Nach dem vollständigen Schengen-Beitritt gelten auch an Zyperns Außengrenzen die digitalen EES-Kontrollen wie in den übrigen 29 Schengen-Staaten.
-      callout_body: 'Planen Sie eine Reise für 2027? Zypern hat im Dezember 2026 die technischen Schengen-Prüfungen bestanden und peilt Juli 2027 an — '
-      callout_link: lesen Sie unser Zypern-Schengen-Update 2027
-      callout_title: 'Update 2027: Zypern & der Schengen-Raum'
-      cta_body: Geben Sie Ihre vergangenen und geplanten Schengen- und Nicht-Schengen-Reisen (einschließlich Zypern) ein, um Ihre genauen 90/180-Tage und sicheren Rückreisedaten zu berechnen.
-      cta_title: Planen Sie Ihre Europareisen 2027 sicher
-      example_body: 'Rechenbeispiel: Wenn Sie vom 1. Januar bis 31. März 2027 90 Tage in Spanien und Italien verbringen, können Sie derzeit von April bis Juni in Zypern (Nicht-Schengen) bleiben, während die Wintertage aus Ihrem 180-Tage-Fenster fallen. Tritt Zypern am 1. Juli 2027 bei, würden Aufenthalte in Zypern ab dem 1. Juli auf das gemeinsame 90-Tage-Kontingent zählen.'
-      example_title: 'Rechenbeispiel 2027: Zypern heute vs. nach dem Beitritt'
+      callout_body: 'Die EU hat im Dezember 2026 bestätigt, dass Zypern bereit für den Schengen-Beitritt ist; angestrebt wird Juli 2027. Bis dahin bleibt Zypern außerhalb von Schengen. '
+      callout_link: Aktuelle Zypern-News und Reisetipps lesen
+      callout_title: 'News: Zypern soll Schengen beitreten'
+      cta_body: Tragen Sie Ihre Reisen in den Schengen-Rechner ein und sehen Sie, wie viele Schengen-Tage Ihnen vor, während und nach Ihrem Zypern-Urlaub bleiben.
+      cta_title: Zypern und Europa in einer Reise planen?
       faq:
         q1:
-          answer: Nein. Stand Dezember 2026 ist Zypern ein EU-Mitgliedstaat außerhalb des Schengen-Raums. Aufenthalte in Zypern zählen derzeit nicht auf Ihr 90/180-Tage-Limit.
-          question: Gehört Zypern derzeit zum Schengen-Raum?
+          answer: Noch nicht. Stand Dezember 2026 ist Zypern EU-Mitglied, aber nicht Teil des Schengen-Raums. Die Europäische Kommission hat bestätigt, dass Zypern bereit ist; die EU-Mitgliedstaaten müssen den Beitritt aber noch genehmigen.
+          question: Gehört Zypern zum Schengen-Raum?
         q2:
-          answer: Am 1. Dezember 2026 bestätigte die Europäische Kommission, dass Zypern alle 120 technischen Schengen-Empfehlungen erfüllt hat. Politisch wird der 1. Juli 2027 angestrebt, doch der Beitritt wird erst mit einem einstimmigen Beschluss des Rates der EU rechtsverbindlich.
-          question: Wann tritt Zypern dem Schengen-Raum bei?
+          answer: Angestrebt wird der 1. Juli 2027. Offiziell wird das Datum erst, wenn die EU-Mitgliedstaaten im Rat der EU einstimmig zustimmen.
+          question: Wann tritt Zypern Schengen bei?
         q3:
-          answer: Tage in Zypern vor dem offiziellen Beitrittsdatum zählen nicht rückwirkend für Schengen. Ab dem verbindlichen Beitrittsdatum teilen sich Aufenthalte in Zypern das gemeinsame 90-Tage-Limit mit den übrigen 29 Schengen-Staaten.
-          question: Zählen frühere oder geplante Aufenthalte in Zypern auf meine 90 Schengen-Tage?
+          answer: Derzeit nicht. Zypern wendet eigene Regeln für Kurzaufenthalte an, meist bis zu 90 Tage innerhalb von 180 Tagen. Nach dem Beitritt zählen Tage ab dem offiziellen Datum zum gemeinsamen 90-Tage-Limit von Schengen. Frühere Aufenthalte werden nicht rückwirkend angerechnet.
+          question: Zählen Tage auf Zypern zu meinen 90 Schengen-Tagen?
         q4:
-          answer: Ja. Zypern wendet ein eigenes Kurzaufenthaltslimit an (für visafreie Reisende meist bis zu 90 Tage innerhalb von 180 Tagen) und stempelt Nicht-EU-Pässe bis zum Beitritt weiterhin manuell.
-          question: Hat Zypern vor dem Beitritt ein eigenes Aufenthaltslimit?
-      faq_heading: Häufige Fragen zu Zypern & Schengen
+          answer: Das hängt von Ihrem Pass ab. Viele Reisende, etwa aus dem Vereinigten Königreich, den USA, Kanada und Australien, können für Kurzaufenthalte visumfrei einreisen. Zypern wird ETIAS nach dessen Start verlangen und akzeptiert schon heute gültige Schengen-Visa für zwei oder mehrere Einreisen, mit einigen Ausnahmen. Prüfen Sie vor der Reise immer die offiziellen Regeln.
+          question: Brauche ich für Zypern ein Visum oder ETIAS?
+      faq_heading: 'Zypern und Schengen: kurz beantwortet'
+      food_body: 'Bestellen Sie eine Meze und lassen Sie die kleinen Teller kommen: gegrillter Halloumi, Souvlaki, frischer Fisch und Dips. Zum Abschluss ein Glas Commandaria, ein süßer Dessertwein, der auf der Insel seit Jahrhunderten hergestellt wird.'
+      food_title: 'Unbedingt probieren: das Essen'
       hero_alt: Mittelmeerküste und Hafen auf Zypern mit türkisfarbenem Wasser und sonnigen Kalksteinfelsen
-      impact_heading: Was sich für Ihr 90/180-Tage-Limit ändert
-      impact_p1: Viele visafreie Reisende aus dem Vereinigten Königreich, den USA, Australien oder Kanada nutzen Zypern bislang als sonnigen Nicht-Schengen-Stopp, um ihre Schengen-Tage zu pausieren. Aktuell zählt ein Aufenthalt auf Zypern nicht auf Ihr 90-Tage-Schengen-Kontingent.
-      impact_p2: Sobald der Rat der EU ein verbindliches Beitrittsdatum festlegt und Zypern als 30. Mitglied beitritt, zählen Aufenthalte ab diesem Tag mit Frankreich, Spanien, Italien, Griechenland und allen anderen Schengen-Staaten zusammen. Bis dahin behandelt der Schengen-Rechner Zypern weiterhin als Nicht-Schengen.
-      lead: Am 1. Dezember 2026 bestätigte die Europäische Kommission, dass Zypern alle technischen Voraussetzungen für den Schengen-Beitritt erfüllt. Da politisch der 1. Juli 2027 angestrebt wird, zeigen wir, was feststeht, was noch aussteht und was das für Ihre 90/180-Tage bedeutet.
-      meta_description: Zypern bestand im Dez. 2026 die technischen Schengen-Prüfungen (Ziel Juli 2027). Erfahren Sie, ob Zypern heute auf Ihre 90/180 Tage zählt.
+      highlights:
+      - name: Paphos
+        description: Schlendern Sie durch den UNESCO-Archäologiepark mit seinen detailreichen römischen Mosaiken, erkunden Sie die in den Fels gehauenen Königsgräber und genießen Sie den Sonnenuntergang am Felsen der Aphrodite.
+      - name: Akamas-Halbinsel und Blaue Lagune
+        description: Eine wilde, geschützte Küste im äußersten Westen. Fahren Sie mit dem Boot von Latchi zur Blauen Lagune zum Baden im klaren Wasser oder wandern Sie auf den Naturpfaden über dem Meer.
+      - name: Troodos-Gebirge
+        description: Kühle Pinienwälder, Steindörfer wie Omodos und Kakopetria und zehn bemalte byzantinische Kirchen, die zum UNESCO-Welterbe gehören. Im Winter liegt auf dem Olymbos sogar Schnee.
+      - name: Limassol und Kourion
+        description: Eine lebendige Uferpromenade, ein Jachthafen und eine Altstadt, dazu das antike Theater von Kourion hoch über den Klippen nur eine kurze Fahrt entfernt.
+      - name: Nikosia
+        description: Die Hauptstadt verbindet venezianische Stadtmauern, Museen und Cafés in der Altstadt. Sie ist zudem die letzte geteilte Hauptstadt der Welt und ein spannender Ort, um die Geschichte der Insel zu verstehen.
+      - name: Larnaka
+        description: Hier liegen der Hauptflughafen, eine palmengesäumte Promenade und ein Salzsee, an dem sich im Winter Flamingos sammeln.
+      - name: Ayia Napa und Kap Greco
+        description: Bekannt für weiße Sandstrände wie Nissi Beach sowie Meereshöhlen und Klippenwanderungen rund um Kap Greco.
+      highlights_heading: Warum Zypern? Die Highlights der Insel
+      highlights_intro: 'Ob mit oder ohne Schengen: Zypern bietet auf kleinem Raum viel, von antiker Geschichte über Bergdörfer bis zu einem der wärmsten Meere Europas.'
+      lead: Sonne, Halloumi, antike Mosaike und bald vielleicht auch der Schengen-Raum. Im Dezember 2026 bestätigte die Europäische Kommission, dass Zypern bereit ist, dem passfreien Reiseraum Europas beizutreten; angepeilt wird Juli 2027. Hier finden Sie die neuesten Entwicklungen, was das für Ihre Reise bedeutet und warum Zypern so oder so auf Ihre Europa-Liste gehört.
+      meaning_heading: Was ein Schengen-Beitritt für Reisende bedeuten würde
+      meaning_items:
+      - title: Einfacher aus dem übrigen Europa anreisen
+        text: Flüge zwischen Zypern und anderen Schengen-Ländern liefen ohne Passkontrolle, so wie heute ein Flug von Paris nach Athen.
+      - title: Ein gemeinsames 90-Tage-Kontingent
+        text: Für visumfreie Reisende würden Tage auf Zypern zu denselben 90 Tagen innerhalb von 180 Tagen zählen wie im restlichen Schengen-Raum, statt separat gezählt zu werden.
+      - title: Ein Visum für die ganze Reise
+        text: Wer ein Visum braucht, könnte Zypern und den übrigen Schengen-Raum mit einem einzigen Schengen-Visum besuchen. Zypern akzeptiert schon heute gültige Schengen-Visa für zwei oder mehrere Einreisen, mit einigen Ausnahmen.
+      - title: Digitale Grenzkontrollen
+        text: Zypern würde das EU-Einreise-/Ausreisesystem (EES) nutzen, das Passstempel durch digitale Einträge ersetzt. Zypern gehört außerdem zu den Ländern, die ETIAS nach dem Start verlangen werden.
+      meta_description: Zypern steht vor dem Schengen-Beitritt, Ziel ist Juli 2027. Aktuelle News, was das für Reisende bedeutet, und die schönsten Highlights der Insel.
+      news_heading: 'Die neuesten Entwicklungen: grünes Licht für Zypern'
+      news_intro: 'Zypern trat 2004 der EU bei, blieb aber außerhalb von Schengen, während es seine Grenz- und Sicherheitssysteme vorbereitete. So hat sich die Lage entwickelt:'
+      news_items:
+      - date: '2004'
+        text: Zypern tritt der Europäischen Union bei, aber noch nicht dem Schengen-Raum.
+      - date: 2019–2023
+        text: EU-Fachleute prüfen Grenzschutz, Polizeizusammenarbeit, Datenschutz und Visapolitik Zyperns.
+      - date: 1. Dezember 2026
+        text: Die Europäische Kommission erklärt, dass Zypern alle Voraussetzungen für den vollen Schengen-Beitritt erfüllt, und bittet die EU-Staaten um die endgültige Entscheidung.
+      - date: Nächster Schritt
+        text: Die EU-Mitgliedstaaten müssen im Rat der EU nach Anhörung des Europäischen Parlaments einstimmig zustimmen und das Datum festlegen, ab dem die Grenzkontrollen entfallen.
+      - date: 'Ziel: 1. Juli 2027'
+        text: Politiker in Zypern und Griechenland peilen öffentlich den 1. Juli 2027 an, den Tag, an dem Griechenland den EU-Ratsvorsitz übernimmt. Bis zur Abstimmung im Rat ist das ein Ziel, kein bestätigtes Datum.
+      news_outro: Bei einer Zustimmung würde Zypern das 30. Schengen-Land. Wir aktualisieren diesen Beitrag, sobald ein offizielles Datum feststeht.
+      plan_body: Reisen nach Zypern vor dem offiziellen Beitritt verbrauchen keine Schengen-Tage. Reicht Ihre Reise über Mitte 2027 hinaus, planen Sie so, als könnten die Tage auf Zypern mitzählen, und buchen Sie flexibel, bis das Datum feststeht. Der Schengen-Rechner behandelt Zypern bis zu einem offiziellen Datum als Nicht-Schengen-Land, und wir passen ihn an, sobald es beschlossen ist.
+      plan_title: Eine Reise rund um Juli 2027 geplant?
+      practical_heading: Praktische Tipps für Ihre Reise
+      practical_items:
+      - 'Beste Reisezeit: April bis Juni und September bis November sind warm, aber ohne die Sommerhitze. Im Juli und August sind oft über 35 °C.'
+      - 'Anreise: Die meisten Besucher fliegen nach Larnaka (LCA) oder Paphos (PFO).'
+      - 'Geld und Autofahren: Zypern nutzt den Euro, und es herrscht Linksverkehr.'
+      - 'Sprache und Steckdosen: Englisch ist weit verbreitet, die Steckdosen entsprechen dem britischen Dreipol-Typ.'
+      - 'Über die Grüne Linie: Die Übergänge in den Norden sind geöffnet, die Einreiseregeln können dort jedoch abweichen. Prüfen Sie vorab die Reisehinweise Ihrer Regierung.'
       related_extended_link: Unseren Leitfaden für längere Europareisen lesen
-      source_calculator: Kurzaufenthaltsrechner und Leitfaden der Europäischen Kommission
-      source_schengen_area: Europäische Kommission — Überblick Schengen-Raum
-      source_visa_reg: Offizielle EU-Verordnung (EU) 2018/1806 über Visumpflichten
+      source_cyprus_mfa: 'Außenministerium der Republik Zypern: Visabestimmungen'
+      source_etias: Offizielle EU-Informationen zu ETIAS
+      source_press_release: 'Europäische Kommission: Zypern bereit für die volle Integration in den Schengen-Raum (1. Dezember 2026)'
+      source_schengen_area: 'Europäische Kommission: Der Schengen-Raum'
       sources_heading: Offizielle Quellen
-      status_box_body: Stand Dezember 2026 gehört Zypern NOCH NICHT zum Schengen-Raum. Aufenthalte dort zählen heute nicht auf Ihre 90/180 Schengen-Tage. Der Beitritt erfordert noch einen einstimmigen Beschluss des Rates der EU.
-      status_box_title: 'Aktueller Stand (Dezember 2026): Noch außerhalb von Schengen'
-      timeline_heading: 'Zeitplan: Technische Freigabe vs. endgültiger Beschluss'
-      timeline_p1: Zwischen 2019 und 2023 durchlief Zypern umfassende Schengen-Bewertungen zu Außengrenzen, SIS, Datenschutz und Visapolitik. Am 1. Dezember 2026 bestätigte die Kommission, dass alle 120 technischen Empfehlungen umgesetzt wurden.
-      timeline_p2: Für die volle Mitgliedschaft ist jedoch noch ein einstimmiger Beschluss des Rates der Europäischen Union nach Anhörung des Europäischen Parlaments erforderlich. Der 1. Juli 2027 gilt als politisches Ziel, ist aber erst nach dem Ratsbeschluss verbindlich.
-      title: 'Zypern & Schengen (2027): Leitfaden zur 90/180-Tage-Regel'
+      status_box_body: Zypern gehört noch nicht zum Schengen-Raum. Die EU hat bestätigt, dass das Land technisch bereit ist, doch die EU-Mitgliedstaaten müssen dem Beitritt noch einstimmig zustimmen und ein offizielles Datum festlegen.
+      status_box_title: Aktueller Stand (Dezember 2026)
+      title: 'Zypern & Schengen 2027: Aktuelle News und Reisetipps'
     extendedTravel:
       accessibilityContent: Prüfen Sie vor der Buchung die Reisehinweise Ihrer Regierung und die Einreisebestimmungen des Ziellandes für Ihren Reisepass.
       conclusionContent: Mit strategischer Planung und einem klaren Verständnis der Schengen-Vorschriften können Sie Ihren europäischen Traum in eine dauerhafte Realität verwandeln. Tauchen Sie ein in das reiche Geflecht der europäischen Vielfalt, während Sie innerhalb der gesetzlichen Grenzen Ihres Schengen-Touristenvisums bleiben. Hier ist ein erweitertes Abenteuer voller unvergesslicher Momente!

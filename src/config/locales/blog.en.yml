@@ -2,47 +2,89 @@
 en:
   blog:
     cyprusSchengen:
-      borders_heading: What About the Green Line, UK Base Areas, and EES?
-      borders_p1: Cyprus has unique border arrangements because of the UN-monitored Green Line separating the government-controlled south from the northern part of the island, as well as the UK Sovereign Base Areas of Akrotiri and Dhekelia. The European Commission confirmed Cyprus addressed these technical priorities, and the Council of the EU will formalize Green Line control standards alongside the final accession decision.
-      borders_p2: Today, Cyprus does not yet operate the EU Entry/Exit System (EES), so non-EU passports are still stamped manually at Cypriot airports and ports. Once Cyprus joins Schengen fully, external borders in Cyprus will transition to the same digital EES tracking used across the other 29 Schengen countries.
-      callout_body: 'Planning a 2027 trip? Cyprus cleared EU technical Schengen checks in December 2026 and is targeting July 2027 accession — '
-      callout_link: read our Cyprus Schengen 2027 update
-      callout_title: '2027 Update: Cyprus & the Schengen Area'
-      cta_body: Enter your past and planned Schengen and non-Schengen trips (including Cyprus) to see your exact rolling 90/180-day balance and safe return dates.
-      cta_title: Plan Your 2027 Europe Trips with Confidence
-      example_body: 'Worked example: If you spend 90 days in Spain and Italy from 1 January to 31 March 2027, you can currently spend April through June in Cyprus (non-Schengen) while those winter Schengen days age out of your 180-day window. If Cyprus joins Schengen on 1 July 2027, any stay in Cyprus from 1 July onward would start counting toward your shared 90-day Schengen limit—so keep an eye on the official EU Council vote before booking mid-2027 stays.'
-      example_title: 'Worked 2027 Example: Using Cyprus Today vs. After Accession'
+      callout_body: 'The EU confirmed in December 2026 that Cyprus is ready to join the Schengen Area, with July 2027 as the target. Until then, Cyprus remains outside Schengen. '
+      callout_link: Read the latest Cyprus news and travel guide
+      callout_title: 'News: Cyprus is set to join Schengen'
+      cta_body: Add your trips to Schengen Calculator to see how many Schengen days you have left before, during and after your Cyprus holiday.
+      cta_title: Planning a Cyprus and Europe trip?
       faq:
         q1:
-          answer: No. As of December 2026, Cyprus is an EU member state outside the Schengen Area. Stays in Cyprus do not currently count toward your 90 days in any 180-day Schengen limit.
-          question: Is Cyprus in the Schengen Area right now?
+          answer: Not yet. As of December 2026, Cyprus is an EU member outside the Schengen Area. The European Commission has confirmed it is ready to join, but EU member states still need to approve it.
+          question: Is Cyprus in the Schengen Area?
         q2:
-          answer: On 1 December 2026, the European Commission concluded that Cyprus met all 120 technical Schengen requirements. Political leaders are targeting 1 July 2027, but accession is not legally final until the Council of the European Union passes a unanimous decision after consulting the European Parliament.
-          question: When will Cyprus join the Schengen Area?
+          answer: The target is 1 July 2027, but that date only becomes official once EU member states vote unanimously in the Council of the EU.
+          question: When will Cyprus join Schengen?
         q3:
-          answer: Days spent in Cyprus before its official accession date do not count retroactively toward Schengen. Once Cyprus formally joins, days spent in Cyprus will share the same 90-day allowance in any rolling 180-day window as the other 29 Schengen countries.
-          question: Do past or planned stays in Cyprus count toward my 90 Schengen days?
+          answer: Not today. Cyprus applies its own short-stay rules, usually up to 90 days in any 180-day period. Once Cyprus joins, days spent there from the official date will count toward the same 90-day Schengen limit. Earlier stays will not count retroactively.
+          question: Do days in Cyprus count toward my 90 Schengen days?
         q4:
-          answer: Yes. Cyprus operates its own separate short-stay visitor allowance (typically up to 90 days in any 180-day period for visa-exempt nationals) and continues to stamp non-EU passports manually until full Schengen integration.
-          question: Does Cyprus have its own stay limit before joining Schengen?
-      faq_heading: Frequently Asked Questions About Cyprus & Schengen
+          answer: It depends on your passport. Many travelers, including from the UK, US, Canada and Australia, can visit visa-free for short stays. Cyprus will require ETIAS once it launches, and it already accepts valid double- or multiple-entry Schengen visas for short stays, with some exceptions. Always check the official rules before you travel.
+          question: Do I need a visa or ETIAS to visit Cyprus?
+      faq_heading: 'Cyprus and Schengen: quick answers'
+      food_body: 'Order a meze and let the small plates keep coming: grilled halloumi, souvlaki, fresh fish and dips. Finish with a glass of Commandaria, a sweet dessert wine made on the island for centuries.'
+      food_title: Don't miss the food
       hero_alt: Mediterranean coastline and harbour in Cyprus with turquoise water and sunlit limestone cliffs
-      impact_heading: What Changes for Your 90/180-Day Allowance
-      impact_p1: For years, UK, US, Australian, Canadian, and other visa-exempt travelers have used Cyprus as a warm, English-friendly non-Schengen stop to pause their Schengen clock while older days roll off their 180-day window. Today, Cyprus still operates its own separate short-stay allowance, so time in Cyprus does not consume your 90 Schengen days.
-      impact_p2: Once the Council of the EU sets a binding accession date and Cyprus joins as the 30th Schengen member, days spent in Cyprus from that date onward will count toward the same combined 90-day limit as France, Spain, Italy, Greece, and the rest of the Schengen Area. Until a formal Council date is law, Schengen Calculator continues to treat Cyprus as non-Schengen—and we will update the calculator as soon as an official start date is adopted.
-      lead: On 1 December 2026, the European Commission officially concluded that Cyprus has met all technical requirements to join the Schengen Area. With political leaders targeting 1 July 2027, here is what is confirmed, what is still pending, and how it affects your 90/180-day travel plans.
-      meta_description: Cyprus cleared technical Schengen checks in Dec 2026, targeting July 2027. See whether Cyprus counts toward your 90/180 Schengen days today and what changes next.
-      related_extended_link: Read our extended Europe travel guide
-      source_calculator: European Commission short-stay calculator and guide
-      source_schengen_area: European Commission — Schengen Area overview
-      source_visa_reg: Official EU Regulation (EU) 2018/1806 on visa requirements
-      sources_heading: Official Sources
-      status_box_body: As of December 2026, Cyprus is NOT yet in the Schengen Area. Stays in Cyprus do not count toward your 90/180 Schengen days today. Full accession still requires a unanimous vote by the Council of the European Union.
-      status_box_title: 'Current Status (December 2026): Still Outside Schengen'
-      timeline_heading: 'The Timeline: Technical Clearance vs. Final Approval'
-      timeline_p1: Between 2019 and 2023, Cyprus underwent a full series of Schengen evaluations covering external border management, the Schengen Information System (SIS), data protection, police cooperation, and visa policy alignment. On 1 December 2026, the European Commission confirmed that Cyprus has closed all 120 technical evaluation recommendations and is technically ready for full integration.
-      timeline_p2: However, technical readiness is not the final legal step. Full membership requires a unanimous decision by the Council of the European Union (following consultation with the European Parliament) to formally lift internal border controls and set the exact entry date. Leaders in Cyprus and Greece have publicly targeted 1 July 2027—when Greece assumes the rotating EU Council presidency—as the goal, but that date remains a target until the Council votes.
-      title: 'Cyprus Joining Schengen (2027): 90/180-Day Rule Guide'
+      highlights:
+      - name: Paphos
+        description: Wander the UNESCO-listed archaeological park and its detailed Roman mosaics, explore the rock-cut Tombs of the Kings, then catch the sunset at Aphrodite's Rock along the coast.
+      - name: Akamas Peninsula and the Blue Lagoon
+        description: A wild, protected coastline in the far west. Take a boat trip from Latchi to swim in the clear water of the Blue Lagoon, or hike the nature trails above the sea.
+      - name: Troodos Mountains
+        description: Cool pine forests, stone villages like Omodos and Kakopetria, and ten UNESCO-listed painted Byzantine churches. In winter there is even snow on Mount Olympus.
+      - name: Limassol and Kourion
+        description: A lively seafront, marina and old town, with the clifftop ancient theatre of Kourion a short drive away.
+      - name: Nicosia
+        description: The capital mixes Venetian walls, museums and old-town cafés. It is also the world's last divided capital, which makes it a fascinating place to learn about the island's history.
+      - name: Larnaca
+        description: Home to the main airport, a palm-lined seafront and a salt lake where flamingos gather in winter.
+      - name: Ayia Napa and Cape Greco
+        description: Known for white-sand beaches like Nissi Beach, plus sea caves and clifftop walks around Cape Greco.
+      highlights_heading: 'Why visit Cyprus: the island''s highlights'
+      highlights_intro: 'Schengen or not, Cyprus packs a lot into a small island: ancient history, mountain villages and some of the warmest sea in Europe.'
+      lead: Sunshine, halloumi, ancient mosaics and soon, perhaps, the Schengen Area. In December 2026 the European Commission confirmed that Cyprus is ready to join Europe's passport-free travel zone, with July 2027 pencilled in as the target. Here is the latest news, what it would mean for your trip, and why Cyprus deserves a place on your Europe itinerary either way.
+      meaning_heading: What joining Schengen would mean for travelers
+      meaning_items:
+      - title: Easier travel from the rest of Europe
+        text: Flights between Cyprus and other Schengen countries would no longer go through passport control, just like a flight from Paris to Athens today.
+      - title: One shared 90-day allowance
+        text: For visa-free visitors, days in Cyprus would count toward the same 90 days in any 180-day period as the rest of Schengen, instead of being tracked separately.
+      - title: One visa for the whole trip
+        text: Travelers who need a visa could visit Cyprus and the rest of Schengen on a single short-stay Schengen visa. Cyprus already accepts valid double- or multiple-entry Schengen visas for short stays today, with some exceptions.
+      - title: Digital border checks
+        text: Cyprus would join the EU Entry/Exit System (EES), which replaces passport stamps with digital records. Cyprus is also one of the countries that will require ETIAS once it launches.
+      meta_description: Cyprus is on track to join Schengen, with July 2027 as the target. Get the latest news, what it means for travelers, and the island's best travel highlights.
+      news_heading: 'The latest news: Cyprus gets the green light'
+      news_intro: 'Cyprus joined the EU in 2004, but it has stayed outside Schengen while it prepared its borders and security systems. Here is how the story has moved:'
+      news_items:
+      - date: '2004'
+        text: Cyprus joins the European Union, but not yet the Schengen Area.
+      - date: 2019–2023
+        text: EU experts assess Cyprus's border management, police cooperation, data protection and visa policy.
+      - date: 1 December 2026
+        text: The European Commission announces that Cyprus meets all the conditions to fully join Schengen and asks EU countries to take the final decision.
+      - date: Next step
+        text: EU member states must approve the move unanimously in the Council of the EU, after consulting the European Parliament, and set the date when border checks end.
+      - date: 'Target: 1 July 2027'
+        text: Leaders in Cyprus and Greece have publicly aimed for 1 July 2027, the day Greece takes over the EU Council presidency. Until the Council votes, this is a target, not a confirmed date.
+      news_outro: If approved, Cyprus would become the 30th Schengen country. We will update this post as soon as an official date is confirmed.
+      plan_body: Trips to Cyprus before it officially joins do not use your Schengen days. If your travel runs past mid-2027, plan as if your days in Cyprus could start counting, and keep bookings flexible until the date is confirmed. Schengen Calculator treats Cyprus as non-Schengen until an official date is adopted, and we will update it as soon as it is.
+      plan_title: Planning a trip around July 2027?
+      practical_heading: Practical tips for your trip
+      practical_items:
+      - 'Best time to go: April to June and September to November are warm without the peak summer heat. July and August are often above 35°C.'
+      - 'Getting there: Most visitors fly into Larnaca (LCA) or Paphos (PFO).'
+      - 'Money and driving: Cyprus uses the euro, and cars drive on the left.'
+      - 'Language and plugs: English is widely spoken, and power sockets are the UK-style three-pin type.'
+      - 'Crossing the Green Line: Crossing points to the north are open, but entry rules there can differ from the rest of the island. Check your government''s travel advice before you go.'
+      related_extended_link: Read our guide to longer stays in Europe
+      source_cyprus_mfa: 'Republic of Cyprus Ministry of Foreign Affairs: visa requirements'
+      source_etias: Official EU ETIAS information
+      source_press_release: 'European Commission: Cyprus ready to fully integrate into the Schengen area (1 December 2026)'
+      source_schengen_area: 'European Commission: The Schengen Area'
+      sources_heading: Official sources
+      status_box_body: Cyprus is not in the Schengen Area yet. The EU has confirmed it is technically ready, but EU member states still need to approve its entry unanimously and set an official date.
+      status_box_title: Where things stand (December 2026)
+      title: 'Cyprus & Schengen 2027: Latest News and Travel Guide'
     extendedTravel:
       accessibilityContent: Before booking a side trip, check your government’s travel advice and the destination’s entry requirements for your passport.
       conclusionContent: Armed with strategic planning and a clear understanding of Schengen regulations, you can transform your European dream into a lasting reality. Immerse yourself in the rich tapestry of Europe's diversity while staying within the legal limits of your Schengen tourist visa. Here's to an extended adventure filled with unforgettable moments!

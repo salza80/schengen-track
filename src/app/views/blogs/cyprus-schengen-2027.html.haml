@@ -2,6 +2,7 @@
 - content_for :meta_description, t('blog.cyprusSchengen.meta_description').truncate(160)
 
 - has_multiple_posts = @blog_posts.size > 1
+- modified_date = @current_post.fetch(:modified_date, @current_post.fetch(:published_date))
 .row.justify-content-center
   - if has_multiple_posts
     .col-lg-3{role: "complementary"}
@@ -27,6 +28,9 @@
             .meta-item
               %i.fa.fa-clock{"aria-hidden" => "true"}
               %span= t('blog.index.reading_time', minutes: @current_post.fetch(:reading_time))
+            .meta-item.article-updated
+              %i.fa.fa-sync{"aria-hidden" => "true"}
+              %time{datetime: modified_date.iso8601}= t('about.about.last_updated.description', date: l(modified_date, format: :long))
 
         .article-hero
           %picture
@@ -44,56 +48,65 @@
               %p= t('blog.cyprusSchengen.status_box_body')
 
           %section
-            %h2= t('blog.cyprusSchengen.timeline_heading')
-            %p= t('blog.cyprusSchengen.timeline_p1')
-            %p= t('blog.cyprusSchengen.timeline_p2')
+            %h2= t('blog.cyprusSchengen.news_heading')
+            %p= t('blog.cyprusSchengen.news_intro')
+            %ul.country-list
+              - t('blog.cyprusSchengen.news_items').each do |item|
+                %li
+                  %strong= "#{item[:date]}:"
+                  = item[:text]
+            %p= t('blog.cyprusSchengen.news_outro')
 
           %section
-            %h2= t('blog.cyprusSchengen.impact_heading')
-            %p= t('blog.cyprusSchengen.impact_p1')
-            %p= t('blog.cyprusSchengen.impact_p2')
+            %h2= t('blog.cyprusSchengen.meaning_heading')
+            %ul.country-list
+              - t('blog.cyprusSchengen.meaning_items').each do |item|
+                %li
+                  %strong= "#{item[:title]}:"
+                  = item[:text]
+
+          %section
+            %h2= t('blog.cyprusSchengen.highlights_heading')
+            %p= t('blog.cyprusSchengen.highlights_intro')
+            - t('blog.cyprusSchengen.highlights').each do |highlight|
+              %h3.cyprus-highlight= highlight[:name]
+              %p= highlight[:description]
 
             .tip-box
               %h4
-                %i.fa.fa-lightbulb{"aria-hidden" => "true"}
-                = t('blog.cyprusSchengen.example_title')
-              %p= t('blog.cyprusSchengen.example_body')
+                %i.fa.fa-utensils{"aria-hidden" => "true"}
+                = t('blog.cyprusSchengen.food_title')
+              %p= t('blog.cyprusSchengen.food_body')
 
           %section
-            %h2= t('blog.cyprusSchengen.borders_heading')
-            %p= t('blog.cyprusSchengen.borders_p1')
-            %p= t('blog.cyprusSchengen.borders_p2')
+            %h2= t('blog.cyprusSchengen.practical_heading')
+            %ul.country-list
+              - t('blog.cyprusSchengen.practical_items').each do |item|
+                %li= item
+
+            .info-box
+              %h4
+                %i.fa.fa-lightbulb{"aria-hidden" => "true"}
+                = t('blog.cyprusSchengen.plan_title')
+              %p= t('blog.cyprusSchengen.plan_body')
 
           %section#faq
             %h2= t('blog.cyprusSchengen.faq_heading')
             .landing-faq-list
-              %details#cyprus-faq-q1{open: true}
-                %summary
-                  %h3= t('blog.cyprusSchengen.faq.q1.question')
-                .landing-faq-answer
-                  %p= t('blog.cyprusSchengen.faq.q1.answer')
-              %details#cyprus-faq-q2
-                %summary
-                  %h3= t('blog.cyprusSchengen.faq.q2.question')
-                .landing-faq-answer
-                  %p= t('blog.cyprusSchengen.faq.q2.answer')
-              %details#cyprus-faq-q3
-                %summary
-                  %h3= t('blog.cyprusSchengen.faq.q3.question')
-                .landing-faq-answer
-                  %p= t('blog.cyprusSchengen.faq.q3.answer')
-              %details#cyprus-faq-q4
-                %summary
-                  %h3= t('blog.cyprusSchengen.faq.q4.question')
-                .landing-faq-answer
-                  %p= t('blog.cyprusSchengen.faq.q4.answer')
+              - %w[q1 q2 q3 q4].each_with_index do |key, index|
+                %details{id: "cyprus-faq-#{key}", open: index.zero?}
+                  %summary
+                    %h3= t("blog.cyprusSchengen.faq.#{key}.question")
+                  .landing-faq-answer
+                    %p= t("blog.cyprusSchengen.faq.#{key}.answer")
 
           %section
             %h2= t('blog.cyprusSchengen.sources_heading')
             %ul
+              %li= link_to t('blog.cyprusSchengen.source_press_release'), ApplicationController::CYPRUS_SCHENGEN_READINESS_SOURCE_URL, target: "_blank", rel: "noopener noreferrer"
               %li= link_to t('blog.cyprusSchengen.source_schengen_area'), ApplicationController::SCHENGEN_AREA_SOURCE_URL, target: "_blank", rel: "noopener noreferrer"
-              %li= link_to t('blog.cyprusSchengen.source_calculator'), ApplicationController::SHORT_STAY_CALCULATOR_SOURCE_URL, target: "_blank", rel: "noopener noreferrer"
-              %li= link_to t('blog.cyprusSchengen.source_visa_reg'), ApplicationController::VISA_REQUIREMENTS_SOURCE_URL, target: "_blank", rel: "noopener noreferrer"
+              %li= link_to t('blog.cyprusSchengen.source_cyprus_mfa'), ApplicationController::CYPRUS_VISA_SOURCE_URL, target: "_blank", rel: "noopener noreferrer"
+              %li= link_to t('blog.cyprusSchengen.source_etias'), ApplicationController::ETIAS_OVERVIEW_SOURCE_URL, target: "_blank", rel: "noopener noreferrer"
 
           %section.cta-section
             .cta-box

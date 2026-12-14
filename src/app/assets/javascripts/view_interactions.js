@@ -267,31 +267,11 @@
 (function() {
   // Social media sharing functionality
   document.addEventListener('DOMContentLoaded', function() {
-    const pageUrl = encodeURIComponent(window.location.href);
-    const pageTitle = encodeURIComponent(document.title);
-
-    // Share button click handlers
     document.querySelectorAll('.share-btn').forEach(function(btn) {
-      btn.addEventListener('click', function(e) {
-        e.preventDefault();
-        const platform = this.getAttribute('data-share');
-        let shareUrl = '';
-
-        switch(platform) {
-          case 'twitter':
-            shareUrl = 'https://twitter.com/intent/tweet?url=' + pageUrl + '&text=' + pageTitle;
-            break;
-          case 'facebook':
-            shareUrl = 'https://www.facebook.com/sharer/sharer.php?u=' + pageUrl;
-            break;
-          case 'linkedin':
-            shareUrl = 'https://www.linkedin.com/sharing/share-offsite/?url=' + pageUrl;
-            break;
-        }
-
-        if (shareUrl) {
-          window.open(shareUrl, 'share-dialog', 'width=600,height=600');
-        }
+      btn.addEventListener('click', function(event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        window.open(this.href, '_blank', 'noopener,noreferrer,width=600,height=600');
       });
     });
   });

@@ -25,6 +25,7 @@ de:
       food_title: 'Unbedingt probieren: das Essen'
       hero_alt: Sonnenbeschienene Kalksteinfelsen und Mittelmeerwellen am Kap Greco, Zypern
       hero_caption: Küste von Kap Greco, Zypern
+      hero_credit: Foto zugeschnitten und verkleinert
       highlights:
       - name: Paphos
         description: Schlendern Sie durch den UNESCO-Archäologiepark mit seinen detailreichen römischen Mosaiken, erkunden Sie die in den Fels gehauenen Königsgräber und genießen Sie den Sonnenuntergang am Felsen der Aphrodite.
@@ -56,7 +57,7 @@ de:
       meta_description: Zypern steht vor dem Schengen-Beitritt, Ziel ist Juli 2027. Aktuelle News, was das für Reisende bedeutet, und die schönsten Highlights der Insel.
       mosaic_alt: Porträts und Vögel in geometrischen Rahmen auf einem römischen Bodenmosaik
       mosaic_caption: Das Jahreszeitenmosaik im Haus des Dionysos in Paphos
-      mosaic_credit: Foto für das Web verkleinert
+      mosaic_credit: Foto zugeschnitten und verkleinert, Helligkeit und Schärfe angepasst
       news_heading: 'Die neuesten Entwicklungen: Zypern nimmt eine wichtige Hürde'
       news_intro: 'Zypern trat 2004 der EU bei, blieb aber außerhalb von Schengen, während es seine Grenz- und Sicherheitssysteme vorbereitete. So hat sich die Lage entwickelt:'
       news_items:

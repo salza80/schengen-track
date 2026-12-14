@@ -25,6 +25,7 @@ zh-CN:
       food_title: 不可错过的美食
       hero_alt: 塞浦路斯格雷科角阳光照耀的石灰岩悬崖与地中海海浪
       hero_caption: 塞浦路斯格雷科角海岸
+      hero_credit: 照片已裁剪并缩小
       highlights:
       - name: 帕福斯
         description: 漫步联合国教科文组织世界遗产考古公园，欣赏精美的罗马马赛克，探访凿岩而成的国王墓，再到阿芙罗狄蒂岩欣赏日落。
@@ -56,7 +57,7 @@ zh-CN:
       meta_description: 塞浦路斯正迈向申根区，目标为 2027 年 7 月。了解最新消息、对旅客的影响，以及这座海岛最值得一去的亮点。
       mosaic_alt: 古罗马地面马赛克上，几何花纹围绕着人像和飞鸟
       mosaic_caption: 帕福斯狄俄尼索斯之家《四季》地面马赛克
-      mosaic_credit: 照片已缩小以适应网页
+      mosaic_credit: 照片已裁剪、缩小，并调整了明暗和锐度
       news_heading: 最新消息：塞浦路斯跨过重要关卡
       news_intro: 塞浦路斯于 2004 年加入欧盟，但在完善边境和安全系统期间一直未加入申根区。事情的进展如下：
       news_items:

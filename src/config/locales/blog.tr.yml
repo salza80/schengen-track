@@ -25,6 +25,7 @@ tr:
       food_title: Yemekleri kaçırmayın
       hero_alt: Kıbrıs'ta Greko Burnu'nda güneşli kireçtaşı kayalıkları ve Akdeniz dalgaları
       hero_caption: Greko Burnu kıyısı, Kıbrıs
+      hero_credit: Fotoğraf kırpıldı ve küçültüldü
       highlights:
       - name: Baf (Paphos)
         description: UNESCO listesindeki arkeoloji parkında detaylı Roma mozaiklerini gezin, kayaya oyulmuş Kral Mezarları'nı keşfedin ve günü Afrodit Kayası'nda gün batımıyla bitirin.
@@ -56,7 +57,7 @@ tr:
       meta_description: Kıbrıs Cumhuriyeti Schengen'e katılma yolunda, hedef Temmuz 2027. Son haberler, yolcular için değişenler ve adanın öne çıkan güzellikleri.
       mosaic_alt: Roma dönemi zemin mozaiğinde geometrik desenlerle çevrili portreler ve kuşlar
       mosaic_caption: Baf’taki Dionysos Evi’nde Dört Mevsim mozaiği
-      mosaic_credit: Fotoğraf web için küçültüldü
+      mosaic_credit: Fotoğraf kırpıldı ve küçültüldü, ışık ve keskinlik ayarlandı
       news_heading: 'Son haberler: Kıbrıs önemli bir engeli aştı'
       news_intro: 'Kıbrıs Cumhuriyeti 2004''te AB''ye katıldı, ancak sınır ve güvenlik sistemlerini hazırlarken Schengen dışında kaldı. Süreç şöyle ilerledi:'
       news_items:

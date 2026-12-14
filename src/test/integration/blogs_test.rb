@@ -117,6 +117,9 @@ class BlogsTest < ActionDispatch::IntegrationTest
       assert_select 'link[rel=canonical][href=?]', "https://www.example.com#{prefix}/blog"
       assert_select 'link[hreflang=x-default][href=?]', 'https://www.example.com/blog'
       assert_select 'article picture source[type="image/webp"]', count: 2
+      %w[cyprusSchengen extendedTravel].each do |key|
+        assert_select 'article picture img[alt=?]', I18n.t("blog.#{key}.hero_alt", locale: locale)
+      end
       %w[extended-schengen-stay cyprus-schengen-2027].each do |slug|
         assert_select 'article h2 a[href=?]', "#{prefix}/blog/#{slug}"
       end
@@ -128,6 +131,22 @@ class BlogsTest < ActionDispatch::IntegrationTest
       assert breadcrumbs, "Expected BreadcrumbList JSON-LD schema for #{locale}"
       assert_equal "https://schengen-calculator.com#{prefix}/blog#blog", blog_schema['@id']
       assert_equal 2, blog_schema.fetch('blogPost').size
+    end
+  end
+
+  test 'share links use canonical article URLs without query parameters' do
+    %w[en fr].each do |locale|
+      %w[extended-schengen-stay cyprus-schengen-2027].each do |slug|
+        get "/#{locale}/blog/#{slug}?utm_source=newsletter"
+        canonical = css_select('link[rel=canonical]').first['href']
+        assert_select 'main, [role=main]', count: 1
+        assert_select 'a.share-btn[aria-label]', count: 3 do |links|
+          links.each do |link|
+            params = Rack::Utils.parse_query(URI(link['href']).query)
+            assert_equal canonical, params['url'] || params['u']
+          end
+        end
+      end
     end
   end
 

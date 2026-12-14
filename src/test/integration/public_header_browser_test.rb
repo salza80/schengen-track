@@ -1,6 +1,24 @@
 require 'test_helper'
 
 class PublicHeaderBrowserTest < JavascriptIntegrationTest
+  test 'cached footer retains the start year after the browser updates the current year' do
+    visit '/blog'
+    year = page.evaluate_script('new Date().getFullYear()')
+    assert_selector '.footer-copyright', text: "2013–#{year}"
+  end
+
+  test 'the blog card link does not cover the photo credit' do
+    visit '/blog'
+    credit = find('article .blog-image-credit a', text: 'kallerna')
+    credit.scroll_to(:center)
+    assert page.evaluate_script(<<~JS, credit)
+      (function(link) {
+        const rect = link.getBoundingClientRect();
+        return document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2) === link;
+      })(arguments[0])
+    JS
+  end
+
   [390, 1400].each do |width|
     test "FAQ anchors keep questions below the sticky header at #{width}px" do
       page.driver.browser.execute_cdp('Emulation.setDeviceMetricsOverride', width: width, height: 1000, deviceScaleFactor: 1, mobile: false)

@@ -14,6 +14,9 @@
           %picture
             %source{srcset: "#{image_path("#{base_name}-400w.webp")} 400w, #{image_path("#{base_name}-800w.webp")} 800w, #{image_path("#{base_name}.webp")} 1344w", type: "image/webp", sizes: "(max-width: 767px) 100vw, 50vw"}
             = image_tag post.fetch(:hero_image), alt: post.fetch(:hero_alt), class: "card-img-top h-auto", loading: (is_first ? "eager" : "lazy"), fetchpriority: (is_first ? "high" : nil), width: 1344, height: 756, srcset: "#{image_path("#{base_name}-400w.jpg")} 400w, #{image_path("#{base_name}-800w.jpg")} 800w, #{image_path(post.fetch(:hero_image))} 1344w", sizes: "(max-width: 767px) 100vw, 50vw"
+          - if post[:hero_credit]
+            .small.text-muted.text-center.position-relative.z-2.mt-1
+              = render 'blogs/image_credit', post[:hero_credit]
           .card-body
             .small.text-muted.d-flex.align-items-center.gap-3
               %time{datetime: post[:published_date].iso8601}= l(post[:published_date], format: :long)

@@ -7,13 +7,7 @@
 - sizes = local_assigns.fetch(:sizes, is_hero ? '(max-width: 576px) 100vw, 720px' : '(max-width: 576px) 100vw, 660px')
 - fallback_ext = local_assigns.fetch(:fallback_ext, 'jpg')
 - caption = local_assigns[:caption]
-- credit_prefix = local_assigns[:credit_prefix]
 - credit_label = local_assigns[:credit_label]
-- credit_url = local_assigns[:credit_url]
-- license_prefix = local_assigns[:license_prefix]
-- license_label = local_assigns[:license_label]
-- license_url = local_assigns[:license_url]
-- credit_note = local_assigns[:credit_note]
 
 %figure{class: fig_class}
   %picture
@@ -24,14 +18,4 @@
       - if caption.present?
         %span.blog-image-caption-text= caption
       - if credit_label.present?
-        %small.blog-image-credit
-          - if credit_prefix.present?
-            = "#{credit_prefix} "
-          = credit_url.present? ? link_to(credit_label, credit_url, target: '_blank', rel: 'noopener noreferrer') : credit_label
-          - if license_label.present?
-            = ' · '
-            - if license_prefix.present?
-              = "#{license_prefix} "
-            = license_url.present? ? link_to(license_label, license_url, target: '_blank', rel: 'noopener noreferrer') : license_label
-          - if credit_note.present?
-            = " · #{credit_note}"
+        = render 'blogs/image_credit', local_assigns

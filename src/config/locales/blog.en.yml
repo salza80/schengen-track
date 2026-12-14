@@ -25,6 +25,7 @@ en:
       food_title: Don't miss the food
       hero_alt: Sunlit limestone cliffs and Mediterranean waves at Cape Greco, Cyprus
       hero_caption: Cape Greco coastline, Cyprus
+      hero_credit: Cropped and resized
       highlights:
       - name: Paphos
         description: Wander the UNESCO-listed archaeological park and its detailed Roman mosaics, explore the rock-cut Tombs of the Kings, then catch the sunset at Aphrodite's Rock along the coast.
@@ -56,7 +57,7 @@ en:
       meta_description: Cyprus is on track to join Schengen, with July 2027 as the target. Get the latest news, what it means for travelers, and the island's best travel highlights.
       mosaic_alt: Portraits and birds framed by geometric patterns in a Roman floor mosaic
       mosaic_caption: The Four Seasons mosaic at the House of Dionysos, Paphos
-      mosaic_credit: Photo resized for the web
+      mosaic_credit: Cropped, resized and adjusted for lighting and sharpness
       news_heading: 'The latest news: Cyprus clears a major hurdle'
       news_intro: 'Cyprus joined the EU in 2004, but it has stayed outside Schengen while it prepared its borders and security systems. Here is how the story has moved:'
       news_items:

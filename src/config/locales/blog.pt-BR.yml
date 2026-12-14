@@ -25,6 +25,7 @@ pt-BR:
       food_title: Não deixe de provar a comida
       hero_alt: Falésias de calcário ensolaradas e ondas do Mediterrâneo no Cabo Greco, Chipre
       hero_caption: Costa do Cabo Greco, Chipre
+      hero_credit: Foto recortada e redimensionada
       highlights:
       - name: Pafos
         description: Passeie pelo parque arqueológico tombado pela UNESCO com seus detalhados mosaicos romanos, explore as Tumbas dos Reis escavadas na rocha e veja o pôr do sol na Pedra de Afrodite.
@@ -56,7 +57,7 @@ pt-BR:
       meta_description: O Chipre está a caminho de Schengen, com julho de 2027 como meta. Veja as últimas notícias, o que muda para viajantes e os destaques da ilha.
       mosaic_alt: Retratos e aves em molduras geométricas em um mosaico de piso romano
       mosaic_caption: O mosaico das Quatro Estações na Casa de Dionísio, em Pafos
-      mosaic_credit: Foto redimensionada para a web
+      mosaic_credit: Foto recortada e redimensionada com ajustes de luz e nitidez
       news_heading: 'Últimas notícias: o Chipre supera uma etapa importante'
       news_intro: 'O Chipre entrou na UE em 2004, mas ficou fora de Schengen enquanto preparava suas fronteiras e sistemas de segurança. Veja como a história avançou:'
       news_items:

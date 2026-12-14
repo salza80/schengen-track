@@ -14,6 +14,15 @@ class BlogsController < ApplicationController
       description: -> { I18n.t('blog.cyprusSchengen.meta_description') },
       hero_image: 'cyprus-coast.jpg',
       hero_alt_key: 'blog.cyprusSchengen.hero_alt',
+      hero_credit: lambda {
+        {
+          credit_label: 'kallerna / Wikimedia Commons',
+          credit_url: 'https://commons.wikimedia.org/wiki/File:Cape_Greco_view_1.jpg',
+          license_label: 'CC BY-SA 4.0',
+          license_url: 'https://creativecommons.org/licenses/by-sa/4.0/',
+          credit_note: I18n.t('blog.cyprusSchengen.hero_credit')
+        }
+      },
       citations: [
         ApplicationController::CYPRUS_SCHENGEN_READINESS_SOURCE_URL,
         ApplicationController::CYPRUS_SCHENGEN_PARLIAMENT_SOURCE_URL,
@@ -60,7 +69,8 @@ class BlogsController < ApplicationController
       post.merge(
         title: I18n.t(post[:title_key]),
         description: post.fetch(:description).call,
-        hero_alt: I18n.t(post[:hero_alt_key])
+        hero_alt: I18n.t(post.fetch(:hero_alt_key)),
+        hero_credit: post[:hero_credit]&.call
       )
     end
   end
@@ -97,7 +107,7 @@ class BlogsController < ApplicationController
       end
     }
   end
-  
+
   def set_blog_meta_tags(slug)
     article_url = canonical_url(seo_canonical_path)
     hero_image = @current_post.fetch(:hero_image)

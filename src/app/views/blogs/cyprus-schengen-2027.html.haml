@@ -5,7 +5,7 @@
     .col-lg-3{role: "complementary"}
       = render 'blogs/sidebar'
 
-  %div{class: (has_multiple_posts ? 'col-lg-9' : 'col-12'), role: "main"}
+  %div{class: (has_multiple_posts ? 'col-lg-9' : 'col-12')}
     .blog-article
       -# Breadcrumb navigation and schema (hidden but accessible)
       .visually-hidden
@@ -36,10 +36,7 @@
           width: 1344,
           height: 756,
           caption: t('blog.cyprusSchengen.hero_caption'),
-          credit_label: 'kallerna / Wikimedia Commons',
-          credit_url: 'https://commons.wikimedia.org/wiki/File:Cape_Greco_view_1.jpg',
-          license_label: 'CC BY-SA 4.0',
-          license_url: 'https://creativecommons.org/licenses/by-sa/4.0/'
+          **@current_post.fetch(:hero_credit)
 
         .article-content
           %section.intro-section
@@ -147,14 +144,4 @@
                 = link_to t('blog.cyprusSchengen.related_extended_link'), blog_path(locale: blog_locale, slug: 'extended-schengen-stay'), class: "link-dark text-decoration-underline me-3"
                 = link_to t('blog.extendedTravel.schengenAboutLink'), about_path(locale: I18n.locale), class: "link-dark text-decoration-underline"
 
-        %footer.article-footer
-          .share-section
-            %h4= t('blog.extendedTravel.shareHeading')
-            .share-buttons
-              %a.share-btn.x-twitter{href: "#", target: "_blank", rel: "noopener noreferrer", data: {share: "twitter"}}
-                %i.fa-brands.fa-x-twitter
-              %a.share-btn.facebook{href: "#", target: "_blank", rel: "noopener noreferrer", data: {share: "facebook"}}
-                %i.fa-brands.fa-facebook
-              %a.share-btn.linkedin{href: "#", target: "_blank", rel: "noopener noreferrer", data: {share: "linkedin"}}
-                %i.fa-brands.fa-linkedin
-          = render 'blogs/more_articles'
+        = render 'blogs/article_footer'

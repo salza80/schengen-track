@@ -25,6 +25,7 @@ fr:
       food_title: 'À ne pas manquer : la cuisine'
       hero_alt: Falaises calcaires ensoleillées et vagues méditerranéennes au Cap Greco, Chypre
       hero_caption: Côte du Cap Greco, Chypre
+      hero_credit: Photo recadrée et redimensionnée
       highlights:
       - name: Paphos
         description: Flânez dans le parc archéologique classé par l’UNESCO et ses mosaïques romaines très détaillées, explorez les Tombeaux des Rois taillés dans la roche, puis admirez le coucher de soleil au Rocher d’Aphrodite.
@@ -56,7 +57,7 @@ fr:
       meta_description: Chypre est en route vers Schengen, avec juillet 2027 comme objectif. Dernières actualités, ce qui change pour les voyageurs et les incontournables de l’île.
       mosaic_alt: Portraits et oiseaux encadrés de motifs géométriques sur une mosaïque romaine au sol
       mosaic_caption: La mosaïque des Quatre Saisons dans la maison de Dionysos à Paphos
-      mosaic_credit: Photo redimensionnée pour le web
+      mosaic_credit: Photo recadrée et redimensionnée, luminosité et netteté ajustées
       news_heading: 'Dernières actualités : Chypre franchit une étape importante'
       news_intro: 'Chypre a rejoint l’UE en 2004, mais elle est restée hors Schengen le temps de préparer ses frontières et ses systèmes de sécurité. Voici les grandes étapes :'
       news_items:

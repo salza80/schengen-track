@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  get 'manifest.webmanifest', to: 'pwa#manifest', defaults: { format: :json }
+  get 'sw.js', to: 'pwa#service_worker', defaults: { format: :js }
   get 'openapi.json', to: 'api/docs#openapi', defaults: { format: :json }
 
   namespace :api do

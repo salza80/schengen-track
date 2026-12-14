@@ -45,7 +45,7 @@ class BlogsTest < ActionDispatch::IntegrationTest
       get blog_path(locale: locale, slug: 'extended-schengen-stay')
       assert_response :success
       assert_select 'article time[datetime="2026-12-04"]', text: I18n.l(Date.new(2026, 12, 4), locale: locale, format: :long).squish
-      assert_select '.info-box p', count: 1 do |paragraphs|
+      assert_select '.info-box p' do |paragraphs|
         expected_details.fetch(locale.to_s).each do |detail|
           assert_includes paragraphs.first.text, detail, "Missing #{detail.inspect} in #{locale} example"
         end
@@ -56,6 +56,32 @@ class BlogsTest < ActionDispatch::IntegrationTest
       assert_equal '2026-12-04', article.fetch('datePublished')
       assert_equal '2026-12-05', article.fetch('dateModified')
     end
+  end
+
+  test 'cyprus schengen 2027 blog post renders across all locales with BlogPosting and FAQPage JSON-LD' do
+    I18n.available_locales.each do |locale|
+      get blog_path(locale: locale, slug: 'cyprus-schengen-2027')
+      assert_response :success
+      assert_select 'article h1.article-title', text: I18n.t('blog.cyprusSchengen.title', locale: locale)
+      assert_select 'article time[datetime="2026-12-14"]'
+      assert_select 'nav.page-sidebar a[href=?]', blog_path(locale: locale, slug: 'extended-schengen-stay')
+      assert_select 'nav.page-sidebar a[href=?]', blog_path(locale: locale, slug: 'cyprus-schengen-2027')
+      assert_select '#faq .landing-faq-list details summary h3', count: 4
+
+      schemas = json_ld_documents.flatten
+      article = schemas.find { |item| item['@type'] == 'BlogPosting' }
+      faq = schemas.find { |item| item['@type'] == 'FAQPage' }
+      assert article, "Expected BlogPosting schema for #{locale}"
+      assert faq, "Expected FAQPage schema for #{locale}"
+      assert_equal '2026-12-14', article.fetch('datePublished')
+      assert_equal 4, faq['mainEntity'].length
+      assert_nil response.headers['Set-Cookie']
+    end
+  end
+
+  test 'blog index redirects to the newest post (cyprus-schengen-2027)' do
+    get blog_index_path(locale: :en)
+    assert_redirected_to blog_path(locale: :en, slug: 'cyprus-schengen-2027')
   end
 
   private

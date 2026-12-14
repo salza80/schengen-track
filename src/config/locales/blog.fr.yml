@@ -1,6 +1,48 @@
 ---
 fr:
   blog:
+    cyprusSchengen:
+      borders_heading: Qu’en est-il de la Ligne verte, des bases britanniques et de l’EES ?
+      borders_p1: Chypre dispose de règles frontalières particulières en raison de la Ligne verte supervisée par l’ONU et des bases souveraines britanniques d’Akrotiri et Dhekelia. La Commission européenne a confirmé que ces exigences techniques sont remplies et le Conseil de l’UE formalisera les normes de contrôle lors de la décision finale.
+      borders_p2: Aujourd’hui, Chypre n’utilise pas encore le système EES (Entry/Exit System) et les passeports hors UE restent tamponnés manuellement. Après son adhésion complète, ses frontières extérieures passeront au même suivi numérique EES que les 29 autres pays Schengen.
+      callout_body: 'Vous planifiez un voyage en 2027 ? Chypre a validé les contrôles techniques Schengen en décembre 2026 et vise juillet 2027 — '
+      callout_link: lire notre mise à jour Chypre Schengen 2027
+      callout_title: 'Mise à jour 2027 : Chypre et l’espace Schengen'
+      cta_body: Saisissez vos séjours passés et prévus dans et hors de l’espace Schengen (dont Chypre) pour voir exactement vos jours 90/180 restants.
+      cta_title: Planifiez vos séjours en Europe en 2027 sereinement
+      example_body: 'Exemple chiffré : si vous passez 90 jours en Espagne et en Italie du 1er janvier au 31 mars 2027, vous pouvez actuellement séjourner à Chypre (hors Schengen) d’avril à juin pendant que vos jours d’hiver sortent de la fenêtre de 180 jours. Si Chypre rejoint Schengen le 1er juillet 2027, tout séjour à partir de cette date compterait dans le quota commun de 90 jours.'
+      example_title: 'Exemple 2027 : Chypre aujourd’hui vs après adhésion'
+      faq:
+        q1:
+          answer: Non. En décembre 2026, Chypre est un État membre de l’UE hors de l’espace Schengen. Les séjours à Chypre ne comptent donc pas encore dans votre limite Schengen de 90/180 jours.
+          question: Chypre fait-elle partie de l’espace Schengen actuellement ?
+        q2:
+          answer: Le 1er décembre 2026, la Commission européenne a conclu que Chypre a satisfait aux 120 recommandations techniques. Les dirigeants visent le 1er juillet 2027, mais l’adhésion nécessite encore un vote unanime du Conseil de l’UE après consultation du Parlement européen.
+          question: Quand Chypre rejoindra-t-elle l’espace Schengen ?
+        q3:
+          answer: Les jours passés à Chypre avant la date officielle d’adhésion ne comptent pas rétroactivement. Une fois l’adhésion effective, les jours à Chypre partageront le même quota de 90 jours sur 180 jours avec les 29 autres pays Schengen.
+          question: Mes séjours passés ou prévus à Chypre comptent-ils dans mes 90 jours Schengen ?
+        q4:
+          answer: Oui. Chypre applique sa propre limite de court séjour (en général jusqu’à 90 jours sur 180 jours pour les voyageurs exemptés de visa) et continue de tamponner manuellement les passeports hors UE jusqu’à son intégration.
+          question: Chypre a-t-elle sa propre limite de séjour avant d’entrer dans Schengen ?
+      faq_heading: Questions fréquentes sur Chypre et Schengen
+      hero_alt: Côte méditerranéenne et port à Chypre avec eau turquoise et falaises ensoleillées
+      impact_heading: Ce qui change pour votre quota 90/180 jours
+      impact_p1: Depuis des années, les voyageurs exemptés de visa utilisent Chypre comme escale hors Schengen pour mettre leur compteur Schengen en pause. Aujourd’hui encore, Chypre dispose de son propre quota et ne réduit pas vos 90 jours Schengen.
+      impact_p2: Dès que le Conseil de l’UE fixera une date contraignante et que Chypre deviendra le 30e membre, les séjours à partir de cette date compteront avec la France, l’Espagne, l’Italie, la Grèce et tout l’espace Schengen. D’ici là, le Calculateur Schengen maintient Chypre hors Schengen.
+      lead: Le 1er décembre 2026, la Commission européenne a officiellement conclu que Chypre remplit toutes les conditions techniques pour rejoindre l’espace Schengen. Avec un objectif politique fixé au 1er juillet 2027, voici ce qui est confirmé et l’impact sur vos 90/180 jours.
+      meta_description: Chypre a validé les critères techniques Schengen en déc. 2026 (objectif juillet 2027). Découvrez si Chypre compte aujourd’hui dans vos 90/180 jours.
+      related_extended_link: Lire notre guide pour prolonger son séjour en Europe
+      source_calculator: Calculateur et guide de court séjour de la Commission européenne
+      source_schengen_area: Commission européenne — Présentation de l’espace Schengen
+      source_visa_reg: Règlement officiel (UE) 2018/1806 sur les visas
+      sources_heading: Sources officielles
+      status_box_body: En décembre 2026, Chypre ne fait PAS ENCORE partie de l’espace Schengen. Les séjours à Chypre ne comptent pas aujourd’hui dans vos 90/180 jours. L’adhésion requiert encore un vote unanime du Conseil de l’UE.
+      status_box_title: 'Statut actuel (décembre 2026) : Toujours hors Schengen'
+      timeline_heading: 'Calendrier : Feu vert technique vs approbation finale'
+      timeline_p1: Entre 2019 et 2023, Chypre a passé les évaluations Schengen sur les frontières extérieures, le SIS, la protection des données et la politique des visas. Le 1er décembre 2026, la Commission a confirmé que les 120 recommandations techniques étaient satisfaites.
+      timeline_p2: Toutefois, l’adhésion juridique exige une décision unanime du Conseil de l’Union européenne après consultation du Parlement européen. Le 1er juillet 2027 reste un objectif politique tant que le Conseil n’a pas voté.
+      title: 'Chypre dans Schengen (2027) : Guide de la règle 90/180 jours'
     extendedTravel:
       accessibilityContent: Avant de réserver, consultez les conseils aux voyageurs de votre gouvernement et les conditions d’entrée de la destination qui s’appliquent à votre passeport.
       conclusionContent: Armé d'une planification stratégique et d'une compréhension claire des réglementations Schengen, vous pouvez transformer votre rêve européen en une réalité durable. Plongez dans la riche diversité de l'Europe tout en restant dans les limites légales de votre visa touristique Schengen. Voici une aventure prolongée remplie de moments inoubliables !

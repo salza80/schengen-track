@@ -1,6 +1,48 @@
 ---
 es:
   blog:
+    cyprusSchengen:
+      borders_heading: "¿Qué pasa con la Línea Verde, las bases británicas y el EES?"
+      borders_p1: Chipre cuenta con normas fronterizas específicas por la Línea Verde supervisada por la ONU y las bases soberanas británicas de Akrotiri y Dhekelia. La Comisión Europea confirmó que Chipre cumplió estos requisitos técnicos y el Consejo de la UE formalizará los controles en la decisión final de adhesión.
+      borders_p2: Hoy Chipre todavía no utiliza el Sistema de Entradas y Salidas (EES), por lo que los pasaportes no comunitarios siguen sellándose manualmente. Cuando se incorpore plenamente a Schengen, sus fronteras exteriores pasarán al mismo registro digital EES que los otros 29 países.
+      callout_body: "¿Planeas viajar en 2027? Chipre superó los controles técnicos de Schengen en diciembre de 2026 y apunta a julio de 2027 — "
+      callout_link: lee nuestra guía sobre Chipre y Schengen 2027
+      callout_title: 'Actualización 2027: Chipre y el espacio Schengen'
+      cta_body: Introduce tus viajes pasados y planeados dentro y fuera de Schengen (incluido Chipre) para ver tus días restantes exactos bajo la regla 90/180.
+      cta_title: Planifica tus viajes por Europa en 2027 con seguridad
+      example_body: 'Ejemplo práctico: si pasas 90 días en España e Italia del 1 de enero al 31 de marzo de 2027, hoy puedes pasar de abril a junio en Chipre (fuera de Schengen) mientras esos días salen de tu ventana de 180 días. Si Chipre se une el 1 de julio de 2027, las estancias a partir de esa fecha contarían dentro del límite común de 90 días.'
+      example_title: 'Ejemplo 2027: Usar Chipre hoy vs. tras la adhesión'
+      faq:
+        q1:
+          answer: No. A diciembre de 2026, Chipre es miembro de la UE fuera del espacio Schengen, por lo que las estancias en Chipre todavía no cuentan para tus 90 días en 180 días.
+          question: "¿Está Chipre en el espacio Schengen ahora mismo?"
+        q2:
+          answer: El 1 de diciembre de 2026 la Comisión Europea confirmó que Chipre cumplió las 120 recomendaciones técnicas. Los líderes políticos apuntan al 1 de julio de 2027, pero la entrada requiere una votación unánime del Consejo de la UE tras consultar al Parlamento Europeo.
+          question: "¿Cuándo entrará Chipre en el espacio Schengen?"
+        q3:
+          answer: Los días pasados en Chipre antes de la fecha oficial de adhesión no cuentan retroactivamente. Una vez entre formalmente, los días en Chipre compartirán el mismo límite de 90 días en 180 con los otros 29 países Schengen.
+          question: "¿Cuentan las estancias pasadas o planeadas en Chipre para mis 90 días Schengen?"
+        q4:
+          answer: Sí. Chipre mantiene su propio límite independiente de estancia corta (normalmente hasta 90 días en 180 días para viajeros exentos de visa) y sigue sellando pasaportes manualmente hasta su adhesión.
+          question: "¿Tiene Chipre su propio límite de estancia antes de entrar en Schengen?"
+      faq_heading: Preguntas frecuentes sobre Chipre y Schengen
+      hero_alt: Costa mediterránea y puerto en Chipre con agua turquesa y acantilados soleados
+      impact_heading: Qué cambia para tu límite de 90/180 días
+      impact_p1: Durante años, viajeros exentos de visa han usado Chipre como destino soleado fuera de Schengen para pausar su contador mientras vencen días anteriores. Hoy Chipre sigue teniendo su propio límite independiente y no consume tus 90 días Schengen.
+      impact_p2: Cuando el Consejo de la UE fije una fecha oficial y Chipre se convierta en el miembro número 30, las estancias desde esa fecha compartirán el mismo límite de 90 días con Francia, España, Italia, Grecia y el resto de Schengen. Hasta entonces, la Calculadora Schengen mantiene a Chipre como no Schengen.
+      lead: El 1 de diciembre de 2026, la Comisión Europea concluyó que Chipre cumple todos los requisitos técnicos para unirse al espacio Schengen. Con el objetivo político puesto en el 1 de julio de 2027, te explicamos qué está confirmado y cómo afecta a tus días 90/180.
+      meta_description: Chipre superó los controles técnicos de Schengen en dic. 2026 con meta en julio 2027. Descubre si Chipre cuenta hoy para tus 90/180 días.
+      related_extended_link: Leer nuestra guía para estancias largas en Europa
+      source_calculator: Calculadora y guía oficial de estancia corta de la Comisión Europea
+      source_schengen_area: Comisión Europea — Información sobre el espacio Schengen
+      source_visa_reg: Reglamento oficial (UE) 2018/1806 sobre requisitos de visado
+      sources_heading: Fuentes oficiales
+      status_box_body: A diciembre de 2026, Chipre TODAVÍA NO forma parte del espacio Schengen. Las estancias allí no cuentan hoy para tus 90/180 días. La adhesión aún requiere voto unánime del Consejo de la UE.
+      status_box_title: 'Estado actual (diciembre 2026): Aún fuera de Schengen'
+      timeline_heading: 'Calendario: Luz verde técnica vs. aprobación final'
+      timeline_p1: Entre 2019 y 2023, Chipre completó evaluaciones Schengen sobre fronteras exteriores, SIS, protección de datos y política de visados. El 1 de diciembre de 2026, la Comisión confirmó que se cumplieron las 120 recomendaciones técnicas.
+      timeline_p2: Sin embargo, el paso legal definitivo exige una decisión unánime del Consejo de la Unión Europea previa consulta al Parlamento Europeo. El 1 de julio de 2027 es un objetivo político, no una fecha vinculante hasta que vote el Consejo.
+      title: 'Chipre y Schengen (2027): Guía de la regla 90/180 días'
     extendedTravel:
       accessibilityContent: Antes de reservar, consulta las recomendaciones de viaje de tu gobierno y los requisitos de entrada del destino para tu pasaporte.
       conclusionContent: Armado con una planificación estratégica y un claro entendimiento de las regulaciones de Schengen, puedes transformar tu sueño europeo en una realidad duradera. Sumérgete en la rica diversidad de Europa mientras te mantienes dentro de los límites legales de tu visa de turista Schengen. ¡Aquí hay una aventura extendida llena de momentos inolvidables!

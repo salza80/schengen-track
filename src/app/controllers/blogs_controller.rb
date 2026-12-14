@@ -6,12 +6,22 @@ class BlogsController < ApplicationController
   # Blog posts registry - add new posts here (most recent first)
   BLOG_POSTS = [
     {
+      slug: 'cyprus-schengen-2027',
+      published_date: Date.new(2026, 12, 14),
+      modified_date: Date.new(2026, 12, 14),
+      reading_time: 6,
+      title_key: 'blog.cyprusSchengen.title',
+      description_key: 'blog.cyprusSchengen.meta_description',
+      hero_image: 'cyprus-coast.jpg'
+    },
+    {
       slug: 'extended-schengen-stay',
       published_date: Date.new(2026, 12, 4),
       modified_date: Date.new(2026, 12, 5),
       reading_time: 8,
       title_key: 'blog.extendedTravel.title',
-      description_key: 'blog.extendedTravel.introduction'
+      description_key: 'blog.extendedTravel.introduction',
+      hero_image: 'switzerland.jpg'
     }
     # Future posts added here, newest first
   ].freeze
@@ -52,43 +62,67 @@ class BlogsController < ApplicationController
   end
   
   def set_blog_meta_tags(slug)
-    case slug
-    when 'extended-schengen-stay'
-      article_url = canonical_url(seo_canonical_path)
+    return unless @current_post
 
-      @meta_description = I18n.t('blog.extendedTravel.introduction').truncate(160)
-      @meta_title = I18n.t('blog.extendedTravel.title')
-      @og_type = 'article'
-      @og_url = "https://#{request.host_with_port}#{seo_canonical_path}"
-      # Use full URL for og:image (required for Facebook)
-      image_path = view_context.asset_path('switzerland.jpg')
-      @og_image = "https://#{request.host_with_port}#{image_path}"
-      @og_site_name = I18n.t('common.schengen_calculator')
-      published_date = @current_post.fetch(:published_date)
-      modified_date = @current_post.fetch(:modified_date, published_date)
-      @article_published_time = "#{published_date.iso8601}T00:00:00Z"
-      @article_modified_time = "#{modified_date.iso8601}T00:00:00Z"
-      @json_ld_data = [
-        {
-          "@context" => "https://schema.org",
-          "@type" => "BlogPosting",
-          "@id" => "#{article_url}#article",
-          "mainEntityOfPage" => {
-            "@type" => "WebPage",
-            "@id" => article_url
-          },
-          "headline" => @meta_title,
-          "description" => @meta_description,
-          "image" => canonical_asset_url('switzerland.jpg'),
-          "author" => organization_schema,
-          "publisher" => organization_schema(include_logo: true),
-          "datePublished" => published_date.iso8601,
-          "dateModified" => modified_date.iso8601,
-          "inLanguage" => I18n.locale.to_s,
-          "citation" => BLOG_OFFICIAL_SOURCE_URLS
-        }
-      ]
+    article_url = canonical_url(seo_canonical_path)
+    hero_image = @current_post.fetch(:hero_image)
+
+    @meta_description = I18n.t(@current_post[:description_key]).truncate(160)
+    @meta_title = I18n.t(@current_post[:title_key])
+    @og_type = 'article'
+    @og_url = "https://#{request.host_with_port}#{seo_canonical_path}"
+    # Use full URL for og:image (required for Facebook)
+    image_path = view_context.asset_path(hero_image)
+    @og_image = "https://#{request.host_with_port}#{image_path}"
+    @og_site_name = I18n.t('common.schengen_calculator')
+    published_date = @current_post.fetch(:published_date)
+    modified_date = @current_post.fetch(:modified_date, published_date)
+    @article_published_time = "#{published_date.iso8601}T00:00:00Z"
+    @article_modified_time = "#{modified_date.iso8601}T00:00:00Z"
+
+    @json_ld_data = [
+      {
+        "@context" => "https://schema.org",
+        "@type" => "BlogPosting",
+        "@id" => "#{article_url}#article",
+        "mainEntityOfPage" => {
+          "@type" => "WebPage",
+          "@id" => article_url
+        },
+        "headline" => @meta_title,
+        "description" => @meta_description,
+        "image" => canonical_asset_url(hero_image),
+        "author" => organization_schema,
+        "publisher" => organization_schema(include_logo: true),
+        "datePublished" => published_date.iso8601,
+        "dateModified" => modified_date.iso8601,
+        "inLanguage" => I18n.locale.to_s,
+        "citation" => BLOG_OFFICIAL_SOURCE_URLS
+      }
+    ]
+
+    if slug == 'cyprus-schengen-2027'
+      @json_ld_data << cyprus_faq_schema(article_url)
     end
+  end
+
+  def cyprus_faq_schema(article_url)
+    {
+      "@context" => "https://schema.org",
+      "@type" => "FAQPage",
+      "@id" => "#{article_url}#faq",
+      "inLanguage" => I18n.locale.to_s,
+      "mainEntity" => %w[q1 q2 q3 q4].map do |key|
+        {
+          "@type" => "Question",
+          "name" => I18n.t("blog.cyprusSchengen.faq.#{key}.question"),
+          "acceptedAnswer" => {
+            "@type" => "Answer",
+            "text" => I18n.t("blog.cyprusSchengen.faq.#{key}.answer")
+          }
+        }
+      end
+    }
   end
 
 end

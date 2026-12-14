@@ -1,0 +1,120 @@
+- title t('blog.cyprusSchengen.title')
+- content_for :meta_description, t('blog.cyprusSchengen.meta_description').truncate(160)
+
+- has_multiple_posts = @blog_posts.size > 1
+.row.justify-content-center
+  - if has_multiple_posts
+    .col-lg-3{role: "complementary"}
+      = render 'blogs/sidebar'
+
+  %div{class: (has_multiple_posts ? 'col-lg-9' : 'col-12'), role: "main"}
+    .blog-article
+      -# Breadcrumb navigation and schema (hidden but accessible)
+      .visually-hidden
+        - breadcrumbs = [{ name: t('common.home'), url: root_url(locale: I18n.locale) }, { name: t('common.blog'), url: blog_index_url(locale: I18n.locale) }, { name: t('blog.cyprusSchengen.title'), url: blog_url(slug: 'cyprus-schengen-2027', locale: I18n.locale) }]
+        = render_breadcrumbs(breadcrumbs)
+
+      %article
+        %header.article-header
+          %h1.article-title= t('blog.cyprusSchengen.title')
+          .article-meta
+            .meta-item
+              %i.fa.fa-user{"aria-hidden" => "true"}
+              %span= t('common.schengen_calculator')
+            .meta-item
+              %i.fa.fa-calendar{"aria-hidden" => "true"}
+              %time{datetime: @current_post.fetch(:published_date).iso8601}= l(@current_post.fetch(:published_date), format: :long)
+            .meta-item
+              %i.fa.fa-clock{"aria-hidden" => "true"}
+              %span= t('blog.index.reading_time', minutes: @current_post.fetch(:reading_time))
+
+        .article-hero
+          %picture
+            %source{srcset: "#{image_path('cyprus-coast-400w.webp')} 400w, #{image_path('cyprus-coast-800w.webp')} 800w, #{image_path('cyprus-coast.webp')} 1344w", type: "image/webp", sizes: "(max-width: 576px) 100vw, (max-width: 992px) 90vw, 1200px"}
+            = image_tag("cyprus-coast.jpg", class: "hero-image", alt: t('blog.cyprusSchengen.hero_alt'), loading: "eager", fetchpriority: "high", width: 1344, height: 756, srcset: "#{image_path('cyprus-coast-400w.jpg')} 400w, #{image_path('cyprus-coast-800w.jpg')} 800w, #{image_path('cyprus-coast.jpg')} 1344w", sizes: "(max-width: 576px) 100vw, (max-width: 992px) 90vw, 1200px")
+
+        .article-content
+          %section.intro-section
+            %p.lead= t('blog.cyprusSchengen.lead')
+
+            .info-box
+              %h4
+                %i.fa.fa-info-circle{"aria-hidden" => "true"}
+                = t('blog.cyprusSchengen.status_box_title')
+              %p= t('blog.cyprusSchengen.status_box_body')
+
+          %section
+            %h2= t('blog.cyprusSchengen.timeline_heading')
+            %p= t('blog.cyprusSchengen.timeline_p1')
+            %p= t('blog.cyprusSchengen.timeline_p2')
+
+          %section
+            %h2= t('blog.cyprusSchengen.impact_heading')
+            %p= t('blog.cyprusSchengen.impact_p1')
+            %p= t('blog.cyprusSchengen.impact_p2')
+
+            .tip-box
+              %h4
+                %i.fa.fa-lightbulb{"aria-hidden" => "true"}
+                = t('blog.cyprusSchengen.example_title')
+              %p= t('blog.cyprusSchengen.example_body')
+
+          %section
+            %h2= t('blog.cyprusSchengen.borders_heading')
+            %p= t('blog.cyprusSchengen.borders_p1')
+            %p= t('blog.cyprusSchengen.borders_p2')
+
+          %section#faq
+            %h2= t('blog.cyprusSchengen.faq_heading')
+            .landing-faq-list
+              %details#cyprus-faq-q1{open: true}
+                %summary
+                  %h3= t('blog.cyprusSchengen.faq.q1.question')
+                .landing-faq-answer
+                  %p= t('blog.cyprusSchengen.faq.q1.answer')
+              %details#cyprus-faq-q2
+                %summary
+                  %h3= t('blog.cyprusSchengen.faq.q2.question')
+                .landing-faq-answer
+                  %p= t('blog.cyprusSchengen.faq.q2.answer')
+              %details#cyprus-faq-q3
+                %summary
+                  %h3= t('blog.cyprusSchengen.faq.q3.question')
+                .landing-faq-answer
+                  %p= t('blog.cyprusSchengen.faq.q3.answer')
+              %details#cyprus-faq-q4
+                %summary
+                  %h3= t('blog.cyprusSchengen.faq.q4.question')
+                .landing-faq-answer
+                  %p= t('blog.cyprusSchengen.faq.q4.answer')
+
+          %section
+            %h2= t('blog.cyprusSchengen.sources_heading')
+            %ul
+              %li= link_to t('blog.cyprusSchengen.source_schengen_area'), ApplicationController::SCHENGEN_AREA_SOURCE_URL, target: "_blank", rel: "noopener noreferrer"
+              %li= link_to t('blog.cyprusSchengen.source_calculator'), ApplicationController::SHORT_STAY_CALCULATOR_SOURCE_URL, target: "_blank", rel: "noopener noreferrer"
+              %li= link_to t('blog.cyprusSchengen.source_visa_reg'), ApplicationController::VISA_REQUIREMENTS_SOURCE_URL, target: "_blank", rel: "noopener noreferrer"
+
+          %section.cta-section
+            .cta-box
+              %h3
+                %i.fa.fa-calculator{"aria-hidden" => "true"}
+                = t('blog.cyprusSchengen.cta_title')
+              %p= t('blog.cyprusSchengen.cta_body')
+              = link_to calculator_visits_path(locale: I18n.locale), class: "btn btn-add cta-button" do
+                = t('blog.extendedTravel.schengenButtonTitle')
+                %i.fa.fa-arrow-right{"aria-hidden" => "true"}
+              %p.mt-3
+                = link_to t('blog.cyprusSchengen.related_extended_link'), blog_path(locale: I18n.locale, slug: 'extended-schengen-stay'), class: "link-dark text-decoration-underline me-3"
+                = link_to t('blog.extendedTravel.schengenAboutLink'), about_path(locale: I18n.locale), class: "link-dark text-decoration-underline"
+
+        %footer.article-footer
+          .share-section
+            %h4= t('blog.extendedTravel.shareHeading')
+            .share-buttons
+              %a.share-btn.x-twitter{href: "#", target: "_blank", rel: "noopener noreferrer", data: {share: "twitter"}}
+                %i.fa-brands.fa-x-twitter
+              %a.share-btn.facebook{href: "#", target: "_blank", rel: "noopener noreferrer", data: {share: "facebook"}}
+                %i.fa-brands.fa-facebook
+              %a.share-btn.linkedin{href: "#", target: "_blank", rel: "noopener noreferrer", data: {share: "linkedin"}}
+                %i.fa-brands.fa-linkedin

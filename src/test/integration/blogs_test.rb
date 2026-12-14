@@ -111,11 +111,23 @@ class BlogsTest < ActionDispatch::IntegrationTest
       get "#{prefix}/blog"
       assert_response :success
       assert_select 'h1', text: I18n.t('blog.index.heading', locale: locale)
+      assert_select 'title', text: "#{I18n.t('blog.index.heading', locale: locale)} | #{I18n.t('common.schengen_calculator', locale: locale)}"
+      assert_select 'meta[name=description][content=?]', I18n.t('blog.index.meta_description', locale: locale)
+      assert_select 'meta[property="og:site_name"][content=?]', I18n.t('common.schengen_calculator', locale: locale)
       assert_select 'link[rel=canonical][href=?]', "https://www.example.com#{prefix}/blog"
       assert_select 'link[hreflang=x-default][href=?]', 'https://www.example.com/blog'
+      assert_select 'article picture source[type="image/webp"]', count: 2
       %w[extended-schengen-stay cyprus-schengen-2027].each do |slug|
         assert_select 'article h2 a[href=?]', "#{prefix}/blog/#{slug}"
       end
+
+      schemas = json_ld_documents.flatten
+      blog_schema = schemas.find { |item| item['@type'] == 'Blog' }
+      breadcrumbs = schemas.find { |item| item['@type'] == 'BreadcrumbList' }
+      assert blog_schema, "Expected Blog JSON-LD schema for #{locale}"
+      assert breadcrumbs, "Expected BreadcrumbList JSON-LD schema for #{locale}"
+      assert_equal "https://schengen-calculator.com#{prefix}/blog#blog", blog_schema['@id']
+      assert_equal 2, blog_schema.fetch('blogPost').size
     end
   end
 

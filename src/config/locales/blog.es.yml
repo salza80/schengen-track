@@ -140,5 +140,6 @@ es:
     index:
       description: Descubre qué cambia en el espacio Schengen, explora destinos y organiza tus viajes según la regla de los 90 días en 180.
       heading: Noticias y guías de viaje sobre Schengen
+      meta_description: Noticias del espacio Schengen, guías sobre la regla de los 90/180 días y consejos para viajar por Europa, desde la adhesión de Chipre hasta estancias más largas.
       reading_time: "%{minutes} min de lectura"
       title: Artículos del Blog

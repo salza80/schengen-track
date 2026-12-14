@@ -138,5 +138,6 @@ tr:
     index:
       description: Schengen Bölgesi’ndeki değişiklikleri takip edin, yeni yerler keşfedin ve seyahatinizi 180 günde 90 gün kuralına göre planlayın.
       heading: Schengen seyahat haberleri ve rehberleri
+      meta_description: Schengen Bölgesi haberleri, 90/180 gün kuralı rehberleri ve Avrupa seyahat ipuçları — Kıbrıs’ın Schengen sürecinden Avrupa’da daha uzun kalmaya kadar.
       reading_time: "%{minutes} dk okuma"
       title: Blog Yazıları

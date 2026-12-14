@@ -1,12 +1,38 @@
 %section.container.py-4
+  .visually-hidden
+    - breadcrumbs = [{ name: t('common.home'), url: root_url(locale: blog_locale) }, { name: t('common.blog'), url: blog_index_url(locale: blog_locale) }]
+    = render_breadcrumbs(breadcrumbs)
+
   %h1= t('blog.index.heading')
   %p.lead.mb-4= t('blog.index.description')
   .row.g-4
-    - @blog_posts.each do |post|
+    - @blog_posts.each_with_index do |post, index|
+      - base_name = post.fetch(:hero_image).sub(/\.\w+\z/, '')
+      - is_first = index.zero?
       .col-md-6
         %article.card.h-100.shadow-sm
-          = image_tag post.fetch(:hero_image), alt: "", class: "card-img-top h-auto", width: 1344, height: 756
+          %picture
+            %source{srcset: "#{image_path("#{base_name}-400w.webp")} 400w, #{image_path("#{base_name}-800w.webp")} 800w, #{image_path("#{base_name}.webp")} 1344w", type: "image/webp", sizes: "(max-width: 767px) 100vw, 50vw"}
+            = image_tag post.fetch(:hero_image), alt: post.fetch(:hero_alt), class: "card-img-top h-auto", loading: (is_first ? "eager" : "lazy"), fetchpriority: (is_first ? "high" : nil), width: 1344, height: 756, srcset: "#{image_path("#{base_name}-400w.jpg")} 400w, #{image_path("#{base_name}-800w.jpg")} 800w, #{image_path(post.fetch(:hero_image))} 1344w", sizes: "(max-width: 767px) 100vw, 50vw"
           .card-body
-            %time.small.text-muted{datetime: post[:published_date].iso8601}= l(post[:published_date], format: :long)
+            .small.text-muted.d-flex.align-items-center.gap-3
+              %time{datetime: post[:published_date].iso8601}= l(post[:published_date], format: :long)
+              %span
+                %i.fa.fa-clock.me-1{"aria-hidden" => "true"}
+                = t('blog.index.reading_time', minutes: post[:reading_time])
             %h2.h4.mt-2= link_to post[:title], blog_path(locale: blog_locale, slug: post[:slug]), class: "stretched-link"
             %p.card-text= post[:description]
+
+  .blog-article.mt-5
+    .article-content
+      %section.cta-section
+        .cta-box
+          %h2.h3
+            %i.fa.fa-calculator{"aria-hidden" => "true"}
+            = t('common.schengen_calculator')
+          %p= t('blog.extendedTravel.schengenButtonIntro')
+          = link_to calculator_visits_path(locale: I18n.locale), class: "btn btn-add cta-button" do
+            = t('blog.extendedTravel.schengenButtonTitle')
+            %i.fa.fa-arrow-right{"aria-hidden" => "true"}
+          %p.mt-3.mb-0
+            = link_to t('blog.extendedTravel.schengenAboutLink'), about_path(locale: I18n.locale), class: "link-dark text-decoration-underline"

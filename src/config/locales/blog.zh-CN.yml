@@ -138,5 +138,6 @@ zh-CN:
     index:
       description: 了解申根区的最新变化，探索旅行目的地，按照每 180 天内最多停留 90 天的规定安排行程。
       heading: 申根旅行资讯与指南
+      meta_description: 申根区最新旅行资讯、90/180天规则指南及欧洲行程规划建议——涵盖塞浦路斯加入申根动态与延长欧洲停留攻略。
       reading_time: "%{minutes}分钟阅读"
       title: 博客文章

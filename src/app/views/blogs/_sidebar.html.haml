@@ -1,6 +1,6 @@
 %nav.page-sidebar.position-sticky.d-none.d-lg-block
   %h4.title
-    = t('blog.index.title')
+    = link_to t('blog.index.title'), blog_index_path(locale: blog_locale), class: "text-decoration-none text-reset"
   %ul.nav.flex-column.page-sidenav
     - @blog_posts.each do |post|
       %li{class: ('active bg-white' if post[:slug] == @current_slug)}

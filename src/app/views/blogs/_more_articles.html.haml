@@ -1,0 +1,9 @@
+- other_posts = @blog_posts.reject { |post| post[:slug] == @current_slug }
+%nav.d-lg-none.mt-4.pt-3.border-top{"aria-label" => t('blog.index.title')}
+  %h4.h6.mb-2
+    = link_to t('blog.index.title'), blog_index_path(locale: blog_locale), class: "text-decoration-none"
+  - if other_posts.any?
+    %ul.list-unstyled.mb-0
+      - other_posts.each do |post|
+        %li.mb-2
+          = link_to post[:title], blog_path(locale: blog_locale, slug: post[:slug]), class: "text-decoration-underline"

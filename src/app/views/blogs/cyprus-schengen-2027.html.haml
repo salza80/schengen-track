@@ -60,6 +60,9 @@
                   %strong= "#{item[:date]}:"
                   = item[:text]
             %p= t('blog.cyprusSchengen.news_outro')
+            %p.small.text-muted
+              %i.fa.fa-arrow-up-right-from-square.me-1{"aria-hidden" => "true"}
+              = link_to t('blog.cyprusSchengen.source_press_release'), ApplicationController::CYPRUS_SCHENGEN_READINESS_SOURCE_URL, target: "_blank", rel: "noopener noreferrer", class: "text-decoration-underline"
 
           %section
             %h2= t('blog.cyprusSchengen.meaning_heading')
@@ -154,3 +157,4 @@
                 %i.fa-brands.fa-facebook
               %a.share-btn.linkedin{href: "#", target: "_blank", rel: "noopener noreferrer", data: {share: "linkedin"}}
                 %i.fa-brands.fa-linkedin
+          = render 'blogs/more_articles'

@@ -13,6 +13,7 @@ class BlogsController < ApplicationController
       title_key: 'blog.cyprusSchengen.title',
       description: -> { I18n.t('blog.cyprusSchengen.meta_description') },
       hero_image: 'cyprus-coast.jpg',
+      hero_alt_key: 'blog.cyprusSchengen.hero_alt',
       citations: [
         ApplicationController::CYPRUS_SCHENGEN_READINESS_SOURCE_URL,
         ApplicationController::CYPRUS_SCHENGEN_PARLIAMENT_SOURCE_URL,
@@ -29,14 +30,17 @@ class BlogsController < ApplicationController
       reading_time: 8,
       title_key: 'blog.extendedTravel.title',
       description: -> { I18n.t('blog.extendedTravel.meta_description') },
-      hero_image: 'switzerland.jpg'
+      hero_image: 'switzerland.jpg',
+      hero_alt_key: 'blog.extendedTravel.hero_alt'
     }
   ].freeze
   
   def index
     @blog_posts = blog_posts_for_locale
-    @meta_title = t('blog.index.heading')
-    @meta_description = t('blog.index.description')
+    @meta_title = "#{t('blog.index.heading')} | #{t('common.schengen_calculator')}"
+    @meta_description = t('blog.index.meta_description')
+    @og_site_name = I18n.t('common.schengen_calculator')
+    @json_ld_data = [blog_index_schema]
   end
 
   def show
@@ -55,9 +59,43 @@ class BlogsController < ApplicationController
     BLOG_POSTS.sort_by { |post| [-post.fetch(:published_date).jd, post.fetch(:slug)] }.map do |post|
       post.merge(
         title: I18n.t(post[:title_key]),
-        description: post.fetch(:description).call
+        description: post.fetch(:description).call,
+        hero_alt: I18n.t(post[:hero_alt_key])
       )
     end
+  end
+
+  def blog_index_schema
+    index_url = canonical_url(seo_canonical_path)
+    locale_param = I18n.locale == I18n.default_locale ? nil : I18n.locale
+
+    {
+      "@context" => "https://schema.org",
+      "@type" => "Blog",
+      "@id" => "#{index_url}#blog",
+      "url" => index_url,
+      "name" => I18n.t('blog.index.heading'),
+      "description" => @meta_description,
+      "inLanguage" => I18n.locale.to_s,
+      "publisher" => organization_schema(include_logo: true),
+      "blogPost" => @blog_posts.map do |post|
+        post_url = canonical_url(blog_path(locale: locale_param, slug: post.fetch(:slug)))
+        published_date = post.fetch(:published_date)
+        modified_date = post.fetch(:modified_date, published_date)
+
+        {
+          "@type" => "BlogPosting",
+          "@id" => "#{post_url}#article",
+          "url" => post_url,
+          "headline" => post.fetch(:title),
+          "description" => post.fetch(:description),
+          "image" => canonical_asset_url(post.fetch(:hero_image)),
+          "datePublished" => published_date.iso8601,
+          "dateModified" => modified_date.iso8601,
+          "author" => organization_schema
+        }
+      end
+    }
   end
   
   def set_blog_meta_tags(slug)
@@ -69,7 +107,6 @@ class BlogsController < ApplicationController
     @og_image_width = 1344
     @og_image_height = 756
     @og_type = 'article'
-    @og_url = "https://#{request.host_with_port}#{seo_canonical_path}"
     # Use full URL for og:image (required for Facebook)
     image_path = view_context.asset_path(hero_image)
     @og_image = "https://#{request.host_with_port}#{image_path}"

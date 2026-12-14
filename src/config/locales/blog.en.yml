@@ -138,5 +138,6 @@ en:
     index:
       description: Follow changes to the Schengen Area, explore destinations and plan trips around the 90/180-day rule.
       heading: Schengen travel news and guides
+      meta_description: Schengen Area travel news, 90/180-day rule guides, and Europe trip-planning tips — from Cyprus joining Schengen to staying longer in Europe.
       reading_time: "%{minutes} min read"
       title: Blog Posts

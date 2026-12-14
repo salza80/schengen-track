@@ -1,0 +1,37 @@
+- variant = local_assigns.fetch(:variant, :inline)
+- is_hero = variant == :hero
+- is_wide = local_assigns.fetch(:wide, false)
+- full_width = local_assigns.fetch(:full_width, width)
+- img_class = is_hero ? 'hero-image' : 'img-fluid inline-article-image'
+- fig_class = is_hero ? 'article-hero' : (is_wide ? 'figure' : 'figure figure-inline')
+- sizes = local_assigns.fetch(:sizes, is_hero ? '(max-width: 576px) 100vw, 720px' : '(max-width: 576px) 100vw, 660px')
+- fallback_ext = local_assigns.fetch(:fallback_ext, 'jpg')
+- caption = local_assigns[:caption]
+- credit_prefix = local_assigns[:credit_prefix]
+- credit_label = local_assigns[:credit_label]
+- credit_url = local_assigns[:credit_url]
+- license_prefix = local_assigns[:license_prefix]
+- license_label = local_assigns[:license_label]
+- license_url = local_assigns[:license_url]
+- credit_note = local_assigns[:credit_note]
+
+%figure{class: fig_class}
+  %picture
+    %source{srcset: "#{image_path("#{base_name}-400w.webp")} 400w, #{image_path("#{base_name}-800w.webp")} 800w, #{image_path("#{base_name}.webp")} #{full_width}w", type: "image/webp", sizes: sizes}
+    = image_tag("#{base_name}.#{fallback_ext}", class: img_class, alt: alt, loading: (is_hero ? 'eager' : 'lazy'), fetchpriority: (is_hero ? 'high' : nil), width: width, height: height, srcset: "#{image_path("#{base_name}-400w.#{fallback_ext}")} 400w, #{image_path("#{base_name}-800w.#{fallback_ext}")} 800w, #{image_path("#{base_name}.#{fallback_ext}")} #{full_width}w", sizes: sizes)
+  - if caption.present? || credit_label.present?
+    %figcaption.blog-image-caption
+      - if caption.present?
+        %span.blog-image-caption-text= caption
+      - if credit_label.present?
+        %small.blog-image-credit
+          - if credit_prefix.present?
+            = "#{credit_prefix} "
+          = credit_url.present? ? link_to(credit_label, credit_url, target: '_blank', rel: 'noopener noreferrer') : credit_label
+          - if license_label.present?
+            = ' · '
+            - if license_prefix.present?
+              = "#{license_prefix} "
+            = license_url.present? ? link_to(license_label, license_url, target: '_blank', rel: 'noopener noreferrer') : license_label
+          - if credit_note.present?
+            = " · #{credit_note}"

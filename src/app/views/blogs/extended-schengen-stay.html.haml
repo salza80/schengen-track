@@ -25,10 +25,12 @@
               %i.fa.fa-clock
               %span= t('blog.index.reading_time', minutes: 8)
         
-        .article-hero
-          %picture
-            %source{srcset: "#{image_path('switzerland-400w.webp')} 400w, #{image_path('switzerland-800w.webp')} 800w, #{image_path('switzerland.webp')} 1344w", type: "image/webp", sizes: "(max-width: 576px) 100vw, (max-width: 992px) 90vw, 1200px"}
-            = image_tag("switzerland.jpg", class: "hero-image", alt: t('blog.extendedTravel.hero_alt'), loading: "eager", fetchpriority: "high", width: 1344, height: 756, srcset: "#{image_path('switzerland-400w.jpg')} 400w, #{image_path('switzerland-800w.jpg')} 800w, #{image_path('switzerland.jpg')} 1344w", sizes: "(max-width: 576px) 100vw, (max-width: 992px) 90vw, 1200px")
+        = render 'blogs/responsive_image',
+          base_name: 'switzerland',
+          variant: :hero,
+          alt: t('blog.extendedTravel.hero_alt'),
+          width: 1344,
+          height: 756
         
         .article-content
           %section.intro-section
@@ -64,20 +66,21 @@
             
             %p= t('blog.extendedTravel.accessibilityContent')
             
-            .figure
-              %picture
-                %source{srcset: "#{image_path('schengen-countries-map-2025-400w.webp')} 400w, #{image_path('schengen-countries-map-2025-800w.webp')} 800w, #{image_path('schengen-countries-map-2025.webp')} 1600w", type: "image/webp", sizes: "(max-width: 576px) 100vw, (max-width: 992px) 90vw, 1200px"}
-                = image_tag("schengen-countries-map-2025.png", class: "img-fluid", alt: t('blog.extendedTravel.map_alt'), loading: "lazy", width: 1600, height: 1365, srcset: "#{image_path('schengen-countries-map-2025-400w.png')} 400w, #{image_path('schengen-countries-map-2025-800w.png')} 800w, #{image_path('schengen-countries-map-2025.png')} 1600w", sizes: "(max-width: 576px) 100vw, (max-width: 992px) 90vw, 1200px")
-              %figcaption
-                = t('blog.extendedTravel.mapCaption')
-                %br
-                %small
-                  = t('blog.extendedTravel.mapCredit_prefix', author: 'Evan Centanni')
-                  = link_to t('blog.extendedTravel.mapCredit_source'), "https://www.polgeonow.com/2020/03/what-is-schengen-list-countries-map.html", target: "_blank", rel: "noopener"
-                  = '. '
-                  = t('blog.extendedTravel.mapLicense_label')
-                  = ' '
-                  = link_to t('blog.extendedTravel.mapLicense_name'), "https://creativecommons.org/licenses/by-sa/3.0/deed.en", target: "_blank", rel: "noopener"
+            = render 'blogs/responsive_image',
+              base_name: 'schengen-countries-map-2025',
+              fallback_ext: 'png',
+              wide: true,
+              alt: t('blog.extendedTravel.map_alt'),
+              width: 1600,
+              height: 1365,
+              sizes: '(max-width: 576px) 100vw, (max-width: 992px) 90vw, 860px',
+              caption: t('blog.extendedTravel.mapCaption'),
+              credit_prefix: t('blog.extendedTravel.mapCredit_prefix', author: 'Evan Centanni'),
+              credit_label: t('blog.extendedTravel.mapCredit_source'),
+              credit_url: 'https://www.polgeonow.com/2020/03/what-is-schengen-list-countries-map.html',
+              license_prefix: t('blog.extendedTravel.mapLicense_label'),
+              license_label: t('blog.extendedTravel.mapLicense_name'),
+              license_url: 'https://creativecommons.org/licenses/by-sa/3.0/deed.en'
           
           %section
             %h2= t('blog.extendedTravel.maximizingTitle')

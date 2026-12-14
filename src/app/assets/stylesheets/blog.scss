@@ -95,19 +95,51 @@
     }
   }
 
-  // Hero/Banner image
+  // Hero/Banner image (standardized compact framing across all blog posts)
   .article-hero {
     width: 100%;
-    margin-bottom: 2.5rem;
+    max-width: 720px;
+    margin: 0 auto 1.75rem;
 
     .hero-image {
       width: 100%;
-      height: auto;
-      max-height: 430px;
+      height: clamp(190px, 28vw, 280px);
       object-fit: cover;
+      object-position: center;
       border-radius: 1.1rem;
       box-shadow: 0 12px 30px rgba($brand-navy, 0.12);
       display: block;
+    }
+  }
+
+  .blog-image-caption {
+    margin: 0.45rem 0 0;
+    padding-inline: 0.25rem;
+    text-align: center;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: $brand-muted;
+
+    .blog-image-caption-text {
+      display: block;
+      font-style: italic;
+    }
+
+    .blog-image-credit {
+      display: block;
+      font-size: 0.74rem;
+      font-style: normal;
+      opacity: 0.9;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+
+      &:hover {
+        color: $brand-blue;
+      }
     }
   }
 
@@ -232,18 +264,29 @@
 
     // Figure with caption
     .figure {
-      margin: 2rem 0;
-      
-      img {
-        margin-bottom: 0.5rem;
+      margin: 1.75rem 0;
+      display: block;
+
+      &.figure-inline {
+        max-width: 660px;
+        margin: 1.75rem auto;
       }
 
-      figcaption {
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        margin: 0;
+        border-radius: 1.1rem;
+        box-shadow: 0 12px 30px rgba($brand-navy, 0.12);
+      }
+
+      figcaption:not(.blog-image-caption) {
         text-align: center;
-        font-size: 0.9rem;
-        color: #6c757d;
+        font-size: 0.85rem;
+        color: $brand-muted;
         font-style: italic;
-        margin-top: 0.5rem;
+        margin-top: 0.45rem;
       }
     }
 

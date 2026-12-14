@@ -37,8 +37,14 @@
 .landing-hero-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
-  align-items: center;
+  align-items: start;
   gap: clamp(28px, 5vw, 64px);
+}
+
+@media (min-width: 901px) {
+  .landing-hero-copy {
+    padding-top: 1.25rem;
+  }
 }
 
 .landing-eyebrow {

@@ -68,7 +68,7 @@ en:
         instruction: Someone has requested a link to change your password. You can do this through the link below.
         instruction_2: If you didn't request this, please ignore this email.
         instruction_3: Your password won't change until you access the link above and create a new one.
-        subject: Reset password instructions
+        subject: Schengen Calculator – Reset password instructions
       unlock_instructions:
         action: Unlock my account
         greeting: Hello %{recipient}!

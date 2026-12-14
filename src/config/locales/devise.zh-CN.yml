@@ -64,7 +64,7 @@ zh-CN:
         instruction: 有人要求更改密码的链接，您可以通过下面的链接更改密码：
         instruction_2: 如果您没有要求请求更改密码，请忽略此电子邮件。
         instruction_3: 如果您没有访问上面的链接并更改密码，您的密码就不会被改变。
-        subject: 重置密码信息
+        subject: Schengen Calculator – 重置密码信息
       unlock_instructions:
         action: 帐户解锁
         greeting: 您好 %{recipient}！

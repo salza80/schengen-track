@@ -68,7 +68,7 @@ pt-BR:
         instruction: Alguém solicitou um link para alterar sua senha. Você pode fazer isso através do link abaixo.
         instruction_2: Se você não solicitou isso, por favor ignore este e-mail.
         instruction_3: Sua senha não será alterada até que você acesse o link acima e crie uma nova.
-        subject: Instruções de redefinição de senha
+        subject: Schengen Calculator – Instruções de redefinição de senha
       unlock_instructions:
         action: Desbloquear minha conta
         greeting: Olá %{recipient}!

@@ -3,7 +3,7 @@
 class BlogsController < ApplicationController
   include PublicPage
 
-  # Blog posts registry - add new posts here (most recent first)
+  # Blog posts registry; display order is determined by publication date.
   BLOG_POSTS = [
     {
       slug: 'cyprus-schengen-2027',
@@ -31,7 +31,6 @@ class BlogsController < ApplicationController
       description_key: 'blog.extendedTravel.introduction',
       hero_image: 'switzerland.jpg'
     }
-    # Future posts added here, newest first
   ].freeze
   
   def index
@@ -61,7 +60,7 @@ class BlogsController < ApplicationController
   private
   
   def blog_posts_for_locale
-    BLOG_POSTS.map do |post|
+    BLOG_POSTS.sort_by { |post| [-post.fetch(:published_date).jd, post.fetch(:slug)] }.map do |post|
       post.merge(
         title: I18n.t(post[:title_key]),
         description: I18n.t(post[:description_key]).truncate(160)

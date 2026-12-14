@@ -85,9 +85,20 @@ class BlogsTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test 'blog index redirects to the newest post (cyprus-schengen-2027)' do
-    get blog_index_path(locale: :en)
-    assert_redirected_to blog_path(locale: :en, slug: 'cyprus-schengen-2027')
+  test 'blog index and sidebar use newest publication date first regardless of registry order' do
+    oldest_first = BlogsController::BLOG_POSTS.sort_by { |post| post.fetch(:published_date) }
+    newest_first_paths = oldest_first.reverse.map { |post| blog_path(locale: :en, slug: post.fetch(:slug)) }
+
+    stub_const(BlogsController, :BLOG_POSTS, oldest_first) do
+      get blog_index_path(locale: :en)
+      assert_redirected_to newest_first_paths.first
+
+      follow_redirect!
+      assert_response :success
+      assert_select 'nav.page-sidebar ul.page-sidenav > li > a', count: newest_first_paths.size do |links|
+        assert_equal newest_first_paths, links.map { |link| link['href'] }
+      end
+    end
   end
 
   test 'extended stay post links to the Cyprus news near the top' do

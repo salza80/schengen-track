@@ -13,6 +13,8 @@ Rails.application.configure do
     # Chrome checks form redirects; Facebook continues on its mobile host on Android.
     policy.form_action :self, 'https://www.facebook.com', 'https://m.facebook.com'
     policy.frame_ancestors :self
+    policy.worker_src :self
+    policy.manifest_src :self
   end
   config.content_security_policy_nonce_generator = ->(_request) { SecureRandom.base64(32) }
   config.content_security_policy_nonce_directives = %w[script-src]

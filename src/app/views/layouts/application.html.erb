@@ -41,6 +41,7 @@
   <% if @article_published_time %><meta property="article:published_time" content="<%= @article_published_time %>" /><% end %>
   <% if @article_modified_time %><meta property="article:modified_time" content="<%= @article_modified_time %>" /><% end %>
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@salza80" />
   <meta name="twitter:title" content="<%= @meta_title || (content_for?(:title) ? t('title_with_content', content: yield(:title)) : t('default_title')) %>" />
   <meta name="twitter:description" content="<%= @meta_description || (content_for?(:description) ? yield(:description) : t('default_description')) %>" />
   <meta name="twitter:image" content="<%= @og_image || default_social_image %>" />
@@ -58,7 +59,13 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Tajawal:wght@400;500;700&display=swap" media="print" data-async-stylesheet>
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Tajawal:wght@400;500;700&display=swap"></noscript>
   
-  <!-- Favicon links for all devices and browsers -->
+  <!-- Favicon and PWA manifest links for all devices and browsers -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="theme-color" content="#102f57">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Schengen">
   <link rel="icon" type="image/x-icon" href="<%= asset_path('favicon.ico') %>">
   <link rel="icon" type="image/svg+xml" href="<%= asset_path('logo.svg') %>">
   <link rel="apple-touch-icon" sizes="180x180" href="<%= asset_path('apple-touch-icon.png') %>">

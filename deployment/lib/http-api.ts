@@ -457,6 +457,17 @@ export class HttpApiConstruct extends Construct {
       functionAssociations
     };
 
+    const serviceWorkerBehavior = {
+      origin: publicOrigin,
+      edgeLambdas,
+      allowedMethods: cloudfront.AllowedMethods.ALLOW_GET_HEAD,
+      viewerProtocolPolicy: cloudfront.ViewerProtocolPolicy.REDIRECT_TO_HTTPS,
+      cachePolicy: cloudfront.CachePolicy.CACHING_DISABLED,
+      originRequestPolicy: publicOriginRequestPolicy,
+      responseHeadersPolicy: customNoBrowserHeaderResponsePolicy,
+      functionAssociations
+    };
+
     const authFlowBehavior = {
       origin: authOrigin,
       edgeLambdas,
@@ -555,7 +566,10 @@ export class HttpApiConstruct extends Construct {
         "/sitemap*": publicSeoDocsCacheBehavior,
         "/favicon.ico": publicNamedAssetCacheBehavior,
         "/med.png": publicNamedAssetCacheBehavior,
-        "/ads.txt": publicSeoDocsCacheBehavior
+        "/ads.txt": publicSeoDocsCacheBehavior,
+        "/manifest.webmanifest": publicSeoDocsCacheBehavior,
+        "/offline.html": publicSeoDocsCacheBehavior,
+        "/sw.js": serviceWorkerBehavior
       }
     });
 

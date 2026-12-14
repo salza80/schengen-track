@@ -22,6 +22,12 @@
 @use "country_picker";
 @use "calculator_forms";
 
+@media (display-mode: standalone) and (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 // Bootstrap's helper aliases must also extend app styles now that modules
 // isolate its internal @extend rules. Preserve the existing helper behavior.
 @for $level from 1 through 6 {

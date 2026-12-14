@@ -41,9 +41,21 @@ class RootLandingPageTest < ActionDispatch::IntegrationTest
     assert_select 'main#main-content'
     assert_select 'meta[property="og:image"][content*="og-card"]'
     assert_select 'meta[name="twitter:image"][content*="og-card"]'
+    assert_select 'meta[name="twitter:creator"][content="@salza80"]'
     assert_select 'footer a[href="https://www.facebook.com/schengencalculator"]'
+    assert_select 'footer a[href="https://x.com/salza80"]'
+    assert_select 'footer a[href="https://www.linkedin.com/in/sally-m-15793532"]'
     org = schemas.find { |s| s['@type'] == 'Organization' }
     assert_includes org['sameAs'], 'https://www.facebook.com/schengencalculator'
+    assert_includes org['sameAs'], 'https://x.com/salza80'
+    assert_includes org['sameAs'], 'https://www.linkedin.com/in/sally-m-15793532'
+    assert_includes org['sameAs'], 'https://github.com/salza80'
+
+    get '/en/privacy'
+    assert_response :success
+    assert_select 'a[href="https://www.linkedin.com/in/sally-m-15793532"]'
+    assert_select 'a[href="https://x.com/salza80"]'
+    assert_select 'a[href="https://github.com/salza80"]'
 
     get '/en/about'
     assert_response :success

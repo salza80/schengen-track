@@ -548,7 +548,8 @@ test('legal pages and public documents share a session-free cache', () => {
   for (const path of [
     '/disclaimer*', '/*/disclaimer*', '/privacy*', '/*/privacy*', '/datadeletion*', '/*/datadeletion*',
     '/api/docs', '/robots.txt', '/sitemap*',
-    '/ai.txt', '/.well-known/ai.txt', '/security.txt', '/.well-known/security.txt', '/humans.txt'
+    '/ai.txt', '/.well-known/ai.txt', '/security.txt', '/.well-known/security.txt', '/humans.txt',
+    '/manifest.webmanifest', '/offline.html'
   ]) {
     const b = behavior(path);
     const policy = cacheConfig(b);
@@ -561,4 +562,17 @@ test('legal pages and public documents share a session-free cache', () => {
     expect(policy.DefaultTTL).toBe(2592000);
     expect(policy.MaxTTL).toBe(2592000);
   }
+});
+
+test('service worker is served session-free with caching disabled and no-cache headers', () => {
+  const sw = behavior('/sw.js');
+  expect(originProfile(sw)).toBe('public');
+  expect(originConfig(sw).CookiesConfig.CookieBehavior).toBe('none');
+  expect(sw.CachePolicyId).toBe('4135ea2d-6df8-44a3-9df3-4b5a84be39ad');
+  expect(responseConfig(sw).RemoveHeadersConfig.Items).toContainEqual({ Header: 'Set-Cookie' });
+  expect(responseConfig(sw).CustomHeadersConfig.Items).toContainEqual(expect.objectContaining({
+    Header: 'Cache-Control',
+    Value: 'no-cache, no-store, must-revalidate',
+    Override: true
+  }));
 });

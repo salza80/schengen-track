@@ -44,6 +44,7 @@ tr:
     page_title: Schengen Ziyaretlerinizi Takip Edin
     past_title: Geçmiş seyahatler
     remaining_after_visit: 'Bu seyahatten sonra kalan gün: %{count}'
+    schengen_from: "%{date} itibarıyla Schengen bölgesinde"
     schengen_visa_list: Vizeler
     shared_entry_note: Bu tarihte sonraki seyahatin Schengen bölgesine girişi dahil değildir.
     status: Durum

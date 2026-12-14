@@ -31,9 +31,28 @@ class Visit < ApplicationRecord
     (exit_date - entry_date).to_i + 1
   end
 
-  # Is visited country in schengen zone at time of this visit
+  # Membership has one inclusive start and no end. Only the part of the
+  # visit on or after accession counts, even when arrival was earlier.
+  def schengen_entry_date
+    start = country&.schengen_start_date
+    return unless start && entry_date && start <= (exit_date || entry_date)
+
+    [entry_date, start].max
+  end
+
   def schengen?
-    country.schengen?(entry_date)
+    !schengen_entry_date.nil?
+  end
+
+  def schengen_duration
+    return unless exit_date
+    first = schengen_entry_date
+    first ? (exit_date - first).to_i + 1 : 0
+  end
+
+  # Outside stops still separate entries in the visa history.
+  def visa_check_date
+    schengen_entry_date || entry_date
   end
 
   # get all previous visits
@@ -74,9 +93,7 @@ class Visit < ApplicationRecord
   # get the schengen visa for this visit
   def schengen_visa
     return nil unless person.visa_required?
-    visa = person.visas.find_schengen_visa(entry_date, exit_date)
-    visa = person.visas.find_schengen_visa(entry_date, nil) unless visa
-    visa
+    person.visas.find_schengen_visa(visa_check_date, exit_date)
   end
   
   #get all previous visits on the current visa
@@ -85,22 +102,18 @@ class Visit < ApplicationRecord
     visa = schengen_visa
     return Visit.none unless visa
 
-    previous_visits.where(entry_date: visa.start_date..visa.end_date).where(<<~SQL.squish, start: visa.start_date, finish: visa.end_date, visa_id: visa.id)
-      NOT EXISTS (
-        SELECT 1 FROM visas AS later_visa
-        WHERE later_visa.person_id = visits.person_id AND later_visa.visa_type = 'S'
-          AND later_visa.start_date <= visits.entry_date AND later_visa.end_date >= visits.entry_date
-          AND (later_visa.start_date, later_visa.end_date, later_visa.id) > (:start, :finish, :visa_id)
-      )
-    SQL
+    history = Schengen::VisaHistory.new(person)
+    previous_visits.includes(:country).where('exit_date >= ? OR exit_date IS NULL', visa.start_date).select do |visit|
+      history.visa_for_date(visit.visa_check_date) == visa
+    end
   end
 
  # number of days overstay if visa dates have been overstayed
   def visa_date_overstay_days
     return nil unless exit_date
-    return 0 unless visa_date_overstay?
+    return 0 unless visa_required?
     visa = schengen_visa
-    return no_days unless visa
+    return schengen_duration unless visa
     exit_date <= visa.end_date ? 0 : exit_date - visa.end_date
   end
   # check if visa has been overstayed by number of entry limit
@@ -120,7 +133,7 @@ class Visit < ApplicationRecord
     p.each do |v|
       if v.schengen?
         if prev_visit.nil? == false && prev_visit.schengen?
-          cnt += 1 if v.entry_date - prev_visit.exit_date > 1
+          cnt += 1 if v.schengen_entry_date - prev_visit.exit_date > 1
         else
           cnt += 1
         end

@@ -211,7 +211,7 @@ module Schengen
           return if visit.nil?
           t = true
           if @the_date == visit.entry_date
-             @entered_country = visit.country if entered_country.nil? || !entered_country.schengen?
+             @entered_country = visit.country if entered_country.nil? || !entered_country.schengen?(the_date)
              t=false
           end
           if @the_date == visit.exit_date
@@ -261,7 +261,7 @@ module Schengen
           return false unless entered_country.schengen?(the_date)
           return false if exited_country == entered_country
           return true unless exited_country
-          return !exited_country.schengen?
+          return !exited_country.schengen?(the_date)
         end
 
         def exited_schengen?

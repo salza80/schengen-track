@@ -16,6 +16,7 @@ pt-BR:
       calculator_description: Entenda a regra móvel de 90/180 dias, consulte os requisitos de visto por nacionalidade e planeje suas viagens ao espaço Schengen.
       contents_title: Conteúdo
       countries_in_schengen: 'Os países na área Schengen incluem: Áustria, Bélgica, Bulgária, Croácia, República Tcheca, Dinamarca, Estônia, Finlândia, França, Alemanha, Grécia, Hungria, Islândia, Itália, Letônia, Liechtenstein, Lituânia, Luxemburgo, Malta, Países Baixos, Noruega, Polônia, Portugal, Romênia, Eslováquia, Eslovênia, Espanha, Suécia, Suíça.'
+      country_separator: ", "
       definitions:
         short_stay_schengen_visa_record:
           end_date: 'Data Final:'
@@ -65,8 +66,7 @@ pt-BR:
       eu_visa_policy_link: listas de países com e sem exigência de visto da Comissão Europeia
       european_commission_link: Comissão Europeia
       european_commission_website_link: Site da Comissão Europeia
-      exempt_countries_conditions: Observe que há condições para alguns desses países. Por exemplo, cidadãos da Albânia, Bósnia-Herzegovina, Geórgia, Moldávia, Montenegro, Sérvia e Ucrânia são isentos da obrigação de visto apenas se o passaporte contiver dados biométricos. Cidadãos de Kosovo são isentos apenas com passaportes biométricos emitidos de acordo com os padrões da ICAO. Para a lista completa e atualizada com todas as condições, consulte o regulamento oficial da UE.
-      exempt_countries_list: Albania, Andorra, Antigua and Barbuda, Argentina, Australia, Bahamas, Barbados, Bosnia and Herzegovina, Brazil, Brunei, Canada, Chile, Colombia, Costa Rica, Dominica, El Salvador, Georgia, Grenada, Guatemala, Honduras, Hong Kong, Israel, Japan, Kiribati, Kosovo, Malaysia, Macao, Marshall Islands, Mauritius, Mexico, Micronesia, Moldova, Monaco, Montenegro, Nauru, New Zealand, Nicaragua, North Macedonia, Palau, Panama, Paraguay, Peru, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, Samoa, San Marino, Serbia, Seychelles, Singapore, Solomon Islands, South Korea, Taiwan, Timor-Leste, Tonga, Trinidad and Tobago, Tuvalu, Ukraine, United Kingdom, United States, United Arab Emirates, Uruguay, Vatican City (Holy See), and Venezuela.
+      exempt_countries_conditions: 'Para estadias curtas sem visto, é necessário passaporte biométrico para estes países: %{countries}. Outras condições podem ser aplicadas. Confira as regras oficiais da UE antes de viajar.'
       exempt_countries_official_link: Regulamento oficial da UE sobre requisitos de visto
       exempt_countries_official_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02018R1806-20251230
       faq:
@@ -268,7 +268,9 @@ pt-BR:
       short_stay_heading: "%{country}: requisitos de visto de curta duração"
       tourist_travel_requirements_title: Requisitos de entrada e duração de estadia turística Schengen / Europa para %{nationality_plural}
       visa_exempt: Não. Pessoas de %{country} são isentas de obter um visto Schengen antes da entrada.
+      visa_exempt_biometric: Para %{country}, a isenção de visto de curta duração só se aplica a passaportes comuns biométricos que atendam aos requisitos.
       visa_not_required: Não. Pessoas de %{country} têm liberdade de circulação dentro da UE.
+      visa_passport_dependent: O território (%{country}) por si só não determina se você precisa de visto. Confira a nacionalidade e o status no passaporte. Com esta seleção, a calculadora só conta os dias.
       visa_required: Sim. Pessoas de %{country} devem solicitar um visto Schengen de curta duração antes de entrar na Área Schengen.
     privacy:
       changes_policy_content: Reservamo-nos o direito de alterar esta política de privacidade conforme considerarmos necessário ou apropriado por motivos de conformidade legal ou mudanças em nossas práticas comerciais. Se você nos forneceu um endereço de e-mail, faremos o possível para notificá-lo por e-mail sobre qualquer alteração relevante na forma como usaremos informações pessoalmente identificáveis.

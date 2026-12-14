@@ -1,6 +1,23 @@
 require 'test_helper'
 
 class CountryPickerBrowserTest < JavascriptIntegrationTest
+  test 'the preview follows the first Schengen day when a trip spans accession' do
+    countries(:Germany).update!(name: 'Romania', country_code: 'RO', schengen_start_date: Date.new(2024, 3, 31))
+    user_login
+    visit '/en/my/days?year=2024&month=3&day=25'
+    find('[data-date="2024-03-25"]').click
+    assert_selector '#visitModal.show form[data-visit-form-initialized="true"]'
+    choose_visit_country('Romania')
+    fill_in 'visit_exit_date', with: Date.new(2024, 3, 30)
+    assert_selector '#outside-schengen-note'
+    fill_in 'visit_exit_date', with: Date.new(2024, 4, 5)
+    assert_selector '[data-entry-heading]', text: 'In Schengen from March 31, 2024'
+    assert_selector '[data-departure-days-used]', text: 'Days used: 6/90'
+    fill_in 'visit_entry_date', with: Date.new(2024, 4, 1)
+    assert_selector '[data-entry-heading]', text: 'Entry date information'
+    assert_selector '[data-departure-days-used]', text: 'Days used: 5/90'
+  end
+
   test 'country search filters directly and supports keyboard selection and cancellation' do
     user_login
     visit '/en/my/days?year=2027&month=4&day=12'

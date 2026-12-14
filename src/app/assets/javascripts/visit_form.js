@@ -59,6 +59,9 @@
         if (outsideNote) outsideNote.hidden = true;
 
         var details = result.entry_info;
+        form.dataset.visaStartDate = (details && details.counted_from_iso) || '';
+        var heading = info.querySelector('[data-entry-heading]');
+        if (heading) heading.textContent = (details && details.counted_from) || heading.dataset.entryHeading;
         var daysUsed = info.querySelector('[data-entry-days-used]');
         var visa = info.querySelector('[data-entry-visa]');
         var entries = info.querySelector('[data-entry-visa-entries]');
@@ -95,6 +98,8 @@
             outcome.textContent = overstayText;
             outcome.className = 'visit-info-outcome is-overstay';
             outcome.hidden = false;
+          } else if (details && details.visa_entries_exceeded) {
+            outcome.hidden = true;
           } else if (details || departure) {
             outcome.textContent = form.dataset.outcomeOk || '';
             outcome.className = 'visit-info-outcome is-ok';

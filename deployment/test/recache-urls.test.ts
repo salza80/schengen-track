@@ -31,6 +31,9 @@ test.each(['prod', 'staging'])('warm-up covers public pages and eligible nationa
     expect(urls).toContain(`${origin}/${locale}/about/American`);
     if (profile === 'full') {
       expect(urls).toContain(`${origin}/${locale}/about/Brazilian`);
+      expect(urls).toContain(`${origin}/${locale}/about/VG`);
+      expect(urls).toContain(`${origin}/${locale}/about/VI`);
+      expect(urls).not.toContain(`${origin}/${locale}/about/Virgin_Islander`);
       expect(urls).toContain(`${origin}/${locale}/about/Sri_Lankan`);
     }
     expect(urls).not.toContain(`${origin}/${locale}/about/Portuguese`);

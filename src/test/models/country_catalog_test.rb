@@ -1,6 +1,36 @@
 require 'test_helper'
 
 class CountryCatalogTest < ActiveSupport::TestCase
+  test 'Bulgaria and Romania count toward short stays from 31 March 2024' do
+    # Land border checks ended later, on 1 January 2025.
+    %w[BG RO].each do |code|
+      country = CountryCatalog.find_by_code(code)
+      refute country.schengen?(Date.new(2024, 3, 30)), code
+      assert country.schengen?(Date.new(2024, 3, 31)), code
+    end
+  end
+
+  test 'each localized guide option and its canonical URL resolve to exactly one country code' do
+    I18n.available_locales.each do |locale|
+      options = CountryCatalog.outside_schengen(locale: locale)
+      assert_equal options.size, options.map(&:name).uniq.size, locale.to_s
+      options.each do |country|
+        [country.country_code, country.guide_slug].each do |slug|
+          assert_equal [country.country_code], CountryCatalog.guide_codes(slug, locale: locale), slug
+        end
+      end
+    end
+  end
+
+  test 'short-stay exemptions reflect active waivers and passport restrictions' do
+    exempt = CountryCatalog.visa_exempt
+    assert_equal %w[AD AE AG AL AR AU BA BB BN BR BS CA CL CO CR DM FM GB GD GE GT HK HN IL JP KI KN KR LC
+                    MC MD ME MH MK MO MU MX MY NI NZ PA PE PW PY RS SB SC SG SM SV TL TO TT TV TW UA US UY
+                    VA VC VE WS XK], exempt.map(&:country_code).sort
+    assert_equal %w[AL BA GE MD ME MK RS UA XK], exempt.select(&:biometric_required).map(&:country_code).sort
+    %w[NR VU DO].each { |code| assert_equal 'V', CountryCatalog.find_by_code(code).visa_required }
+  end
+
   test 'generated catalogues contain every source country in every locale' do
     source = Nokogiri::XML(File.read(Rails.root.join('db/data/countries.xml')))
     source_codes = source.xpath('//record/country_code').map(&:text).sort

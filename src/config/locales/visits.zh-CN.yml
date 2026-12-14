@@ -44,6 +44,7 @@ zh-CN:
     page_title: 跟踪您的申根访问
     past_title: 过往行程
     remaining_after_visit: 本次旅行后的剩余天数：%{count}
+    schengen_from: 自%{date}起计入申根停留天数
     schengen_visa_list: 签证
     shared_entry_note: 不包括下一次行程在此日期进入申根区的当天。
     status: 状态

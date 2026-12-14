@@ -7,7 +7,7 @@ module Schengen
     end
 
     def schengen_visa
-      @visa_history ? @visa_history.visa_for_date(entry_date) : __getobj__.schengen_visa
+      @visa_history ? @visa_history.visa_for_date(visa_check_date) : __getobj__.schengen_visa
     end
 
     def visa_exists?
@@ -54,7 +54,7 @@ module Schengen
     # number of days overstay if has been overstayed by da
     def visa_overstay_days
       if visa_entry_overstay?
-        return no_days
+        return schengen_duration
       elsif visa_date_overstay?
         return visa_date_overstay_days
       else
@@ -67,7 +67,7 @@ module Schengen
       return nil unless exit_date
       return 0 unless visa_date_overstay?
       visa = schengen_visa
-      return no_days unless visa
+      return schengen_duration unless visa
       exit_date <= visa.end_date ? 0 : exit_date - visa.end_date
     end
     # check if visa has been overstayed by number of entry limit
@@ -80,23 +80,7 @@ module Schengen
 
     # number of visits on current visa
     def visa_entry_count
-      return @visa_history.entry_count_for(self) if @visa_history
-
-      p = previous_visits_on_current_visa.to_a << self
-      return nil unless p
-      cnt = 0
-      prev_visit = nil
-      p.each do |v|
-        if v.schengen?
-          if prev_visit.nil? == false && prev_visit.schengen?
-            cnt += 1 if v.entry_date - prev_visit.exit_date > 1
-          else
-            cnt += 1
-          end
-        end
-        prev_visit = v
-      end
-      cnt
+      @visa_history ? @visa_history.entry_count_for(self) : __getobj__.visa_entry_count
     end
   end
 end

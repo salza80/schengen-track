@@ -17,6 +17,8 @@ class CountryCatalog
     :base_name,
     :name,
     :base_nationality,
+    :guide_slug,
+    :biometric_required,
     :localized_nationality,
     :nationality_plural,
     :schengen_start_date,
@@ -37,6 +39,12 @@ class CountryCatalog
       base_nationality
     end
 
+    def guide_nationality_plural
+      return nationality_plural unless guide_slug == country_code
+
+      nationality_plural.present? ? "#{nationality_plural} (#{name})" : name
+    end
+
     def nationality_translated
       localized_nationality
     end
@@ -55,18 +63,29 @@ class CountryCatalog
       all(locale: locale).reject { |country| country.visa_required == 'F' }
     end
 
+    def visa_exempt(locale: I18n.locale)
+      all(locale: locale).select { |country| country.visa_required == 'A' }
+    end
+
     def find_by_code(code, locale: I18n.locale)
       return if code.blank?
 
       catalog(locale)[:countries_by_code][code.to_s.upcase]
     end
 
+    # Names are accepted only as URL aliases. Never guess which country a shared alias means.
+    def guide_codes(slug, locale: I18n.locale)
+      key = normalize_slug(slug)
+      return [] if key.blank?
+      return [key.upcase] if key.match?(/\A[a-z]{2}\z/)
+
+      aliases = catalog(locale)[:guide_aliases]
+      aliases[key] || aliases[key.singularize] || []
+    end
+
     def find_by_nationality_slug(slug, locale: I18n.locale)
-      normalized_slugs = [slug, slug.to_s.singularize].map { |value| normalize_slug(value) }.uniq
-      all(locale: locale).find do |country|
-        candidates = [country.base_nationality, country.base_name, FORMER_GUIDE_NAMES[country.country_code]].compact
-        candidates.any? { |candidate| normalized_slugs.include?(normalize_slug(candidate)) }
-      end
+      codes = guide_codes(slug, locale: locale)
+      find_by_code(codes.first, locale: locale) if codes.one?
     end
 
     def country_options(locale: I18n.locale)
@@ -103,6 +122,8 @@ class CountryCatalog
           base_name: country.fetch('base_name'),
           name: country.fetch('name'),
           base_nationality: country.fetch('base_nationality'),
+          guide_slug: country.fetch('guide_slug'),
+          biometric_required: country.fetch('biometric_required'),
           localized_nationality: country.fetch('localized_nationality'),
           nationality_plural: country.fetch('nationality_plural'),
           schengen_start_date: country['schengen_start_date'].present? ? Date.iso8601(country['schengen_start_date']) : nil,
@@ -113,9 +134,21 @@ class CountryCatalog
       end.sort_by { |country| country.name.downcase }
 
       {
+        guide_aliases: guide_aliases(countries),
         countries: countries.freeze,
         countries_by_code: countries.index_by(&:country_code).freeze
       }.freeze
+    end
+
+    def guide_aliases(countries)
+      aliases = {}
+      countries.each do |country|
+        code = country.country_code
+        [country.base_nationality, country.base_name, FORMER_GUIDE_NAMES[code]].compact_blank.each do |name|
+          (aliases[normalize_slug(name)] ||= []) << code
+        end
+      end
+      aliases.transform_values { |codes| codes.uniq.freeze }.freeze
     end
 
     def normalize_slug(value)

@@ -6,6 +6,7 @@ class VisasController < ApplicationController
   include GuestCalculatorAbuseControl
   before_action :limit_guest_reads!, only: [:index]
   before_action :require_calculator_record_account!, only: [:edit, :update, :destroy]
+  before_action :require_visa_creation, only: [:new, :create]
   before_action :set_visa, only: [:edit, :update, :destroy]
 
   # GET /my/visas
@@ -46,8 +47,6 @@ class VisasController < ApplicationController
   # POST /visas.json
   def create
     if anonymous_calculator?
-      return render_calculator_nationality_required unless calculator_nationality_selected?
-
       result = AnonymousCalculator::FirstSave.call(
         nationality: calculator_nationality_record,
         record_class: Visa,
@@ -121,6 +120,12 @@ class VisasController < ApplicationController
   end
 
   private
+    def require_visa_creation
+      return render_calculator_nationality_required if anonymous_calculator? && !calculator_nationality_selected?
+
+      head :forbidden unless visa_creation_available?
+    end
+
     def render_visa_form(title, status: :ok)
       render json: {
         html: render_to_string(partial: 'visas/form', formats: [:html]),

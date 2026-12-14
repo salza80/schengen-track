@@ -5,13 +5,14 @@ class Country < ApplicationRecord
   validates :country_code, :name, :continent, :visa_required, presence: true
   validates_inclusion_of :EU_member_state,
                          :additional_visa_waiver,
+                         :biometric_required,
                          in: [true, false]
 
-  def self.find_by_nationality(nationality)
-    where('replace(lower(nationality),\' \', \'_\') = :n OR replace(lower(nationality),\' \', \'_\') = :ns OR replace(lower(name),\' \', \'_\') = :nc',
-          n: nationality.downcase,
-          ns: nationality.downcase.singularize,
-          nc: nationality.downcase)
+  # The release workflow switches Lambda versions before the column is added.
+  def biometric_required
+    return self[:biometric_required] if has_attribute?(:biometric_required)
+
+    CountryCatalog.find_by_code(country_code)&.biometric_required || false
   end
 
   def self.outside_schengen
@@ -59,6 +60,8 @@ class Country < ApplicationRecord
       return 'Freedom of Movement'
     when 'A'
       return 'Automatic Schengen Visa'
+    when 'P'
+      return 'Depends on passport nationality'
     when 'V'
       return 'Visa Required'
     else

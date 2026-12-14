@@ -44,6 +44,7 @@ hi:
     page_title: अपनी शेंगेन यात्राओं को ट्रैक करें
     past_title: पिछली यात्राएं
     remaining_after_visit: 'इस यात्रा के बाद शेष दिन: %{count}'
+    schengen_from: "%{date} से शेंगेन में"
     schengen_visa_list: वीज़ा
     shared_entry_note: इस तारीख को अगली यात्रा का शेंगेन प्रवेश इसमें शामिल नहीं है।
     status: स्थिति

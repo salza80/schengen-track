@@ -3,6 +3,72 @@ require 'test_helper'
 class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
 
+  test 'exempt guests cannot open or create a visa directly' do
+    patch calculator_preferences_path(locale: :en), params: { nationality_code: 'AU', destination: 'trips' }
+    get new_visa_path(locale: :en, format: :json), xhr: true
+    assert_response :forbidden
+    assert_no_difference(['User.count', 'Person.count', 'Visa.count']) do
+      post visas_path(locale: :en, format: :json), params: {
+        visa: { start_date: '2027-01-01', end_date: '2027-06-01', no_entries: 1 }
+      }
+      assert_response :forbidden
+    end
+  end
+
+  test 'exempt travelers can manage saved visas until the last one is deleted' do
+    sign_in users(:Sally)
+    person = people(:sally_person)
+    visa = person.visas.create!(visa_type: 'S', no_entries: 1, start_date: '2024-01-01', end_date: '2024-02-01')
+    refute person.visa_required?
+    get private_visits_path(locale: :en)
+    assert_select '[data-planner-switch="visas"]'
+    get private_visas_path(locale: :en)
+    assert_response :success
+    assert_select '.visa-row .delete-visa-link'
+    assert_select '[data-action="add-visa"]', count: 0
+    assert_select '.alert-info', text: I18n.t('visas.saved_only')
+
+    get new_visa_path(locale: :en, format: :json)
+    assert_response :forbidden
+    assert_no_difference('Visa.count') do
+      post visas_path(locale: :en), params: {
+        visa: { start_date: '2027-01-01', end_date: '2027-06-01', no_entries: 1 }
+      }
+      assert_response :forbidden
+    end
+    patch visa_path(visa, locale: :en, format: :json), params: { visa: { no_entries: 2 } }
+    assert_response :ok
+    assert_equal 2, visa.reload.no_entries
+    delete visa_path(visa, locale: :en, format: :json)
+    assert_response :no_content
+    get private_visas_path(locale: :en)
+    assert_redirected_to private_visits_path(locale: :en)
+    follow_redirect!
+    assert_select '[data-planner-switch="visas"]', count: 0
+    assert_select '[data-action="add-visa"]', count: 0
+  end
+
+  test 'saved travelers use the passport requirement on their database country' do
+    sign_in users(:Sally)
+    country = people(:sally_person).nationality
+    country.update!(biometric_required: true)
+    get private_visits_path(locale: :en)
+    assert_select '.passport-notice', text: /biometric/
+    country.update!(biometric_required: false)
+    get private_visits_path(locale: :en)
+    assert_select '.passport-notice', count: 0
+  end
+
+  test 'conditional passports show the limitation before a guest saves a visit' do
+    { 'VI' => /checks days only/, 'VG' => /checks days only/, 'UA' => /biometric/ }.each do |code, message|
+      patch calculator_preferences_path(locale: :en, format: :json), params: { nationality_code: code }
+      get new_visit_path(locale: :en, format: :json), xhr: true
+      assert_response :success
+      form = Nokogiri::HTML.fragment(response.parsed_body['html'])
+      assert_match message, form.at_css('.passport-notice').text
+    end
+  end
+
   test 'an anonymous draft previews its full stay without allocating a user or traveler' do
     %w[AU IN].each do |nationality|
       assert_no_difference(['User.count', 'Person.count', 'Visit.count']) do

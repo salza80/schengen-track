@@ -4,7 +4,9 @@ module Schengen
   # Request-local visa lookups and entry counts, shared by Trips and Calendar.
   # Never memoize these derived values on a persistent Active Record instance.
   class VisaHistory
-    def initialize(person)
+    def initialize(person, preview: nil, replacing_id: nil)
+      @preview = preview
+      @replacing_id = replacing_id
       @person = person
       @visa_by_date = {}
     end
@@ -49,14 +51,24 @@ module Schengen
       end
     end
 
+    # Apply the same draft as the day preview, retaining older entries outside
+    # the calendar window that still count against a limited-entry visa.
+    def visits_for_entries
+      visits = @person.visits.includes(:country)
+      visits = visits.where.not(id: @replacing_id) if @replacing_id
+      return visits unless @preview
+
+      (visits.to_a + [@preview]).sort_by { |visit| [visit.entry_date, visit.exit_date, visit.id || 0] }
+    end
+
     def build_entries
       return if @visit_entries
 
       @visit_entries, @day_entries = {}, {}
       records_by_visa = Hash.new { |hash, key| hash[key] = [] }
       previous_schengen, day_counts = {}, Hash.new(0)
-      @person.visits.includes(:country).each do |visit|
-        visa = visa_for_date(visit.entry_date)
+      visits_for_entries.each do |visit|
+        visa = visa_for_date(visit.visa_check_date)
         unless visa
           @visit_entries[visit.id] = visit.schengen? ? 1 : 0
           next
@@ -67,8 +79,8 @@ module Schengen
         next unless visit.schengen?
 
         prior_schengen = previous_schengen[key]
-        day_counts[key] += 1 if !prior_schengen || visit.entry_date - prior_schengen.exit_date > 1
-        (@day_entries[key] ||= []) << [visit.entry_date, day_counts[key]]
+        day_counts[key] += 1 if !prior_schengen || visit.schengen_entry_date - prior_schengen.exit_date > 1
+        (@day_entries[key] ||= []) << [visit.schengen_entry_date, day_counts[key]]
         previous_schengen[key] = visit
       end
 
@@ -100,7 +112,7 @@ module Schengen
     def entry_contribution(visit, previous)
       return 0 unless visit&.schengen?
 
-      !previous || !previous.schengen? || visit.entry_date - previous.exit_date > 1 ? 1 : 0
+      !previous || !previous.schengen? || visit.schengen_entry_date - previous.exit_date > 1 ? 1 : 0
     end
   end
 end

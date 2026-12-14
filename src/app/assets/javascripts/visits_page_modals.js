@@ -263,6 +263,7 @@
     },
 
     openVisaForm: function(visaId) {
+      if (!visaId && !$('#visaModal').is('[data-can-create="true"]')) return;
       var locale = document.documentElement.lang || 'en';
       var visasPath = '/' + locale + '/visas';
       this.loadRecordForm({

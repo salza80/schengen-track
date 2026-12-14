@@ -28,9 +28,9 @@
   
   .mb-3.row
     .col-sm-2.my-auto
-      = f.label :nationality_id, "Nationality", class: "col-form-label"
+      = f.label :nationality_code, "Nationality", class: "col-form-label"
     .col-sm-10
-      = f.collection_select(:nationality_id, Country.all.order_by_name, :id, :name, {}, {class: "form-select"})
+      = f.collection_select(:nationality_code, Country.all.order_by_name, :country_code, :name, {selected: @user.nationality&.country_code}, {class: "form-select"})
   
   .actions
     .mb-3.row

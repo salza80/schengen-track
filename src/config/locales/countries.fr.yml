@@ -420,7 +420,7 @@ fr:
   ME_name: Monténégro
   ME_nationality: Monténégrin
   ME_nationality_plural: Monténégrins
-  MF_name: Saint-Martin
+  MF_name: Saint-Martin (partie française)
   MF_nationality: Saint-martinois
   MF_nationality_plural: Saint-martinois
   MG_name: Madagascar
@@ -630,7 +630,7 @@ fr:
   SV_name: Salvador
   SV_nationality: Salvadorien
   SV_nationality_plural: Salvadoriens
-  SX_name: Saint-Martin
+  SX_name: Sint Maarten (partie néerlandaise)
   SX_nationality: Saint-martinois
   SX_nationality_plural: Saint-martinois
   SY_name: Syrie

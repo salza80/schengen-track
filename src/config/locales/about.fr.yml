@@ -16,6 +16,7 @@ fr:
       calculator_description: Comprenez la règle glissante des 90/180 jours, vérifiez les exigences de visa par nationalité et planifiez vos séjours dans l’espace Schengen.
       contents_title: Contenu
       countries_in_schengen: 'Les pays de l''espace Schengen comprennent : l''Autriche, la Belgique, la Bulgarie, la Croatie, la République tchèque, le Danemark, l''Estonie, la Finlande, la France, l''Allemagne, la Grèce, la Hongrie, l''Islande, l''Italie, la Lettonie, le Liechtenstein, la Lituanie, le Luxembourg, Malte, les Pays-Bas, la Norvège, la Pologne, le Portugal, la Roumanie, la Slovaquie, la Slovénie, l''Espagne, la Suède, la Suisse.'
+      country_separator: ", "
       definitions:
         short_stay_schengen_visa_record:
           end_date: 'Date de fin :'
@@ -65,8 +66,7 @@ fr:
       eu_visa_policy_link: listes des pays soumis à visa et exemptés de visa de la Commission européenne
       european_commission_link: Commission européenne
       european_commission_website_link: Site web de la Commission européenne
-      exempt_countries_conditions: Veuillez noter qu'il existe des conditions pour certains de ces pays. Par exemple, les citoyens d'Albanie, de Bosnie-Herzégovine, de Géorgie, de Moldavie, du Monténégro, de Serbie et d'Ukraine sont exemptés de l'obligation de visa uniquement si le passeport contient des données biométriques. Les citoyens du Kosovo ne sont exemptés qu'avec des passeports biométriques délivrés conformément aux normes de l'OACI. Pour la liste complète et mise à jour avec toutes les conditions, veuillez consulter la réglementation officielle de l'UE.
-      exempt_countries_list: Albanie, Andorre, Antigua-et-Barbuda, Argentine, Australie, Bahamas, Barbade, Bosnie-Herzégovine, Brésil, Brunei, Canada, Chili, Colombie, Costa Rica, Dominique, El Salvador, Émirats arabes unis, États-Unis, Géorgie, Grenade, Guatemala, Honduras, Hong Kong, Israël, Japon, Kiribati, Kosovo, Macao, Malaisie, Îles Marshall, Maurice, Mexique, Micronésie, Moldavie, Monaco, Monténégro, Nauru, Nicaragua, Nouvelle-Zélande, Macédoine du Nord, Palaos, Panama, Paraguay, Pérou, Royaume-Uni, Saint-Christophe-et-Niévès, Sainte-Lucie, Saint-Vincent-et-les-Grenadines, Samoa, Saint-Marin, Serbie, Seychelles, Singapour, Îles Salomon, Corée du Sud, Taïwan, Timor-Leste, Tonga, Trinité-et-Tobago, Tuvalu, Ukraine, Uruguay, Cité du Vatican (Saint-Siège) et Venezuela.
+      exempt_countries_conditions: 'Un passeport biométrique est requis pour les courts séjours sans visa pour les pays suivants : %{countries}. D’autres conditions peuvent s’appliquer. Consultez les règles officielles de l’UE avant de voyager.'
       exempt_countries_official_link: Règlement officiel de l'UE sur les exigences de visa
       exempt_countries_official_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02018R1806-20251230
       faq:
@@ -266,7 +266,9 @@ fr:
       short_stay_heading: "%{country} : exigences de visa de court séjour"
       tourist_travel_requirements_title: Exigences d'entrée et de durée de séjour touristique Schengen / Europe pour les %{nationality_plural}
       visa_exempt: Non. Les personnes de %{country} sont exemptées d'obtenir un visa Schengen avant d'entrer.
+      visa_exempt_biometric: Pour %{country}, l’exemption de visa de court séjour exige un passeport ordinaire biométrique conforme.
       visa_not_required: Non. Les personnes de %{country} ont la liberté de circulation au sein de l'UE.
+      visa_passport_dependent: Le territoire (%{country}) ne suffit pas à déterminer si un visa est nécessaire. Vérifiez la nationalité et le statut indiqués sur votre passeport. Pour ce choix, le calculateur compte uniquement les jours.
       visa_required: Oui. Les personnes de %{country} doivent demander un visa Schengen de court séjour avant d'entrer dans l'espace Schengen.
     privacy:
       changes_policy_content: Nous nous réservons le droit de modifier cette politique de confidentialité comme nous le jugeons nécessaire ou approprié en raison d'exigences de conformité légale ou de changements dans nos pratiques commerciales. Si vous nous avez fourni une adresse e-mail, nous essaierons de vous informer, par e-mail à cette adresse, de tout changement important dans la manière dont nous utiliserons les informations personnellement identifiables.

@@ -16,6 +16,7 @@ en:
       calculator_description: Understand the rolling 90/180-day rule, check visa requirements by nationality, and plan your Schengen trips.
       contents_title: Contents
       countries_in_schengen: 'The countries in the Schengen area include: Austria, Belgium, Bulgaria, Croatia, Czech Republic, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Iceland, Italy, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden, Switzerland.'
+      country_separator: ", "
       definitions:
         short_stay_schengen_visa_record:
           end_date: 'End Date:'
@@ -65,8 +66,7 @@ en:
       eu_visa_policy_link: European Commission’s visa-required and visa-exempt lists
       european_commission_link: European Commission
       european_commission_website_link: European Commission Website
-      exempt_countries_conditions: Please be aware that there are conditions on some of these countries. For example, citizens of Albania, Bosnia-Herzegovina, Georgia, Moldova, Montenegro, Serbia, and Ukraine are exempt from visa obligation only if the passport contains biometric data. Kosovo citizens are exempt only with biometric passports issued in line with ICAO standards. For the complete and current list with all conditions, please refer to the official EU regulation.
-      exempt_countries_list: Albania, Andorra, Antigua and Barbuda, Argentina, Australia, Bahamas, Barbados, Bosnia and Herzegovina, Brazil, Brunei, Canada, Chile, Colombia, Costa Rica, Dominica, El Salvador, Georgia, Grenada, Guatemala, Honduras, Hong Kong, Israel, Japan, Kiribati, Kosovo, Malaysia, Macao, Marshall Islands, Mauritius, Mexico, Micronesia, Moldova, Monaco, Montenegro, Nauru, New Zealand, Nicaragua, North Macedonia, Palau, Panama, Paraguay, Peru, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, Samoa, San Marino, Serbia, Seychelles, Singapore, Solomon Islands, South Korea, Taiwan, Timor-Leste, Tonga, Trinidad and Tobago, Tuvalu, Ukraine, United Kingdom, United States, United Arab Emirates, Uruguay, Vatican City (Holy See), and Venezuela.
+      exempt_countries_conditions: 'Visa-free short stays require a biometric passport for these countries: %{countries}. Other passport conditions may apply. Check the official EU rules before travelling.'
       exempt_countries_official_link: Official EU Regulation on Visa Requirements
       exempt_countries_official_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02018R1806-20251230
       faq:
@@ -268,7 +268,9 @@ en:
       short_stay_heading: "%{country}: short-stay visa requirements"
       tourist_travel_requirements_title: Schengen / Europe tourist travel entry and length of stay requirements for %{nationality_plural}
       visa_exempt: No. People from %{country} are exempt from having to obtain a Schengen Visa prior to entry.
+      visa_exempt_biometric: For %{country}, the short-stay visa exemption applies only to qualifying ordinary biometric passports.
       visa_not_required: No. People from %{country} have freedom of movement within the EU.
+      visa_passport_dependent: "%{country} alone does not determine your visa requirements. Check the nationality and status shown on your passport. The calculator checks days only for this selection."
       visa_required: Yes. People from %{country} must apply for a short-stay Schengen visa before entering the Schengen Area.
     privacy:
       changes_policy_content: We reserve the right to change this privacy policy as we deem necessary or appropriate because of legal compliance requirements or changes in our business practices. If you have provided us with an email address, we will endeavor to notify you, by email to that address, of any material change to how we will use personally identifiable information.

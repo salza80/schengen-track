@@ -36,25 +36,28 @@ body {
   color: #172e49;
   font-weight: 700;
 }
-.site-header .navbar-nav {
+:where(.site-header .navbar-nav) {
   list-style: none;
   margin: 0;
   padding: 0;
 }
-.site-header .nav-link {
+:where(.site-header .nav-link) {
   display: inline-flex;
   align-items: center;
   padding: 0.5rem 0.75rem;
   text-decoration: none;
   color: #172e49;
 }
-.site-header .mx-auto { margin-inline: auto; }
-.site-header .ms-auto { margin-inline-start: auto; }
+:where(.site-header .mx-auto) { margin-inline: auto; }
+:where(.site-header .ms-auto) { margin-inline-start: auto; }
+.header-desktop-only { display: none; }
 .navbar-collapse.collapse:not(.show) { display: none; }
 @media (min-width: 992px) {
   .navbar-collapse.collapse:not(.show) { display: flex; flex-grow: 1; align-items: center; }
-  .site-header .navbar-nav { display: flex; flex-direction: row; align-items: center; gap: 0.25rem; }
-  .navbar-toggler { display: none; }
+  :where(.site-header .navbar-nav) { display: flex; flex-direction: row; align-items: center; gap: 0.25rem; }
+  .navbar-toggler,
+  .header-mobile-only { display: none !important; }
+  .header-desktop-only { display: block; }
 }
 .landing-hero {
   position: relative;

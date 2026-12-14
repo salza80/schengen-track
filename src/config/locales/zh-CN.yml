@@ -58,6 +58,7 @@ zh-CN:
     schengen_calculator: 申根签证计算器
     select_nationality: 选择您的国籍
     signed_in_account: 已登录
+    skip_to_content: 跳至主要内容
     to: 至
     toggle_navigation: 展开或收起导航菜单
     travel_planner: 行程规划
@@ -136,7 +137,7 @@ zh-CN:
       entries_unit: 次入境
       overstay: "+%{count} %{unit}"
       per_limit: "/%{limit} %{unit}"
-  default_description: 使用我们的免费90/180天追踪器计算您的申根免签天数。追踪29个欧洲国家的滚动180天规则。立即开始规划您的欧洲之旅！
+  default_description: 使用免费申根90/180天计算器，快速查看剩余停留天数。无需注册账号，输入过去和计划行程即可计算。立即添加您的首趟行程。
   default_title: 申根计算器 | 90/180天规则追踪 | 免费
   errors:
     prohibited_saving_visa: "%{count}个错误导致无法保存此签证："

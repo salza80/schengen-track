@@ -97,24 +97,38 @@
     %h2.landing-section-heading= t('about.about.faq.title')
     %p.landing-section-sub= t('about.home.faq_subtitle')
     .landing-faq-list
-      %details#faq-q11{open: true}
-        %summary= t('about.about.faq.q11.question')
+      %details#faq-q1{open: true}
+        %summary
+          %h3= t('about.about.faq.q1.question')
+        .landing-faq-answer
+          %p= t('about.about.faq.q1.answer')
+      %details#faq-q11
+        %summary
+          %h3= t('about.about.faq.q11.question')
         .landing-faq-answer
           %p= t('about.about.faq.q11.answer')
+      %details#faq-q2
+        %summary
+          %h3= t('about.about.faq.q2.question')
+        .landing-faq-answer
+          %p= t('about.about.faq.q2.answer')
       %details#faq-q3
-        %summary= t('about.about.faq.q3.question')
+        %summary
+          %h3= t('about.about.faq.q3.question')
         .landing-faq-answer
           %p= t('about.about.faq.q3.answer')
           - if I18n.locale == :en
             %p= link_to t('about.about.faq.q3.calculator_link'), calculator_visits_path(locale: I18n.locale)
-      %details#faq-q2
-        %summary= t('about.about.faq.q2.question')
+      %details#faq-q6
+        %summary
+          %h3= t('about.about.faq.q6.question')
         .landing-faq-answer
-          %p= t('about.about.faq.q2.answer')
+          %p= t('about.about.faq.q6.answer')
       %details#etias
-        %summary= t('about.about.etias_title')
+        %summary
+          %h3= t('about.about.faq.q8.question')
         .landing-faq-answer
-          %p= t('about.about.etias_description')
+          %p= t('about.about.faq.q8.answer')
           %p= link_to t('about.about.etias_commission_link'), ApplicationController::ETIAS_LAUNCH_SOURCE_URL, target: :_blank, rel: 'noopener noreferrer'
 
     .mt-4.d-flex.flex-wrap.align-items-center.justify-content-between.gap-3

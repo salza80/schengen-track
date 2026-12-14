@@ -425,12 +425,12 @@ html[dir="rtl"] .landing-globe {
   }
 
   .rail-away {
-    flex: 30;
+    flex: 15;
     background: #dce7f0;
   }
 
   .rail-planned {
-    flex: 30;
+    flex: 25;
     background: $brand-leaf;
   }
 
@@ -566,6 +566,15 @@ html[dir="rtl"] .landing-globe {
     color: $brand-ink;
     position: relative;
     line-height: 1.4;
+
+    h3 {
+      margin: 0;
+      font-size: inherit;
+      font-weight: inherit;
+      line-height: inherit;
+      color: inherit;
+      display: inline;
+    }
 
     &::-webkit-details-marker {
       display: none;

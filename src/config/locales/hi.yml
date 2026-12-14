@@ -69,6 +69,7 @@ hi:
     schengen_calculator: शेंगेन कैलकुलेटर
     select_nationality: अपनी राष्ट्रीयता चुनें
     signed_in_account: साइन इन किया हुआ
+    skip_to_content: मुख्य सामग्री पर जाएं
     to: तक
     toggle_navigation: नेविगेशन मेन्यू खोलें या बंद करें
     travel_planner: यात्रा योजनाकार
@@ -147,7 +148,7 @@ hi:
       entries_unit: प्रवेश
       overstay: "+%{count} %{unit}"
       per_limit: "/%{limit} %{unit}"
-  default_description: हमारे मुफ्त 90/180 दिन ट्रैकर से अपने शेंगेन वीज़ा-मुक्त दिनों की गणना करें और 29 यूरोपीय देशों के लिए 180-दिन के नियम को ट्रैक करें।
+  default_description: हमारे मुफ़्त 90/180 दिन कैलकुलेटर से जानें कितने शेंगेन दिन बाकी हैं। बिना खाते के पिछली और आगामी यात्राएं दर्ज करें। पहली यात्रा जोड़ें।
   default_title: शेंगेन कैलकुलेटर | 90/180 दिन नियम | मुफ़्त
   errors:
     prohibited_saving_visa: "%{count} त्रुटि के कारण इस वीज़ा को सहेजना निषेध है:"

@@ -211,7 +211,7 @@ tr:
             result: 1 May · Limit 1 gün aşıldı
             result_ok: 30 Nis · 90 gün sınırında
             tab: 90 gün sınırı
-            takeaway: Çıkış yapmak sayacı sıfırlamaz — 90 gün sınırında kalmak için 30 Nisan’da çıkış yapın.
+            takeaway: 'Örnek: 60 gün (1 Oca–1 Mar) artı 30 gün (1 Nis–30 Nis) 180 günlük pencerede 90 günün tamamını kullanır — 1 Mayıs’a kadar kalmak 1 gün aşım demektir.'
             toggle_label: 'Çıkış tarihini karşılaştır:'
           rolloff:
             col1_label: Oca–Nis kalışları
@@ -247,7 +247,7 @@ tr:
         card_3_body: Bölgeden ayrılmak hakkınızı sıfırlamaz. Geçmiş günler yalnızca 180 gün geride kaldığında hesaptan çıkar.
         card_3_title: Eski günler 180 gün sonra düşer
         heading: 90/180 gün kuralı nasıl çalışır?
-        subtitle: Pencere her gün sizinle birlikte ilerler. Schengen’den çıkmak sayacı sıfırlamaz.
+        subtitle: Schengen 90/180 gün kuralına göre, vizeden muaf AB dışı yolcular giriş ve çıkış günleri dahil 29 Schengen ülkesinde herhangi bir kayan 180 günlük dönemde en fazla 90 gün kalabilir.
       secondary_cta: Örneği deneyin
       see_all_faqs: Tüm SSS’leri gör
     link: Hakkında

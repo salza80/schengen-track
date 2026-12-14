@@ -23,7 +23,7 @@ class RootLandingPageTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test 'root JSON-LD emits WebPage and only visible homepage FAQs while guide keeps AboutPage and all 10 FAQs' do
+  test 'root JSON-LD emits WebPage and only visible homepage FAQs while guide keeps AboutPage and all 13 FAQs' do
     get '/'
     assert_response :success
     schemas = css_select('script[type="application/ld+json"]').flat_map { |node| Array.wrap(JSON.parse(node.text)) }
@@ -31,7 +31,19 @@ class RootLandingPageTest < ActionDispatch::IntegrationTest
     faq = schemas.find { |s| s['@type'] == 'FAQPage' }
     assert webpage, 'Expected WebPage schema on /'
     assert_equal 1, webpage.dig('breadcrumb', 'itemListElement').length
-    assert_equal 3, faq['mainEntity'].length
+    assert_equal 6, faq['mainEntity'].length
+    visible_questions = css_select('#faq .landing-faq-list details summary h3').map { |node| node.text.strip }
+    assert_equal faq['mainEntity'].map { |item| item['name'] }, visible_questions
+
+    # Technical SEO & accessibility basics on /
+    assert_includes response.body.byteslice(0, 1024), '<meta charset="UTF-8">'
+    assert_select 'a.skip-link[href="#main-content"]'
+    assert_select 'main#main-content'
+    assert_select 'meta[property="og:image"][content*="og-card"]'
+    assert_select 'meta[name="twitter:image"][content*="og-card"]'
+    assert_select 'footer a[href="https://www.facebook.com/schengencalculator"]'
+    org = schemas.find { |s| s['@type'] == 'Organization' }
+    assert_includes org['sameAs'], 'https://www.facebook.com/schengencalculator'
 
     get '/en/about'
     assert_response :success

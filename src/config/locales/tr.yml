@@ -58,6 +58,7 @@ tr:
     schengen_calculator: Schengen Hesaplayıcı
     select_nationality: Milliyetinizi seçin
     signed_in_account: Oturum açıldı
+    skip_to_content: Ana içeriğe atla
     to: ile
     toggle_navigation: Gezinme menüsünü aç veya kapat
     travel_planner: Seyahat Planlayıcı
@@ -136,7 +137,7 @@ tr:
       entries_unit: giriş
       overstay: "+%{count} %{unit}"
       per_limit: "/%{limit} %{unit}"
-  default_description: Ücretsiz 90/180 gün takipçisiyle Schengen vizesiz günlerinizi hesaplayın. 29 Avrupa ülkesi için kayan 180 gün kuralına göre seyahatinizi planlayın.
+  default_description: Ücretsiz 90/180 gün hesaplayıcımızla kaç Schengen gününüz kaldığını görün. Hesap açmadan geçmiş ve planlı seyahatlerinizi girin. İlk seyahatinizi ekleyin.
   default_title: Schengen Hesaplayıcı | 90/180 Gün Kuralı | Ücretsiz
   errors:
     messages:

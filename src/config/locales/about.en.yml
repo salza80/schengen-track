@@ -213,7 +213,7 @@ en:
             result: On 1 May · 1 day over the limit
             result_ok: On 30 Apr · At the 90-day limit
             tab: 90-day limit
-            takeaway: Leaving does not reset the clock — exit by 30 April to stay within 90 days.
+            takeaway: 'Example: 60 days (1 Jan–1 Mar) plus 30 days (1 Apr–30 Apr) uses all 90 days in the 180-day window — staying to 1 May is a 1-day overstay.'
             toggle_label: 'Compare exit date:'
           rolloff:
             col1_label: Jan–Apr stays
@@ -249,7 +249,7 @@ en:
         card_3_body: Leaving does not restart your allowance. Each past day only drops out of the rolling count once it is more than 180 days behind you.
         card_3_title: Older days drop off after 180 days
         heading: How the 90/180-day rule works
-        subtitle: The window moves with you every day. Leaving the Schengen Area does not reset it.
+        subtitle: Under the Schengen 90/180-day rule, non-EU visa-free travelers can stay up to 90 days within any rolling 180-day period across the 29 Schengen countries, counting both entry and exit days.
       secondary_cta: Try an example
       see_all_faqs: See all FAQs
     link: About

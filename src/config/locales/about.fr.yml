@@ -211,7 +211,7 @@ fr:
             result: Le 1er mai · 1 jour de dépassement
             result_ok: Le 30 avr. · À la limite des 90 jours
             tab: Limite de 90 jours
-            takeaway: 'Quitter la zone ne remet pas le compteur à zéro : partez le 30 avril pour rester dans les 90 jours.'
+            takeaway: 'Exemple : 60 jours (1er janv.–1er mars) plus 30 jours (1er avr.–30 avr.) utilisent les 90 jours de la fenêtre de 180 jours — rester jusqu’au 1er mai représente 1 jour de dépassement.'
             toggle_label: 'Comparer la sortie :'
           rolloff:
             col1_label: Séjours janv.–avr.
@@ -247,7 +247,7 @@ fr:
         card_3_body: Quitter la zone ne réinitialise pas le compteur. Chaque jour passé disparaît du décompte au bout de 180 jours.
         card_3_title: Les anciens jours sortent après 180 jours
         heading: Comment fonctionne la règle des 90/180 jours
-        subtitle: La période glisse chaque jour. Quitter l’espace Schengen ne la remet pas à zéro.
+        subtitle: Selon la règle Schengen des 90/180 jours, les voyageurs non européens exemptés de visa peuvent séjourner jusqu’à 90 jours sur toute période glissante de 180 jours dans les 29 pays Schengen, jours d’entrée et de sortie inclus.
       secondary_cta: Essayer un exemple
       see_all_faqs: Voir toutes les FAQ
     link: À propos

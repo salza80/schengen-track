@@ -211,7 +211,7 @@ es:
             result: El 1 mayo · 1 día por encima
             result_ok: El 30 abr · En el límite de 90 días
             tab: Límite de 90 días
-            takeaway: 'Salir no reinicia el contador: sal antes del 30 de abril para mantenerte en 90 días.'
+            takeaway: 'Ejemplo: 60 días (1 ene–1 mar) más 30 días (1 abr–30 abr) usan los 90 días de la ventana de 180 días — quedarse hasta el 1 de mayo es 1 día de exceso.'
             toggle_label: 'Comparar salida:'
           rolloff:
             col1_label: Estancias ene–abr
@@ -247,7 +247,7 @@ es:
         card_3_body: Salir no reinicia el contador. Cada día anterior solo sale del cálculo cuando han pasado más de 180 días.
         card_3_title: Los días antiguos caducan a los 180 días
         heading: Cómo funciona la regla de 90/180 días
-        subtitle: La ventana se desplaza cada día. Salir del espacio Schengen no la reinicia.
+        subtitle: Según la regla Schengen 90/180 días, los viajeros exentos de visa de fuera de la UE pueden permanecer hasta 90 días en cualquier período móvil de 180 días en los 29 países Schengen, contando entrada y salida.
       secondary_cta: Probar un ejemplo
       see_all_faqs: Ver todas las preguntas frecuentes
     link: Sobre nosotros

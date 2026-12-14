@@ -53,6 +53,7 @@ es:
     schengen_calculator: Calculadora Schengen
     select_nationality: Selecciona tu nacionalidad
     signed_in_account: Sesión iniciada
+    skip_to_content: Saltar al contenido principal
     to: hasta
     toggle_navigation: Abrir o cerrar el menú de navegación
     travel_planner: Planificador de viajes
@@ -131,7 +132,7 @@ es:
       entries_unit: entradas
       overstay: "+%{count} %{unit}"
       per_limit: "/%{limit} %{unit}"
-  default_description: Calcule sus días sin visa Schengen con nuestro rastreador gratuito 90/180 días. Planifique viajes bajo la regla de 180 días en 29 países europeos.
+  default_description: Comprueba cuántos días Schengen te quedan con nuestra calculadora gratuita 90/180. Ingresa viajes pasados y planeados sin cuenta. Añade tu primer viaje.
   default_title: Calculadora Schengen | Regla 90/180 Días | Gratis
   errors:
     prohibited_saving_visa: "%{count} errores impidieron guardar este visado:"

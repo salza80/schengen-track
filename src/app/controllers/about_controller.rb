@@ -73,7 +73,7 @@ class AboutController < ApplicationController
     end
     @og_type = 'website'
     @og_url = "https://#{request.host_with_port}#{seo_canonical_path}"
-    @og_image = absolute_asset_url('schengen_area_eu_countries.webp')
+    @og_image = absolute_asset_url('og-card.png')
     @og_site_name = I18n.t('common.schengen_calculator')
     
     @json_ld_data = [
@@ -156,7 +156,7 @@ class AboutController < ApplicationController
   end
 
   def faq_schema(is_home: false)
-    faq_indices = is_home ? [11, 3, 2] : [1, 11, 2, 3, 12, 13, 4, 5, 6, 7, 8, 9, 10]
+    faq_indices = is_home ? [1, 11, 2, 3, 6, 8] : [1, 11, 2, 3, 12, 13, 4, 5, 6, 7, 8, 9, 10]
     {
       "@context" => "https://schema.org",
       "@type" => "FAQPage",
@@ -180,7 +180,7 @@ class AboutController < ApplicationController
     @meta_description = I18n.t('default_description')
     @og_type = 'website'
     @og_url = "https://#{request.host_with_port}#{seo_canonical_path}"
-    @og_image = absolute_asset_url('schengen_area_eu_countries.webp')
+    @og_image = absolute_asset_url('og-card.png')
     @og_site_name = I18n.t('common.schengen_calculator')
   end
 

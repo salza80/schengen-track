@@ -63,7 +63,7 @@ class BlogsTest < ActionDispatch::IntegrationTest
       get blog_path(locale: locale, slug: 'cyprus-schengen-2027')
       assert_response :success
       assert_select 'article h1.article-title', text: I18n.t('blog.cyprusSchengen.title', locale: locale)
-      assert_select 'article time[datetime="2026-12-14"]'
+      assert_select 'article time[datetime="2026-12-06"]'
       assert_select 'nav.page-sidebar a[href=?]', blog_path(locale: locale, slug: 'extended-schengen-stay')
       assert_select 'nav.page-sidebar a[href=?]', blog_path(locale: locale, slug: 'cyprus-schengen-2027')
       assert_select '#faq .landing-faq-list details summary h3', count: 4
@@ -78,7 +78,8 @@ class BlogsTest < ActionDispatch::IntegrationTest
       faq = schemas.find { |item| item['@type'] == 'FAQPage' }
       assert article, "Expected BlogPosting schema for #{locale}"
       assert faq, "Expected FAQPage schema for #{locale}"
-      assert_equal '2026-12-14', article.fetch('datePublished')
+      assert_equal '2026-12-06', article.fetch('datePublished')
+      assert_equal '2026-12-14', article.fetch('dateModified')
       assert_includes article.fetch('citation'), ApplicationController::CYPRUS_SCHENGEN_READINESS_SOURCE_URL
       assert_equal 4, faq['mainEntity'].length
       assert_nil response.headers['Set-Cookie']

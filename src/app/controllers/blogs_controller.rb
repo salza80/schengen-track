@@ -7,7 +7,7 @@ class BlogsController < ApplicationController
   BLOG_POSTS = [
     {
       slug: 'cyprus-schengen-2027',
-      published_date: Date.new(2026, 12, 14),
+      published_date: Date.new(2026, 12, 6),
       modified_date: Date.new(2026, 12, 14),
       reading_time: 5,
       title_key: 'blog.cyprusSchengen.title',

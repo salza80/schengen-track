@@ -68,7 +68,7 @@ fr:
         instruction: Quelqu'un a demandé un lien pour changer votre mot de passe, ce qui peut être fait via le lien suivant.
         instruction_2: Si vous n'avez pas fait cette demande, veuillez ignorer ce courriel.
         instruction_3: Votre mot de passe ne sera pas modifié tant que vous n'aurez pas accédé au lien et créé un nouveau mot de passe.
-        subject: Instructions de réinitialisation du mot de passe
+        subject: Schengen Calculator – Instructions de réinitialisation du mot de passe
       unlock_instructions:
         action: Déverrouiller mon compte
         greeting: Bonjour %{recipient} !

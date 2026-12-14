@@ -72,7 +72,7 @@ ar:
         instruction: طلب شخص ما رابطاً لتغيير كلمة مرورك. يمكنك القيام بذلك من خلال الرابط أدناه.
         instruction_2: إذا لم تطلب ذلك، فتجاهل هذه الرسالة.
         instruction_3: لن تتغير كلمة مرورك حتى تتبع الرابط وتنشئ كلمة جديدة.
-        subject: تعليمات استعادة كلمة المرور
+        subject: Schengen Calculator – تعليمات استعادة كلمة المرور
       unlock_instructions:
         action: إلغاء قفل حسابي
         greeting: مرحباً %{recipient}!

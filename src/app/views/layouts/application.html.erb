@@ -142,18 +142,21 @@
   <%= yield %>
 </main>
 <% else %>
+<% hide_sidebar_ad = devise_controller? || controller_name == 'users' || (controller_name == 'about' && %w[privacy disclaimer datadeletion].include?(action_name)) %>
 <main class="container-fluid">
   <div class="row">
     <%# Keep both desktop columns together when Google inserts its cookie settings control between them. %>
-    <div class="col-md-9 order-md-first">
+    <div class="<%= hide_sidebar_ad ? 'col-lg-10 mx-auto' : 'col-md-9 order-md-first' %>">
       <div class="notice"<% if @public_static_page %> id="public-notices" aria-live="polite"<% end %>>
         <%= render 'layouts/notice' unless @public_static_page %>
       </div>
       <%= yield %>
     </div>
-    <div class="col-md-3 d-none d-md-block order-md-first">
-      <%= render 'layouts/agoda' %>
-    </div>
+    <% unless hide_sidebar_ad %>
+      <div class="col-md-3 d-none d-md-block order-md-first">
+        <%= render 'layouts/agoda' %>
+      </div>
+    <% end %>
   </div>
 </main>
 <% end %>

@@ -68,7 +68,7 @@ de:
         instruction: Jemand hat einen Link zum Ändern Ihres Passworts angefordert. Klicken Sie auf den folgenden Link, um Ihr Passwort zu ändern.
         instruction_2: Ignorieren Sie diese E-Mail, wenn Sie kein neues Passwort angefordert haben.
         instruction_3: Ihr Passwort wird erst geändert, wenn Sie den obigen Link nutzen und ein neues Passwort festlegen.
-        subject: Anweisungen zum Zurücksetzen Ihres Passworts
+        subject: Schengen Calculator – Anweisungen zum Zurücksetzen Ihres Passworts
       unlock_instructions:
         action: Mein Konto entsperren
         greeting: Hallo %{recipient}!

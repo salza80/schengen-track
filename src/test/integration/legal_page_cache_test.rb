@@ -40,6 +40,7 @@ class LegalPageCacheTest < ActionDispatch::IntegrationTest
     assert_nil response.headers['Set-Cookie']
     assert_select 'meta[name="csrf-token"]', count: 0
     assert_select 'input[name="authenticity_token"]', count: 0
+    assert_select 'ins.adsense-slot', count: 0
     assert_select '#success, #notice', count: 0
   end
 end

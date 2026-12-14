@@ -6,6 +6,22 @@ require 'socket'
 require 'timeout'
 
 class ProductionMailSecurityTest < ActiveSupport::TestCase
+  test 'password reset mail identifies Schengen Calculator in every supported locale' do
+    account = User.new(email: 'recovery@example.com')
+
+    I18n.available_locales.each do |locale|
+      I18n.with_locale(locale) do
+        mail = Devise.mailer.reset_password_instructions(account, 'recovery-test-token').message
+
+        assert_equal ['Schengen Calculator'], mail[:from].display_names
+        assert_equal ['noreply@schengen-calculator.com'], mail.from
+        assert_equal I18n.t!('devise.mailer.reset_password_instructions.subject', fallback: false), mail.subject
+        assert_includes mail.subject, 'Schengen Calculator'
+        assert_includes mail.body.decoded, 'Schengen Calculator'
+      end
+    end
+  end
+
   test 'production recovery mail and route helpers generate HTTPS links on the configured domain' do
     [nil, 'test.schengen-calculator.com'].each do |domain|
       settings = production_configuration(domain)

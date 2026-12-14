@@ -64,7 +64,7 @@ tr:
         instruction: Birisi parolanızı değiştirmek için bir istek gönderdi, aşağıdaki bağlantıyı kullanarak bunu yapabilirsiniz.
         instruction_2: Eğer bu isteği siz yapmadıysanız, bu e-postayı görmezden gelebilirsiniz.
         instruction_3: Parolanız yukarıdaki bağlantıyı kullanıp, yeni bir parola oluşturmadığınız sürece değişmeyecektir.
-        subject: Parola sıfırlama talimatları
+        subject: Schengen Calculator – Parola sıfırlama talimatları
       unlock_instructions:
         action: Hesabımı geri aç
         greeting: Merhaba %{recipient}!

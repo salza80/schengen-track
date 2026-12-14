@@ -84,11 +84,15 @@
               - t('blog.cyprusSchengen.practical_items').each do |item|
                 %li= item
 
-            .info-box
+            .tip-box.cyprus-planner-tip
               %h4
-                %i.fa.fa-lightbulb{"aria-hidden" => "true"}
+                %i.fa.fa-calculator{"aria-hidden" => "true"}
                 = t('blog.cyprusSchengen.plan_title')
               %p= t('blog.cyprusSchengen.plan_body')
+              %p.mb-0
+                = link_to calculator_visits_path(locale: I18n.locale), class: "fw-bold text-decoration-underline" do
+                  = t('blog.cyprusSchengen.plan_link')
+                  %i.fa.fa-arrow-right.ms-1{"aria-hidden" => "true"}
 
           %section#faq
             %h2= t('blog.cyprusSchengen.faq_heading')

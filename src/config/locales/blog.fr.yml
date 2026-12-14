@@ -5,7 +5,7 @@ fr:
       callout_body: 'L’UE a confirmé en décembre 2026 que Chypre est prête à rejoindre l’espace Schengen, avec juillet 2027 comme objectif. D’ici là, Chypre reste hors Schengen. '
       callout_link: Lire les dernières actualités et notre guide de voyage sur Chypre
       callout_title: 'Actualité : Chypre en route vers Schengen'
-      cta_body: Ajoutez vos voyages au Calculateur Schengen pour voir combien de jours Schengen il vous reste avant, pendant et après vos vacances à Chypre.
+      cta_body: Ajoutez vos séjours à Chypre et en Europe dans le Calculateur Schengen pour voir combien de jours Schengen il vous reste. Quand les règles changent, vos plans se mettent à jour automatiquement.
       cta_title: Vous préparez un voyage à Chypre et en Europe ?
       faq:
         q1:
@@ -67,8 +67,9 @@ fr:
       - date: 'Objectif : 1er juillet 2027'
         text: Les dirigeants chypriotes et grecs visent publiquement le 1er juillet 2027, jour où la Grèce prend la présidence du Conseil de l’UE. Tant que le Conseil n’a pas voté, il s’agit d’un objectif, pas d’une date confirmée.
       news_outro: En cas d’accord, Chypre deviendrait le 30e pays de l’espace Schengen. Nous mettrons cet article à jour dès qu’une date officielle sera confirmée.
-      plan_body: Les voyages à Chypre avant son entrée officielle n’entament pas vos jours Schengen. Si votre voyage se prolonge au-delà de mi-2027, prévoyez comme si vos jours à Chypre pouvaient commencer à compter et gardez des réservations flexibles jusqu’à confirmation de la date. Le Calculateur Schengen traite Chypre comme un pays hors Schengen jusqu’à l’adoption d’une date officielle, et nous le mettrons à jour dès qu’elle le sera.
-      plan_title: Un voyage prévu autour de juillet 2027 ?
+      plan_body: 'Les voyages à Chypre avant son entrée officielle n’entament pas vos jours Schengen. Vous pouvez déjà ajouter vos séjours à Chypre et en Europe dans le Calculateur Schengen pour anticiper. Dès qu’une date officielle sera confirmée, nous l’intégrerons au calculateur et vos voyages enregistrés seront recalculés automatiquement : les jours passés à Chypre avant cette date resteront hors Schengen, et ceux à partir de cette date compteront dans vos 90 jours. Rien à ressaisir. D’ici là, si votre voyage se prolonge au-delà de mi-2027, gardez des réservations flexibles.'
+      plan_link: Commencer à planifier dans le planificateur Schengen
+      plan_title: Planifiez dès maintenant, le calculateur suivra
       practical_heading: Conseils pratiques pour votre voyage
       practical_items:
       - 'Meilleure période : d’avril à juin et de septembre à novembre, il fait chaud sans les pics de l’été. En juillet et août, il fait souvent plus de 35 °C.'

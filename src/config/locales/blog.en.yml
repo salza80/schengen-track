@@ -5,7 +5,7 @@ en:
       callout_body: 'The EU confirmed in December 2026 that Cyprus is ready to join the Schengen Area, with July 2027 as the target. Until then, Cyprus remains outside Schengen. '
       callout_link: Read the latest Cyprus news and travel guide
       callout_title: 'News: Cyprus is set to join Schengen'
-      cta_body: Add your trips to Schengen Calculator to see how many Schengen days you have left before, during and after your Cyprus holiday.
+      cta_body: Add your Cyprus and Europe trips to Schengen Calculator to see how many Schengen days you have left. When the rules change, your plans update automatically.
       cta_title: Planning a Cyprus and Europe trip?
       faq:
         q1:
@@ -67,8 +67,9 @@ en:
       - date: 'Target: 1 July 2027'
         text: Leaders in Cyprus and Greece have publicly aimed for 1 July 2027, the day Greece takes over the EU Council presidency. Until the Council votes, this is a target, not a confirmed date.
       news_outro: If approved, Cyprus would become the 30th Schengen country. We will update this post as soon as an official date is confirmed.
-      plan_body: Trips to Cyprus before it officially joins do not use your Schengen days. If your travel runs past mid-2027, plan as if your days in Cyprus could start counting, and keep bookings flexible until the date is confirmed. Schengen Calculator treats Cyprus as non-Schengen until an official date is adopted, and we will update it as soon as it is.
-      plan_title: Planning a trip around July 2027?
+      plan_body: 'Trips to Cyprus before it officially joins do not use your Schengen days. You can already add your Cyprus and Europe trips to Schengen Calculator to plan ahead. As soon as an official date is confirmed, we will add it to the calculator and your saved trips will be recalculated automatically: days in Cyprus before that date stay outside Schengen, and days from that date count toward your 90. No need to re-enter anything. Until then, if your travel runs past mid-2027, keep bookings flexible.'
+      plan_link: Start planning in the Schengen planner
+      plan_title: Plan now, and let the calculator keep up
       practical_heading: Practical tips for your trip
       practical_items:
       - 'Best time to go: April to June and September to November are warm without the peak summer heat. July and August are often above 35°C.'

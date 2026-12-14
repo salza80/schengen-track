@@ -5,7 +5,7 @@ pt-BR:
       callout_body: 'A UE confirmou em dezembro de 2026 que o Chipre está pronto para entrar no Espaço Schengen, com julho de 2027 como meta. Até lá, o Chipre continua fora de Schengen. '
       callout_link: Leia as últimas notícias e o guia de viagem do Chipre
       callout_title: 'Novidade: o Chipre deve entrar em Schengen'
-      cta_body: Adicione suas viagens à Calculadora Schengen para ver quantos dias Schengen você ainda tem antes, durante e depois das férias no Chipre.
+      cta_body: Adicione suas viagens ao Chipre e à Europa na Calculadora Schengen para ver quantos dias Schengen você ainda tem. Quando as regras mudarem, seus planos são atualizados automaticamente.
       cta_title: Planejando uma viagem ao Chipre e à Europa?
       faq:
         q1:
@@ -67,8 +67,9 @@ pt-BR:
       - date: 'Meta: 1º de julho de 2027'
         text: Líderes do Chipre e da Grécia defendem publicamente 1º de julho de 2027, dia em que a Grécia assume a presidência do Conselho da UE. Até a votação do Conselho, essa é uma meta, não uma data confirmada.
       news_outro: Se aprovado, o Chipre se tornará o 30º país de Schengen. Vamos atualizar este post assim que houver uma data oficial.
-      plan_body: Viagens ao Chipre antes da entrada oficial não usam seus dias Schengen. Se sua viagem passar de meados de 2027, planeje como se os dias no Chipre pudessem começar a contar e mantenha reservas flexíveis até a data ser confirmada. A Calculadora Schengen trata o Chipre como fora de Schengen até que uma data oficial seja adotada, e vamos atualizá-la assim que isso acontecer.
-      plan_title: Planejando uma viagem perto de julho de 2027?
+      plan_body: 'Viagens ao Chipre antes da entrada oficial não usam seus dias Schengen. Você já pode adicionar suas viagens ao Chipre e à Europa na Calculadora Schengen para planejar com antecedência. Assim que uma data oficial for confirmada, vamos incluí-la na calculadora e suas viagens salvas serão recalculadas automaticamente: os dias no Chipre antes dessa data continuam fora de Schengen, e os dias a partir dela passam a contar nos seus 90. Não é preciso digitar nada de novo. Até lá, se sua viagem passar de meados de 2027, mantenha reservas flexíveis.'
+      plan_link: Comece a planejar no planejador Schengen
+      plan_title: Planeje agora e deixe a calculadora acompanhar
       practical_heading: Dicas práticas para sua viagem
       practical_items:
       - 'Melhor época: de abril a junho e de setembro a novembro faz calor sem o pico do verão. Em julho e agosto, as temperaturas passam muitas vezes de 35 °C.'

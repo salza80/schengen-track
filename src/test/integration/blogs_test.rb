@@ -69,6 +69,7 @@ class BlogsTest < ActionDispatch::IntegrationTest
       assert_select '#faq .landing-faq-list details summary h3', count: 4
       assert_select 'article .article-updated time[datetime="2026-12-14"]'
       assert_select 'article h3.cyprus-highlight', count: 7
+      assert_select '.cyprus-planner-tip a[href=?]', visits_path(locale: locale)
       assert_select 'a[href=?]', ApplicationController::CYPRUS_SCHENGEN_READINESS_SOURCE_URL
       assert_select 'a[href=?]', ApplicationController::CYPRUS_VISA_SOURCE_URL
 

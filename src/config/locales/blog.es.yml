@@ -5,7 +5,7 @@ es:
       callout_body: 'La UE confirmó en diciembre de 2026 que Chipre está lista para unirse al espacio Schengen, con julio de 2027 como objetivo. Hasta entonces, Chipre sigue fuera de Schengen. '
       callout_link: Lee las últimas noticias y la guía de viaje de Chipre
       callout_title: 'Noticia: Chipre se prepara para entrar en Schengen'
-      cta_body: Añade tus viajes a la Calculadora Schengen para ver cuántos días Schengen te quedan antes, durante y después de tus vacaciones en Chipre.
+      cta_body: Añade tus viajes a Chipre y Europa a la Calculadora Schengen para ver cuántos días Schengen te quedan. Cuando cambien las normas, tus planes se actualizarán automáticamente.
       cta_title: "¿Planeas un viaje a Chipre y Europa?"
       faq:
         q1:
@@ -67,8 +67,9 @@ es:
       - date: 'Objetivo: 1 de julio de 2027'
         text: Los líderes de Chipre y Grecia han fijado públicamente el 1 de julio de 2027, día en que Grecia asume la presidencia del Consejo de la UE. Hasta que vote el Consejo, es un objetivo, no una fecha confirmada.
       news_outro: Si se aprueba, Chipre se convertiría en el país número 30 de Schengen. Actualizaremos este artículo en cuanto haya una fecha oficial.
-      plan_body: Los viajes a Chipre antes de su entrada oficial no consumen tus días Schengen. Si tu viaje se extiende más allá de mediados de 2027, planifica como si los días en Chipre pudieran empezar a contar y mantén reservas flexibles hasta que se confirme la fecha. La Calculadora Schengen trata a Chipre como país no Schengen hasta que se adopte una fecha oficial, y la actualizaremos en cuanto ocurra.
-      plan_title: "¿Planeas un viaje en torno a julio de 2027?"
+      plan_body: 'Los viajes a Chipre antes de su entrada oficial no consumen tus días Schengen. Ya puedes añadir tus viajes a Chipre y Europa a la Calculadora Schengen para planificar con antelación. En cuanto se confirme una fecha oficial, la incorporaremos a la calculadora y tus viajes guardados se recalcularán automáticamente: los días en Chipre antes de esa fecha seguirán fuera de Schengen y los días a partir de esa fecha contarán para tus 90. No tendrás que volver a introducir nada. Mientras tanto, si tu viaje se extiende más allá de mediados de 2027, mantén reservas flexibles.'
+      plan_link: Empieza a planificar en el planificador Schengen
+      plan_title: Planifica ya y deja que la calculadora se actualice
       practical_heading: Consejos prácticos para tu viaje
       practical_items:
       - 'Mejor época: de abril a junio y de septiembre a noviembre hace calor sin el pico del verano. En julio y agosto se superan a menudo los 35 °C.'

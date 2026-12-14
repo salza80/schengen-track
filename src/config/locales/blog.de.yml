@@ -5,7 +5,7 @@ de:
       callout_body: 'Die EU hat im Dezember 2026 bestätigt, dass Zypern bereit für den Schengen-Beitritt ist; angestrebt wird Juli 2027. Bis dahin bleibt Zypern außerhalb von Schengen. '
       callout_link: Aktuelle Zypern-News und Reisetipps lesen
       callout_title: 'News: Zypern soll Schengen beitreten'
-      cta_body: Tragen Sie Ihre Reisen in den Schengen-Rechner ein und sehen Sie, wie viele Schengen-Tage Ihnen vor, während und nach Ihrem Zypern-Urlaub bleiben.
+      cta_body: Tragen Sie Ihre Zypern- und Europareisen in den Schengen-Rechner ein und sehen Sie, wie viele Schengen-Tage Ihnen bleiben. Ändern sich die Regeln, werden Ihre Pläne automatisch aktualisiert.
       cta_title: Zypern und Europa in einer Reise planen?
       faq:
         q1:
@@ -67,8 +67,9 @@ de:
       - date: 'Ziel: 1. Juli 2027'
         text: Politiker in Zypern und Griechenland peilen öffentlich den 1. Juli 2027 an, den Tag, an dem Griechenland den EU-Ratsvorsitz übernimmt. Bis zur Abstimmung im Rat ist das ein Ziel, kein bestätigtes Datum.
       news_outro: Bei einer Zustimmung würde Zypern das 30. Schengen-Land. Wir aktualisieren diesen Beitrag, sobald ein offizielles Datum feststeht.
-      plan_body: Reisen nach Zypern vor dem offiziellen Beitritt verbrauchen keine Schengen-Tage. Reicht Ihre Reise über Mitte 2027 hinaus, planen Sie so, als könnten die Tage auf Zypern mitzählen, und buchen Sie flexibel, bis das Datum feststeht. Der Schengen-Rechner behandelt Zypern bis zu einem offiziellen Datum als Nicht-Schengen-Land, und wir passen ihn an, sobald es beschlossen ist.
-      plan_title: Eine Reise rund um Juli 2027 geplant?
+      plan_body: 'Reisen nach Zypern vor dem offiziellen Beitritt verbrauchen keine Schengen-Tage. Sie können Ihre Zypern- und Europareisen schon jetzt im Schengen-Rechner eintragen und vorausplanen. Sobald ein offizielles Datum feststeht, übernehmen wir es in den Rechner und Ihre gespeicherten Reisen werden automatisch neu berechnet: Tage auf Zypern vor diesem Datum bleiben außerhalb von Schengen, Tage ab diesem Datum zählen zu Ihren 90 Tagen. Sie müssen nichts neu eingeben. Reicht Ihre Reise über Mitte 2027 hinaus, buchen Sie bis dahin möglichst flexibel.'
+      plan_link: Jetzt im Schengen-Planer loslegen
+      plan_title: Jetzt planen, der Rechner zieht nach
       practical_heading: Praktische Tipps für Ihre Reise
       practical_items:
       - 'Beste Reisezeit: April bis Juni und September bis November sind warm, aber ohne die Sommerhitze. Im Juli und August sind oft über 35 °C.'

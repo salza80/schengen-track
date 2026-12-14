@@ -5,7 +5,7 @@ tr:
       callout_body: 'AB, Aralık 2026''da Kıbrıs Cumhuriyeti''nin Schengen Bölgesi''ne katılmaya hazır olduğunu doğruladı; hedef Temmuz 2027. O zamana kadar ülke Schengen dışında kalıyor. '
       callout_link: Kıbrıs ile ilgili son haberleri ve seyahat rehberini okuyun
       callout_title: 'Haber: Kıbrıs Cumhuriyeti Schengen''e katılmaya hazırlanıyor'
-      cta_body: Kıbrıs tatilinizden önce, tatil sırasında ve sonrasında kaç Schengen gününüz kaldığını görmek için seyahatlerinizi Schengen Hesaplayıcı'ya ekleyin.
+      cta_body: Kaç Schengen gününüz kaldığını görmek için Kıbrıs ve Avrupa seyahatlerinizi Schengen Hesaplayıcı'ya ekleyin. Kurallar değiştiğinde planlarınız otomatik olarak güncellenir.
       cta_title: Kıbrıs ve Avrupa seyahati mi planlıyorsunuz?
       faq:
         q1:
@@ -67,8 +67,9 @@ tr:
       - date: 'Hedef: 1 Temmuz 2027'
         text: Kıbrıs ve Yunanistan'daki liderler, Yunanistan'ın AB Konseyi dönem başkanlığını devraldığı 1 Temmuz 2027'yi açıkça hedefliyor. Konsey oylamasına kadar bu bir hedeftir, kesinleşmiş bir tarih değildir.
       news_outro: Onaylanırsa Kıbrıs Cumhuriyeti 30. Schengen ülkesi olacak. Resmî tarih belli olur olmaz bu yazıyı güncelleyeceğiz.
-      plan_body: Resmî katılımdan önceki Kıbrıs seyahatleri Schengen günlerinizden düşmez. Seyahatiniz 2027 ortasını aşıyorsa, Kıbrıs'taki günler sayılmaya başlayabilirmiş gibi plan yapın ve tarih kesinleşene kadar esnek rezervasyonlar tercih edin. Schengen Hesaplayıcı, resmî bir tarih kabul edilene kadar Kıbrıs'ı Schengen dışı olarak değerlendirir ve tarih belli olur olmaz güncellenecektir.
-      plan_title: Temmuz 2027 civarında bir seyahat mi planlıyorsunuz?
+      plan_body: 'Resmî katılımdan önceki Kıbrıs seyahatleri Schengen günlerinizden düşmez. Kıbrıs ve Avrupa seyahatlerinizi şimdiden Schengen Hesaplayıcı''ya ekleyerek ileriye dönük plan yapabilirsiniz. Resmî tarih kesinleştiği anda bunu hesaplayıcıya ekleyeceğiz ve kayıtlı seyahatleriniz otomatik olarak yeniden hesaplanacak: Kıbrıs''ta bu tarihten önce geçirilen günler Schengen dışında kalır, bu tarihten itibaren geçirilen günler 90 gününüze sayılır. Hiçbir şeyi yeniden girmenize gerek yok. O zamana kadar seyahatiniz 2027 ortasını aşıyorsa esnek rezervasyonlar tercih edin.'
+      plan_link: Schengen planlayıcısında planlamaya başlayın
+      plan_title: Şimdi planlayın, hesaplayıcı güncel kalsın
       practical_heading: Seyahatiniz için pratik ipuçları
       practical_items:
       - 'En iyi zaman: Nisan–Haziran ve Eylül–Kasım ayları yaz sıcağının zirvesi olmadan sıcaktır. Temmuz ve ağustosta sıcaklık sık sık 35 °C''yi aşar.'

@@ -15,6 +15,8 @@ class BlogsController < ApplicationController
       hero_image: 'cyprus-coast.jpg',
       citations: [
         ApplicationController::CYPRUS_SCHENGEN_READINESS_SOURCE_URL,
+        ApplicationController::CYPRUS_SCHENGEN_PARLIAMENT_SOURCE_URL,
+        ApplicationController::SCHENGEN_COUNCIL_SOURCE_URL,
         ApplicationController::SCHENGEN_AREA_SOURCE_URL,
         ApplicationController::CYPRUS_VISA_SOURCE_URL,
         ApplicationController::ETIAS_OVERVIEW_SOURCE_URL

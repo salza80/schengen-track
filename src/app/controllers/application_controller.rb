@@ -14,6 +14,8 @@ class ApplicationController < ActionController::Base
   ETIAS_LAUNCH_SOURCE_URL = 'https://publications.europa.eu/resource/cellar/43630bfa-ed7f-11f1-a9c0-01aa75ed71a1.0001.03/DOC_1'.freeze
   EES_FAQ_SOURCE_URL = 'https://travel-europe.europa.eu/en/ees/faq'.freeze
   CYPRUS_SCHENGEN_READINESS_SOURCE_URL = 'https://home-affairs.ec.europa.eu/news/commission-concludes-cyprus-ready-fully-integrate-schengen-area-2026-12-01_en'.freeze
+  CYPRUS_SCHENGEN_PARLIAMENT_SOURCE_URL = 'https://research.europarl.europa.eu/EPRS_ATA%282026%29799347'.freeze
+  SCHENGEN_COUNCIL_SOURCE_URL = 'https://www.consilium.europa.eu/policies/schengen-area/'.freeze
   CYPRUS_VISA_SOURCE_URL = 'https://www.gov.cy/mfa/en/documents/categories-of-persons-and-countries-whose-nationals-do-not-require-a-visa/'.freeze
 
   BLOG_OFFICIAL_SOURCE_URLS = [

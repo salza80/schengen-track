@@ -4,8 +4,8 @@ fr:
     cyprusSchengen:
       callout_body: 'L’UE a confirmé en décembre 2026 que Chypre est prête à rejoindre l’espace Schengen, avec juillet 2027 comme objectif. D’ici là, Chypre reste hors Schengen. '
       callout_link: Lire les dernières actualités et notre guide de voyage sur Chypre
-      callout_title: 'Actualité : Chypre en route vers Schengen'
-      cta_body: Ajoutez vos séjours à Chypre et en Europe dans le Calculateur Schengen pour voir combien de jours Schengen il vous reste. Quand les règles changent, vos plans se mettent à jour automatiquement.
+      callout_title: 'Actualité : Chypre se rapproche de son entrée dans Schengen'
+      cta_body: Ajoutez vos séjours à Chypre et en Europe dans le Calculateur Schengen pour voir combien de jours Schengen il vous reste.
       cta_title: Vous préparez un voyage à Chypre et en Europe ?
       faq:
         q1:
@@ -45,7 +45,7 @@ fr:
       meaning_heading: Ce que l’entrée dans Schengen changerait pour les voyageurs
       meaning_items:
       - title: Des trajets simplifiés depuis le reste de l’Europe
-        text: Les vols entre Chypre et les autres pays Schengen ne passeraient plus par le contrôle des passeports, comme un vol Paris–Athènes aujourd’hui.
+        text: Les contrôles systématiques des passeports prendraient fin pour les voyages entre Chypre et les autres pays Schengen, même si des contrôles temporaires aux frontières peuvent encore être instaurés.
       - title: Un seul quota de 90 jours
         text: Pour les voyageurs exemptés de visa, les jours passés à Chypre compteraient dans les mêmes 90 jours sur toute période de 180 jours que le reste de Schengen, au lieu d’être comptés à part.
       - title: Un seul visa pour tout le voyage
@@ -53,7 +53,7 @@ fr:
       - title: Des contrôles aux frontières numériques
         text: Chypre rejoindrait le système d’entrée/sortie de l’UE (EES), qui remplace les tampons sur le passeport par des enregistrements numériques. Chypre fait aussi partie des pays qui exigeront ETIAS dès son lancement.
       meta_description: Chypre est en route vers Schengen, avec juillet 2027 comme objectif. Dernières actualités, ce qui change pour les voyageurs et les incontournables de l’île.
-      news_heading: 'Dernières actualités : feu vert pour Chypre'
+      news_heading: 'Dernières actualités : Chypre franchit une étape importante'
       news_intro: 'Chypre a rejoint l’UE en 2004, mais elle est restée hors Schengen le temps de préparer ses frontières et ses systèmes de sécurité. Voici les grandes étapes :'
       news_items:
       - date: '2004'
@@ -67,7 +67,7 @@ fr:
       - date: 'Objectif : 1er juillet 2027'
         text: Les dirigeants chypriotes et grecs visent publiquement le 1er juillet 2027, jour où la Grèce prend la présidence du Conseil de l’UE. Tant que le Conseil n’a pas voté, il s’agit d’un objectif, pas d’une date confirmée.
       news_outro: En cas d’accord, Chypre deviendrait le 30e pays de l’espace Schengen. Nous mettrons cet article à jour dès qu’une date officielle sera confirmée.
-      plan_body: 'Les voyages à Chypre avant son entrée officielle n’entament pas vos jours Schengen. Vous pouvez déjà ajouter vos séjours à Chypre et en Europe dans le Calculateur Schengen pour anticiper. Dès qu’une date officielle sera confirmée, nous l’intégrerons au calculateur et vos voyages enregistrés seront recalculés automatiquement : les jours passés à Chypre avant cette date resteront hors Schengen, et ceux à partir de cette date compteront dans vos 90 jours. Rien à ressaisir. D’ici là, si votre voyage se prolonge au-delà de mi-2027, gardez des réservations flexibles.'
+      plan_body: Les voyages à Chypre avant son entrée officielle n’entament pas vos jours Schengen. Vous pouvez déjà ajouter vos séjours à Chypre et en Europe dans le Calculateur Schengen pour anticiper. Une fois la date d’entrée et les règles transitoires confirmées, nous mettrons le calculateur à jour pour vous permettre de planifier selon les nouvelles règles. D’ici là, si votre voyage se prolonge au-delà de mi-2027, gardez des réservations flexibles.
       plan_link: Commencer à planifier dans le planificateur Schengen
       plan_title: Planifiez dès maintenant, le calculateur suivra
       practical_heading: Conseils pratiques pour votre voyage
@@ -78,8 +78,10 @@ fr:
       - 'Langue et prises : l’anglais est très répandu et les prises électriques sont de type britannique à trois broches.'
       - 'Franchir la Ligne verte : les points de passage vers le nord sont ouverts, mais les règles d’entrée peuvent y différer. Consultez les conseils aux voyageurs de votre gouvernement avant de partir.'
       related_extended_link: Lire notre guide pour prolonger son séjour en Europe
+      source_council: 'Conseil de l’UE : comprendre l’espace Schengen'
       source_cyprus_mfa: 'Ministère des Affaires étrangères de la République de Chypre : conditions de visa'
       source_etias: Informations officielles de l’UE sur ETIAS
+      source_parliament: 'Parlement européen : le chemin de Chypre vers une pleine participation à Schengen'
       source_press_release: 'Commission européenne : Chypre prête à intégrer pleinement l’espace Schengen (1er décembre 2026)'
       source_schengen_area: 'Commission européenne : l’espace Schengen'
       sources_heading: Sources officielles

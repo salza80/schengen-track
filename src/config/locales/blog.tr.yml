@@ -4,8 +4,8 @@ tr:
     cyprusSchengen:
       callout_body: 'AB, Aralık 2026''da Kıbrıs Cumhuriyeti''nin Schengen Bölgesi''ne katılmaya hazır olduğunu doğruladı; hedef Temmuz 2027. O zamana kadar ülke Schengen dışında kalıyor. '
       callout_link: Kıbrıs ile ilgili son haberleri ve seyahat rehberini okuyun
-      callout_title: 'Haber: Kıbrıs Cumhuriyeti Schengen''e katılmaya hazırlanıyor'
-      cta_body: Kaç Schengen gününüz kaldığını görmek için Kıbrıs ve Avrupa seyahatlerinizi Schengen Hesaplayıcı'ya ekleyin. Kurallar değiştiğinde planlarınız otomatik olarak güncellenir.
+      callout_title: 'Haber: Kıbrıs Cumhuriyeti Schengen’e katılmaya bir adım daha yakın'
+      cta_body: Kaç Schengen gününüz kaldığını görmek için Kıbrıs ve Avrupa seyahatlerinizi Schengen Hesaplayıcı’ya ekleyin.
       cta_title: Kıbrıs ve Avrupa seyahati mi planlıyorsunuz?
       faq:
         q1:
@@ -45,7 +45,7 @@ tr:
       meaning_heading: Schengen'e katılım yolcular için ne anlama gelir?
       meaning_items:
       - title: Avrupa'nın geri kalanından daha kolay seyahat
-        text: Kıbrıs ile diğer Schengen ülkeleri arasındaki uçuşlar, bugün Paris–Atina uçuşunda olduğu gibi pasaport kontrolünden geçmez.
+        text: Kıbrıs ile diğer Schengen ülkeleri arasındaki seyahatlerde rutin pasaport kontrolleri sona erer; ancak geçici sınır kontrolleri yine de uygulanabilir.
       - title: Tek bir 90 günlük hak
         text: Vizesiz seyahat edenler için Kıbrıs'ta geçirilen günler ayrı sayılmak yerine, Schengen'in geri kalanıyla aynı 180 günde 90 gün hakkına dâhil olur.
       - title: Tüm seyahat için tek vize
@@ -53,7 +53,7 @@ tr:
       - title: Dijital sınır kontrolleri
         text: Kıbrıs Cumhuriyeti, pasaport damgalarının yerini dijital kayıtların aldığı AB Giriş/Çıkış Sistemi'ne (EES) katılır. Ayrıca ETIAS başladığında bunu şart koşacak ülkeler arasındadır.
       meta_description: Kıbrıs Cumhuriyeti Schengen'e katılma yolunda, hedef Temmuz 2027. Son haberler, yolcular için değişenler ve adanın öne çıkan güzellikleri.
-      news_heading: 'Son haberler: Kıbrıs''a yeşil ışık'
+      news_heading: 'Son haberler: Kıbrıs önemli bir engeli aştı'
       news_intro: 'Kıbrıs Cumhuriyeti 2004''te AB''ye katıldı, ancak sınır ve güvenlik sistemlerini hazırlarken Schengen dışında kaldı. Süreç şöyle ilerledi:'
       news_items:
       - date: '2004'
@@ -67,7 +67,7 @@ tr:
       - date: 'Hedef: 1 Temmuz 2027'
         text: Kıbrıs ve Yunanistan'daki liderler, Yunanistan'ın AB Konseyi dönem başkanlığını devraldığı 1 Temmuz 2027'yi açıkça hedefliyor. Konsey oylamasına kadar bu bir hedeftir, kesinleşmiş bir tarih değildir.
       news_outro: Onaylanırsa Kıbrıs Cumhuriyeti 30. Schengen ülkesi olacak. Resmî tarih belli olur olmaz bu yazıyı güncelleyeceğiz.
-      plan_body: 'Resmî katılımdan önceki Kıbrıs seyahatleri Schengen günlerinizden düşmez. Kıbrıs ve Avrupa seyahatlerinizi şimdiden Schengen Hesaplayıcı''ya ekleyerek ileriye dönük plan yapabilirsiniz. Resmî tarih kesinleştiği anda bunu hesaplayıcıya ekleyeceğiz ve kayıtlı seyahatleriniz otomatik olarak yeniden hesaplanacak: Kıbrıs''ta bu tarihten önce geçirilen günler Schengen dışında kalır, bu tarihten itibaren geçirilen günler 90 gününüze sayılır. Hiçbir şeyi yeniden girmenize gerek yok. O zamana kadar seyahatiniz 2027 ortasını aşıyorsa esnek rezervasyonlar tercih edin.'
+      plan_body: Resmî katılımdan önceki Kıbrıs seyahatleri Schengen günlerinizden düşmez. Kıbrıs ve Avrupa seyahatlerinizi şimdiden Schengen Hesaplayıcı’ya ekleyerek ileriye dönük plan yapabilirsiniz. Katılım tarihi ve geçiş kuralları kesinleştiğinde, yeni kurallara göre plan yapabilmeniz için hesaplayıcıyı güncelleyeceğiz. O zamana kadar seyahatiniz 2027 ortasını aşıyorsa esnek rezervasyonlar tercih edin.
       plan_link: Schengen planlayıcısında planlamaya başlayın
       plan_title: Şimdi planlayın, hesaplayıcı güncel kalsın
       practical_heading: Seyahatiniz için pratik ipuçları
@@ -78,8 +78,10 @@ tr:
       - 'Dil ve prizler: İngilizce yaygın olarak konuşulur, prizler İngiltere tipi üç uçludur.'
       - 'Yeşil Hat geçişleri: Kuzeye geçiş noktaları açıktır, ancak oradaki giriş kuralları farklı olabilir. Yola çıkmadan önce kendi hükümetinizin seyahat uyarılarını kontrol edin.'
       related_extended_link: Uzun süreli Avrupa seyahati rehberimizi okuyun
+      source_council: 'AB Konseyi: Schengen Bölgesi hakkında bilgi'
       source_cyprus_mfa: 'Kıbrıs Cumhuriyeti Dışişleri Bakanlığı: vize koşulları'
       source_etias: Resmî AB ETIAS bilgileri
+      source_parliament: 'Avrupa Parlamentosu: Kıbrıs’ın Schengen’e tam katılım yolu'
       source_press_release: 'Avrupa Komisyonu: Kıbrıs Schengen Bölgesi''ne tam entegrasyona hazır (1 Aralık 2026)'
       source_schengen_area: 'Avrupa Komisyonu: Schengen Bölgesi'
       sources_heading: Resmî kaynaklar

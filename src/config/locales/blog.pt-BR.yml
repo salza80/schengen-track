@@ -4,8 +4,8 @@ pt-BR:
     cyprusSchengen:
       callout_body: 'A UE confirmou em dezembro de 2026 que o Chipre está pronto para entrar no Espaço Schengen, com julho de 2027 como meta. Até lá, o Chipre continua fora de Schengen. '
       callout_link: Leia as últimas notícias e o guia de viagem do Chipre
-      callout_title: 'Novidade: o Chipre deve entrar em Schengen'
-      cta_body: Adicione suas viagens ao Chipre e à Europa na Calculadora Schengen para ver quantos dias Schengen você ainda tem. Quando as regras mudarem, seus planos são atualizados automaticamente.
+      callout_title: 'Novidade: o Chipre está mais perto de entrar em Schengen'
+      cta_body: Adicione suas viagens ao Chipre e à Europa na Calculadora Schengen para ver quantos dias Schengen você ainda tem.
       cta_title: Planejando uma viagem ao Chipre e à Europa?
       faq:
         q1:
@@ -45,7 +45,7 @@ pt-BR:
       meaning_heading: O que a entrada em Schengen mudaria para os viajantes
       meaning_items:
       - title: Viagens mais fáceis a partir do resto da Europa
-        text: Voos entre o Chipre e outros países Schengen deixariam de passar pelo controle de passaportes, como um voo de Paris para Atenas hoje.
+        text: As verificações rotineiras de passaporte em viagens entre o Chipre e outros países Schengen terminariam, embora controles temporários de fronteira ainda possam ser introduzidos.
       - title: Um único limite de 90 dias
         text: Para quem viaja sem visto, os dias no Chipre contariam para os mesmos 90 dias em qualquer período de 180 dias que o resto de Schengen, em vez de serem contados à parte.
       - title: Um só visto para a viagem toda
@@ -53,7 +53,7 @@ pt-BR:
       - title: Controle de fronteira digital
         text: O Chipre passaria a usar o Sistema de Entrada/Saída da UE (EES), que substitui os carimbos no passaporte por registros digitais. O Chipre também está entre os países que vão exigir o ETIAS quando ele começar.
       meta_description: O Chipre está a caminho de Schengen, com julho de 2027 como meta. Veja as últimas notícias, o que muda para viajantes e os destaques da ilha.
-      news_heading: 'Últimas notícias: sinal verde para o Chipre'
+      news_heading: 'Últimas notícias: o Chipre supera uma etapa importante'
       news_intro: 'O Chipre entrou na UE em 2004, mas ficou fora de Schengen enquanto preparava suas fronteiras e sistemas de segurança. Veja como a história avançou:'
       news_items:
       - date: '2004'
@@ -67,7 +67,7 @@ pt-BR:
       - date: 'Meta: 1º de julho de 2027'
         text: Líderes do Chipre e da Grécia defendem publicamente 1º de julho de 2027, dia em que a Grécia assume a presidência do Conselho da UE. Até a votação do Conselho, essa é uma meta, não uma data confirmada.
       news_outro: Se aprovado, o Chipre se tornará o 30º país de Schengen. Vamos atualizar este post assim que houver uma data oficial.
-      plan_body: 'Viagens ao Chipre antes da entrada oficial não usam seus dias Schengen. Você já pode adicionar suas viagens ao Chipre e à Europa na Calculadora Schengen para planejar com antecedência. Assim que uma data oficial for confirmada, vamos incluí-la na calculadora e suas viagens salvas serão recalculadas automaticamente: os dias no Chipre antes dessa data continuam fora de Schengen, e os dias a partir dela passam a contar nos seus 90. Não é preciso digitar nada de novo. Até lá, se sua viagem passar de meados de 2027, mantenha reservas flexíveis.'
+      plan_body: Viagens ao Chipre antes da entrada oficial não usam seus dias Schengen. Você já pode adicionar suas viagens ao Chipre e à Europa na Calculadora Schengen para planejar com antecedência. Quando a data de entrada e as regras de transição forem confirmadas, atualizaremos a calculadora para que você possa planejar segundo as novas regras. Até lá, se sua viagem passar de meados de 2027, mantenha reservas flexíveis.
       plan_link: Comece a planejar no planejador Schengen
       plan_title: Planeje agora e deixe a calculadora acompanhar
       practical_heading: Dicas práticas para sua viagem
@@ -78,8 +78,10 @@ pt-BR:
       - 'Idioma e tomadas: o inglês é amplamente falado e as tomadas são do tipo britânico de três pinos.'
       - 'Cruzar a Linha Verde: os pontos de passagem para o norte estão abertos, mas as regras de entrada lá podem ser diferentes. Consulte as orientações de viagem do seu governo antes de ir.'
       related_extended_link: Ler nosso guia para estadias prolongadas na Europa
+      source_council: 'Conselho da UE: o Espaço Schengen explicado'
       source_cyprus_mfa: 'Ministério das Relações Exteriores da República do Chipre: exigências de visto'
       source_etias: Informações oficiais da UE sobre o ETIAS
+      source_parliament: 'Parlamento Europeu: o caminho do Chipre para a plena participação em Schengen'
       source_press_release: 'Comissão Europeia: Chipre pronto para integrar plenamente o Espaço Schengen (1º de dezembro de 2026)'
       source_schengen_area: 'Comissão Europeia: o Espaço Schengen'
       sources_heading: Fontes oficiais

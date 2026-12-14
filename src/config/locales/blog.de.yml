@@ -4,8 +4,8 @@ de:
     cyprusSchengen:
       callout_body: 'Die EU hat im Dezember 2026 bestätigt, dass Zypern bereit für den Schengen-Beitritt ist; angestrebt wird Juli 2027. Bis dahin bleibt Zypern außerhalb von Schengen. '
       callout_link: Aktuelle Zypern-News und Reisetipps lesen
-      callout_title: 'News: Zypern soll Schengen beitreten'
-      cta_body: Tragen Sie Ihre Zypern- und Europareisen in den Schengen-Rechner ein und sehen Sie, wie viele Schengen-Tage Ihnen bleiben. Ändern sich die Regeln, werden Ihre Pläne automatisch aktualisiert.
+      callout_title: 'News: Zypern kommt dem Schengen-Beitritt näher'
+      cta_body: Tragen Sie Ihre Zypern- und Europareisen in den Schengen-Rechner ein und sehen Sie, wie viele Schengen-Tage Ihnen bleiben.
       cta_title: Zypern und Europa in einer Reise planen?
       faq:
         q1:
@@ -45,7 +45,7 @@ de:
       meaning_heading: Was ein Schengen-Beitritt für Reisende bedeuten würde
       meaning_items:
       - title: Einfacher aus dem übrigen Europa anreisen
-        text: Flüge zwischen Zypern und anderen Schengen-Ländern liefen ohne Passkontrolle, so wie heute ein Flug von Paris nach Athen.
+        text: Die routinemäßigen Passkontrollen bei Reisen zwischen Zypern und anderen Schengen-Staaten würden entfallen; vorübergehende Grenzkontrollen können jedoch weiterhin eingeführt werden.
       - title: Ein gemeinsames 90-Tage-Kontingent
         text: Für visumfreie Reisende würden Tage auf Zypern zu denselben 90 Tagen innerhalb von 180 Tagen zählen wie im restlichen Schengen-Raum, statt separat gezählt zu werden.
       - title: Ein Visum für die ganze Reise
@@ -53,7 +53,7 @@ de:
       - title: Digitale Grenzkontrollen
         text: Zypern würde das EU-Einreise-/Ausreisesystem (EES) nutzen, das Passstempel durch digitale Einträge ersetzt. Zypern gehört außerdem zu den Ländern, die ETIAS nach dem Start verlangen werden.
       meta_description: Zypern steht vor dem Schengen-Beitritt, Ziel ist Juli 2027. Aktuelle News, was das für Reisende bedeutet, und die schönsten Highlights der Insel.
-      news_heading: 'Die neuesten Entwicklungen: grünes Licht für Zypern'
+      news_heading: 'Die neuesten Entwicklungen: Zypern nimmt eine wichtige Hürde'
       news_intro: 'Zypern trat 2004 der EU bei, blieb aber außerhalb von Schengen, während es seine Grenz- und Sicherheitssysteme vorbereitete. So hat sich die Lage entwickelt:'
       news_items:
       - date: '2004'
@@ -67,7 +67,7 @@ de:
       - date: 'Ziel: 1. Juli 2027'
         text: Politiker in Zypern und Griechenland peilen öffentlich den 1. Juli 2027 an, den Tag, an dem Griechenland den EU-Ratsvorsitz übernimmt. Bis zur Abstimmung im Rat ist das ein Ziel, kein bestätigtes Datum.
       news_outro: Bei einer Zustimmung würde Zypern das 30. Schengen-Land. Wir aktualisieren diesen Beitrag, sobald ein offizielles Datum feststeht.
-      plan_body: 'Reisen nach Zypern vor dem offiziellen Beitritt verbrauchen keine Schengen-Tage. Sie können Ihre Zypern- und Europareisen schon jetzt im Schengen-Rechner eintragen und vorausplanen. Sobald ein offizielles Datum feststeht, übernehmen wir es in den Rechner und Ihre gespeicherten Reisen werden automatisch neu berechnet: Tage auf Zypern vor diesem Datum bleiben außerhalb von Schengen, Tage ab diesem Datum zählen zu Ihren 90 Tagen. Sie müssen nichts neu eingeben. Reicht Ihre Reise über Mitte 2027 hinaus, buchen Sie bis dahin möglichst flexibel.'
+      plan_body: Reisen nach Zypern vor dem offiziellen Beitritt verbrauchen keine Schengen-Tage. Sie können Ihre Zypern- und Europareisen schon jetzt im Schengen-Rechner eintragen und vorausplanen. Sobald Beitrittsdatum und Übergangsregeln bestätigt sind, aktualisieren wir den Rechner, damit Sie nach den neuen Regeln planen können. Reicht Ihre Reise über Mitte 2027 hinaus, buchen Sie bis dahin möglichst flexibel.
       plan_link: Jetzt im Schengen-Planer loslegen
       plan_title: Jetzt planen, der Rechner zieht nach
       practical_heading: Praktische Tipps für Ihre Reise
@@ -78,8 +78,10 @@ de:
       - 'Sprache und Steckdosen: Englisch ist weit verbreitet, die Steckdosen entsprechen dem britischen Dreipol-Typ.'
       - 'Über die Grüne Linie: Die Übergänge in den Norden sind geöffnet, die Einreiseregeln können dort jedoch abweichen. Prüfen Sie vorab die Reisehinweise Ihrer Regierung.'
       related_extended_link: Unseren Leitfaden für längere Europareisen lesen
+      source_council: 'Rat der EU: Der Schengen-Raum erklärt'
       source_cyprus_mfa: 'Außenministerium der Republik Zypern: Visabestimmungen'
       source_etias: Offizielle EU-Informationen zu ETIAS
+      source_parliament: 'Europäisches Parlament: Zyperns Weg zur vollständigen Schengen-Teilnahme'
       source_press_release: 'Europäische Kommission: Zypern bereit für die volle Integration in den Schengen-Raum (1. Dezember 2026)'
       source_schengen_area: 'Europäische Kommission: Der Schengen-Raum'
       sources_heading: Offizielle Quellen

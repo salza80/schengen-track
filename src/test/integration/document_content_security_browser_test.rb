@@ -117,9 +117,10 @@ class DocumentContentSecurityBrowserTest < JavascriptIntegrationTest
     page.execute_script("window.calendarDocumentMarker = 'original'")
     fill_in 'visit_exit_date', with: Date.iso8601('2014-03-23')
     click_button I18n.t('common.save')
-    assert_selector '#calendar-visit-form .alert-danger', wait: 10
+    assert_selector '#calendar-visit-form [data-visit-errors]', text: /Australia/, wait: 10
     assert_no_selector '#calendar-day-info'
     assert_selector '#entry-date-info', text: I18n.t('visits.entry_info')
+    assert_no_selector '[data-visit-outcome], [data-entry-allowance], [data-departure-info], [data-visit-conflict]'
     assert_equal '2014-03-23', find('#visit_exit_date').value
     assert_equal 'DE', find('#visit_country_code', visible: :all).value
     assert_equal 'original', page.evaluate_script('window.calendarDocumentMarker')

@@ -90,7 +90,7 @@
         visa.hidden = !details || !details.visa_status;
         info.querySelector('[data-entry-visa-status]').textContent = details ? details.visa_status || '' : '';
         visa.classList.toggle('text-danger-emphasis', !!(details && details.visa_missing));
-        info.querySelector('[data-visit-add-visa]').hidden = !details || !details.visa_missing;
+        info.querySelector('[data-visit-add-visa]').hidden = Boolean(result.validation_error) || !details || !details.visa_missing;
         entries.hidden = !details || !details.visa_entries;
         entries.textContent = details ? details.visa_entries || '' : '';
         entries.classList.toggle('text-danger-emphasis', !!(details && details.visa_entries_exceeded));
@@ -114,7 +114,7 @@
         var badgesRow = info.querySelector('.visit-info-badges');
         if (outcome) {
           var overstayText = (departure && departure.overstay) || (details && details.overstay) || '';
-          if (!countrySelected || !exit.validity.valid) {
+          if (result.validation_error || !countrySelected || !exit.validity.valid) {
             outcome.hidden = true;
           } else if (overstayText) {
             outcome.textContent = overstayText;
@@ -137,8 +137,9 @@
           badgesRow.hidden = (!outcome || outcome.hidden) && (!unsaved || unsaved.hidden);
         }
 
-        info.querySelector('[data-entry-allowance]').hidden = !result.show || result.max_days <= 0;
-        info.hidden = !details && (!result.show || result.max_days <= 0);
+        var showAllowance = !result.validation_error && result.show && result.max_days > 0;
+        info.querySelector('[data-entry-allowance]').hidden = !showAllowance;
+        info.hidden = !details && !showAllowance;
       }
 
       function updateMaxStayInfo() {
@@ -156,13 +157,14 @@
           dataType: 'json',
           success: function(result) {
             if (version !== requestedVersion) return;
-            if (result.validation_error) {
+            if (result.validation_error && !form.querySelector('[data-visit-errors]')) {
               conflict.hidden = false;
               conflict.textContent = result.validation_error;
-              return;
             }
             if (!info) return;
+            // Keep the arrival snapshot, but never offer an invalid stay as a recommendation.
             updateEntryInfo(result);
+            if (result.validation_error) return;
             if (result.outside_schengen || !result.show || result.max_days <= 0) return;
             var parts = form.dataset.daysUntil.replace('__DAYS__', numbers.format(result.max_days)).split('__DATE__');
             var $message = $form.find('#max-stay-info').empty();

@@ -162,6 +162,11 @@ $bp-bart: 48em;
       background: $white;
     }
 
+    tbody tr.trip-row {
+      padding-block: 0.35rem;
+      row-gap: 0.125rem;
+    }
+
     tbody th,
     tbody td {
       border: 0;

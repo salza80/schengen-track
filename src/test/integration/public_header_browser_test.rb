@@ -505,6 +505,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
       click_button I18n.t('common.continue', locale: :en)
     end
 
+    assert_current_path private_visits_path(locale: :en), ignore_query: true, wait: 10
     assert_selector '#visitModal.show', text: I18n.t('visits.add_record', locale: :en), wait: 10
     assert_no_selector '#visitModal .nationality-step-form'
     assert_equal starting_users, User.count
@@ -715,17 +716,19 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
         fill_in 'visa_end_date', with: Date.new(2028, 1, 1)
         find('#saveVisaButton').click
       end
+      wait_for_visa_reload
       assert_selector 'tr', text: '2028', wait: 10
     end
-    refute page.evaluate_script('Boolean(window.tripsBeforeSave)')
     visa = people(:visa_required_person).visas.find_by!(start_date: Date.new(2027, 12, 31))
 
     find(".edit-visa-link[data-visa-id='#{visa.id}']").click
     assert_selector '#visaModal.show form[data-type="json"]'
+    page.execute_script('window.tripsBeforeSave = true')
     within '#visaModal' do
       fill_in 'visa_no_entries', with: '3'
       find('#saveVisaButton').click
     end
+    wait_for_visa_reload
     assert_no_selector '#visaModal.show', wait: 10
     assert_selector 'tr', text: /2028.*3/m, wait: 10
     assert_equal 3, visa.reload.no_entries
@@ -925,4 +928,13 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     page.current_window.resize_to(1400, 1000)
   end
 
+  private
+
+  # Both saves reload the same URL. Wait for the new document before asking
+  # Selenium to evaluate the visibility of rows in the replacement table.
+  def wait_for_visa_reload
+    Selenium::WebDriver::Wait.new(timeout: 10).until do
+      page.evaluate_script("!window.tripsBeforeSave && document.readyState !== 'loading'")
+    end
+  end
 end

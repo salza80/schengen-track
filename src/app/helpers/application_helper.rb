@@ -52,6 +52,9 @@ module ApplicationHelper
       },
       "sameAs" => [
         "https://www.facebook.com/schengencalculator",
+        "https://x.com/salza80",
+        "https://www.linkedin.com/in/sally-m-15793532",
+        "https://github.com/salza80",
         "https://www.buymeacoffee.com/smclean17d"
       ]
     }.to_json.html_safe

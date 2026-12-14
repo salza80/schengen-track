@@ -284,6 +284,7 @@ tr:
       list_items:
       - adınız, e-posta adresiniz, telefon numaranız
       - Schengen Hesap Makinesi kullanıcı kimliğiniz ve şifreniz
+      operator_notice: Schengen Calculator, %{name} tarafından işletilmektedir.
       other_info_content: Sizi kolayca tanımlamak için kullanılamayan diğer bilgileri de toplayabiliriz, örneğin bilgisayarınızın alan adı ve IP adresi. Bu bilgileri, tek tek veya toplu olarak, web sitemizin teknik yönetimi için; araştırma ve geliştirme; müşteri ve hesap yönetimi; ve pazarlama çabalarımızı daha hassas bir şekilde odaklamamıza yardımcı olmak için kullanabiliriz.
       personally_identifiable_info_content: 'Kişisel kimlik bilgilerini bize ifşa etmek size bağlıdır, ancak bunu yapmayı seçerseniz, sizi bir kullanıcı olarak kaydetme veya size herhangi bir ürün veya hizmet sağlama hakkını saklı tutarız. "Kişisel kimlik bilgileri", sizi birey olarak tanımlamak için kullanılabilecek bilgiler anlamına gelir, örneğin:'
       privacy_policy_title: Gizlilik Politikası

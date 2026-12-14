@@ -1,6 +1,24 @@
 require 'test_helper'
 
 class VisitVisaFlowBrowserTest < JavascriptIntegrationTest
+  test 'inline visa dates start at accession and reset when the draft changes' do
+    countries(:Germany).update!(name: 'Romania', country_code: 'RO', schengen_start_date: Date.new(2024, 3, 31))
+    visa_user_login
+    visit '/en/my/days?year=2024&month=3&day=25'
+    find('[data-date="2024-03-25"]').click
+    assert_selector '#visitModal.show form[data-visit-form-initialized="true"]'
+    fill_in 'visit_exit_date', with: Date.new(2024, 4, 5)
+    choose_visit_country('Romania')
+    find('[data-visit-add-visa]').click
+    assert_equal '2024-03-31', find('#visa_start_date').value
+    click_button 'Back'
+    assert_equal '2024-03-25', find('#visit_entry_date').value
+    fill_in 'visit_entry_date', with: Date.new(2024, 4, 1)
+    assert_selector '[data-entry-heading]', text: 'Entry date information'
+    find('[data-visit-add-visa]').click
+    assert_equal '2024-04-01', find('#visa_start_date').value
+  end
+
   ['calendar', 'trips'].product([390, 1400]).each do |view, width|
     test "#{view} at #{width}px adds a visa and preserves the unsaved visit through validation and Back" do
       page.driver.browser.execute_cdp('Emulation.setDeviceMetricsOverride', width: width, height: 844, deviceScaleFactor: 1, mobile: width == 390)

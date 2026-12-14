@@ -44,6 +44,7 @@ en:
     page_title: Track Your Schengen Visits
     past_title: Past trips
     remaining_after_visit: 'Days remaining after this visit: %{count}'
+    schengen_from: In Schengen from %{date}
     schengen_visa_list: Visas
     shared_entry_note: Excludes the next visit’s Schengen arrival on this date.
     status: Status

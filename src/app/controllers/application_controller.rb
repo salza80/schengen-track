@@ -135,7 +135,10 @@ class ApplicationController < ActionController::Base
   end
 
   def visas_tab_available?
-    current_person.visa_required? && (!anonymous_calculator? || calculator_nationality_selected?)
+    return calculator_nationality_selected? && current_person.visa_required? if anonymous_calculator?
+
+    # Keep stored visas manageable after a change in the traveler's classification.
+    current_person.visa_required? || current_person.visas.exists?
   end
 
   def calculator_visits_path(options = {})
@@ -215,6 +218,16 @@ class ApplicationController < ActionController::Base
     # Compatibility for sessions created before nationality codes were used.
     country_id = session[:calculator_nationality_id]
     @selected_calculator_nationality = country_id.present? ? Country.find_by(id: country_id) : nil
+  end
+
+  def profile_attributes(scope)
+    # Accept legacy IDs from forms rendered before the switch to codes.
+    attributes = params.require(scope).permit(:first_name, :last_name, :nationality_id, :nationality_code)
+    if attributes.key?(:nationality_code)
+      code = attributes.delete(:nationality_code).to_s.upcase
+      attributes[:nationality_id] = code.present? ? Country.find_by!(country_code: code).id : nil
+    end
+    attributes
   end
 
   def calculator_nationality_record

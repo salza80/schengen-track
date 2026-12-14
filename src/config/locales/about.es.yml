@@ -16,6 +16,7 @@ es:
       calculator_description: Entiende la regla móvil de 90/180 días, consulta los requisitos de visado por nacionalidad y planifica tus viajes por el espacio Schengen.
       contents_title: Contenidos
       countries_in_schengen: 'Los países en el área de Schengen incluyen: Austria, Bélgica, Bulgaria, Croacia, República Checa, Dinamarca, Estonia, Finlandia, Francia, Alemania, Grecia, Hungría, Islandia, Italia, Letonia, Liechtenstein, Lituania, Luxemburgo, Malta, Países Bajos, Noruega, Polonia, Portugal, Rumania, Eslovaquia, Eslovenia, España, Suecia, Suiza.'
+      country_separator: ", "
       definitions:
         short_stay_schengen_visa_record:
           end_date: 'Fecha de Finalización:'
@@ -65,8 +66,7 @@ es:
       eu_visa_policy_link: listas de países con y sin requisito de visado de la Comisión Europea
       european_commission_link: Comisión Europea
       european_commission_website_link: Sitio Web de la Comisión Europea
-      exempt_countries_conditions: Ten en cuenta que hay condiciones para algunos de estos países. Por ejemplo, los ciudadanos de Albania, Bosnia-Herzegovina, Georgia, Moldavia, Montenegro, Serbia y Ucrania están exentos de la obligación de visa solo si el pasaporte contiene datos biométricos. Los ciudadanos de Kosovo están exentos solo con pasaportes biométricos emitidos conforme a las normas de la OACI. Para la lista completa y actualizada con todas las condiciones, consulte la normativa oficial de la UE.
-      exempt_countries_list: Albania, Andorra, Antigua y Barbuda, Argentina, Australia, Bahamas, Barbados, Bosnia y Herzegovina, Brasil, Brunéi, Canadá, Chile, Colombia, Costa Rica, Dominica, El Salvador, Emiratos Árabes Unidos, Estados Unidos, Georgia, Granada, Guatemala, Honduras, Hong Kong, Israel, Japón, Kiribati, Kosovo, Macao, Malasia, Islas Marshall, Mauricio, México, Micronesia, Moldavia, Mónaco, Montenegro, Nauru, Nicaragua, Nueva Zelanda, Macedonia del Norte, Palaos, Panamá, Paraguay, Perú, Reino Unido, San Cristóbal y Nieves, Santa Lucía, San Vicente y las Granadinas, Samoa, San Marino, Serbia, Seychelles, Singapur, Islas Salomón, Corea del Sur, Taiwán, Timor-Leste, Tonga, Trinidad y Tobago, Tuvalu, Ucrania, Uruguay, Ciudad del Vaticano (Santa Sede) y Venezuela.
+      exempt_countries_conditions: 'Se exige pasaporte biométrico para estancias cortas sin visado para estos países: %{countries}. Puede haber otras condiciones. Consulta las normas oficiales de la UE antes de viajar.'
       exempt_countries_official_link: Reglamento oficial de la UE sobre requisitos de visado
       exempt_countries_official_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02018R1806-20251230
       faq:
@@ -266,7 +266,9 @@ es:
       short_stay_heading: "%{country}: requisitos de visado de estancia corta"
       tourist_travel_requirements_title: Requisitos de entrada y duración de la estadía turística en Schengen / Europa para %{nationality_plural}
       visa_exempt: No. Las personas de %{country} están exentas de tener que obtener una Visa Schengen antes de ingresar.
+      visa_exempt_biometric: Para %{country}, la exención de visado de corta estancia solo se aplica a pasaportes ordinarios biométricos que cumplan los requisitos.
       visa_not_required: No. Las personas de %{country} tienen libertad de movimiento dentro de la UE.
+      visa_passport_dependent: El territorio (%{country}) por sí solo no determina si necesitas visado. Comprueba la nacionalidad y el estatus que figuran en tu pasaporte. Con esta selección, la calculadora solo cuenta los días.
       visa_required: Sí. Las personas de %{country} deben solicitar una visa Schengen de corta estadía antes de ingresar al Área Schengen.
     privacy:
       changes_policy_content: Nos reservamos el derecho de cambiar esta política de privacidad según lo consideremos necesario o apropiado debido a requisitos de cumplimiento legal o cambios en nuestras prácticas comerciales. Si nos ha proporcionado una dirección de correo electrónico, intentaremos notificarle, por correo electrónico a esa dirección, cualquier cambio material en cómo utilizaremos la información personalmente identificable.

@@ -16,6 +16,7 @@ ar:
       calculator_description: افهم قاعدة الـ 90/180 يوماً المتجددة، وتحقق من متطلبات التأشيرة حسب الجنسية، وخطط لرحلاتك في منطقة شنغن.
       contents_title: المحتويات
       countries_in_schengen: 'تشمل دول شنغن: النمسا، بلجيكا، بلغاريا، كرواتيا، التشيك، الدنمارك، إستونيا، فنلندا، فرنسا، ألمانيا، اليونان، هنغاريا، آيسلندا، إيطاليا، لاتفيا، ليختنشتاين، ليتوانيا، لوكسمبورغ، مالطا، هولندا، النرويج، بولندا، البرتغال، رومانيا، سلوفاكيا، سلوفينيا، إسبانيا، السويد، سويسرا.'
+      country_separator: "، "
       definitions:
         short_stay_schengen_visa_record:
           end_date: 'تاريخ الانتهاء:'
@@ -65,8 +66,7 @@ ar:
       eu_visa_policy_link: قوائم المفوضية الأوروبية للدول المعفاة والمطالبة بالتأشيرة
       european_commission_link: المفوضية الأوروبية
       european_commission_website_link: موقع المفوضية الأوروبية
-      exempt_countries_conditions: يرجى الانتباه إلى أن بعض هذه الدول تخضع لشروط. على سبيل المثال، يُعفى مواطنو ألبانيا والبوسنة والهرسك وجورجيا ومولدوفا والجبل الأسود وصربيا وأوكرانيا من الالتزام بالتأشيرة فقط إذا كان جواز السفر يحتوي على بيانات بيومترية. ويُعفى مواطنو كوسوفو فقط بجوازات سفر بيومترية صادرة وفقاً لمعايير ICAO. راجع اللائحة الأوروبية الرسمية للحصول على القائمة الكاملة والحالية مع جميع الشروط.
-      exempt_countries_list: Albania, Andorra, Antigua and Barbuda, Argentina, Australia, Bahamas, Barbados, Bosnia and Herzegovina, Brazil, Brunei, Canada, Chile, Colombia, Costa Rica, Dominica, El Salvador, Georgia, Grenada, Guatemala, Honduras, Hong Kong, Israel, Japan, Kiribati, Kosovo, Malaysia, Macao, Marshall Islands, Mauritius, Mexico, Micronesia, Moldova, Monaco, Montenegro, Nauru, New Zealand, Nicaragua, North Macedonia, Palau, Panama, Paraguay, Peru, Saint Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, Samoa, San Marino, Serbia, Seychelles, Singapore, Solomon Islands, South Korea, Taiwan, Timor-Leste, Tonga, Trinidad and Tobago, Tuvalu, Ukraine, United Kingdom, United States, United Arab Emirates, Uruguay, Vatican City (Holy See), and Venezuela.
+      exempt_countries_conditions: 'تشترط الإقامة القصيرة دون تأشيرة حمل جواز سفر بيومتري لمواطني الدول التالية: %{countries}. قد تنطبق شروط أخرى على جواز السفر. راجع قواعد الاتحاد الأوروبي الرسمية قبل السفر.'
       exempt_countries_official_link: اللائحة الرسمية لمتطلبات التأشيرة
       exempt_countries_official_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02018R1806-20251230
       faq:
@@ -265,7 +265,9 @@ ar:
       short_stay_heading: "%{country}: متطلبات تأشيرة الإقامة القصيرة"
       tourist_travel_requirements_title: متطلبات دخول وإقامة السياح لـ %{nationality_plural}
       visa_exempt: لا. مواطنو %{country} معفون من الحصول على تأشيرة قبل الدخول.
+      visa_exempt_biometric: بالنسبة إلى %{country}، يقتصر الإعفاء من تأشيرة الإقامة القصيرة على جوازات السفر العادية البيومترية المستوفية للشروط.
       visa_not_required: لا. يتمتع مواطنو %{country} بحرية الحركة داخل الاتحاد الأوروبي.
+      visa_passport_dependent: لا يكفي اختيار %{country} لتحديد متطلبات التأشيرة. تحقق من الجنسية والصفة المذكورتين في جواز سفرك. عند هذا الاختيار تحسب الأداة الأيام فقط.
       visa_required: نعم. يجب على مواطني %{country} التقدم لتأشيرة شنغن قصيرة قبل السفر.
     privacy:
       changes_policy_content: نحتفظ بالحق في تعديل سياسة الخصوصية لمواءمة المتطلبات القانونية أو تغيّرات العمل، وسنخطرك عبر البريد الإلكتروني في حال وجود تغييرات جوهرية.

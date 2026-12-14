@@ -18,7 +18,9 @@ Production uses [AWS Systems Manager Parameter Store](../deployment/docs/aws-set
 
 [Country XML](../src/db/data/countries.xml) defines codes, base names, Schengen membership
 dates, and visa requirements. Locale files under [`src/config/locales`](../src/config/locales)
-supply localized labels. After editing the XML, run from `src`:
+supply localized labels. See the [visa data guide](visa-country-data.md) for exemption flags,
+passport conditions, and legacy nationality URLs. After applying any pending migrations and
+editing the XML, run from `src`:
 
 ```sh
 bundle exec rails db:update_countries

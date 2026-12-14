@@ -61,6 +61,7 @@ From <tt>mcp-server</tt>, use a Python 3.12 virtual environment:
 == Maintainer guides
 
 * {Development, country data, and translations}[link:docs/development.md]
+* {Visa rules, country codes, and passport conditions}[link:docs/visa-country-data.md]
 * {Frontend assets and calculator interface}[link:docs/frontend.md]
 * {Calculator architecture, caching, and API limits}[link:docs/calculator.md]
 * {Authentication, account recovery, and guest links}[link:docs/authentication.md]

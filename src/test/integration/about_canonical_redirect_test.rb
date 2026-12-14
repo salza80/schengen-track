@@ -1,6 +1,55 @@
 require 'test_helper'
 
 class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
+  test 'the Guide lists only exempt countries in the active language' do
+    I18n.available_locales.each do |locale|
+      get "/#{locale}/about"
+      assert_response :success
+      names = CountryCatalog.visa_exempt(locale: locale).map(&:name)
+      assert_select '.visa-exempt-countries', text: names.join(I18n.t('about.about.country_separator', locale: locale))
+    end
+  end
+
+  test 'shared legacy nationality links offer choices instead of guessing' do
+    { 'Virgin_Islander' => %w[VG VI], 'Dominican' => %w[DM DO], 'Samoan' => %w[AS WS],
+      'Congolese' => %w[CD CG], 'Guinean' => %w[GN GW], 'Sudanese' => %w[SD SS] }.each do |slug, codes|
+      get "/en/about/#{slug}"
+      assert_response :success
+      assert_select '.nationality-result-card', count: 0
+      codes.each do |code|
+        assert_select ".guide-hero-actions a[href='/en/about/#{code}']", text: CountryCatalog.find_by_code(code).name
+      end
+    end
+  end
+
+  test 'distinct codes select distinct countries and visa answers' do
+    %w[VI VG DM DO AS WS JE].each do |code|
+      get "/en/about/#{code}"
+      assert_response :success
+      country = CountryCatalog.find_by_code(code)
+      assert_select '#user_nationality_id option[selected]', count: 1
+      assert_select "#user_nationality_id option[value='#{code}'][selected]", text: country.name
+      assert_select 'h1', text: /#{Regexp.escape(country.name)}/
+      expected = { 'VI' => /passport/, 'VG' => /passport/, 'DM' => /exempt/, 'WS' => /exempt/ }
+      assert_select '.guide-hero-lead', text: expected.fetch(code, /must apply/)
+    end
+  end
+
+  test 'accented legacy names have a stable encoded canonical URL' do
+    get '/en/about/CW'
+    assert_redirected_to '/en/about/Cura%C3%A7aoan'
+    follow_redirect!
+    assert_response :success
+  end
+
+  test 'code redirects preserve established URLs and qualify biometric exemptions' do
+    get '/en/about/UA'
+    assert_redirected_to '/en/about/Ukrainian'
+    follow_redirect!
+    assert_select '.guide-hero-lead, .nationality-result-card p:first-of-type', text: /biometric/, count: 2
+    assert_select 'meta[name="description"][content*="biometric"]'
+  end
+
   test 'citizenship selector has a stable visible label and no selection on the generic page' do
     get '/en/about'
 
@@ -92,7 +141,7 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
       assert_select 'label[for="user_nationality_id"]', text: I18n.t('about.about.nationality_section.select_prompt', locale: locale)
       assert_select '#user_nationality_id', count: 1
       assert_select '#user_nationality_id option[selected]', count: 1
-      assert_select '#user_nationality_id option[value="American"][selected]'
+      assert_select '#user_nationality_id option[value="US"][selected]'
       document = Nokogiri::HTML(response.body)
       selector = document.at_css('#user_nationality_id')
       heading = I18n.with_locale(locale) do
@@ -201,7 +250,7 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
     get '/tr/about'
     assert_response :success
     assert_select '#visa ~ p', text: /\bKuzey Makedonya\b/
-    assert_select '#user_nationality_id option[value="Macedonian"]', text: 'Kuzey Makedonya'
+    assert_select '#user_nationality_id option[value="MK"]', text: 'Kuzey Makedonya'
   end
 
   test 'the privacy policy publishes the support email in every locale' do

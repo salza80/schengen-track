@@ -34,9 +34,9 @@ function buildUrls(listFile, { profile = 'full', catalogDirectory = path.resolve
         urls.add(`${origin}${pathname}`);
       }
       for (const country of countries) {
-        if (country.visa_required === 'F' || !country.base_nationality.trim()) continue;
+        if (country.visa_required === 'F') continue;
         if (profile === 'sample' && country.country_code !== 'US') continue;
-        const slug = encodeURIComponent(country.base_nationality.replaceAll(' ', '_'));
+        const slug = encodeURIComponent(country.guide_slug);
         urls.add(`${origin}${prefix}/about/${slug}`);
       }
     }

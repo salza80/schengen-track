@@ -59,6 +59,9 @@
         if (outsideNote) outsideNote.hidden = true;
 
         var details = result.entry_info;
+        form.dataset.visaStartDate = (details && details.counted_from_iso) || '';
+        var heading = info.querySelector('[data-entry-heading]');
+        if (heading) heading.textContent = (details && details.counted_from) || heading.dataset.entryHeading;
         var daysUsed = info.querySelector('[data-entry-days-used]');
         var visa = info.querySelector('[data-entry-visa]');
         var entries = info.querySelector('[data-entry-visa-entries]');

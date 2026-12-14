@@ -2,6 +2,13 @@ require 'test_helper'
 
 class CountryTest < ActiveSupport::TestCase
 
+  test 'country reads before the migration can use the generated passport flag' do
+    country = countries(:Australia)
+    country.update!(country_code: 'UA')
+    assert Country.select(:country_code).find(country.id).biometric_required
+    refute country.biometric_required
+  end
+
   test 'should have the necessary required validators' do
     a = Country.new
     assert a.invalid?

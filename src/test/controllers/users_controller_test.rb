@@ -6,6 +6,15 @@ class UsersControllerTest < ActionController::TestCase
     @user = users(:Sally)
   end
 
+  test 'account edits resolve submitted country codes for the primary traveler' do
+    login
+    get :edit
+    assert_select 'select[name="user[nationality_code]"] option[value="IN"]'
+    patch :update, params: { user: { nationality_code: 'IN' } }
+    assert_equal countries(:India), @user.reload.nationality
+    assert_equal countries(:India), @user.people.find_by!(is_primary: true).nationality
+  end
+
   test "should get edit" do
     login
     get :edit

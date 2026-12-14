@@ -48,6 +48,7 @@ ar:
     page_title: تتبّع زياراتك إلى شنغن
     past_title: الرحلات السابقة
     remaining_after_visit: 'الأيام المتبقية بعد هذه الزيارة: %{count}'
+    schengen_from: ضمن منطقة شنغن اعتبارًا من %{date}
     schengen_visa_list: التأشيرات
     shared_entry_note: لا يشمل يوم دخول شنغن للرحلة التالية في هذا التاريخ.
     status: الحالة

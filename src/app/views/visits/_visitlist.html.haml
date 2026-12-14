@@ -46,7 +46,10 @@
                   %span.trip-country-name= visit.country.name
                   - unless freedom_of_movement
                     %small.trip-meta-note
-                      = visit.schengen? ? t('visits.status_in_schengen') : t('visits.status_outside_schengen')
+                      - if visit.schengen? && visit.schengen_entry_date > visit.entry_date
+                        = t('visits.schengen_from', date: l(visit.schengen_entry_date, format: :travel))
+                      - else
+                        = visit.schengen? ? t('visits.status_in_schengen') : t('visits.status_outside_schengen')
                       - if current_person.visa_required? && visit.schengen?
                         %span.mx-1{"aria-hidden": "true"} ·
                         - if visit.visa_exists?

@@ -1,5 +1,6 @@
 class AboutController < ApplicationController
   include PublicPage
+  helper_method :nationality_visa_requirement_text
   REVIEW_DATES = Hash.new(Date.new(2026, 12, 4)).merge(en: Date.new(2026, 12, 11), tr: Date.new(2026, 12, 5)).freeze
 
   # GET /
@@ -38,8 +39,13 @@ class AboutController < ApplicationController
     @country = nil
     return if params[:nationality].blank?
 
-    nationality = params[:nationality].to_s.downcase.tr(' ', '_')
-    @country = CountryCatalog.find_by_nationality_slug(nationality)
+    codes = CountryCatalog.guide_codes(params[:nationality])
+    if codes.many?
+      @country_choices = codes.map { |code| CountryCatalog.find_by_code(code) }
+      return
+    end
+
+    @country = CountryCatalog.find_by_code(codes.first)
     @country = nil if @country&.visa_required == 'F'
     fail ActionController::RoutingError, 'Page Not Found' if @country.nil?
 
@@ -49,11 +55,7 @@ class AboutController < ApplicationController
 
   def canonical_nationality_path(country)
     locale_prefix = route_locale ? "/#{route_locale}" : ''
-    "#{locale_prefix}/about/#{canonical_nationality_slug(country)}"
-  end
-
-  def canonical_nationality_slug(country)
-    country.nationality.to_s.tr(' ', '_')
+    "#{locale_prefix}/about/#{ERB::Util.url_encode(country.guide_slug)}"
   end
   
   def set_about_meta_tags(is_home: false)
@@ -61,7 +63,7 @@ class AboutController < ApplicationController
 
     if @country
       nationality_title = I18n.t('about.nationality.tourist_travel_requirements_title',
-                                 nationality_plural: @country.nationality_plural)
+                                 nationality_plural: @country.guide_nationality_plural)
       @meta_title = "#{nationality_title} | #{I18n.t('common.schengen_calculator')}"
       @meta_description = "#{nationality_visa_requirement_text(@country)} #{I18n.t('default_description')}".squish.truncate(160)
     elsif is_home
@@ -190,8 +192,14 @@ class AboutController < ApplicationController
       I18n.t('about.nationality.visa_not_required', country: country.name)
     when 'V'
       I18n.t('about.nationality.visa_required', country: country.name)
+    when 'A'
+      if country.biometric_required
+        I18n.t('about.nationality.visa_exempt_biometric', country: country.name)
+      else
+        I18n.t('about.nationality.visa_exempt', country: country.name)
+      end
     else
-      I18n.t('about.nationality.visa_exempt', country: country.name)
+      I18n.t('about.nationality.visa_passport_dependent', country: country.name)
     end
   end
 

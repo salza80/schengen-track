@@ -88,7 +88,8 @@
       content: content, form: form,
       title: $('#visitModal .modal-title').text(), saveLabel: $('#saveVisitButton').data('save-label') || $('#saveVisitButton').text().trim(),
       showDelete: $('#deleteVisitButton').is(':visible'), cancelLabel: cancel.textContent,
-      scrollTop: document.querySelector('#visitModal .modal-body').scrollTop, entryDate: form.querySelector('#visit_entry_date').value,
+      scrollTop: document.querySelector('#visitModal .modal-body').scrollTop,
+      entryDate: form.dataset.visaStartDate || form.querySelector('#visit_entry_date').value,
       exitDate: form.querySelector('#visit_exit_date').value
     };
     while (container.firstChild) content.appendChild(container.firstChild);

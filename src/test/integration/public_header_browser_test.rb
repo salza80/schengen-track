@@ -433,6 +433,13 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     assert_current_path '/en/about/Australian', ignore_query: true
     assert_selector :select, 'Select your country of citizenship', selected: 'Australia'
     assert_no_text 'Select another country'
+
+    { 'British Virgin Islands' => 'VG', 'U.S. Virgin Islands' => 'VI' }.each do |name, code|
+      select name, from: 'Select your country of citizenship'
+      assert_current_path "/en/about/#{code}", ignore_query: true
+      assert_selector 'h1', text: name
+      assert_selector :select, 'Select your country of citizenship', selected: name
+    end
   end
 
   test 'invalid calculation links show their alert on the public page' do

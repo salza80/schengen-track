@@ -93,6 +93,6 @@ class PeopleController < ApplicationController
   end
 
   def person_params
-    params.require(:person).permit(:first_name, :last_name, :nationality_id)
+    profile_attributes(:person)
   end
 end

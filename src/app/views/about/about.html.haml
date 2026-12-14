@@ -1,5 +1,5 @@
 - if @country.nil? == false
-  - title @country.nationality_plural
+  - title @country.guide_nationality_plural
 
 -# Breadcrumb navigation and schema (hidden but accessible)
 .visually-hidden
@@ -22,15 +22,21 @@
       %header.guide-hero.mb-4{class: ('guide-hero-nationality' if @country)}
         = render 'shared/brand_globe', id_prefix: 'guide', css_class: 'guide-hero-globe'
         .guide-hero-content
-          - if @country
-            - visa_answer_key = { 'F' => 'visa_not_required', 'V' => 'visa_required' }.fetch(@country.visa_required, 'visa_exempt')
+          - if @country_choices
+            %h1#intro.mb-2= t('about.about.nationality_section.select_prompt')
+            .guide-hero-actions
+              - @country_choices.each do |choice|
+                = link_to choice.name, about_path(locale: I18n.locale) + "/#{choice.country_code}", class: 'btn btn-outline-light'
+          - elsif @country
             %h1#intro.mb-2
               = t('about.nationality.short_stay_heading', country: @country.name)
             %p.guide-hero-lead.mb-3
-              = t("about.nationality.#{visa_answer_key}", country: @country.name)
+              = nationality_visa_requirement_text(@country)
             .guide-hero-actions
               = link_to t('about.about.get_started'), days_path(locale: I18n.locale), class: "btn btn-add btn-lg btn-calendar-start", "aria-label": t('about.about.get_started')
               = link_to t('about.nationality.see_details'), '#nationality', class: 'btn btn-outline-light btn-lg guide-hero-secondary'
+            .mt-3
+              = link_to t('about.about.exempt_countries_official_link'), t('about.about.exempt_countries_official_url'), class: 'text-white', target: '_blank', rel: 'noopener noreferrer'
           - else
             %h1#intro.mb-2
               = t('about.about.title')
@@ -79,10 +85,10 @@
         = t('about.about.visa_requirements')
       %p.mb-4
         = t('about.about.nationality_dependent_visa_requirement')
-      %p.mb-4
-        = t('about.about.exempt_countries_list')
-      %p.mb-4
-        = t('about.about.exempt_countries_conditions')
+      - exempt = CountryCatalog.visa_exempt
+      - separator = t('about.about.country_separator')
+      %p.mb-4.visa-exempt-countries= exempt.map(&:name).join(separator)
+      %p.mb-4= t('about.about.exempt_countries_conditions', countries: exempt.select(&:biometric_required).map(&:name).join(separator))
       %p.mb-4
         = link_to t('about.about.exempt_countries_official_link'), t('about.about.exempt_countries_official_url'), target: :_blank
       %p.mb-4
@@ -124,7 +130,7 @@
           = t('about.about.nationality_section.heading')
         .nationality-selector.mb-3
           = label_tag :user_nationality_id, t('about.about.nationality_section.select_prompt')
-          = collection_select(:user, :nationality_id, CountryCatalog.outside_schengen, :nationality_english, :name, {include_blank: t('about.about.nationality_section.select_prompt'), selected: @country&.nationality_english}, {:class => "form-select", data: { about_nationality: true }, "aria-label" => t('about.about.nationality_section.select_prompt')})
+          = collection_select(:user, :nationality_id, CountryCatalog.outside_schengen, :country_code, :name, {include_blank: t('about.about.nationality_section.select_prompt'), selected: @country&.country_code}, {:class => "form-select", data: { about_nationality: true }, "aria-label" => t('about.about.nationality_section.select_prompt')})
         = render "nationality" if @country
       .text-center.mb-4
         = link_to t('about.about.button_text'), days_path(locale: I18n.locale), class: "btn btn-add btn-lg btn-calendar-start", "aria-label": t('about.about.button_text')

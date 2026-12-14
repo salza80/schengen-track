@@ -56,7 +56,7 @@ module Schengen
       records_by_visa = Hash.new { |hash, key| hash[key] = [] }
       previous_schengen, day_counts = {}, Hash.new(0)
       @person.visits.includes(:country).each do |visit|
-        visa = visa_for_date(visit.entry_date)
+        visa = visa_for_date(visit.visa_check_date)
         unless visa
           @visit_entries[visit.id] = visit.schengen? ? 1 : 0
           next
@@ -67,8 +67,8 @@ module Schengen
         next unless visit.schengen?
 
         prior_schengen = previous_schengen[key]
-        day_counts[key] += 1 if !prior_schengen || visit.entry_date - prior_schengen.exit_date > 1
-        (@day_entries[key] ||= []) << [visit.entry_date, day_counts[key]]
+        day_counts[key] += 1 if !prior_schengen || visit.schengen_entry_date - prior_schengen.exit_date > 1
+        (@day_entries[key] ||= []) << [visit.schengen_entry_date, day_counts[key]]
         previous_schengen[key] = visit
       end
 
@@ -100,7 +100,7 @@ module Schengen
     def entry_contribution(visit, previous)
       return 0 unless visit&.schengen?
 
-      !previous || !previous.schengen? || visit.entry_date - previous.exit_date > 1 ? 1 : 0
+      !previous || !previous.schengen? || visit.schengen_entry_date - previous.exit_date > 1 ? 1 : 0
     end
   end
 end

@@ -9,6 +9,13 @@ class PeopleControllerTest < ActionDispatch::IntegrationTest
     @person = people(:sally_person)
   end
 
+  test 'traveler forms submit codes and persist the matching country' do
+    get edit_person_url(@person, locale: 'en')
+    assert_select 'select[name="person[nationality_code]"] option[value="IN"]'
+    patch person_url(@person, locale: 'en'), params: { person: { nationality_code: 'IN' } }
+    assert_equal countries(:India), @person.reload.nationality
+  end
+
   test 'should get index' do
     get people_url(locale: 'en')
     assert_response :success

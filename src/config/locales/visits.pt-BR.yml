@@ -44,6 +44,7 @@ pt-BR:
     page_title: Rastreie Suas Visitas Schengen
     past_title: Viagens anteriores
     remaining_after_visit: 'Dias restantes após esta viagem: %{count}'
+    schengen_from: No espaço Schengen a partir de %{date}
     schengen_visa_list: Vistos
     shared_entry_note: Não inclui a entrada em Schengen da próxima viagem nesta data.
     status: Status

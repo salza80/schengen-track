@@ -1,0 +1,8 @@
+- country = current_person.nationality
+- if country&.visa_required == 'P' || country&.biometric_required
+  .alert.alert-info.passport-notice
+    - if country.biometric_required
+      = t('about.nationality.visa_exempt_biometric', country: country.name)
+    - else
+      = t('about.nationality.visa_passport_dependent', country: country.name)
+    = link_to t('about.about.exempt_countries_official_link'), t('about.about.exempt_countries_official_url'), target: '_blank', rel: 'noopener noreferrer'

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_06_160000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_14_213000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -75,6 +75,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_06_160000) do
     t.boolean "additional_visa_waiver"
     t.text "affiliate_booking_html"
     t.string "nationality"
+    t.boolean "biometric_required", default: false, null: false
     t.index ["continent_id"], name: "index_countries_on_continent_id"
     t.index ["country_code"], name: "index_countries_on_country_code", unique: true
   end

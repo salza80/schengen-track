@@ -34,7 +34,8 @@ form transport, sanitized markup, focus, and the `modal:form-rendered` event. Pa
 cancel superseded form loads and own refresh state.
 [`visit_visa_flow.js`](../src/app/assets/javascripts/visit_visa_flow.js) preserves the original
 trip draft through the inline visa step, including Back, Escape, validation, and successful
-saves. Calendar refreshes in place. Trips waits for pending saves and form loads to settle and
+saves. For stays spanning accession, use the preview's `counted_from_iso` for the visa
+start date while retaining the actual arrival date in the trip draft. Calendar refreshes in place. Trips waits for pending saves and form loads to settle and
 all dialogs to close.
 
 ## Calendar and responsive layout

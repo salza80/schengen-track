@@ -1,6 +1,98 @@
 ---
 en:
   blog:
+    cyprusSchengen:
+      callout_body: 'The EU confirmed in December 2026 that Cyprus is ready to join the Schengen Area, with July 2027 as the target. Until then, Cyprus remains outside Schengen. '
+      callout_link: Read the latest Cyprus news and travel guide
+      callout_title: 'News: Cyprus moves closer to joining Schengen'
+      cta_body: Add your Cyprus and Europe trips to Schengen Calculator to see how many Schengen days you have left.
+      cta_title: Planning a Cyprus and Europe trip?
+      faq:
+        q1:
+          answer: Not yet. As of December 2026, Cyprus is an EU member outside the Schengen Area. The European Commission has confirmed it is ready to join, but EU member states still need to approve it.
+          question: Is Cyprus in the Schengen Area?
+        q2:
+          answer: The target is 1 July 2027, but that date only becomes official once EU member states vote unanimously in the Council of the EU.
+          question: When will Cyprus join Schengen?
+        q3:
+          answer: No. Under current rules, days in Cyprus do not count toward your Schengen allowance. Cyprus has its own short-stay rules. If your trip spans Cyprus’s eventual entry into Schengen, check the final transition rules before you book.
+          question: Do days in Cyprus count toward my 90 Schengen days?
+        q4:
+          answer: ETIAS is not in operation yet, so you do not need it today. Once the requirement takes effect, eligible visa-exempt travelers will need ETIAS for short visits to Cyprus. Whether you need a visa today depends on your passport. Cyprus already accepts valid double- or multiple-entry Schengen visas for short stays, with some exceptions. Check the official entry rules before you travel.
+          question: Do I need a visa or ETIAS to visit Cyprus?
+      faq_heading: 'Cyprus and Schengen: quick answers'
+      food_body: 'Order a meze and let the small plates keep coming: grilled halloumi, souvlaki, fresh fish and dips. Finish with a glass of Commandaria, a sweet dessert wine made on the island for centuries.'
+      food_title: Don't miss the food
+      hero_alt: Sunlit limestone cliffs and Mediterranean waves at Cape Greco, Cyprus
+      hero_caption: Cape Greco coastline, Cyprus
+      hero_credit: Resized for the web · Cropped to 16:9
+      highlights:
+      - name: Paphos
+        description: Wander the UNESCO-listed archaeological park and its detailed Roman mosaics, explore the rock-cut Tombs of the Kings, then catch the sunset at Aphrodite's Rock along the coast.
+      - name: Akamas Peninsula and the Blue Lagoon
+        description: A wild, protected coastline in the far west. Take a boat trip from Latchi to swim in the clear water of the Blue Lagoon, or hike the nature trails above the sea.
+      - name: Troodos Mountains
+        description: Cool pine forests, stone villages like Omodos and Kakopetria, and ten UNESCO-listed painted Byzantine churches. In winter there is even snow on Mount Olympus.
+      - name: Limassol and Kourion
+        description: A lively seafront, marina and old town, with the clifftop ancient theatre of Kourion a short drive away.
+      - name: Nicosia
+        description: The capital mixes Venetian walls, museums and old-town cafés. It is also the world's last divided capital, which makes it a fascinating place to learn about the island's history.
+      - name: Larnaca
+        description: Home to the main airport, a palm-lined seafront and a salt lake where flamingos gather in winter.
+      - name: Ayia Napa and Cape Greco
+        description: Known for white-sand beaches like Nissi Beach, plus sea caves and clifftop walks around Cape Greco.
+      highlights_heading: 'Why visit Cyprus: the island''s highlights'
+      highlights_intro: 'Schengen or not, Cyprus packs a lot into a small island: ancient history, mountain villages and some of the warmest sea in Europe.'
+      lead: Sunshine, halloumi, ancient mosaics and soon, perhaps, the Schengen Area. In December 2026 the European Commission confirmed that Cyprus is ready to join Europe's passport-free travel zone, with July 2027 pencilled in as the target. Here is the latest news, what it would mean for your trip, and why Cyprus deserves a place on your Europe itinerary either way.
+      meaning_heading: What joining Schengen would mean for travelers
+      meaning_items:
+      - title: Easier travel from the rest of Europe
+        text: Routine passport checks on travel between Cyprus and other Schengen countries would end, although temporary border checks can still be introduced.
+      - title: One shared 90-day allowance
+        text: For visa-free visitors, days in Cyprus would count toward the same 90 days in any 180-day period as the rest of Schengen, instead of being tracked separately.
+      - title: One visa for the whole trip
+        text: Travelers who need a visa could visit Cyprus and the rest of Schengen on a single short-stay Schengen visa. Cyprus already accepts valid double- or multiple-entry Schengen visas for short stays today, with some exceptions.
+      - title: Digital border checks
+        text: Cyprus would join the EU Entry/Exit System (EES), which replaces passport stamps with digital records. Cyprus is also one of the countries that will require ETIAS once it launches.
+      meta_description: Cyprus is on track to join Schengen, with July 2027 as the target. Get the latest news, what it means for travelers, and the island's best travel highlights.
+      mosaic_alt: Portraits and birds framed by geometric patterns in a Roman floor mosaic
+      mosaic_caption: The Four Seasons mosaic at the House of Dionysos, Paphos
+      mosaic_credit: Cropped, resized and adjusted for lighting and sharpness
+      news_heading: 'The latest news: Cyprus clears a major hurdle'
+      news_intro: 'Cyprus joined the EU in 2004, but it has stayed outside Schengen while it prepared its borders and security systems. Here is how the story has moved:'
+      news_items:
+      - date: '2004'
+        text: Cyprus joins the European Union, but not yet the Schengen Area.
+      - date: 2019–2023
+        text: EU experts assess Cyprus's border management, police cooperation, data protection and visa policy.
+      - date: 1 December 2026
+        text: The European Commission announces that Cyprus meets all the conditions to fully join Schengen and asks EU countries to take the final decision.
+      - date: Next step
+        text: EU member states must approve the move unanimously in the Council of the EU, after consulting the European Parliament, and set the date when border checks end.
+      - date: 'Target: 1 July 2027'
+        text: Leaders in Cyprus and Greece have publicly aimed for 1 July 2027, the day Greece takes over the EU Council presidency. Until the Council votes, this is a target, not a confirmed date.
+      news_outro: If approved, Cyprus would become the 30th Schengen country. We will update this post as soon as an official date is confirmed.
+      plan_body: Trips to Cyprus before it officially joins do not use your Schengen days. You can already add your Cyprus and Europe trips to Schengen Calculator to plan ahead. Once the joining date and transition rules are confirmed, we will update the calculator so you can plan with the new rules. Until then, if your travel runs past mid-2027, keep bookings flexible.
+      plan_link: Start planning in the Schengen planner
+      plan_title: Plan now, and let the calculator keep up
+      practical_heading: Practical tips for your trip
+      practical_items:
+      - 'Best time to go: April to June and September to November are warm without the peak summer heat. July and August are often above 35°C.'
+      - 'Getting there: Most visitors fly into Larnaca (LCA) or Paphos (PFO).'
+      - 'Money and driving: Cyprus uses the euro, and cars drive on the left.'
+      - 'Language and plugs: English is widely spoken, and power sockets are the UK-style three-pin type.'
+      - 'Crossing the Green Line: Crossing points to the north are open, but entry rules there can differ from the rest of the island. Check your government''s travel advice before you go.'
+      related_extended_link: Read our guide to longer stays in Europe
+      source_council: 'Council of the EU: The Schengen area explained'
+      source_cyprus_mfa: 'Republic of Cyprus Ministry of Foreign Affairs: visa requirements'
+      source_etias: Official EU ETIAS information
+      source_parliament: 'European Parliament: Cyprus’s path to full Schengen participation'
+      source_press_release: 'European Commission: Cyprus ready to fully integrate into the Schengen area (1 December 2026)'
+      source_schengen_area: 'European Commission: The Schengen Area'
+      sources_heading: Official sources
+      status_box_body: Cyprus is not in the Schengen Area yet. The EU has confirmed it is technically ready, but EU member states still need to approve its entry unanimously and set an official date.
+      status_box_title: Where things stand (December 2026)
+      title: Is Cyprus Joining Schengen in 2027? Travel Guide & News
     extendedTravel:
       accessibilityContent: Before booking a side trip, check your government’s travel advice and the destination’s entry requirements for your passport.
       conclusionContent: Armed with strategic planning and a clear understanding of Schengen regulations, you can transform your European dream into a lasting reality. Immerse yourself in the rich tapestry of Europe's diversity while staying within the legal limits of your Schengen tourist visa. Here's to an extended adventure filled with unforgettable moments!
@@ -17,18 +109,21 @@ en:
       - name: Morocco
         description: Offering a taste of North Africa, Morocco is known for its vibrant markets, historic cities, and diverse landscapes.
       ctaTitle: Ready to Plan Your Extended European Adventure?
+      hero_alt: Mountain landscape in the Swiss Alps
       introduction: Embarking on a European odyssey is a dream for many, but the 90-day limit within the Schengen Area often leaves travelers yearning for more. Fear not, fellow explorer, as we unveil the secrets to legally extend your European journey beyond the typical 90-day span. Before diving into strategic planning, it's crucial to familiarize yourself with countries outside the Schengen Area. Here, we'll list some key nations, such as Ireland, the United Kingdom, Montenegro, Albania, and Morocco, that can become pivotal in maximizing your time in Europe.
       mapCaption: Schengen Area and surrounding non-Schengen countries.
       mapCredit_prefix: Map by %{author},
       mapCredit_source: Political Geography Now
       mapLicense_label: 'License:'
       mapLicense_name: CC BY-SA
+      map_alt: Map of the 29 Schengen countries and their neighbours in 2025
       maximizingContent: 'Now that you''re acquainted with non-Schengen countries, strategic planning becomes essential:'
       maximizingContentContinued: |
         <p> <strong>Commence in a Schengen Hub:</strong> Begin your journey in a Schengen country of your choice, such as Paris, Italy, or Spain. Spend the initial weeks immersing yourself in the local culture and surroundings.</p>
          <p> <strong>Non-Schengen Interlude:</strong> Take a detour to a non-Schengen country, leveraging your knowledge of destinations like Ireland or the UK for a substantial portion of your trip.</p>
          <p> <strong>Schengen Encore Explore and Exit:</strong> Return to the Schengen Area for another segment of your journey. Explore countries like France or Italy, ensuring you exit the Schengen Area before your 90-day limit.</p>
       maximizingTitle: Maximizing Your European Stay
+      meta_description: Planning more than 90 days in Europe? See how the Schengen 90/180-day rule works and where to travel outside the area between visits.
       nearbyContent: 'Before diving into your travel plans, familiarize yourself with easily accessible countries outside the Schengen Area. These nations play a crucial role in extending your European adventure. Some key examples include:'
       nearbyTitle: Nearby Countries Outside the Schengen Area
       repeatPatternContent: Continue this pattern throughout your travels, strategically weaving in and out of the Schengen Area. Optimize your time in non-Schengen countries like Montenegro, Albania, and Morocco to extend your European sojourn.
@@ -42,5 +137,8 @@ en:
       understandingContent: The Schengen Area comprises 29 European countries, offering a seamless travel experience without internal borders. However, the 90/180 rule mandates that within any 180-day period, your stay in the Schengen Area cannot exceed 90 days. This rule operates on a rolling basis, meaning each day counts towards your total stay.
       understandingTitle: 'Understanding the Schengen Area and the 90/180 Rule:'
     index:
+      description: Follow changes to the Schengen Area, explore destinations and plan trips around the 90/180-day rule.
+      heading: Schengen travel news and guides
+      meta_description: Schengen Area travel news, 90/180-day rule guides, and Europe trip-planning tips — from Cyprus joining Schengen to staying longer in Europe.
       reading_time: "%{minutes} min read"
       title: Blog Posts

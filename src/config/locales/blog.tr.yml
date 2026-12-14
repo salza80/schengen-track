@@ -1,6 +1,98 @@
 ---
 tr:
   blog:
+    cyprusSchengen:
+      callout_body: 'AB, Aralık 2026''da Kıbrıs Cumhuriyeti''nin Schengen Bölgesi''ne katılmaya hazır olduğunu doğruladı; hedef Temmuz 2027. O zamana kadar ülke Schengen dışında kalıyor. '
+      callout_link: Kıbrıs ile ilgili son haberleri ve seyahat rehberini okuyun
+      callout_title: 'Haber: Kıbrıs Cumhuriyeti Schengen’e katılmaya bir adım daha yakın'
+      cta_body: Kaç Schengen gününüz kaldığını görmek için Kıbrıs ve Avrupa seyahatlerinizi Schengen Hesaplayıcı’ya ekleyin.
+      cta_title: Kıbrıs ve Avrupa seyahati mi planlıyorsunuz?
+      faq:
+        q1:
+          answer: Henüz değil. Aralık 2026 itibarıyla Kıbrıs Cumhuriyeti AB üyesidir ancak Schengen Bölgesi'ne dâhil değildir. Avrupa Komisyonu ülkenin hazır olduğunu doğruladı, ancak AB üye devletlerinin katılımı onaylaması gerekiyor.
+          question: Kıbrıs Cumhuriyeti Schengen Bölgesi'nde mi?
+        q2:
+          answer: Hedef 1 Temmuz 2027, ancak bu tarih ancak AB üye devletleri AB Konseyi'nde oybirliğiyle onay verdiğinde resmîleşir.
+          question: Kıbrıs Cumhuriyeti Schengen'e ne zaman katılacak?
+        q3:
+          answer: Hayır. Mevcut kurallara göre Kıbrıs Cumhuriyeti’nde geçirdiğiniz günler Schengen kalış sürenize dahil edilmez. Kıbrıs Cumhuriyeti’nin kısa süreli kalışlar için kendi kuralları vardır. Seyahatiniz katılım tarihinden önce başlayıp sonrasında devam edecekse rezervasyon yapmadan önce kesinleşen geçiş kurallarını kontrol edin.
+          question: Kıbrıs'ta geçirilen günler 90 Schengen günüme sayılır mı?
+        q4:
+          answer: ETIAS henüz yürürlükte değil, bu nedenle şu anda ETIAS izni gerekmiyor. Zorunluluk yürürlüğe girdiğinde kapsama giren vizeden muaf yolcuların Kıbrıs Cumhuriyeti’ne kısa ziyaretler için ETIAS izni alması gerekecek. Şu anda vizeye ihtiyacınız olup olmadığı pasaportunuza bağlıdır. Kıbrıs Cumhuriyeti bazı istisnalar dışında geçerli çift veya çok girişli Schengen vizelerini zaten kabul ediyor. Seyahatten önce resmî giriş kurallarını kontrol edin.
+          question: Kıbrıs için vize ya da ETIAS gerekir mi?
+      faq_heading: 'Kıbrıs ve Schengen: kısa yanıtlar'
+      food_body: 'Bir meze sipariş edin ve küçük tabakların gelmesine izin verin: ızgara hellim, şiş, taze balık ve mezeler. Sofrayı, adada yüzyıllardır üretilen tatlı bir tatlı şarabı olan Commandaria ile kapatın.'
+      food_title: Yemekleri kaçırmayın
+      hero_alt: Kıbrıs'ta Greko Burnu'nda güneşli kireçtaşı kayalıkları ve Akdeniz dalgaları
+      hero_caption: Greko Burnu kıyısı, Kıbrıs
+      hero_credit: Fotoğraf web için küçültüldü ve 16:9 oranında kırpıldı
+      highlights:
+      - name: Baf (Paphos)
+        description: UNESCO listesindeki arkeoloji parkında detaylı Roma mozaiklerini gezin, kayaya oyulmuş Kral Mezarları'nı keşfedin ve günü Afrodit Kayası'nda gün batımıyla bitirin.
+      - name: Akamas Yarımadası ve Mavi Lagün
+        description: Adanın batı ucunda vahşi ve koruma altındaki bir kıyı şeridi. Latchi'den tekneyle Mavi Lagün'e gidip berrak suda yüzün ya da denizin üzerindeki doğa yollarında yürüyün.
+      - name: Trodos Dağları
+        description: Serin çam ormanları, Omodos ve Kakopetria gibi taş köyler ve UNESCO listesindeki on boyalı Bizans kilisesi. Kışın Olimpos Dağı'na kar bile yağar.
+      - name: Limasol ve Kourion
+        description: Canlı bir sahil, marina ve eski şehir; kısa bir sürüş mesafesinde ise kayalıkların üzerindeki antik Kourion tiyatrosu.
+      - name: Lefkoşa
+        description: Başkent; Venedik surlarını, müzeleri ve eski şehir kafelerini bir araya getirir. Aynı zamanda dünyanın son bölünmüş başkentidir ve adanın tarihini anlamak için etkileyici bir yerdir.
+      - name: Larnaka
+        description: Ana havalimanına, palmiyelerle çevrili bir sahile ve kışın flamingoların toplandığı bir tuz gölüne ev sahipliği yapar.
+      - name: Ayia Napa ve Greko Burnu
+        description: Nissi Plajı gibi beyaz kumlu plajları, deniz mağaraları ve Greko Burnu çevresindeki kayalık yürüyüş yollarıyla tanınır.
+      highlights_heading: Neden Kıbrıs? Adanın öne çıkanları
+      highlights_intro: 'Schengen olsun ya da olmasın, Kıbrıs küçük bir adada çok şey sunar: antik tarih, dağ köyleri ve Avrupa''nın en sıcak denizlerinden biri.'
+      lead: Güneş, hellim, antik mozaikler ve belki yakında Schengen Bölgesi. Aralık 2026'da Avrupa Komisyonu, Kıbrıs Cumhuriyeti'nin Avrupa'nın pasaportsuz seyahat bölgesine katılmaya hazır olduğunu doğruladı; hedef tarih Temmuz 2027. Son gelişmeleri, bunun seyahatiniz için ne anlama geldiğini ve Kıbrıs'ın neden her durumda Avrupa rotanızda yer almayı hak ettiğini derledik.
+      meaning_heading: Schengen'e katılım yolcular için ne anlama gelir?
+      meaning_items:
+      - title: Avrupa'nın geri kalanından daha kolay seyahat
+        text: Kıbrıs ile diğer Schengen ülkeleri arasındaki seyahatlerde rutin pasaport kontrolleri sona erer; ancak geçici sınır kontrolleri yine de uygulanabilir.
+      - title: Tek bir 90 günlük hak
+        text: Vizesiz seyahat edenler için Kıbrıs'ta geçirilen günler ayrı sayılmak yerine, Schengen'in geri kalanıyla aynı 180 günde 90 gün hakkına dâhil olur.
+      - title: Tüm seyahat için tek vize
+        text: Vizeye ihtiyaç duyanlar, Kıbrıs'ı ve Schengen'in geri kalanını tek bir kısa süreli Schengen vizesiyle ziyaret edebilir. Kıbrıs Cumhuriyeti bugün de bazı istisnalar dışında geçerli çift veya çok girişli Schengen vizelerini kısa kalışlar için kabul ediyor.
+      - title: Dijital sınır kontrolleri
+        text: Kıbrıs Cumhuriyeti, pasaport damgalarının yerini dijital kayıtların aldığı AB Giriş/Çıkış Sistemi'ne (EES) katılır. Ayrıca ETIAS başladığında bunu şart koşacak ülkeler arasındadır.
+      meta_description: Kıbrıs Cumhuriyeti Schengen'e katılma yolunda, hedef Temmuz 2027. Son haberler, yolcular için değişenler ve adanın öne çıkan güzellikleri.
+      mosaic_alt: Roma dönemi zemin mozaiğinde geometrik desenlerle çevrili portreler ve kuşlar
+      mosaic_caption: Baf’taki Dionysos Evi’nde Dört Mevsim mozaiği
+      mosaic_credit: Fotoğraf kırpıldı ve küçültüldü, ışık ve keskinlik ayarlandı
+      news_heading: 'Son haberler: Kıbrıs önemli bir engeli aştı'
+      news_intro: 'Kıbrıs Cumhuriyeti 2004''te AB''ye katıldı, ancak sınır ve güvenlik sistemlerini hazırlarken Schengen dışında kaldı. Süreç şöyle ilerledi:'
+      news_items:
+      - date: '2004'
+        text: Kıbrıs Cumhuriyeti Avrupa Birliği'ne katılır, ancak henüz Schengen Bölgesi'ne değil.
+      - date: 2019–2023
+        text: AB uzmanları sınır yönetimi, polis iş birliği, veri koruma ve vize politikasını değerlendirir.
+      - date: 1 Aralık 2026
+        text: Avrupa Komisyonu, Kıbrıs Cumhuriyeti'nin Schengen'e tam katılım için tüm koşulları karşıladığını açıklar ve nihai kararı AB ülkelerine bırakır.
+      - date: Sonraki adım
+        text: AB üye devletleri, Avrupa Parlamentosu'na danıştıktan sonra AB Konseyi'nde oybirliğiyle onay vermeli ve sınır kontrollerinin kalkacağı tarihi belirlemelidir.
+      - date: 'Hedef: 1 Temmuz 2027'
+        text: Kıbrıs ve Yunanistan'daki liderler, Yunanistan'ın AB Konseyi dönem başkanlığını devraldığı 1 Temmuz 2027'yi açıkça hedefliyor. Konsey oylamasına kadar bu bir hedeftir, kesinleşmiş bir tarih değildir.
+      news_outro: Onaylanırsa Kıbrıs Cumhuriyeti 30. Schengen ülkesi olacak. Resmî tarih belli olur olmaz bu yazıyı güncelleyeceğiz.
+      plan_body: Resmî katılımdan önceki Kıbrıs seyahatleri Schengen günlerinizden düşmez. Kıbrıs ve Avrupa seyahatlerinizi şimdiden Schengen Hesaplayıcı’ya ekleyerek ileriye dönük plan yapabilirsiniz. Katılım tarihi ve geçiş kuralları kesinleştiğinde, yeni kurallara göre plan yapabilmeniz için hesaplayıcıyı güncelleyeceğiz. O zamana kadar seyahatiniz 2027 ortasını aşıyorsa esnek rezervasyonlar tercih edin.
+      plan_link: Schengen planlayıcısında planlamaya başlayın
+      plan_title: Şimdi planlayın, hesaplayıcı güncel kalsın
+      practical_heading: Seyahatiniz için pratik ipuçları
+      practical_items:
+      - 'En iyi zaman: Nisan–Haziran ve Eylül–Kasım ayları yaz sıcağının zirvesi olmadan sıcaktır. Temmuz ve ağustosta sıcaklık sık sık 35 °C''yi aşar.'
+      - 'Ulaşım: Ziyaretçilerin çoğu Larnaka (LCA) veya Baf (PFO) havalimanlarına uçar.'
+      - 'Para ve araç kullanımı: Kıbrıs Cumhuriyeti''nde euro kullanılır ve trafik soldan akar.'
+      - 'Dil ve prizler: İngilizce yaygın olarak konuşulur, prizler İngiltere tipi üç uçludur.'
+      - 'Yeşil Hat geçişleri: Kuzeye geçiş noktaları açıktır, ancak oradaki giriş kuralları farklı olabilir. Yola çıkmadan önce kendi hükümetinizin seyahat uyarılarını kontrol edin.'
+      related_extended_link: Uzun süreli Avrupa seyahati rehberimizi okuyun
+      source_council: 'AB Konseyi: Schengen Bölgesi hakkında bilgi'
+      source_cyprus_mfa: 'Kıbrıs Cumhuriyeti Dışişleri Bakanlığı: vize koşulları'
+      source_etias: Resmî AB ETIAS bilgileri
+      source_parliament: 'Avrupa Parlamentosu: Kıbrıs’ın Schengen’e tam katılım yolu'
+      source_press_release: 'Avrupa Komisyonu: Kıbrıs Schengen Bölgesi''ne tam entegrasyona hazır (1 Aralık 2026)'
+      source_schengen_area: 'Avrupa Komisyonu: Schengen Bölgesi'
+      sources_heading: Resmî kaynaklar
+      status_box_body: Kıbrıs Cumhuriyeti henüz Schengen Bölgesi'nde değil. AB ülkenin teknik olarak hazır olduğunu doğruladı, ancak üye devletlerin katılımı oybirliğiyle onaylaması ve resmî bir tarih belirlemesi gerekiyor.
+      status_box_title: Güncel durum (Aralık 2026)
+      title: Kıbrıs 2027'de Schengen'e Katılıyor mu? Haberler ve Rehber
     extendedTravel:
       accessibilityContent: Rezervasyon yapmadan önce ülkenizin seyahat uyarılarını ve gideceğiniz ülkenin pasaportunuza uyguladığı giriş koşullarını kontrol edin.
       conclusionContent: Stratejik planlama ve Schengen yönetmeliklerinin net bir anlayışıyla, Avrupa hayalinizi kalıcı bir gerçeğe dönüştürebilirsiniz. Schengen turist vizenizin yasal sınırları içinde kalırken, Avrupa'nın çeşitliliğinin zengin dokusuna dalmayı sürdürün. Unutulmaz anlarla dolu uzun bir maceraya hoş geldiniz!
@@ -17,18 +109,21 @@ tr:
       - name: Fas
         description: Kuzey Afrika'nın tadını çıkaran Fas, canlı pazarları, tarihi şehirleri ve çeşitli manzaralarıyla tanınır.
       ctaTitle: Uzatılmış Avrupa maceranızı planlamaya hazır mısınız?
+      hero_alt: İsviçre Alpleri’nden bir dağ manzarası
       introduction: Avrupa seyahati birçok insanın hayalidir, ancak Schengen Alanı'ndaki 90 günlük sınırlama sık ​​sık seyahat edenleri daha fazlasını istemeye yönlendirir. Korkmayın, yol arkadaşı, Avrupa yolculuğunuzu tipik 90 günlük sürenin ötesine yasal olarak uzatmanın sırlarını açığa çıkarıyoruz. Stratejik planlamaya dalmadan önce, Schengen Alanı dışındaki ülkelerle tanışmanız önemlidir. Burada, İrlanda, Birleşik Krallık, Karadağ, Arnavutluk ve Fas gibi anahtar ulusları listeliyoruz; bunlar Avrupa'daki zamanınızı maksimize etmek için önemli olabilir.
       mapCaption: Schengen Bölgesi ve çevresindeki Schengen dışı ülkeler.
       mapCredit_prefix: 'Harita: %{author},'
       mapCredit_source: Political Geography Now
       mapLicense_label: 'Lisans:'
       mapLicense_name: CC BY-SA
+      map_alt: 2025 yılında 29 Schengen ülkesini ve komşularını gösteren harita
       maximizingContent: 'Şimdi Schengen dışındaki ülkelerle tanıştığınıza göre, stratejik planlama esastır:'
       maximizingContentContinued: |
         <p> <strong>Bir Schengen Merkezinden Başlayın:</strong> Paris, İtalya veya İspanya gibi tercih ettiğiniz bir Schengen ülkesinde yolculuğunuza başlayın. İlk haftaları yerel kültüre ve çevreye dalmakla geçirin.</p>
          <p> <strong>Schengen Dışı Ara Dönem:</strong> İrlanda veya Birleşik Krallık gibi destinasyonların bilgisinden yararlanarak, Schengen dışı bir ülkeye sapın ve yolculuğunuzun önemli bir kısmını burada geçirin.</p>
          <p> <strong>Schengen'ı Keşfedin ve Çıkış Yapın:</strong> Yolculuğunuzun bir başka segmenti için Schengen Alanı'na geri dönün. Fransa veya İtalya gibi ülkeleri keşfedin ve 90 günlük sınırınızı aşmadan önce Schengen Alanı'ndan çıkın."
       maximizingTitle: Avrupa Kalışınızı Maksimize Etmek
+      meta_description: Avrupa’da 90 günden fazla mı kalacaksınız? 180 günde 90 gün kuralını ve iki ziyaret arasında Schengen dışında nerelere gidebileceğinizi öğrenin.
       nearbyContent: 'Seyahat planlarınıza dalmadan önce, Schengen Alanı dışındaki erişilebilir ülkeleri tanıyın. Bu ülkeler, Avrupa maceranızı genişletmede hayati bir rol oynar. Bazı ana örnekler şunları içerir:'
       nearbyTitle: Schengen Alanı Dışındaki Yakın Ülkeler
       repeatPatternContent: Bu deseni seyahatiniz boyunca devam ettirin, Schengen Alanı'ndan içeri ve dışarı stratejik bir şekilde girin. Karadağ, Arnavutluk ve Fas gibi Schengen dışı ülkelerde zamanınızı optimize ederek Avrupa seyahatinizi uzatın.
@@ -42,5 +137,8 @@ tr:
       understandingContent: Schengen Alanı, iç sınırlar olmadan sorunsuz bir seyahat deneyimi sunan 29 Avrupa ülkesinden oluşur. Ancak, 90/180 kuralı, herhangi bir 180 günlük dönem içinde Schengen Alanı'nda kalışınızın 90 günü aşamayacağını zorunlu kılar. Bu kural, bir devirli hesaplamada işler, her gün toplam kalışınıza katkıda bulunur.
       understandingTitle: 'Schengen Alanı ve 90/180 Kuralını Anlama:'
     index:
+      description: Schengen Bölgesi’ndeki değişiklikleri takip edin, yeni yerler keşfedin ve seyahatinizi 180 günde 90 gün kuralına göre planlayın.
+      heading: Schengen seyahat haberleri ve rehberleri
+      meta_description: Schengen Bölgesi haberleri, 90/180 gün kuralı rehberleri ve Avrupa seyahat ipuçları — Kıbrıs’ın Schengen sürecinden Avrupa’da daha uzun kalmaya kadar.
       reading_time: "%{minutes} dk okuma"
       title: Blog Yazıları

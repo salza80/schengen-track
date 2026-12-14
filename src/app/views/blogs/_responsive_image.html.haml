@@ -1,0 +1,21 @@
+- variant = local_assigns.fetch(:variant, :inline)
+- is_hero = variant == :hero
+- is_wide = local_assigns.fetch(:wide, false)
+- full_width = local_assigns.fetch(:full_width, width)
+- img_class = is_hero ? 'hero-image' : 'img-fluid inline-article-image'
+- fig_class = is_hero ? 'article-hero' : (is_wide ? 'figure' : 'figure figure-inline')
+- sizes = local_assigns.fetch(:sizes, is_hero ? '(max-width: 576px) 100vw, 720px' : '(max-width: 576px) 100vw, 660px')
+- fallback_ext = local_assigns.fetch(:fallback_ext, 'jpg')
+- caption = local_assigns[:caption]
+- credit_label = local_assigns[:credit_label]
+
+%figure{class: fig_class}
+  %picture
+    %source{srcset: "#{image_path("#{base_name}-400w.webp")} 400w, #{image_path("#{base_name}-800w.webp")} 800w, #{image_path("#{base_name}.webp")} #{full_width}w", type: "image/webp", sizes: sizes}
+    = image_tag("#{base_name}.#{fallback_ext}", class: img_class, alt: alt, loading: (is_hero ? 'eager' : 'lazy'), fetchpriority: (is_hero ? 'high' : nil), width: width, height: height, srcset: "#{image_path("#{base_name}-400w.#{fallback_ext}")} 400w, #{image_path("#{base_name}-800w.#{fallback_ext}")} 800w, #{image_path("#{base_name}.#{fallback_ext}")} #{full_width}w", sizes: sizes)
+  - if caption.present? || credit_label.present?
+    %figcaption.blog-image-caption
+      - if caption.present?
+        %span.blog-image-caption-text= caption
+      - if credit_label.present?
+        = render 'blogs/image_credit', local_assigns

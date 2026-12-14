@@ -1,6 +1,98 @@
 ---
 fr:
   blog:
+    cyprusSchengen:
+      callout_body: 'L’UE a confirmé en décembre 2026 que Chypre est prête à rejoindre l’espace Schengen, avec juillet 2027 comme objectif. D’ici là, Chypre reste hors Schengen. '
+      callout_link: Lire les dernières actualités et notre guide de voyage sur Chypre
+      callout_title: 'Actualité : Chypre se rapproche de son entrée dans Schengen'
+      cta_body: Ajoutez vos séjours à Chypre et en Europe dans le Calculateur Schengen pour voir combien de jours Schengen il vous reste.
+      cta_title: Vous préparez un voyage à Chypre et en Europe ?
+      faq:
+        q1:
+          answer: Pas encore. En décembre 2026, Chypre est membre de l’UE mais pas de l’espace Schengen. La Commission européenne a confirmé qu’elle est prête, mais les États membres doivent encore approuver son entrée.
+          question: Chypre fait-elle partie de l’espace Schengen ?
+        q2:
+          answer: L’objectif est le 1er juillet 2027, mais cette date ne deviendra officielle qu’après un vote unanime des États membres au Conseil de l’UE.
+          question: Quand Chypre rejoindra-t-elle Schengen ?
+        q3:
+          answer: Non. Selon les règles actuelles, les jours passés à Chypre ne comptent pas dans votre limite de séjour dans l’espace Schengen. Chypre applique ses propres règles de court séjour. Si votre voyage chevauche la date d’adhésion, consultez les règles transitoires définitives avant de réserver.
+          question: Les jours passés à Chypre comptent-ils dans mes 90 jours Schengen ?
+        q4:
+          answer: L’ETIAS n’est pas encore en service et n’est donc pas nécessaire aujourd’hui. Lorsque l’obligation entrera en vigueur, les voyageurs concernés qui sont dispensés de visa auront besoin d’une autorisation ETIAS pour un court séjour à Chypre. Pour l’instant, le besoin d’un visa dépend de votre passeport. Chypre accepte déjà, sauf exceptions, les visas Schengen valides à deux entrées ou à entrées multiples. Vérifiez les règles officielles avant de partir.
+          question: Ai-je besoin d’un visa ou d’ETIAS pour Chypre ?
+      faq_heading: 'Chypre et Schengen : réponses rapides'
+      food_body: 'Commandez un meze et laissez venir les petites assiettes : halloumi grillé, souvlaki, poisson frais et sauces. Terminez par un verre de Commandaria, un vin doux de dessert produit sur l’île depuis des siècles.'
+      food_title: 'À ne pas manquer : la cuisine'
+      hero_alt: Falaises calcaires ensoleillées et vagues méditerranéennes au Cap Greco, Chypre
+      hero_caption: Côte du Cap Greco, Chypre
+      hero_credit: Photo redimensionnée pour le web et recadrée au format 16:9
+      highlights:
+      - name: Paphos
+        description: Flânez dans le parc archéologique classé par l’UNESCO et ses mosaïques romaines très détaillées, explorez les Tombeaux des Rois taillés dans la roche, puis admirez le coucher de soleil au Rocher d’Aphrodite.
+      - name: Péninsule d’Akamas et Lagon bleu
+        description: Un littoral sauvage et protégé à l’extrême ouest. Partez en bateau depuis Latchi pour nager dans l’eau limpide du Lagon bleu, ou randonnez sur les sentiers au-dessus de la mer.
+      - name: Massif du Troodos
+        description: Des forêts de pins fraîches, des villages de pierre comme Omodos et Kakopetria et dix églises byzantines peintes inscrites au patrimoine de l’UNESCO. En hiver, il neige même sur le mont Olympe.
+      - name: Limassol et Kourion
+        description: Un front de mer animé, une marina et une vieille ville, avec le théâtre antique de Kourion perché sur les falaises à quelques minutes en voiture.
+      - name: Nicosie
+        description: La capitale mêle remparts vénitiens, musées et cafés de la vieille ville. C’est aussi la dernière capitale divisée au monde, un lieu passionnant pour comprendre l’histoire de l’île.
+      - name: Larnaca
+        description: On y trouve l’aéroport principal, une promenade bordée de palmiers et un lac salé où les flamants roses se rassemblent en hiver.
+      - name: Ayia Napa et Cap Greco
+        description: Réputée pour ses plages de sable blanc comme Nissi Beach, ainsi que pour ses grottes marines et ses balades sur les falaises du Cap Greco.
+      highlights_heading: 'Pourquoi visiter Chypre : les incontournables'
+      highlights_intro: 'Schengen ou pas, Chypre offre beaucoup sur une petite île : histoire antique, villages de montagne et l’une des mers les plus chaudes d’Europe.'
+      lead: Soleil, halloumi, mosaïques antiques et bientôt, peut-être, l’espace Schengen. En décembre 2026, la Commission européenne a confirmé que Chypre est prête à rejoindre la zone européenne de libre circulation, avec juillet 2027 comme objectif. Voici les dernières actualités, ce que cela changerait pour votre voyage et pourquoi Chypre mérite une place dans votre itinéraire européen dans tous les cas.
+      meaning_heading: Ce que l’entrée dans Schengen changerait pour les voyageurs
+      meaning_items:
+      - title: Des trajets simplifiés depuis le reste de l’Europe
+        text: Les contrôles systématiques des passeports prendraient fin pour les voyages entre Chypre et les autres pays Schengen, même si des contrôles temporaires aux frontières peuvent encore être instaurés.
+      - title: Un seul quota de 90 jours
+        text: Pour les voyageurs exemptés de visa, les jours passés à Chypre compteraient dans les mêmes 90 jours sur toute période de 180 jours que le reste de Schengen, au lieu d’être comptés à part.
+      - title: Un seul visa pour tout le voyage
+        text: Les voyageurs soumis au visa pourraient visiter Chypre et le reste de Schengen avec un seul visa Schengen de court séjour. Chypre accepte déjà les visas Schengen valides à double ou multiples entrées pour les courts séjours, avec quelques exceptions.
+      - title: Des contrôles aux frontières numériques
+        text: Chypre rejoindrait le système d’entrée/sortie de l’UE (EES), qui remplace les tampons sur le passeport par des enregistrements numériques. Chypre fait aussi partie des pays qui exigeront ETIAS dès son lancement.
+      meta_description: Chypre est en route vers Schengen, avec juillet 2027 comme objectif. Dernières actualités, ce qui change pour les voyageurs et les incontournables de l’île.
+      mosaic_alt: Portraits et oiseaux encadrés de motifs géométriques sur une mosaïque romaine au sol
+      mosaic_caption: La mosaïque des Quatre Saisons dans la maison de Dionysos à Paphos
+      mosaic_credit: Photo recadrée et redimensionnée, luminosité et netteté ajustées
+      news_heading: 'Dernières actualités : Chypre franchit une étape importante'
+      news_intro: 'Chypre a rejoint l’UE en 2004, mais elle est restée hors Schengen le temps de préparer ses frontières et ses systèmes de sécurité. Voici les grandes étapes :'
+      news_items:
+      - date: '2004'
+        text: Chypre rejoint l’Union européenne, mais pas encore l’espace Schengen.
+      - date: 2019–2023
+        text: Des experts de l’UE évaluent la gestion des frontières, la coopération policière, la protection des données et la politique des visas de Chypre.
+      - date: 1er décembre 2026
+        text: La Commission européenne annonce que Chypre remplit toutes les conditions pour rejoindre pleinement Schengen et invite les pays de l’UE à prendre la décision finale.
+      - date: Prochaine étape
+        text: Les États membres doivent approuver l’adhésion à l’unanimité au Conseil de l’UE, après consultation du Parlement européen, et fixer la date de fin des contrôles aux frontières.
+      - date: 'Objectif : 1er juillet 2027'
+        text: Les dirigeants chypriotes et grecs visent publiquement le 1er juillet 2027, jour où la Grèce prend la présidence du Conseil de l’UE. Tant que le Conseil n’a pas voté, il s’agit d’un objectif, pas d’une date confirmée.
+      news_outro: En cas d’accord, Chypre deviendrait le 30e pays de l’espace Schengen. Nous mettrons cet article à jour dès qu’une date officielle sera confirmée.
+      plan_body: Les voyages à Chypre avant son entrée officielle n’entament pas vos jours Schengen. Vous pouvez déjà ajouter vos séjours à Chypre et en Europe dans le Calculateur Schengen pour anticiper. Une fois la date d’entrée et les règles transitoires confirmées, nous mettrons le calculateur à jour pour vous permettre de planifier selon les nouvelles règles. D’ici là, si votre voyage se prolonge au-delà de mi-2027, gardez des réservations flexibles.
+      plan_link: Commencer à planifier dans le planificateur Schengen
+      plan_title: Planifiez dès maintenant, le calculateur suivra
+      practical_heading: Conseils pratiques pour votre voyage
+      practical_items:
+      - 'Meilleure période : d’avril à juin et de septembre à novembre, il fait chaud sans les pics de l’été. En juillet et août, il fait souvent plus de 35 °C.'
+      - 'Comment y aller : la plupart des visiteurs arrivent par avion à Larnaca (LCA) ou Paphos (PFO).'
+      - 'Argent et conduite : Chypre utilise l’euro et l’on roule à gauche.'
+      - 'Langue et prises : l’anglais est très répandu et les prises électriques sont de type britannique à trois broches.'
+      - 'Franchir la Ligne verte : les points de passage vers le nord sont ouverts, mais les règles d’entrée peuvent y différer. Consultez les conseils aux voyageurs de votre gouvernement avant de partir.'
+      related_extended_link: Lire notre guide pour prolonger son séjour en Europe
+      source_council: 'Conseil de l’UE : comprendre l’espace Schengen'
+      source_cyprus_mfa: 'Ministère des Affaires étrangères de la République de Chypre : conditions de visa'
+      source_etias: Informations officielles de l’UE sur ETIAS
+      source_parliament: 'Parlement européen : le chemin de Chypre vers une pleine participation à Schengen'
+      source_press_release: 'Commission européenne : Chypre prête à intégrer pleinement l’espace Schengen (1er décembre 2026)'
+      source_schengen_area: 'Commission européenne : l’espace Schengen'
+      sources_heading: Sources officielles
+      status_box_body: Chypre ne fait pas encore partie de l’espace Schengen. L’UE a confirmé que le pays est prêt sur le plan technique, mais les États membres doivent encore approuver son entrée à l’unanimité et fixer une date officielle.
+      status_box_title: Où en est-on (décembre 2026)
+      title: Chypre rejoindra-t-elle Schengen en 2027 ? Actus et guide
     extendedTravel:
       accessibilityContent: Avant de réserver, consultez les conseils aux voyageurs de votre gouvernement et les conditions d’entrée de la destination qui s’appliquent à votre passeport.
       conclusionContent: Armé d'une planification stratégique et d'une compréhension claire des réglementations Schengen, vous pouvez transformer votre rêve européen en une réalité durable. Plongez dans la riche diversité de l'Europe tout en restant dans les limites légales de votre visa touristique Schengen. Voici une aventure prolongée remplie de moments inoubliables !
@@ -17,12 +109,14 @@ fr:
       - name: Maroc
         description: Offrant un avant-goût de l'Afrique du Nord, le Maroc est connu pour ses marchés vibrants, ses villes historiques et ses paysages diversifiés.
       ctaTitle: Prêt à planifier votre aventure européenne prolongée ?
+      hero_alt: Paysage des Alpes suisses
       introduction: Se lancer dans une odyssée européenne est un rêve pour beaucoup, mais la limite de 90 jours dans l'espace Schengen laisse souvent les voyageurs désireux d'en profiter davantage. Ne craignez rien, cher explorateur, car nous révélons les secrets pour prolonger légalement votre voyage européen au-delà de la période typique de 90 jours. Avant de vous plonger dans la planification stratégique, il est crucial de vous familiariser avec les pays hors de l'espace Schengen. Ici, nous énumérerons quelques nations clés, comme l'Irlande, le Royaume-Uni, le Monténégro, l’Albanie et le Maroc, qui peuvent devenir des pièces maîtresses pour maximiser votre temps en Europe.
       mapCaption: Espace Schengen et pays voisins hors Schengen.
       mapCredit_prefix: Carte de %{author},
       mapCredit_source: Political Geography Now
       mapLicense_label: 'Licence :'
       mapLicense_name: CC BY-SA
+      map_alt: Carte des 29 pays de l’espace Schengen et de leurs voisins en 2025
       maximizingContent: 'Maintenant que vous êtes familiarisé avec les pays hors de l''espace Schengen, la planification stratégique devient essentielle :'
       maximizingContentContinued: |
         <p> <strong>Commencez dans un Centre Schengen :</strong> Commencez votre voyage dans un pays Schengen de votre choix, comme Paris, l'Italie ou l'Espagne. Consacrez les premières semaines à vous immerger dans la culture locale et les environs.</p>
@@ -31,6 +125,7 @@ fr:
 
         <p> <strong>Explorez et Sortez de l'Espace Schengen :</strong> Revenez dans l'espace Schengen pour un autre segment de votre voyage. Explorez des pays comme la France ou l'Italie, en vous assurant de quitter l'espace Schengen avant votre limite de 90 jours.</p>
       maximizingTitle: Maximiser votre Séjour Européen
+      meta_description: Plus de 90 jours en Europe ? Découvrez la règle des 90 jours sur 180 et les destinations à visiter hors de l’espace Schengen entre deux séjours.
       nearbyContent: 'Avant de vous plonger dans vos plans de voyage, familiarisez-vous avec les pays facilement accessibles hors de l''espace Schengen. Ces nations jouent un rôle crucial dans l''extension de votre aventure européenne. Quelques exemples clés incluent :'
       nearbyTitle: Pays Voisins Hors de l'Espace Schengen
       repeatPatternContent: Continuez ce modèle tout au long de vos voyages, en tissant stratégiquement à l'intérieur et à l'extérieur de l'espace Schengen. Optimisez votre temps dans les pays non Schengen comme le Monténégro, l’Albanie et le Maroc pour prolonger votre séjour européen.
@@ -44,5 +139,8 @@ fr:
       understandingContent: L'espace Schengen comprend 29 pays européens, offrant une expérience de voyage sans frontières internes. Cependant, la règle de 90/180 stipule que dans toute période de 180 jours, votre séjour dans l'espace Schengen ne peut pas dépasser 90 jours. Cette règle fonctionne de manière continue, ce qui signifie que chaque jour compte pour votre séjour total.
       understandingTitle: 'Comprendre l''Espace Schengen et la Règle de 90/180 :'
     index:
+      description: Suivez les évolutions de l’espace Schengen, découvrez des destinations et planifiez vos voyages selon la règle des 90 jours sur 180.
+      heading: Espace Schengen – Actualités et guides de voyage
+      meta_description: Actualités de l’espace Schengen, guides sur la règle des 90/180 jours et conseils de voyage en Europe — de l’adhésion de Chypre aux séjours prolongés.
       reading_time: "%{minutes} min de lecture"
       title: Articles du Blog

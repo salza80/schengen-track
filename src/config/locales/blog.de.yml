@@ -1,6 +1,98 @@
 ---
 de:
   blog:
+    cyprusSchengen:
+      callout_body: 'Die EU hat im Dezember 2026 bestätigt, dass Zypern bereit für den Schengen-Beitritt ist; angestrebt wird Juli 2027. Bis dahin bleibt Zypern außerhalb von Schengen. '
+      callout_link: Aktuelle Zypern-News und Reisetipps lesen
+      callout_title: 'News: Zypern kommt dem Schengen-Beitritt näher'
+      cta_body: Tragen Sie Ihre Zypern- und Europareisen in den Schengen-Rechner ein und sehen Sie, wie viele Schengen-Tage Ihnen bleiben.
+      cta_title: Zypern und Europa in einer Reise planen?
+      faq:
+        q1:
+          answer: Noch nicht. Stand Dezember 2026 ist Zypern EU-Mitglied, aber nicht Teil des Schengen-Raums. Die Europäische Kommission hat bestätigt, dass Zypern bereit ist; die EU-Mitgliedstaaten müssen den Beitritt aber noch genehmigen.
+          question: Gehört Zypern zum Schengen-Raum?
+        q2:
+          answer: Angestrebt wird der 1. Juli 2027. Offiziell wird das Datum erst, wenn die EU-Mitgliedstaaten im Rat der EU einstimmig zustimmen.
+          question: Wann tritt Zypern Schengen bei?
+        q3:
+          answer: Nein. Nach den derzeitigen Regeln zählen Tage auf Zypern nicht zu Ihren Schengen-Tagen. Zypern hat eigene Regeln für Kurzaufenthalte. Wenn Ihre Reise über den künftigen Beitrittstermin hinausgeht, prüfen Sie vor der Buchung die endgültigen Übergangsregeln.
+          question: Zählen Tage auf Zypern zu meinen 90 Schengen-Tagen?
+        q4:
+          answer: ETIAS ist noch nicht in Betrieb und wird derzeit nicht benötigt. Sobald die Pflicht gilt, brauchen Reisende, die für Kurzaufenthalte visumfrei einreisen dürfen und unter die ETIAS-Regeln fallen, eine Genehmigung für Zypern. Ob Sie heute ein Visum brauchen, hängt von Ihrem Pass ab. Zypern akzeptiert mit einigen Ausnahmen bereits gültige Schengen-Visa für zwei oder mehrere Einreisen. Prüfen Sie vor der Reise die offiziellen Einreiseregeln.
+          question: Brauche ich für Zypern ein Visum oder ETIAS?
+      faq_heading: 'Zypern und Schengen: kurz beantwortet'
+      food_body: 'Bestellen Sie eine Meze und lassen Sie die kleinen Teller kommen: gegrillter Halloumi, Souvlaki, frischer Fisch und Dips. Zum Abschluss ein Glas Commandaria, ein süßer Dessertwein, der auf der Insel seit Jahrhunderten hergestellt wird.'
+      food_title: 'Unbedingt probieren: das Essen'
+      hero_alt: Sonnenbeschienene Kalksteinfelsen und Mittelmeerwellen am Kap Greco, Zypern
+      hero_caption: Küste von Kap Greco, Zypern
+      hero_credit: Für das Web verkleinert · Auf 16:9 zugeschnitten
+      highlights:
+      - name: Paphos
+        description: Schlendern Sie durch den UNESCO-Archäologiepark mit seinen detailreichen römischen Mosaiken, erkunden Sie die in den Fels gehauenen Königsgräber und genießen Sie den Sonnenuntergang am Felsen der Aphrodite.
+      - name: Akamas-Halbinsel und Blaue Lagune
+        description: Eine wilde, geschützte Küste im äußersten Westen. Fahren Sie mit dem Boot von Latchi zur Blauen Lagune zum Baden im klaren Wasser oder wandern Sie auf den Naturpfaden über dem Meer.
+      - name: Troodos-Gebirge
+        description: Kühle Pinienwälder, Steindörfer wie Omodos und Kakopetria und zehn bemalte byzantinische Kirchen, die zum UNESCO-Welterbe gehören. Im Winter liegt auf dem Olymbos sogar Schnee.
+      - name: Limassol und Kourion
+        description: Eine lebendige Uferpromenade, ein Jachthafen und eine Altstadt, dazu das antike Theater von Kourion hoch über den Klippen nur eine kurze Fahrt entfernt.
+      - name: Nikosia
+        description: Die Hauptstadt verbindet venezianische Stadtmauern, Museen und Cafés in der Altstadt. Sie ist zudem die letzte geteilte Hauptstadt der Welt und ein spannender Ort, um die Geschichte der Insel zu verstehen.
+      - name: Larnaka
+        description: Hier liegen der Hauptflughafen, eine palmengesäumte Promenade und ein Salzsee, an dem sich im Winter Flamingos sammeln.
+      - name: Ayia Napa und Kap Greco
+        description: Bekannt für weiße Sandstrände wie Nissi Beach sowie Meereshöhlen und Klippenwanderungen rund um Kap Greco.
+      highlights_heading: Warum Zypern? Die Highlights der Insel
+      highlights_intro: 'Ob mit oder ohne Schengen: Zypern bietet auf kleinem Raum viel, von antiker Geschichte über Bergdörfer bis zu einem der wärmsten Meere Europas.'
+      lead: Sonne, Halloumi, antike Mosaike und bald vielleicht auch der Schengen-Raum. Im Dezember 2026 bestätigte die Europäische Kommission, dass Zypern bereit ist, dem passfreien Reiseraum Europas beizutreten; angepeilt wird Juli 2027. Hier finden Sie die neuesten Entwicklungen, was das für Ihre Reise bedeutet und warum Zypern so oder so auf Ihre Europa-Liste gehört.
+      meaning_heading: Was ein Schengen-Beitritt für Reisende bedeuten würde
+      meaning_items:
+      - title: Einfacher aus dem übrigen Europa anreisen
+        text: Die routinemäßigen Passkontrollen bei Reisen zwischen Zypern und anderen Schengen-Staaten würden entfallen; vorübergehende Grenzkontrollen können jedoch weiterhin eingeführt werden.
+      - title: Ein gemeinsames 90-Tage-Kontingent
+        text: Für visumfreie Reisende würden Tage auf Zypern zu denselben 90 Tagen innerhalb von 180 Tagen zählen wie im restlichen Schengen-Raum, statt separat gezählt zu werden.
+      - title: Ein Visum für die ganze Reise
+        text: Wer ein Visum braucht, könnte Zypern und den übrigen Schengen-Raum mit einem einzigen Schengen-Visum besuchen. Zypern akzeptiert schon heute gültige Schengen-Visa für zwei oder mehrere Einreisen, mit einigen Ausnahmen.
+      - title: Digitale Grenzkontrollen
+        text: Zypern würde das EU-Einreise-/Ausreisesystem (EES) nutzen, das Passstempel durch digitale Einträge ersetzt. Zypern gehört außerdem zu den Ländern, die ETIAS nach dem Start verlangen werden.
+      meta_description: Zypern steht vor dem Schengen-Beitritt, Ziel ist Juli 2027. Aktuelle News, was das für Reisende bedeutet, und die schönsten Highlights der Insel.
+      mosaic_alt: Porträts und Vögel in geometrischen Rahmen auf einem römischen Bodenmosaik
+      mosaic_caption: Das Jahreszeitenmosaik im Haus des Dionysos in Paphos
+      mosaic_credit: Foto zugeschnitten und verkleinert, Helligkeit und Schärfe angepasst
+      news_heading: 'Die neuesten Entwicklungen: Zypern nimmt eine wichtige Hürde'
+      news_intro: 'Zypern trat 2004 der EU bei, blieb aber außerhalb von Schengen, während es seine Grenz- und Sicherheitssysteme vorbereitete. So hat sich die Lage entwickelt:'
+      news_items:
+      - date: '2004'
+        text: Zypern tritt der Europäischen Union bei, aber noch nicht dem Schengen-Raum.
+      - date: 2019–2023
+        text: EU-Fachleute prüfen Grenzschutz, Polizeizusammenarbeit, Datenschutz und Visapolitik Zyperns.
+      - date: 1. Dezember 2026
+        text: Die Europäische Kommission erklärt, dass Zypern alle Voraussetzungen für den vollen Schengen-Beitritt erfüllt, und bittet die EU-Staaten um die endgültige Entscheidung.
+      - date: Nächster Schritt
+        text: Die EU-Mitgliedstaaten müssen im Rat der EU nach Anhörung des Europäischen Parlaments einstimmig zustimmen und das Datum festlegen, ab dem die Grenzkontrollen entfallen.
+      - date: 'Ziel: 1. Juli 2027'
+        text: Politiker in Zypern und Griechenland peilen öffentlich den 1. Juli 2027 an, den Tag, an dem Griechenland den EU-Ratsvorsitz übernimmt. Bis zur Abstimmung im Rat ist das ein Ziel, kein bestätigtes Datum.
+      news_outro: Bei einer Zustimmung würde Zypern das 30. Schengen-Land. Wir aktualisieren diesen Beitrag, sobald ein offizielles Datum feststeht.
+      plan_body: Reisen nach Zypern vor dem offiziellen Beitritt verbrauchen keine Schengen-Tage. Sie können Ihre Zypern- und Europareisen schon jetzt im Schengen-Rechner eintragen und vorausplanen. Sobald Beitrittsdatum und Übergangsregeln bestätigt sind, aktualisieren wir den Rechner, damit Sie nach den neuen Regeln planen können. Reicht Ihre Reise über Mitte 2027 hinaus, buchen Sie bis dahin möglichst flexibel.
+      plan_link: Jetzt im Schengen-Planer loslegen
+      plan_title: Jetzt planen, der Rechner zieht nach
+      practical_heading: Praktische Tipps für Ihre Reise
+      practical_items:
+      - 'Beste Reisezeit: April bis Juni und September bis November sind warm, aber ohne die Sommerhitze. Im Juli und August sind oft über 35 °C.'
+      - 'Anreise: Die meisten Besucher fliegen nach Larnaka (LCA) oder Paphos (PFO).'
+      - 'Geld und Autofahren: Zypern nutzt den Euro, und es herrscht Linksverkehr.'
+      - 'Sprache und Steckdosen: Englisch ist weit verbreitet, die Steckdosen entsprechen dem britischen Dreipol-Typ.'
+      - 'Über die Grüne Linie: Die Übergänge in den Norden sind geöffnet, die Einreiseregeln können dort jedoch abweichen. Prüfen Sie vorab die Reisehinweise Ihrer Regierung.'
+      related_extended_link: Unseren Leitfaden für längere Europareisen lesen
+      source_council: 'Rat der EU: Der Schengen-Raum erklärt'
+      source_cyprus_mfa: 'Außenministerium der Republik Zypern: Visabestimmungen'
+      source_etias: Offizielle EU-Informationen zu ETIAS
+      source_parliament: 'Europäisches Parlament: Zyperns Weg zur vollständigen Schengen-Teilnahme'
+      source_press_release: 'Europäische Kommission: Zypern bereit für die volle Integration in den Schengen-Raum (1. Dezember 2026)'
+      source_schengen_area: 'Europäische Kommission: Der Schengen-Raum'
+      sources_heading: Offizielle Quellen
+      status_box_body: Zypern gehört noch nicht zum Schengen-Raum. Die EU hat bestätigt, dass das Land technisch bereit ist, doch die EU-Mitgliedstaaten müssen dem Beitritt noch einstimmig zustimmen und ein offizielles Datum festlegen.
+      status_box_title: Aktueller Stand (Dezember 2026)
+      title: Tritt Zypern 2027 Schengen bei? News & Reiseführer
     extendedTravel:
       accessibilityContent: Prüfen Sie vor der Buchung die Reisehinweise Ihrer Regierung und die Einreisebestimmungen des Ziellandes für Ihren Reisepass.
       conclusionContent: Mit strategischer Planung und einem klaren Verständnis der Schengen-Vorschriften können Sie Ihren europäischen Traum in eine dauerhafte Realität verwandeln. Tauchen Sie ein in das reiche Geflecht der europäischen Vielfalt, während Sie innerhalb der gesetzlichen Grenzen Ihres Schengen-Touristenvisums bleiben. Hier ist ein erweitertes Abenteuer voller unvergesslicher Momente!
@@ -17,12 +109,14 @@ de:
       - name: Marokko
         description: Marokko bietet einen Einblick in Nordafrika und ist bekannt für seine lebhaften Märkte, historischen Städte und vielfältigen Landschaften.
       ctaTitle: Sind Sie bereit, Ihr verlängertes Europaabenteuer zu planen?
+      hero_alt: Berglandschaft in den Schweizer Alpen
       introduction: Eine Europareise ist für viele ein Traum, aber die 90-Tage-Grenze im Schengen-Raum lässt Reisende oft nach mehr sehnen. Keine Sorge, liebe Entdecker, wir enthüllen die Geheimnisse, um Ihre europäische Reise rechtlich über die typischen 90 Tage hinaus zu verlängern. Bevor Sie sich in die strategische Planung stürzen, ist es wichtig, sich mit Ländern außerhalb des Schengen-Raums vertraut zu machen. Hier listen wir einige wichtige Nationen wie Irland, das Vereinigte Königreich, Montenegro, Albanien und Marokko auf, die entscheidend sein können, um Ihre Zeit in Europa zu maximieren.
       mapCaption: Schengen-Raum und umliegende Nicht-Schengen-Länder.
       mapCredit_prefix: Karte von %{author},
       mapCredit_source: Political Geography Now
       mapLicense_label: 'Lizenz:'
       mapLicense_name: CC BY-SA
+      map_alt: Karte der 29 Schengen-Staaten und ihrer Nachbarländer 2025
       maximizingContent: 'Nachdem Sie sich mit Nicht-Schengen-Ländern vertraut gemacht haben, wird strategische Planung entscheidend:'
       maximizingContentContinued: |
         <p> <strong>Beginnen Sie in einem Schengen-Hub:</strong> Starten Sie Ihre Reise in einem Schengen-Land Ihrer Wahl, wie Paris, Italien oder Spanien. Verbringen Sie die ersten Wochen damit, sich in die lokale Kultur und Umgebung einzuleben.</p>
@@ -31,6 +125,7 @@ de:
 
          <p> <strong>Schengen-Erlebnis und Ausreise:</strong> Kehren Sie für einen weiteren Abschnitt Ihrer Reise in den Schengen-Raum zurück. Entdecken Sie Länder wie Frankreich oder Italien und verlassen Sie den Schengen-Raum vor Ablauf Ihrer 90-Tage-Frist."
       maximizingTitle: Maximierung Ihres Europaaufenthalts
+      meta_description: Mehr als 90 Tage in Europa? So funktioniert die 90/180-Tage-Regel und diese Reiseziele außerhalb des Schengen-Raums bieten sich für die Zeit dazwischen an.
       nearbyContent: 'Bevor Sie Ihre Reisepläne vertiefen, machen Sie sich mit leicht zugänglichen Ländern außerhalb des Schengen-Raums vertraut. Diese Nationen spielen eine entscheidende Rolle bei der Verlängerung Ihres europäischen Abenteuers. Einige wichtige Beispiele sind:'
       nearbyTitle: Benachbarte Länder außerhalb des Schengen-Raums
       repeatPatternContent: Führen Sie dieses Muster während Ihrer Reisen fort, indem Sie strategisch in und aus dem Schengen-Raum ein- und ausreisen. Optimieren Sie Ihre Zeit in Nicht-Schengen-Ländern wie Montenegro, Albanien und Marokko, um Ihre europäische Reise zu verlängern.
@@ -44,5 +139,8 @@ de:
       understandingContent: Der Schengen-Raum umfasst 29 europäische Länder und bietet ein nahtloses Reiseerlebnis ohne innere Grenzen. Die 90/180-Regel besagt jedoch, dass Ihr Aufenthalt im Schengen-Raum innerhalb eines Zeitraums von 180 Tagen insgesamt 90 Tage nicht überschreiten darf. Diese Regel gilt fortlaufend, was bedeutet, dass jeder Tag zu Ihrem Gesamtaufenthalt zählt.
       understandingTitle: 'Verständnis des Schengen-Raums und der 90/180-Regel:'
     index:
+      description: Erfahren Sie, was sich im Schengen-Raum ändert, entdecken Sie Reiseziele und planen Sie mit der 90/180-Tage-Regel.
+      heading: Reisen im Schengen-Raum – Nachrichten und Tipps
+      meta_description: Aktuelle Nachrichten zum Schengen-Raum, Ratgeber zur 90/180-Tage-Regel und Tipps für Europareisen – vom Schengen-Beitritt Zyperns bis zu längeren Aufenthalten.
       reading_time: "%{minutes} Min. Lesezeit"
       title: Blogbeiträge

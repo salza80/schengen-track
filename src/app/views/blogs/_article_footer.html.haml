@@ -1,0 +1,13 @@
+- url = seo_canonical_url
+- heading = t('blog.extendedTravel.shareHeading')
+%footer.article-footer
+  .share-section
+    %h4= heading
+    .share-buttons
+      %a.share-btn.x-twitter{href: "https://twitter.com/intent/tweet?#{ {url: url, text: @current_post.fetch(:title)}.to_query }", target: "_blank", rel: "noopener noreferrer", "aria-label" => "#{heading} (X)"}
+        %i.fa-brands.fa-x-twitter{"aria-hidden" => "true"}
+      %a.share-btn.facebook{href: "https://www.facebook.com/sharer/sharer.php?#{ {u: url}.to_query }", target: "_blank", rel: "noopener noreferrer", "aria-label" => "#{heading} (Facebook)"}
+        %i.fa-brands.fa-facebook{"aria-hidden" => "true"}
+      %a.share-btn.linkedin{href: "https://www.linkedin.com/sharing/share-offsite/?#{ {url: url}.to_query }", target: "_blank", rel: "noopener noreferrer", "aria-label" => "#{heading} (LinkedIn)"}
+        %i.fa-brands.fa-linkedin{"aria-hidden" => "true"}
+  = render 'blogs/more_articles'

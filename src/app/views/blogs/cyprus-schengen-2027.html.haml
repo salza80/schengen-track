@@ -1,0 +1,147 @@
+- has_multiple_posts = @blog_posts.size > 1
+- modified_date = @current_post.fetch(:modified_date, @current_post.fetch(:published_date))
+.row.justify-content-center
+  - if has_multiple_posts
+    .col-lg-3{role: "complementary"}
+      = render 'blogs/sidebar'
+
+  %div{class: (has_multiple_posts ? 'col-lg-9' : 'col-12')}
+    .blog-article
+      -# Breadcrumb navigation and schema (hidden but accessible)
+      .visually-hidden
+        - breadcrumbs = [{ name: t('common.home'), url: root_url(locale: blog_locale) }, { name: t('common.blog'), url: blog_index_url(locale: blog_locale) }, { name: t('blog.cyprusSchengen.title'), url: blog_url(slug: 'cyprus-schengen-2027', locale: blog_locale) }]
+        = render_breadcrumbs(breadcrumbs)
+
+      %article
+        %header.article-header
+          %h1.article-title= t('blog.cyprusSchengen.title')
+          .article-meta
+            .meta-item
+              %i.fa.fa-user{"aria-hidden" => "true"}
+              %span= t('common.schengen_calculator')
+            .meta-item
+              %i.fa.fa-calendar{"aria-hidden" => "true"}
+              %time{datetime: @current_post.fetch(:published_date).iso8601}= l(@current_post.fetch(:published_date), format: :long)
+            .meta-item
+              %i.fa.fa-clock{"aria-hidden" => "true"}
+              %span= t('blog.index.reading_time', minutes: @current_post.fetch(:reading_time))
+            .meta-item.article-updated
+              %i.fa.fa-sync{"aria-hidden" => "true"}
+              %time{datetime: modified_date.iso8601}= t('about.about.last_updated.description', date: l(modified_date, format: :long))
+
+        .article-content
+          .info-box
+            %h2.h4
+              %i.fa.fa-info-circle{"aria-hidden" => "true"}
+              = t('blog.cyprusSchengen.status_box_title')
+            %p= t('blog.cyprusSchengen.status_box_body')
+
+          = render 'blogs/responsive_image',
+            variant: :hero,
+            base_name: 'cyprus-coast',
+            alt: t('blog.cyprusSchengen.hero_alt'),
+            width: 1344,
+            height: 756,
+            caption: t('blog.cyprusSchengen.hero_caption'),
+            **@current_post.fetch(:hero_credit)
+
+          %section.intro-section
+            %p.lead= t('blog.cyprusSchengen.lead')
+
+          %section
+            %h2= t('blog.cyprusSchengen.news_heading')
+            %p= t('blog.cyprusSchengen.news_intro')
+            %ul.country-list
+              - t('blog.cyprusSchengen.news_items').each do |item|
+                %li
+                  %strong= "#{item[:date]}:"
+                  = item[:text]
+            %p= t('blog.cyprusSchengen.news_outro')
+            %p.small.text-muted
+              %i.fa.fa-arrow-up-right-from-square.me-1{"aria-hidden" => "true"}
+              = link_to t('blog.cyprusSchengen.source_press_release'), ApplicationController::CYPRUS_SCHENGEN_READINESS_SOURCE_URL, target: "_blank", rel: "noopener noreferrer", class: "text-decoration-underline"
+
+          %section
+            %h2= t('blog.cyprusSchengen.meaning_heading')
+            %ul.country-list
+              - t('blog.cyprusSchengen.meaning_items').each do |item|
+                %li
+                  %strong= "#{item[:title]}:"
+                  = item[:text]
+
+          %section
+            %h2= t('blog.cyprusSchengen.highlights_heading')
+            %p= t('blog.cyprusSchengen.highlights_intro')
+            - t('blog.cyprusSchengen.highlights').each_with_index do |highlight, index|
+              %h3.cyprus-highlight= highlight[:name]
+              %p= highlight[:description]
+              - if index.zero?
+                = render 'blogs/responsive_image',
+                  variant: :inline,
+                  base_name: 'paphos-four-seasons',
+                  alt: t('blog.cyprusSchengen.mosaic_alt'),
+                  width: 1200,
+                  height: 675,
+                  caption: t('blog.cyprusSchengen.mosaic_caption'),
+                  credit_label: 'Punteador / Wikimedia Commons',
+                  credit_url: 'https://commons.wikimedia.org/wiki/File:Paphos_%E2%80%93_House_of_Dionysos,_Four_Seasons_mosaic.jpg',
+                  license_label: 'CC BY-SA 4.0',
+                  license_url: 'https://creativecommons.org/licenses/by-sa/4.0/',
+                  credit_note: t('blog.cyprusSchengen.mosaic_credit')
+
+            .tip-box
+              %h4
+                %i.fa.fa-utensils{"aria-hidden" => "true"}
+                = t('blog.cyprusSchengen.food_title')
+              %p= t('blog.cyprusSchengen.food_body')
+
+          %section
+            %h2= t('blog.cyprusSchengen.practical_heading')
+            %ul.country-list
+              - t('blog.cyprusSchengen.practical_items').each do |item|
+                %li= item
+
+            .tip-box.cyprus-planner-tip
+              %h4
+                %i.fa.fa-calculator{"aria-hidden" => "true"}
+                = t('blog.cyprusSchengen.plan_title')
+              %p= t('blog.cyprusSchengen.plan_body')
+              %p.mb-0
+                = link_to calculator_visits_path(locale: I18n.locale), class: "fw-bold text-decoration-underline" do
+                  = t('blog.cyprusSchengen.plan_link')
+                  %i.fa.fa-arrow-right.ms-1{"aria-hidden" => "true"}
+
+          %section#faq
+            %h2= t('blog.cyprusSchengen.faq_heading')
+            .landing-faq-list
+              - %w[q1 q2 q3 q4].each_with_index do |key, index|
+                %details{id: "cyprus-faq-#{key}", open: index.zero?}
+                  %summary
+                    %h3= t("blog.cyprusSchengen.faq.#{key}.question")
+                  .landing-faq-answer
+                    %p= t("blog.cyprusSchengen.faq.#{key}.answer")
+
+          %section
+            %h2= t('blog.cyprusSchengen.sources_heading')
+            %ul
+              %li= link_to t('blog.cyprusSchengen.source_press_release'), ApplicationController::CYPRUS_SCHENGEN_READINESS_SOURCE_URL, target: "_blank", rel: "noopener noreferrer"
+              %li= link_to t('blog.cyprusSchengen.source_parliament'), ApplicationController::CYPRUS_SCHENGEN_PARLIAMENT_SOURCE_URL, target: "_blank", rel: "noopener noreferrer"
+              %li= link_to t('blog.cyprusSchengen.source_council'), ApplicationController::SCHENGEN_COUNCIL_SOURCE_URL, target: "_blank", rel: "noopener noreferrer"
+              %li= link_to t('blog.cyprusSchengen.source_schengen_area'), ApplicationController::SCHENGEN_AREA_SOURCE_URL, target: "_blank", rel: "noopener noreferrer"
+              %li= link_to t('blog.cyprusSchengen.source_cyprus_mfa'), ApplicationController::CYPRUS_VISA_SOURCE_URL, target: "_blank", rel: "noopener noreferrer"
+              %li= link_to t('blog.cyprusSchengen.source_etias'), ApplicationController::ETIAS_OVERVIEW_SOURCE_URL, target: "_blank", rel: "noopener noreferrer"
+
+          %section.cta-section
+            .cta-box
+              %h3
+                %i.fa.fa-calculator{"aria-hidden" => "true"}
+                = t('blog.cyprusSchengen.cta_title')
+              %p= t('blog.cyprusSchengen.cta_body')
+              = link_to calculator_visits_path(locale: I18n.locale), class: "btn btn-add cta-button" do
+                = t('blog.extendedTravel.schengenButtonTitle')
+                %i.fa.fa-arrow-right{"aria-hidden" => "true"}
+              %p.mt-3
+                = link_to t('blog.cyprusSchengen.related_extended_link'), blog_path(locale: blog_locale, slug: 'extended-schengen-stay'), class: "link-dark text-decoration-underline me-3"
+                = link_to t('blog.extendedTravel.schengenAboutLink'), about_path(locale: I18n.locale), class: "link-dark text-decoration-underline"
+
+        = render 'blogs/article_footer'

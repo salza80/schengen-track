@@ -1,6 +1,6 @@
 # Schengen Calculator: Full LLM Context
 
-Last reviewed: 2026-12-03
+Last reviewed: 2026-12-14
 Canonical domain: https://schengen-calculator.com
 
 Schengen Calculator is a free independent web tool for tracking short-stay travel in the Schengen Area. It helps users record entry and exit dates, identify which trips count toward the Schengen Area, calculate used and remaining days under the 90/180-day rule, and plan possible return dates. It is not an official government or European Union service and does not provide legal advice.
@@ -70,7 +70,7 @@ For MCP clients, call `list_supported_countries` or read the `schengen://support
 
 ## Current Schengen Area Facts
 
-According to the European Commission, the Schengen area is composed of 29 countries: 25 EU Member States and 4 non-EU countries: Iceland, Liechtenstein, Norway, and Switzerland. Bulgaria and Romania were the last countries to join, on 1 January 2025.
+According to the European Commission, the Schengen area is composed of 29 countries: 25 EU Member States and 4 non-EU countries: Iceland, Liechtenstein, Norway, and Switzerland. Bulgaria and Romania were the last countries to join, on 1 January 2025. In December 2026, the European Commission confirmed that Cyprus is technically ready to join the Schengen Area, with July 2027 as the target date subject to unanimous approval by EU member states in the Council of the EU; until that decision takes effect, Cyprus remains outside the Schengen Area.
 
 The 29 Schengen countries are:
 
@@ -107,6 +107,8 @@ Official sources:
 - British travellers: https://schengen-calculator.com/about/British
 - Australian travellers: https://schengen-calculator.com/about/Australian
 - Canadian travellers: https://schengen-calculator.com/about/Canadian
+- Schengen travel blog: https://schengen-calculator.com/blog
+- Cyprus & Schengen 2027 news and travel guide: https://schengen-calculator.com/blog/cyprus-schengen-2027
 - Extended travel article: https://schengen-calculator.com/blog/extended-schengen-stay
 - Disclaimer: https://schengen-calculator.com/disclaimer
 

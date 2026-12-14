@@ -24,6 +24,10 @@ module ApplicationHelper
     "#{ApplicationController::CANONICAL_SITE_URL}#{asset_path('med.png')}"
   end
 
+  def blog_locale(locale = I18n.locale)
+    locale unless locale.to_sym == I18n.default_locale
+  end
+
   def seo_canonical_url
     seo_url(locale: I18n.locale)
   end
@@ -80,7 +84,13 @@ module ApplicationHelper
                           else
                             {}
                           end
-    locale_paths = locales.index_with { |locale| url_for(calendar_parameters.merge(locale: locale)) }
+    locale_paths = locales.index_with do |locale|
+      if controller_name == 'blogs'
+        seo_canonical_path(locale: locale)
+      else
+        url_for(calendar_parameters.merge(locale: locale))
+      end
+    end
   
     # Return both dropdown (for users) and hidden links (for SEO)
     dropdown = content_tag(:select, class: 'language-select form-control form-control-sm', 'aria-label': 'Select language') do

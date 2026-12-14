@@ -22,8 +22,18 @@
   
   <!-- Simplified Chinese Blog -->
   <url>
+    <loc>https://schengen-calculator.com/zh-CN/blog</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://schengen-calculator.com/zh-CN/blog/cyprus-schengen-2027</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
     <loc>https://schengen-calculator.com/zh-CN/blog/extended-schengen-stay</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>

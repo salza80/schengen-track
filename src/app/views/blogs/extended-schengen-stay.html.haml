@@ -1,17 +1,14 @@
-- title t('blog.extendedTravel.title')
-- content_for :meta_description, t('blog.extendedTravel.introduction').truncate(160)
-
 - has_multiple_posts = @blog_posts.size > 1
 .row.justify-content-center
   - if has_multiple_posts
     .col-lg-3{role: "complementary"}
       = render 'blogs/sidebar'
   
-  %div{class: (has_multiple_posts ? 'col-lg-9' : 'col-12'), role: "main"}
+  %div{class: (has_multiple_posts ? 'col-lg-9' : 'col-12')}
     .blog-article
       -# Breadcrumb navigation and schema (hidden but accessible)
       .visually-hidden
-        - breadcrumbs = [{ :name => t('common.home'), :url => root_url(:locale => I18n.locale) }, { :name => t('common.blog'), :url => blog_index_url(:locale => I18n.locale) }, { :name => t('blog.extendedTravel.title'), :url => blog_url(:slug => 'extended-schengen-stay', :locale => I18n.locale) }]
+        - breadcrumbs = [{ :name => t('common.home'), :url => root_url(:locale => blog_locale) }, { :name => t('common.blog'), :url => blog_index_url(:locale => blog_locale) }, { :name => t('blog.extendedTravel.title'), :url => blog_url(:slug => 'extended-schengen-stay', :locale => blog_locale) }]
         = render_breadcrumbs(breadcrumbs)
       
       %article
@@ -28,14 +25,24 @@
               %i.fa.fa-clock
               %span= t('blog.index.reading_time', minutes: 8)
         
-        .article-hero
-          %picture
-            %source{srcset: "#{image_path('switzerland-400w.webp')} 400w, #{image_path('switzerland-800w.webp')} 800w, #{image_path('switzerland.webp')} 1344w", type: "image/webp", sizes: "(max-width: 576px) 100vw, (max-width: 992px) 90vw, 1200px"}
-            = image_tag("switzerland.jpg", class: "hero-image", alt: "Swiss Alps mountain landscape - Extended European travel guide for maximizing your 90 days in Schengen Area", loading: "eager", fetchpriority: "high", width: 1344, height: 756, srcset: "#{image_path('switzerland-400w.jpg')} 400w, #{image_path('switzerland-800w.jpg')} 800w, #{image_path('switzerland.jpg')} 1344w", sizes: "(max-width: 576px) 100vw, (max-width: 992px) 90vw, 1200px")
+        = render 'blogs/responsive_image',
+          base_name: 'switzerland',
+          variant: :hero,
+          alt: t('blog.extendedTravel.hero_alt'),
+          width: 1344,
+          height: 756
         
         .article-content
           %section.intro-section
             %p.lead= t('blog.extendedTravel.introduction')
+
+            .tip-box
+              %h4
+                %i.fa.fa-newspaper{"aria-hidden" => "true"}
+                = t('blog.cyprusSchengen.callout_title')
+              %p
+                = t('blog.cyprusSchengen.callout_body')
+                = link_to t('blog.cyprusSchengen.callout_link'), blog_path(locale: blog_locale, slug: 'cyprus-schengen-2027'), class: "fw-bold text-decoration-underline"
           
           %section
             %h2= t('blog.extendedTravel.understandingTitle')
@@ -59,20 +66,21 @@
             
             %p= t('blog.extendedTravel.accessibilityContent')
             
-            .figure
-              %picture
-                %source{srcset: "#{image_path('schengen-countries-map-2025-400w.webp')} 400w, #{image_path('schengen-countries-map-2025-800w.webp')} 800w, #{image_path('schengen-countries-map-2025.webp')} 1600w", type: "image/webp", sizes: "(max-width: 576px) 100vw, (max-width: 992px) 90vw, 1200px"}
-                = image_tag("schengen-countries-map-2025.png", class: "img-fluid", alt: "2025 Schengen Area map showing all 29 member countries including Bulgaria, Romania, and neighboring non-Schengen European countries", loading: "lazy", width: 1600, height: 1365, srcset: "#{image_path('schengen-countries-map-2025-400w.png')} 400w, #{image_path('schengen-countries-map-2025-800w.png')} 800w, #{image_path('schengen-countries-map-2025.png')} 1600w", sizes: "(max-width: 576px) 100vw, (max-width: 992px) 90vw, 1200px")
-              %figcaption
-                = t('blog.extendedTravel.mapCaption')
-                %br
-                %small
-                  = t('blog.extendedTravel.mapCredit_prefix', author: 'Evan Centanni')
-                  = link_to t('blog.extendedTravel.mapCredit_source'), "https://www.polgeonow.com/2020/03/what-is-schengen-list-countries-map.html", target: "_blank", rel: "noopener"
-                  = '. '
-                  = t('blog.extendedTravel.mapLicense_label')
-                  = ' '
-                  = link_to t('blog.extendedTravel.mapLicense_name'), "https://creativecommons.org/licenses/by-sa/3.0/deed.en", target: "_blank", rel: "noopener"
+            = render 'blogs/responsive_image',
+              base_name: 'schengen-countries-map-2025',
+              fallback_ext: 'png',
+              wide: true,
+              alt: t('blog.extendedTravel.map_alt'),
+              width: 1600,
+              height: 1365,
+              sizes: '(max-width: 576px) 100vw, (max-width: 992px) 90vw, 860px',
+              caption: t('blog.extendedTravel.mapCaption'),
+              credit_prefix: t('blog.extendedTravel.mapCredit_prefix', author: 'Evan Centanni'),
+              credit_label: t('blog.extendedTravel.mapCredit_source'),
+              credit_url: 'https://www.polgeonow.com/2020/03/what-is-schengen-list-countries-map.html',
+              license_prefix: t('blog.extendedTravel.mapLicense_label'),
+              license_label: t('blog.extendedTravel.mapLicense_name'),
+              license_url: 'https://creativecommons.org/licenses/by-sa/3.0/deed.en'
           
           %section
             %h2= t('blog.extendedTravel.maximizingTitle')
@@ -104,13 +112,4 @@
             %h2= t('blog.extendedTravel.conclusionTitle')
             %p= t('blog.extendedTravel.conclusionContent')
         
-        %footer.article-footer
-          .share-section
-            %h4= t('blog.extendedTravel.shareHeading')
-            .share-buttons
-              %a.share-btn.x-twitter{href: "#", target: "_blank", rel: "noopener", data: {share: "twitter"}}
-                %i.fa-brands.fa-x-twitter
-              %a.share-btn.facebook{href: "#", target: "_blank", rel: "noopener", data: {share: "facebook"}}
-                %i.fa-brands.fa-facebook
-              %a.share-btn.linkedin{href: "#", target: "_blank", rel: "noopener", data: {share: "linkedin"}}
-                %i.fa-brands.fa-linkedin
+        = render 'blogs/article_footer'

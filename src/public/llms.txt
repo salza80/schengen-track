@@ -4,7 +4,7 @@
 
 Schengen Calculator helps travellers track days spent in the Schengen Area, calculate their remaining days under the 90/180-day rule, and plan short stays. For entry requirements, consult official EU and national authorities.
 
-Last reviewed: 2026-07-01
+Last reviewed: 2026-12-14
 
 ## Programmatic Agent Use
 
@@ -54,6 +54,8 @@ For MCP clients, call `list_supported_countries` or read `schengen://supported-c
 - [British travellers](https://schengen-calculator.com/about/British): Schengen short-stay information for people from the United Kingdom.
 - [Australian travellers](https://schengen-calculator.com/about/Australian): Schengen short-stay information for people from Australia.
 - [Canadian travellers](https://schengen-calculator.com/about/Canadian): Schengen short-stay information for people from Canada.
+- [Schengen travel blog](https://schengen-calculator.com/blog): News and practical guides on Schengen Area changes, destinations, and the 90/180-day rule.
+- [Is Cyprus joining Schengen in 2027?](https://schengen-calculator.com/blog/cyprus-schengen-2027): Latest EU readiness news, July 2027 target date, what changes for travellers, and Cyprus travel highlights.
 - [Extended Schengen stay article](https://schengen-calculator.com/blog/extended-schengen-stay): Practical article about planning longer European travel while respecting the Schengen 90/180-day limit.
 - [Disclaimer](https://schengen-calculator.com/disclaimer): Limits of the calculator and legal disclaimer.
 

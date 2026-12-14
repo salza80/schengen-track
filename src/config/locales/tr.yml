@@ -136,7 +136,7 @@ tr:
       entries_unit: giriş
       overstay: "+%{count} %{unit}"
       per_limit: "/%{limit} %{unit}"
-  default_description: Ücretsiz 90/180 gün takipçimizle Schengen vizesiz günlerinizi hesaplayın. 29 Avrupa ülkesi için kayan 180 gün kuralını takip edin. Avrupa gezinizi bugün planlayın!
+  default_description: Ücretsiz 90/180 gün takipçisiyle Schengen vizesiz günlerinizi hesaplayın. 29 Avrupa ülkesi için kayan 180 gün kuralına göre seyahatinizi planlayın.
   default_title: Schengen Hesaplayıcı | 90/180 Gün Kuralı | Ücretsiz
   errors:
     messages:

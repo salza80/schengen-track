@@ -12,10 +12,12 @@ class LegalPageCacheTest < ActionDispatch::IntegrationTest
     end
 
     test "#{page} excludes signed-in user details and session markup" do
-      sign_in users(:Sally)
+      user = users(:Test1)
+      sign_in user
       get "/#{page}"
       assert_public_page
-      assert_not_includes response.body, users(:Sally).full_name
+      assert_not_includes response.body, user.full_name
+      assert_not_includes response.body, user.email
       assert_select '#personDropdown', count: 0
     end
   end

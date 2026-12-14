@@ -489,7 +489,8 @@ $header-full-breakpoint: 1280px;
 
     .dropdown-menu {
       min-width: 270px;
-      max-height: 440px;
+      max-height: calc(100vh - 5.5rem);
+      max-height: calc(100dvh - 5.5rem);
       overflow-y: auto;
       padding: 0;
       border-radius: 0.9rem;
@@ -719,6 +720,42 @@ $header-full-breakpoint: 1280px;
           .person-nationality {
             font-size: 0.85rem;
           }
+        }
+      }
+
+      .mobile-single-traveler {
+        margin-top: 0.35rem;
+        margin-bottom: 0.65rem;
+        padding: 0.75rem 0.9rem;
+        background-color: #eef5fa;
+        border: 1px solid $brand-line;
+        border-radius: 0.75rem;
+
+        .mobile-single-traveler-head {
+          margin-bottom: 0.55rem;
+
+          .person-name {
+            display: block;
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: $brand-ink;
+            line-height: 1.25;
+          }
+        }
+
+        .account-menu-sublabel {
+          display: block;
+          font-size: 0.72rem;
+          font-weight: 700;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+          color: $brand-muted;
+          margin-bottom: 0.3rem;
+        }
+
+        .header-nationality-select {
+          min-height: 44px;
+          font-size: 1rem;
         }
       }
 

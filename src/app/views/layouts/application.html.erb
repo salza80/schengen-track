@@ -63,7 +63,8 @@
   <link rel="icon" type="image/svg+xml" href="<%= asset_path('logo.svg') %>">
   <link rel="apple-touch-icon" sizes="180x180" href="<%= asset_path('apple-touch-icon.png') %>">
   
-  <%= stylesheet_link_tag 'application', media: 'all' %>
+  <link rel="stylesheet" href="<%= asset_path('application.css') %>" media="print" data-async-stylesheet>
+  <noscript><%= stylesheet_link_tag 'application', media: 'all' %></noscript>
   <% if controller_name == 'days' %>
     <link rel="preload" href="<%= asset_path('calendar.css') %>" as="style" data-async-stylesheet>
     <noscript><%= stylesheet_link_tag 'calendar', media: 'all' %></noscript>

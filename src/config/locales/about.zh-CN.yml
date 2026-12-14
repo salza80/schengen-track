@@ -284,6 +284,7 @@ zh-CN:
       list_items:
       - 您的姓名、电子邮件地址、电话号码
       - 您的 Schengen 计算器用户ID 和密码
+      operator_notice: Schengen Calculator 由 %{name} 运营。
       other_info_content: 我们可能会收集其他不能轻易用于识别您的信息，例如（例如）您计算机的域名和 IP 地址。我们可能会将这些信息单独或汇总后用于我们网站的技术管理；研究和开发；客户和帐户管理；以及帮助我们更精确地聚焦我们的营销工作。
       personally_identifiable_info_content: 是否向我们披露个人身份信息始终取决于您，但如果您选择不这样做，我们保留不注册您为用户或为您提供任何产品或服务的权利。“个人身份信息”指可用于识别您的信息，例如：
       privacy_policy_title: 隐私政策

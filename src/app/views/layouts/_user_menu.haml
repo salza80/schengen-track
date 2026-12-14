@@ -1,6 +1,8 @@
 - signed_in = user_signed_in?
+- people = current_user_or_guest_user.people.ordered.to_a
+- single_traveler = people.one?
 - account_display_name = signed_in ? (current_user.full_name.presence || current_user.email) : t('common.guest_traveler')
-%li.nav-item.dropdown.person-switcher
+%li.nav-item.dropdown.person-switcher{class: ('header-desktop-only' if single_traveler)}
   %a#personDropdown.nav-link.dropdown-toggle.d-flex.align-items-center.py-1{href: "#", "data-bs-toggle": "dropdown", "aria-haspopup": "true", "aria-expanded": "false"}
     %span.person-info.d-inline-block
       %span.person-name{dir: "auto"}= current_person.full_name
@@ -11,7 +13,7 @@
       %small.text-muted.d-block= signed_in ? t('common.signed_in_account') : t('common.no_account_signed_in')
     .account-menu-section
       .account-menu-label= t('common.current_traveler')
-      - current_user_or_guest_user.people.ordered.each do |person|
+      - people.each do |person|
         = button_to set_current_person_path(person), class: ['dropdown-item', 'text-start', ('active' if person == current_person)], form: { class: 'dropdown-item-form w-100', data: { turbo: false } } do
           %span.d-flex.align-items-start
             - if person == current_person
@@ -46,6 +48,15 @@
         = link_to new_user_session_path(locale: I18n.locale), class: "dropdown-item" do
           %i.fa.fa-sign-in-alt.me-2{"aria-hidden": "true"}
           = t('common.login')
+- if single_traveler
+  %li.nav-item.header-mobile-only.mobile-single-traveler
+    .mobile-single-traveler-head
+      %span.person-name{dir: "auto"}= current_person.full_name
+      %small.text-muted.d-block{dir: "auto"}= signed_in ? t('common.signed_in_account') : t('common.no_account_signed_in')
+    .mobile-single-traveler-nationality
+      = form_with url: update_nationality_person_path(current_person, locale: I18n.locale), method: :patch, local: true, html: { class: 'header-nationality-form m-0', data: { turbo: false } } do
+        = label_tag 'mobile_header_nationality_code', t('common.nationality'), class: 'account-menu-sublabel'
+        = select_tag :nationality_code, options_from_collection_for_select(CountryCatalog.all, :country_code, :name, current_person.nationality&.country_code), id: 'mobile_header_nationality_code', class: 'form-select form-select-sm header-nationality-select'
 %li.nav-item.header-mobile-only
   = link_to new_person_path(locale: I18n.locale), class: "nav-link" do
     %i.fa.fa-plus.me-2{"aria-hidden": "true"}

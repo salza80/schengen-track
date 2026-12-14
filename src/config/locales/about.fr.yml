@@ -284,6 +284,7 @@ fr:
       list_items:
       - votre nom, adresse e-mail, numéro de téléphone
       - votre identifiant utilisateur et mot de passe de la calculatrice Schengen
+      operator_notice: Schengen Calculator est exploité par %{name}.
       other_info_content: Nous pouvons collecter d'autres informations qui ne peuvent pas être facilement utilisées pour vous identifier, telles que (par exemple) le nom de domaine et l'adresse IP de votre ordinateur. Nous pouvons utiliser ces informations, individuellement ou de manière agrégée, pour l'administration technique de notre/nos site(s) Web ; recherche et développement ; administration des clients et des comptes ; et pour nous aider à cibler nos efforts de marketing de manière plus précise.
       personally_identifiable_info_content: 'C''est toujours à vous de décider si vous divulguez des informations personnellement identifiables, bien que si vous choisissez de ne pas le faire, nous nous réservons le droit de ne pas vous inscrire en tant qu''utilisateur ou de vous fournir des produits ou services. Les « informations personnellement identifiables » désignent les informations qui peuvent être utilisées pour vous identifier en tant qu''individu, telles que, par exemple :'
       privacy_policy_title: Politique de confidentialité

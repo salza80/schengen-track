@@ -27,7 +27,7 @@
   }
 
   function onContinuation(callback) {
-    if (isCalculatorPage() && hasCookie('has_calculator_session', '1')) {
+    if (isCalculatorPage() && hasCookie('has_calculator_session', '1') && !window.PublicPageHydration.headerSettled) {
       document.addEventListener('public-header:settled', callback, { once: true });
     } else {
       callback();
@@ -35,6 +35,7 @@
   }
 
   window.PublicPageHydration = {
+    headerSettled: false,
     isCalculatorPage: isCalculatorPage,
     hasCookie: hasCookie,
     localDateKey: localDateKey,

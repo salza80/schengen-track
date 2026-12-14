@@ -74,11 +74,14 @@ class RootLandingPageBrowserTest < JavascriptIntegrationTest
       assert_selector '#landing-example-metric.is-over', text: '91 of 90 days'
       assert_selector '#landing-example-over', visible: true
 
-      # Right Arrow moves focus and selects the next scenario tab
+      # Right Arrow moves focus and selects the next scenario tab without resizing the hero section
+      hero_height_before = page.evaluate_script('Math.round(document.querySelector("section.landing-hero").getBoundingClientRect().height)')
       find('button.landing-scenario-btn[data-scenario="limit"]').send_keys(:arrow_right)
       assert_selector 'button.landing-scenario-btn[data-scenario="rolloff"].is-active:focus'
       assert_selector '#landing-example-metric:not(.is-over)', text: '90 of 90 days'
       assert_selector '#landing-example-over', visible: :hidden
+      hero_height_after = page.evaluate_script('Math.round(document.querySelector("section.landing-hero").getBoundingClientRect().height)')
+      assert_equal hero_height_before, hero_height_after, 'Switching example tabs should not change the hero section height'
 
       find('button.landing-scenario-btn[data-scenario="limit"]').click
       assert_selector 'button.landing-scenario-btn[data-scenario="limit"].is-active'

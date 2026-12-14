@@ -68,9 +68,9 @@ body {
   border-bottom: 1px solid #d5e5f1;
 }
 .landing-wrap { max-width: 1200px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 48px); }
-.landing-hero-grid { display: grid; gap: clamp(24px, 4vw, 56px); align-items: start; }
+.landing-hero-grid { display: grid; gap: clamp(28px, 5vw, 64px); align-items: start; }
 @media (min-width: 901px) {
-  .landing-hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
+  .landing-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); min-height: 600px; }
 }
 .landing-hero-title {
   margin: 0 0 0.85rem;

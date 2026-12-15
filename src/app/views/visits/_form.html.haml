@@ -4,12 +4,10 @@
 - last_date = allowed_dates.end.iso8601
 = form_for @visit, url: visit_form_url, remote: true, data: { type: 'json', calendar_visit_form: true, visit_form: true, loading_label: t('days.loading'), form_error: t('days.form_error'), save_error: t('days.save_error'), retry_label: t('days.retry'), back_label: t('common.back'), duration_units: t('visits.day_plural'), duration_label: t('visits.stay_duration', days: '__DAYS__', unit: '__UNIT__'), schengen_constraint: t('visits.max_stay_schengen_constraint'), next_visit_constraint: t('visits.max_stay_next_visit_constraint', date: '__DATE__'), days_until: t('visits.max_stay_days_until', days: '__DAYS__', date: '__DATE__'), outcome_ok: t('visits.status_within_limit'), visit_id: (@visit.id if @visit.persisted?) } do |f|
   = render 'shared/passport_notice'
+  .alert.alert-danger{role: 'alert', data: {visit_conflict: true}, hidden: true}
   - if @visit.errors.any?
-    .alert.alert-danger.alert-dismissible.fade.show{role: "alert", "aria-live": "assertive"}
+    .alert.alert-danger.alert-dismissible.fade.show{data: {visit_errors: true}, role: "alert", "aria-live": "assertive"}
       %button.btn-close{"type" => "button", "data-bs-dismiss" => "alert", "aria-label" => "Close"}
-      %strong
-        = pluralize(@visit.errors.count, "error")
-        prohibited this visit from being saved:
       %ul.mb-0.mt-2
         - @visit.errors.full_messages.each do |msg|
           %li= msg
@@ -34,6 +32,7 @@
       .visit-info-heading
         %i.fa.fa-info-circle{'aria-hidden': 'true'}
         %strong{data: {entry_heading: t('visits.entry_info')}}= t('visits.entry_info')
+        %span{data: {entry_date_label: true}}
       %div{data: {entry_days_used: true}}
       %div{data: {entry_visa: true}, hidden: true}
         %span{data: {entry_visa_status: true}}
@@ -43,9 +42,14 @@
       %div.text-warning-emphasis.fw-semibold{data: {entry_caution: true}, hidden: true}
       .border-top.mt-2.pt-2{data: {departure_info: true}, hidden: true}
         %strong= t('visits.departure_info')
+        %span{data: {departure_date: true}}
         %div{data: {departure_days_used: true}}
         %div{data: {departure_remaining: true}}
         %div.text-danger-emphasis.fw-semibold{data: {departure_overstay: true}, hidden: true}
+        %div.text-danger-emphasis{data: {trip_overstay: true}}
       %div{data: {entry_allowance: true}, hidden: true}
         %strong= t('visits.max_stay_label')
         %span#max-stay-info
+        %small.d-block.mt-1
+          = t('planner.rolling')
+          = link_to t('planner.manual'), 'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en', target: '_blank', rel: 'noopener noreferrer'

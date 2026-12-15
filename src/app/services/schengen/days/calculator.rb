@@ -43,6 +43,21 @@ module Schengen
         @schengen_overstay_dates.any?
       end
 
+      # Each date appears once, including shared travel days. Window excess
+      # on exit remains a separate metric used by the calendar and API.
+      def trip_overstay(visit, today: Time.zone.today)
+        first = visit.schengen_entry_date
+        return unless first && visit.exit_date
+
+        dates = @schengen_overstay_dates
+        start = dates.bsearch_index { |date| date >= first }
+        return unless start && dates[start] <= visit.exit_date
+
+        finish = dates.bsearch_index { |date| date > visit.exit_date } || dates.length
+        future = dates.bsearch_index { |date| date > today } || dates.length
+        { first: dates[start], total: finish - start, forecast: finish - future.clamp(start, finish) }
+      end
+
       def recent_schengen_overstay?(before:)
         cutoff = before.prev_year
         overstay_on = @schengen_overstay_dates.bsearch { |date| date >= cutoff }

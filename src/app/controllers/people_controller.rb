@@ -1,11 +1,16 @@
 class PeopleController < ApplicationController
   include GuestCalculatorAbuseControl
+  include CalculatorVisits
+  include CalculatorSidebarSummary
   before_action :require_calculator_account!, only: [:index, :new, :create]
   before_action :require_calculator_record_account!, only: [:edit, :update, :destroy, :set_current, :make_primary, :update_nationality]
   before_action :set_person, only: [:edit, :update, :destroy, :set_current, :make_primary, :update_nationality]
 
   def index
     @people = current_user_or_guest_user.people.ordered
+    calc = Schengen::Calculator.new(current_person, visits: calculator_visits)
+    @visits = calc.visits
+    setup_sidebar_data(calc)
   end
 
   def new

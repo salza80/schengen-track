@@ -90,6 +90,10 @@ module Schengen
       @day_calc.schengen_overstay?
     end
 
+    def recent_schengen_overstay?(before:)
+      @day_calc&.recent_schengen_overstay?(before: before) || false
+    end
+
     def next_entry_after_recent_overstay?
       @day_calc&.next_entry_after_recent_overstay? || false
     end
@@ -111,6 +115,7 @@ module Schengen
       else
         @day_calc = Schengen::Days::Calculator.new(@person, visits: @source_visits, visa_history: @visa_history)
         @visits.each do |v|
+          v.trip_overstay = @day_calc.trip_overstay(v)
           last_day = @day_calc.find_by_date(v.exit_date)
           v.schengen_days = last_day.schengen_days_for_visit(v)
           v.schengen_days_exclude_shared_entry = v.schengen_days < last_day.schengen_days_count

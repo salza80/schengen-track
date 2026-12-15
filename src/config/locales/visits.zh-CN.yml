@@ -48,9 +48,6 @@ zh-CN:
     schengen_visa_list: 签证
     shared_entry_note: 不包括下一次行程在此日期进入申根区的当天。
     status: 状态
-    status_days_over:
-      one: "%{date} 超出 %{count} 天"
-      other: "%{date} 超出 %{count} 天"
     status_in_schengen: 申根区内
     status_not_counted: 不计入
     status_outside_schengen: 申根区外

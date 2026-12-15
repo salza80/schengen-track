@@ -52,7 +52,7 @@ class PopupInformationBrowserTest < JavascriptIntegrationTest
       assert_selector '#max-stay-info', text: '30 days until April 30, 2027'
       fill_in 'visit_exit_date', with: Date.new(2027, 5, 1)
       assert_selector '[data-departure-info]', text: 'Days used: 91/90'
-      assert_selector '[data-departure-overstay]', exact_text: 'SCHENGEN OVERSTAY: +1 day'
+      assert_selector '[data-departure-overstay]', exact_text: 'Days over in this 180-day window: 1'
       find('#max-stay-info .exit-date-link').click
       assert_selector '[data-departure-info]', text: 'Days used: 90/90'
       assert_no_selector '[data-departure-overstay]'

@@ -57,8 +57,7 @@ all dialogs to close.
 
 ## Third-party scripts and document policy
 
-[`third_party_scripts.js`](../src/app/assets/javascripts/third_party_scripts.js) coordinates
-deferred startup. [`adsense.js`](../src/app/assets/javascripts/adsense.js) owns SDK loading and
+[`third_party_scripts.js`](../src/app/assets/javascripts/third_party_scripts.js) defers AdSense startup until interaction or a short timeout. [Analytics](../src/app/assets/javascripts/analytics.js) waits for [Google’s consent callback](privacy-checks.md). [`adsense.js`](../src/app/assets/javascripts/adsense.js) owns SDK loading and
 requests each slot once it is visible with positive width. Views supply configuration through
 data attributes and slot placeholders.
 

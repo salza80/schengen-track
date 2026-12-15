@@ -53,6 +53,8 @@
           .d-flex.align-items-baseline.justify-content-between.gap-2
             %small.text-muted= t('days.days_remaining')
             %strong{class: @status_summary ? "text-#{status_text_class(@status_summary[:status])}" : "text-success"}= @status_summary ? @status_summary[:remaining_days] : 90
+        - if @status_summary && @status_summary[:current_days] > 90
+          %small.d-block.text-danger.fw-semibold= t('planner.window_over', excess: @status_summary[:current_days] - 90)
         - if visa_issue
           .d-flex.flex-wrap.align-items-center.justify-content-between.gap-2.mt-2.pt-2.border-top
             - if @status_summary[:visa_entries_display]

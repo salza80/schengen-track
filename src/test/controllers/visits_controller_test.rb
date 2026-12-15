@@ -25,7 +25,7 @@ class VisitsControllerTest < ActionController::TestCase
     get :new, params: { locale: :en }, format: :json
 
     assert_response :success
-    assert_equal last_supported_visit.exit_date, assigns(:visit).entry_date
+    assert_equal last_supported_visit.exit_date.next_day, assigns(:visit).entry_date
     assert Visit.exists?(future_visit.id)
   end
 

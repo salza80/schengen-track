@@ -36,7 +36,26 @@
       var maxStayRequest;
       var info = form.querySelector('#entry-date-info');
       var outsideNote = form.querySelector('#outside-schengen-note');
-      if (!info) return;
+      var conflict = form.querySelector('[data-visit-conflict]');
+      var version = 0;
+      function resetPreview() {
+        version += 1;
+        if (maxStayRequest) maxStayRequest.abort();
+        if (info) info.hidden = true;
+        if (outsideNote) outsideNote.hidden = true;
+        conflict.hidden = true;
+        conflict.textContent = '';
+        form.dataset.visaStartDate = '';
+      }
+      function clearErrors() {
+        resetPreview();
+        var errors = form.querySelector('[data-visit-errors]');
+        if (errors) errors.remove();
+        form.querySelectorAll('.field_with_errors').forEach(function(field) {
+          field.replaceWith.apply(field, Array.from(field.childNodes));
+        });
+      }
+      $(entry).add(exit).on('input', clearErrors);
       var isPersisted = Boolean(form.dataset.visitId);
       var initialEntry = entry.value || '';
       var initialExit = exit.value || '';
@@ -59,6 +78,7 @@
         if (outsideNote) outsideNote.hidden = true;
 
         var details = result.entry_info;
+        info.querySelector('[data-entry-date-label]').textContent = details && !details.counted_from ? details.date : '';
         form.dataset.visaStartDate = (details && details.counted_from_iso) || '';
         var heading = info.querySelector('[data-entry-heading]');
         if (heading) heading.textContent = (details && details.counted_from) || heading.dataset.entryHeading;
@@ -70,7 +90,7 @@
         visa.hidden = !details || !details.visa_status;
         info.querySelector('[data-entry-visa-status]').textContent = details ? details.visa_status || '' : '';
         visa.classList.toggle('text-danger-emphasis', !!(details && details.visa_missing));
-        info.querySelector('[data-visit-add-visa]').hidden = !details || !details.visa_missing;
+        info.querySelector('[data-visit-add-visa]').hidden = Boolean(result.validation_error) || !details || !details.visa_missing;
         entries.hidden = !details || !details.visa_entries;
         entries.textContent = details ? details.visa_entries || '' : '';
         entries.classList.toggle('text-danger-emphasis', !!(details && details.visa_entries_exceeded));
@@ -80,11 +100,13 @@
           warning.hidden = !details || !details[kind];
         });
         var departure = result.departure_info;
+        info.querySelector('[data-departure-date]').textContent = departure ? departure.date : '';
+        info.querySelector('[data-trip-overstay]').textContent = departure && departure.trip_overstay || '';
         info.querySelector('[data-departure-info]').hidden = !departure;
         info.querySelector('[data-departure-days-used]').textContent = departure ? departure.days_used : '';
         info.querySelector('[data-departure-remaining]').textContent = departure ? departure.remaining : '';
         var departureWarning = info.querySelector('[data-departure-overstay]');
-        departureWarning.textContent = departure ? departure.overstay || '' : '';
+        departureWarning.textContent = departure ? departure.window_over || departure.overstay || '' : '';
         departureWarning.hidden = !departure || !departure.overstay;
 
         var outcome = info.querySelector('[data-visit-outcome]');
@@ -92,7 +114,7 @@
         var badgesRow = info.querySelector('.visit-info-badges');
         if (outcome) {
           var overstayText = (departure && departure.overstay) || (details && details.overstay) || '';
-          if (!countrySelected) {
+          if (result.validation_error || !countrySelected || !exit.validity.valid) {
             outcome.hidden = true;
           } else if (overstayText) {
             outcome.textContent = overstayText;
@@ -115,15 +137,15 @@
           badgesRow.hidden = (!outcome || outcome.hidden) && (!unsaved || unsaved.hidden);
         }
 
-        info.querySelector('[data-entry-allowance]').hidden = !result.show || result.max_days <= 0;
-        info.hidden = !details && (!result.show || result.max_days <= 0);
+        var showAllowance = !result.validation_error && result.show && result.max_days > 0;
+        info.querySelector('[data-entry-allowance]').hidden = !showAllowance;
+        info.hidden = !details && !showAllowance;
       }
 
       function updateMaxStayInfo() {
         var countryCode = $form.find('#visit_country_code').val();
-        if (maxStayRequest) maxStayRequest.abort();
-        info.hidden = true;
-        if (outsideNote) outsideNote.hidden = true;
+        resetPreview();
+        var requestedVersion = version;
         if (!entry.value || !entry.validity.valid) return;
         var data = { date: entry.value };
         if (exit.value && exit.validity.valid) data.exit_date = exit.value;
@@ -134,7 +156,15 @@
           data: data,
           dataType: 'json',
           success: function(result) {
+            if (version !== requestedVersion) return;
+            if (result.validation_error && !form.querySelector('[data-visit-errors]')) {
+              conflict.hidden = false;
+              conflict.textContent = result.validation_error;
+            }
+            if (!info) return;
+            // Keep the arrival snapshot, but never offer an invalid stay as a recommendation.
             updateEntryInfo(result);
+            if (result.validation_error) return;
             if (result.outside_schengen || !result.show || result.max_days <= 0) return;
             var parts = form.dataset.daysUntil.replace('__DAYS__', numbers.format(result.max_days)).split('__DATE__');
             var $message = $form.find('#max-stay-info').empty();
@@ -153,13 +183,12 @@
                 $message.append(document.createTextNode(' ' + form.dataset.nextVisitConstraint.replace('__DATE__', result.next_entry_date)));
               }
             }
-          },
-          error: function() { info.hidden = true; }
+          }
         });
       }
 
       $form.find('#visit_entry_date, #visit_exit_date, #visit_country_code')
-        .on('change', updateMaxStayInfo);
+        .on('change', clearErrors).on('change', updateMaxStayInfo);
       $form.on('visit:refresh-info', updateMaxStayInfo);
       updateMaxStayInfo();
     });

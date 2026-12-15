@@ -48,9 +48,6 @@ tr:
     schengen_visa_list: Vizeler
     shared_entry_note: Bu tarihte sonraki seyahatin Schengen bölgesine girişi dahil değildir.
     status: Durum
-    status_days_over:
-      one: "%{date} tarihinde %{count} gün aşım"
-      other: "%{date} tarihinde %{count} gün aşım"
     status_in_schengen: Schengen içinde
     status_not_counted: Sayılmaz
     status_outside_schengen: Schengen dışı

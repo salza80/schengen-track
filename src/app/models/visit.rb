@@ -3,9 +3,7 @@ class Visit < ApplicationRecord
   belongs_to :country
   belongs_to :person
   validates :country, :person, :entry_date, presence: true
-  validate :entry_date_must_be_less_than_exit
-  validate :dates_must_not_overlap
-  validate :dates_must_be_within_reasonable_range
+  validate :validate_dates
   
   default_scope { order('entry_date ASC, exit_date ASC, id ASC') }
 
@@ -20,8 +18,11 @@ class Visit < ApplicationRecord
       # Anonymous pages use DraftPerson to avoid loading Person schema metadata.
       # The persisted association is attached by FirstSave after form submit.
       v.person = person if person.is_a?(Person)
-      v.entry_date = visits.last&.exit_date
-      v.exit_date  = v.entry_date + 1.day unless v.entry_date.nil?
+      previous_exit = visits.last&.exit_date
+      if previous_exit && previous_exit < allowed_date_range.end
+        v.entry_date = previous_exit.next_day
+        v.exit_date = [v.entry_date.next_day, allowed_date_range.end].min
+      end
     end
   end
 
@@ -161,10 +162,23 @@ class Visit < ApplicationRecord
   end
 
   def date_overlap?(visits: person&.visits)
-    return false unless visits
-    vis = visits.find_by_date(entry_date, exit_date)
-    vis = vis.select { |v|  v != self && v.exit_date != entry_date && v.entry_date != exit_date }
-    vis.count > 0
+    conflicting_visit(visits).present?
+  end
+
+  def validate_dates(visits: person&.visits)
+    dates_must_be_within_reasonable_range
+    return unless entry_date
+    if !exit_date || entry_date > exit_date
+      errors.add(:base, I18n.t('planner.invalid_dates'))
+      return
+    end
+
+    conflict = conflicting_visit(visits)
+    return unless conflict
+
+    errors.add(:base, I18n.t('planner.conflict', country: conflict.country.name,
+                             start: I18n.l(conflict.entry_date, format: :travel),
+                             finish: conflict.exit_date ? I18n.l(conflict.exit_date, format: :travel) : '…'))
   end
 
   private
@@ -172,14 +186,12 @@ class Visit < ApplicationRecord
   
   # Custom Validation Methods
 
-  def entry_date_must_be_less_than_exit
-    return unless exit_date.present? && entry_date > exit_date
-    errors.add(:entry_date, 'should be earlier than the exit date')
-  end
+  def conflicting_visit(visits)
+    return unless visits && entry_date
 
-  def dates_must_not_overlap
-    return unless date_overlap?
-    errors.add(:base, 'the entry and exit dates should not overlap with an existing travel dates.')
+    visits.find_by_date(entry_date, exit_date).find do |trip|
+      trip != self && trip.exit_date != entry_date && trip.entry_date != exit_date
+    end
   end
 
   def dates_must_be_within_reasonable_range

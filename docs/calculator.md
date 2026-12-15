@@ -43,7 +43,9 @@ See [CloudFront cache and forwarding rules](../deployment/docs/cloudfront.md) an
   uses the current classification for all visits and does not infer past rules from trip dates.
 - The [allowance preview](../src/app/controllers/visits_controller.rb) substitutes an unsaved
   draft for an edited visit in both day and visa entry counts. It omits departure details
-  for overlapping drafts. The next-trip constraint includes a shared departure/entry date
+  for overlapping drafts, reports the conflicting trip for the active traveler and
+  validates the dates again on save. New trips default to the day after the last exit.
+  The next-trip constraint includes a shared departure/entry date
   and cannot grant days after the Schengen allowance is exhausted. A trip total that
   excludes a same-day arrival in Schengen carries a note.
 - The web calculator displays and validates visits within ±20 years. It preserves older and
@@ -52,6 +54,21 @@ See [CloudFront cache and forwarding rules](../deployment/docs/cloudfront.md) an
 - Each calculation owns a [visa-history snapshot](../src/app/services/schengen/visa_history.rb). It reuses indexed entry counts for Calendar, rows, and CSV. Overlapping visas follow the
   model’s start-date, end-date, then record-ID ordering. Same-day border groups preserve each
   visit’s count. Keep derived state off persistent model instances.
+
+## Reading the planner
+
+Trips, Calendar, Visas and Manage Travelers use the active traveler's status as of today.
+When the first available next entry is in the past, the sidebar uses today's allowance
+and recomputes the last day. A trip is in progress on both arrival and departure.
+
+The window excess is the amount above 90 in one 180-day window. The trip total counts
+distinct days present above the limit, including days that have since rolled out.
+The first affected date and the subset after today come from the same daily history.
+For a continuous 214-day stay with no earlier travel, those figures are 90 excess
+days at departure and 124 days over during the trip. Visa warnings are separate.
+CSV and API window figures retain their original meaning.
+
+See [privacy checks](privacy-checks.md) for guest storage and optional services.
 
 ## API and guest limits
 

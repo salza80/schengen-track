@@ -18,7 +18,7 @@ module Schengen
       schengen_visa&.no_entries
     end
 
-    attr_accessor :schengen_days
+    attr_accessor :schengen_days, :trip_overstay
     attr_accessor :schengen_days_exclude_shared_entry
 
     def schengen_days_remaining

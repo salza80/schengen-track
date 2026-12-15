@@ -48,9 +48,6 @@ en:
     schengen_visa_list: Visas
     shared_entry_note: Excludes the next visit’s Schengen arrival on this date.
     status: Status
-    status_days_over:
-      one: "%{count} day over on %{date}"
-      other: "%{count} days over on %{date}"
     status_in_schengen: In Schengen
     status_not_counted: Not counted
     status_outside_schengen: Outside Schengen

@@ -1,0 +1,15 @@
+---
+tr:
+  planner:
+    conflict: Tarihler %{country} seyahatinizle (%{start} – %{finish}) çakışıyor. Tarihleri değiştirin veya o seyahati düzenleyin.
+    facebook: Facebook ile girişte hesabınızı bulmak veya oluşturmak için hesap kimliğinizi ve varsa adınız ile e-posta adresinizi alırız.
+    invalid_dates: Tarihleri kontrol edin. Çıkış girişten önce olamaz ve tarihler bugünden en fazla 20 yıl uzakta olmalıdır.
+    manual: AB hesaplayıcı kılavuzu
+    ongoing: Devam ediyor
+    partners: Reklam ortakları
+    retention: Misafir verileri sunucularımızdadır. Oturumu kaybederseniz erişim sona erebilir. Haftalık temizlik en az 30 gündür güncellenmeyen misafir profillerini hedefler. Seyahatleri görmek veya kaydetmek erişimi uzatmayabilir. Kayıtları planlayıcıdan silebilirsiniz.
+    rolling: Azami kalış giriş gününü içerir. Eski günler 180 günlük dönemden çıktıkça bugünkü bakiyenin gösterdiğinden daha uzun kalabilirsiniz.
+    services: Google Analytics kullanımı ölçer. Google AdSense ve ortakları reklamlar için çerez ve cihaz verileri kullanabilir. Google ek tercihler sunabilir. Reklamlı sayfalardaki Google ayarlarından izinleri yönetin ve meşru menfaate dayalı işlemeye itiraz edin.
+    settings: Gizlilik tercihleri
+    trip_over: 'Bu seyahatte 90 günlük sınırın aşıldığı gün sayısı: %{total} (bugünden sonrası için öngörülen: %{forecast}). İlk aşım: %{first}.'
+    window_over: 'Bu 180 günlük dönemde aşım: %{excess} gün'

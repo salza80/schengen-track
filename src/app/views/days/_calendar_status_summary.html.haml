@@ -70,6 +70,8 @@
         .planner-meter.mt-1.mb-0{'aria-hidden': 'true'}
           .planner-meter-fill{class: display[:fill_state], style: "width: #{display[:fill_pct]}%;"}
 
+        - if @status_summary && @status_summary[:current_days] > 90
+          %small.d-block.text-danger.fw-semibold= t('planner.window_over', excess: @status_summary[:current_days] - 90)
         -# Only show extra visa action row when there is a visa problem (or subtle entries count for limited-entry visas)
         - if visa_issue
           .visa-status-info.d-flex.flex-wrap.align-items-center.justify-content-between.gap-2.mt-2.pt-2.border-top

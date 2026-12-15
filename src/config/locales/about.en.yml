@@ -138,7 +138,6 @@ en:
           summary: Check your remaining days
           title: 'Step 4:'
         step_5:
-          description: Your first valid trip automatically creates a temporary guest profile, so you can use the calculator without registering. Create a free account to save your trips. Registration transfers every guest traveler and their trips and visas to the new account. Logging in to an existing account keeps its data separate from your guest data.
           optional: "(optional)"
           summary: Save your trips
           title: 'Step 5:'

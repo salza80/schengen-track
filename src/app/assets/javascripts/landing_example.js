@@ -45,6 +45,11 @@
         btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
       applyMetricAndRail(exitBtn.dataset);
+      if (takeawayEl) {
+        var selected = document.createElement('strong');
+        selected.textContent = exitBtn.textContent.trim() + ' · ' + exitBtn.dataset.metric;
+        takeawayEl.replaceChildren(selected, document.createTextNode(' ' + container.querySelector('[data-scenario="limit"]').dataset.takeaway));
+      }
       setText('landing-col3-range', exitBtn.dataset.col3Range);
       setText('landing-col3-days', exitBtn.dataset.col3Days);
     }

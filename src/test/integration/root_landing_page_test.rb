@@ -86,6 +86,10 @@ class RootLandingPageBrowserTest < JavascriptIntegrationTest
       assert_selector '#landing-example-metric.is-over', text: '91 of 90 days'
       assert_selector '#landing-example-over', visible: true
 
+      assert_selector '#landing-example-takeaway strong', text: '91 of 90 days'
+      find('button.landing-exit-btn[data-exit-variant="ok"]').click
+      assert_selector '#landing-example-takeaway strong', text: '90 of 90 days'
+      assert_selector '#landing-example-metric:not(.is-over)', text: '90 of 90 days'
       # Right Arrow moves focus and selects the next scenario tab without resizing the hero section
       hero_height_before = page.evaluate_script('Math.round(document.querySelector("section.landing-hero").getBoundingClientRect().height)')
       find('button.landing-scenario-btn[data-scenario="limit"]').send_keys(:arrow_right)

@@ -56,7 +56,7 @@
               %span#landing-col3-range= t('about.home.example.scenarios.limit.col3_range_ok')
               %br
               %span#landing-col3-days= t('about.home.example.days_template', count: 30)
-          %p.landing-scenario-takeaway#landing-example-takeaway= t('about.home.example.scenarios.limit.takeaway')
+          %p.landing-scenario-takeaway#landing-example-takeaway{"aria-live": "polite"}= t('about.home.example.scenarios.limit.takeaway')
           %p.landing-demo-note= t('about.home.example.disclaimer')
 
 %section.landing-section.landing-section-surface

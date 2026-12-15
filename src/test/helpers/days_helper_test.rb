@@ -198,8 +198,10 @@ class DaysHelperTest < ActionView::TestCase
   # ====================
   
   test "is_today? correctly identifies today's date" do
-    today_day = OpenStruct.new(the_date: Date.today)
-    yesterday_day = OpenStruct.new(the_date: Date.yesterday)
+    # The host can already be on the next day while the app is still on yesterday.
+    travel_to Time.zone.local(2026, 12, 14, 23, 30)
+    today_day = OpenStruct.new(the_date: Date.new(2026, 12, 14))
+    yesterday_day = OpenStruct.new(the_date: Date.new(2026, 12, 13))
     
     assert is_today?(today_day)
     assert_not is_today?(yesterday_day)

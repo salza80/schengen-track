@@ -104,7 +104,7 @@ class PeopleController < ApplicationController
   end
 
   def update_passport
-    category = PassportCategory.resolve(params[:passport_code])
+    category = PassportCategory.resolve(normalize_passport_form(params)[:passport_code])
     if category && @person.update(passport_category: category)
       notice = t('common.passport_summary', passport: @person.passport.name)
       case params[:destination]

@@ -3,6 +3,34 @@ require 'test_helper'
 class PassportSelectionTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
 
+  test 'forms opened before deployment still save the passport selected in the browser' do
+    patch calculator_preferences_path(locale: :en, format: :json), params: { nationality_code: 'GB-BOTC' }
+    assert_response :success
+    assert_equal 'GB-BOTC', session[:calculator_passport_code]
+
+    sign_in users(:Sally)
+    person = people(:sally_person)
+    patch person_path(person, locale: :en), params: { person: { nationality_code: 'GB-BOTC' } }
+    assert_equal 'GB-BOTC', person.reload.passport.code
+    patch my_details_path(locale: :en), params: { user: { nationality_code: 'IN' } }
+    assert_equal 'IN', person.reload.passport.code
+    patch "/en/people/#{person.id}/update_nationality", params: { nationality_code: 'UA' }
+    assert_equal 'UA', person.reload.passport.code
+    patch person_path(person, locale: :en), params: { person: { passport_code: 'AU', nationality_code: 'US' } }
+    assert_equal 'AU', person.reload.passport.code
+  end
+
+  test 'an open registration form overrides the previous anonymous choice' do
+    patch calculator_preferences_path(locale: :en), params: { passport_code: 'US' }
+    email = "cutover-#{SecureRandom.hex(8)}@example.com"
+    post user_registration_path(locale: :en), params: {
+      user: { first_name: 'Guest', last_name: 'Traveller', email: email, nationality_code: 'GB-BOTC',
+              password: 'password123', password_confirmation: 'password123' }
+    }
+    assert_redirected_to private_visits_path(locale: :en)
+    assert_equal 'GB-BOTC', User.find_by!(email: email).people.sole.passport.code
+  end
+
   test 'returning travellers choose independently and return to the requested calendar' do
     sign_in users(:Sally)
     person = people(:sally_person)

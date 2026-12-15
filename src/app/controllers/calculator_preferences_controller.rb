@@ -5,7 +5,7 @@ class CalculatorPreferencesController < ApplicationController
     passport_selected = false
 
     if anonymous_calculator?
-      passport = PassportCatalog.find_by_code(params[:passport_code])
+      passport = PassportCatalog.find_by_code(normalize_passport_form(params)[:passport_code])
 
       unless passport
         if request.format.json?

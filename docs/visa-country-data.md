@@ -142,7 +142,9 @@ traveller and `list_supported_countries` for each `trips[].country_code`.
    claims. Anonymous visitors may need to select a passport again.
 
 Keep legacy profile fields through #360. Remove the temporary anonymous session
-key migration then. Retain public Guide slugs, `#nationality` anchors and country demonyms used
+key migration, browser form normalization and old picker route then. Only
+browser form submissions from open tabs use the previous field name. The
+calculation API and MCP require the new field immediately. Retain public Guide slugs, `#nationality` anchors and country demonyms used
 for localized headings. Direct Rails requests can still resolve old Guide queries.
 Use path links publicly because CloudFront strips queries on cached Guide pages.
 

@@ -217,8 +217,18 @@ class ApplicationController < ActionController::Base
     )
   end
 
+  # Temporary until #360. A browser tab opened before cutover can still
+  # submit the same passport picker under its former form name.
+  def normalize_passport_form(fields)
+    if request.form_data? && fields.is_a?(ActionController::Parameters) &&
+       !fields.key?(:passport_code) && fields.key?(:nationality_code)
+      fields[:passport_code] = fields.delete(:nationality_code)
+    end
+    fields
+  end
+
   def profile_attributes(scope)
-    attributes = params.require(scope).permit(:first_name, :last_name, :passport_code)
+    attributes = normalize_passport_form(params.require(scope)).permit(:first_name, :last_name, :passport_code)
     if attributes.key?(:passport_code)
       code = attributes.delete(:passport_code)
       category = PassportCategory.resolve(code)

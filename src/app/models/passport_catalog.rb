@@ -1,5 +1,7 @@
 # The passport namespace is independent of trip destinations, even for shared codes.
 class PassportCatalog
+  OFFICIAL_GUIDANCE_URL = 'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/eu-visa-policy_en'.freeze
+
   Entry = Data.define(:code, :name, :requirement, :freedom_of_movement, :conditions,
                       :legacy_code, :source, :reviewed_on, :guide_slug) do
     alias country_code code
@@ -9,8 +11,18 @@ class PassportCatalog
       CountryCatalog.find_by_code(code)&.guide_nationality_plural || name
     end
 
-    def biometric_required
-      conditions.any? { |note| note.fetch('id') == 'biometric' }
+    def active_conditions(on: Date.current)
+      conditions.reject { |note| note['review_by'] && Date.iso8601(note['review_by']) <= on }
+    end
+
+    def guidance_message
+      case requirement
+      when 'conditional' then I18n.t('passports.conditional')
+      when 'not_applicable' then I18n.t('passports.movement')
+      when 'visa_required' then I18n.t('passports.required')
+      when 'visa_free' then I18n.t('passports.exempt')
+      else raise ArgumentError, "Unknown passport requirement #{requirement}"
+      end
     end
 
     def visa_required?

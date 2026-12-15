@@ -1,7 +1,16 @@
 .nationality-result-card
   %h3= t('about.nationality.short_stay_heading', country: @country.name)
   %p.mb-4
-    = nationality_visa_requirement_text(@country)
+    = @country.guidance_message
+  - if @conditions.any?
+    %ul.passport-conditions
+      - @conditions.each do |note|
+        %li.mb-2
+          = note.fetch('text')
+          = link_to t('passports.source'), note.fetch('url'), target: '_blank', rel: 'noopener noreferrer'
+  %p.passport-verification
+    = t('passports.verify')
+    = link_to t('about.about.eu_visa_policy_link'), PassportCatalog::OFFICIAL_GUIDANCE_URL, target: '_blank', rel: 'noopener noreferrer'
 
   - unless @country.freedom_of_movement
     %h4= t('about.nationality.length_of_stay_calculation_title', nationality_plural: @country.guide_nationality_plural)

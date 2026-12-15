@@ -1,6 +1,5 @@
 class AboutController < ApplicationController
   include PublicPage
-  helper_method :nationality_visa_requirement_text
   REVIEW_DATES = Hash.new(Date.new(2026, 12, 4)).merge(en: Date.new(2026, 12, 11), tr: Date.new(2026, 12, 5)).freeze
 
   # GET /
@@ -16,6 +15,15 @@ class AboutController < ApplicationController
     set_country_from_params
     return if performed?
 
+    if @country
+      @conditions = @country.active_conditions
+      # An edge copy must never outlive a temporary note's review deadline.
+      deadline = @conditions.filter_map { |note| note['review_by'] }.min
+      if deadline
+        ttl = (Date.iso8601(deadline).in_time_zone - Time.current).floor.clamp(0, PublicPage::EDGE_TTL)
+        response.headers['Cache-Control'] = "public, max-age=0, s-maxage=#{ttl}, must-revalidate"
+      end
+    end
     set_about_meta_tags
   end
 
@@ -73,7 +81,7 @@ class AboutController < ApplicationController
       nationality_title = I18n.t('about.nationality.tourist_travel_requirements_title',
                                  nationality_plural: @country.guide_nationality_plural)
       @meta_title = "#{nationality_title} | #{I18n.t('common.schengen_calculator')}"
-      @meta_description = "#{nationality_visa_requirement_text(@country)} #{I18n.t('default_description')}".squish.truncate(160)
+      @meta_description = "#{@country.name} — #{@country.guidance_message} #{I18n.t('passports.verify')}".squish.truncate(160)
     elsif is_home
       @meta_title = I18n.t('default_title')
       @meta_description = I18n.t('default_description')
@@ -156,7 +164,7 @@ class AboutController < ApplicationController
           "name" => "Schengen Area"
         },
         {
-          "@type" => "Country",
+          "@type" => "Thing",
           "name" => @country.name
         }
       ]
@@ -193,20 +201,4 @@ class AboutController < ApplicationController
     @og_image = absolute_asset_url('og-card.png')
     @og_site_name = I18n.t('common.schengen_calculator')
   end
-
-  def nationality_visa_requirement_text(country)
-    key = if country.freedom_of_movement
-            :visa_not_required
-          elsif country.visa_required?
-            :visa_required
-          elsif country.biometric_required
-            :visa_exempt_biometric
-          elsif country.conditional?
-            :visa_passport_dependent
-          else
-            :visa_exempt
-          end
-    I18n.t("about.nationality.#{key}", country: country.name)
-  end
-
 end

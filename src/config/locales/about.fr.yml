@@ -65,7 +65,6 @@ fr:
       eu_visa_policy_link: listes des pays soumis à visa et exemptés de visa de la Commission européenne
       european_commission_link: Commission européenne
       european_commission_website_link: Site web de la Commission européenne
-      exempt_countries_conditions: 'Un passeport biométrique est requis pour les courts séjours sans visa pour les pays suivants : %{countries}. D’autres conditions peuvent s’appliquer. Consultez les règles officielles de l’UE avant de voyager.'
       exempt_countries_official_link: Règlement officiel de l'UE sur les exigences de visa
       exempt_countries_official_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02018R1806-20251230
       faq:
@@ -156,7 +155,7 @@ fr:
           title: Pays en dehors de l'espace Schengen
         title: Limitations
       more_information_link: Conseils de GOV.UK pour voyager dans l’espace Schengen
-      nationality_dependent_visa_requirement: 'Selon votre nationalité, vous devrez peut-être demander un visa de court séjour Schengen avant d''entrer dans l''espace Schengen. L''UE a une liste de pays dont les citoyens doivent demander un visa et une liste de pays exemptés de cette exigence. Pour la liste officielle actuelle, consultez le règlement de l''UE lié ci-dessous. Les pays et territoires exemptés de visa suivants sont inclus dans les données actuelles utilisées par ce calculateur :'
+      nationality_dependent_visa_requirement: Passeports ordinaires généralement dispensés de visa pour les courts séjours
       nationality_requirements_link: Exigences de nationalité Schengen
       nationality_section:
         heading: Exigences d'entrée et de durée de séjour touristique Schengen / Europe pour ma nationalité
@@ -259,11 +258,6 @@ fr:
       see_details: Voir toutes les exigences
       short_stay_heading: "%{country} : exigences de visa de court séjour"
       tourist_travel_requirements_title: Exigences d'entrée et de durée de séjour touristique Schengen / Europe pour les %{nationality_plural}
-      visa_exempt: Non. Les personnes de %{country} sont exemptées d'obtenir un visa Schengen avant d'entrer.
-      visa_exempt_biometric: Pour %{country}, l’exemption de visa de court séjour exige un passeport ordinaire biométrique conforme.
-      visa_not_required: Non. Les personnes de %{country} ont la liberté de circulation au sein de l'UE.
-      visa_passport_dependent: Le territoire (%{country}) ne suffit pas à déterminer si un visa est nécessaire. Vérifiez la nationalité et le statut indiqués sur votre passeport. Pour ce choix, le calculateur compte uniquement les jours.
-      visa_required: Oui. Les personnes de %{country} doivent demander un visa Schengen de court séjour avant d'entrer dans l'espace Schengen.
     privacy:
       changes_policy_content: Nous nous réservons le droit de modifier cette politique de confidentialité comme nous le jugeons nécessaire ou approprié en raison d'exigences de conformité légale ou de changements dans nos pratiques commerciales. Si vous nous avez fourni une adresse e-mail, nous essaierons de vous informer, par e-mail à cette adresse, de tout changement important dans la manière dont nous utiliserons les informations personnellement identifiables.
       changes_policy_title: Modifications de cette politique de confidentialité

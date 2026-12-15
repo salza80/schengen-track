@@ -29,12 +29,12 @@
             .guide-hero-actions
               = link_to t('common.select_nationality'), '#nationality', class: 'btn btn-outline-light'
               - @country_choices.each do |choice|
-                = link_to choice.name, about_path(locale: I18n.locale) + "/#{choice.country_code}", class: 'btn btn-outline-light'
+                = link_to choice.name, passport_guide_path(locale: I18n.locale, nationality: choice.guide_slug), class: 'btn btn-outline-light'
           - elsif @country
             %h1#intro.mb-2
               = t('about.nationality.short_stay_heading', country: @country.name)
             %p.guide-hero-lead.mb-3
-              = nationality_visa_requirement_text(@country)
+              = @country.guidance_message
             .guide-hero-actions
               = link_to t('about.about.get_started'), days_path(locale: I18n.locale), class: "btn btn-add btn-lg btn-calendar-start", "aria-label": t('about.about.get_started')
               = link_to t('about.nationality.see_details'), '#nationality', class: 'btn btn-outline-light btn-lg guide-hero-secondary'
@@ -91,7 +91,9 @@
       - exempt = PassportCatalog.all.select { |passport| passport.requirement == 'visa_free' }
       - separator = t('about.about.country_separator')
       %p.mb-4.visa-exempt-countries= exempt.map(&:name).join(separator)
-      %p.mb-4= t('about.about.exempt_countries_conditions', countries: PassportCatalog.all.select(&:biometric_required).map(&:name).join(separator))
+      %p.mb-2.fw-semibold= t('passports.conditional')
+      %p.mb-3.conditional-passports= PassportCatalog.all.select(&:conditional?).map(&:name).join(separator)
+      %p.mb-2= t('passports.verify')
       %p.mb-4
         = link_to t('about.about.exempt_countries_official_link'), t('about.about.exempt_countries_official_url'), target: :_blank
       %p.mb-4

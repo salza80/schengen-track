@@ -58,9 +58,13 @@ module Schengen
             end
             row << visit.visa_overstay_days
           end
-          row << visit.schengen_days.to_s + "  of 90 days"
-          row << visit.schengen_days_remaining
-          row << visit.schengen_overstay_days
+          if @person.freedom_of_movement?
+            row.concat(%w[N/A N/A N/A])
+          else
+            row << visit.schengen_days.to_s + "  of 90 days"
+            row << visit.schengen_days_remaining
+            row << visit.schengen_overstay_days
+          end
           csv << row
         end
       end

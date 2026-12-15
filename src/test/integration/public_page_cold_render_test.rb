@@ -5,6 +5,7 @@ class PublicPageColdRenderTest < ActionDispatch::IntegrationTest
     '',
     '/about',
     '/about/American',
+    '/about/Georgian',
     '/blog/extended-schengen-stay',
     '/disclaimer',
     '/privacy',
@@ -50,6 +51,7 @@ class PublicPageColdRenderTest < ActionDispatch::IntegrationTest
     reset!
     reset_model_metadata!
     CountryCatalog.reset!
+    PassportCatalog.reset!
 
     queries = capture_database_queries { get path }
 

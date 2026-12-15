@@ -19,7 +19,7 @@ module CalculatorSidebarSummary
   end
 
   def calculate_status_summary_for_visits
-    return unless @days&.any?
+    return if current_person.freedom_of_movement? || @days.blank?
 
     today = Time.zone.today
     today_day = @days.find { |d| d.the_date == today }
@@ -32,7 +32,7 @@ module CalculatorSidebarSummary
     @status_summary = {
       current_days: today_day.schengen_days_count || 0,
       max_days: 90,
-      remaining_days: today_day.max_remaining_days || [90 - (today_day.schengen_days_count || 0), 0].max,
+      remaining_days: [90 - (today_day.schengen_days_count || 0), 0].max,
       status: if today_day.overstay?
                 'overstay'
               elsif (today_day.schengen_days_count || 0) >= 80

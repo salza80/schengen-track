@@ -66,6 +66,9 @@ class AppTest(unittest.TestCase):
         self.assertEqual(["user", "trips"], schema["required"])
         self.assertEqual("array", schema["properties"]["visas"]["type"])
         self.assertNotIn("visas", schema["required"])
+        for phrase in ("several passports", "Guam", "France", "scan", "Never default to US"):
+            self.assertIn(phrase, tool["description"])
+            self.assertIn(phrase, tools_by_name["list_supported_passports"]["description"])
         self.assertIn("US, GB, AU", schema["properties"]["user"]["properties"]["nationality"]["description"])
         self.assertIn("FR, DE", schema["properties"]["trips"]["items"]["properties"]["country_code"]["description"])
         self.assertIn("Entry and exit", schema["properties"]["trips"]["description"])
@@ -267,6 +270,32 @@ class AppTest(unittest.TestCase):
         self.assertEqual("mcp", captured["headers"]["x-schengen-agent-source"])
         self.assertEqual("agent-secret", captured["headers"]["x-schengen-agent-auth"])
         self.assertTrue(captured["headers"]["x-schengen-agent-client-id"])
+
+    def test_guidance_keeps_ordered_sources_and_handles_inapplicable_limits(self):
+        guidance = {
+            "message": "Conditions apply",
+            "conditions": [
+                {"text": "First note.", "url": "https://example.org/first"},
+                {"text": "Second note.", "url": "https://example.org/second"},
+            ],
+            "verify": "Verify requirements.",
+            "official_url": "https://example.org/policy",
+            "guide_url": "https://example.org/guide",
+        }
+        def formatted(status):
+            body = self.app.format_tool_response({"status": status, "passport_guidance": guidance})
+            return body.split("Raw calculation data:")[0]
+
+        message = formatted("safe")
+        self.assertIn("Conditions apply", message)
+        self.assertIn("First note. https://example.org/first\n- Second note. https://example.org/second", message)
+        guidance["conditions"] = []
+        self.assertIn("Verify requirements.\nhttps://example.org/policy", formatted("safe"))
+        guidance["message"] = "The standard limit does not apply."
+        message = formatted("not_applicable")
+        self.assertIn(guidance["message"], message)
+        self.assertNotIn("Days remaining", message)
+        self.assertNotIn("Next entry", message)
 
     def test_day_counts_do_not_imply_visa_eligibility_without_a_next_entry_date(self):
         message = self.app.format_tool_response({"status": "safe", "days_used": 0})

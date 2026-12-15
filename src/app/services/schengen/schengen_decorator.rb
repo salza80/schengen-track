@@ -22,10 +22,9 @@ module Schengen
     attr_accessor :schengen_days_exclude_shared_entry
 
     def schengen_days_remaining
-      return nil unless schengen_days
-      return 0 if visa_required? && visa_exists? == false
-      return 90 - schengen_days if schengen_days <= 90
-      0
+      return if schengen_days.nil? || person.freedom_of_movement?
+
+      [90 - schengen_days, 0].max
     end
 
     def schengen_overstay?

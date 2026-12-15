@@ -1,6 +1,8 @@
 ---
 fr:
   passports:
+    conditional: Sous conditions
+    exempt: Avec ce passeport, un visa de court séjour n’est généralement pas nécessaire.
     labels:
       BNO: Ressortissant britannique d’outre-mer (BNO)
       BOC: Citoyen britannique d’outre-mer (BOC)
@@ -8,6 +10,7 @@ fr:
       BPP: Personne sous protection britannique (BPP)
       GB: Citoyen britannique
       GBSUB: Sujet britannique
+    movement: La libre circulation s’applique. La règle habituelle des 90 jours sur 180 ne s’applique pas.
     notes:
       biometric: L’exemption exige un passeport biométrique conforme.
       georgia_official: L’exemption est temporairement suspendue pour les passeports géorgiens diplomatiques, de service et officiels.
@@ -16,3 +19,6 @@ fr:
       macao: L’exemption concerne les passeports de la RAS de Macao.
     picker: Passeport utilisé pour le voyage
     place: "%{place} ne suffit pas à identifier un passeport. Choisissez la nationalité et le statut indiqués sur votre document de voyage."
+    required: Avec ce passeport, un visa Schengen de court séjour est généralement nécessaire.
+    source: Source officielle
+    verify: Ces indications concernent les passeports ordinaires et les courts séjours. Les règles peuvent varier selon votre situation. Consultez les sources officielles avant de voyager.

@@ -1,6 +1,8 @@
 ---
 de:
   passports:
+    conditional: Es gelten Bedingungen
+    exempt: Mit diesem Reisepass ist für Kurzaufenthalte in der Regel kein Visum erforderlich.
     labels:
       BNO: Britischer Staatsangehöriger (Übersee) (BNO)
       BOC: Britischer Überseebürger (BOC)
@@ -8,6 +10,7 @@ de:
       BPP: Britische Schutzperson (BPP)
       GB: Britischer Staatsbürger
       GBSUB: Britischer Untertan
+    movement: Es gilt Freizügigkeit. Die übliche 90/180-Tage-Regel gilt nicht.
     notes:
       biometric: Die Befreiung setzt einen anerkannten biometrischen Reisepass voraus.
       georgia_official: Die Befreiung ist für georgische Diplomaten-, Dienst- und amtliche Pässe vorübergehend ausgesetzt.
@@ -16,3 +19,6 @@ de:
       macao: Die Befreiung gilt für Reisepässe der Sonderverwaltungsregion Macau.
     picker: Reisepass für diese Reise
     place: "%{place} allein bestimmt den Reisepass nicht. Wählen Sie die Staatsangehörigkeit und den Status aus Ihrem Reisedokument."
+    required: Mit diesem Reisepass ist für Kurzaufenthalte in der Regel ein Schengen-Visum erforderlich.
+    source: Offizielle Quelle
+    verify: Diese Hinweise gelten für gewöhnliche Reisepässe und Kurzaufenthalte. Je nach persönlicher Situation können andere Regeln gelten. Prüfen Sie vor der Reise die offiziellen Vorschriften.

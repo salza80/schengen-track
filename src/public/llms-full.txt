@@ -50,7 +50,7 @@ Working example:
 }
 ```
 
-For MCP clients, use `list_supported_passports` or `schengen://supported-passports` for passport categories and `list_supported_countries` or `schengen://supported-countries` for destinations. Day-count results do not confirm visa eligibility.
+For MCP clients, use `list_supported_passports` or `schengen://supported-passports` for passport categories and `list_supported_countries` or `schengen://supported-countries` for destinations. Day-count results do not confirm visa eligibility or permission to enter. Relay passport_guidance, including each condition with its official URL, even when there are no notes. Never ask for a passport number. When status is not_applicable, explain that the standard limit does not apply. For other travellers days_remaining is the balance on reference_date, which can differ from a future maximum stay.
 
 ## What The Site Is Useful For
 

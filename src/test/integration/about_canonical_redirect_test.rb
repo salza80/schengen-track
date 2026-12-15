@@ -42,8 +42,8 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
       assert_select '#user_nationality_id option[selected]', count: 1
       assert_select "#user_nationality_id option[value='#{code}'][selected]", text: country.name
       assert_select 'h1', text: /#{Regexp.escape(country.name)}/
-      expected = { 'DM' => /exempt/, 'WS' => /exempt/ }
-      assert_select '.guide-hero-lead', text: expected.fetch(code, /must apply/)
+      expected = { 'DM' => /generally not required/, 'WS' => /generally not required/ }
+      assert_select '.guide-hero-lead', text: expected.fetch(code, /generally required/)
     end
   end
 
@@ -58,8 +58,9 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
     get '/en/about/UA'
     assert_redirected_to '/en/about/Ukrainian'
     follow_redirect!
-    assert_select '.guide-hero-lead, .nationality-result-card p:first-of-type', text: /biometric/, count: 2
-    assert_select 'meta[name="description"][content*="biometric"]'
+    assert_select '.guide-hero-lead, .nationality-result-card p:first-of-type', text: /Conditions apply/, count: 2
+    assert_select 'meta[name="description"][content*="Conditions apply"]'
+    assert_select '.passport-conditions li', text: /biometric/, count: 1
   end
 
   test 'citizenship selector has a stable visible label and no selection on the generic page' do
@@ -271,6 +272,13 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
                     text: 'support@schengen-calculator.com', count: 1
       refute_match(/support@company/i, response.body)
     end
+  end
+
+  test 'the Guide describes BOTC as a passport category rather than a country' do
+    get '/en/about/GB-BOTC'
+    assert_response :success
+    subjects = json_ld_objects.flat_map { |object| Array(object['about']) }
+    assert_includes subjects, { '@type' => 'Thing', 'name' => PassportCatalog.find_by_code('GB-BOTC').name }
   end
 
   private

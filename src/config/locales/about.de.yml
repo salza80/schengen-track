@@ -65,7 +65,6 @@ de:
       eu_visa_policy_link: Listen der Europäischen Kommission zu visumpflichtigen und visumbefreiten Ländern
       european_commission_link: Europäische Kommission
       european_commission_website_link: Website der Europäischen Kommission
-      exempt_countries_conditions: 'Für visumfreie Kurzaufenthalte ist bei folgenden Ländern ein biometrischer Reisepass erforderlich: %{countries}. Weitere Passbedingungen sind möglich. Prüfen Sie vor der Reise die offiziellen EU-Vorschriften.'
       exempt_countries_official_link: Offizielle EU-Verordnung zu Visabestimmungen
       exempt_countries_official_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02018R1806-20251230
       faq:
@@ -156,7 +155,7 @@ de:
           title: Länder außerhalb des Schengen-Raums
         title: Einschränkungen
       more_information_link: GOV.UK-Hinweise für Reisen in den Schengen-Raum
-      nationality_dependent_visa_requirement: 'Je nach Ihrer Nationalität müssen Sie möglicherweise ein Kurzzeit-Schengen-Visum beantragen, bevor Sie in den Schengen-Raum einreisen können. Die EU hat eine Liste von Ländern, deren Bürger ein Visum beantragen müssen, und eine Liste von Ländern, die von dieser Anforderung befreit sind. Die aktuelle offizielle Liste finden Sie in der unten verlinkten EU-Verordnung. Die folgenden visumbefreiten Länder und Gebiete sind in den aktuellen Daten dieses Rechners enthalten:'
+      nationality_dependent_visa_requirement: Reisepässe, die für Kurzaufenthalte in der Regel von der Visumpflicht befreit sind
       nationality_requirements_link: Schengen-Anforderungen für meine Nationalität
       nationality_section:
         heading: Schengen- / Europäische touristische Reiseeinreise- und Aufenthaltsanforderungen für meine Nationalität
@@ -259,11 +258,6 @@ de:
       see_details: Alle Anforderungen ansehen
       short_stay_heading: "%{country}: Kurzaufenthalts-Visabestimmungen"
       tourist_travel_requirements_title: Schengen / Europäische Touristenreise Einreise- und Aufenthaltsbestimmungen für %{nationality_plural}
-      visa_exempt: Nein. Personen aus %{country} sind von der Pflicht befreit, vor der Einreise ein Schengen-Visum zu erhalten.
-      visa_exempt_biometric: Für %{country} gilt die Visumbefreiung für Kurzaufenthalte nur mit einem geeigneten biometrischen Standardreisepass.
-      visa_not_required: Nein. Personen aus %{country} haben innerhalb der EU Freizügigkeit.
-      visa_passport_dependent: Die Angabe „%{country}“ allein bestimmt keine Visumpflicht. Prüfen Sie die Staatsangehörigkeit und den Status in Ihrem Reisepass. Bei dieser Auswahl berechnet der Rechner nur die Aufenthaltstage.
-      visa_required: Ja. Personen aus %{country} müssen vor der Einreise in den Schengen-Raum ein Schengen-Visum für Kurzaufenthalte beantragen.
     privacy:
       changes_policy_content: Wir behalten uns das Recht vor, diese Datenschutzrichtlinie zu ändern, wenn dies aufgrund rechtlicher Anforderungen oder Änderungen unserer Geschäftspraktiken erforderlich oder angemessen ist. Wenn Sie uns Ihre E-Mail-Adresse zur Verfügung gestellt haben, werden wir versuchen, Sie per E-Mail an diese Adresse über jede wesentliche Änderung in Bezug darauf zu informieren, wie wir personenbezogene Daten verwenden werden.
       changes_policy_title: Änderungen dieser Datenschutzrichtlinie

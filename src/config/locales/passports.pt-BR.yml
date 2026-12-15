@@ -1,6 +1,8 @@
 ---
 pt-BR:
   passports:
+    conditional: Há condições
+    exempt: Com este passaporte, em geral não é necessário visto para estadias curtas.
     labels:
       BNO: Nacional britânico ultramarino (BNO)
       BOC: Cidadão britânico ultramarino (BOC)
@@ -8,6 +10,7 @@ pt-BR:
       BPP: Pessoa sob proteção britânica (BPP)
       GB: Cidadão britânico
       GBSUB: Súdito britânico
+    movement: Aplica-se a livre circulação. O limite habitual de 90 dias em 180 não se aplica.
     notes:
       biometric: A isenção exige um passaporte biométrico que atenda aos requisitos.
       georgia_official: A isenção está temporariamente suspensa para passaportes diplomáticos, de serviço e oficiais da Geórgia.
@@ -16,3 +19,6 @@ pt-BR:
       macao: A isenção se aplica aos passaportes da RAE de Macau.
     picker: Passaporte que você usará na viagem
     place: "%{place} não basta para identificar um passaporte. Escolha a nacionalidade e o status indicados no documento de viagem."
+    required: Com este passaporte, em geral é necessário um visto Schengen de curta duração.
+    source: Fonte oficial
+    verify: Estas orientações se referem a passaportes comuns e estadias curtas. Os requisitos podem variar conforme sua situação. Confira as regras oficiais antes de viajar.

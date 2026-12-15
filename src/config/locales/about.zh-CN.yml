@@ -65,7 +65,6 @@ zh-CN:
       eu_visa_policy_link: 欧盟委员会需签证与免签国家名单
       european_commission_link: 欧洲委员会
       european_commission_website_link: 欧洲委员会网站
-      exempt_countries_conditions: 以下国家的公民短期免签入境须持生物识别护照：%{countries}。护照可能还须符合其他要求。请在出行前查阅欧盟官方规定。
       exempt_countries_official_link: 签证要求官方欧盟法规
       exempt_countries_official_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02018R1806-20251230
       faq:
@@ -156,7 +155,7 @@ zh-CN:
           title: 申根区外的国家
         title: 限制
       more_information_link: GOV.UK 申根区旅行指南
-      nationality_dependent_visa_requirement: 根据您的国籍，您可能需要在进入申根区之前申请申根短期签证。欧盟列出了必须申请签证的国家以及免除此要求的国家名单。有关当前官方名单，请参阅下方链接的欧盟法规。本计算器当前数据中包含以下免签国家和地区：
+      nationality_dependent_visa_requirement: 短期停留通常可免签的普通护照
       nationality_requirements_link: 我国籍的申根要求
       nationality_section:
         heading: 我的国籍的申根 / 欧洲旅游入境和停留要求
@@ -259,11 +258,6 @@ zh-CN:
       see_details: 查看完整要求
       short_stay_heading: "%{country}：短期签证要求"
       tourist_travel_requirements_title: "%{nationality_plural}的申根/欧洲旅游入境和停留要求"
-      visa_exempt: 不需要。%{country}的人在入境前免除申请申根签证的要求。
-      visa_exempt_biometric: "%{country}的短期免签政策仅适用于符合要求的普通生物识别护照。"
-      visa_not_required: 不需要。%{country}的人在欧盟内有自由移动权。
-      visa_passport_dependent: 仅凭“%{country}”无法确定是否需要签证。请核对护照上注明的国籍和身份。选择此项时，计算器仅计算停留天数。
-      visa_required: 是的。%{country}的人必须在进入申根区之前申请短期申根签证。
     privacy:
       changes_policy_content: 我们保留根据法律遵守要求或业务实践变化的必要性或适当性更改本隐私政策的权利。如果您向我们提供了电子邮件地址，我们将尽力通过发送电子邮件至该地址通知您任何重大变更我们将如何使用个人身份信息。
       changes_policy_title: 本隐私政策的变更

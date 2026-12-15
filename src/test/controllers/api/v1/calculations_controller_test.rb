@@ -349,8 +349,18 @@ module Api
 
         error = JSON.parse(response.body).fetch('errors').first
         assert_equal 'invalid_input', error['code']
-        assert_equal 'base', error['field']
+        assert_equal 'trips[0].country_code', error['field']
         assert_match(/country_code/, error['message'])
+      end
+
+      test 'rejects arrays in place of a traveller object' do
+        [[], [{ nationality: 'US' }]].each do |user|
+          post api_v1_calculations_path, params: calculation_payload.merge(user: user), as: :json
+          assert_response :unprocessable_entity
+          error = response.parsed_body.fetch('errors').first
+          assert_equal 'user.nationality', error.fetch('field')
+          assert_includes error.fetch('message'), 'list_supported_passports'
+        end
       end
 
       test 'returns structured validation error for missing nationality' do
@@ -365,7 +375,7 @@ module Api
         error = JSON.parse(response.body).fetch('errors').first
         assert_equal 'missing_nationality', error['code']
         assert_equal 'user.nationality', error['field']
-        assert_match(/nationality is required/, error['message'])
+        assert_match(/list_supported_passports/, error['message'])
       end
 
       test 'rejects object-shaped trips without creating a guest account' do

@@ -149,7 +149,7 @@ class CalculatorTest < ActiveSupport::TestCase
     assert_equal false, a.visa_exists?
     
     assert_equal 7, a.schengen_days
-    assert_equal 0, a.schengen_days_remaining
+    assert_equal 83, a.schengen_days_remaining
   end
 
    test 'enter exit on same day' do

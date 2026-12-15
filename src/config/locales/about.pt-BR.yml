@@ -5,9 +5,8 @@ pt-BR:
       90_days_definition_blockquote: "“90 days in any 180-day period […]“. “A data de entrada será considerada como o primeiro dia de permanência no território dos Estados-Membros e a data de saída será considerada como o último dia de permanência no território dos Estados-Membros. Os períodos de permanência autorizados sob uma autorização de residência ou visto de longa duração não serão levados em conta no cálculo da duração da permanência no território dos Estados-Membros.”\n"
       abolished_internal_borders: Tendo abolido suas fronteiras internas, os Estados Schengen possuem um acordo de fronteira externa comum com base nas regras do Schengen. Isso torna muito conveniente para turistas viajarem entre os países incluídos na área Schengen. No entanto, é importante entender as regras sobre qual visto é necessário antes de entrar na área (se houver), e quanto tempo você pode permanecer.
       additional_requirements:
-        first_paragraph: Alguns países têm acordos adicionais de isenção de visto com países dentro da área Schengen, permitindo uma permanência adicional de 90 dias em um período de 180 dias; no entanto, isso será incluído nos 90 dias para outros países Schengen. Esses acordos adicionais são frequentemente pouco conhecidos pelos viajantes!
-        heading: Acordos Adicionais de Isenção de Visto
-        second_paragraph: Atualmente, a calculadora Schengen não leva em conta Acordos Adicionais de Isenção de Visto. Por favor, faça sua própria pesquisa sobre isso.
+        description: Alguns países têm acordos bilaterais específicos de isenção de visto. A calculadora não leva esses acordos em conta. Consulte a autoridade de imigração ou o consulado do país de destino.
+        heading: Acordos bilaterais de isenção de visto
       airport_transit_guidance_link: Informações oficiais sobre visto de trânsito aeroportuário
       blog_link_intro: 'Para alguma inspiração sobre como usar a calculadora para uma viagem prolongada pela Europa:'
       button_text: Abrir o Calendário Schengen
@@ -253,8 +252,6 @@ pt-BR:
       see_all_faqs: Ver todas as perguntas frequentes
     link: Sobre
     nationality:
-      additional_visa_waiver_description: "%{country} tem acordos adicionais de isenção de visto com alguns países Schengen. Esses acordos podem permitir que você permaneça na Área Schengen por mais de 90 dias. Tenha cautela se pretende fazer isso e busque orientação antes de viajar. Observe que a Calculadora Schengen não leva acordos adicionais de isenção de visto em conta em seus cálculos.\n"
-      additional_visa_waiver_title: "%{country} tem acordos adicionais de isenção de visto?"
       calculation_description: |
         Pessoas de %{country} usam o cálculo Schengen para determinar por quanto tempo podem permanecer na zona Schengen.
         A regra é definida como:
@@ -262,7 +259,6 @@ pt-BR:
         Consulte %{european_commision_link} para mais informações.
       european_commision_link: Comissão Europeia
       length_of_stay_calculation_title: Como %{nationality_plural} calculam sua duração permitida de permanência?
-      no_additional_visa_waiver_description: Não. %{country} não tem acordos adicionais de isenção de visto com países da Área Schengen.
       see_details: Ver todos os requisitos
       short_stay_heading: "%{country}: requisitos de visto de curta duração"
       tourist_travel_requirements_title: Requisitos de entrada e duração de estadia turística Schengen / Europa para %{nationality_plural}

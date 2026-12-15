@@ -118,12 +118,11 @@
       %p.mb-4
         = t('about.about.uk_citizens_can_use', date: l(Time.new(2021, 1, 1), format: :mid))
         = link_to t('about.about.more_information_link'), ApplicationController::UK_SCHENGEN_TRAVEL_SOURCE_URL, target: :_blank
-      %h3#additional.mb-4
-        = t('about.about.additional_requirements.heading')
-      %p.mb-4
-        = t('about.about.additional_requirements.first_paragraph')
-      %p.mb-4
-        = t('about.about.additional_requirements.second_paragraph')
+      - unless @country
+        %h3#additional.mb-4
+          = t('about.about.additional_requirements.heading')
+        %p.mb-4
+          = t('about.about.additional_requirements.description')
       %a.nationality_anchor#nationality.mb-4
       .guide-nationality-card.mb-4
         %h2.mt-0.mb-3

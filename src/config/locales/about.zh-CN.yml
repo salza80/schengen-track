@@ -5,9 +5,8 @@ zh-CN:
       90_days_definition_blockquote: "“180天内的任何90天[…]”。“入境日期应视为在成员国领土停留的第一天，而出境日期应视为在成员国领土停留的最后一天。根据居留许可证或长期签证授权的停留期不计入在成员国领土停留的时间计算中。”\n"
       abolished_internal_borders: 虽然已废除了内部边界，但申根国家根据申根规则达成了共同的外部边界协议。这使得游客在包括在申根区内的国家之间旅行非常方便。然而，重要的是要了解进入该地区（如果有）所需的签证规则以及您可以停留的时间长短。
       additional_requirements:
-        first_paragraph: 一些国家与申根区内的国家有额外的签证豁免协议，允许在180天期间额外停留90天；但是，这将包含在其他申根国家的90天中。这些额外的协议通常为游客所知甚少！
-        heading: 额外签证豁免协议
-        second_paragraph: 目前，申根计算器不考虑额外的签证豁免协议。请通过自己的研究进行跟进。
+        description: 部分目的地国家另有双边免签协定。计算器不考虑这些协定。请向目的地国家的移民部门或领事馆咨询。
+        heading: 双边免签协定
       airport_transit_guidance_link: 机场过境签证官方指南
       blog_link_intro: 有关在欧洲进行长时间旅行并使用计算器的一些灵感：
       button_text: 打开申根日历
@@ -251,8 +250,6 @@ zh-CN:
       see_all_faqs: 查看全部常见问题
     link: 关于
     nationality:
-      additional_visa_waiver_description: "%{country}与一些申根国家签订了额外的签证豁免协议。这些协议可能允许您在申根区停留时间超过90天。如果您计划这样做，请务必谨慎，并在出行前寻求建议。请注意，申根计算器在计算中不考虑额外的签证豁免协议。\n"
-      additional_visa_waiver_title: "%{country}是否与其他国家签订了任何额外的签证豁免协议？"
       calculation_description: |
         %{country}的人在计算在申根区可以停留多久时必须使用申根计算方式。
         这被定义为：
@@ -260,7 +257,6 @@ zh-CN:
         更多信息请参见%{european_commision_link}。
       european_commision_link: 欧洲委员会
       length_of_stay_calculation_title: "%{nationality_plural}在计算允许停留期限时需要使用哪种计算方式？"
-      no_additional_visa_waiver_description: 没有。%{country}与申根区国家没有签订任何额外的签证豁免协议。
       see_details: 查看完整要求
       short_stay_heading: "%{country}：短期签证要求"
       tourist_travel_requirements_title: "%{nationality_plural}的申根/欧洲旅游入境和停留要求"

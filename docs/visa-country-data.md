@@ -50,25 +50,47 @@ choose a document. The Guide keeps their URLs and asks for the actual passport.
 | AS EH | American Samoa and Western Sahara require the actual document and status. See [US nationality guidance](https://travel.state.gov/content/travel/en/legal/travel-legal-considerations/Relinquishing-US-Nationality/Dual-Nationality.html) and the [Commission recognition list](https://home-affairs.ec.europa.eu/document/travel-documents-issued-third-countries-and-territorial-entities-part-i_en). Recognition alone does not grant exemption. |
 | FO GL | Ask for the [Danish document](https://um.dk/nederlandene/nl/reis-en-verblijf/faq/). Keep `DK-FO` conditional given the [Faroe Islands protocol](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL%3A1972%3A073%3AFULL#page=166). Keep `DK-GL` distinct under [Greenland’s EU arrangements](https://international-partnerships.ec.europa.eu/countries-obsolete/greenland_en). |
 
-## Staging rehearsal and rollback
+## Automatic passport backfill (#368)
 
-1. Keep the existing app-first deployment. Wait for schema migration and reference import
-   before testing writes. A brief interruption is possible. Deployment never runs the backfill.
-2. Run `bundle exec rails passports:backfill` for a dry run. Sum all buckets and compare
-   with the people count. Review missing, unknown, unmatched and conflicting values.
-   A primary traveller with conflicting account and traveller values needs confirmation.
-   Never fill a blank from the account. Report only aggregates.
-3. On staging only, run `APPLY=yes bundle exec rails passports:backfill`. Compare trip and
-   visa IDs, dates, associations and counts privately before and after. Rerun after edits.
-   Matched rows move to selected. Recheck any changed rows. Preserve original columns.
-4. Before #356, pin the deployed #354 commit as rollback candidate. The earlier master
-   can show stale values or default to US and is unsafe. Create a BOTC traveller, change
-   one US traveller to BOTC and retain an unchanged US control and unresolved Guam.
-   Reconcile any intervening legacy writes. Deploy the candidate against the same database,
-   open all four profiles, then restore the newer app. Verify both BOTC selections survive,
-   the control stays US, Guam prompts without guidance, and trips and visas are unchanged.
-   Record the exact tested SHA, revision, counts and outcomes in the PR and release notes.
-   Stop the cutover if these checks fail. Production backfill requires separate authorization.
+The normal deployment runs migration `20261215130000` once per database, before
+the reference import. It fills blank `people.passport_category_id` values for all
+registered accounts and guests with `users.updated_at` at or after the 14-day
+cutoff. The timestamp belongs to the account, not the traveller. Opening a page
+does not necessarily refresh it. The update leaves both timestamps unchanged.
+
+The migration uses the 199 unambiguous legacy matches frozen from the reviewed
+passport CSV at revision `8fb1fa44554c15fa6e580b595c00e6f0b5107241bc5a40f42880534390af7b60`.
+The historical snapshot supports upgrades from before the passport schema even
+after #360 removes the runtime crosswalk. Keep it unchanged when the live catalog
+evolves. On a populated database, missing reference rows are inserted by code.
+The regular import then refreshes the complete catalog. A clean install with no
+people skips the data update and relies on that import.
+
+### Verification and rollback
+
+1. On a database with the current catalog already imported, the optional
+   `bundle exec rails passports:backfill` dry run reports eligible travellers by
+   legacy code. The temporary task uses the live crosswalk and the same cutoff
+   and SQL. No manual apply step is required.
+2. In the **Run database migrations** step, check the **Passport backfill**
+   totals. They cover eligible profiles only. Older guest accounts are excluded.
+   `matched` counts newly populated references, `selected` counts preserved choices,
+   `conflict` counts primary/account disagreements, and `unmatched` includes missing
+   and unmapped nationalities. Review any `changed` rows skipped after a concurrent
+   edit. Later deployments that have already run this migration omit these totals.
+3. On staging, verify a second dry run finds no remaining eligible matches,
+   allowing for intervening writes. Compare aggregate counts and private snapshots
+   of trip and visa IDs, dates and associations before and after deployment.
+   Check a new BOTC traveller, a US traveller edited to BOTC, an unchanged US
+   control, and unresolved Guam. Preserve existing choices and legacy fields.
+   Older guests retain the current legacy fallback. Once it is removed, an
+   unresolved traveller must choose a passport before seeing results.
+4. For rollback, restore the previous passport-aware app and MCP images
+   (`013d0ec2` for #368) against the same database. Recheck the profiles and trips
+   before restoring the new images. Never clear passport selections on rollback.
+   The migration cannot distinguish a copied value from a later user choice.
+   Record the staging evidence before #355. Production rollout requires separate
+   authorization and automatically includes the migration.
 
 ## Release notes for #356
 

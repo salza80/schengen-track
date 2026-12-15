@@ -53,12 +53,23 @@ module Lambda
             end
 
             log_task_message("Starting database migrations (attempt #{attempt})")
-            run_rake('db:migrate')
+            attempt_logs.concat(migrate_with_reports)
             log_task_message("Database migrations completed (attempt #{attempt})")
             attempt_logs
           end
         end
         { success: true, logs: logs.compact }
+      end
+
+      def migrate_with_reports
+        reports = []
+        subscriber = lambda do |_name, _start, _finish, _id, payload|
+          reports << "Passport backfill: #{payload.fetch(:totals).to_json}"
+        end
+        ActiveSupport::Notifications.subscribed(subscriber, 'passport_backfill.migration') do
+          run_rake('db:migrate')
+        end
+        reports
       end
 
       def guest_cleanup(event)

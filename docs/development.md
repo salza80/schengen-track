@@ -18,7 +18,7 @@ Production uses [AWS Systems Manager Parameter Store](../deployment/docs/aws-set
 
 [Country XML](../src/db/data/countries.xml) defines destinations and Schengen membership dates.
 The [passport catalog](../src/db/data/passports.csv) defines traveller choices. Follow the
-[visa data guide](visa-country-data.md) for sources, exclusions and the migration rehearsal.
+[visa data guide](visa-country-data.md) for sources, exclusions and the automatic passport backfill.
 After applying migrations and editing inputs, run from `src` in this order.
 
 ```sh

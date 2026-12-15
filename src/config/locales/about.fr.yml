@@ -5,9 +5,8 @@ fr:
       90_days_definition_blockquote: "« 90 jours sur toute période de 180 jours […] ». « La date d'entrée est considérée comme le premier jour de séjour sur le territoire des États membres et la date de sortie comme le dernier jour de séjour sur le territoire des États membres. Les périodes de séjour autorisées au titre d'un titre de séjour ou d'un visa de long séjour ne sont pas prises en compte dans le calcul de la durée du séjour sur le territoire des États membres. »\n"
       abolished_internal_borders: Bien qu'ils aient aboli leurs frontières internes, les États Schengen ont un accord de frontières externes communes sur la base des règles Schengen. Cela rend très pratique pour les touristes de voyager entre les pays inclus dans l'espace Schengen. Cependant, il est important de comprendre les règles concernant le visa requis avant d'entrer dans l'espace (le cas échéant) et la durée de votre séjour autorisé.
       additional_requirements:
-        first_paragraph: Certains pays ont des accords d'exonération de visa supplémentaires avec des pays de l'espace Schengen qui permettent un séjour supplémentaire de 90 jours sur une période de 180 jours ; toutefois, cela sera inclus dans les 90 jours pour les autres pays Schengen. Ces accords supplémentaires sont souvent peu connus des voyageurs !
-        heading: Accords d'exonération de visa supplémentaires
-        second_paragraph: Actuellement, la calculatrice Schengen ne prend pas en compte les accords d'exonération de visa supplémentaires. Veuillez faire vos propres recherches à ce sujet.
+        description: Certains pays ont conclu des accords bilatéraux spécifiques d’exemption de visa. Le calculateur ne tient pas compte de ces accords. Renseignez-vous auprès des services d’immigration ou du consulat du pays de destination.
+        heading: Accords bilatéraux d’exemption de visa
       airport_transit_guidance_link: Informations officielles sur le visa de transit aéroportuaire
       blog_link_intro: 'Pour quelques inspirations sur l''utilisation de la calculatrice pour un voyage prolongé en Europe :'
       button_text: Ouvrir le calendrier Schengen
@@ -251,8 +250,6 @@ fr:
       see_all_faqs: Voir toutes les FAQ
     link: À propos
     nationality:
-      additional_visa_waiver_description: "%{country} a des accords d'exonération de visa supplémentaires avec certains pays Schengen. Ces accords peuvent vous permettre de rester dans l'espace Schengen pendant plus de 90 jours. Vous devez faire preuve de prudence si vous envisagez de le faire et demander conseil avant de voyager. Veuillez noter que la calculatrice Schengen ne prend pas en compte les accords d'exonération de visa supplémentaires dans ses calculs.\n"
-      additional_visa_waiver_title: "%{country} a-t-il des accords d'exonération de visa supplémentaires ?"
       calculation_description: |
         Les personnes de %{country} utilisent le calcul Schengen lors du calcul de la durée de leur séjour dans l'espace Schengen.
         Cela se définit comme suit :
@@ -260,7 +257,6 @@ fr:
         Voir %{european_commision_link} pour plus d'informations.
       european_commision_link: Commission européenne
       length_of_stay_calculation_title: Comment les %{nationality_plural} calculent-ils leur durée de séjour autorisée ?
-      no_additional_visa_waiver_description: Non. %{country} n'a aucun accord d'exonération de visa supplémentaire avec les pays de l'espace Schengen.
       see_details: Voir toutes les exigences
       short_stay_heading: "%{country} : exigences de visa de court séjour"
       tourist_travel_requirements_title: Exigences d'entrée et de durée de séjour touristique Schengen / Europe pour les %{nationality_plural}

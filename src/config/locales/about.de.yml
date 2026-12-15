@@ -5,9 +5,8 @@ de:
       90_days_definition_blockquote: "„90 Tage in einem Zeitraum von 180 Tagen [...]“. „Der Einreisetag gilt als erster Tag des Aufenthalts auf dem Gebiet der Mitgliedstaaten und der Ausreisetag gilt als letzter Tag des Aufenthalts auf dem Gebiet der Mitgliedstaaten. Aufenthaltszeiten, die durch eine Aufenthaltserlaubnis oder ein Visum für langfristige Aufenthalte autorisiert sind, werden bei der Berechnung der Aufenthaltsdauer auf dem Gebiet der Mitgliedstaaten nicht berücksichtigt.“\n"
       abolished_internal_borders: Obwohl sie ihre inneren Grenzen abgeschafft haben, haben die Schengen-Staaten ein gemeinsames externes Grenzabkommen auf der Grundlage von Schengen-Regeln. Dies macht es für Touristen sehr bequem, zwischen den Ländern des Schengen-Raums zu reisen. Es ist jedoch wichtig zu verstehen, welche Visa vor dem Eintritt in das Gebiet (falls vorhanden) erforderlich sind und wie lange Sie bleiben können.
       additional_requirements:
-        first_paragraph: Einige Länder haben zusätzliche Visabefreiungsabkommen mit Ländern im Schengen-Raum, die einen zusätzlichen Aufenthalt von 90 Tagen in einem Zeitraum von 180 Tagen ermöglichen. Dies wird jedoch in den 90 Tagen für andere Schengen-Länder berücksichtigt. Diese zusätzlichen Abkommen sind den Reisenden oft wenig bekannt!
-        heading: Zusätzliche Visabefreiungsabkommen
-        second_paragraph: Derzeit berücksichtigt der Schengen-Rechner keine zusätzlichen Visabefreiungsabkommen. Bitte recherchieren Sie dies selbst weiter.
+        description: Einige Reiseländer haben eigene bilaterale Abkommen zur Visumbefreiung geschlossen. Der Rechner berücksichtigt diese Abkommen nicht. Erkundigen Sie sich bei der Einwanderungsbehörde oder dem Konsulat Ihres Reiselandes.
+        heading: Bilaterale Abkommen zur Visumbefreiung
       airport_transit_guidance_link: Offizielle Hinweise zum Flughafentransitvisum
       blog_link_intro: 'Für etwas Inspiration zur Verwendung des Rechners für eine ausgedehnte Reise in Europa:'
       button_text: Öffnen Sie den Schengen-Kalender
@@ -251,8 +250,6 @@ de:
       see_all_faqs: Alle FAQs ansehen
     link: Über uns
     nationality:
-      additional_visa_waiver_description: "%{country} hat zusätzliche Visa-Waiver-Vereinbarungen mit einigen Schengen-Ländern. Diese Vereinbarungen können es Ihnen ermöglichen, länger als 90 Tage im Schengen-Raum zu bleiben. Wenn Sie dies planen, sollten Sie Vorsicht walten lassen und vor Reiseantritt Rat einholen. Beachten Sie, dass der Schengen-Rechner zusätzliche Visa-Waiver-Vereinbarungen nicht in seine Berechnungen einbezieht.\n"
-      additional_visa_waiver_title: Hat %{country} zusätzliche Visa-Waiver-Vereinbarungen?
       calculation_description: |
         Personen aus %{country} verwenden die Schengen-Berechnung, wenn sie die Aufenthaltsdauer in der Schengen-Zone berechnen.
         Diese ist definiert als:
@@ -260,7 +257,6 @@ de:
         Weitere Informationen finden Sie unter %{european_commision_link}.
       european_commision_link: Europäische Kommission
       length_of_stay_calculation_title: Wie berechnen %{nationality_plural} ihre erlaubte Aufenthaltsdauer?
-      no_additional_visa_waiver_description: Nein. %{country} hat keine zusätzlichen Visa-Waiver-Vereinbarungen mit Ländern im Schengen-Raum.
       see_details: Alle Anforderungen ansehen
       short_stay_heading: "%{country}: Kurzaufenthalts-Visabestimmungen"
       tourist_travel_requirements_title: Schengen / Europäische Touristenreise Einreise- und Aufenthaltsbestimmungen für %{nationality_plural}

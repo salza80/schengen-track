@@ -7,9 +7,5 @@
   %p.mb-4
     = raw(t('about.nationality.calculation_description', country: @country.name, european_commision_link: link_to(t('about.nationality.european_commision_link'), 'https://home-affairs.ec.europa.eu/policies/schengen/border-crossing_en')))
 
-  %h4= t('about.nationality.additional_visa_waiver_title', country: @country.name)
-  %p.mb-0
-    - if @country.additional_visa_waiver
-      = t('about.nationality.additional_visa_waiver_description', country: @country.name)
-    - else
-      = t('about.nationality.no_additional_visa_waiver_description', country: @country.name)
+  %h4#additional= t('about.about.additional_requirements.heading')
+  %p.mb-0= t('about.about.additional_requirements.description')

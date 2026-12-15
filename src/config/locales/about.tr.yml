@@ -5,9 +5,8 @@ tr:
       90_days_definition_blockquote: '"180 günlük herhangi bir dönemde 90 gün […]". "Giriş tarihi, birinci gün olarak kabul edilecek ve çıkış tarihi, AB ülkelerinin topraklarında kalınan son gün olarak kabul edilecektir. İkamet izni veya uzun süreli vize kapsamında verilen kalış süreleri, AB ülkelerinin topraklarında kalınan sürenin hesaplanmasında dikkate alınmayacaktır."'
       abolished_internal_borders: Schengen Ülkeleri, iç sınırlarını kaldırmalarına rağmen, Schengen kuralları temelinde ortak bir dış sınır anlaşmasına sahiptir. Bu, turistlerin Schengen bölgesindeki ülkeler arasında seyahat etmesini çok uygun hale getirir. Bununla birlikte, bölgeye girişte (varsa) gereken vize türleri ve ne kadar süreyle kalabileceğiniz konusundaki kuralları anlamanız önemlidir.
       additional_requirements:
-        first_paragraph: Bazı ülkeler, Schengen bölgesi ülkeleri ile ek vize muafiyet anlaşmalarına sahiptir ve bu anlaşmalarla 180 günlük bir dönemde ek 90 gün kalabilirler; ancak, bu diğer Schengen ülkelerindeki 90 gün içindedir. Bu ek anlaşmalar genellikle gezginler tarafından pek bilinmemektedir!
-        heading: Ek Vize Muafiyet Anlaşmaları
-        second_paragraph: Şu anda, Schengen hesap makinesi Ek Vize Muafiyet Anlaşmalarını dikkate almamaktadır. Lütfen bununla ilgili kendi araştırmanızı yapın.
+        description: Bazı ülkelerin ayrı ikili vize muafiyeti anlaşmaları vardır. Hesaplama aracı bu anlaşmaları dikkate almaz. Gideceğiniz ülkenin göç idaresine veya konsolosluğuna danışın.
+        heading: İkili vize muafiyeti anlaşmaları
       airport_transit_guidance_link: Havalimanı transit vizesi hakkında resmî bilgi
       blog_link_intro: 'Avrupa''da uzun bir seyahat için hesap makinesini nasıl kullanabileceğiniz konusunda biraz ilham almak için:'
       button_text: Schengen Takvimini Aç
@@ -251,8 +250,6 @@ tr:
       see_all_faqs: Tüm SSS’leri gör
     link: Hakkında
     nationality:
-      additional_visa_waiver_description: "%{country}, bazı Schengen ülkeleri ile ek vize muafiyet anlaşmalarına sahiptir. Bu anlaşmalar, Schengen alanında 90 günden daha uzun kalmanıza izin verebilir. Bunu yapmayı planlıyorsanız dikkatli olmalı ve seyahat etmeden önce danışmanlık almalısınız. Lütfen Schengen Hesap Makinesinin hesaplamalarında ek vize muafiyet anlaşmalarını dikkate almadığını unutmayın.\n"
-      additional_visa_waiver_title: "%{country} Ek Vize Muafiyet anlaşmaları bulunuyor mu?"
       calculation_description: |
         %{country} vatandaşları, Schengen bölgesinde kalabilecekleri süreyi hesaplarken Schengen hesaplamasını kullanmalıdır.
         Bu, şu şekilde tanımlanır:
@@ -260,7 +257,6 @@ tr:
         Daha fazla bilgi için %{european_commision_link} adresini ziyaret edin.
       european_commision_link: Avrupa Komisyonu
       length_of_stay_calculation_title: "%{nationality_plural} için kalış süresi izni hesaplanırken hangi hesaplama kullanılmalıdır?"
-      no_additional_visa_waiver_description: Hayır. %{country}, Schengen Bölgesindeki ülkelerle herhangi bir ek vize muafiyet anlaşmasına sahip değildir.
       see_details: Tüm gereksinimleri görün
       short_stay_heading: "%{country}: kısa süreli vize gereksinimleri"
       tourist_travel_requirements_title: "%{nationality_plural} için Schengen / Avrupa turistik seyahat giriş ve kalış gereksinimleri"

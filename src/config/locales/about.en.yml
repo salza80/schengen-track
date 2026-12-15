@@ -5,9 +5,8 @@ en:
       90_days_definition_blockquote: "“90 days in any 180-day period […]“. “The date of entry shall be considered as the first day of stay on the territory of the Member States and the date of exit shall be considered as the last day of stay on the territory of the Member States. Periods of stay authorized under a residence permit or a long-stay visa shall not be taken into account in the calculation of the duration of stay on the territory of the Member States.”\n"
       abolished_internal_borders: While having abolished their internal borders, Schengen States have a common external border agreement on the basis of Schengen rules. This makes it very convenient for tourists to travel between the countries included in Schengen area. However, it is important to understand the rules for what visa is required before entering the area (if any), and how long you can stay.
       additional_requirements:
-        first_paragraph: Some countries have additional Visa waiver agreements with countries within the Schengen area allowing an additional 90 days in a 180 period stay; however, this will be included in the 90 days for other Schengen countries. These additional agreements are often little known by travellers!
-        heading: Additional Visa Waiver agreements
-        second_paragraph: Currently, the Schengen calculator does not take into account Additional Visa Waiver agreements. Please follow up on this with your own research.
+        description: Some destinations have separate bilateral visa waiver agreements. The calculator does not take these agreements into account. Check with the immigration authority or consulate of the country you plan to visit.
+        heading: Bilateral visa waiver agreements
       airport_transit_guidance_link: Official airport transit visa guidance
       blog_link_intro: 'For some inspiration on using the calculator for an extended travel in Europe:'
       button_text: Open the Schengen Calendar
@@ -253,8 +252,6 @@ en:
       see_all_faqs: See all FAQs
     link: About
     nationality:
-      additional_visa_waiver_description: "%{country} does have additional visa waiver agreements with some Schengen countries. These agreements may allow you to stay in the Schengen area for longer than 90 days. You should exercise caution if you plan to do this, and seek advice before you travel. Note the Schengen Calculator does not take additional visa waiver agreements into account in its calculations.\n"
-      additional_visa_waiver_title: Does %{country} have any Additional Visa Waiver agreements?
       calculation_description: |
         People from %{country} use the Schengen calculation when working out how long they can stay in the Schengen zone.
         This is defined as:
@@ -262,7 +259,6 @@ en:
         See %{european_commision_link} for more information.
       european_commision_link: European Commision
       length_of_stay_calculation_title: How do %{nationality_plural} calculate their allowed length of stay?
-      no_additional_visa_waiver_description: No. %{country} does not have any additional visa waiver agreements with countries in the Schengen Area.
       see_details: See full requirements
       short_stay_heading: "%{country}: short-stay visa requirements"
       tourist_travel_requirements_title: Schengen / Europe tourist travel entry and length of stay requirements for %{nationality_plural}

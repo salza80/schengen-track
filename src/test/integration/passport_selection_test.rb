@@ -18,6 +18,11 @@ class PassportSelectionTest < ActionDispatch::IntegrationTest
     end
     get private_visits_path(locale: :en)
     assert_select '#required_passport'
+    assert_select '.calendar-sidebar-status, .mobile-status-metrics, .trip-row', count: 0
+    get max_stay_info_visits_path(locale: :en, format: :json), params: { date: '2027-08-01', country_code: 'DE' }
+    assert_response :unprocessable_entity
+    assert_equal I18n.t('passports.picker'), response.parsed_body['error']
+    refute response.parsed_body.key?('max_days')
     get private_visits_path(locale: :en, format: :csv)
     assert_response :unprocessable_entity
     other = people(:sally_person_alt)

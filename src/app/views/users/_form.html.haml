@@ -30,7 +30,9 @@
     .col-sm-2.my-auto
       = f.label :nationality_code, t('passports.picker'), class: "col-form-label"
     .col-sm-10
-      = f.collection_select(:nationality_code, PassportCatalog.all, :code, :name, {selected: @user.people.find_by(is_primary: true)&.passport&.code, include_blank: true}, {class: "form-select"})
+      - passport = @user.people.find_by(is_primary: true)&.passport
+      - choices = options_from_collection_for_select(PassportCatalog.all, :code, :name, passport&.code)
+      = select_tag f.field_name(:nationality_code), choices, id: f.field_id(:nationality_code), include_blank: passport.nil?, required: passport.present?, class: 'form-select'
   
   .actions
     .mb-3.row

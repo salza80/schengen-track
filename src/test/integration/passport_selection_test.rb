@@ -37,6 +37,58 @@ class PassportSelectionTest < ActionDispatch::IntegrationTest
     assert_equal trips, person.visits.ids.sort
   end
 
+  test 'an existing passport cannot be cleared by traveller or account edits' do
+    sign_in users(:Sally)
+    person = people(:sally_person)
+    person.update!(passport_category: PassportCategory.resolve('GB-BOTC'))
+    get edit_person_path(person, locale: :en)
+    assert_select '#person_nationality_code[required] option[value=""]', count: 0
+    assert_select '#person_nationality_code[required] option[value="GB-BOTC"][selected]'
+    patch person_path(person, locale: :en), params: { person: { nationality_code: '' } }
+    assert_response :unprocessable_entity
+    assert_select '#error_explanation', text: /Choose your passport/
+    get my_details_path(locale: :en)
+    assert_select '#user_nationality_code[required] option[value=""]', count: 0
+    assert_select '#user_nationality_code[required] option[value="GB-BOTC"][selected]'
+    patch my_details_path(locale: :en), params: { user: { nationality_code: '' } }
+    assert_response :unprocessable_entity
+    assert_select '#error_explanation', text: /Choose your passport/
+    assert_equal 'GB-BOTC', person.reload.passport.code
+  end
+
+  test 'unresolved travellers stay blank on name edits and can still choose a passport' do
+    sign_in users(:Sally)
+    person = people(:sally_person)
+    person.update!(nationality: nil)
+    get edit_person_path(person, locale: :en)
+    assert_select '#person_nationality_code:not([required]) option[value=""]'
+    patch person_path(person, locale: :en), params: { person: { first_name: 'Edited', nationality_code: '' } }
+    assert_redirected_to people_path(locale: :en)
+    assert_equal 'Edited', person.reload.first_name
+    assert_nil person.passport
+    patch person_path(person, locale: :en), params: { person: { nationality_code: 'IN' } }
+    assert_equal 'IN', person.reload.passport.code
+  end
+
+  test 'switching to an unresolved traveller on Calendar keeps the requested date through confirmation' do
+    sign_in users(:Sally)
+    other = people(:sally_person_alt)
+    other.update!(nationality: nil)
+    calendar = private_days_url(locale: :de, year: 2027, month: 8, day: 14)
+    get calendar
+    post set_current_person_path(other, locale: :de), headers: { 'HTTP_REFERER' => calendar }
+    assert_redirected_to calendar
+    follow_redirect!
+    assert_select '#required_passport'
+    fields = Nokogiri::HTML(response.body).at_css('#required_passport').ancestors('form').first
+    data = fields.css('input[type=hidden]').to_h { |input| [input['name'], input['value']] }
+    patch fields['action'], params: data.merge('nationality_code' => 'GB-BOTC')
+    assert_redirected_to calendar
+    follow_redirect!
+    assert_select '#required_passport', count: 0
+    assert_equal 'GB-BOTC', other.reload.passport.code
+  end
+
   test 'changing the primary traveller cannot resolve a legacy conflict by accident' do
     sign_in users(:Sally)
     primary = people(:sally_person)

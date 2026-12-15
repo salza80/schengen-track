@@ -230,9 +230,15 @@ class ApplicationController < ActionController::Base
       category = PassportCategory.resolve(code)
       raise ActiveRecord::RecordNotFound if code.present? && !category
 
-      attributes[:passport_category] = category if category
+      attributes[:passport_category] = category
     end
     attributes
+  end
+
+  # A partial update may omit the picker. An explicit blank must not silently
+  # retain an existing selection or re-activate a legacy nationality.
+  def clearing_passport?(attributes, person)
+    attributes.key?(:passport_category) && attributes[:passport_category].nil? && person&.passport.present?
   end
 
   def calculator_nationality_record

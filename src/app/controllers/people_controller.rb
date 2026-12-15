@@ -47,7 +47,13 @@ class PeopleController < ApplicationController
   end
 
   def update
-    if @person.update(person_params)
+    attributes = person_params
+    if clearing_passport?(attributes, @person)
+      @person.errors.add(:base, t('common.choose_nationality'))
+      return render :edit, status: :unprocessable_entity
+    end
+
+    if @person.update(attributes.compact)
       redirect_to people_path, notice: 'Person was successfully updated.'
     else
       render :edit, status: :unprocessable_entity
@@ -66,7 +72,16 @@ class PeopleController < ApplicationController
 
   def set_current
     session[:current_person_id] = @person.id
-    return redirect_to private_visits_path(locale: I18n.locale) unless @person.passport
+    unless @person.passport
+      # Keep the calendar date or visa view when switching from a guarded page.
+      # Other origins (including Manage Travellers) must lead straight to the picker.
+      origin = request.referer.to_s.partition('?').first
+      if [private_days_url, private_visas_url].include?(origin)
+        return redirect_back_or_to private_visits_path, allow_other_host: false
+      end
+
+      return redirect_to private_visits_path
+    end
 
     redirect_back_or_to root_path, notice: "Switched to #{@person.full_name}"
   end

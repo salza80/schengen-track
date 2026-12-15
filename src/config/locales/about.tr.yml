@@ -65,7 +65,6 @@ tr:
       eu_visa_policy_link: Avrupa Komisyonu’nun vize gereken ve vizeden muaf ülke listeleri
       european_commission_link: Avrupa Komisyonu
       european_commission_website_link: Avrupa Komisyonu Web Sitesi
-      exempt_countries_conditions: 'Şu ülkeler için vizesiz kısa kalışlarda biyometrik pasaport gereklidir: %{countries}. Başka pasaport koşulları da geçerli olabilir. Seyahatten önce resmi AB kurallarını kontrol edin.'
       exempt_countries_official_link: Vize Gereksinimleri Hakkında Resmi AB Düzenlemesi
       exempt_countries_official_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02018R1806-20251230
       faq:
@@ -156,7 +155,7 @@ tr:
           title: Schengen Bölgesi Dışındaki Ülkeler
         title: Sınırlamalar
       more_information_link: Schengen bölgesine seyahat için GOV.UK rehberi
-      nationality_dependent_visa_requirement: 'Vatandaşlık durumunuza bağlı olarak, Schengen bölgesine girmeden önce Kısa Süreli Schengen Vizesi başvurmanız gerekebilir. AB''nin vize başvurması gereken ülkelerin bir listesi ve bu gereksinimden muaf ülkelerin bir listesi bulunmaktadır. Güncel resmi liste için aşağıdaki AB düzenlemesine bakın. Bu hesaplayıcının güncel verilerinde yer alan vizeden muaf ülkeler ve bölgeler şunlardır:'
+      nationality_dependent_visa_requirement: Kısa süreli kalışlarda genellikle vizeden muaf olan umuma mahsus pasaportlar
       nationality_requirements_link: Vatandaşlık gereksinimleri
       nationality_section:
         heading: Vatandaşlığım için Schengen / Avrupa turistik seyahat giriş ve kalış süresi gereksinimleri
@@ -259,11 +258,6 @@ tr:
       see_details: Tüm gereksinimleri görün
       short_stay_heading: "%{country}: kısa süreli vize gereksinimleri"
       tourist_travel_requirements_title: "%{nationality_plural} için Schengen / Avrupa turistik seyahat giriş ve kalış gereksinimleri"
-      visa_exempt: Hayır. %{country} vatandaşları, giriş öncesinde Schengen Vizesi almak zorunda değildir.
-      visa_exempt_biometric: "%{country} için kısa süreli vize muafiyeti yalnızca koşulları karşılayan biyometrik umuma mahsus pasaportlar için geçerlidir."
-      visa_not_required: Hayır. %{country} vatandaşları AB içinde serbest dolaşıma sahiptir.
-      visa_passport_dependent: "%{country} seçimi tek başına vize gerekip gerekmediğini belirlemez. Pasaportunuzdaki vatandaşlık ve statü bilgilerini kontrol edin. Bu seçim için yalnızca gün sayısı hesaplanır."
-      visa_required: Evet. %{country} vatandaşlarının Schengen Bölgesine giriş yapmadan önce kısa süreli Schengen vizesi başvurusu yapmaları gerekir.
     privacy:
       changes_policy_content: Yasal uyum gereksinimleri veya iş uygulamalarımızdaki değişiklikler nedeniyle bu gizlilik politikasını gerektiği gibi değiştirme hakkını saklı tutarız. Bize bir e-posta adresi sağladıysanız, kişisel kimlik bilgilerini nasıl kullanacağımıza ilişkin herhangi bir önemli değişiklik hakkında sizi, o adrese e-posta yoluyla bilgilendirmeye çalışacağız.
       changes_policy_title: Bu gizlilik politikasındaki değişiklikler

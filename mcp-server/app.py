@@ -48,11 +48,19 @@ _SUPPORTED_COUNTRIES_CACHE: dict[str, dict[str, Any]] = {}
 PACKAGED_COUNTRIES_XML_PATH = Path(__file__).with_name("countries.xml")
 LOCAL_CANONICAL_COUNTRIES_XML_PATH = Path(__file__).resolve().parents[1] / "src" / "db" / "data" / "countries.xml"
 
+PASSPORT_INSTRUCTIONS = (
+    "Ask which passport will be used if missing, unclear or several passports are mentioned. "
+    "Never infer it from residence, birthplace, territory or itinerary. Never default to US or request a passport number or scan. "
+    "For a Guam resident visiting France, use FR for the destination and ask about the passport. "
+    "Only set user.nationality to US if a US passport is confirmed."
+)
+
 CREATE_CALCULATION_SCHEMA = {
     "name": "create_schengen_calculation",
     "description": (
         "Create a guest Schengen 90/180-day calculation using list_supported_passports for user.nationality and list_supported_countries for destinations. "
-        "Ask which passport will be used if unclear. Never infer it from residence or itinerary. A day count does not establish visa eligibility. "
+        f"{PASSPORT_INSTRUCTIONS} A day count does not establish visa eligibility or permission to enter. "
+        "Preserve passport guidance, conditions and official links. If status is not_applicable, report that the standard allowance does not apply. "
         "Returns assistant-ready text plus a website link the user can open to review, edit, or save the calculation. "
         "After calling this tool, show the returned website link to the user so they can check the calculation."
     ),
@@ -77,7 +85,7 @@ CREATE_CALCULATION_SCHEMA = {
                         "type": "string",
                         "description": (
                             "Passport code from list_supported_passports, e.g. US, GB, AU or GB-BOTC. "
-                            "Never default to US or request a passport number."
+                            f"{PASSPORT_INSTRUCTIONS}"
                         ),
                         "pattern": "^[A-Z]{2}(?:-[A-Z]{2,4})?$",
                         "examples": ["US", "GB", "GB-BOTC"],
@@ -237,7 +245,7 @@ def list_supported_countries() -> str:
 @mcp.resource(
     "schengen://supported-countries",
     name="Supported countries",
-    description="JSON country lookup table with code, name and schengen fields.",
+    description="Destination codes for trips[].country_code only. Use schengen://supported-passports for user.nationality.",
     mime_type="application/json",
 )
 def supported_countries_resource() -> str:
@@ -258,7 +266,7 @@ def list_supported_passports() -> str:
 @mcp.resource(
     "schengen://supported-passports",
     name="Supported passports",
-    description="Passport categories for user.nationality. Always confirm the traveler's passport if unclear.",
+    description=f"Passport categories for user.nationality. {PASSPORT_INSTRUCTIONS}",
     mime_type="application/json",
 )
 def supported_passports_resource() -> str:
@@ -268,7 +276,7 @@ def supported_passports_resource() -> str:
 def apply_explicit_tool_schemas() -> None:
     passports = {
         "name": "list_supported_passports",
-        "description": "Look up user.nationality by passport category. Ask which passport will be used if unclear.",
+        "description": f"Use these codes for user.nationality only. GB-BOTC is a passport, GU is a destination only. {PASSPORT_INSTRUCTIONS}",
         "inputSchema": LIST_COUNTRIES_SCHEMA["inputSchema"],
     }
     for schema in (CREATE_CALCULATION_SCHEMA, LIST_COUNTRIES_SCHEMA, passports):
@@ -501,14 +509,21 @@ def format_tool_response(result: dict[str, Any]) -> str:
 
     if status == "overstay" and isinstance(overstay_days, int):
         lines.append(f"Overstay: yes, by {overstay_days} day{'s' if overstay_days != 1 else ''}.")
-    elif status:
-        lines.append(f"Status: {status}.")
+    elif status and status != "not_applicable":
+        lines.append(f"Day-count status: {status}.")
 
     if next_entry_date:
         lines.append(f"Next entry after the last recorded Schengen stay (90/180-day rule): {next_entry_date}.")
         if reentry_caution:
             lines.append(reentry_caution)
-    lines.append("Check visa and other entry requirements separately.")
+    guidance = result.get("passport_guidance")
+    if guidance:
+        lines.extend(["", guidance["message"]])
+        for condition in guidance["conditions"]:
+            lines.append(f'- {condition["text"]} {condition["url"]}')
+        lines.extend([guidance["verify"], guidance["official_url"], guidance["guide_url"]])
+    else:
+        lines.append("Check visa and other entry requirements separately.")
 
     if web_url:
         lines.extend(

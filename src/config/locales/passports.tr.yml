@@ -1,6 +1,8 @@
 ---
 tr:
   passports:
+    conditional: Koşullar geçerlidir
+    exempt: Bu pasaportla kısa süreli kalışlar için genellikle vize gerekmez.
     labels:
       BNO: Britanya denizaşırı uyruklusu (BNO)
       BOC: Britanya denizaşırı vatandaşı (BOC)
@@ -8,6 +10,7 @@ tr:
       BPP: Britanya koruması altındaki kişi (BPP)
       GB: Britanya vatandaşı
       GBSUB: Britanya tebaası
+    movement: Serbest dolaşım hakkı geçerlidir. 180 günde 90 günlük standart sınır uygulanmaz.
     notes:
       biometric: Muafiyet için gerekli koşulları sağlayan biyometrik pasaport gerekir.
       georgia_official: Gürcistan’ın diplomatik, hizmet ve resmî pasaportları için muafiyet geçici olarak askıya alınmıştır.
@@ -16,3 +19,6 @@ tr:
       macao: Muafiyet Makao ÖİB pasaportları için geçerlidir.
     picker: Seyahatte kullanacağınız pasaport
     place: "%{place} tek başına pasaportu belirlemez. Seyahat belgenizde yazan vatandaşlığı ve statüyü seçin."
+    required: Bu pasaportla kısa süreli kalışlar için genellikle Schengen vizesi gerekir.
+    source: Resmî kaynak
+    verify: Bu bilgiler umuma mahsus pasaportlarla yapılan kısa süreli seyahatler içindir. Koşullar durumunuza göre değişebilir. Seyahatten önce resmî kuralları kontrol edin.

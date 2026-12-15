@@ -53,19 +53,20 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
     person = people(:sally_person)
     person.update!(passport_category: PassportCategory.resolve('UA'))
     get private_visits_path(locale: :en)
-    assert_select '.passport-notice', text: /biometric/
+    assert_select '.passport-notice a[href="/en/about/Ukrainian#nationality"]'
     person.update!(passport_category: PassportCategory.resolve('AU'))
     get private_visits_path(locale: :en)
     assert_select '.passport-notice', count: 0
   end
 
   test 'conditional passports show the limitation before a guest saves a visit' do
-    { 'TW' => /checks days only/, 'HK' => /checks days only/, 'UA' => /biometric/ }.each do |code, message|
+    %w[TW HK UA DK-FO].each do |code|
       patch calculator_preferences_path(locale: :en, format: :json), params: { nationality_code: code }
       get new_visit_path(locale: :en, format: :json), xhr: true
       assert_response :success
       form = Nokogiri::HTML.fragment(response.parsed_body['html'])
-      assert_match message, form.at_css('.passport-notice').text
+      assert_includes form.at_css('.passport-notice').text, 'Conditions apply'
+      assert_equal "/en/about/#{PassportCatalog.find_by_code(code).guide_slug}#nationality", form.at_css('.passport-notice a')['href']
     end
   end
 

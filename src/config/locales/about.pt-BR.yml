@@ -65,7 +65,6 @@ pt-BR:
       eu_visa_policy_link: listas de países com e sem exigência de visto da Comissão Europeia
       european_commission_link: Comissão Europeia
       european_commission_website_link: Site da Comissão Europeia
-      exempt_countries_conditions: 'Para estadias curtas sem visto, é necessário passaporte biométrico para estes países: %{countries}. Outras condições podem ser aplicadas. Confira as regras oficiais da UE antes de viajar.'
       exempt_countries_official_link: Regulamento oficial da UE sobre requisitos de visto
       exempt_countries_official_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02018R1806-20251230
       faq:
@@ -156,9 +155,7 @@ pt-BR:
           title: Países fora da Área Schengen
         title: Limitações
       more_information_link: Orientações do GOV.UK para viajar ao Espaço Schengen
-      nationality_dependent_visa_requirement: 'Dependendo da sua nacionalidade, talvez você precise solicitar um visto Schengen de curta duração antes de entrar na Área Schengen. A UE mantém uma lista de países cujos cidadãos precisam solicitar visto e uma lista de países isentos desse requisito. Para a lista oficial atual, consulte o regulamento da UE no link abaixo. Os seguintes países e territórios isentos de visto estão incluídos nos dados atuais usados por esta calculadora:
-
-        '
+      nationality_dependent_visa_requirement: Passaportes comuns geralmente isentos de visto para estadias curtas
       nationality_requirements_link: Requisitos Schengen para minha nacionalidade
       nationality_section:
         heading: Requisitos de entrada e duração de estadia turística Schengen / Europa para minha nacionalidade
@@ -261,11 +258,6 @@ pt-BR:
       see_details: Ver todos os requisitos
       short_stay_heading: "%{country}: requisitos de visto de curta duração"
       tourist_travel_requirements_title: Requisitos de entrada e duração de estadia turística Schengen / Europa para %{nationality_plural}
-      visa_exempt: Não. Pessoas de %{country} são isentas de obter um visto Schengen antes da entrada.
-      visa_exempt_biometric: Para %{country}, a isenção de visto de curta duração só se aplica a passaportes comuns biométricos que atendam aos requisitos.
-      visa_not_required: Não. Pessoas de %{country} têm liberdade de circulação dentro da UE.
-      visa_passport_dependent: O território (%{country}) por si só não determina se você precisa de visto. Confira a nacionalidade e o status no passaporte. Com esta seleção, a calculadora só conta os dias.
-      visa_required: Sim. Pessoas de %{country} devem solicitar um visto Schengen de curta duração antes de entrar na Área Schengen.
     privacy:
       changes_policy_content: Reservamo-nos o direito de alterar esta política de privacidade conforme considerarmos necessário ou apropriado por motivos de conformidade legal ou mudanças em nossas práticas comerciais. Se você nos forneceu um endereço de e-mail, faremos o possível para notificá-lo por e-mail sobre qualquer alteração relevante na forma como usaremos informações pessoalmente identificáveis.
       changes_policy_title: Alterações nesta política de privacidade

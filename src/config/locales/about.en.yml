@@ -65,7 +65,6 @@ en:
       eu_visa_policy_link: European Commission’s visa-required and visa-exempt lists
       european_commission_link: European Commission
       european_commission_website_link: European Commission Website
-      exempt_countries_conditions: 'Visa-free short stays require a biometric passport for these countries: %{countries}. Other passport conditions may apply. Check the official EU rules before travelling.'
       exempt_countries_official_link: Official EU Regulation on Visa Requirements
       exempt_countries_official_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02018R1806-20251230
       faq:
@@ -156,9 +155,7 @@ en:
           title: Countries outside of the Schengen Area
         title: Limitations
       more_information_link: GOV.UK guidance on travelling to the Schengen Area
-      nationality_dependent_visa_requirement: 'Depending on your nationality, you may need to apply for a Short Stay Schengen Visa before entering the Schengen area. The EU has a list of countries whose citizens must apply for a visa, and a list of countries that are exempt from this requirement. For the current official list, refer to the EU regulation linked below. The following visa-exempt countries and territories are included in the current data used by this calculator:
-
-        '
+      nationality_dependent_visa_requirement: Ordinary passports generally exempt from a visa for short stays
       nationality_requirements_link: Schengen requirements for my nationality
       nationality_section:
         heading: Schengen / Europe tourist travel entry and length of stay requirements for my nationality
@@ -261,11 +258,6 @@ en:
       see_details: See full requirements
       short_stay_heading: "%{country}: short-stay visa requirements"
       tourist_travel_requirements_title: Schengen / Europe tourist travel entry and length of stay requirements for %{nationality_plural}
-      visa_exempt: No. People from %{country} are exempt from having to obtain a Schengen Visa prior to entry.
-      visa_exempt_biometric: For %{country}, the short-stay visa exemption applies only to qualifying ordinary biometric passports.
-      visa_not_required: No. People from %{country} have freedom of movement within the EU.
-      visa_passport_dependent: "%{country} alone does not determine your visa requirements. Check the nationality and status shown on your passport. The calculator checks days only for this selection."
-      visa_required: Yes. People from %{country} must apply for a short-stay Schengen visa before entering the Schengen Area.
     privacy:
       changes_policy_content: We reserve the right to change this privacy policy as we deem necessary or appropriate because of legal compliance requirements or changes in our business practices. If you have provided us with an email address, we will endeavor to notify you, by email to that address, of any material change to how we will use personally identifiable information.
       changes_policy_title: Changes to this privacy policy

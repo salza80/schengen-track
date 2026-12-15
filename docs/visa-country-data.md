@@ -70,6 +70,34 @@ choose a document. The Guide keeps their URLs and asks for the actual passport.
    Record the exact tested SHA, revision, counts and outcomes in the PR and release notes.
    Stop the cutover if these checks fail. Production backfill requires separate authorization.
 
+## Release notes for #356
+
+The Guide, planner and agent results use the same passport requirements. Conditional
+passports keep their day count without a missing-visa warning. From the start of a
+note’s review date, omit that note, retain the general guidance and verify the source
+before publishing a new deadline. The Guide limits its edge cache lifetime accordingly.
+An exit balance reflects days used on that date. A later arrival can allow a longer stay.
+For free movement, the standard balance is inapplicable (CSV `N/A`, API `null`).
+
+1. Complete the staging rehearsal above and record the results before enabling the
+   release. Local rehearsal used rollback commit `05f523fedd058089c06e76604677fd34c7bdd4e5`
+   and import revision `8fb1fa44554c15fa6e580b595c00e6f0b5107241bc5a40f42880534390af7b60`.
+   With 250 destinations and 206 passports, two US records matched and Guam and a
+   blank remained unresolved. After editing one US record and creating a traveller,
+   both BOTC selections and the US control survived rollback and restore. The trip and
+   visa snapshots were unchanged. Repeat on staging before relying on this candidate.
+2. Build Rails and MCP from one commit. Confirm the imported revision matches
+   `PassportCatalog.revision`. Keep `user.nationality` for passport codes through #356.
+   Check the deployed tools and resources, a BOTC trip to France, a conditional source
+   link, free movement and separate guest and account claims. Check both one-use links
+   reject a second claim.
+3. Confirm the deployment invalidated CloudFront and finished cache warm-up. Check
+   the English and localized Guide, including a conditional note, its official source,
+   a retired territory and BOTC. Check anonymous cache hits have no private details.
+4. If checks fail, restore both application and MCP images from the verified #354
+   commit, retain the database and reference records, and repeat invalidation,
+   warm-up and profile checks. Never revert to pre-passport binaries.
+
 ## Sources and exceptions
 
 - Review [Regulation (EU) 2018/1806, Annexes I and II](https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng) including commencement conditions, subsequent amendments and suspensions. Check [EU document conditions](https://travel-europe.europa.eu/etias/how-to-apply/what-you-need-to-apply). ETIAS eligibility alone is insufficient to classify a visa exemption.

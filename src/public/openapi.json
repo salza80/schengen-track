@@ -14,7 +14,7 @@
     "/api/v1/calculations": {
       "post": {
         "summary": "Create a saved Schengen calculation",
-        "description": "Creates a guest calculation from traveler details and trips, then returns structured Schengen results and a website URL the user can open. Agents should show the returned web_url or claim_url to the user so they can check, review, edit, or save the calculation.",
+        "description": "Computes days only. This does not establish visa eligibility or permission to enter. Preserve conditions and official links. Creates a guest calculation from traveler details and trips, then returns structured Schengen results and a website URL the user can open. Agents should show the returned web_url or claim_url to the user so they can check, review, edit, or save the calculation.",
         "operationId": "createCalculation",
         "requestBody": {
           "required": true,
@@ -129,7 +129,7 @@
               "last_name": { "type": "string" },
               "nationality": {
                 "type": "string",
-                "description": "Passport category code from list_supported_passports, e.g. US, GB or GB-BOTC. Ask which passport the traveller will use if unclear."
+                "description": "Passport category code from list_supported_passports, e.g. US, GB or GB-BOTC. Ask which passport the traveller will use if missing, unclear or several are mentioned. Never infer it from residence, birthplace, territory or destination. Never default to US or collect passport numbers or scans. For a Guam resident visiting France, use FR from list_supported_countries for the destination and ask about the passport. Set user.nationality to US only if a US passport is confirmed."
               }
             }
           },
@@ -141,7 +141,7 @@
               "type": "object",
               "required": ["country_code", "entry_date", "exit_date"],
               "properties": {
-                "country_code": { "type": "string" },
+                "country_code": { "type": "string", "description": "Destination code from list_supported_countries, such as FR or GU. Passport-only codes are invalid." },
                 "entry_date": { "type": "string", "format": "date" },
                 "exit_date": { "type": "string", "format": "date" }
               }
@@ -176,17 +176,43 @@
           "calculation_id": { "type": "string" },
           "status": {
             "type": "string",
-            "enum": ["safe", "warning", "overstay"]
+            "enum": ["safe", "warning", "overstay", "not_applicable"],
+            "description": "Day count only. This does not confirm visa eligibility or permission to enter. For not_applicable, allowance and overstay fields are null."
+          },
+          "passport_guidance": {
+            "type": "object",
+            "description": "Relay the guidance and each condition with its source. Conditional passports can have zero notes.",
+            "required": ["requirement", "freedom_of_movement", "message", "conditions", "verify", "official_url", "guide_url"],
+            "properties": {
+              "requirement": { "enum": ["visa_required", "visa_free", "conditional", "not_applicable"] },
+              "freedom_of_movement": { "type": "boolean" },
+              "message": { "type": "string" },
+              "conditions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["id", "text", "url"],
+                  "properties": {
+                    "id": { "type": "string" },
+                    "text": { "type": "string" },
+                    "url": { "type": "string", "format": "uri" }
+                  }
+                }
+              },
+              "verify": { "type": "string" },
+              "official_url": { "type": "string", "format": "uri" },
+              "guide_url": { "type": "string", "format": "uri" }
+            }
           },
           "reference_date": {
             "type": ["string", "null"],
             "format": "date",
-            "description": "Departure date of the last recorded trip, used for days_used and days_remaining."
+            "description": "Departure date of the last recorded trip. days_remaining is the balance at this date. A later stay may be longer as old days expire."
           },
-          "days_used": { "type": "integer" },
-          "days_remaining": { "type": "integer" },
-          "overstay": { "type": "boolean" },
-          "overstay_days": { "type": "integer" },
+          "days_used": { "type": ["integer", "null"] },
+          "days_remaining": { "type": ["integer", "null"] },
+          "overstay": { "type": ["boolean", "null"] },
+          "overstay_days": { "type": ["integer", "null"] },
           "next_entry_date": {
             "type": ["string", "null"],
             "format": "date",

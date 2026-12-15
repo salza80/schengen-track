@@ -2,6 +2,8 @@ require 'securerandom'
 
 module AgentCalculations
   class Create
+    class InvalidDestination < StandardError; end
+
     MAX_TRIPS = 50
     MAX_VISAS = 20
 
@@ -29,6 +31,8 @@ module AgentCalculations
       end
 
       success(payload_for(user, person))
+    rescue InvalidDestination
+      failure
     rescue ActiveRecord::RecordInvalid => e
       @errors << {
         code: 'record_invalid',
@@ -46,12 +50,13 @@ module AgentCalculations
     attr_reader :params, :url_helpers, :base_url
 
     def validate_required_params
-      add_error(code: 'missing_user', field: 'user', message: 'User details are required.') unless user_params.present?
-      add_error(
-        code: 'missing_nationality',
-        field: 'user.nationality',
-        message: 'User nationality is required. Choose a passport code from list_supported_passports.'
-      ) if user_params.present? && user_params['nationality'].blank?
+      if user_params['nationality'].blank?
+        add_error(code: 'missing_nationality', field: 'user.nationality',
+                  message: 'A passport code is required. Ask the traveller and use list_supported_passports.')
+      elsif !PassportCatalog.find_by_code(user_params['nationality'])
+        add_error(code: 'invalid_input', field: 'user.nationality',
+                  message: 'Unknown passport code. Choose a passport from list_supported_passports.')
+      end
 
       validate_collection_shape(
         key: 'trips',
@@ -72,7 +77,6 @@ module AgentCalculations
 
     def create_guest_user!
       passport = PassportCategory.resolve(user_params['nationality'])
-      raise ArgumentError, 'user.nationality is not a supported passport code' unless passport
       first_name = user_params['first_name'].presence || 'Guest'
       last_name = user_params['last_name'].presence || 'Traveler'
 
@@ -116,27 +120,38 @@ module AgentCalculations
       token = user.signed_id(purpose: :agent_calculation, expires_in: 30.days)
       view_url = "#{base_url}#{calendar_path_for(person, token)}"
 
-      days_used = final_day&.schengen_days_count || 0
-      days_remaining = final_day&.max_remaining_days || [90 - days_used, 0].max
-      overstay_days = days.map(&:overstay_days).compact.max || 0
-      next_entry_on = calc.next_entry_days.first&.the_date
-      reentry_caution = if next_entry_on && calc.recent_schengen_overstay?(before: next_entry_on)
-                          I18n.t('days.reentry_caution', locale: :en)
-                        end
-      summary = summary_for(calc, days_used, days_remaining, overstay_days)
+      passport = PassportCatalog.find_by_code(person.passport.code, locale: :en)
+      guidance = guidance_for(passport)
+      if passport.freedom_of_movement
+        status = 'not_applicable'
+        summary = 'The standard Schengen 90/180-day limit does not apply to this passport.'
+      else
+        days_used = final_day&.schengen_days_count || 0
+        # The exit balance differs from a future stay as earlier days expire.
+        days_remaining = [90 - days_used, 0].max
+        overstay = calc.schengen_overstay?
+        overstay_days = days.map(&:overstay_days).compact.max || 0
+        next_entry_on = calc.next_entry_days.first&.the_date
+        if next_entry_on && calc.recent_schengen_overstay?(before: next_entry_on)
+          reentry_caution = I18n.t('days.reentry_caution', locale: :en)
+        end
+        status = status_for(calc, days_used)
+        summary = summary_for(calc, days_used, days_remaining, overstay_days)
+      end
 
       {
         calculation_id: token,
-        status: status_for(calc, days_used),
+        status: status,
+        passport_guidance: guidance,
         reference_date: reference_date,
         days_used: days_used,
         days_remaining: days_remaining,
-        overstay: calc.schengen_overstay?,
+        overstay: overstay,
         overstay_days: overstay_days,
         next_entry_date: next_entry_on&.iso8601,
         reentry_caution: reentry_caution,
         summary: summary,
-        user_message: user_message_for(summary, view_url, reference_date:, reentry_caution:),
+        user_message: user_message_for(summary, view_url, reference_date:, reentry_caution:, guidance:),
         web_url: view_url,
         claim_url: view_url,
         person: {
@@ -146,6 +161,20 @@ module AgentCalculations
         },
         trips: person.visits.map { |visit| visit_payload(visit) }
       }
+    end
+
+    def guidance_for(passport)
+      I18n.with_locale(:en) do
+        {
+          requirement: passport.requirement,
+          freedom_of_movement: passport.freedom_of_movement,
+          message: passport.guidance_message,
+          conditions: passport.active_conditions.map { |note| note.slice('id', 'text', 'url') },
+          verify: I18n.t('passports.verify'),
+          official_url: PassportCatalog::OFFICIAL_GUIDANCE_URL,
+          guide_url: base_url + url_helpers.passport_guide_path(locale: :en, nationality: passport.guide_slug)
+        }
+      end
     end
 
     def final_calculated_day(days, person)
@@ -174,10 +203,11 @@ module AgentCalculations
       end
     end
 
-    def user_message_for(summary, view_url, reference_date:, reentry_caution:)
+    def user_message_for(summary, view_url, reference_date:, reentry_caution:, guidance:)
       reference = "Totals as of #{reference_date} (end of the last recorded trip)." if reference_date
       link_message = "You can view, review, edit, or save a private copy by opening and confirming this one-use link: #{view_url}"
-      [reference, summary, reentry_caution, 'Check visa and other entry requirements separately.', link_message].compact.join(' ')
+      [reference, summary, reentry_caution, guidance[:message], guidance[:verify],
+       guidance[:guide_url], 'Check visa and other entry requirements separately.', link_message].compact.join(' ')
     end
 
     def visit_payload(visit)
@@ -192,7 +222,7 @@ module AgentCalculations
     end
 
     def user_params
-      params['user'] || {}
+      params['user'].is_a?(Hash) ? params['user'] : {}
     end
 
     def trips
@@ -260,7 +290,8 @@ module AgentCalculations
       country = Country.find_by(country_code: code.to_s.upcase)
       return country if country
 
-      raise ArgumentError, "#{field} is not a supported country code"
+      add_error(code: 'invalid_input', field: field, message: "Invalid #{field}. Use list_supported_countries for destinations.")
+      raise InvalidDestination
     end
 
     def parse_date!(value, field)

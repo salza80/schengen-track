@@ -8,7 +8,7 @@ class PassportCatalogTest < ActiveSupport::TestCase
     assert_nil PassportCatalog.find_by_code('GU')
     assert_nil CountryCatalog.find_by_code('GB-BOTC')
     assert_equal 'United Kingdom — British Overseas Territories Citizen (BOTC)', PassportCatalog.find_by_code('gb-botc').name
-    assert_equal %w[AL BA GE MD ME MK RS UA XK], PassportCatalog.all.select(&:biometric_required).map(&:code).sort
+    assert_equal %w[AL BA GE MD ME MK RS UA XK], PassportCatalog.all.select { |p| p.conditions.pluck('id').include?('biometric') }.map(&:code).sort
     assert_equal %w[DK-FO DK-GL GB-BNO GB-BOC GB-BOTC GB-BPP GB-BS], PassportCatalog.all.reject(&:legacy_code).map(&:code).sort
     assert_equal 'BS', PassportCatalog.from_legacy('BS').code
     I18n.available_locales.each do |locale|

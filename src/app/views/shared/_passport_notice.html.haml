@@ -1,8 +1,5 @@
-- country = current_person.passport
-- if country&.conditional?
+- passport = current_person.passport
+- if passport&.conditional?
   .alert.alert-info.passport-notice
-    - if country.biometric_required
-      = t('about.nationality.visa_exempt_biometric', country: country.name)
-    - else
-      = t('about.nationality.visa_passport_dependent', country: country.name)
-    = link_to t('about.about.exempt_countries_official_link'), t('about.about.exempt_countries_official_url'), target: '_blank', rel: 'noopener noreferrer'
+    %strong= t('passports.conditional')
+    = link_to t('about.nationality.see_details'), passport_guide_path(locale: I18n.locale, nationality: passport.guide_slug, anchor: 'nationality'), target: '_blank', rel: 'noopener noreferrer'

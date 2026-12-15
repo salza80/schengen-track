@@ -2,6 +2,7 @@ require 'test_helper'
 require 'minitest/mock'
 require 'timeout'
 require Rails.root.join('lib/lambda/task_executor')
+require Rails.root.join('db/migrate/20261215130000_backfill_traveller_passports')
 
 class LambdaTaskExecutorTest < ActiveSupport::TestCase
   test 'rate-limit readiness exercises the shared counter and accepts a full window' do
@@ -35,6 +36,22 @@ class LambdaTaskExecutorTest < ActiveSupport::TestCase
     end
 
     assert invoked
+  end
+
+  test 'the ops response includes only aggregate totals for the current migration run' do
+    executor = Lambda::TaskExecutor
+    migration = lambda do |name|
+      assert_equal 'db:migrate', name
+      BackfillTravellerPassports.new.up
+    end
+    executor.stub(:run_rake, migration) do
+      message = executor.send(:migrate_with_reports).sole
+      totals = JSON.parse(message.delete_prefix('Passport backfill: '))
+      assert_equal %w[changed conflict matched selected unmatched], totals.keys.sort
+      assert_equal Person.count, totals.values.sum
+      assert_operator totals.fetch('matched'), :>, 0
+    end
+    executor.stub(:run_rake, nil) { assert_empty executor.send(:migrate_with_reports) }
   end
 
   test 'guest cleanup keeps max_batches when limit_date is omitted' do

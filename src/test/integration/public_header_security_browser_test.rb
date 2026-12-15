@@ -67,10 +67,13 @@ class PublicHeaderSecurityBrowserTest < JavascriptIntegrationTest
     within '#public-user-menu .dropdown-menu' do
       click_button 'Sally Alternative'
     end
+    # The switch reloads the same URL. Wait for the new document's flash
+    # before querying the dropdown that also exists on the outgoing page.
+    assert_selector '#public-notices #success', text: 'Switched to Sally Alternative'
     assert_selector '#public-user-menu #personDropdown', text: 'Sally Alternative'
-    assert_selector '#public-notices', text: 'Switched to Sally Alternative'
 
     click_button I18n.t('common.log_out', locale: :fr)
+    assert_current_path '/fr/visits', ignore_query: true
     assert_no_selector '#personDropdown'
     assert_selector '.header-auth-button', text: I18n.t('common.login', locale: :fr)
     visit '/fr/about'

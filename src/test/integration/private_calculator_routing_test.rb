@@ -68,7 +68,7 @@ class PrivateCalculatorRoutingTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test 'header continuation requires validated user or nationality state and keeps flash for the private destination' do
+  test 'header continuation requires validated user or passport state and keeps flash for the private destination' do
     get session_header_path(locale: :en, calculator_page: 'visits'), headers: { 'Cookie' => 'has_calculator_session=1' }
     assert_response :no_content
 
@@ -83,7 +83,7 @@ class PrivateCalculatorRoutingTest < ActionDispatch::IntegrationTest
 
     reset!
     assert_no_difference(['User.count', 'Person.count']) do
-      patch calculator_preferences_path(locale: :fr), params: { nationality_code: 'IN', destination: 'calendar' }
+      patch calculator_preferences_path(locale: :fr), params: { passport_code: 'IN', destination: 'calendar' }
       assert_redirected_to private_days_path(locale: :fr)
       get session_header_path(locale: :fr, calculator_page: 'days')
       assert_equal({ 'calculator_path' => private_days_path(locale: :fr) }, response.parsed_body)

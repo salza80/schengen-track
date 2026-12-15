@@ -233,7 +233,7 @@
       var version = ++self.dialogVersion;
       window.CalendarPresentation.setActiveDay(cell);
       $('#visitModal').data('focus-return', cell);
-      if (!$('#visitModal').is('[data-nationality-required]')) self.showLoading();
+      if (!$('#visitModal').is('[data-passport-required]')) self.showLoading();
       self.showDayInfo($cell.data('date'));
       $('.day-cell').each(function() {
         var tooltip = bootstrap.Tooltip.getInstance(this);
@@ -244,7 +244,7 @@
       var date = $cell.data('date');
       if (!date) return;
 
-      if ($('#visitModal').is('[data-nationality-required]')) {
+      if ($('#visitModal').is('[data-passport-required]')) {
         self.openAddModal(date, date);
         return;
       }
@@ -579,9 +579,9 @@
       var self = this;
       self.currentVisitId = null; // Clear current visit ID
       self.showDayInfo(entryDate);
-      if ($('#visitModal').is('[data-nationality-required]')) {
+      if ($('#visitModal').is('[data-passport-required]')) {
         self.dialogVersion += 1;
-        var $preferenceForm = $('#visitModal .calculator-nationality-form');
+        var $preferenceForm = $('#visitModal .calculator-passport-form');
         $preferenceForm.find('input[name="entry_date"], input[name="exit_date"], input[data-viewer-continuation="true"]').remove();
         var viewerParams = new URLSearchParams(window.location.search);
         ['year', 'month', 'day'].forEach(function(name) {

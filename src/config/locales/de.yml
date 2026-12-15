@@ -15,7 +15,7 @@ de:
     calculator_service_unavailable: Der Rechner ist vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut.
     calendar: Kalender
     cancel: Abbrechen
-    choose_nationality: Reisepass auswählen
+    choose_passport: Reisepass auswählen
     confirm_delete: Löschen bestätigen
     continue: Weiter
     country: Land
@@ -30,7 +30,7 @@ de:
     guest_traveler: Gastreisender
     guide: Leitfaden
     home: Startseite
-    invalid_nationality: Bitte wählen Sie eine gültige Nationalität.
+    invalid_passport: Bitte wählen Sie einen gültigen Reisepass.
     keep_plans_description: Ihre Reisen sind vorübergehend für diesen Browser gespeichert. Bei kostenloser Registrierung werden Reisende, Reisen und Visa für den geräteübergreifenden Zugriff übertragen. Bei Anmeldung in einem bestehenden Konto bleiben sie getrennt.
     keep_plans_title: Reisepläne behalten
     log_out: Abmelden
@@ -39,19 +39,19 @@ de:
     manage_account: Konto verwalten
     manage_people: Reisende verwalten
     multi_unlimited_entries: "(0 eingeben für mehrere/unbegrenzte Einträge)"
-    nationality_help: Ihre Nationalität bestimmt, welche Schengen-Regeln und Visumangaben angezeigt werden.
-    nationality_summary: 'Nationalität: %{nationality}'
     'no': Nein
     no_account_signed_in: Kein Konto angemeldet
     of: von
     or: oder
+    passport_help: Ihr Reisepass bestimmt, welche Schengen-Regeln und Visumangaben angezeigt werden.
+    passport_summary: 'Reisepass: %{passport}'
     person_not_set: Nicht festgelegt
     planner: Planer
     privacy_policy: Datenschutzbestimmungen
     register_to_save: Registrieren Sie sich, um Ihre Pläne dauerhaft zu behalten
     save: Speichern
     schengen_calculator: Schengen-Rechner
-    select_nationality: Reisepass auswählen
+    select_passport: Reisepass auswählen
     signed_in_account: Angemeldet
     skip_to_content: Zum Hauptinhalt springen
     to: bis
@@ -60,7 +60,6 @@ de:
     traveler_settings: Reisenden-Einstellungen
     trips: Reisen
     'true': Ja
-    update_nationality: Nationalität aktualisieren
     visas: Visa
     'yes': Ja
   continents:
@@ -141,13 +140,12 @@ de:
       person:
         first_name: Vorname
         last_name: Nachname
-        nationality_id: Nationalität
+        passport_code: Reisepass
       user:
         email: E-Mail
         first_name: Vorname
         last_name: Nachname
-        nationality: Nationalität
-        nationality_id: Nationalität
+        passport_code: Reisepass
         password: Passwort
         password_confirmation: Passwort Bestätigung
       visa:
@@ -166,8 +164,8 @@ de:
         heading:
           one: "%{count} Fehler hat verhindert, dass diese Person gespeichert wurde:"
           other: "%{count} Fehler haben verhindert, dass diese Person gespeichert wurde:"
-      nationality_placeholder: Nationalität auswählen
       optional_hint: Optional
+      passport_placeholder: Reisepass auswählen
       required_hint: Erforderlich
     index:
       delete_person_warning: Möchten Sie %{person} wirklich löschen? Diese Aktion kann nicht rückgängig gemacht werden.
@@ -186,7 +184,7 @@ de:
         columns:
           actions: Aktionen
           name: Name
-          nationality: Nationalität
+          passport: Reisepass
           status: Status
         make_primary:
           aria: Setzt %{name} als primär fest

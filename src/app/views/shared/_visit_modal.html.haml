@@ -1,12 +1,12 @@
 - calendar_mode = local_assigns.fetch(:calendar_mode, false)
-- nationality_gate = anonymous_calculator? && !calculator_nationality_selected?
-- modal_data = { nationality_required: nationality_gate }
+- passport_gate = anonymous_calculator? && !calculator_passport_selected?
+- modal_data = { passport_required: passport_gate }
 - modal_data[:form_error] = t('days.form_error') unless calendar_mode
 #visitModal.modal.fade{"aria-hidden" => "true", "aria-labelledby" => "visitModalLabel", role: "dialog", tabindex: "-1", data: modal_data}
   .modal-dialog.modal-lg.modal-dialog-scrollable{role: "document"}
     .modal-content
       .modal-header
-        %h5#visitModalLabel.modal-title= nationality_gate ? t('common.choose_nationality') : t('visits.add_record')
+        %h5#visitModalLabel.modal-title= passport_gate ? t('common.choose_passport') : t('visits.add_record')
         %button.btn-close{"aria-label" => "Close", "data-bs-dismiss" => "modal", type: "button"}
 
       .modal-body
@@ -16,17 +16,17 @@
             #calendar-day-info-content
             = link_to t('visits.add_visa'), calculator_visas_path(locale: I18n.locale, open: 'visa'), class: 'btn btn-outline-primary mt-2', hidden: true, data: {day_add_visa: true}
           #calendar-visit-form
-            - if nationality_gate
-              = render 'shared/calculator_nationality_step', destination: destination
-        - elsif nationality_gate
-          = render 'shared/calculator_nationality_step', destination: destination
+            - if passport_gate
+              = render 'shared/calculator_passport_step', destination: destination
+        - elsif passport_gate
+          = render 'shared/calculator_passport_step', destination: destination
       .modal-footer.d-flex{class: ('justify-content-between' if calendar_mode)}
         %button.btn.btn-secondary{"data-bs-dismiss" => "modal", type: "button", "aria-label": t('common.cancel')}= t('common.cancel')
         .ms-auto
           %button#deleteVisitButton.btn.btn-danger.me-2{type: "button", style: "display:none;", "aria-label": t('common.delete')}
             %i.fa.fa-trash.me-1{"aria-hidden" => "true"}
             = t('common.delete')
-          %button#saveVisitButton.btn.btn-primary{type: "button", "aria-label": (nationality_gate ? t('common.continue') : t('common.save'))}
-            - unless nationality_gate
+          %button#saveVisitButton.btn.btn-primary{type: "button", "aria-label": (passport_gate ? t('common.continue') : t('common.save'))}
+            - unless passport_gate
               %i.fa.fa-save.me-1{"aria-hidden" => "true"}
-            = nationality_gate ? t('common.continue') : t('common.save')
+            = passport_gate ? t('common.continue') : t('common.save')

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Schengen Calculator API",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "Programmatic API for creating saved Schengen 90/180-day calculations. Agents should prefer this API over driving the web UI, then show the returned web_url or claim_url to the user so they can check the calculation."
   },
   "servers": [
@@ -29,7 +29,7 @@
                     "user": {
                       "first_name": "Sam",
                       "last_name": "Traveler",
-                      "nationality": "US"
+                      "passport": "US"
                     },
                     "trips": [
                       {
@@ -56,7 +56,7 @@
             }
           },
           "422": {
-            "description": "Validation error, including invalid_trips or invalid_visas when collection shapes are wrong, and too_many_trips or too_many_visas when list limits are exceeded.",
+            "description": "Validation error, including missing_passport for a missing or blank user.passport, invalid_trips or invalid_visas when collection shapes are wrong, and too_many_trips or too_many_visas when list limits are exceeded.",
             "content": {
               "application/json": {
                 "schema": {
@@ -123,13 +123,13 @@
         "properties": {
           "user": {
             "type": "object",
-            "required": ["nationality"],
+            "required": ["passport"],
             "properties": {
               "first_name": { "type": "string" },
               "last_name": { "type": "string" },
-              "nationality": {
+              "passport": {
                 "type": "string",
-                "description": "Passport category code from list_supported_passports, e.g. US, GB or GB-BOTC. Ask which passport the traveller will use if missing, unclear or several are mentioned. Never infer it from residence, birthplace, territory or destination. Never default to US or collect passport numbers or scans. For a Guam resident visiting France, use FR from list_supported_countries for the destination and ask about the passport. Set user.nationality to US only if a US passport is confirmed."
+                "description": "Passport category code from list_supported_passports, e.g. US, GB or GB-BOTC. Ask which passport the traveller will use if missing, unclear or several are mentioned. Never infer it from residence, birthplace, territory or destination. Never default to US or collect passport numbers or scans. For a Guam resident visiting France, use FR from list_supported_countries for the destination and ask about the passport. Set user.passport to US only if a US passport is confirmed."
               }
             }
           },
@@ -237,7 +237,15 @@
             "format": "uri",
             "description": "Same one-use confirmation URL as web_url. Opening it does not adopt a guest session; explicit CSRF-protected confirmation imports an independent copy."
           },
-          "person": { "type": "object" },
+          "person": {
+            "type": "object",
+            "required": ["passport"],
+            "properties": {
+              "first_name": { "type": "string" },
+              "last_name": { "type": "string" },
+              "passport": { "type": "string", "example": "GB-BOTC" }
+            }
+          },
           "trips": {
             "type": "array",
             "items": { "type": "object" }
@@ -254,7 +262,7 @@
               "properties": {
                 "code": {
                   "type": "string",
-                  "examples": ["payload_too_large", "rate_limited", "invalid_trips", "invalid_visas", "too_many_trips", "too_many_visas", "invalid_input", "record_invalid", "service_unavailable"]
+                  "examples": ["payload_too_large", "rate_limited", "missing_passport", "invalid_trips", "invalid_visas", "too_many_trips", "too_many_visas", "invalid_input", "record_invalid", "service_unavailable"]
                 },
                 "field": { "type": "string" },
                 "message": { "type": "string" },

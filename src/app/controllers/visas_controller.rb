@@ -48,7 +48,7 @@ class VisasController < ApplicationController
   def create
     if anonymous_calculator?
       result = AnonymousCalculator::FirstSave.call(
-        nationality: calculator_nationality_record,
+        passport: calculator_passport_record,
         record_class: Visa,
         attributes: visa_params
       )
@@ -121,7 +121,7 @@ class VisasController < ApplicationController
 
   private
     def require_visa_creation
-      return render_calculator_nationality_required if anonymous_calculator? && !calculator_nationality_selected?
+      return render_calculator_passport_required if anonymous_calculator? && !calculator_passport_selected?
 
       head :forbidden unless visa_creation_available?
     end

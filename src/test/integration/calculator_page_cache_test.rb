@@ -126,9 +126,9 @@ class CalculatorPageCacheTest < ActionDispatch::IntegrationTest
                  breadcrumb_schema['itemListElement'].map { |item| item['item'] }
   end
 
-  test 'nationality guest and registered sessions receive private calculator pages' do
+  test 'passport guest and registered sessions receive private calculator pages' do
     patch calculator_preferences_path(locale: :en), params: {
-      nationality_code: 'IN',
+      passport_code: 'IN',
       destination: 'trips'
     }
     assert_includes response_cookie_headers, 'has_calculator_session=1;'
@@ -156,20 +156,20 @@ class CalculatorPageCacheTest < ActionDispatch::IntegrationTest
     assert_includes response.body, users(:Sally).first_name
   end
 
-  test 'anonymous nationality guest and registered states render the expected data on both calculator pages' do
+  test 'anonymous passport guest and registered states render the expected data on both calculator pages' do
     get visits_path(locale: :en)
-    assert_calculator_data(visit_rows: 0, travel_days: nil, nationality_step: true)
+    assert_calculator_data(visit_rows: 0, travel_days: nil, passport_step: true)
     get days_path(locale: :en, year: 2027)
-    assert_calculator_data(visit_rows: nil, travel_days: 0, nationality_step: true)
+    assert_calculator_data(visit_rows: nil, travel_days: 0, passport_step: true)
 
     patch calculator_preferences_path(locale: :en), params: {
-      nationality_code: 'IN',
+      passport_code: 'IN',
       destination: 'trips'
     }
     get private_visits_path(locale: :en)
-    assert_calculator_data(visit_rows: 0, travel_days: nil, nationality_step: false)
+    assert_calculator_data(visit_rows: 0, travel_days: nil, passport_step: false)
     get private_days_path(locale: :en, year: 2027)
-    assert_calculator_data(visit_rows: nil, travel_days: 0, nationality_step: false)
+    assert_calculator_data(visit_rows: nil, travel_days: 0, passport_step: false)
 
     reset!
     guest = User.create!(
@@ -194,9 +194,9 @@ class CalculatorPageCacheTest < ActionDispatch::IntegrationTest
     import_guest_calculation(guest)
     follow_redirect!
     get private_visits_path(locale: :en)
-    assert_calculator_data(visit_rows: 1, travel_days: nil, nationality_step: false)
+    assert_calculator_data(visit_rows: 1, travel_days: nil, passport_step: false)
     get private_days_path(locale: :en, year: 2027)
-    assert_calculator_data(visit_rows: nil, travel_days: 3, nationality_step: false)
+    assert_calculator_data(visit_rows: nil, travel_days: 3, passport_step: false)
 
     reset!
     post user_session_path(locale: :en), params: {
@@ -205,9 +205,9 @@ class CalculatorPageCacheTest < ActionDispatch::IntegrationTest
     assert_response :redirect
     assert_includes response_cookie_headers, 'has_calculator_session=1;'
     get private_visits_path(locale: :en)
-    assert_calculator_data(visit_rows: 3, travel_days: nil, nationality_step: false)
+    assert_calculator_data(visit_rows: 3, travel_days: nil, passport_step: false)
     get private_days_path(locale: :en, year: 2014)
-    assert_calculator_data(visit_rows: nil, travel_days: 19, nationality_step: false)
+    assert_calculator_data(visit_rows: nil, travel_days: 19, passport_step: false)
   end
 
   test 'csrf bootstrap creates only a private session token' do
@@ -223,8 +223,7 @@ class CalculatorPageCacheTest < ActionDispatch::IntegrationTest
     assert_equal 'authenticity_token', response.parsed_body['param']
     assert_includes response_cookie_headers, '_schengen_track_session='
     assert_nil session[:guest_user_id]
-    assert_nil session[:calculator_nationality_id]
-    assert_nil session[:calculator_nationality_code]
+    assert_nil session[:calculator_passport_code]
   end
 
   private
@@ -251,16 +250,16 @@ class CalculatorPageCacheTest < ActionDispatch::IntegrationTest
     assert_select 'body[data-public-calculator-page]', count: 0
   end
 
-  def assert_calculator_data(visit_rows:, travel_days:, nationality_step:)
+  def assert_calculator_data(visit_rows:, travel_days:, passport_step:)
     assert_response :success
 
-    if nationality_step
-      assert_select '#visitModal[data-nationality-required]', count: 1
-      assert_select '.nationality-step-form', count: 1
+    if passport_step
+      assert_select '#visitModal[data-passport-required]', count: 1
+      assert_select '.passport-step-form', count: 1
     else
       assert_private_response
-      assert_select '#visitModal[data-nationality-required]', count: 0
-      assert_select '.nationality-step-form', count: 0
+      assert_select '#visitModal[data-passport-required]', count: 0
+      assert_select '.passport-step-form', count: 0
     end
 
     assert_select '.clickable-visit-row', count: visit_rows unless visit_rows.nil?

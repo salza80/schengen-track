@@ -51,7 +51,7 @@ class User < ApplicationRecord
     end
   end
 
-  def self.from_omniauth(auth, guest_user, fallback_nationality = nil)
+  def self.from_omniauth(auth, guest_user, fallback_passport = nil)
     unless auth.provider == 'facebook' && auth.uid.present?
       return new.tap { |user| user.errors.add(:base, :invalid) }
     end
@@ -69,7 +69,7 @@ class User < ApplicationRecord
       user.password = Devise.friendly_token[0, 20]
       user.first_name = guest_profile&.first_name || auth.info.first_name || "New"
       user.last_name = guest_profile&.last_name || auth.info.last_name || "User"
-      user.initial_passport = guest_profile ? PassportCategory.resolve(guest_profile.passport&.code) : fallback_nationality
+      user.initial_passport = guest_profile ? PassportCategory.resolve(guest_profile.passport&.code) : fallback_passport
       user.nationality = Country.find_by(country_code: user.initial_passport.code) if user.initial_passport
     end
     return user unless user.save

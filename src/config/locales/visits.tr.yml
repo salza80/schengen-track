@@ -36,12 +36,12 @@ tr:
     meta_description: Schengen seyahatlerinizi yönetin ve 90/180 gün kuralını takip edin. Geçmiş ve gelecek ziyaretleri ekleyip kalan günlerinizi hesaplayın.
     modify: Düzenle
     multi: Çoklu
-    nationality_set_to: Uyruğunuz %{nationality} olarak ayarlanmıştır. Gerekirse %{settings_link}.
     no_trips: Henüz seyahat yok
     no_visa_for_date: Bu tarih için kayıtlı vize yok.
     not_saved: Kaydedilmedi
     page_description: Schengen Bölgesi'ne yaptığınız seyahatleri takip edin ve 90/180 gün kuralına uygunluğunuzu izleyin. Geçmiş ve gelecek ziyaretlerinizi ekleyerek kaç gününüzün kaldığını görün.
     page_title: Schengen Ziyaretlerinizi Takip Edin
+    passport_set_to: Pasaportunuz %{passport} olarak ayarlanmıştır. Gerekirse %{settings_link}.
     past_title: Geçmiş seyahatler
     remaining_after_visit: 'Bu seyahatten sonra kalan gün: %{count}'
     schengen_from: "%{date} itibarıyla Schengen bölgesinde"

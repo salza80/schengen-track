@@ -12,7 +12,7 @@ de:
       button_text: Öffnen Sie den Schengen-Kalender
       calculation_description:
         paragraph: Wenn die 90/180-Tage-Regel für Sie gilt, zählt der Rechner Ihre Aufenthaltstage in jedem rollierenden Zeitraum von 180 Tagen. Vergleichen Sie verschiedene Ein- und Ausreisedaten.
-      calculator_description: Verstehen Sie die rollierende 90/180-Tage-Regel, prüfen Sie Visabestimmungen nach Staatsangehörigkeit und planen Sie Ihre Schengen-Reisen.
+      calculator_description: Verstehen Sie die rollierende 90/180-Tage-Regel, prüfen Sie Visabestimmungen nach Reisepass und planen Sie Ihre Schengen-Reisen.
       contents_title: Inhalt
       countries_in_schengen: 'Die Länder im Schengen-Raum sind: Österreich, Belgien, Bulgarien, Kroatien, Tschechische Republik, Dänemark, Estland, Finnland, Frankreich, Deutschland, Griechenland, Ungarn, Island, Italien, Lettland, Liechtenstein, Litauen, Luxemburg, Malta, Niederlande, Norwegen, Polen, Portugal, Rumänien, Slowakei, Slowenien, Spanien, Schweden, Schweiz.'
       country_separator: ", "
@@ -47,7 +47,7 @@ de:
           visa: 'Visum:'
           visa_days_over_stay: 'Visum-Überziehungstage:'
           visa_days_over_stay_description: Die Anzahl der Tage im Schengen-Raum ohne Genehmigung auf Ihrem Visum. Entweder haben Sie kein Visum eingegeben, Sie sind nach dem Ablaufdatum des Visums ausgereist oder Sie sind öfter in den Schengen-Raum eingereist, als das Visum erlaubt hat.
-          visa_description: Dies gilt nur für Reisende, die ein Schengen-Kurzaufenthaltsvisum für eine oder mehrere Einreisen benötigen. Die Visumoptionen erscheinen nach Auswahl Ihrer Nationalität und nur, wenn sie erforderlich sind.
+          visa_description: Dies gilt nur für Reisende, die ein Schengen-Kurzaufenthaltsvisum für eine oder mehrere Einreisen benötigen. Die Visumoptionen erscheinen nach Auswahl Ihres Reisepasses und nur, wenn sie erforderlich sind.
       disclaimer:
         description: Bitte lesen Sie den %{link} vor der Verwendung des Schengen-Rechners.
         link_text: Haftungsausschluss
@@ -116,14 +116,14 @@ de:
       how_to_use:
         entry_methods_note: Sie mögen es exakt? Nutzen Sie die Reiseseite für präzise Ein- und Ausreisedaten oder klicken Sie im Kalender auf einen Tag, um eine Reise hinzuzufügen oder zu ändern – beide Ansichten bleiben synchron.
         people:
-          description: Sie können Reisen für mehrere Personen mit demselben Konto verfolgen. Verwenden Sie den Personenwechsler oben auf der Seite, um verschiedene Reisende hinzuzufügen und zwischen ihnen zu wechseln. Jede Person kann ihre eigene Nationalität, Reisen und Visuminformationen haben. Dies ist nützlich für Familien oder bei der Verwaltung von Reisen für mehrere Personen.
+          description: Sie können Reisen für mehrere Personen mit demselben Konto verfolgen. Verwenden Sie den Personenwechsler oben auf der Seite, um verschiedene Reisende hinzuzufügen und zwischen ihnen zu wechseln. Jede Person kann ihren eigenen Reisepass, Reisen und Visuminformationen haben. Dies ist nützlich für Familien oder bei der Verwaltung von Reisen für mehrere Personen.
           title: 'Mehrere Personen:'
         step_1:
-          description: Wählen Sie Ihre Nationalität auf der Reiseseite aus. Wenn Sie mit „Reise hinzufügen“ beginnen, fragt der Rechner danach, bevor das Reiseformular erscheint. Sobald ein Gastprofil oder Konto besteht, können Sie sie in den Reisendeneinstellungen ändern.
-          summary: Nationalität auswählen
+          description: Wählen Sie Ihren Reisepass auf der Reiseseite aus. Wenn Sie mit „Reise hinzufügen“ beginnen, fragt der Rechner danach, bevor das Reiseformular erscheint. Sobald ein Gastprofil oder Konto besteht, können Sie ihn in den Reisendeneinstellungen ändern.
+          summary: Reisepass auswählen
           title: 'Schritt 1:'
         step_2:
-          description: Geben Sie bei Bedarf die Details Ihres Schengen-Kurzaufenthaltsvisums ein. Der Abschnitt „Visa“ erscheint nach Auswahl Ihrer Nationalität und nur, wenn er erforderlich ist.
+          description: Geben Sie bei Bedarf die Details Ihres Schengen-Kurzaufenthaltsvisums ein. Der Abschnitt „Visa“ erscheint nach Auswahl Ihres Reisepasses und nur, wenn er erforderlich ist.
           summary: Visum hinzufügen, falls erforderlich
           title: 'Schritt 2:'
         step_3:
@@ -155,13 +155,13 @@ de:
           title: Länder außerhalb des Schengen-Raums
         title: Einschränkungen
       more_information_link: GOV.UK-Hinweise für Reisen in den Schengen-Raum
-      nationality_dependent_visa_requirement: Reisepässe, die für Kurzaufenthalte in der Regel von der Visumpflicht befreit sind
-      nationality_requirements_link: Schengen-Anforderungen für meine Nationalität
-      nationality_section:
-        heading: Schengen- / Europäische touristische Reiseeinreise- und Aufenthaltsanforderungen für meine Nationalität
       new_definition_as_of_2013: Neue Definition seit 2013
-      non_eu_visa_requirement_html: Ob Sie ein Schengen-Kurzaufenthaltsvisum benötigen, hängt von Ihrer Staatsangehörigkeit ab. Die offiziellen Länderlisten und Ausnahmen finden Sie in den %{link}.
+      non_eu_visa_requirement_html: Ob Sie ein Schengen-Kurzaufenthaltsvisum benötigen, hängt von Ihrem Reisepass ab. Die offiziellen Länderlisten und Ausnahmen finden Sie in den %{link}.
       on_this_page: Auf dieser Seite
+      passport_dependent_visa_requirement: Reisepässe, die für Kurzaufenthalte in der Regel von der Visumpflicht befreit sind
+      passport_requirements_link: Schengen-Anforderungen für meinen Reisepass
+      passport_section:
+        heading: Schengen- / Europäische touristische Reiseeinreise- und Aufenthaltsanforderungen für meinen Reisepass
       rule_summary: Die meisten Kurzzeitreisenden dürfen sich innerhalb eines rollierenden Zeitraums von 180 Tagen bis zu 90 Tage im Schengen-Raum aufhalten. Sowohl Ein- als auch Ausreisetag zählen mit, und eine Ausreise setzt die Zählung nicht zurück.
       schengen_area_description: Der Schengen-Raum umfasst 29 europäische Länder ohne innere Grenzen. Bürger sowie viele Nicht-EU-Bürger, Geschäftsleute und Touristen können sich frei bewegen, ohne Grenzkontrollen zu unterliegen. Seit 1985 hat er sich auf fast alle EU-Staaten und einige verbundene Nicht-EU-Länder ausgeweitet.
       schengen_area_link: Was ist der Schengen-Raum
@@ -228,8 +228,8 @@ de:
       headline_accent: haben Sie noch übrig?
       headline_prefix: Wie viele Schengen-Tage
       lead: Geben Sie vergangene und geplante Reisen ein, um zu sehen, wie viele Schengen-Tage Ihnen bleiben.
-      nationality_heading: Brauche ich ein Schengen-Visum?
       open_calendar: Kalender öffnen
+      passport_heading: Brauche ich ein Schengen-Visum?
       primary_cta: Erste Reise hinzufügen
       read_full_guide: Vollständigen 90/180-Leitfaden lesen
       returning_cta: Zu meinem Planer
@@ -247,7 +247,7 @@ de:
       secondary_cta: Beispiel testen
       see_all_faqs: Alle FAQs ansehen
     link: Über uns
-    nationality:
+    passport:
       calculation_description: |
         Personen aus %{country} verwenden die Schengen-Berechnung, wenn sie die Aufenthaltsdauer in der Schengen-Zone berechnen.
         Diese ist definiert als:

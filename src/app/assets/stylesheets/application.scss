@@ -114,8 +114,8 @@
   }
 }
 
-// Quick nationality switcher inside the header account dropdown
-.account-nationality-quick {
+// Quick passport switcher inside the header account dropdown
+.account-passport-quick {
   padding: 0.55rem 0.75rem 0.7rem;
 
   .account-menu-sublabel {
@@ -126,7 +126,7 @@
     margin-bottom: 0.35rem;
   }
 
-  .header-nationality-select {
+  .header-passport-select {
     min-height: 38px;
     font-size: 0.86rem;
     border-color: #9bb9d0;
@@ -473,7 +473,7 @@ $header-full-breakpoint: 1280px;
       max-width: 9rem;
 
       .person-name,
-      .person-nationality {
+      .person-passport {
         display: block;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -486,7 +486,7 @@ $header-full-breakpoint: 1280px;
         color: $brand-ink;
       }
 
-      .person-nationality {
+      .person-passport {
         display: block;
         font-size: 0.76rem;
         color: $brand-muted;
@@ -707,7 +707,7 @@ $header-full-breakpoint: 1280px;
             align-items: center;
           }
 
-          .header-nationality-select {
+          .header-passport-select {
             min-height: 44px;
             font-size: 1rem;
           }
@@ -723,7 +723,7 @@ $header-full-breakpoint: 1280px;
             font-size: 1rem;
           }
 
-          .person-nationality {
+          .person-passport {
             font-size: 0.85rem;
           }
         }
@@ -759,7 +759,7 @@ $header-full-breakpoint: 1280px;
           margin-bottom: 0.3rem;
         }
 
-        .header-nationality-select {
+        .header-passport-select {
           min-height: 44px;
           font-size: 1rem;
         }

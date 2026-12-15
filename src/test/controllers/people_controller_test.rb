@@ -11,8 +11,8 @@ class PeopleControllerTest < ActionDispatch::IntegrationTest
 
   test 'traveler forms submit codes and persist the matching country' do
     get edit_person_url(@person, locale: 'en')
-    assert_select 'select[name="person[nationality_code]"] option[value="IN"]'
-    patch person_url(@person, locale: 'en'), params: { person: { nationality_code: 'IN' } }
+    assert_select 'select[name="person[passport_code]"] option[value="IN"]'
+    patch person_url(@person, locale: 'en'), params: { person: { passport_code: 'IN' } }
     assert_equal 'IN', @person.reload.passport.code
   end
 
@@ -58,7 +58,7 @@ class PeopleControllerTest < ActionDispatch::IntegrationTest
         person: {
           first_name: 'New',
           last_name: 'Person',
-          nationality_id: countries(:Australia).id
+          passport_code: countries(:Australia).country_code
         }
       }
     end
@@ -75,7 +75,7 @@ class PeopleControllerTest < ActionDispatch::IntegrationTest
         person: {
           first_name: 'Analytics',
           last_name: 'Person',
-          nationality_id: countries(:Australia).id
+          passport_code: countries(:Australia).country_code
         }
       }
     end
@@ -91,7 +91,7 @@ class PeopleControllerTest < ActionDispatch::IntegrationTest
       post people_url(locale: 'en'), params: {
         person: {
           last_name: 'Test',
-          nationality_id: countries(:Australia).id
+          passport_code: countries(:Australia).country_code
         }
       }
     end

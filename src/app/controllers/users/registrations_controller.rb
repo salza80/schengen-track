@@ -6,16 +6,15 @@ class Users::RegistrationsController < Devise::RegistrationsController
   def new
     @user = User.new_with_session({}, session)
     prefill_registration_from_guest(@user)
-    @selected_nationality_code = registration_nationality_code
+    @selected_passport_code = registration_passport_code
   end
 
   # POST /resource
   def create
     @guest_user = current_user_or_guest_user
     attributes = sign_up_params.to_h
-    submitted_nationality_code = attributes.delete('nationality_code')
-    legacy_id = attributes.delete('nationality_id')
-    code = submitted_nationality_code.presence || Country.find_by(id: legacy_id)&.country_code || registration_nationality_code
+    submitted_passport_code = attributes.delete('passport_code')
+    code = submitted_passport_code.presence || registration_passport_code
     @user = User.new(attributes)
     @user.initial_passport = PassportCategory.resolve(code)
     @user.nationality = Country.find_by(country_code: code.to_s.upcase) if @user.initial_passport
@@ -25,7 +24,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
       session.delete(:guest_user_id)
       session.delete(:guest_current_person_id)
       session.delete(:current_person_id)
-      clear_calculator_nationality_session
+      clear_calculator_passport_session
       Analytics::GoogleMeasurementProtocol.track(
         'user_signup',
         request: request,
@@ -39,7 +38,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
       )
       redirect_to private_visits_path
     else
-      @selected_nationality_code = submitted_nationality_code.presence || registration_nationality_code
+      @selected_passport_code = submitted_passport_code.presence || registration_passport_code
       render :new
     end
   end
@@ -78,9 +77,9 @@ class Users::RegistrationsController < Devise::RegistrationsController
     user.last_name = profile.last_name if user.last_name.blank?
   end
 
-  def registration_nationality_code
+  def registration_passport_code
     profile = guest_registration_profile
-    profile ? profile.passport&.code : selected_calculator_nationality&.code
+    profile ? profile.passport&.code : selected_calculator_passport&.code
   end
 
   def guest_registration_profile
@@ -92,7 +91,7 @@ class Users::RegistrationsController < Devise::RegistrationsController
 
   # You can put the params you want to permit in the empty array.
   def configure_sign_up_params
-    devise_parameter_sanitizer.permit(:sign_up, keys: [:first_name, :last_name, :nationality_id, :nationality_code])
+    devise_parameter_sanitizer.permit(:sign_up, keys: [:first_name, :last_name, :passport_code])
   end
 
   # You can put the params you want to permit in the empty array.

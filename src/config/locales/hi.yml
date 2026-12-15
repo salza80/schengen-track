@@ -30,7 +30,7 @@ hi:
     calculator_service_unavailable: कैलकुलेटर अस्थायी रूप से उपलब्ध नहीं है। कृपया बाद में फिर से प्रयास करें।
     calendar: कैलेंडर
     cancel: रद्द करें
-    choose_nationality: अपना पासपोर्ट चुनें
+    choose_passport: अपना पासपोर्ट चुनें
     confirm_delete: हटाना पुष्टि करें
     continue: जारी रखें
     country: देश
@@ -45,7 +45,7 @@ hi:
     guest_traveler: अतिथि यात्री
     guide: गाइड
     home: होम
-    invalid_nationality: कृपया एक मान्य राष्ट्रीयता चुनें।
+    invalid_passport: कृपया एक मान्य पासपोर्ट चुनें।
     keep_plans_description: आपकी यात्राएँ इस ब्राउज़र के लिए अस्थायी रूप से सहेजी गई हैं। मुफ़्त पंजीकरण यात्रियों, यात्राओं और वीज़ा को अन्य डिवाइस पर पहुँच के लिए स्थानांतरित करता है। मौजूदा खाते में लॉग इन करने पर ये अलग रहते हैं।
     keep_plans_title: अपनी यात्रा योजनाएँ बनाए रखें
     log_out: लॉग आउट
@@ -54,19 +54,19 @@ hi:
     manage_account: खाता प्रबंधित करें
     manage_people: यात्रियों को प्रबंधित करें
     multi_unlimited_entries: "(बहु/असीमित प्रवेश के लिए 0 दर्ज करें)"
-    nationality_help: आपकी राष्ट्रीयता तय करती है कि कौन से शेंगेन नियम और वीज़ा विकल्प दिखाए जाएँगे।
-    nationality_summary: 'राष्ट्रीयता: %{nationality}'
     'no': नहीं
     no_account_signed_in: कोई खाता साइन इन नहीं
     of: का
     or: या
+    passport_help: आपका पासपोर्ट तय करता है कि कौन से शेंगेन नियम और वीज़ा विकल्प दिखाए जाएँगे।
+    passport_summary: 'पासपोर्ट: %{passport}'
     person_not_set: निर्धारित नहीं
     planner: प्लानर
     privacy_policy: गोपनीयता नीति
     register_to_save: अपनी योजनाएँ बनाए रखने के लिए पंजीकरण करें
     save: सहेजें
     schengen_calculator: शेंगेन कैलकुलेटर
-    select_nationality: अपना पासपोर्ट चुनें
+    select_passport: अपना पासपोर्ट चुनें
     signed_in_account: साइन इन किया हुआ
     skip_to_content: मुख्य सामग्री पर जाएं
     to: तक
@@ -75,7 +75,6 @@ hi:
     traveler_settings: यात्री सेटिंग्स
     trips: यात्राएं
     'true': हाँ
-    update_nationality: राष्ट्रीयता अपडेट करें
     visas: वीज़ा
     'yes': हाँ
   continents:
@@ -156,13 +155,12 @@ hi:
       person:
         first_name: पहला नाम
         last_name: अंतिम नाम
-        nationality_id: राष्ट्रीयता
+        passport_code: पासपोर्ट
       user:
         email: ईमेल
         first_name: पहला नाम
         last_name: अंतिम नाम
-        nationality: राष्ट्रीयता
-        nationality_id: राष्ट्रीयता
+        passport_code: पासपोर्ट
         password: पासवर्ड
         password_confirmation: पासवर्ड की पुष्टि
       visa:
@@ -184,8 +182,8 @@ hi:
         heading:
           one: "%{count} त्रुटि के कारण इस व्यक्ति को सहेजा नहीं जा सका:"
           other: "%{count} त्रुटियों के कारण इस व्यक्ति को सहेजा नहीं जा सका:"
-      nationality_placeholder: राष्ट्रीयता चुनें
       optional_hint: ऐच्छिक
+      passport_placeholder: पासपोर्ट चुनें
       required_hint: अनिवार्य
     index:
       delete_person_warning: क्या आप वाकई %{person} को हटाना चाहते हैं? यह क्रिया पूर्ववत नहीं की जा सकती।
@@ -204,7 +202,7 @@ hi:
         columns:
           actions: कार्रवाइयाँ
           name: नाम
-          nationality: राष्ट्रीयता
+          passport: पासपोर्ट
           status: स्थिति
         make_primary:
           aria: "%{name} को प्राथमिक बनाएं"

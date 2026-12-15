@@ -12,6 +12,23 @@ class DaysControllerTest < ActionController::TestCase
   # A. Access Control
   # ====================
   
+  test 'a passport chosen during rollback replaces a stale anonymous preference' do
+    session[:calculator_passport_code] = 'US'
+    session[:calculator_nationality_code] = 'GB-BOTC'
+    get :index, params: { locale: 'en' }
+    assert_response :success
+    assert_equal 'GB-BOTC', session[:calculator_passport_code]
+    assert_nil session[:calculator_nationality_code]
+  end
+
+  test 'the private calendar moves the previous anonymous passport code once' do
+    session[:calculator_nationality_code] = 'GB-BOTC'
+    get :index, params: { locale: 'en' }
+    assert_response :success
+    assert_equal 'GB-BOTC', session[:calculator_passport_code]
+    assert_nil session[:calculator_nationality_code]
+  end
+
   test "should allow visa required users to access days index" do
     sign_in users(:VisaRequiredUser)
     get :index, params: { locale: 'en' }

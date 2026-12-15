@@ -2,7 +2,7 @@
 
 // About & reference guide styles
 
-a.nationality_anchor {
+a.passport_anchor {
   display: block;
   position: relative;
   top: -120px;
@@ -253,7 +253,7 @@ html[dir="rtl"] .guide-hero-globe {
   }
 
   h4,
-  .nationality-selector label {
+  .passport-selector label {
     font-size: 1.12rem;
     font-weight: 700;
     color: $heading-color;
@@ -305,7 +305,7 @@ html[dir="rtl"] .guide-hero-globe {
   padding-top: 1.5rem;
 }
 
-.guide-nationality-card {
+.guide-passport-card {
   background: $white;
   border: 1px solid $brand-line;
   border-radius: 1rem;
@@ -313,7 +313,7 @@ html[dir="rtl"] .guide-hero-globe {
   box-shadow: 0 10px 28px rgba($brand-navy, 0.05);
 }
 
-.nationality-result-card {
+.passport-result-card {
   margin-top: 1.25rem;
   padding: 1.25rem 1.5rem;
   background: $brand-paper;
@@ -335,7 +335,7 @@ html[dir="rtl"] .guide-hero-globe {
 
 // Form styling on about page
 .about-section {
-  .nationality-selector {
+  .passport-selector {
     display: flex;
     flex-wrap: wrap;
     align-items: center;

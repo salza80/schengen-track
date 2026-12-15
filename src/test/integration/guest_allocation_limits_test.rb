@@ -6,7 +6,7 @@ class GuestAllocationLimitsTest < ActionDispatch::IntegrationTest
     with_constant(GuestCalculatorAbuseControl, :WRITE_LIMIT, 2) do
       3.times do |index|
         reset!
-        select_nationality
+        select_passport
         assert_difference('User.count', index < 2 ? 1 : 0) do
           post visits_path(locale: :en, format: :json), params: { visit: trip }, xhr: true,
                env: { 'schengen.client_ip' => '203.0.113.50' },
@@ -75,7 +75,7 @@ class GuestAllocationLimitsTest < ActionDispatch::IntegrationTest
   end
 
   test 'missing limiter storage rejects first save without allocating a guest' do
-    select_nationality
+    select_passport
     raw = Object.new
     raw.define_singleton_method(:exec_params) { |*| raise PG::UndefinedTable, 'missing table' }
     assert_no_difference(['User.count', 'Person.count', 'Visit.count', 'Visa.count']) do
@@ -130,8 +130,8 @@ class GuestAllocationLimitsTest < ActionDispatch::IntegrationTest
                  first_name: 'Guest', last_name: 'Traveler', nationality: countries(:India))
   end
 
-  def select_nationality
-    patch calculator_preferences_path(locale: :en), params: { nationality_code: 'IN', destination: 'trips' }
+  def select_passport
+    patch calculator_preferences_path(locale: :en), params: { passport_code: 'IN', destination: 'trips' }
   end
 
   def trip

@@ -19,7 +19,7 @@ zh-CN:
     calculator_service_unavailable: 计算器暂时无法使用，请稍后重试。
     calendar: 日历
     cancel: 取消
-    choose_nationality: 选择您的护照
+    choose_passport: 选择您的护照
     confirm_delete: 确认删除
     continue: 继续
     country: 国家
@@ -34,7 +34,7 @@ zh-CN:
     guest_traveler: 访客旅客
     guide: 指南
     home: 首页
-    invalid_nationality: 请选择有效的国籍。
+    invalid_passport: 请选择有效的护照。
     keep_plans_description: 行程暂时保存在此浏览器关联的账户中。免费注册可将旅客、行程和签证转入新账户，供多台设备访问。登录已有账户时数据保持分开。
     keep_plans_title: 保留您的旅行计划
     log_out: 登出
@@ -43,19 +43,19 @@ zh-CN:
     manage_account: 管理账户
     manage_people: 管理旅客
     multi_unlimited_entries: "(输入0表示多次/无限次入境)"
-    nationality_help: 您的国籍决定显示哪些申根规则和签证选项。
-    nationality_summary: 国籍：%{nationality}
     'no': 否
     no_account_signed_in: 未登录账号
     of: 的
     or: 或
+    passport_help: 您的护照决定显示哪些申根规则和签证选项。
+    passport_summary: 护照：%{passport}
     person_not_set: 未设置
     planner: 规划器
     privacy_policy: 隐私政策
     register_to_save: 注册以长期保留您的计划
     save: 保存
     schengen_calculator: 申根签证计算器
-    select_nationality: 选择您的护照
+    select_passport: 选择您的护照
     signed_in_account: 已登录
     skip_to_content: 跳至主要内容
     to: 至
@@ -64,7 +64,6 @@ zh-CN:
     traveler_settings: 旅客设置
     trips: 行程
     'true': 是
-    update_nationality: 更新国籍
     visas: 签证
     'yes': 是
   continents:
@@ -145,13 +144,12 @@ zh-CN:
       person:
         first_name: 名字
         last_name: 姓氏
-        nationality_id: 国籍
+        passport_code: 护照
       user:
         email: 邮箱
         first_name: 名字
         last_name: 姓氏
-        nationality: 国籍
-        nationality_id: 国籍
+        passport_code: 护照
         password: 密码
         password_confirmation: 确认密码
       visa:
@@ -170,8 +168,8 @@ zh-CN:
         heading:
           one: "%{count} 个错误导致此人员无法保存："
           other: "%{count} 个错误导致此人员无法保存："
-      nationality_placeholder: 选择国籍
       optional_hint: 可选
+      passport_placeholder: 选择护照
       required_hint: 必填
     index:
       delete_person_warning: 确定要删除%{person}吗？此操作无法撤销。
@@ -190,7 +188,7 @@ zh-CN:
         columns:
           actions: 操作
           name: 姓名
-          nationality: 国籍
+          passport: 护照
           status: 状态
         make_primary:
           aria: 将%{name}设为主要

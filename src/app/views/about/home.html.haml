@@ -86,11 +86,11 @@
 
 %section.landing-section#nationality
   .landing-wrap
-    .landing-nationality-card
-      %h2.landing-section-heading.h4.mb-3= t('about.home.nationality_heading')
-      .nationality-selector
-        = label_tag :user_nationality_id, t('passports.picker'), class: 'form-label d-block'
-        = collection_select(:user, :nationality_id, PassportCatalog.all, :code, :name, { include_blank: t('passports.picker') }, { class: 'form-select', data: { about_nationality: true }, 'aria-label' => t('passports.picker') })
+    .landing-passport-card
+      %h2.landing-section-heading.h4.mb-3= t('about.home.passport_heading')
+      .passport-selector
+        = label_tag :user_passport_code, t('passports.picker'), class: 'form-label d-block'
+        = collection_select(:user, :passport_code, PassportCatalog.all, :code, :name, { include_blank: t('passports.picker') }, { class: 'form-select', data: { about_passport: true }, 'aria-label' => t('passports.picker') })
 
 %section.landing-section.landing-section-surface#faq
   .landing-wrap

@@ -4,7 +4,6 @@ class PassportCatalog
 
   Entry = Data.define(:code, :name, :requirement, :freedom_of_movement, :conditions,
                       :legacy_code, :source, :reviewed_on, :guide_slug) do
-    alias country_code code
     alias localized_name name
 
     def guide_nationality_plural

@@ -12,7 +12,7 @@ zh-CN:
       button_text: 打开申根日历
       calculation_description:
         paragraph: 如果 90/180 天规则适用于您，计算器会统计每个滚动 180 天周期内在申根区停留的天数。尝试不同的入境和出境日期，即可比较剩余天数。
-      calculator_description: 了解滚动 90/180 天停留规则，按国籍查询签证要求，并规划您的申根行程。
+      calculator_description: 了解滚动 90/180 天停留规则，按护照查询签证要求，并规划您的申根行程。
       contents_title: 目录
       countries_in_schengen: 申根区的国家包括：奥地利、比利时、保加利亚、克罗地亚、捷克共和国、丹麦、爱沙尼亚、芬兰、法国、德国、希腊、匈牙利、冰岛、意大利、拉脱维亚、列支敦士登、立陶宛、卢森堡、马耳他、荷兰、挪威、波兰、葡萄牙、罗马尼亚、斯洛伐克、斯洛文尼亚、西班牙、瑞典、瑞士。
       country_separator: "、"
@@ -47,7 +47,7 @@ zh-CN:
           visa: 签证：
           visa_days_over_stay: 签证超出停留天数：
           visa_days_over_stay_description: 在申根区停留期间未获许可的天数。要么您没有输入签证，要么您在签证期限结束后出境，要么您进入申根区的次数超过了签证允许的次数。
-          visa_description: 这仅适用于需要单次或多次入境短期申根签证的旅客。选择国籍后，只有在需要签证时才会显示签证选项。
+          visa_description: 这仅适用于需要单次或多次入境短期申根签证的旅客。选择护照后，只有在需要签证时才会显示签证选项。
       disclaimer:
         description: 在使用申根签证计算器之前，请阅读%{link}。
         link_text: 免责声明
@@ -116,14 +116,14 @@ zh-CN:
       how_to_use:
         entry_methods_note: 想要精确？请在“行程”页面输入准确的入境和离境日期，或点击日历中的任意一天添加或调整行程；两个视图始终保持同步。
         people:
-          description: 您可以使用同一账户追踪多人的行程。使用页面顶部的人员切换器添加和切换不同的旅行者。每个人可以拥有自己的国籍、行程和签证信息。这对于家庭或管理多人旅行非常有用。
+          description: 您可以使用同一账户追踪多人的行程。使用页面顶部的人员切换器添加和切换不同的旅行者。每个人可以拥有自己的护照、行程和签证信息。这对于家庭或管理多人旅行非常有用。
           title: 多人追踪：
         step_1:
-          description: 请在“行程”页面选择您的国籍。如果您先点击“添加行程”，计算器会在显示行程表单前要求您选择国籍。创建访客资料或账户后，您可以在旅客设置中更改国籍。
-          summary: 选择您的国籍
+          description: 请在“行程”页面选择您的护照。如果您先点击“添加行程”，计算器会在显示行程表单前要求您选择护照。创建访客资料或账户后，您可以在旅客设置中更改护照。
+          summary: 选择您的护照
           title: 步骤 1：
         step_2:
-          description: 如有需要，请输入申根短期签证的详细信息。选择国籍后，只有在需要签证时才会显示“签证”部分。
+          description: 如有需要，请输入申根短期签证的详细信息。选择护照后，只有在需要签证时才会显示“签证”部分。
           summary: 如有需要，添加签证
           title: 步骤 2：
         step_3:
@@ -155,13 +155,13 @@ zh-CN:
           title: 申根区外的国家
         title: 限制
       more_information_link: GOV.UK 申根区旅行指南
-      nationality_dependent_visa_requirement: 短期停留通常可免签的普通护照
-      nationality_requirements_link: 我国籍的申根要求
-      nationality_section:
-        heading: 我的国籍的申根 / 欧洲旅游入境和停留要求
       new_definition_as_of_2013: 2013年的新定义
-      non_eu_visa_requirement_html: 是否需要办理短期申根签证取决于您的国籍。请查看%{link}以获取官方名单及豁免条件。
+      non_eu_visa_requirement_html: 是否需要办理短期申根签证取决于您的护照。请查看%{link}以获取官方名单及豁免条件。
       on_this_page: 本页目录
+      passport_dependent_visa_requirement: 短期停留通常可免签的普通护照
+      passport_requirements_link: 我护照的申根要求
+      passport_section:
+        heading: 我的护照的申根 / 欧洲旅游入境和停留要求
       rule_summary: 大多数短期旅客在任意滚动 180 天内最多可在申根区停留 90 天。入境日和出境日均计入停留天数，离开申根区不会重置计时。
       schengen_area_description: 申根区由29个欧洲国家组成，没有内部边界。公民以及许多非欧盟国家的商人和游客可以在没有面临边境检查的情况下自由流动。自1985年以来，它已扩展到几乎所有欧盟成员国和一些关联的非欧盟国家。
       schengen_area_link: 什么是申根区
@@ -228,8 +228,8 @@ zh-CN:
       headline_accent: 申根停留天数？
       headline_prefix: 您还剩多少
       lead: 输入过往和计划行程，即可查看您还剩多少申根停留天数。
-      nationality_heading: 我需要申根签证吗？
       open_calendar: 打开日历
+      passport_heading: 我需要申根签证吗？
       primary_cta: 添加首段行程
       read_full_guide: 阅读完整 90/180 指南
       returning_cta: 前往我的行程规划
@@ -247,7 +247,7 @@ zh-CN:
       secondary_cta: 体验示例
       see_all_faqs: 查看全部常见问题
     link: 关于
-    nationality:
+    passport:
       calculation_description: |
         %{country}的人在计算在申根区可以停留多久时必须使用申根计算方式。
         这被定义为：

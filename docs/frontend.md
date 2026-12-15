@@ -21,13 +21,13 @@ Trips and Calendar share [`visits/_form`](../src/app/views/visits/_form.html.ham
 [`visit_form.js`](../src/app/assets/javascripts/visit_form.js). Keep the allowance panel below
 the fields so async updates leave the country control in place. The panel separates entry and
 visa details from departure-day usage and warnings. The selected-day summary belongs to
-nationality and visit-choice steps.
+passport and visit-choice steps.
 
 The [country matcher](../src/app/assets/javascripts/country_picker/search.js) shares
 normalization between search and exact validation. It handles locale collation, legacy aliases,
 transliteration, and punctuation. Exact codes rank ahead of prefixes and substrings. Enter
 commits the highlighted suggestion or an exact name. Clearing resets the submitted country code
-and restores focus. Visit country selection is independent of nationality and continent.
+and restores focus. Visit country selection is independent of passport and continent.
 
 [`modal_interactions.js`](../src/app/assets/javascripts/modal_interactions.js) handles JSON
 form transport, sanitized markup, focus, and the `modal:form-rendered` event. Page modules

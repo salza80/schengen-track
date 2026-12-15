@@ -54,8 +54,8 @@ without origin headers. Keep the two-year HSTS policy and
   Cache warm-up also requests the other public policy URLs.
 
 Warm-up expands public routes from the generated country catalogues. Staging's
-`sample` profile fetches one nationality page per locale. Production's `full`
-profile fetches all eligible nationality pages. To preview URLs, generate the
+`sample` profile fetches one passport page per locale. Production's `full`
+profile fetches all eligible passport pages. To preview URLs, generate the
 catalogues with `bundle exec rails country_catalog:generate` from `src/`,
 then run these commands from `deployment/`:
 

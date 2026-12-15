@@ -12,7 +12,7 @@ tr:
       button_text: Schengen Takvimini Aç
       calculation_description:
         paragraph: 90/180 gün kuralı sizin için geçerliyse hesaplayıcı, her 180 günlük hareketli dönemde Schengen bölgesinde geçirdiğiniz günleri sayar. Kalan günlerinizi karşılaştırmak için farklı giriş ve çıkış tarihlerini deneyin.
-      calculator_description: Kayan 90/180 gün kuralını öğrenin, uyruğunuza göre vize gereksinimlerini kontrol edin ve Schengen seyahatlerinizi planlayın.
+      calculator_description: Kayan 90/180 gün kuralını öğrenin, pasaportunuza göre vize gereksinimlerini kontrol edin ve Schengen seyahatlerinizi planlayın.
       contents_title: İçindekiler
       countries_in_schengen: 'Schengen alanındaki ülkeler şunlardır: Avusturya, Belçika, Bulgaristan, Hırvatistan, Çek Cumhuriyeti, Danimarka, Estonya, Finlandiya, Fransa, Almanya, Yunanistan, Macaristan, İzlanda, İtalya, Letonya, Lihtenştayn, Litvanya, Lüksemburg, Malta, Hollanda, Norveç, Polonya, Portekiz, Romanya, Slovakya, Slovenya, İspanya, İsveç, İsviçre.'
       country_separator: ", "
@@ -47,7 +47,7 @@ tr:
           visa: 'Vize:'
           visa_days_over_stay: 'Vizeyle Aşırı Kalış Günleri:'
           visa_days_over_stay_description: Vize izni olmadan Schengen Bölgesinde geçirilen gün sayısı. Ya bir vize girmediğiniz, vizenin bitiş tarihinden sonra çıktığınız veya vizeye izin verilen giriş sayısından fazla giriş yaptınız.
-          visa_description: Bu yalnızca tek veya çok girişli kısa süreli Schengen vizesine ihtiyaç duyan yolcular için geçerlidir. Vize seçenekleri uyruğunuzu seçtikten sonra ve yalnızca gerekli olduğunda görünür.
+          visa_description: Bu yalnızca tek veya çok girişli kısa süreli Schengen vizesine ihtiyaç duyan yolcular için geçerlidir. Vize seçenekleri pasaportunuzu seçtikten sonra ve yalnızca gerekli olduğunda görünür.
       disclaimer:
         description: Lütfen Schengen Hesap Makinesini kullanmadan önce %{link}'i okuyun.
         link_text: Feragatname
@@ -116,14 +116,14 @@ tr:
       how_to_use:
         entry_methods_note: Hassasiyet mi istiyorsunuz? Tam giriş ve çıkış tarihleri için Seyahatler sayfasını kullanın veya takvimde herhangi bir güne tıklayarak bir seyahat ekleyip düzenleyin—iki görünüm de senkron kalır.
         people:
-          description: Aynı hesabı kullanarak birden fazla kişi için seyahatleri takip edebilirsiniz. Farklı gezginler eklemek ve aralarında geçiş yapmak için sayfanın üst kısmındaki kişi değiştiricisini kullanın. Her kişinin kendi uyruğu, seyahatleri ve vize bilgileri olabilir. Bu, aileler veya birden fazla kişi için seyahat yönetirken kullanışlıdır.
+          description: Aynı hesabı kullanarak birden fazla kişi için seyahatleri takip edebilirsiniz. Farklı gezginler eklemek ve aralarında geçiş yapmak için sayfanın üst kısmındaki kişi değiştiricisini kullanın. Her kişinin kendi pasaportu, seyahatleri ve vize bilgileri olabilir. Bu, aileler veya birden fazla kişi için seyahat yönetirken kullanışlıdır.
           title: 'Birden Fazla Kişi:'
         step_1:
-          description: Uyruğunuzu Seyahatler sayfasında seçin. Seyahat Ekle ile başlarsanız hesaplayıcı, seyahat formunu göstermeden önce uyruğunuzu sorar. Misafir profili veya hesap oluşturulduktan sonra bunu yolcu ayarlarından değiştirebilirsiniz.
-          summary: Uyruğunuzu seçin
+          description: Pasaportunuzu Seyahatler sayfasında seçin. Seyahat Ekle ile başlarsanız hesaplayıcı, seyahat formunu göstermeden önce pasaportunuzu sorar. Misafir profili veya hesap oluşturulduktan sonra bunu yolcu ayarlarından değiştirebilirsiniz.
+          summary: Pasaportunuzu seçin
           title: 'Adım 1:'
         step_2:
-          description: Gerekirse kısa süreli Schengen vizenizin ayrıntılarını girin. Vizeler bölümü uyruğunuzu seçtikten sonra ve yalnızca gerekli olduğunda görünür.
+          description: Gerekirse kısa süreli Schengen vizenizin ayrıntılarını girin. Vizeler bölümü pasaportunuzu seçtikten sonra ve yalnızca gerekli olduğunda görünür.
           summary: Gerekliyse vizenizi ekleyin
           title: 'Adım 2:'
         step_3:
@@ -155,13 +155,13 @@ tr:
           title: Schengen Bölgesi Dışındaki Ülkeler
         title: Sınırlamalar
       more_information_link: Schengen bölgesine seyahat için GOV.UK rehberi
-      nationality_dependent_visa_requirement: Kısa süreli kalışlarda genellikle vizeden muaf olan umuma mahsus pasaportlar
-      nationality_requirements_link: Vatandaşlık gereksinimleri
-      nationality_section:
-        heading: Vatandaşlığım için Schengen / Avrupa turistik seyahat giriş ve kalış süresi gereksinimleri
       new_definition_as_of_2013: 2013'ten İtibaren Yeni tanım
-      non_eu_visa_requirement_html: Kısa süreli Schengen vizesine ihtiyacınız olup olmadığı uyruğunuza bağlıdır. Resmi ülke listeleri ve muafiyetler için %{link} sayfasına bakın.
+      non_eu_visa_requirement_html: Kısa süreli Schengen vizesine ihtiyacınız olup olmadığı pasaportunuza bağlıdır. Resmi ülke listeleri ve muafiyetler için %{link} sayfasına bakın.
       on_this_page: Bu sayfada
+      passport_dependent_visa_requirement: Kısa süreli kalışlarda genellikle vizeden muaf olan umuma mahsus pasaportlar
+      passport_requirements_link: Pasaport gereksinimleri
+      passport_section:
+        heading: Pasaportum için Schengen / Avrupa turistik seyahat giriş ve kalış süresi gereksinimleri
       rule_summary: Kısa süreli seyahat edenlerin çoğu, kayan herhangi bir 180 günlük dönemde Schengen Bölgesi’nde en fazla 90 gün kalabilir. Hem giriş hem çıkış günleri sayılır ve çıkış yapmak sayacı sıfırlamaz.
       schengen_area_description: Schengen Bölgesi, iç sınırlara sahip olmayan 29 Avrupa ülkesinden oluşur. Vatandaşlar ve birçok AB dışı vatandaş, iş insanı ve turist, sınır kontrolleri olmaksızın serbestçe dolaşabilir. 1985'ten beri, neredeyse tüm AB ülkelerini ve birkaç ilişkili olmayan AB dışı ülkeyi kapsamıştır.
       schengen_area_link: Schengen Bölgesi Nedir
@@ -228,8 +228,8 @@ tr:
       headline_accent: kaldı?
       headline_prefix: Kaç Schengen gününüz
       lead: Kaç Schengen gününüz kaldığını görmek için geçmiş ve planlanan seyahatlerinizi girin.
-      nationality_heading: Schengen vizesine ihtiyacım var mı?
       open_calendar: Takvimi aç
+      passport_heading: Schengen vizesine ihtiyacım var mı?
       primary_cta: İlk seyahatinizi ekleyin
       read_full_guide: Tam 90/180 rehberini okuyun
       returning_cta: Planlayıcıma git
@@ -247,7 +247,7 @@ tr:
       secondary_cta: Örneği deneyin
       see_all_faqs: Tüm SSS’leri gör
     link: Hakkında
-    nationality:
+    passport:
       calculation_description: |
         %{country} vatandaşları, Schengen bölgesinde kalabilecekleri süreyi hesaplarken Schengen hesaplamasını kullanmalıdır.
         Bu, şu şekilde tanımlanır:

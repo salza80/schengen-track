@@ -15,17 +15,17 @@
       if (destination.origin !== window.location.origin) return;
       window.location.assign(destination.href);
     }
-    if (event.target.matches('[data-about-nationality]')) {
-      App.goToNationality(event.target.value, 'nationality', document.documentElement.lang);
+    if (event.target.matches('[data-about-passport]')) {
+      App.goToPassport(event.target.value, 'nationality', document.documentElement.lang);
     }
-    if (event.target.matches('#calculator_nationality_selector, .header-nationality-select')) {
+    if (event.target.matches('#calculator_passport_selector, .header-passport-select')) {
       var form = event.target.form;
       if (form.requestSubmit) form.requestSubmit();
       else form.submit();
     }
   });
   document.addEventListener('click', function(event) {
-    if (event.target.closest && event.target.closest('.account-nationality-quick')) {
+    if (event.target.closest && event.target.closest('.account-passport-quick')) {
       event.stopPropagation();
     }
   });

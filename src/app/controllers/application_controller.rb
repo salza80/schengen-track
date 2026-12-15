@@ -47,7 +47,7 @@ class ApplicationController < ActionController::Base
   # skip_before_action :verify_authenticity_token
 
   helper_method :current_user_or_guest_user, :current_person, :anonymous_calculator?,
-                :calculator_nationality_selected?, :visa_creation_available?, :visas_tab_available?, :seo_canonical_path,
+                :calculator_passport_selected?, :visa_creation_available?, :visas_tab_available?, :seo_canonical_path,
                 :calculator_visits_path, :calculator_days_path, :calculator_visas_path
 
   def default_url_options
@@ -131,11 +131,11 @@ class ApplicationController < ActionController::Base
   end
 
   def active_calculator_context?
-    current_user_or_guest_user.present? || selected_calculator_nationality.present?
+    current_user_or_guest_user.present? || selected_calculator_passport.present?
   end
 
   def visa_creation_available?
-    (!anonymous_calculator? || calculator_nationality_selected?) && current_person.visa_required?
+    (!anonymous_calculator? || calculator_passport_selected?) && current_person.visa_required?
   end
 
   def visas_tab_available?
@@ -159,8 +159,8 @@ class ApplicationController < ActionController::Base
     private_visas_path(options)
   end
 
-  def calculator_nationality_selected?
-    selected_calculator_nationality.present?
+  def calculator_passport_selected?
+    selected_calculator_passport.present?
   end
   
   private
@@ -199,34 +199,28 @@ class ApplicationController < ActionController::Base
     @draft_calculator_person ||= AnonymousCalculator::DraftPerson.new(
       first_name: 'Guest',
       last_name: 'User',
-      nationality: selected_calculator_nationality
+      passport: selected_calculator_passport
     )
   end
 
-  def selected_calculator_nationality
-    return @selected_calculator_nationality if defined?(@selected_calculator_nationality)
-    return @selected_calculator_nationality = nil if public_static_page?
+  def selected_calculator_passport
+    return @selected_calculator_passport if defined?(@selected_calculator_passport)
+    return @selected_calculator_passport = nil if public_static_page?
 
-    country_code = session[:calculator_nationality_code]
-    if country_code.present?
-      entry = PassportCatalog.find_by_code(country_code, locale: route_locale || I18n.default_locale)
-      return @selected_calculator_nationality = entry
+    # Every current write clears the old key. If both exist, the previous
+    # release wrote a newer selection during rollback.
+    if session.key?(:calculator_nationality_code)
+      session[:calculator_passport_code] = session.delete(:calculator_nationality_code)
     end
-
-    # Compatibility for sessions created before nationality codes were used.
-    country_id = session[:calculator_nationality_id]
-    @selected_calculator_nationality = if country_id.present?
-                                        legacy = Country.find_by(id: country_id)
-                                        PassportCatalog.from_legacy(legacy&.country_code, locale: route_locale || I18n.default_locale)
-                                      end
+    @selected_calculator_passport = PassportCatalog.find_by_code(
+      session[:calculator_passport_code], locale: route_locale || I18n.default_locale
+    )
   end
 
   def profile_attributes(scope)
-    # Accept legacy IDs from forms rendered before the switch to codes.
-    attributes = params.require(scope).permit(:first_name, :last_name, :nationality_id, :nationality_code)
-    if attributes.key?(:nationality_code) || attributes.key?(:nationality_id)
-      legacy_id = attributes.delete(:nationality_id)
-      code = attributes.delete(:nationality_code) || Country.find_by(id: legacy_id)&.country_code
+    attributes = params.require(scope).permit(:first_name, :last_name, :passport_code)
+    if attributes.key?(:passport_code)
+      code = attributes.delete(:passport_code)
       category = PassportCategory.resolve(code)
       raise ActiveRecord::RecordNotFound if code.present? && !category
 
@@ -241,13 +235,15 @@ class ApplicationController < ActionController::Base
     attributes.key?(:passport_category) && attributes[:passport_category].nil? && person&.passport.present?
   end
 
-  def calculator_nationality_record
-    PassportCategory.resolve(selected_calculator_nationality&.code)
+  def calculator_passport_record
+    PassportCategory.resolve(selected_calculator_passport&.code)
   end
 
-  def clear_calculator_nationality_session
+  def clear_calculator_passport_session
     session.delete(:calculator_nationality_id)
     session.delete(:calculator_nationality_code)
+    session.delete(:calculator_passport_code)
+    remove_instance_variable(:@selected_calculator_passport) if defined?(@selected_calculator_passport)
   end
 
   def require_saved_passport
@@ -262,11 +258,11 @@ class ApplicationController < ActionController::Base
     end
   end
 
-  def render_calculator_nationality_required(open_trip: false)
+  def render_calculator_passport_required(open_trip: false)
     redirect_options = { locale: I18n.locale }
     redirect_options[:open] = 'trip' if open_trip
     redirect_path = visits_path(redirect_options)
-    message = t('common.choose_nationality')
+    message = t('common.choose_passport')
 
     respond_to do |format|
       format.html { redirect_to redirect_path, alert: message }
@@ -281,7 +277,7 @@ class ApplicationController < ActionController::Base
   def establish_guest_session(user, person)
     session[:guest_user_id] = user.id
     session[:current_person_id] = person.id
-    clear_calculator_nationality_session
+    clear_calculator_passport_session
     @current_user_or_guest_user = user
     @current_person = person
     sync_session_hint_cookie
@@ -304,7 +300,7 @@ class ApplicationController < ActionController::Base
 
   def sync_session_hint_cookie
     user = current_user_or_guest_user
-    if user || selected_calculator_nationality
+    if user || selected_calculator_passport
       set_session_hint unless cookies[:has_calculator_session] == '1'
     elsif cookies[:has_calculator_session].present?
       clear_session_hint

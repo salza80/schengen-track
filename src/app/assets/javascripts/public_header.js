@@ -60,18 +60,18 @@
     });
     fragment.querySelectorAll('form').forEach(function (form) {
       if (form.getAttribute('method') !== 'post' ||
-          !menuUrlAllowed(form.getAttribute('action'), prefix, /^\/(?:people\/\d+\/(?:set_current|update_nationality)|users\/sign_out)$/)) {
+          !menuUrlAllowed(form.getAttribute('action'), prefix, /^\/(?:people\/\d+\/(?:set_current|update_passport)|users\/sign_out)$/)) {
         form.remove();
       }
     });
     fragment.querySelectorAll('[id]').forEach(function (element) {
       if (element.id !== 'personDropdown' && element.id !== 'logout-form' &&
-          element.id !== 'header_nationality_code' && element.id !== 'mobile_header_nationality_code') {
+          element.id !== 'header_passport_code' && element.id !== 'mobile_header_passport_code') {
         element.removeAttribute('id');
       }
     });
     fragment.querySelectorAll('[name], input, select').forEach(function (element) {
-      if (element.tagName === 'SELECT' && element.name === 'nationality_code') return;
+      if (element.tagName === 'SELECT' && element.name === 'passport_code') return;
       if (element.tagName !== 'INPUT' || element.getAttribute('type') !== 'hidden' ||
           (element.name !== 'authenticity_token' && element.name !== '_method')) element.remove();
     });
@@ -248,7 +248,7 @@
     try {
       var pathname = new URL(action, window.location.href).pathname;
       return /(?:^|\/)users(?:$|\/(?:sign_in|sign_out|auth\/))/.test(pathname) ||
-        /\/people\/\d+\/(?:set_current|update_nationality)$/.test(pathname);
+        /\/people\/\d+\/(?:set_current|update_passport)$/.test(pathname);
     } catch (_) {
       return false;
     }

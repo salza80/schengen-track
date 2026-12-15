@@ -20,7 +20,7 @@ except ImportError:
     from local_mcp import MCPLambdaHandler
 
 
-SERVER_VERSION = "0.1.0"
+SERVER_VERSION = "0.2.0"
 DEFAULT_API_BASE_URL = "https://schengen-calculator.com"
 CALCULATION_API_URLS = {
     "https://schengen-calculator.com": "https://schengen-calculator.com/api/v1/calculations",
@@ -52,13 +52,13 @@ PASSPORT_INSTRUCTIONS = (
     "Ask which passport will be used if missing, unclear or several passports are mentioned. "
     "Never infer it from residence, birthplace, territory or itinerary. Never default to US or request a passport number or scan. "
     "For a Guam resident visiting France, use FR for the destination and ask about the passport. "
-    "Only set user.nationality to US if a US passport is confirmed."
+    "Only set user.passport to US if a US passport is confirmed."
 )
 
 CREATE_CALCULATION_SCHEMA = {
     "name": "create_schengen_calculation",
     "description": (
-        "Create a guest Schengen 90/180-day calculation using list_supported_passports for user.nationality and list_supported_countries for destinations. "
+        "Create a guest Schengen 90/180-day calculation using list_supported_passports for user.passport and list_supported_countries for destinations. "
         f"{PASSPORT_INSTRUCTIONS} A day count does not establish visa eligibility or permission to enter. "
         "Preserve passport guidance, conditions and official links. If status is not_applicable, report that the standard allowance does not apply. "
         "Returns assistant-ready text plus a website link the user can open to review, edit, or save the calculation. "
@@ -81,7 +81,7 @@ CREATE_CALCULATION_SCHEMA = {
                         "description": "Optional traveler last name. Use Traveler if unknown.",
                         "examples": ["Traveler"],
                     },
-                    "nationality": {
+                    "passport": {
                         "type": "string",
                         "description": (
                             "Passport code from list_supported_passports, e.g. US, GB, AU or GB-BOTC. "
@@ -91,7 +91,7 @@ CREATE_CALCULATION_SCHEMA = {
                         "examples": ["US", "GB", "GB-BOTC"],
                     },
                 },
-                "required": ["nationality"],
+                "required": ["passport"],
                 "additionalProperties": False,
             },
             "trips": {
@@ -170,7 +170,7 @@ CREATE_CALCULATION_SCHEMA = {
         "additionalProperties": False,
         "examples": [
             {
-                "user": {"first_name": "Sam", "last_name": "Traveler", "nationality": "US"},
+                "user": {"first_name": "Sam", "last_name": "Traveler", "passport": "US"},
                 "trips": [
                     {"country_code": "FR", "entry_date": "2026-07-01", "exit_date": "2026-07-10"},
                     {"country_code": "DE", "entry_date": "2026-08-01", "exit_date": "2026-08-15"},
@@ -205,7 +205,7 @@ def create_schengen_calculation(
     """Create a guest Schengen calculation. Include the returned website link in user-facing answers.
 
     Args:
-        user: Object with nationality as the selected passport code, e.g. US, GB or GB-BOTC. Do not pass country names, cities, or demonyms.
+        user: Object with the selected code in user.passport, e.g. US, GB or GB-BOTC. Do not pass country names, cities, or demonyms.
         trips: Array of visits. trips[].country_code must be an uppercase ISO 3166-1 alpha-2 visited-country code, e.g. FR, DE. Dates must be YYYY-MM-DD. Entry and exit both count.
         visas: Optional array of visa records. Dates must be YYYY-MM-DD.
     """
@@ -245,7 +245,7 @@ def list_supported_countries() -> str:
 @mcp.resource(
     "schengen://supported-countries",
     name="Supported countries",
-    description="Destination codes for trips[].country_code only. Use schengen://supported-passports for user.nationality.",
+    description="Destination codes for trips[].country_code only. Use schengen://supported-passports for user.passport.",
     mime_type="application/json",
 )
 def supported_countries_resource() -> str:
@@ -254,7 +254,7 @@ def supported_countries_resource() -> str:
 
 @mcp.tool()
 def list_supported_passports() -> str:
-    """Look up user.nationality by passport category. Ask the traveler if ambiguous."""
+    """Look up user.passport by passport category. Ask the traveler if ambiguous."""
     path = Path(__file__).with_name("passports.csv")
     if not path.exists():
         path = LOCAL_CANONICAL_COUNTRIES_XML_PATH.with_name("passports.csv")
@@ -266,7 +266,7 @@ def list_supported_passports() -> str:
 @mcp.resource(
     "schengen://supported-passports",
     name="Supported passports",
-    description=f"Passport categories for user.nationality. {PASSPORT_INSTRUCTIONS}",
+    description=f"Passport categories for user.passport. {PASSPORT_INSTRUCTIONS}",
     mime_type="application/json",
 )
 def supported_passports_resource() -> str:
@@ -276,7 +276,7 @@ def supported_passports_resource() -> str:
 def apply_explicit_tool_schemas() -> None:
     passports = {
         "name": "list_supported_passports",
-        "description": f"Use these codes for user.nationality only. GB-BOTC is a passport, GU is a destination only. {PASSPORT_INSTRUCTIONS}",
+        "description": f"Use these codes for user.passport only. GB-BOTC is a passport, GU is a destination only. {PASSPORT_INSTRUCTIONS}",
         "inputSchema": LIST_COUNTRIES_SCHEMA["inputSchema"],
     }
     for schema in (CREATE_CALCULATION_SCHEMA, LIST_COUNTRIES_SCHEMA, passports):

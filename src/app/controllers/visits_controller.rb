@@ -79,10 +79,10 @@ class VisitsController < ApplicationController
   # POST /visits.json
   def create
     if anonymous_calculator?
-      return render_calculator_nationality_required(open_trip: true) unless calculator_nationality_selected?
+      return render_calculator_passport_required(open_trip: true) unless calculator_passport_selected?
 
       result = AnonymousCalculator::FirstSave.call(
-        nationality: calculator_nationality_record,
+        passport: calculator_passport_record,
         record_class: Visit,
         attributes: visit_params
       )

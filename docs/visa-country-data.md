@@ -120,6 +120,32 @@ For free movement, the standard balance is inapplicable (CSV `N/A`, API `null`).
    commit, retain the database and reference records, and repeat invalidation,
    warm-up and profile checks. Never revert to pre-passport binaries.
 
+## Breaking passport contract (#355)
+
+Deploy Rails, its public files and MCP from the same commit. The endpoint stays
+`POST /api/v1/calculations`. OpenAPI 2.0.0 (document version) and MCP 0.2.0 require
+`user.passport` and return `person.passport`. Update clients together. The former
+`user.nationality` cannot supply a passport. A missing or blank choice returns
+`missing_passport` on `user.passport`. Use `list_supported_passports` for the
+traveller and `list_supported_countries` for each `trips[].country_code`.
+
+1. Invalidate and warm the public cache. Check the published schema, tool list and
+   both lookup resources. Create two GB-BOTC calculations for 60 days in France.
+   Expect 60 used and 30 left. Claim one as a guest and one while signed in.
+   Check the passport, trip and balance and reject a second claim on each link.
+2. Check UA condition sources, DE free movement, GU rejected as a passport and
+   GB-BOTC rejected as a destination. Test a bookmarked Guide URL and a profile edit.
+3. If rollback is needed, redeploy Rails, assets, public schemas and MCP together
+   from `026ed65017e4b615ca9cb635d9808c2d63ed46b3` (#369). Retain the database
+   and catalog. Repeat cache invalidation and warm-up. Verify newly created and
+   edited GB-BOTC profiles and a US control. Use the previous contract with fresh
+   claims. Anonymous visitors may need to select a passport again.
+
+Keep legacy profile fields through #360. Remove the temporary anonymous session
+key migration then. Retain public Guide slugs, `#nationality` anchors and country demonyms used
+for localized headings. Direct Rails requests can still resolve old Guide queries.
+Use path links publicly because CloudFront strips queries on cached Guide pages.
+
 ## Sources and exceptions
 
 - Review [Regulation (EU) 2018/1806, Annexes I and II](https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng) including commencement conditions, subsequent amendments and suspensions. Check [EU document conditions](https://travel-europe.europa.eu/etias/how-to-apply/what-you-need-to-apply). ETIAS eligibility alone is insufficient to classify a visa exemption.

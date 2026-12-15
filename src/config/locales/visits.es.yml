@@ -36,12 +36,12 @@ es:
     meta_description: Gestione sus viajes al espacio Schengen y controle la regla de 90/180 días. Añada estancias pasadas y futuras y calcule sus días restantes.
     modify: Modificar
     multi: Múltiple
-    nationality_set_to: Tu nacionalidad está configurada como %{nationality}. %{settings_link} si es necesario.
     no_trips: Aún no hay viajes
     no_visa_for_date: No hay un visado registrado para esta fecha.
     not_saved: Sin guardar
     page_description: Rastreas tus viajes al Área Schengen y monitorea tu cumplimiento con la regla de 90/180 días. Agrega tus visitas pasadas y próximas para ver cuántos días te quedan.
     page_title: Rastrea tus Visitas Schengen
+    passport_set_to: Tu pasaporte está configurado como %{passport}. %{settings_link} si es necesario.
     past_title: Viajes pasados
     remaining_after_visit: 'Días restantes después de este viaje: %{count}'
     schengen_from: En Schengen desde el %{date}

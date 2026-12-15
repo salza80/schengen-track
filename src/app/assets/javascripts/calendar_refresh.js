@@ -169,7 +169,7 @@
     error.scrollIntoView({ block: 'nearest' });
   }
 
-  $(document).on('ajax:beforeSend', '#calendar-visit-form .nationality-step-form', function() {
+  $(document).on('ajax:beforeSend', '#calendar-visit-form .passport-step-form', function() {
     $(this).data('continuation', {
       version: window.CalendarInteractions.dialogVersion,
       entryDate: $(this).find('[name="entry_date"]').val(),
@@ -177,10 +177,10 @@
     });
   });
 
-  $(document).on('ajax:success', '#calendar-visit-form .nationality-step-form', function(event, data) {
+  $(document).on('ajax:success', '#calendar-visit-form .passport-step-form', function(event, data) {
     if (!data.selected) return;
     var continuation = $(this).data('continuation');
-    $('#visitModal').removeAttr('data-nationality-required');
+    $('#visitModal').removeAttr('data-passport-required');
     if (window.CalendarInteractions.isDialogCurrent(continuation.version)) window.CalendarInteractions.showLoading();
     refresh(function() {
       if (window.CalendarInteractions.isDialogCurrent(continuation.version)) {
@@ -189,7 +189,7 @@
     });
   });
 
-  $(document).on('ajax:error', '#calendar-visit-form .nationality-step-form', function(event, xhr) {
+  $(document).on('ajax:error', '#calendar-visit-form .passport-step-form', function(event, xhr) {
     var continuation = $(this).data('continuation');
     if (!continuation || !window.CalendarInteractions.isDialogCurrent(continuation.version)) return;
     if (xhr.responseJSON && typeof xhr.responseJSON.error === 'string') {

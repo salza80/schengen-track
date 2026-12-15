@@ -2,4 +2,4 @@
 - if passport&.conditional?
   .alert.alert-info.passport-notice
     %strong= t('passports.conditional')
-    = link_to t('about.nationality.see_details'), passport_guide_path(locale: I18n.locale, nationality: passport.guide_slug, anchor: 'nationality'), target: '_blank', rel: 'noopener noreferrer'
+    = link_to t('about.passport.see_details'), passport_guide_path(locale: I18n.locale, passport: passport.guide_slug, anchor: 'nationality'), target: '_blank', rel: 'noopener noreferrer'

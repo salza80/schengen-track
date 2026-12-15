@@ -36,12 +36,12 @@ fr:
     meta_description: Gérez vos voyages dans l'espace Schengen et suivez la règle des 90/180 jours. Ajoutez vos séjours passés et futurs et calculez les jours restants.
     modify: Modifier
     multi: Multiple
-    nationality_set_to: Votre nationalité est définie comme %{nationality}. %{settings_link} si nécessaire.
     no_trips: Pas encore de voyages
     no_visa_for_date: Aucun visa enregistré pour cette date.
     not_saved: Non enregistré
     page_description: Suivez vos voyages dans l'espace Schengen et surveillez votre conformité avec la règle 90/180 jours. Ajoutez vos visites passées et à venir pour voir combien de jours il vous reste.
     page_title: Suivez vos visites Schengen
+    passport_set_to: Votre passeport est défini comme %{passport}. %{settings_link} si nécessaire.
     past_title: Voyages passés
     remaining_after_visit: 'Jours restants après ce voyage : %{count}'
     schengen_from: Dans l’espace Schengen à partir du %{date}

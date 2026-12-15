@@ -36,12 +36,12 @@ en:
     meta_description: Track and manage all your Schengen Area visits. Monitor compliance with the 90/180 day rule, add past trips, plan future travel, and calculate remaining days.
     modify: Modify
     multi: Multi
-    nationality_set_to: Your nationality is set to %{nationality}. %{settings_link} if needed.
     no_trips: No trips yet
     no_visa_for_date: No visa recorded for this date.
     not_saved: Not saved
     page_description: Track your trips to the Schengen Area and monitor your compliance with the 90/180 day rule. Add your past and upcoming visits to see how many days you have remaining.
     page_title: Track Your Schengen Visits
+    passport_set_to: Your passport is set to %{passport}. %{settings_link} if needed.
     past_title: Past trips
     remaining_after_visit: 'Days remaining after this visit: %{count}'
     schengen_from: In Schengen from %{date}

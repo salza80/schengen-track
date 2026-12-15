@@ -6,7 +6,7 @@
   - breadcrumbs = [{ :name => t('common.home'), :url => root_url(:locale => I18n.locale) }, { :name => t('about.link'), :url => about_url(:locale => I18n.locale) }]
   = render_breadcrumbs(breadcrumbs)
 
-- toc_items = [{ label: t('about.about.length_of_stay_link'), href: '#length' }, { label: t('about.about.schengen_area_link'), href: '#what' }, { label: t('about.about.visa_requirements_link'), href: '#visa' }, { label: (@country.nil? ? t('about.about.nationality_requirements_link') : t('about.nationality.short_stay_heading', country: @country.name)), href: '#nationality' }, { label: t('about.about.faq_link'), href: '#faq' }, { label: t('about.about.how_to_use_link'), href: '#how' }]
+- toc_items = [{ label: t('about.about.length_of_stay_link'), href: '#length' }, { label: t('about.about.schengen_area_link'), href: '#what' }, { label: t('about.about.visa_requirements_link'), href: '#visa' }, { label: (@country.nil? ? t('about.about.passport_requirements_link') : t('about.passport.short_stay_heading', country: @country.name)), href: '#nationality' }, { label: t('about.about.faq_link'), href: '#faq' }, { label: t('about.about.how_to_use_link'), href: '#how' }]
 .row{style: "padding-bottom: 150px;"}
   .col-lg-4{:role => "complementary"}
     %nav.page-sidebar.d-print-none.d-none.d-lg-block{style: "position: sticky; top: 10px;", "aria-label": t('about.about.contents_title')}
@@ -19,7 +19,7 @@
 
   .col-lg-8{role: "main"}
     .about-section.about-page-section
-      %header.guide-hero.mb-4{class: ('guide-hero-nationality' if @country)}
+      %header.guide-hero.mb-4{class: ('guide-hero-passport' if @country)}
         = render 'shared/brand_globe', id_prefix: 'guide', css_class: 'guide-hero-globe'
         .guide-hero-content
           - if @country_choices
@@ -27,17 +27,17 @@
             - @retired_places.each do |place|
               %p.guide-hero-lead.mb-3= t('passports.place', place: place)
             .guide-hero-actions
-              = link_to t('common.select_nationality'), '#nationality', class: 'btn btn-outline-light'
+              = link_to t('common.select_passport'), '#nationality', class: 'btn btn-outline-light'
               - @country_choices.each do |choice|
-                = link_to choice.name, passport_guide_path(locale: I18n.locale, nationality: choice.guide_slug), class: 'btn btn-outline-light'
+                = link_to choice.name, passport_guide_path(locale: I18n.locale, passport: choice.guide_slug), class: 'btn btn-outline-light'
           - elsif @country
             %h1#intro.mb-2
-              = t('about.nationality.short_stay_heading', country: @country.name)
+              = t('about.passport.short_stay_heading', country: @country.name)
             %p.guide-hero-lead.mb-3
               = @country.guidance_message
             .guide-hero-actions
               = link_to t('about.about.get_started'), days_path(locale: I18n.locale), class: "btn btn-add btn-lg btn-calendar-start", "aria-label": t('about.about.get_started')
-              = link_to t('about.nationality.see_details'), '#nationality', class: 'btn btn-outline-light btn-lg guide-hero-secondary'
+              = link_to t('about.passport.see_details'), '#nationality', class: 'btn btn-outline-light btn-lg guide-hero-secondary'
             .mt-3
               = link_to t('about.about.exempt_countries_official_link'), t('about.about.exempt_countries_official_url'), class: 'text-white', target: '_blank', rel: 'noopener noreferrer'
           - else
@@ -87,7 +87,7 @@
       %h3#visa.mb-4
         = t('about.about.visa_requirements')
       %p.mb-4
-        = t('about.about.nationality_dependent_visa_requirement')
+        = t('about.about.passport_dependent_visa_requirement')
       - exempt = PassportCatalog.all.select { |passport| passport.requirement == 'visa_free' }
       - separator = t('about.about.country_separator')
       %p.mb-4.visa-exempt-countries= exempt.map(&:name).join(separator)
@@ -128,14 +128,14 @@
           = t('about.about.additional_requirements.heading')
         %p.mb-4
           = t('about.about.additional_requirements.description')
-      %a.nationality_anchor#nationality.mb-4
-      .guide-nationality-card.mb-4
+      %a.passport_anchor#nationality.mb-4
+      .guide-passport-card.mb-4
         %h2.mt-0.mb-3
-          = t('about.about.nationality_section.heading')
-        .nationality-selector.mb-3
-          = label_tag :user_nationality_id, t('passports.picker')
-          = collection_select(:user, :nationality_id, PassportCatalog.all, :code, :name, {include_blank: t('passports.picker'), selected: @country&.country_code}, {:class => "form-select", data: { about_nationality: true }, "aria-label" => t('passports.picker')})
-        = render "nationality" if @country
+          = t('about.about.passport_section.heading')
+        .passport-selector.mb-3
+          = label_tag :user_passport_code, t('passports.picker')
+          = collection_select(:user, :passport_code, PassportCatalog.all, :code, :name, {include_blank: t('passports.picker'), selected: @country&.code}, {:class => "form-select", data: { about_passport: true }, "aria-label" => t('passports.picker')})
+        = render "passport" if @country
       .text-center.mb-4
         = link_to t('about.about.button_text'), days_path(locale: I18n.locale), class: "btn btn-add btn-lg btn-calendar-start", "aria-label": t('about.about.button_text')
       .ad-block.mb-4

@@ -14,7 +14,7 @@ en:
     calculator_service_unavailable: The calculator is temporarily unavailable. Please try again later.
     calendar: Calendar
     cancel: Cancel
-    choose_nationality: Choose your passport
+    choose_passport: Choose your passport
     confirm_delete: Confirm Delete
     continue: Continue
     country: Country
@@ -29,7 +29,7 @@ en:
     guest_traveler: Guest traveler
     guide: Guide
     home: Home
-    invalid_nationality: Please select a valid nationality.
+    invalid_passport: Please select a valid passport.
     keep_plans_description: Your trips are saved temporarily for this browser. Free registration transfers your travelers, trips and visas for access across devices. Signing into an existing account keeps them separate.
     keep_plans_title: Keep your travel plans
     log_out: Log out
@@ -38,19 +38,19 @@ en:
     manage_account: Manage Account
     manage_people: Manage travelers
     multi_unlimited_entries: "(enter 0 for multi/unlimited entries)"
-    nationality_help: Your nationality determines which Schengen rules and visa controls are shown.
-    nationality_summary: 'Nationality: %{nationality}'
     'no': 'No'
     no_account_signed_in: No account signed in
     of: of
     or: or
+    passport_help: Your passport determines which Schengen rules and visa controls are shown.
+    passport_summary: 'Passport: %{passport}'
     person_not_set: Not set
     planner: Planner
     privacy_policy: Privacy Policy
     register_to_save: Register to keep your plans
     save: Save
     schengen_calculator: Schengen Calculator
-    select_nationality: Choose your passport
+    select_passport: Choose your passport
     signed_in_account: Signed in
     skip_to_content: Skip to main content
     to: to
@@ -59,7 +59,6 @@ en:
     traveler_settings: Traveler settings
     trips: Trips
     'true': 'Yes'
-    update_nationality: Update nationality
     visas: Visas
     'yes': 'Yes'
   continents:
@@ -143,13 +142,12 @@ en:
       person:
         first_name: First name
         last_name: Last name
-        nationality_id: Nationality
+        passport_code: Passport
       user:
         email: Email
         first_name: First name
         last_name: Last name
-        nationality: Nationality
-        nationality_id: Nationality
+        passport_code: Passport
         password: Password
         password_confirmation: Password confirmation
       visa:
@@ -168,8 +166,8 @@ en:
         heading:
           one: "%{count} error prevented this person from being saved:"
           other: "%{count} errors prevented this person from being saved:"
-      nationality_placeholder: Select nationality
       optional_hint: Optional
+      passport_placeholder: Select passport
       required_hint: Required
     index:
       delete_person_warning: Are you sure you want to delete %{person}? This action cannot be undone.
@@ -188,7 +186,7 @@ en:
         columns:
           actions: Actions
           name: Name
-          nationality: Nationality
+          passport: Passport
           status: Status
         make_primary:
           aria: Make %{name} primary

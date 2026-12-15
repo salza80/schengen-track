@@ -1,7 +1,7 @@
 var App = App || {};
-App.goToNationality = function(nationality, anchor, locale){
+App.goToPassport = function(passport, anchor, locale){
   var url = locale && locale > "" ? "/" + locale + "/about/" : "/about/";
-  url += nationality.replace(/ /g, "_");
+  url += passport.replace(/ /g, "_");
   if (anchor > ""){
     url = url + "#" + anchor
   }

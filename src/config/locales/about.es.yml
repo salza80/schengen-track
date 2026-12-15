@@ -160,7 +160,6 @@ es:
       nationality_requirements_link: Requisitos de Nacionalidad Schengen
       nationality_section:
         heading: Requisitos de entrada y duración de la estadía turística en Schengen / Europa para mi nacionalidad
-        select_prompt: Seleccione su país de ciudadanía
       new_definition_as_of_2013: Nueva definición a partir de 2013
       non_eu_visa_requirement_html: La necesidad de un visado Schengen de estancia corta depende de tu nacionalidad. Consulta las %{link} para ver las listas oficiales y exenciones.
       on_this_page: En esta página

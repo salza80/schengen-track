@@ -13,7 +13,7 @@ class PeopleControllerTest < ActionDispatch::IntegrationTest
     get edit_person_url(@person, locale: 'en')
     assert_select 'select[name="person[nationality_code]"] option[value="IN"]'
     patch person_url(@person, locale: 'en'), params: { person: { nationality_code: 'IN' } }
-    assert_equal countries(:India), @person.reload.nationality
+    assert_equal 'IN', @person.reload.passport.code
   end
 
   test 'should get index' do

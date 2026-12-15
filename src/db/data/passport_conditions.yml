@@ -1,0 +1,24 @@
+sources:
+  annex: https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng
+  movement: https://europa.eu/youreurope/citizens/travel/entry-exit/eu-citizen/index_en.htm
+  germany: https://www.auswaertiges-amt.de/en/visa-service/231148-231148
+  georgia: https://eur-lex.europa.eu/eli/reg_impl/2026/496/oj/eng
+  danish: https://um.dk/nederlandene/nl/reis-en-verblijf/faq/
+  greenland: https://international-partnerships.ec.europa.eu/countries-obsolete/greenland_en
+conditions:
+  - id: biometric
+    source: annex
+    reviewed_on: '2026-12-15'
+  - id: georgia_official
+    source: georgia
+    reviewed_on: '2026-12-15'
+    review_by: '2027-03-01'
+  - id: hong_kong
+    source: annex
+    reviewed_on: '2026-12-15'
+  - id: macao
+    source: annex
+    reviewed_on: '2026-12-15'
+  - id: identity_number
+    source: annex
+    reviewed_on: '2026-12-15'

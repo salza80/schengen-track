@@ -19,7 +19,7 @@ After creating a calculation, always show the returned `web_url` or `claim_url` 
 
 ## Agent Input Format
 
-Use uppercase ISO 3166-1 alpha-2 country codes only. Do not send country names, city names, or demonyms. Dates must be `YYYY-MM-DD`; both entry and exit dates count as days present.
+Use the passport category code for `user.nationality` (for example US, GB or GB-BOTC). Ask which passport the traveller will use if unclear. Never infer it from residence, destination or birthplace. Use uppercase two-letter destination codes for trips. Dates must be `YYYY-MM-DD`; both entry and exit dates count as days present.
 
 Example:
 
@@ -45,7 +45,7 @@ Example:
 }
 ```
 
-For MCP clients, call `list_supported_countries` or read `schengen://supported-countries` to map countries and nationalities to supported codes before calling `create_schengen_calculation`.
+For MCP clients, use `list_supported_passports` or `schengen://supported-passports` for passport categories and `list_supported_countries` or `schengen://supported-countries` for destinations. Day-count results do not confirm visa eligibility.
 
 ## Primary Pages
 

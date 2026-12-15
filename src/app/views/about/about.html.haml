@@ -23,8 +23,11 @@
         = render 'shared/brand_globe', id_prefix: 'guide', css_class: 'guide-hero-globe'
         .guide-hero-content
           - if @country_choices
-            %h1#intro.mb-2= t('about.about.nationality_section.select_prompt')
+            %h1#intro.mb-2= t('passports.picker')
+            - @retired_places.each do |place|
+              %p.guide-hero-lead.mb-3= t('passports.place', place: place)
             .guide-hero-actions
+              = link_to t('common.select_nationality'), '#nationality', class: 'btn btn-outline-light'
               - @country_choices.each do |choice|
                 = link_to choice.name, about_path(locale: I18n.locale) + "/#{choice.country_code}", class: 'btn btn-outline-light'
           - elsif @country
@@ -85,10 +88,10 @@
         = t('about.about.visa_requirements')
       %p.mb-4
         = t('about.about.nationality_dependent_visa_requirement')
-      - exempt = CountryCatalog.visa_exempt
+      - exempt = PassportCatalog.all.select { |passport| passport.requirement == 'visa_free' }
       - separator = t('about.about.country_separator')
       %p.mb-4.visa-exempt-countries= exempt.map(&:name).join(separator)
-      %p.mb-4= t('about.about.exempt_countries_conditions', countries: exempt.select(&:biometric_required).map(&:name).join(separator))
+      %p.mb-4= t('about.about.exempt_countries_conditions', countries: PassportCatalog.all.select(&:biometric_required).map(&:name).join(separator))
       %p.mb-4
         = link_to t('about.about.exempt_countries_official_link'), t('about.about.exempt_countries_official_url'), target: :_blank
       %p.mb-4
@@ -128,8 +131,8 @@
         %h2.mt-0.mb-3
           = t('about.about.nationality_section.heading')
         .nationality-selector.mb-3
-          = label_tag :user_nationality_id, t('about.about.nationality_section.select_prompt')
-          = collection_select(:user, :nationality_id, CountryCatalog.outside_schengen, :country_code, :name, {include_blank: t('about.about.nationality_section.select_prompt'), selected: @country&.country_code}, {:class => "form-select", data: { about_nationality: true }, "aria-label" => t('about.about.nationality_section.select_prompt')})
+          = label_tag :user_nationality_id, t('passports.picker')
+          = collection_select(:user, :nationality_id, PassportCatalog.all, :code, :name, {include_blank: t('passports.picker'), selected: @country&.country_code}, {:class => "form-select", data: { about_nationality: true }, "aria-label" => t('passports.picker')})
         = render "nationality" if @country
       .text-center.mb-4
         = link_to t('about.about.button_text'), days_path(locale: I18n.locale), class: "btn btn-add btn-lg btn-calendar-start", "aria-label": t('about.about.button_text')

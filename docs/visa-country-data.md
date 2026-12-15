@@ -1,22 +1,81 @@
 # Short-stay country data
 
-Reviewed 14 December 2026 for ordinary short-stay travel. Use the country code as the record identifier. Country names and demonyms are translated labels. The 249 ISO 3166-1 alpha-2 entries are supplemented by the [EU user-assigned XK code for Kosovo](https://op.europa.eu/en/web/eu-vocabularies/countries-and-territories). A territory code does not establish a passport holder's nationality.
+Reviewed 15 December 2026 for ordinary short-stay travel. Names and demonyms are labels.
+Use the code returned by the appropriate lookup. Never infer a passport from a trip,
+place of residence or another traveller.
 
-## Updating the list
+## Updating the lists
 
-Edit `src/db/data/countries.xml`. Deployment runs `db:update_countries` for persisted records and `country_catalog:generate` for public pages. Verify both after a change. The localized Guide selects A records and builds its biometric note from the optional biometric_required field. The seed and update tasks store `biometric_required` in PostgreSQL for saved travelers. The catalog supplies the same flag for anonymous travelers. Missing XML flags default to false. This flag controls guidance only. The calculator does not validate travel documents. Update the independent code expectations in `test/models/country_catalog_test.rb` only after verifying a rule change.
+- [Destination XML](../src/db/data/countries.xml) defines 249 ISO 3166-1 alpha-2 entries
+  and [XK for Kosovo](https://op.europa.eu/en/web/eu-vocabularies/countries-and-territories).
+  Keep legacy visa and biometric columns for the transition. Do not use them for new guidance.
+- [Passport CSV](../src/db/data/passports.csv) is the reviewed crosswalk. Each row specifies
+  a stable code, independent movement flag, guidance state, ordered space-separated condition IDs,
+  optional legacy match, official source, review date and English display name.
+  Use `not_applicable` for free movement. Otherwise choose `visa_free`, `visa_required` or
+  `conditional`. A conditional row can have no notes. Missing selections have no verdict.
+- [Conditions](../src/db/data/passport_conditions.yml) own the shared source URLs and
+  dates. Translate `passports.notes.<id>` in every locale. A review deadline calls for a
+  manual check and never changes the rule automatically. Keep optional reading links separate.
+- Run the [build and import](development.md#country-data-and-translations) in order.
+  The generated JSON contains the same SHA-256 revision of destination, passport and
+  condition data as the reference import. It excludes translated presentation changes.
+  The MCP image reads codes and English names from the same CSV. The build compares these
+  names with English Rails labels. Run the catalog tests and MCP tests after edits.
+  Retire codes by removing them from the source. Never reuse a code or delete referenced rows.
 
-| visa_required | Meaning |
-|---|---|
-| F | Freedom of movement. Destination membership is separately determined by schengen_start_date. |
-| A | Short-stay exemption for eligible passports, subject to document conditions. |
-| V | Visa-required path. Remaining territory entries need individual review before inferring any passport status. |
-| P | Passport status needed. VI and VG use day counting only and show a notice. No passport nationality is inferred. |
+## Reviewed crosswalk
+
+The 199 populated `legacy_code` entries are the only automatic matches. Seven additional
+codes use the app convention `issuer-variant`. These codes belong exclusively to the
+passport catalog. They are not ISO destination codes. Keep ordinary British citizen as
+`GB`, separate from `GB-BOTC`, `GB-BNO`, `GB-BOC`, `GB-BPP` and `GB-BS` (British subject).
+`BS` alone means Bahamas. See Annex II part 3 and the
+[UK nationality categories](https://www.gov.uk/types-of-british-nationality).
+Keep `HK` and `MO` for SAR documents and `TW` subject to its identity number condition.
+
+All 51 codes below remain valid destinations. A place-only legacy value is insufficient to
+choose a document. The Guide keeps their URLs and asks for the actual passport.
+
+| Legacy codes left unresolved | Reason |
+| --- | --- |
+| BL GF GP MF MQ NC PF PM RE TF WF YT | French overseas places |
+| GU MP PR UM VI | US territories and outlying islands |
+| AW BQ CW SX | Dutch Caribbean |
+| CC CX HM NF | Australian external territories |
+| CK NU TK | [New Zealand citizenship rules](https://www.immigration.govt.nz/about-us/news-centre/who-are-new-zealand-citizens/) |
+| GG IM JE | Crown Dependencies |
+| AQ AX BV SJ | Other territories and dependencies |
+| AI BM FK GI GS IO KY MS PN SH TC VG | Ask which British or other status is on the document. No automatic BOTC match. |
+| AS EH | American Samoa and Western Sahara require the actual document and status. See [US nationality guidance](https://travel.state.gov/content/travel/en/legal/travel-legal-considerations/Relinquishing-US-Nationality/Dual-Nationality.html) and the [Commission recognition list](https://home-affairs.ec.europa.eu/document/travel-documents-issued-third-countries-and-territorial-entities-part-i_en). Recognition alone does not grant exemption. |
+| FO GL | Ask for the [Danish document](https://um.dk/nederlandene/nl/reis-en-verblijf/faq/). Keep `DK-FO` conditional given the [Faroe Islands protocol](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL%3A1972%3A073%3AFULL#page=166). Keep `DK-GL` distinct under [Greenland’s EU arrangements](https://international-partnerships.ec.europa.eu/countries-obsolete/greenland_en). |
+
+## Staging rehearsal and rollback
+
+1. Keep the existing app-first deployment. Wait for schema migration and reference import
+   before testing writes. A brief interruption is possible. Deployment never runs the backfill.
+2. Run `bundle exec rails passports:backfill` for a dry run. Sum all buckets and compare
+   with the people count. Review missing, unknown, unmatched and conflicting values.
+   A primary traveller with conflicting account and traveller values needs confirmation.
+   Never fill a blank from the account. Report only aggregates.
+3. On staging only, run `APPLY=yes bundle exec rails passports:backfill`. Compare trip and
+   visa IDs, dates, associations and counts privately before and after. Rerun after edits.
+   Matched rows move to selected. Recheck any changed rows. Preserve original columns.
+4. Before #356, pin the deployed #354 commit as rollback candidate. The earlier master
+   can show stale values or default to US and is unsafe. Create a BOTC traveller, change
+   one US traveller to BOTC and retain an unchanged US control and unresolved Guam.
+   Reconcile any intervening legacy writes. Deploy the candidate against the same database,
+   open all four profiles, then restore the newer app. Verify both BOTC selections survive,
+   the control stays US, Guam prompts without guidance, and trips and visas are unchanged.
+   Record the exact tested SHA, revision, counts and outcomes in the PR and release notes.
+   Stop the cutover if these checks fail. Production backfill requires separate authorization.
 
 ## Sources and exceptions
 
 - Review [Regulation (EU) 2018/1806, Annexes I and II](https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng) including commencement conditions, subsequent amendments and suspensions. Check [EU document conditions](https://travel-europe.europa.eu/etias/how-to-apply/what-you-need-to-apply). ETIAS eligibility alone is insufficient to classify a visa exemption.
-- Nauru remains V. The waiver depends on an agreement and the [German Federal Foreign Office](https://www.auswaertiges-amt.de/en/visa-service/231148-231148) lists a visa as required. Keep Vanuatu separate from the exempt Pacific states.
+- Nauru remains visa-required. The waiver depends on an agreement and the [German Federal Foreign Office](https://www.auswaertiges-amt.de/en/visa-service/231148-231148) lists a visa as required. Keep Vanuatu separate from the exempt Pacific states.
+- Seychelles stays conditional without a specific note pending clarification of the German biometric guidance against Annex II.
+- Include Serbian Coordination Directorate documents in the biometric group following the [2024 amendment](https://www.consilium.europa.eu/en/press/press-releases/2024/07/22/council-decides-to-remove-visa-requirement-for-holders-of-serbian-passports-issued-by-serbian-coordination-directorate/).
 - The biometric condition covers AL, BA, GE, MD, ME, MK, RS, UA and XK. [Georgia's suspension](https://eur-lex.europa.eu/eli/reg_impl/2026/496/oj/eng) concerns diplomatic, service and official passports. The planner assumes an eligible ordinary passport. Other special conditions, including Hong Kong and Macao SAR documents and Taiwan identity numbers, are not validated by the calculator.
 - Bulgaria and Romania count toward the short-stay limit from 31 March 2024. The later
   removal of land border checks did not change that date. See the

@@ -160,7 +160,6 @@ fr:
       nationality_requirements_link: Exigences de nationalité Schengen
       nationality_section:
         heading: Exigences d'entrée et de durée de séjour touristique Schengen / Europe pour ma nationalité
-        select_prompt: Sélectionnez votre pays de citoyenneté
       new_definition_as_of_2013: Nouvelle définition depuis 2013
       non_eu_visa_requirement_html: L’obligation de visa Schengen de court séjour dépend de votre nationalité. Consultez les %{link} pour connaître les listes officielles et exemptions.
       on_this_page: Sur cette page

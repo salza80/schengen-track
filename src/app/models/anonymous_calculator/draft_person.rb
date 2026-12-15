@@ -47,12 +47,18 @@ module AnonymousCalculator
       [first_name, last_name].compact.join(' ')
     end
 
+    def passport
+      return nationality if nationality.is_a?(PassportCatalog::Entry)
+
+      PassportCatalog.from_legacy(nationality&.country_code)
+    end
+
     def visa_required?
-      nationality.visa_required == 'V'
+      passport&.visa_required? || false
     end
 
     def freedom_of_movement?
-      nationality.visa_required == 'F'
+      passport&.freedom_of_movement || false
     end
 
     def persisted?

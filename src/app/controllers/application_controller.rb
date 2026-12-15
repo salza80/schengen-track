@@ -37,6 +37,7 @@ class ApplicationController < ActionController::Base
     UK_SCHENGEN_TRAVEL_SOURCE_URL
   ].freeze
 
+  around_action :switch_locale
   before_action :restore_guest_calculation, unless: :public_static_page?
   before_action :sync_session_hint_cookie, unless: -> { task_controller? || public_static_page? }
   after_action :set_flash_hint
@@ -48,7 +49,6 @@ class ApplicationController < ActionController::Base
   helper_method :current_user_or_guest_user, :current_person, :anonymous_calculator?,
                 :calculator_nationality_selected?, :visa_creation_available?, :visas_tab_available?, :seo_canonical_path,
                 :calculator_visits_path, :calculator_days_path, :calculator_visas_path
-  around_action :switch_locale
 
   def default_url_options
     { locale: I18n.locale }
@@ -199,12 +199,8 @@ class ApplicationController < ActionController::Base
     @draft_calculator_person ||= AnonymousCalculator::DraftPerson.new(
       first_name: 'Guest',
       last_name: 'User',
-      nationality: calculator_nationality
+      nationality: selected_calculator_nationality
     )
-  end
-
-  def calculator_nationality
-    selected_calculator_nationality || default_guest_country
   end
 
   def selected_calculator_nationality
@@ -213,34 +209,51 @@ class ApplicationController < ActionController::Base
 
     country_code = session[:calculator_nationality_code]
     if country_code.present?
-      entry = CountryCatalog.find_by_code(country_code)
+      entry = PassportCatalog.find_by_code(country_code, locale: route_locale || I18n.default_locale)
       return @selected_calculator_nationality = entry
     end
 
     # Compatibility for sessions created before nationality codes were used.
     country_id = session[:calculator_nationality_id]
-    @selected_calculator_nationality = country_id.present? ? Country.find_by(id: country_id) : nil
+    @selected_calculator_nationality = if country_id.present?
+                                        legacy = Country.find_by(id: country_id)
+                                        PassportCatalog.from_legacy(legacy&.country_code, locale: route_locale || I18n.default_locale)
+                                      end
   end
 
   def profile_attributes(scope)
     # Accept legacy IDs from forms rendered before the switch to codes.
     attributes = params.require(scope).permit(:first_name, :last_name, :nationality_id, :nationality_code)
-    if attributes.key?(:nationality_code)
-      code = attributes.delete(:nationality_code).to_s.upcase
-      attributes[:nationality_id] = code.present? ? Country.find_by!(country_code: code).id : nil
+    if attributes.key?(:nationality_code) || attributes.key?(:nationality_id)
+      legacy_id = attributes.delete(:nationality_id)
+      code = attributes.delete(:nationality_code) || Country.find_by(id: legacy_id)&.country_code
+      category = PassportCategory.resolve(code)
+      raise ActiveRecord::RecordNotFound if code.present? && !category
+
+      attributes[:passport_category] = category if category
     end
     attributes
   end
 
   def calculator_nationality_record
-    # Catalogue entries are presentation objects. Resolve the stable code to an
-    # Active Record Country only when a state-changing action needs persistence.
-    Country.find_by(country_code: calculator_nationality.country_code)
+    PassportCategory.resolve(selected_calculator_nationality&.code)
   end
 
   def clear_calculator_nationality_session
     session.delete(:calculator_nationality_id)
     session.delete(:calculator_nationality_code)
+  end
+
+  def require_saved_passport
+    return if anonymous_calculator? || current_person.passport
+
+    set_private_calculator_cache
+    if request.format.html? && request.get?
+      render 'shared/passport_required'
+    else
+      render json: { error: t('passports.picker'), redirect_to: calculator_visits_path(locale: I18n.locale) },
+             status: :unprocessable_entity
+    end
   end
 
   def render_calculator_nationality_required(open_trip: false)
@@ -279,10 +292,6 @@ class ApplicationController < ActionController::Base
   def set_private_calculator_cache
     response.headers['Cache-Control'] = 'private, no-store'
     response.headers['Vary'] = 'Cookie'
-  end
-
-  def default_guest_country
-    CountryCatalog.find_by_code('US')
   end
 
   private

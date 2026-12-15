@@ -13,7 +13,7 @@ class UserTest < ActiveSupport::TestCase
     guest.people.find_by!(is_primary: true).update!(
       first_name: 'Anna',
       last_name: 'Traveller',
-      nationality: countries(:Australia)
+      passport_category: PassportCategory.resolve('AU')
     )
     companion = guest.people.create!(
       first_name: 'OAuth',
@@ -43,8 +43,7 @@ class UserTest < ActiveSupport::TestCase
     begin
       user = User.from_omniauth(auth, guest, countries(:India))
 
-      assert_equal countries(:Australia), user.nationality
-      assert_equal countries(:Australia), user.people.find_by!(is_primary: true).nationality
+      assert_equal 'AU', user.people.find_by!(is_primary: true).passport.code
       copied_companion = user.people.find_by!(first_name: 'OAuth', last_name: 'Companion')
       assert_equal countries(:India), copied_companion.nationality
       assert_equal 1, copied_companion.visits.count

@@ -39,15 +39,23 @@ class AboutController < ApplicationController
     @country = nil
     return if params[:nationality].blank?
 
-    codes = CountryCatalog.guide_codes(params[:nationality])
-    if codes.many?
-      @country_choices = codes.map { |code| CountryCatalog.find_by_code(code) }
+    slug = params[:nationality]
+    codes = CountryCatalog.guide_codes(slug)
+    codes = [slug.upcase] if PassportCatalog.find_by_code(slug)
+    if codes.many? || (codes.one? && CountryCatalog.find_by_code(codes.first) && !PassportCatalog.find_by_code(codes.first))
+      # A former territory URL is still reachable, but is never a passport verdict.
+      if codes.one?
+        path = canonical_nationality_path(CountryCatalog.find_by_code(codes.first))
+        return redirect_to(path, status: :moved_permanently) unless request.path == path
+      end
+      @retired_places = codes.reject { |code| PassportCatalog.find_by_code(code) }
+                             .filter_map { |code| CountryCatalog.find_by_code(code)&.name }
+      @country_choices = codes.filter_map { |code| PassportCatalog.find_by_code(code) }
       return
     end
 
-    @country = CountryCatalog.find_by_code(codes.first)
-    @country = nil if @country&.visa_required == 'F'
-    fail ActionController::RoutingError, 'Page Not Found' if @country.nil?
+    @country = PassportCatalog.find_by_code(codes.first)
+    raise ActionController::RoutingError, 'Page Not Found' unless @country
 
     canonical_path = canonical_nationality_path(@country)
     redirect_to canonical_path, status: :moved_permanently unless request.path == canonical_path
@@ -187,20 +195,18 @@ class AboutController < ApplicationController
   end
 
   def nationality_visa_requirement_text(country)
-    case country.visa_required
-    when 'F'
-      I18n.t('about.nationality.visa_not_required', country: country.name)
-    when 'V'
-      I18n.t('about.nationality.visa_required', country: country.name)
-    when 'A'
-      if country.biometric_required
-        I18n.t('about.nationality.visa_exempt_biometric', country: country.name)
-      else
-        I18n.t('about.nationality.visa_exempt', country: country.name)
-      end
-    else
-      I18n.t('about.nationality.visa_passport_dependent', country: country.name)
-    end
+    key = if country.freedom_of_movement
+            :visa_not_required
+          elsif country.visa_required?
+            :visa_required
+          elsif country.biometric_required
+            :visa_exempt_biometric
+          elsif country.conditional?
+            :visa_passport_dependent
+          else
+            :visa_exempt
+          end
+    I18n.t("about.nationality.#{key}", country: country.name)
   end
 
 end

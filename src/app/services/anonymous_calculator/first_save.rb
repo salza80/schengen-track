@@ -31,7 +31,7 @@ module AnonymousCalculator
           password: Devise.friendly_token.first(20),
           first_name: 'Guest',
           last_name: 'User',
-          nationality: @nationality
+          initial_passport: @nationality
         )
         person = user.people.find_by!(is_primary: true)
         record = person.public_send(association_name).build(@attributes)

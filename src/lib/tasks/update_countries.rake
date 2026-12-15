@@ -37,5 +37,6 @@ namespace :db do
       country.save!
     end
     f.close
+    PassportCategory.import!
   end
 end

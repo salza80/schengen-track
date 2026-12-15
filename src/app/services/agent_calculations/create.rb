@@ -50,7 +50,7 @@ module AgentCalculations
       add_error(
         code: 'missing_nationality',
         field: 'user.nationality',
-        message: 'User nationality is required as an uppercase ISO 3166-1 alpha-2 country code.'
+        message: 'User nationality is required. Choose a passport code from list_supported_passports.'
       ) if user_params.present? && user_params['nationality'].blank?
 
       validate_collection_shape(
@@ -71,7 +71,8 @@ module AgentCalculations
     end
 
     def create_guest_user!
-      nationality = find_country!(user_params['nationality'], 'user.nationality')
+      passport = PassportCategory.resolve(user_params['nationality'])
+      raise ArgumentError, 'user.nationality is not a supported passport code' unless passport
       first_name = user_params['first_name'].presence || 'Guest'
       last_name = user_params['last_name'].presence || 'Traveler'
 
@@ -81,7 +82,7 @@ module AgentCalculations
         password: Devise.friendly_token[0, 20],
         first_name: first_name,
         last_name: last_name,
-        nationality: nationality
+        initial_passport: passport
       )
     end
 
@@ -141,7 +142,7 @@ module AgentCalculations
         person: {
           first_name: person.first_name,
           last_name: person.last_name,
-          nationality: person.nationality_with_default.country_code
+          nationality: person.passport.code
         },
         trips: person.visits.map { |visit| visit_payload(visit) }
       }
@@ -176,7 +177,7 @@ module AgentCalculations
     def user_message_for(summary, view_url, reference_date:, reentry_caution:)
       reference = "Totals as of #{reference_date} (end of the last recorded trip)." if reference_date
       link_message = "You can view, review, edit, or save a private copy by opening and confirming this one-use link: #{view_url}"
-      [reference, summary, reentry_caution, link_message].compact.join(' ')
+      [reference, summary, reentry_caution, 'Check visa and other entry requirements separately.', link_message].compact.join(' ')
     end
 
     def visit_payload(visit)

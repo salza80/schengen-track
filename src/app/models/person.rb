@@ -1,5 +1,6 @@
 class Person < ApplicationRecord
   include GuestCalculatorCapacity
+  belongs_to :passport_category, optional: true
   belongs_to :user
   belongs_to :nationality, class_name: 'Country', foreign_key: :nationality_id, optional: true
   has_many :visits, dependent: :delete_all
@@ -18,16 +19,24 @@ class Person < ApplicationRecord
     [first_name, last_name].compact.join(' ')
   end
 
-  def nationality_with_default
-    nationality || Country.find_by(country_code: "US")
+  # Before the one-time backfill, only an unambiguous original selection is usable.
+  def passport
+    return PassportCatalog.find_by_code(passport_category&.code) if passport_category_id
+    return if legacy_passport_conflict?
+
+    PassportCatalog.from_legacy(nationality&.country_code)
+  end
+
+  def legacy_passport_conflict?
+    is_primary? && user&.nationality_id.present? && nationality_id.present? && user.nationality_id != nationality_id
   end
 
   def visa_required?
-    nationality_with_default.visa_required == 'V'
+    passport&.visa_required? || false
   end
 
   def freedom_of_movement?
-    nationality_with_default.visa_required == 'F'
+    passport&.freedom_of_movement || false
   end
 
   private

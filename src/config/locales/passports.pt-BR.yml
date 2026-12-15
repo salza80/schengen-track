@@ -1,0 +1,18 @@
+---
+pt-BR:
+  passports:
+    labels:
+      BNO: Nacional britânico ultramarino (BNO)
+      BOC: Cidadão britânico ultramarino (BOC)
+      BOTC: Cidadão de território britânico ultramarino (BOTC)
+      BPP: Pessoa sob proteção britânica (BPP)
+      GB: Cidadão britânico
+      GBSUB: Súdito britânico
+    notes:
+      biometric: A isenção exige um passaporte biométrico que atenda aos requisitos.
+      georgia_official: A isenção está temporariamente suspensa para passaportes diplomáticos, de serviço e oficiais da Geórgia.
+      hong_kong: A isenção se aplica aos passaportes da RAE de Hong Kong.
+      identity_number: O passaporte deve incluir o número da carteira de identidade.
+      macao: A isenção se aplica aos passaportes da RAE de Macau.
+    picker: Passaporte que você usará na viagem
+    place: "%{place} não basta para identificar um passaporte. Escolha a nacionalidade e o status indicados no documento de viagem."

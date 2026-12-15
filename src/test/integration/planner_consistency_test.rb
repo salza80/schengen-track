@@ -7,7 +7,7 @@ class PlannerConsistencyTest < ActionDispatch::IntegrationTest
     travel_to Time.zone.local(2026, 12, 14, 12)
     @person = people(:sally_person)
     @person.visits.delete_all
-    @person.update!(nationality: countries(:USA))
+    @person.update!(passport_category: PassportCategory.resolve('US'))
     sign_in users(:Sally)
     @france = countries(:Germany)
     @france.update!(name: 'France', country_code: 'FR')

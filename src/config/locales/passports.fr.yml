@@ -1,0 +1,18 @@
+---
+fr:
+  passports:
+    labels:
+      BNO: Ressortissant britannique d’outre-mer (BNO)
+      BOC: Citoyen britannique d’outre-mer (BOC)
+      BOTC: Citoyen des territoires britanniques d’outre-mer (BOTC)
+      BPP: Personne sous protection britannique (BPP)
+      GB: Citoyen britannique
+      GBSUB: Sujet britannique
+    notes:
+      biometric: L’exemption exige un passeport biométrique conforme.
+      georgia_official: L’exemption est temporairement suspendue pour les passeports géorgiens diplomatiques, de service et officiels.
+      hong_kong: L’exemption concerne les passeports de la RAS de Hong Kong.
+      identity_number: Le passeport doit comporter un numéro de carte d’identité.
+      macao: L’exemption concerne les passeports de la RAS de Macao.
+    picker: Passeport utilisé pour le voyage
+    place: "%{place} ne suffit pas à identifier un passeport. Choisissez la nationalité et le statut indiqués sur votre document de voyage."

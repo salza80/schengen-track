@@ -100,6 +100,15 @@ class CountryCatalog
 
     def reset!
       @catalogs = {}
+      @payloads = {}
+      PassportCatalog.reset!
+    end
+
+    def payload(locale)
+      raise ArgumentError, 'Unsupported locale' unless I18n.available_locales.map(&:to_s).include?(locale.to_s)
+
+      @payloads ||= {}
+      @payloads[locale.to_s] ||= JSON.parse(File.read(CATALOG_DIRECTORY.join("#{locale}.json")), freeze: true)
     end
 
     private
@@ -112,10 +121,7 @@ class CountryCatalog
     end
 
     def load_catalog(locale)
-      # The public lookup allowlists locales; also constrain the file boundary
-      # to one basename rather than accepting a relative path.
-      filename = File.basename("#{locale}.json")
-      payload = JSON.parse(File.read(CATALOG_DIRECTORY.join(filename)))
+      payload = self.payload(locale)
       countries = payload.fetch('countries').map do |country|
         Entry.new(
           country_code: country.fetch('country_code'),

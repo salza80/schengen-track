@@ -1,0 +1,18 @@
+---
+en:
+  passports:
+    labels:
+      BNO: British National (Overseas) (BNO)
+      BOC: British Overseas Citizen (BOC)
+      BOTC: British Overseas Territories Citizen (BOTC)
+      BPP: British protected person (BPP)
+      GB: British citizen
+      GBSUB: British subject
+    notes:
+      biometric: The exemption requires a qualifying biometric passport.
+      georgia_official: The exemption is temporarily suspended for Georgian diplomatic, service and official passports.
+      hong_kong: The exemption applies to Hong Kong SAR passports.
+      identity_number: The passport must include an identity card number.
+      macao: The exemption applies to Macao SAR passports.
+    picker: Passport you’ll travel with
+    place: "%{place} alone does not identify a passport. Choose the nationality and status printed on your travel document."

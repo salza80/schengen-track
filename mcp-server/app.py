@@ -1,5 +1,6 @@
 from contextvars import ContextVar
 import base64
+import csv
 import hashlib
 import json
 import os
@@ -50,7 +51,8 @@ LOCAL_CANONICAL_COUNTRIES_XML_PATH = Path(__file__).resolve().parents[1] / "src"
 CREATE_CALCULATION_SCHEMA = {
     "name": "create_schengen_calculation",
     "description": (
-        "Create a guest Schengen 90/180-day calculation from ISO country codes and YYYY-MM-DD dates. "
+        "Create a guest Schengen 90/180-day calculation using list_supported_passports for user.nationality and list_supported_countries for destinations. "
+        "Ask which passport will be used if unclear. Never infer it from residence or itinerary. A day count does not establish visa eligibility. "
         "Returns assistant-ready text plus a website link the user can open to review, edit, or save the calculation. "
         "After calling this tool, show the returned website link to the user so they can check the calculation."
     ),
@@ -59,7 +61,7 @@ CREATE_CALCULATION_SCHEMA = {
         "properties": {
             "user": {
                 "type": "object",
-                "description": "Traveler details. Use country codes only; do not pass country names, cities, or demonyms.",
+                "description": "Traveler details with the passport category selected by the traveler.",
                 "properties": {
                     "first_name": {
                         "type": "string",
@@ -74,11 +76,11 @@ CREATE_CALCULATION_SCHEMA = {
                     "nationality": {
                         "type": "string",
                         "description": (
-                            "Uppercase ISO 3166-1 alpha-2 country code for the traveler's nationality, "
-                            "e.g. US, GB, AU. Do not pass demonyms such as American or British."
+                            "Passport code from list_supported_passports, e.g. US, GB, AU or GB-BOTC. "
+                            "Never default to US or request a passport number."
                         ),
-                        "pattern": "^[A-Z]{2}$",
-                        "examples": ["US", "GB", "AU"],
+                        "pattern": "^[A-Z]{2}(?:-[A-Z]{2,4})?$",
+                        "examples": ["US", "GB", "GB-BOTC"],
                     },
                 },
                 "required": ["nationality"],
@@ -173,8 +175,7 @@ CREATE_CALCULATION_SCHEMA = {
 LIST_COUNTRIES_SCHEMA = {
     "name": "list_supported_countries",
     "description": (
-        "Return the supported country-code lookup table as JSON. Use this before create_schengen_calculation "
-        "to map nationalities and visited countries to uppercase ISO 3166-1 alpha-2 codes."
+        "Look up visited destinations for trips[].country_code. Use list_supported_passports for the traveler."
     ),
     "inputSchema": {
         "type": "object",
@@ -196,7 +197,7 @@ def create_schengen_calculation(
     """Create a guest Schengen calculation. Include the returned website link in user-facing answers.
 
     Args:
-        user: Object with nationality as an uppercase ISO 3166-1 alpha-2 country code, e.g. US, GB, AU. Do not pass country names, cities, or demonyms.
+        user: Object with nationality as the selected passport code, e.g. US, GB or GB-BOTC. Do not pass country names, cities, or demonyms.
         trips: Array of visits. trips[].country_code must be an uppercase ISO 3166-1 alpha-2 visited-country code, e.g. FR, DE. Dates must be YYYY-MM-DD. Entry and exit both count.
         visas: Optional array of visa records. Dates must be YYYY-MM-DD.
     """
@@ -220,7 +221,7 @@ def create_schengen_calculation(
 
 @mcp.tool()
 def list_supported_countries() -> str:
-    """Return supported countries as JSON with code, name, nationality, and schengen fields."""
+    """Return supported countries as JSON with code, name and schengen fields."""
     payload = supported_countries_payload()
     countries = payload["countries"]
     track_ga_event(
@@ -236,25 +237,47 @@ def list_supported_countries() -> str:
 @mcp.resource(
     "schengen://supported-countries",
     name="Supported countries",
-    description="JSON country lookup table with code, name, nationality, and schengen fields.",
+    description="JSON country lookup table with code, name and schengen fields.",
     mime_type="application/json",
 )
 def supported_countries_resource() -> str:
     return json.dumps(supported_countries_payload(), ensure_ascii=False, sort_keys=True)
 
 
-def apply_explicit_tool_schemas() -> None:
-    if hasattr(mcp, "tools"):
-        mcp.tools["create_schengen_calculation"] = CREATE_CALCULATION_SCHEMA
-        mcp.tools["list_supported_countries"] = LIST_COUNTRIES_SCHEMA
+@mcp.tool()
+def list_supported_passports() -> str:
+    """Look up user.nationality by passport category. Ask the traveler if ambiguous."""
+    path = Path(__file__).with_name("passports.csv")
+    if not path.exists():
+        path = LOCAL_CANONICAL_COUNTRIES_XML_PATH.with_name("passports.csv")
+    with path.open(encoding="utf-8", newline="") as source:
+        entries = [{"code": row["code"], "name": row["name"]} for row in csv.DictReader(source)]
+    return json.dumps({"passports": entries}, ensure_ascii=False, sort_keys=True)
 
-    if hasattr(mcp, "_tools"):
-        if "create_schengen_calculation" in mcp._tools:
-            mcp._tools["create_schengen_calculation"].description = CREATE_CALCULATION_SCHEMA["description"]
-            mcp._tools["create_schengen_calculation"].input_schema = CREATE_CALCULATION_SCHEMA["inputSchema"]
-        if "list_supported_countries" in mcp._tools:
-            mcp._tools["list_supported_countries"].description = LIST_COUNTRIES_SCHEMA["description"]
-            mcp._tools["list_supported_countries"].input_schema = LIST_COUNTRIES_SCHEMA["inputSchema"]
+
+@mcp.resource(
+    "schengen://supported-passports",
+    name="Supported passports",
+    description="Passport categories for user.nationality. Always confirm the traveler's passport if unclear.",
+    mime_type="application/json",
+)
+def supported_passports_resource() -> str:
+    return list_supported_passports()
+
+
+def apply_explicit_tool_schemas() -> None:
+    passports = {
+        "name": "list_supported_passports",
+        "description": "Look up user.nationality by passport category. Ask which passport will be used if unclear.",
+        "inputSchema": LIST_COUNTRIES_SCHEMA["inputSchema"],
+    }
+    for schema in (CREATE_CALCULATION_SCHEMA, LIST_COUNTRIES_SCHEMA, passports):
+        name = schema["name"]
+        if hasattr(mcp, "tools"):
+            mcp.tools[name] = schema
+        if hasattr(mcp, "_tools") and name in mcp._tools:
+            mcp._tools[name].description = schema["description"]
+            mcp._tools[name].input_schema = schema["inputSchema"]
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -336,7 +359,6 @@ def supported_countries_payload() -> dict[str, Any]:
         countries.append({
             "code": code,
             "name": xml_text(record, "name"),
-            "nationality": xml_text(record, "nationality"),
             "schengen": bool(xml_text(record, "schengen_start_date")),
         })
 
@@ -486,7 +508,7 @@ def format_tool_response(result: dict[str, Any]) -> str:
         lines.append(f"Next entry after the last recorded Schengen stay (90/180-day rule): {next_entry_date}.")
         if reentry_caution:
             lines.append(reentry_caution)
-        lines.append("Check visa and other entry requirements separately.")
+    lines.append("Check visa and other entry requirements separately.")
 
     if web_url:
         lines.extend(

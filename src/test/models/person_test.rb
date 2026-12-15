@@ -42,16 +42,8 @@ class PersonTest < ActiveSupport::TestCase
     assert_equal 'John', person.full_name
   end
 
-  test 'nationality_with_default should return nationality name' do
-    person = people(:sally_person)
-    assert_equal 'Australia', person.nationality.name
-  end
-
-  test 'nationality_with_default should return default country if no nationality' do
-    person = Person.new(first_name: 'Test')
-    default_country = person.nationality_with_default
-    assert_not_nil default_country
-    assert_equal 'US', default_country.country_code
+  test 'a missing selection stays unresolved' do
+    assert_nil Person.new(first_name: 'Test').passport
   end
 
   test 'visa_required? should return false for visa-free countries' do
@@ -64,9 +56,8 @@ class PersonTest < ActiveSupport::TestCase
     assert person.visa_required?
   end
 
-  test 'visa_required? should return false for default country (US) if nationality not set' do
+  test 'visa_required? should return false for an unresolved traveller' do
     person = Person.new(first_name: 'Test')
-    # US has visa_required: 'A' (visa waiver)
     assert_not person.visa_required?
   end
 

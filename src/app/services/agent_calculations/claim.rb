@@ -41,12 +41,13 @@ module AgentCalculations
           # browser session can still access. Preserve existing travelers in
           # the new private guest rather than silently replacing their data.
           profile = @guest || source
-          primary_profile = profile.people.find_by(is_primary: true) || profile.people.first || profile
+          primary_profile = profile.people.find_by(is_primary: true) || profile.people.first!
           target = User.create!(
             guest: true, email: "guest_#{SecureRandom.hex(16)}@example.com",
             password: Devise.friendly_token[0, 20],
             first_name: primary_profile.first_name, last_name: primary_profile.last_name,
-            nationality: primary_profile.nationality || profile.nationality
+            nationality: primary_profile.passport && primary_profile.nationality,
+            initial_passport: primary_profile.passport_category
           )
           target.copy_from(profile)
           person = profile == source ? target.people.find_by!(is_primary: true) : append_people(source, target)
@@ -72,7 +73,8 @@ module AgentCalculations
       source.people.order(is_primary: :desc, id: :asc).each do |original|
         person = target.people.create!(
           first_name: original.first_name, last_name: original.last_name,
-          nationality_id: original.nationality_id, is_primary: false
+          nationality_id: original.passport && original.nationality_id,
+          passport_category_id: original.passport_category_id, is_primary: false
         )
         selected ||= person
         [original.visits, original.visas].each do |records|

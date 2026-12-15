@@ -14,7 +14,7 @@ class SchengenAccessionTest < ActionDispatch::IntegrationTest
   end
 
   test 'limited visa preview counts the proposed entry once and replaces an edited trip' do
-    @person.update!(nationality: countries(:India))
+    @person.update!(passport_category: PassportCategory.resolve('IN'))
     @person.visas.create!(visa_type: 'S', no_entries: 1, start_date: @start, end_date: @start + 30)
     path = max_stay_info_visits_path(locale: :en, format: :json)
     params = { date: '2024-03-25', country_code: 'RO', exit_date: '2024-04-05' }
@@ -84,7 +84,7 @@ class SchengenAccessionTest < ActionDispatch::IntegrationTest
   end
 
   test 'visa coverage and entry history start on the first counted day' do
-    @person.update!(nationality: countries(:India))
+    @person.update!(passport_category: PassportCategory.resolve('IN'))
     trip = @person.visits.create!(country: @country, entry_date: @start - 6, exit_date: @start + 5)
     assert_equal 6, trip.visa_date_overstay_days
     assert_equal 6, Schengen::Calculator.new(@person).visits.first.visa_overstay_days

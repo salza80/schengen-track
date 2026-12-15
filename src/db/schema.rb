@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_14_213000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -80,6 +80,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_213000) do
     t.index ["country_code"], name: "index_countries_on_country_code", unique: true
   end
 
+  create_table "passport_categories", force: :cascade do |t|
+    t.string "code", null: false
+    t.boolean "freedom_of_movement", null: false
+    t.string "requirement", null: false
+    t.string "revision", null: false
+    t.index ["code"], name: "index_passport_categories_on_code", unique: true
+  end
+
   create_table "people", force: :cascade do |t|
     t.bigint "user_id", null: false
     t.string "first_name", null: false
@@ -88,7 +96,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_213000) do
     t.boolean "is_primary", default: false, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "passport_category_id"
     t.index ["nationality_id"], name: "index_people_on_nationality_id"
+    t.index ["passport_category_id"], name: "index_people_on_passport_category_id"
     t.index ["user_id"], name: "index_people_on_user_id"
   end
 
@@ -144,6 +154,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_213000) do
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "countries", "continents"
   add_foreign_key "people", "countries", column: "nationality_id"
+  add_foreign_key "people", "passport_categories"
   add_foreign_key "people", "users"
   add_foreign_key "visas", "people"
   add_foreign_key "visits", "countries"

@@ -86,6 +86,27 @@ module AgentCalculations
       end
     end
 
+    test 'passport-only status survives a claim and cannot be used as a trip destination' do
+      calculate = lambda do |passport, destination|
+        params = calculation_params
+        params['user']['nationality'] = passport
+        params['trips'].first['country_code'] = destination
+        Create.new(params: params, url_helpers: Rails.application.routes.url_helpers, base_url: 'https://example.org').call
+      end
+      assert_no_difference('User.count') do
+        refute calculate.call('GU', 'DE').success?
+        refute calculate.call('US', 'GB-BOTC').success?
+      end
+      result = calculate.call('GB-BOTC', 'DE')
+      assert result.success?, result.errors.inspect
+      assert_includes result.payload[:user_message], 'Check visa and other entry requirements separately.'
+      assert_equal 'GB-BOTC', result.payload.dig(:person, :nationality)
+      claim = Claim.new(token: result.payload[:calculation_id], account: nil, guest: nil).call
+      assert_equal 'GB-BOTC', claim.person.passport.code
+      assert_nil claim.person.nationality_id
+      assert_equal 'DE', claim.person.visits.sole.country.country_code
+    end
+
     private
 
     def calculation_params

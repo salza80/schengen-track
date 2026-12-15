@@ -7,7 +7,9 @@ class PeopleController < ApplicationController
   before_action :set_person, only: [:edit, :update, :destroy, :set_current, :make_primary, :update_nationality]
 
   def index
-    @people = current_user_or_guest_user.people.ordered
+    @people = current_user_or_guest_user.people.includes(:passport_category, :nationality).ordered
+    return unless current_person.passport
+
     calc = Schengen::Calculator.new(current_person, visits: calculator_visits)
     @visits = calc.visits
     setup_sidebar_data(calc)
@@ -15,9 +17,6 @@ class PeopleController < ApplicationController
 
   def new
     @person = current_user_or_guest_user.people.new
-    # Pre-fill nationality from primary person
-    primary_person = current_user_or_guest_user.people.find_by(is_primary: true)
-    @person.nationality_id = primary_person&.nationality_id
   end
 
   def create
@@ -67,24 +66,42 @@ class PeopleController < ApplicationController
 
   def set_current
     session[:current_person_id] = @person.id
+    return redirect_to private_visits_path(locale: I18n.locale) unless @person.passport
+
     redirect_back_or_to root_path, notice: "Switched to #{@person.full_name}"
   end
 
   def make_primary
-    # Remove primary status from all user's people
-    current_user_or_guest_user.people.update_all(is_primary: false)
-    
-    # Make this person primary
-    @person.update(is_primary: true)
+    # Changing primary must not turn a conflicting legacy value into a selection,
+    # or compare the new primary to the previous account holder's nationality.
+    current_user_or_guest_user.with_lock do
+      previous = current_user_or_guest_user.people.lock.find_by(is_primary: true)
+      if previous && !previous.passport_category_id && previous.legacy_passport_conflict?
+        return redirect_to edit_person_path(previous), alert: t('passports.picker')
+      end
+
+      @person.lock!
+      category = PassportCategory.resolve(@person.passport&.code)
+      @person.update!(is_primary: true, passport_category: category || @person.passport_category)
+    end
 
     redirect_back_or_to people_path, notice: "#{@person.full_name} is now your primary person"
   end
 
   def update_nationality
-    country = Country.find_by(country_code: params[:nationality_code].to_s.upcase)
-    if country && @person.update(nationality: country)
-      redirect_back_or_to calculator_visits_path(locale: I18n.locale),
-                          notice: t('common.nationality_summary', nationality: country.localized_name)
+    category = PassportCategory.resolve(params[:nationality_code])
+    if category && @person.update(passport_category: category)
+      notice = t('common.nationality_summary', nationality: @person.passport.name)
+      case params[:destination]
+      when 'days'
+        redirect_to private_days_path(params.permit(:year, :month, :day).to_h.symbolize_keys.merge(locale: I18n.locale)), notice: notice
+      when 'visas'
+        redirect_to calculator_visas_path(locale: I18n.locale), notice: notice
+      when 'visits'
+        redirect_to calculator_visits_path(locale: I18n.locale), notice: notice
+      else
+        redirect_back_or_to calculator_visits_path(locale: I18n.locale), notice: notice, allow_other_host: false
+      end
     else
       redirect_back_or_to calculator_visits_path(locale: I18n.locale),
                           alert: t('common.invalid_nationality')

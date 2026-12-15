@@ -5,12 +5,12 @@ class CalculatorPreferencesController < ApplicationController
     nationality_selected = false
 
     if anonymous_calculator?
-      country_entry = CountryCatalog.find_by_code(params[:nationality_code])
+      country_entry = PassportCatalog.find_by_code(params[:nationality_code])
 
       # Compatibility for forms cached before country codes were introduced.
-      if country_entry.nil? && params[:nationality_id].present?
+      if params[:nationality_code].blank? && params[:nationality_id].present?
         legacy_country = Country.find_by(id: params[:nationality_id])
-        country_entry = CountryCatalog.find_by_code(legacy_country&.country_code)
+        country_entry = PassportCatalog.from_legacy(legacy_country&.country_code)
       end
 
       unless country_entry

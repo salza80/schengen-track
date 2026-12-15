@@ -189,7 +189,7 @@ class RegistrationsTest < ActionDispatch::IntegrationTest
     guest.people.find_by!(is_primary: true).update!(
       first_name: 'Anna',
       last_name: 'Traveller',
-      nationality: countries(:Australia)
+      passport_category: PassportCategory.resolve('AU')
     )
 
     guest = import_guest_calculation(guest)
@@ -242,7 +242,7 @@ class RegistrationsTest < ActionDispatch::IntegrationTest
       password: 'password',
       guest: true
     )
-    guest.people.find_by!(is_primary: true).update!(nationality: countries(:Australia))
+    guest.people.find_by!(is_primary: true).update!(passport_category: PassportCategory.resolve('AU'))
 
     guest = import_guest_calculation(guest)
     assert_response :redirect
@@ -552,7 +552,11 @@ class RegistrationsTest < ActionDispatch::IntegrationTest
     assert_not_nil person, "Person should exist"
     assert_equal 'Test', person.first_name
     assert_equal 'NoPerson', person.last_name
-    assert_equal countries(:Australia).id, person.nationality_id
+    assert_nil person.nationality_id
+    assert_nil person.passport
+    assert_equal countries(:Australia).id, user.nationality_id
+    get private_visits_path(locale: :en)
+    assert_select '#required_passport'
     assert person.is_primary, "Person should be marked as primary"
     
     # Verify we can access the person

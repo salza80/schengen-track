@@ -424,22 +424,20 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
 
   test 'citizenship selection remains visible after navigating between nationality pages' do
     visit '/en/about'
-    select 'United States', from: 'Select your country of citizenship'
+    select 'United States', from: 'Passport you’ll travel with'
     assert_current_path '/en/about/American', ignore_query: true
     assert_equal '/en/about/American', page.current_path
-    assert_selector :select, 'Select your country of citizenship', selected: 'United States'
+    assert_selector :select, 'Passport you’ll travel with', selected: 'United States'
 
-    select 'Australia', from: 'Select your country of citizenship'
+    select 'Australia', from: 'Passport you’ll travel with'
     assert_current_path '/en/about/Australian', ignore_query: true
-    assert_selector :select, 'Select your country of citizenship', selected: 'Australia'
+    assert_selector :select, 'Passport you’ll travel with', selected: 'Australia'
     assert_no_text 'Select another country'
 
-    { 'British Virgin Islands' => 'VG', 'U.S. Virgin Islands' => 'VI' }.each do |name, code|
-      select name, from: 'Select your country of citizenship'
-      assert_current_path "/en/about/#{code}", ignore_query: true
-      assert_selector 'h1', text: name
-      assert_selector :select, 'Select your country of citizenship', selected: name
-    end
+    assert_no_selector 'option[value="VG"], option[value="VI"]', visible: :all
+    select 'United Kingdom — British Overseas Territories Citizen (BOTC)', from: 'Passport you’ll travel with'
+    assert_current_path '/en/about/GB-BOTC', ignore_query: true
+    assert_selector 'h1', text: 'British Overseas Territories Citizen'
   end
 
   test 'invalid calculation links show their alert on the public page' do
@@ -499,7 +497,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     within 'nav.navbar', match: :first do
       click_link I18n.t('visits.add_travel', locale: :en)
     end
-    assert_selector '#visitModal.show', text: 'Choose your nationality'
+    assert_selector '#visitModal.show', text: I18n.t('common.choose_nationality', locale: :en)
     within '#visitModal' do
       select 'India', from: 'calculator_nationality_step'
       click_button I18n.t('common.continue', locale: :en)

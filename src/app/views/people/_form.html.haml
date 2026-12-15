@@ -19,9 +19,9 @@
       %small.form-text.text-muted= t('people.form.optional_hint')
   .mb-3.row
     .col-sm-2.my-auto
-      = f.label :nationality_code, t('common.nationality'), class: "col-form-label"
+      = f.label :nationality_code, t('passports.picker'), class: "col-form-label"
     .col-sm-10
-      = f.collection_select(:nationality_code, Country.all.order_by_name, :country_code, :name, {selected: @person.nationality&.country_code, include_blank: t('people.form.nationality_placeholder')}, {:class => "form-select"})
+      = f.collection_select(:nationality_code, PassportCatalog.all, :code, :name, {selected: @person.passport&.country_code, include_blank: t('people.form.nationality_placeholder')}, {:class => "form-select"})
   .actions
     .mb-3.row
       .col-sm-12

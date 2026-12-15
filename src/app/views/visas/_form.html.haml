@@ -2,7 +2,7 @@
 = form_for @visa, url: form_url, remote: true, data: { type: 'json', inline_visa_form: true, saving_label: t('days.saving'), save_error: t('days.save_error') } do |f|
   - if anonymous_calculator?
     .alert.alert-light.border
-      = t('common.nationality_summary', nationality: CountryCatalog.find_by_code(current_person.nationality.country_code).name)
+      = t('common.nationality_summary', nationality: current_person.passport.name)
   - if @visa.errors.any?
     .alert.alert-danger.alert-dismissible.fade.show{role: "alert"}
       %button.btn-close{"type" => "button", "data-bs-dismiss" => "alert", "aria-label" => "Close"}

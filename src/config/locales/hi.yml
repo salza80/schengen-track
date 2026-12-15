@@ -30,7 +30,7 @@ hi:
     calculator_service_unavailable: कैलकुलेटर अस्थायी रूप से उपलब्ध नहीं है। कृपया बाद में फिर से प्रयास करें।
     calendar: कैलेंडर
     cancel: रद्द करें
-    choose_nationality: अपनी राष्ट्रीयता चुनें
+    choose_nationality: अपना पासपोर्ट चुनें
     confirm_delete: हटाना पुष्टि करें
     continue: जारी रखें
     country: देश
@@ -54,7 +54,6 @@ hi:
     manage_account: खाता प्रबंधित करें
     manage_people: यात्रियों को प्रबंधित करें
     multi_unlimited_entries: "(बहु/असीमित प्रवेश के लिए 0 दर्ज करें)"
-    nationality: राष्ट्रीयता
     nationality_help: आपकी राष्ट्रीयता तय करती है कि कौन से शेंगेन नियम और वीज़ा विकल्प दिखाए जाएँगे।
     nationality_summary: 'राष्ट्रीयता: %{nationality}'
     'no': नहीं
@@ -67,7 +66,7 @@ hi:
     register_to_save: अपनी योजनाएँ बनाए रखने के लिए पंजीकरण करें
     save: सहेजें
     schengen_calculator: शेंगेन कैलकुलेटर
-    select_nationality: अपनी राष्ट्रीयता चुनें
+    select_nationality: अपना पासपोर्ट चुनें
     signed_in_account: साइन इन किया हुआ
     skip_to_content: मुख्य सामग्री पर जाएं
     to: तक

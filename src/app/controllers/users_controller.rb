@@ -46,13 +46,17 @@ class UsersController < ApplicationController
 
     def save_account_details
       @user.with_lock do
-        next false unless @user.update(user_params)
+        attributes = user_params
+        category = attributes.delete(:passport_category)
+        next false unless @user.update(attributes)
 
         people = @user.people.lock
         primary = people.find_by(is_primary: true) || people.first
         if primary
-          primary.update!(@user.slice(:first_name, :last_name, :nationality_id))
+          primary.passport_category = category if category
+          primary.update!(@user.slice(:first_name, :last_name))
         else
+          @user.initial_passport = category
           @user.ensure_primary_person
         end
         true

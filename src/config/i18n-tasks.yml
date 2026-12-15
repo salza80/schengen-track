@@ -142,6 +142,8 @@ search:
 
 ## Consider these keys used:
 ignore_unused:
+  - 'passports.labels.*'
+  - 'passports.notes.*'
   - 'activerecord.attributes.*'
   - 'activerecord.models.*'
   - 'activerecord.errors.*'

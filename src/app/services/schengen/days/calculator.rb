@@ -19,7 +19,7 @@ module Schengen
         @schengen_day_flags = []
         @schengen_overstay_dates = []
         @next_entry_days=[]
-        @freedom_of_movement = @person.nationality.visa_required == 'F'
+        @freedom_of_movement = @person.freedom_of_movement?
         @person_requires_visa = @person.visa_required?
         @visa_history = visa_history || VisaHistory.new(@person) if @person_requires_visa
         generate_days

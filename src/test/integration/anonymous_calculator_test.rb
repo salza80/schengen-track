@@ -48,19 +48,19 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
     assert_select '[data-action="add-visa"]', count: 0
   end
 
-  test 'saved travelers use the passport requirement on their database country' do
+  test 'saved travelers use the passport requirement independently of destination flags' do
     sign_in users(:Sally)
-    country = people(:sally_person).nationality
-    country.update!(biometric_required: true)
+    person = people(:sally_person)
+    person.update!(passport_category: PassportCategory.resolve('UA'))
     get private_visits_path(locale: :en)
     assert_select '.passport-notice', text: /biometric/
-    country.update!(biometric_required: false)
+    person.update!(passport_category: PassportCategory.resolve('AU'))
     get private_visits_path(locale: :en)
     assert_select '.passport-notice', count: 0
   end
 
   test 'conditional passports show the limitation before a guest saves a visit' do
-    { 'VI' => /checks days only/, 'VG' => /checks days only/, 'UA' => /biometric/ }.each do |code, message|
+    { 'TW' => /checks days only/, 'HK' => /checks days only/, 'UA' => /biometric/ }.each do |code, message|
       patch calculator_preferences_path(locale: :en, format: :json), params: { nationality_code: code }
       get new_visit_path(locale: :en, format: :json), xhr: true
       assert_response :success
@@ -238,8 +238,7 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
     end
 
     guest = User.where(guest: true).order(:id).last
-    assert_equal countries(:India), guest.nationality
-    assert_equal countries(:India), guest.people.find_by!(is_primary: true).nationality
+    assert_equal 'IN', guest.people.find_by!(is_primary: true).passport.code
     assert_redirected_to private_visits_path(locale: :en)
   end
 

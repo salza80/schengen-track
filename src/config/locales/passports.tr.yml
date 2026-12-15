@@ -1,0 +1,18 @@
+---
+tr:
+  passports:
+    labels:
+      BNO: Britanya denizaşırı uyruklusu (BNO)
+      BOC: Britanya denizaşırı vatandaşı (BOC)
+      BOTC: Britanya denizaşırı toprakları vatandaşı (BOTC)
+      BPP: Britanya koruması altındaki kişi (BPP)
+      GB: Britanya vatandaşı
+      GBSUB: Britanya tebaası
+    notes:
+      biometric: Muafiyet için gerekli koşulları sağlayan biyometrik pasaport gerekir.
+      georgia_official: Gürcistan’ın diplomatik, hizmet ve resmî pasaportları için muafiyet geçici olarak askıya alınmıştır.
+      hong_kong: Muafiyet Hong Kong ÖİB pasaportları için geçerlidir.
+      identity_number: Pasaportta kimlik kartı numarası bulunmalıdır.
+      macao: Muafiyet Makao ÖİB pasaportları için geçerlidir.
+    picker: Seyahatte kullanacağınız pasaport
+    place: "%{place} tek başına pasaportu belirlemez. Seyahat belgenizde yazan vatandaşlığı ve statüyü seçin."

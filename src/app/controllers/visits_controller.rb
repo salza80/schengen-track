@@ -2,6 +2,7 @@ class VisitsController < ApplicationController
   include CalculatorVisits
   include CalculatorIndexCache
   include CalculatorSidebarSummary
+  before_action :require_saved_passport
   before_action :set_private_calculator_cache, except: :index
   before_action :require_html_or_json!, only: [:create, :update, :destroy]
   include GuestCalculatorAbuseControl

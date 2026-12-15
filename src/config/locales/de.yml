@@ -15,7 +15,7 @@ de:
     calculator_service_unavailable: Der Rechner ist vorübergehend nicht verfügbar. Bitte versuchen Sie es später erneut.
     calendar: Kalender
     cancel: Abbrechen
-    choose_nationality: Nationalität auswählen
+    choose_nationality: Reisepass auswählen
     confirm_delete: Löschen bestätigen
     continue: Weiter
     country: Land
@@ -39,7 +39,6 @@ de:
     manage_account: Konto verwalten
     manage_people: Reisende verwalten
     multi_unlimited_entries: "(0 eingeben für mehrere/unbegrenzte Einträge)"
-    nationality: Nationalität
     nationality_help: Ihre Nationalität bestimmt, welche Schengen-Regeln und Visumangaben angezeigt werden.
     nationality_summary: 'Nationalität: %{nationality}'
     'no': Nein
@@ -52,7 +51,7 @@ de:
     register_to_save: Registrieren Sie sich, um Ihre Pläne dauerhaft zu behalten
     save: Speichern
     schengen_calculator: Schengen-Rechner
-    select_nationality: Wählen Sie Ihre Nationalität
+    select_nationality: Reisepass auswählen
     signed_in_account: Angemeldet
     skip_to_content: Zum Hauptinhalt springen
     to: bis

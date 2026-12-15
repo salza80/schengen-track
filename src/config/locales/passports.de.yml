@@ -1,0 +1,18 @@
+---
+de:
+  passports:
+    labels:
+      BNO: Britischer Staatsangehöriger (Übersee) (BNO)
+      BOC: Britischer Überseebürger (BOC)
+      BOTC: Bürger eines britischen Überseegebiets (BOTC)
+      BPP: Britische Schutzperson (BPP)
+      GB: Britischer Staatsbürger
+      GBSUB: Britischer Untertan
+    notes:
+      biometric: Die Befreiung setzt einen anerkannten biometrischen Reisepass voraus.
+      georgia_official: Die Befreiung ist für georgische Diplomaten-, Dienst- und amtliche Pässe vorübergehend ausgesetzt.
+      hong_kong: Die Befreiung gilt für Reisepässe der Sonderverwaltungsregion Hongkong.
+      identity_number: Der Reisepass muss die Personalausweisnummer enthalten.
+      macao: Die Befreiung gilt für Reisepässe der Sonderverwaltungsregion Macau.
+    picker: Reisepass für diese Reise
+    place: "%{place} allein bestimmt den Reisepass nicht. Wählen Sie die Staatsangehörigkeit und den Status aus Ihrem Reisedokument."

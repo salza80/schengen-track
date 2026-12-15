@@ -14,10 +14,11 @@ class Users::RegistrationsController < Devise::RegistrationsController
     @guest_user = current_user_or_guest_user
     attributes = sign_up_params.to_h
     submitted_nationality_code = attributes.delete('nationality_code')
-    if attributes['nationality_id'].blank?
-      attributes['nationality_id'] = registration_nationality_id(submitted_nationality_code)
-    end
+    legacy_id = attributes.delete('nationality_id')
+    code = submitted_nationality_code.presence || Country.find_by(id: legacy_id)&.country_code || registration_nationality_code
     @user = User.new(attributes)
+    @user.initial_passport = PassportCategory.resolve(code)
+    @user.nationality = Country.find_by(country_code: code.to_s.upcase) if @user.initial_passport
     if @user.save
       @user.copy_from(@guest_user)
       sign_up('user', @user)
@@ -75,24 +76,18 @@ class Users::RegistrationsController < Devise::RegistrationsController
 
     user.first_name = profile.first_name if user.first_name.blank?
     user.last_name = profile.last_name if user.last_name.blank?
-    user.nationality_id = profile.nationality_id if user.nationality_id.blank?
   end
 
   def registration_nationality_code
-    guest_registration_profile&.nationality&.country_code || calculator_nationality.country_code
-  end
-
-  def registration_nationality_id(submitted_code = nil)
-    return Country.find_by(country_code: submitted_code.to_s.upcase)&.id if submitted_code.present?
-
-    guest_registration_profile&.nationality_id || calculator_nationality_record&.id
+    profile = guest_registration_profile
+    profile ? profile.passport&.code : selected_calculator_nationality&.code
   end
 
   def guest_registration_profile
     guest = current_user_or_guest_user
     return unless guest&.is_guest?
 
-    guest.people.find_by(is_primary: true) || guest.people.first || guest
+    guest.people.find_by(is_primary: true) || guest.people.first
   end
 
   # You can put the params you want to permit in the empty array.

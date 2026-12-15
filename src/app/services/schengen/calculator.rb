@@ -110,7 +110,7 @@ module Schengen
     def calculate_by_days
       return unless @person
       return if @visits.empty?
-      if @person.nationality.visa_required == 'F'
+      if @person.freedom_of_movement?
         zero_schengen
       else
         @day_calc = Schengen::Days::Calculator.new(@person, visits: @source_visits, visa_history: @visa_history)

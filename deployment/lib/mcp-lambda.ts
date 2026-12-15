@@ -39,6 +39,7 @@ export class McpLambdaConstruct extends Construct {
           '!src/db',
           '!src/db/data',
           '!src/db/data/countries.xml',
+          '!src/db/data/passports.csv',
         ],
         platform: Platform.LINUX_AMD64,
       }),

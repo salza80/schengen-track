@@ -4,7 +4,7 @@ module Schengen
   class VisaHistoryTest < ActiveSupport::TestCase
     test 'same-day border records preserve each visit count when the last stop is outside Schengen' do
       person = people(:sally_person)
-      person.update!(nationality: countries(:India))
+      person.update!(passport_category: PassportCategory.resolve('IN'))
       person.visits.delete_all
       person.visas.delete_all
       person.visas.create!(visa_type: 'S', no_entries: 2, start_date: '2027-01-01', end_date: '2027-12-31')
@@ -17,7 +17,7 @@ module Schengen
 
     test 'duplicate one-day visas use deterministic ID precedence in model and snapshot' do
       person = people(:sally_person)
-      person.update!(nationality: countries(:India))
+      person.update!(passport_category: PassportCategory.resolve('IN'))
       person.visas.delete_all
       attributes = { visa_type: 'S', no_entries: 1, start_date: '2027-06-01', end_date: '2027-06-01' }
       person.visas.create!(attributes)
@@ -29,7 +29,7 @@ module Schengen
 
     test 'indexed same-day counts match the model for every four-stop border pattern' do
       person = people(:sally_person)
-      person.update!(nationality: countries(:India))
+      person.update!(passport_category: PassportCategory.resolve('IN'))
       person.visas.delete_all
       person.visas.create!(visa_type: 'S', no_entries: 0, start_date: '2027-01-01', end_date: '2027-12-31')
       [:Germany, :Australia].each do |previous_country|
@@ -64,7 +64,7 @@ module Schengen
     test 'shared visa boundaries and legacy overlaps retain the last applicable visa precedence' do
       person = people(:sally_person)
       person.visas.delete_all
-      person.update!(nationality: countries(:India))
+      person.update!(passport_category: PassportCategory.resolve('IN'))
       first = person.visas.create!(visa_type: 'S', no_entries: 1, start_date: '2027-01-01', end_date: '2027-06-01')
       second = person.visas.create!(visa_type: 'S', no_entries: 2, start_date: '2027-06-01', end_date: '2027-12-31')
       overlap = person.visas.new(visa_type: 'S', no_entries: 3, start_date: '2027-05-01', end_date: '2027-05-05')
@@ -89,7 +89,7 @@ module Schengen
       person = people(:sally_person)
       person.visits.delete_all
       person.visas.delete_all
-      person.update!(nationality: countries(:India))
+      person.update!(passport_category: PassportCategory.resolve('IN'))
       person.visas.create!(visa_type: 'S', no_entries: 0, start_date: '2027-01-01', end_date: '2028-12-31')
       rows = 80.times.map do |i|
         { person_id: person.id, country_id: countries(:Germany).id,
@@ -116,7 +116,7 @@ module Schengen
 
     test 'new request snapshots observe new visas without memoizing on the visit model' do
       person = people(:sally_person)
-      person.update!(nationality: countries(:India))
+      person.update!(passport_category: PassportCategory.resolve('IN'))
       visit = person.visits.create!(country: countries(:Germany), entry_date: '2027-10-01', exit_date: '2027-10-05')
       assert_nil VisaHistory.new(person).visa_for_date(visit.entry_date)
       assert_nil visit.schengen_visa

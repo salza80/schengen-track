@@ -195,7 +195,7 @@ class VisitAllowanceTest < ActionDispatch::IntegrationTest
   end
 
   test 'free movement is retained for calendar dates with and without recorded visits' do
-    @person.update!(nationality: countries(:Germany))
+    @person.update!(passport_category: PassportCategory.resolve('DE'))
     get private_days_path(locale: :en, year: 2027)
     assert_response :success
     %w[2027-01-01 2027-12-31].each do |date|

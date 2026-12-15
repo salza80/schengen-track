@@ -160,7 +160,6 @@ zh-CN:
       nationality_requirements_link: 我国籍的申根要求
       nationality_section:
         heading: 我的国籍的申根 / 欧洲旅游入境和停留要求
-        select_prompt: 请选择您的国籍所属国家
       new_definition_as_of_2013: 2013年的新定义
       non_eu_visa_requirement_html: 是否需要办理短期申根签证取决于您的国籍。请查看%{link}以获取官方名单及豁免条件。
       on_this_page: 本页目录

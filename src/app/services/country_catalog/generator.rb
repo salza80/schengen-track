@@ -15,11 +15,14 @@ class CountryCatalog
       def generate!
         FileUtils.mkdir_p(CountryCatalog::CATALOG_DIRECTORY)
         source_countries = parse_country_source
+        passports = PassportCatalog::Builder.new(source_countries)
 
         I18n.available_locales.each do |locale|
           payload = I18n.with_locale(locale) do
             {
-              version: 3,
+              version: 4,
+              passport_revision: passports.revision,
+              passports: passports.build,
               locale: locale.to_s,
               countries: source_countries.map { |country| localized_country_payload(country) }
             }

@@ -61,6 +61,8 @@ class AppTest(unittest.TestCase):
         self.assertIn("website link", tool["description"])
         self.assertIn("show the returned website link to the user", tool["description"])
         self.assertIn("list_supported_countries", tools_by_name)
+        self.assertIn("list_supported_passports", tools_by_name)
+        self.assertRegex("GB-BOTC", schema["properties"]["user"]["properties"]["nationality"]["pattern"])
         self.assertEqual(["user", "trips"], schema["required"])
         self.assertEqual("array", schema["properties"]["visas"]["type"])
         self.assertNotIn("visas", schema["required"])
@@ -131,7 +133,7 @@ class AppTest(unittest.TestCase):
         self.assertEqual(200, response["statusCode"])
         event = ga_payloads[0]["events"][0]
         self.assertEqual("mcp_tools_list_called", event["name"])
-        self.assertEqual(2, event["params"]["tool_count"])
+        self.assertEqual(3, event["params"]["tool_count"])
         self.assertEqual(200, event["params"]["status_code"])
         self.assertEqual("mcp", event["params"]["source"])
         self.assertEqual(ga_payloads[0]["client_id"], ga_payloads[1]["client_id"])
@@ -145,7 +147,14 @@ class AppTest(unittest.TestCase):
         france = next(country for country in countries if country["code"] == "FR")
 
         self.assertEqual("United States", us["name"])
-        self.assertEqual("American", us["nationality"])
+        self.assertNotIn("nationality", us)
+        passports = json.loads(self.app.list_supported_passports())["passports"]
+        codes = {entry["code"] for entry in passports}
+        self.assertIn("GB-BOTC", codes)
+        self.assertNotIn("GU", codes)
+        self.assertNotIn("GB-BOTC", {entry["code"] for entry in countries})
+        self.assertIn("GU", {entry["code"] for entry in countries})
+        self.assertEqual(passports, json.loads(self.app.supported_passports_resource())["passports"])
         self.assertFalse(us["schengen"])
         self.assertEqual("France", france["name"])
         self.assertTrue(france["schengen"])
@@ -184,6 +193,13 @@ class AppTest(unittest.TestCase):
 
         self.assertEqual("application/json", content["mimeType"])
         self.assertTrue(any(country["code"] == "DE" and country["schengen"] for country in body["countries"]))
+
+    def test_supported_passports_resource_uses_passport_catalog(self):
+        response = self.app.lambda_handler(
+            json_rpc_event("resources/read", {"uri": "schengen://supported-passports"}), None
+        )
+        content = json.loads(response["body"])["result"]["contents"][0]
+        self.assertEqual(json.loads(self.app.list_supported_passports()), json.loads(content["text"]))
 
     def test_supported_countries_payload_is_memoized(self):
         with mock.patch.object(self.app.ET, "parse", wraps=self.app.ET.parse) as parse:
@@ -233,7 +249,7 @@ class AppTest(unittest.TestCase):
 
         with mock.patch.object(self.app, "http_request", fake_urlopen):
             result = self.app.create_schengen_calculation(
-                user={"first_name": "Sam", "nationality": "US"},
+                user={"first_name": "Sam", "nationality": "GB-BOTC"},
                 trips=[{"country_code": "FR", "entry_date": "2026-01-01", "exit_date": "2026-01-10"}],
             )
 
@@ -246,10 +262,15 @@ class AppTest(unittest.TestCase):
         self.assertIn('"web_url": "https://example.test/en/days"', result)
         self.assertEqual("https://test.schengen-calculator.com/api/v1/calculations", captured["url"])
         self.assertEqual(10, captured["timeout"])
+        self.assertEqual("GB-BOTC", captured["body"]["user"]["nationality"])
         self.assertEqual([], captured["body"]["visas"])
         self.assertEqual("mcp", captured["headers"]["x-schengen-agent-source"])
         self.assertEqual("agent-secret", captured["headers"]["x-schengen-agent-auth"])
         self.assertTrue(captured["headers"]["x-schengen-agent-client-id"])
+
+    def test_day_counts_do_not_imply_visa_eligibility_without_a_next_entry_date(self):
+        message = self.app.format_tool_response({"status": "safe", "days_used": 0})
+        self.assertIn("Check visa and other entry requirements separately.", message)
 
     def test_mcp_shows_the_reentry_caution_directly_after_the_date(self):
         caution = "Overstay in the year before entry. Check with the authorities before re-entering."

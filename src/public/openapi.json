@@ -129,7 +129,7 @@
               "last_name": { "type": "string" },
               "nationality": {
                 "type": "string",
-                "description": "ISO-style country code matching Schengen Calculator country data, such as US, AU, IN, or DE."
+                "description": "Passport category code from list_supported_passports, e.g. US, GB or GB-BOTC. Ask which passport the traveller will use if unclear."
               }
             }
           },

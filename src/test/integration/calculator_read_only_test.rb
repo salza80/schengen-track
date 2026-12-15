@@ -67,7 +67,7 @@ class CalculatorReadOnlyTest < ActionDispatch::IntegrationTest
 
   test 'retained history counts consistently toward visa entries without expanding the day window' do
     @person.visits.delete_all
-    @person.update!(nationality: countries(:India))
+    @person.update!(passport_category: PassportCategory.resolve('IN'))
     old = legacy_visit(Date.today - 21.years)
     countries(:Germany).update!(schengen_start_date: old.entry_date - 1.year)
     active = @person.visits.create!(country: countries(:Germany), entry_date: Date.today + 5.days,
@@ -94,7 +94,7 @@ class CalculatorReadOnlyTest < ActionDispatch::IntegrationTest
 
   test 'an empty calendar window does not load archived visit rows' do
     @person.visits.where.not(id: [@old.id, @future.id]).delete_all
-    @person.update!(nationality: countries(:India))
+    @person.update!(passport_category: PassportCategory.resolve('IN'))
     @person.visas.create!(visa_type: 'S', no_entries: 0, start_date: Date.today - 22.years,
                          end_date: Date.today + 22.years)
     loaded_visits = 0

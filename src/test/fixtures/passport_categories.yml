@@ -1,0 +1,7 @@
+<% PassportCatalog.all(locale: :en).each do |entry| %>
+passport_<%= entry.code.tr('-', '_') %>:
+  code: "<%= entry.code %>"
+  freedom_of_movement: <%= entry.freedom_of_movement %>
+  requirement: <%= entry.requirement %>
+  revision: "<%= PassportCatalog.revision %>"
+<% end %>

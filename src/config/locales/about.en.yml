@@ -162,7 +162,6 @@ en:
       nationality_requirements_link: Schengen requirements for my nationality
       nationality_section:
         heading: Schengen / Europe tourist travel entry and length of stay requirements for my nationality
-        select_prompt: Select your country of citizenship
       new_definition_as_of_2013: New definition as of 2013
       non_eu_visa_requirement_html: Whether you need a short-stay Schengen visa depends on your nationality. See the %{link} for the official country lists and exemptions.
       on_this_page: On this page

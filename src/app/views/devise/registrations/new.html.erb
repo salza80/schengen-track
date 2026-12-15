@@ -28,8 +28,8 @@
         </div>
 
         <div class="mb-3">
-          <%= label_tag 'user_nationality_code', t('helpers.label.user.nationality'), class: "form-label" %>
-          <%= select_tag 'user[nationality_code]', options_from_collection_for_select(CountryCatalog.all, :country_code, :name, @selected_nationality_code), include_blank: true, id: 'user_nationality_code', class: "form-select" %>
+          <%= label_tag 'user_nationality_code', t('passports.picker'), class: "form-label" %>
+          <%= select_tag 'user[nationality_code]', options_from_collection_for_select(PassportCatalog.all, :code, :name, @selected_nationality_code), include_blank: true, id: 'user_nationality_code', class: "form-select" %>
         </div>
 
         <div class="mb-3">

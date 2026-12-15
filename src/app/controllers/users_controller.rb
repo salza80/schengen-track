@@ -13,7 +13,7 @@ class UsersController < ApplicationController
         format.html { redirect_to calculator_visits_path, notice: 'Your details were successfully updated.' }
         format.json { render json: { saved: true } }
       else
-        format.html { render :edit }
+        format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @user.errors, status: :unprocessable_entity }
       end
     end
@@ -46,13 +46,22 @@ class UsersController < ApplicationController
 
     def save_account_details
       @user.with_lock do
-        next false unless @user.update(user_params)
-
+        attributes = user_params
         people = @user.people.lock
         primary = people.find_by(is_primary: true) || people.first
+        if clearing_passport?(attributes, primary)
+          @user.errors.add(:base, t('common.choose_nationality'))
+          next false
+        end
+
+        category = attributes.delete(:passport_category)
+        next false unless @user.update(attributes)
+
         if primary
-          primary.update!(@user.slice(:first_name, :last_name, :nationality_id))
+          primary.passport_category = category if category
+          primary.update!(@user.slice(:first_name, :last_name))
         else
+          @user.initial_passport = category
           @user.ensure_primary_person
         end
         true

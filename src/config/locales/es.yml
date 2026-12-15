@@ -14,7 +14,7 @@ es:
     calculator_service_unavailable: La calculadora no está disponible temporalmente. Inténtalo de nuevo más tarde.
     calendar: Calendario
     cancel: Cancelar
-    choose_nationality: Elige tu nacionalidad
+    choose_nationality: Elige tu pasaporte
     confirm_delete: Confirmar Eliminación
     continue: Continuar
     country: País
@@ -38,7 +38,6 @@ es:
     manage_account: Gestionar cuenta
     manage_people: Gestionar viajeros
     multi_unlimited_entries: "(introduce 0 para entradas múltiples/ilimitadas)"
-    nationality: Nacionalidad
     nationality_help: Tu nacionalidad determina qué reglas de Schengen y controles de visado se muestran.
     nationality_summary: 'Nacionalidad: %{nationality}'
     'no': 'No'
@@ -51,7 +50,7 @@ es:
     register_to_save: Regístrate para conservar tus planes
     save: Guardar
     schengen_calculator: Calculadora Schengen
-    select_nationality: Selecciona tu nacionalidad
+    select_nationality: Elige tu pasaporte
     signed_in_account: Sesión iniciada
     skip_to_content: Saltar al contenido principal
     to: hasta

@@ -7,7 +7,7 @@ class PlannerConsistencyTest < ActionDispatch::IntegrationTest
     travel_to Time.zone.local(2026, 12, 14, 12)
     @person = people(:sally_person)
     @person.visits.delete_all
-    @person.update!(nationality: countries(:USA))
+    @person.update!(passport_category: PassportCategory.resolve('US'))
     sign_in users(:Sally)
     @france = countries(:Germany)
     @france.update!(name: 'France', country_code: 'FR')
@@ -22,6 +22,35 @@ class PlannerConsistencyTest < ActionDispatch::IntegrationTest
         params: { date: start, exit_date: finish, country_code: 'FR' }.merge(extra)
     assert_response :success
     response.parsed_body
+  end
+
+  test 'passport changes preserve the same balance across preview, Trips, Calendar and API' do
+    entry = '2026-10-16'
+    departure = '2026-12-14'
+    saved = trip(entry, departure)
+    %w[GB-BOTC UA DK-FO IN].each do |code|
+      patch update_nationality_person_path(@person, locale: :en), params: { nationality_code: code }
+      assert_equal code, @person.reload.passport.code
+      draft = preview(entry, departure, visit_id: saved.id)
+      assert_equal 'Days used: 60/90', draft.dig('departure_info', 'days_used'), code
+      assert_equal I18n.t('visits.remaining_after_visit', count: 30), draft.dig('departure_info', 'remaining'), code
+
+      [private_visits_path(locale: :en), private_days_path(locale: :en)].each do |path|
+        get path
+        assert_response :success
+        assert_select '.mobile-status-metrics .mobile-metric:first-child strong', text: '60'
+        assert_select '.mobile-status-metrics .mobile-metric:last-child strong', text: '30'
+        assert_select '.calendar-sidebar-status .status-info strong.h4', text: '60'
+        assert_select '.calendar-sidebar-status .status-info strong', text: '30'
+      end
+
+      post api_v1_calculations_path, as: :json, params: {
+        user: { nationality: code }, trips: [{ country_code: 'FR', entry_date: entry, exit_date: departure }]
+      }
+      assert_response :created
+      totals = response.parsed_body.values_at('reference_date', 'days_used', 'days_remaining', 'overstay')
+      assert_equal [departure, 60, 30, false], totals, code
+    end
   end
 
   test 'guest and signed-in people show the active history on both layouts and switch to empty' do

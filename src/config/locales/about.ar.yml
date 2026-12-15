@@ -160,7 +160,6 @@ ar:
       nationality_requirements_link: متطلبات شنغن لجنسيتك
       nationality_section:
         heading: متطلبات الدخول ومدة الإقامة حسب الجنسية
-        select_prompt: اختر الدولة التي تحمل جنسيتها
       new_definition_as_of_2013: تعريف جديد منذ ٢٠١٣
       non_eu_visa_requirement_html: يعتمد احتياجك إلى تأشيرة شنغن قصيرة الأجل على جنسيتك. راجع %{link} للاطلاع على القوائم الرسمية والإعفاءات.
       on_this_page: في هذه الصفحة

@@ -1,5 +1,5 @@
-- country = current_person.nationality
-- if country&.visa_required == 'P' || country&.biometric_required
+- country = current_person.passport
+- if country&.conditional?
   .alert.alert-info.passport-notice
     - if country.biometric_required
       = t('about.nationality.visa_exempt_biometric', country: country.name)

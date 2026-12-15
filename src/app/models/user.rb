@@ -1,9 +1,10 @@
 class User < ApplicationRecord
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable and :omniauthable
-  belongs_to :nationality, class_name: 'Country'
+  belongs_to :nationality, class_name: 'Country', optional: true
+  attr_accessor :initial_passport
   has_many :people, dependent: :delete_all
-  validates :first_name, :last_name, :nationality, presence: true
+  validates :first_name, :last_name, presence: true
 
   devise :database_authenticatable, :registerable,
          :recoverable, :rememberable, :trackable, :validatable, 
@@ -15,12 +16,8 @@ class User < ApplicationRecord
     [first_name, last_name].join(' ').strip
   end
 
-  def nationality
-    super || Country.find_by(country_code: "US")
-  end
-
   def visa_required?
-    nationality.visa_required == 'V'
+    people.find_by(is_primary: true)&.visa_required? || false
   end
 
   # Used when a guest registers a new account. The registered user's primary
@@ -46,6 +43,7 @@ class User < ApplicationRecord
           first_name: guest_person.first_name,
           last_name: guest_person.last_name,
           nationality_id: guest_person.nationality_id,
+          passport_category_id: guest_person.passport_category_id,
           is_primary: false
         )
         copy_person_records(guest_person, copied_person)
@@ -63,7 +61,7 @@ class User < ApplicationRecord
 
     # Matching email addresses do not prove ownership of a local account. A
     # collision must fail validation rather than attaching this identity to it.
-    guest_profile = guest_user&.people&.find_by(is_primary: true) || guest_user&.people&.first || guest_user
+    guest_profile = guest_user&.people&.find_by(is_primary: true) || guest_user&.people&.first
     user = User.new do |user|
       user.provider = auth.provider
       user.uid = auth.uid
@@ -71,7 +69,8 @@ class User < ApplicationRecord
       user.password = Devise.friendly_token[0, 20]
       user.first_name = guest_profile&.first_name || auth.info.first_name || "New"
       user.last_name = guest_profile&.last_name || auth.info.last_name || "User"
-      user.nationality = guest_profile&.nationality || fallback_nationality || Country.find_by(country_code: 'US')
+      user.initial_passport = guest_profile ? PassportCategory.resolve(guest_profile.passport&.code) : fallback_nationality
+      user.nationality = Country.find_by(country_code: user.initial_passport.code) if user.initial_passport
     end
     return user unless user.save
 
@@ -121,7 +120,7 @@ class User < ApplicationRecord
     people.create!(
       first_name: first_name.presence || 'User',
       last_name: last_name,
-      nationality_id: nationality_id,
+      passport_category: initial_passport,
       is_primary: true
     )
   end
@@ -147,6 +146,7 @@ class User < ApplicationRecord
       first_name: first_name,
       last_name: last_name,
       nationality_id: nationality_id,
+      passport_category: initial_passport,
       is_primary: true
     )
   end

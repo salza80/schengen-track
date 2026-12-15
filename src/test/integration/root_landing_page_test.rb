@@ -147,7 +147,7 @@ class RootLandingPageBrowserTest < JavascriptIntegrationTest
       find('section.landing-hero a.landing-btn-primary').click
 
       assert_selector '#visitModal.show #calculator_nationality_step'
-      select 'United Kingdom', from: 'calculator_nationality_step'
+      select 'United Kingdom — British citizen', from: 'calculator_nationality_step'
       click_button 'Continue'
 
       assert_current_path '/en/my/visits', ignore_query: true

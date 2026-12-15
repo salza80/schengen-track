@@ -14,7 +14,7 @@ ar:
     calculator_service_unavailable: الحاسبة غير متاحة مؤقتًا. يرجى المحاولة مرة أخرى لاحقًا.
     calendar: التقويم
     cancel: إلغاء
-    choose_nationality: اختر جنسيتك
+    choose_nationality: اختر جواز سفرك
     confirm_delete: تأكيد الحذف
     continue: متابعة
     country: دولة
@@ -38,7 +38,6 @@ ar:
     manage_account: إدارة الحساب
     manage_people: إدارة المسافرين
     multi_unlimited_entries: "(أدخل 0 للدخول المتعدد/غير المحدود)"
-    nationality: الجنسية
     nationality_help: تحدد جنسيتك قواعد شنغن وخيارات التأشيرة التي تظهر لك.
     nationality_summary: 'الجنسية: %{nationality}'
     'no': لا
@@ -51,7 +50,7 @@ ar:
     register_to_save: سجّل للاحتفاظ بخططك
     save: حفظ
     schengen_calculator: حاسبة شنغن
-    select_nationality: اختر جنسيتك
+    select_nationality: اختر جواز سفرك
     signed_in_account: تم تسجيل الدخول
     skip_to_content: الانتقال إلى المحتوى الرئيسي
     to: إلى

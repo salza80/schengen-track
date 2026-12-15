@@ -16,19 +16,18 @@ Production uses [AWS Systems Manager Parameter Store](../deployment/docs/aws-set
 
 ## Country data and translations
 
-[Country XML](../src/db/data/countries.xml) defines codes, base names, Schengen membership
-dates, and visa requirements. Locale files under [`src/config/locales`](../src/config/locales)
-supply localized labels. See the [visa data guide](visa-country-data.md) for exemption flags,
-passport conditions, and legacy nationality URLs. After applying any pending migrations and
-editing the XML, run from `src`:
+[Country XML](../src/db/data/countries.xml) defines destinations and Schengen membership dates.
+The [passport catalog](../src/db/data/passports.csv) defines traveller choices. Follow the
+[visa data guide](visa-country-data.md) for sources, exclusions and the migration rehearsal.
+After applying migrations and editing inputs, run from `src` in this order.
 
 ```sh
-bundle exec rails db:update_countries
 bundle exec rails country_catalog:generate
+bundle exec rails db:update_countries
 ```
 
-The first command updates database records by country code. The second builds the file-backed
-catalogues used by public pages. For locale-only changes, regenerate the catalogues.
+The first command validates and builds the localized catalogs. The second imports the
+reference records by code. For translation-only changes, regenerate the catalogs.
 Deployments build catalogues into the Lambda image and update database reference data
 separately. Edit the sources because the generated JSON is ignored by Git.
 

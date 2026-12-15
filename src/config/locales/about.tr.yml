@@ -160,7 +160,6 @@ tr:
       nationality_requirements_link: Vatandaşlık gereksinimleri
       nationality_section:
         heading: Vatandaşlığım için Schengen / Avrupa turistik seyahat giriş ve kalış süresi gereksinimleri
-        select_prompt: Vatandaşı olduğunuz ülkeyi seçin
       new_definition_as_of_2013: 2013'ten İtibaren Yeni tanım
       non_eu_visa_requirement_html: Kısa süreli Schengen vizesine ihtiyacınız olup olmadığı uyruğunuza bağlıdır. Resmi ülke listeleri ve muafiyetler için %{link} sayfasına bakın.
       on_this_page: Bu sayfada

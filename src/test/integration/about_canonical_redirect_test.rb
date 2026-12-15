@@ -5,7 +5,7 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
     I18n.available_locales.each do |locale|
       get "/#{locale}/about"
       assert_response :success
-      names = CountryCatalog.visa_exempt(locale: locale).map(&:name)
+      names = PassportCatalog.all(locale: locale).select { |entry| entry.requirement == 'visa_free' }.map(&:name)
       assert_select '.visa-exempt-countries', text: names.join(I18n.t('about.about.country_separator', locale: locale))
     end
   end
@@ -17,20 +17,32 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
       assert_response :success
       assert_select '.nationality-result-card', count: 0
       codes.each do |code|
+        unless PassportCatalog.find_by_code(code)
+          assert_select '.guide-hero-lead', text: /#{Regexp.escape(CountryCatalog.find_by_code(code).name)}/
+          next
+        end
+
         assert_select ".guide-hero-actions a[href='/en/about/#{code}']", text: CountryCatalog.find_by_code(code).name
       end
     end
   end
 
   test 'distinct codes select distinct countries and visa answers' do
-    %w[VI VG DM DO AS WS JE].each do |code|
+    %w[VI VG AS JE].each do |code|
+      get "/en/about/#{code}"
+      assert_response :success
+      assert_select '.nationality-result-card', count: 0
+      assert_select '#user_nationality_id option[selected]', count: 0
+      assert_select "#user_nationality_id option[value='#{code}']", count: 0
+    end
+    %w[DM DO WS].each do |code|
       get "/en/about/#{code}"
       assert_response :success
       country = CountryCatalog.find_by_code(code)
       assert_select '#user_nationality_id option[selected]', count: 1
       assert_select "#user_nationality_id option[value='#{code}'][selected]", text: country.name
       assert_select 'h1', text: /#{Regexp.escape(country.name)}/
-      expected = { 'VI' => /passport/, 'VG' => /passport/, 'DM' => /exempt/, 'WS' => /exempt/ }
+      expected = { 'DM' => /exempt/, 'WS' => /exempt/ }
       assert_select '.guide-hero-lead', text: expected.fetch(code, /must apply/)
     end
   end
@@ -54,7 +66,7 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
     get '/en/about'
 
     assert_response :success
-    assert_select 'label[for="user_nationality_id"]', text: 'Select your country of citizenship'
+    assert_select 'label[for="user_nationality_id"]', text: 'Passport you’ll travel with'
     assert_select '#user_nationality_id', count: 1
     assert_select '#user_nationality_id option[selected]:not([value=""])', count: 0
   end
@@ -136,7 +148,7 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
     I18n.available_locales.each do |locale|
       assert_no_difference(['User.count', 'Person.count']) { get "/#{locale}/about/American" }
       assert_response :success
-      assert_select 'label[for="user_nationality_id"]', text: I18n.t('about.about.nationality_section.select_prompt', locale: locale)
+      assert_select 'label[for="user_nationality_id"]', text: I18n.t('passports.picker', locale: locale)
       assert_select '#user_nationality_id', count: 1
       assert_select '#user_nationality_id option[selected]', count: 1
       assert_select '#user_nationality_id option[value="US"][selected]'

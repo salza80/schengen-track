@@ -19,7 +19,7 @@ zh-CN:
     calculator_service_unavailable: 计算器暂时无法使用，请稍后重试。
     calendar: 日历
     cancel: 取消
-    choose_nationality: 选择您的国籍
+    choose_nationality: 选择您的护照
     confirm_delete: 确认删除
     continue: 继续
     country: 国家
@@ -43,7 +43,6 @@ zh-CN:
     manage_account: 管理账户
     manage_people: 管理旅客
     multi_unlimited_entries: "(输入0表示多次/无限次入境)"
-    nationality: 国籍
     nationality_help: 您的国籍决定显示哪些申根规则和签证选项。
     nationality_summary: 国籍：%{nationality}
     'no': 否
@@ -56,7 +55,7 @@ zh-CN:
     register_to_save: 注册以长期保留您的计划
     save: 保存
     schengen_calculator: 申根签证计算器
-    select_nationality: 选择您的国籍
+    select_nationality: 选择您的护照
     signed_in_account: 已登录
     skip_to_content: 跳至主要内容
     to: 至

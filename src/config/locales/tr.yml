@@ -19,7 +19,7 @@ tr:
     calculator_service_unavailable: Hesaplayıcı geçici olarak kullanılamıyor. Lütfen daha sonra tekrar deneyin.
     calendar: Takvim
     cancel: İptal
-    choose_nationality: Milliyetinizi seçin
+    choose_nationality: Pasaportunuzu seçin
     confirm_delete: Silmeyi Onayla
     continue: Devam et
     country: Ülke
@@ -43,7 +43,6 @@ tr:
     manage_account: Hesabı Yönet
     manage_people: Gezginleri yönet
     multi_unlimited_entries: "(çoklu/sınırsız girişler için 0 girin)"
-    nationality: Milliyet
     nationality_help: Milliyetiniz, hangi Schengen kurallarının ve vize kontrollerinin gösterileceğini belirler.
     nationality_summary: 'Milliyet: %{nationality}'
     'no': Hayır
@@ -56,7 +55,7 @@ tr:
     register_to_save: Planlarınızı korumak için kaydolun
     save: Kaydet
     schengen_calculator: Schengen Hesaplayıcı
-    select_nationality: Milliyetinizi seçin
+    select_nationality: Pasaportunuzu seçin
     signed_in_account: Oturum açıldı
     skip_to_content: Ana içeriğe atla
     to: ile

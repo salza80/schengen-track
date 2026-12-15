@@ -3,6 +3,7 @@ class DaysController < ApplicationController
   include CalculatorVisits
   include CalculatorIndexCache
   include CalculatorSidebarSummary
+  before_action :require_saved_passport
   before_action :limit_guest_reads!, only: :index
   before_action :set_private_calculator_cache, except: :index
   
@@ -135,7 +136,7 @@ class DaysController < ApplicationController
       # If no visit data exists for this date, create an empty SchengenDay object
       # so the cell is still clickable for adding new visits
       if day_data.nil?
-        day_data = Schengen::Days::SchengenDay.new(date, freedom_of_movement: current_person.nationality.visa_required == 'F')
+        day_data = Schengen::Days::SchengenDay.new(date, freedom_of_movement: current_person.freedom_of_movement?)
       end
       
       current_week << day_data

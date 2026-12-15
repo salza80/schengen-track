@@ -11,8 +11,7 @@ class UsersControllerTest < ActionController::TestCase
     get :edit
     assert_select 'select[name="user[nationality_code]"] option[value="IN"]'
     patch :update, params: { user: { nationality_code: 'IN' } }
-    assert_equal countries(:India), @user.reload.nationality
-    assert_equal countries(:India), @user.people.find_by!(is_primary: true).nationality
+    assert_equal 'IN', @user.reload.people.find_by!(is_primary: true).passport.code
   end
 
   test "should get edit" do

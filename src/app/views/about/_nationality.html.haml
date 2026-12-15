@@ -3,9 +3,10 @@
   %p.mb-4
     = nationality_visa_requirement_text(@country)
 
-  %h4= t('about.nationality.length_of_stay_calculation_title', nationality_plural: @country.guide_nationality_plural)
-  %p.mb-4
-    = raw(t('about.nationality.calculation_description', country: @country.name, european_commision_link: link_to(t('about.nationality.european_commision_link'), 'https://home-affairs.ec.europa.eu/policies/schengen/border-crossing_en')))
+  - unless @country.freedom_of_movement
+    %h4= t('about.nationality.length_of_stay_calculation_title', nationality_plural: @country.guide_nationality_plural)
+    %p.mb-4
+      = raw(t('about.nationality.calculation_description', country: @country.name, european_commision_link: link_to(t('about.nationality.european_commision_link'), 'https://home-affairs.ec.europa.eu/policies/schengen/border-crossing_en')))
 
   %h4#additional= t('about.about.additional_requirements.heading')
   %p.mb-0= t('about.about.additional_requirements.description')

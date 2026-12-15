@@ -1,0 +1,207 @@
+code,freedom_of_movement,requirement,conditions,legacy_code,source,reviewed_on,name
+AD,false,visa_free,,AD,annex,2026-12-15,Andorra
+AE,false,visa_free,,AE,annex,2026-12-15,United Arab Emirates
+AF,false,visa_required,,AF,annex,2026-12-15,Afghanistan
+AG,false,visa_free,,AG,annex,2026-12-15,Antigua and Barbuda
+AL,false,conditional,biometric,AL,annex,2026-12-15,Albania
+AM,false,visa_required,,AM,annex,2026-12-15,Armenia
+AO,false,visa_required,,AO,annex,2026-12-15,Angola
+AR,false,visa_free,,AR,annex,2026-12-15,Argentina
+AT,true,not_applicable,,AT,movement,2026-12-15,Austria
+AU,false,visa_free,,AU,annex,2026-12-15,Australia
+AZ,false,visa_required,,AZ,annex,2026-12-15,Azerbaijan
+BA,false,conditional,biometric,BA,annex,2026-12-15,Bosnia and Herzegovina
+BB,false,visa_free,,BB,annex,2026-12-15,Barbados
+BD,false,visa_required,,BD,annex,2026-12-15,Bangladesh
+BE,true,not_applicable,,BE,movement,2026-12-15,Belgium
+BF,false,visa_required,,BF,annex,2026-12-15,Burkina Faso
+BG,true,not_applicable,,BG,movement,2026-12-15,Bulgaria
+BH,false,visa_required,,BH,annex,2026-12-15,Bahrain
+BI,false,visa_required,,BI,annex,2026-12-15,Burundi
+BJ,false,visa_required,,BJ,annex,2026-12-15,Benin
+BN,false,visa_free,,BN,annex,2026-12-15,Brunei
+BO,false,visa_required,,BO,annex,2026-12-15,Bolivia
+BR,false,visa_free,,BR,annex,2026-12-15,Brazil
+BS,false,visa_free,,BS,annex,2026-12-15,Bahamas
+BT,false,visa_required,,BT,annex,2026-12-15,Bhutan
+BW,false,visa_required,,BW,annex,2026-12-15,Botswana
+BY,false,visa_required,,BY,annex,2026-12-15,Belarus
+BZ,false,visa_required,,BZ,annex,2026-12-15,Belize
+CA,false,visa_free,,CA,annex,2026-12-15,Canada
+CD,false,visa_required,,CD,annex,2026-12-15,Democratic Republic of the Congo
+CF,false,visa_required,,CF,annex,2026-12-15,Central African Republic
+CG,false,visa_required,,CG,annex,2026-12-15,Republic of the Congo
+CH,true,not_applicable,,CH,movement,2026-12-15,Switzerland
+CI,false,visa_required,,CI,annex,2026-12-15,Ivory Coast
+CL,false,visa_free,,CL,annex,2026-12-15,Chile
+CM,false,visa_required,,CM,annex,2026-12-15,Cameroon
+CN,false,visa_required,,CN,annex,2026-12-15,China
+CO,false,visa_free,,CO,annex,2026-12-15,Colombia
+CR,false,visa_free,,CR,annex,2026-12-15,Costa Rica
+CU,false,visa_required,,CU,annex,2026-12-15,Cuba
+CV,false,visa_required,,CV,annex,2026-12-15,Cape Verde
+CY,true,not_applicable,,CY,movement,2026-12-15,Cyprus
+CZ,true,not_applicable,,CZ,movement,2026-12-15,Czech Republic
+DE,true,not_applicable,,DE,movement,2026-12-15,Germany
+DJ,false,visa_required,,DJ,annex,2026-12-15,Djibouti
+DK,true,not_applicable,,DK,movement,2026-12-15,Denmark
+DK-FO,false,conditional,,,danish,2026-12-15,Denmark (Faroe Islands)
+DK-GL,true,not_applicable,,,greenland,2026-12-15,Denmark (Greenland)
+DM,false,visa_free,,DM,annex,2026-12-15,Dominica
+DO,false,visa_required,,DO,annex,2026-12-15,Dominican Republic
+DZ,false,visa_required,,DZ,annex,2026-12-15,Algeria
+EC,false,visa_required,,EC,annex,2026-12-15,Ecuador
+EE,true,not_applicable,,EE,movement,2026-12-15,Estonia
+EG,false,visa_required,,EG,annex,2026-12-15,Egypt
+ER,false,visa_required,,ER,annex,2026-12-15,Eritrea
+ES,true,not_applicable,,ES,movement,2026-12-15,Spain
+ET,false,visa_required,,ET,annex,2026-12-15,Ethiopia
+FI,true,not_applicable,,FI,movement,2026-12-15,Finland
+FJ,false,visa_required,,FJ,annex,2026-12-15,Fiji
+FM,false,visa_free,,FM,annex,2026-12-15,Micronesia
+FR,true,not_applicable,,FR,movement,2026-12-15,France
+GA,false,visa_required,,GA,annex,2026-12-15,Gabon
+GB,false,visa_free,,GB,annex,2026-12-15,United Kingdom — British citizen
+GB-BNO,false,visa_free,,,annex,2026-12-15,United Kingdom — British National (Overseas) (BNO)
+GB-BOC,false,visa_free,,,annex,2026-12-15,United Kingdom — British Overseas Citizen (BOC)
+GB-BOTC,false,visa_free,,,annex,2026-12-15,United Kingdom — British Overseas Territories Citizen (BOTC)
+GB-BPP,false,visa_free,,,annex,2026-12-15,United Kingdom — British protected person (BPP)
+GB-BS,false,visa_free,,,annex,2026-12-15,United Kingdom — British subject
+GD,false,visa_free,,GD,annex,2026-12-15,Grenada
+GE,false,conditional,biometric georgia_official,GE,annex,2026-12-15,Georgia
+GH,false,visa_required,,GH,annex,2026-12-15,Ghana
+GM,false,visa_required,,GM,annex,2026-12-15,Gambia
+GN,false,visa_required,,GN,annex,2026-12-15,Guinea
+GQ,false,visa_required,,GQ,annex,2026-12-15,Equatorial Guinea
+GR,true,not_applicable,,GR,movement,2026-12-15,Greece
+GT,false,visa_free,,GT,annex,2026-12-15,Guatemala
+GW,false,visa_required,,GW,annex,2026-12-15,Guinea-Bissau
+GY,false,visa_required,,GY,annex,2026-12-15,Guyana
+HK,false,conditional,hong_kong,HK,annex,2026-12-15,Hong Kong (SAR)
+HN,false,visa_free,,HN,annex,2026-12-15,Honduras
+HR,true,not_applicable,,HR,movement,2026-12-15,Croatia
+HT,false,visa_required,,HT,annex,2026-12-15,Haiti
+HU,true,not_applicable,,HU,movement,2026-12-15,Hungary
+ID,false,visa_required,,ID,annex,2026-12-15,Indonesia
+IE,true,not_applicable,,IE,movement,2026-12-15,Ireland
+IL,false,visa_free,,IL,annex,2026-12-15,Israel
+IN,false,visa_required,,IN,annex,2026-12-15,India
+IQ,false,visa_required,,IQ,annex,2026-12-15,Iraq
+IR,false,visa_required,,IR,annex,2026-12-15,Iran
+IS,true,not_applicable,,IS,movement,2026-12-15,Iceland
+IT,true,not_applicable,,IT,movement,2026-12-15,Italy
+JM,false,visa_required,,JM,annex,2026-12-15,Jamaica
+JO,false,visa_required,,JO,annex,2026-12-15,Jordan
+JP,false,visa_free,,JP,annex,2026-12-15,Japan
+KE,false,visa_required,,KE,annex,2026-12-15,Kenya
+KG,false,visa_required,,KG,annex,2026-12-15,Kyrgyzstan
+KH,false,visa_required,,KH,annex,2026-12-15,Cambodia
+KI,false,visa_free,,KI,annex,2026-12-15,Kiribati
+KM,false,visa_required,,KM,annex,2026-12-15,Comoros
+KN,false,visa_free,,KN,annex,2026-12-15,Saint Kitts and Nevis
+KP,false,visa_required,,KP,annex,2026-12-15,North Korea
+KR,false,visa_free,,KR,annex,2026-12-15,South Korea
+KW,false,visa_required,,KW,annex,2026-12-15,Kuwait
+KZ,false,visa_required,,KZ,annex,2026-12-15,Kazakhstan
+LA,false,visa_required,,LA,annex,2026-12-15,Laos
+LB,false,visa_required,,LB,annex,2026-12-15,Lebanon
+LC,false,visa_free,,LC,annex,2026-12-15,Saint Lucia
+LI,true,not_applicable,,LI,movement,2026-12-15,Liechtenstein
+LK,false,visa_required,,LK,annex,2026-12-15,Sri Lanka
+LR,false,visa_required,,LR,annex,2026-12-15,Liberia
+LS,false,visa_required,,LS,annex,2026-12-15,Lesotho
+LT,true,not_applicable,,LT,movement,2026-12-15,Lithuania
+LU,true,not_applicable,,LU,movement,2026-12-15,Luxembourg
+LV,true,not_applicable,,LV,movement,2026-12-15,Latvia
+LY,false,visa_required,,LY,annex,2026-12-15,Libya
+MA,false,visa_required,,MA,annex,2026-12-15,Morocco
+MC,false,visa_free,,MC,annex,2026-12-15,Monaco
+MD,false,conditional,biometric,MD,annex,2026-12-15,Moldova
+ME,false,conditional,biometric,ME,annex,2026-12-15,Montenegro
+MG,false,visa_required,,MG,annex,2026-12-15,Madagascar
+MH,false,visa_free,,MH,annex,2026-12-15,Marshall Islands
+MK,false,conditional,biometric,MK,annex,2026-12-15,North Macedonia
+ML,false,visa_required,,ML,annex,2026-12-15,Mali
+MM,false,visa_required,,MM,annex,2026-12-15,Myanmar
+MN,false,visa_required,,MN,annex,2026-12-15,Mongolia
+MO,false,conditional,macao,MO,annex,2026-12-15,Macau (SAR)
+MR,false,visa_required,,MR,annex,2026-12-15,Mauritania
+MT,true,not_applicable,,MT,movement,2026-12-15,Malta
+MU,false,visa_free,,MU,annex,2026-12-15,Mauritius
+MV,false,visa_required,,MV,annex,2026-12-15,Maldives
+MW,false,visa_required,,MW,annex,2026-12-15,Malawi
+MX,false,visa_free,,MX,annex,2026-12-15,Mexico
+MY,false,visa_free,,MY,annex,2026-12-15,Malaysia
+MZ,false,visa_required,,MZ,annex,2026-12-15,Mozambique
+NA,false,visa_required,,NA,annex,2026-12-15,Namibia
+NE,false,visa_required,,NE,annex,2026-12-15,Niger
+NG,false,visa_required,,NG,annex,2026-12-15,Nigeria
+NI,false,visa_free,,NI,annex,2026-12-15,Nicaragua
+NL,true,not_applicable,,NL,movement,2026-12-15,Netherlands
+NO,true,not_applicable,,NO,movement,2026-12-15,Norway
+NP,false,visa_required,,NP,annex,2026-12-15,Nepal
+NR,false,visa_required,,NR,germany,2026-12-15,Nauru
+NZ,false,visa_free,,NZ,annex,2026-12-15,New Zealand
+OM,false,visa_required,,OM,annex,2026-12-15,Oman
+PA,false,visa_free,,PA,annex,2026-12-15,Panama
+PE,false,visa_free,,PE,annex,2026-12-15,Peru
+PG,false,visa_required,,PG,annex,2026-12-15,Papua New Guinea
+PH,false,visa_required,,PH,annex,2026-12-15,Philippines
+PK,false,visa_required,,PK,annex,2026-12-15,Pakistan
+PL,true,not_applicable,,PL,movement,2026-12-15,Poland
+PS,false,visa_required,,PS,annex,2026-12-15,Palestinian Territory
+PT,true,not_applicable,,PT,movement,2026-12-15,Portugal
+PW,false,visa_free,,PW,annex,2026-12-15,Palau
+PY,false,visa_free,,PY,annex,2026-12-15,Paraguay
+QA,false,visa_required,,QA,annex,2026-12-15,Qatar
+RO,true,not_applicable,,RO,movement,2026-12-15,Romania
+RS,false,conditional,biometric,RS,annex,2026-12-15,Serbia
+RU,false,visa_required,,RU,annex,2026-12-15,Russia
+RW,false,visa_required,,RW,annex,2026-12-15,Rwanda
+SA,false,visa_required,,SA,annex,2026-12-15,Saudi Arabia
+SB,false,visa_free,,SB,annex,2026-12-15,Solomon Islands
+SC,false,conditional,,SC,germany,2026-12-15,Seychelles
+SD,false,visa_required,,SD,annex,2026-12-15,Sudan
+SE,true,not_applicable,,SE,movement,2026-12-15,Sweden
+SG,false,visa_free,,SG,annex,2026-12-15,Singapore
+SI,true,not_applicable,,SI,movement,2026-12-15,Slovenia
+SK,true,not_applicable,,SK,movement,2026-12-15,Slovakia
+SL,false,visa_required,,SL,annex,2026-12-15,Sierra Leone
+SM,false,visa_free,,SM,annex,2026-12-15,San Marino
+SN,false,visa_required,,SN,annex,2026-12-15,Senegal
+SO,false,visa_required,,SO,annex,2026-12-15,Somalia
+SR,false,visa_required,,SR,annex,2026-12-15,Suriname
+SS,false,visa_required,,SS,annex,2026-12-15,South Sudan
+ST,false,visa_required,,ST,annex,2026-12-15,Sao Tome and Principe
+SV,false,visa_free,,SV,annex,2026-12-15,El Salvador
+SY,false,visa_required,,SY,annex,2026-12-15,Syria
+SZ,false,visa_required,,SZ,annex,2026-12-15,Eswatini
+TD,false,visa_required,,TD,annex,2026-12-15,Chad
+TG,false,visa_required,,TG,annex,2026-12-15,Togo
+TH,false,visa_required,,TH,annex,2026-12-15,Thailand
+TJ,false,visa_required,,TJ,annex,2026-12-15,Tajikistan
+TL,false,visa_free,,TL,annex,2026-12-15,East Timor
+TM,false,visa_required,,TM,annex,2026-12-15,Turkmenistan
+TN,false,visa_required,,TN,annex,2026-12-15,Tunisia
+TO,false,visa_free,,TO,annex,2026-12-15,Tonga
+TR,false,visa_required,,TR,annex,2026-12-15,Turkey
+TT,false,visa_free,,TT,annex,2026-12-15,Trinidad and Tobago
+TV,false,visa_free,,TV,annex,2026-12-15,Tuvalu
+TW,false,conditional,identity_number,TW,annex,2026-12-15,Taiwan
+TZ,false,visa_required,,TZ,annex,2026-12-15,Tanzania
+UA,false,conditional,biometric,UA,annex,2026-12-15,Ukraine
+UG,false,visa_required,,UG,annex,2026-12-15,Uganda
+US,false,visa_free,,US,annex,2026-12-15,United States
+UY,false,visa_free,,UY,annex,2026-12-15,Uruguay
+UZ,false,visa_required,,UZ,annex,2026-12-15,Uzbekistan
+VA,false,visa_free,,VA,annex,2026-12-15,Vatican
+VC,false,visa_free,,VC,annex,2026-12-15,Saint Vincent and the Grenadines
+VE,false,visa_free,,VE,annex,2026-12-15,Venezuela
+VN,false,visa_required,,VN,annex,2026-12-15,Vietnam
+VU,false,visa_required,,VU,annex,2026-12-15,Vanuatu
+WS,false,visa_free,,WS,annex,2026-12-15,Samoa
+XK,false,conditional,biometric,XK,annex,2026-12-15,Kosovo
+YE,false,visa_required,,YE,annex,2026-12-15,Yemen
+ZA,false,visa_required,,ZA,annex,2026-12-15,South Africa
+ZM,false,visa_required,,ZM,annex,2026-12-15,Zambia
+ZW,false,visa_required,,ZW,annex,2026-12-15,Zimbabwe

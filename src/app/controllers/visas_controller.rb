@@ -1,6 +1,7 @@
 class VisasController < ApplicationController
   include CalculatorVisits
   include CalculatorSidebarSummary
+  before_action :require_saved_passport
   before_action :set_private_calculator_cache
   before_action :require_html_or_json!, only: [:create, :update, :destroy]
   include GuestCalculatorAbuseControl

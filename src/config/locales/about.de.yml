@@ -160,7 +160,6 @@ de:
       nationality_requirements_link: Schengen-Anforderungen für meine Nationalität
       nationality_section:
         heading: Schengen- / Europäische touristische Reiseeinreise- und Aufenthaltsanforderungen für meine Nationalität
-        select_prompt: Wählen Sie das Land Ihrer Staatsangehörigkeit
       new_definition_as_of_2013: Neue Definition seit 2013
       non_eu_visa_requirement_html: Ob Sie ein Schengen-Kurzaufenthaltsvisum benötigen, hängt von Ihrer Staatsangehörigkeit ab. Die offiziellen Länderlisten und Ausnahmen finden Sie in den %{link}.
       on_this_page: Auf dieser Seite

@@ -305,6 +305,10 @@ module Schengen
           visa_entry_count <= visa_entries_allowed
         end
 
+        def missing_visa?
+          user_requires_visa? && schengen? && visa.nil?
+        end
+
         def visa_warning?
           return false unless user_requires_visa?
           !visa_valid? || !visa_entry_valid?

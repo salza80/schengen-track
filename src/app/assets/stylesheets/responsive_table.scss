@@ -127,8 +127,8 @@ $bp-bart: 48em;
   white-space: nowrap;
 
   &.visa-warning {
-    background: #fff3cd;
-    color: #664d03;
+    background: $status-visa-bg;
+    color: $status-visa-text;
     max-width: 100%;
     white-space: normal;
     overflow-wrap: anywhere;

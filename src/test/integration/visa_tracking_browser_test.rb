@@ -70,6 +70,7 @@ class VisaTrackingBrowserTest < JavascriptIntegrationTest
         visit private_visits_path(locale: locale)
         assert_selector '.trip-row .visa-warning'
         assert_selector '.trip-row .is-overstay'
+        pill_colors = status_colors('.trip-status-pill')
         assert page.evaluate_script(<<~JS), "#{locale} at #{width}px"
           (() => {
             const tags = [...document.querySelectorAll('.trip-status-pill, .mobile-status-title .badge')];
@@ -83,7 +84,8 @@ class VisaTrackingBrowserTest < JavascriptIntegrationTest
         JS
         visit private_days_path(locale: locale)
         find('.calendar-legend-mobile-summary').click
-        assert_selector '.calendar-legend-item.visa-warning'
+        assert_selector '.calendar-legend-item.visa-warning a', count: 1
+        assert_equal pill_colors, status_colors('.calendar-legend-item')
         assert page.evaluate_script(<<~JS), "Calendar legend in #{locale} at #{width}px"
           (() => {
             const item = document.querySelector('.calendar-legend-item.visa-warning');
@@ -97,6 +99,13 @@ class VisaTrackingBrowserTest < JavascriptIntegrationTest
   end
 
   private
+
+  def status_colors(base)
+    %w[visa-warning overstay].map do |state|
+      suffix = state == 'overstay' && base == '.trip-status-pill' ? 'is-overstay' : state
+      find("#{base}.#{suffix}").style('background-color', 'color')
+    end
+  end
 
   def choose_code(code)
     find("#person_passport_code option[value='#{code}']", visible: :all).select_option

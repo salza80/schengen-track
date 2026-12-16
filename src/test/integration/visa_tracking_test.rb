@@ -17,6 +17,25 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
     travel_to @trip.exit_date.noon
   end
 
+  test 'only a missing visa in the displayed year links the legend to this traveller' do
+    target = edit_person_path(@person, locale: :en, anchor: 'person_visa_tracking_enabled')
+    selector = "a[href='#{target}']"
+    get private_days_path(locale: :en, year: 2026)
+    assert_select ".legend-item #{selector}:not([target])", count: 1
+    assert_select ".calendar-legend-mobile #{selector}:not([target])", count: 1
+    get private_days_path(locale: :en, year: 2027)
+    assert_select selector, count: 0
+    @person.update!(visa_tracking_enabled: false)
+    get private_days_path(locale: :en, year: 2026)
+    assert_select selector, count: 0
+    @person.update!(visa_tracking_enabled: true)
+    visa(0, 90).update!(no_entries: 1)
+    @person.visits.create!(country: @trip.country, entry_date: @start + 64, exit_date: @start + 65)
+    get private_days_path(locale: :en, year: 2026)
+    assert_select '.day-cell.visa-warning', count: 2
+    assert_select selector, count: 0
+  end
+
   test 'missing records cannot establish visa overstay or an exceeded entry limit' do
     assert_nil export['Days Outside Visa Dates']
     refute @trip.visa_entry_overstay?

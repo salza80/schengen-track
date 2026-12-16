@@ -161,7 +161,7 @@
   }
 }
 
-// 4-state color coding: empty (white), outside-Schengen trip (light gray), Schengen OK (green), overstay (coral-red)
+// Calendar and legend share their status colours with Trips.
 .no-travel,
 .legend-no-trip,
 .day-cell.outside-schengen:not(.has-travel) {
@@ -180,8 +180,8 @@
 }
 
 .outside-schengen.has-travel {
-  background-color: #e2e8f0;
-  color: #1e293b;
+  background-color: $status-outside-bg;
+  color: $status-outside-text;
   box-shadow: inset 0 0 0 1px #cbd5e1;
 
   .day-number {
@@ -209,8 +209,8 @@
 .legend-color.visa-warning,
 .calendar-legend-item.visa-warning,
 .calendar-cell.visa-warning {
-  background-color: #fff3cd;
-  color: #664d03;
+  background-color: $status-visa-bg;
+  color: $status-visa-text;
   box-shadow: inset 0 0 0 2px #e2a300;
 }
 

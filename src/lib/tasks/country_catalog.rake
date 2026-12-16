@@ -32,7 +32,7 @@ namespace :country_catalog do
       path = Rails.public_path.join("sitemap-#{locale}.xml")
       prefix = locale == I18n.default_locale ? '' : "/#{locale}"
       guide = "#{ApplicationController::CANONICAL_SITE_URL}#{prefix}/about"
-      entries = PassportCatalog.all(locale: locale).sort_by(&:code).map do |passport|
+      entries = PassportCatalog.all(locale: locale).reject(&:freedom_of_movement).sort_by(&:code).map do |passport|
         url = "#{guide}/#{ERB::Util.url_encode(passport.guide_slug)}"
         "  <url><loc>#{url}</loc><lastmod>#{date}</lastmod></url>"
       end

@@ -152,7 +152,9 @@ After changing a passport or English demonym, run `bundle exec rails country_cat
 from `src` and commit the updated static sitemaps. Set `AboutController::GUIDE_MODIFIED`
 to the date of the Guide content change. This is separate from editorial review dates.
 Run `bundle exec rails test test/integration/sitemaps_test.rb` to check the index,
-dates, duplicates and the complete canonical passport list for each language.
+dates, duplicates and eligible passport URLs for each language. The generator excludes
+passports flagged `freedom_of_movement` from sitemaps only. They remain selectable
+and their Guide URLs still work. Evaluate each passport code independently.
 
 ## Sources and exceptions
 

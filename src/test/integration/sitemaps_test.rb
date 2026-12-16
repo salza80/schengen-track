@@ -10,7 +10,9 @@ class SitemapsTest < ActionDispatch::IntegrationTest
 
       prefix = locale == I18n.default_locale ? '' : "/#{locale}"
       %w[blog visits days privacy disclaimer datadeletion].each { |route| assert_includes pages, "#{prefix}/#{route}" }
-      expected = PassportCatalog.all(locale: locale).map do |passport|
+      expected = PassportCatalog.all(locale: locale).filter_map do |passport|
+        next if passport.freedom_of_movement
+
         "#{prefix}/about/#{ERB::Util.url_encode(passport.guide_slug)}"
       end
       assert_equal expected.sort, pages.keys.grep(%r{/about/}).sort, path
@@ -24,6 +26,17 @@ class SitemapsTest < ActionDispatch::IntegrationTest
         assert_equal Date.iso8601(page.fetch('dateModified')), pages.fetch(page_path), page_path
       end
     end
+  end
+
+  test 'sitemap eligibility is per passport and excluded Guides remain accessible' do
+    pages = sitemap_dates('/sitemap-en.xml', 'url')
+    assert_includes pages, '/about/DK-FO'
+    refute_includes pages, '/about/DK-GL'
+
+    get '/about/DK-GL'
+    assert_response :success
+    assert_select '#user_passport_code option[value="DK-GL"][selected]'
+    assert_select '.passport-result-card', text: /Freedom of movement/
   end
 
   private

@@ -1,12 +1,8 @@
 var App = App || {};
-App.goToPassport = function(passport, anchor, locale){
-  var url = locale && locale > "" ? "/" + locale + "/about/" : "/about/";
-  url += passport.replace(/ /g, "_");
-  if (anchor > ""){
-    url = url + "#" + anchor
-  }
-  window.location = url
-}
+App.goToPassport = function(passport, locale) {
+  const prefix = locale ? '/' + locale : '';
+  window.location.assign(prefix + '/about/' + encodeURIComponent(passport));
+};
 
 // Some calculator controls stop click propagation, which prevents Bootstrap's
 // document handler from closing an open person switcher. Capture outside clicks

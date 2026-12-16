@@ -6,7 +6,7 @@ module ApplicationHelper
     PassportCatalog.all.map do |entry|
       data = { classification: entry.classification, tracking: entry.tracking_available?, default: entry.visa_required? }
       if entry.conditional?
-        data[:guide] = passport_guide_path(locale: I18n.locale, passport: entry.guide_slug, anchor: 'nationality')
+        data[:guide] = passport_guide_path(locale: I18n.locale, passport: entry.guide_slug)
       end
       [entry.name, entry.code, { data: data }]
     end

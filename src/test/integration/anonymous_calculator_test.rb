@@ -53,7 +53,7 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
     person = people(:sally_person)
     person.update!(passport_category: PassportCategory.resolve('UA'))
     get private_visits_path(locale: :en)
-    assert_select '.passport-notice a[href="/en/about/Ukrainian#nationality"]'
+    assert_select '.passport-notice a[href="/en/about/Ukrainian"]'
     person.update!(passport_category: PassportCategory.resolve('AU'))
     get private_visits_path(locale: :en)
     assert_select '.passport-notice', count: 0
@@ -66,7 +66,7 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
       assert_response :success
       form = Nokogiri::HTML.fragment(response.parsed_body['html'])
       assert_includes form.at_css('.passport-notice').text, 'Visa-free if conditions are met'
-      assert_equal "/en/about/#{PassportCatalog.find_by_code(code).guide_slug}#nationality", form.at_css('.passport-notice a')['href']
+      assert_equal "/en/about/#{PassportCatalog.find_by_code(code).guide_slug}", form.at_css('.passport-notice a')['href']
     end
   end
 

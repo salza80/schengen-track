@@ -6,7 +6,14 @@
   - breadcrumbs = [{ :name => t('common.home'), :url => root_url(:locale => I18n.locale) }, { :name => t('about.link'), :url => about_url(:locale => I18n.locale) }]
   = render_breadcrumbs(breadcrumbs)
 
-- toc_items = [{ label: t('about.about.length_of_stay_link'), href: '#length' }, { label: t('about.about.schengen_area_link'), href: '#what' }, { label: t('about.about.visa_requirements_link'), href: '#visa' }, { label: (@country.nil? ? t('about.about.passport_requirements_link') : t('about.passport.short_stay_heading', country: @country.name)), href: '#nationality' }, { label: t('about.about.faq_link'), href: '#faq' }, { label: t('about.about.how_to_use_link'), href: '#how' }]
+- passport_label = @country ? t('about.passport.short_stay_heading', country: @country.name) : t('about.about.passport_requirements_link')
+- toc_items = [{ label: t('about.about.length_of_stay_link'), href: '#length' }, { label: passport_label, href: '#nationality' }]
+- toc_items << { label: t('about.about.how_to_use_link'), href: '#how' }
+- toc_items << { label: t('about.about.schengen_area_link'), href: '#what' }
+- toc_items << { label: t('about.about.visa_requirements_link'), href: '#visa' }
+- toc_items << { label: t('about.about.faq_link'), href: '#faq' }
+- toc_items << { label: t('about.about.limitations.title'), href: '#limitations' }
+- toc_items << { label: t('about.about.definitions.title'), href: '#definitions' }
 .row{style: "padding-bottom: 150px;"}
   .col-lg-4{:role => "complementary"}
     %nav.page-sidebar.d-print-none.d-none.d-lg-block{style: "position: sticky; top: 10px;", "aria-label": t('about.about.contents_title')}
@@ -73,6 +80,57 @@
         %p.mb-0
           = t('about.about.calculation_description.paragraph')
 
+      = render 'passport_section'
+
+      %h2#how.mb-4
+        = t('about.about.how_to_use.title')
+      %ol.how-to-section{role: "list"}
+        %li.how-to-item
+          %h3.step-title
+            %span.visually-hidden= t('about.about.how_to_use.step_1.title')
+            %span.step-summary= t('about.about.how_to_use.step_1.summary')
+          .step-description
+            %p= t('about.about.how_to_use.step_1.description')
+        %li.how-to-item#visa-tracking
+          %h3.step-title
+            %span.visually-hidden= t('about.about.how_to_use.step_2.title')
+            %span.step-summary= t('about.about.how_to_use.step_2.summary')
+            %span.step-optional= t('about.about.how_to_use.step_5.optional')
+          .step-description
+            %p= t('about.about.how_to_use.step_2.description', visas: t('common.visas'))
+            %p= t('about.about.how_to_use.step_2.settings_html', manage: link_to(t('common.manage_people'), people_path(locale: I18n.locale)), edit: t('common.edit'), tracking: t('passports.enable_tracking'), save: t('common.save'))
+        %li.how-to-item
+          %h3.step-title
+            %span.visually-hidden= t('about.about.how_to_use.step_3.title')
+            %span.step-summary= t('about.about.how_to_use.step_3.summary')
+          .step-description
+            %p
+              = t('about.about.how_to_use.step_3.description_1')
+              = t('about.about.how_to_use.step_3.description_2')
+            %p= t('about.about.how_to_use.entry_methods_note')
+        %li.how-to-item
+          %h3.step-title
+            %span.visually-hidden= t('about.about.how_to_use.step_4.title')
+            %span.step-summary= t('about.about.how_to_use.step_4.summary')
+          .step-description
+            %p= t('about.about.how_to_use.step_4.description')
+        %li.how-to-item
+          %h3.step-title
+            %span.visually-hidden= t('about.about.how_to_use.step_5.title')
+            %span.step-summary= t('about.about.how_to_use.step_5.summary')
+            %span.step-optional= t('about.about.how_to_use.step_5.optional')
+          .step-description
+            %p= t('common.keep_plans_description')
+      .guide-info-card.mb-3#travelers
+        %h3.mt-0.mb-2= t('about.about.how_to_use.people.title')
+        %p.mb-2= t('about.about.how_to_use.people.description')
+        .d-flex.flex-wrap.gap-3
+          = link_to t('common.add_person'), new_person_path(locale: I18n.locale)
+          = link_to t('common.manage_people'), people_path(locale: I18n.locale)
+
+      .ad-block.mb-4
+        %ins.adsense-slot{"data-ad-client" => "ca-pub-8290979932488448", "data-ad-format" => "auto", "data-ad-slot" => "4337735818", :style => "display:block"}
+
       %h2#what.mb-4
         = t('about.about.what_is_schengen')
       %p.mb-4
@@ -118,38 +176,15 @@
         = link_to t('about.about.etias_link'), t('about.about.etias_link_url'), target: :_blank, rel: 'noopener noreferrer'
       %p.mb-4
         = link_to t('about.about.etias_commission_link'), ApplicationController::ETIAS_LAUNCH_SOURCE_URL, target: :_blank, rel: 'noopener noreferrer'
-      %h3#brexit.mb-4
-        = t('about.about.uk_citizens')
-      %p.mb-4
-        = t('about.about.uk_citizens_can_use', date: l(Time.new(2021, 1, 1), format: :mid))
-        = link_to t('about.about.more_information_link'), ApplicationController::UK_SCHENGEN_TRAVEL_SOURCE_URL, target: :_blank, rel: 'noopener noreferrer'
       - unless @country
         %h3#additional.mb-4
           = t('about.about.additional_requirements.heading')
         %p.mb-4
           = t('about.about.additional_requirements.description')
-      %section.guide-passport-card.mb-4#nationality
-        %h2.mt-0.mb-3
-          = t('about.about.passport_section.heading')
-        .passport-selector.mb-3
-          = label_tag :user_passport_code, t('passports.picker')
-          = collection_select(:user, :passport_code, PassportCatalog.all, :code, :name, {include_blank: t('passports.picker'), selected: @country&.code}, {:class => "form-select", data: { about_passport: true }, "aria-label" => t('passports.picker')})
-        = render "passport" if @country
-      .text-center.mb-4
-        = link_to t('about.about.button_text'), days_path(locale: I18n.locale), class: "btn btn-add btn-lg btn-calendar-start", "aria-label": t('about.about.button_text')
-      .ad-block.mb-4
-        %ins.adsense-slot{"data-ad-client" => "ca-pub-8290979932488448", "data-ad-format" => "auto", "data-ad-slot" => "4337735818", :style => "display:block"}
-      %p.mb-4
-        = t('about.about.blog_link_intro')
-        = link_to t('blog.extendedTravel.title'), blog_path(locale: blog_locale, slug: 'extended-schengen-stay'), "aria-label": t('blog.extendedTravel.title')
-        = ' · '
-        = link_to t('blog.cyprusSchengen.title'), blog_path(locale: blog_locale, slug: 'cyprus-schengen-2027'), "aria-label": t('blog.cyprusSchengen.title')
-        = ' · '
-        = link_to t('blog.index.title'), blog_index_path(locale: blog_locale), "aria-label": t('blog.index.title')
 
       %h2#faq.mb-4
         = t('about.about.faq.title')
-      
+
       .faq-section.faq-accordion
         %details.faq-item#faq-q1{open: true}
           %summary.faq-summary
@@ -199,10 +234,11 @@
 
         %details.faq-item#faq-q4
           %summary.faq-summary
-            %h3.faq-question
+            %h3.faq-question#brexit
               = t('about.about.faq.q4.question')
           .faq-answer
             %p= t('about.about.faq.q4.answer')
+            %p= link_to t('about.about.more_information_link'), ApplicationController::UK_SCHENGEN_TRAVEL_SOURCE_URL, target: :_blank, rel: 'noopener noreferrer'
 
         %details.faq-item#faq-q5
           %summary.faq-summary
@@ -254,51 +290,13 @@
           = " — #{t('about.home.rules.subtitle')}"
         = link_to t('about.home.secondary_cta'), root_path(locale: I18n.locale, anchor: 'example'), class: 'fw-bold'
 
-      %h2#how.mb-4
-        = t('about.about.how_to_use.title')
-      %ol.how-to-section{role: "list"}
-        %li.how-to-item
-          %h3.step-title
-            %span.visually-hidden= t('about.about.how_to_use.step_1.title')
-            %span.step-summary= t('about.about.how_to_use.step_1.summary')
-          .step-description
-            %p= t('about.about.how_to_use.step_1.description')
-        %li.how-to-item#visa-tracking
-          %h3.step-title
-            %span.visually-hidden= t('about.about.how_to_use.step_2.title')
-            %span.step-summary= t('about.about.how_to_use.step_2.summary')
-            %span.step-optional= t('about.about.how_to_use.step_5.optional')
-          .step-description
-            %p= t('about.about.how_to_use.step_2.description', visas: t('common.visas'))
-            %p= t('about.about.how_to_use.step_2.settings_html', manage: link_to(t('common.manage_people'), people_path(locale: I18n.locale)), edit: t('common.edit'), tracking: t('passports.enable_tracking'), save: t('common.save'))
-        %li.how-to-item
-          %h3.step-title
-            %span.visually-hidden= t('about.about.how_to_use.step_3.title')
-            %span.step-summary= t('about.about.how_to_use.step_3.summary')
-          .step-description
-            %p
-              = t('about.about.how_to_use.step_3.description_1')
-              = t('about.about.how_to_use.step_3.description_2')
-            %p= t('about.about.how_to_use.entry_methods_note')
-        %li.how-to-item
-          %h3.step-title
-            %span.visually-hidden= t('about.about.how_to_use.step_4.title')
-            %span.step-summary= t('about.about.how_to_use.step_4.summary')
-          .step-description
-            %p= t('about.about.how_to_use.step_4.description')
-        %li.how-to-item
-          %h3.step-title
-            %span.visually-hidden= t('about.about.how_to_use.step_5.title')
-            %span.step-summary= t('about.about.how_to_use.step_5.summary')
-            %span.step-optional= t('about.about.how_to_use.step_5.optional')
-          .step-description
-            %p= t('common.keep_plans_description')
-      .guide-info-card.mb-3#travelers
-        %h3.mt-0.mb-2= t('about.about.how_to_use.people.title')
-        %p.mb-2= t('about.about.how_to_use.people.description')
-        .d-flex.flex-wrap.gap-3
-          = link_to t('common.add_person'), new_person_path(locale: I18n.locale)
-          = link_to t('common.manage_people'), people_path(locale: I18n.locale)
+      %p.mb-4
+        = t('about.about.blog_link_intro')
+        = link_to t('blog.extendedTravel.title'), blog_path(locale: blog_locale, slug: 'extended-schengen-stay'), "aria-label": t('blog.extendedTravel.title')
+        = ' · '
+        = link_to t('blog.cyprusSchengen.title'), blog_path(locale: blog_locale, slug: 'cyprus-schengen-2027'), "aria-label": t('blog.cyprusSchengen.title')
+        = ' · '
+        = link_to t('blog.index.title'), blog_index_path(locale: blog_locale), "aria-label": t('blog.index.title')
 
       .guide-info-card.guide-limitations-card.mb-4
         %h3#limitations.mt-0.mb-3

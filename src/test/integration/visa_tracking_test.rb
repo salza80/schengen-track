@@ -206,7 +206,7 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
     get private_visas_path(locale: :en)
     assert_response :success
     assert_select '[data-action=add-visa]'
-    assert_select '.visa-guidance a[href="/en/about/Ukrainian#nationality"][target="_blank"]'
+    assert_select '.visa-guidance a[href="/en/about/Ukrainian"][target="_blank"]'
     assert_select '.visa-guidance', text: /Visa-free if conditions are met/
   end
 

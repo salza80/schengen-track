@@ -40,7 +40,7 @@
       window.location.assign(destination.href);
     }
     if (event.target.matches('[data-about-passport]')) {
-      App.goToPassport(event.target.value, 'nationality', document.documentElement.lang);
+      App.goToPassport(event.target.value, document.documentElement.lang);
     }
     if (event.target.matches('#calculator_passport_selector, .header-passport-select')) {
       var form = event.target.form;
@@ -258,6 +258,15 @@
       }
 
       let activeHash = window.location.hash;
+      // Open direct passport links at the answer without changing the URL or
+      // overriding an explicit fragment, history restoration or an early scroll.
+      if (!activeHash && window.scrollY === 0 && document.querySelector('#nationality .passport-result-card') &&
+          performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+        // A default landing position is a one-time jump. Only real fragments
+        // should be realigned on later layout changes.
+        scrollToSection('#nationality', 'instant');
+        highlightSection();
+      }
       let nextHistoryEntry = 0;
       let currentHistoryEntry = nextHistoryEntry;
       const scrollPositions = new Map();

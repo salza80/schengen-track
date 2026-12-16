@@ -7,7 +7,7 @@
       = select_tag f.field_name(:passport_code), options_for_select(passport_choices, passport&.code), id: f.field_id(:passport_code), include_blank: (t('people.form.passport_placeholder') unless passport), required: passport.present?, class: 'form-select'
       .form-text{aria: {live: 'polite'}}
         %span{data: {classification_label: true}}= passport&.classification
-        - guide = passport_guide_path(locale: I18n.locale, passport: passport.guide_slug, anchor: 'nationality') if passport&.conditional?
+        - guide = passport_guide_path(locale: I18n.locale, passport: passport.guide_slug) if passport&.conditional?
         %a{href: guide, hidden: !guide, data: {condition_link: true}, target: '_blank', rel: 'noopener noreferrer'}= t('about.passport.see_details')
         - PassportCatalog.all.each do |candidate|
           - next unless candidate.conditional? && candidate.guidance.any?

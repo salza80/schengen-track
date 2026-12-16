@@ -42,8 +42,9 @@ module Schengen
           if @person.visa_tracking?
             if visit.schengen?
               row << (visit.visa_exists? ? 'Yes' : 'No')
-              if visit.visa_exists?
-                limit = visit.visa_entries_allowed.zero? ? 'Multi' : visit.visa_entries_allowed
+              limit = visit.visa_entries_allowed
+              if limit
+                limit = 'Multi' if limit.zero?
                 row << "#{visit.visa_entry_count} of #{limit}"
               else
                 row << nil

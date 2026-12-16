@@ -52,7 +52,7 @@
                         = t('visits.schengen_from', date: l(visit.schengen_entry_date, format: :travel))
                       - else
                         = visit.schengen? ? t('visits.status_in_schengen') : t('visits.status_outside_schengen')
-                      - if tracking && visit.visa_exists?
+                      - if tracking && visit.visa_entries_allowed
                         %span.mx-1{"aria-hidden": "true"} ·
                         %span= "#{visit.visa_entry_count} #{t('common.of')} #{visit.visa_entries_allowed == 0 ? t('visits.multi') : visit.visa_entries_allowed}"
                 %td.trip-dates

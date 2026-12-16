@@ -36,6 +36,76 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
     assert_select selector, count: 0
   end
 
+  test 'an internal transfer after a visa change does not consume an entry on the new visa' do
+    visa(0, 4).update!(no_entries: 1)
+    second = visa(5, 29)
+    second.update!(no_entries: 1)
+    @trip.update!(exit_date: @start + 6)
+    transfer = @person.visits.create!(country: countries(:Germany), entry_date: @start + 6, exit_date: @start + 9)
+    @person.visits.create!(country: countries(:Australia), entry_date: @start + 9, exit_date: @start + 11)
+    back = @person.visits.create!(country: @trip.country, entry_date: @start + 11, exit_date: @start + 15)
+    assert_equal 0, transfer.visa_entry_count
+    assert_equal 1, back.visa_entry_count
+    get private_visits_path(locale: :en)
+    assert_select '.trip-row .visa-warning', count: 0
+    get private_visits_path(locale: :en, format: :csv)
+    rows = CSV.parse(response.body, headers: true)
+    assert_equal ['1 of 1', '0 of 1', 'N/A', '1 of 1'], rows['No. Entries']
+    assert_equal '75', rows[-1]['Schengen Days Remaining']
+    get private_days_path(locale: :en, year: 2026)
+    assert_select '.day-cell.visa-warning', count: 0
+    assert_select '.day-cell[data-date="2026-09-07"] .day-visa-count strong', text: '0'
+    assert_select '.day-cell[data-date="2026-09-12"] .day-visa-count strong', text: '1'
+    get max_stay_info_visits_path(locale: :en, format: :json),
+        params: { date: back.entry_date, exit_date: back.exit_date, country_code: 'FR', visit_id: back.id }
+    assert_equal 'Entries: 1/1', response.parsed_body.dig('entry_info', 'visa_entries')
+    second.update!(start_date: @start + 6)
+    assert_equal 1, @trip.visa_date_overstay_days
+    @person.visas.where.not(id: second.id).delete_all
+    assert_equal 6, @trip.visa_date_overstay_days
+    assert_equal 0, transfer.visa_entry_count
+    assert_equal 1, back.visa_entry_count
+  end
+
+  test 'entry limits must be whole nonnegative numbers on creation and update' do
+    [-1, '1.5', 'many'].each do |value|
+      post visas_path(locale: :en, format: :json), params: { visa: { start_date: @start, end_date: @start + 10, no_entries: value } }
+      assert_response :unprocessable_entity
+      assert response.parsed_body.key?('no_entries')
+    end
+    assert_empty @person.visas
+    record = visa(0, 59)
+    patch visa_path(record, locale: :en, format: :json), params: { visa: { no_entries: -1 } }
+    assert_response :unprocessable_entity
+    assert_equal 0, record.reload.no_entries
+    assert_equal '1 of Multi', export['No. Entries']
+  end
+
+  test 'legacy invalid entry limits retain date coverage without a fabricated entry warning' do
+    record = visa(0, 59)
+    record.update_column(:no_entries, -1)
+    assert_nil export['No. Entries']
+    assert_equal '0', export['Days Outside Visa Dates']
+    refute preview.fetch('entry_info').key?('visa_entries')
+    get private_days_path(locale: :en, year: 2026)
+    assert_select '.day-cell.visa-warning', count: 0
+    get private_visits_path(locale: :en)
+    assert_select '.trip-row .visa-warning', count: 0
+    assert_select '.trip-row', text: /of -1/, count: 0
+    get private_visas_path(locale: :en)
+    assert_select '.visa-entries', text: /Check entry limit/
+  end
+
+  test 'the visa page and form explain the duration limit in every language' do
+    I18n.available_locales.each do |locale|
+      note = I18n.t!('visas.duration_note', locale: locale)
+      get private_visas_path(locale: locale)
+      assert_select '.visa-duration-note', text: note
+      get new_visa_path(locale: locale, format: :json)
+      assert_includes response.parsed_body.fetch('html'), ERB::Util.html_escape(note)
+    end
+  end
+
   test 'missing records cannot establish visa overstay or an exceeded entry limit' do
     assert_nil export['Days Outside Visa Dates']
     refute @trip.visa_entry_overstay?
@@ -149,9 +219,15 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
     source = User.create!(guest: true, first_name: 'Guest', last_name: 'Test', password: 'pass123456', email: 'tracking@example.org')
     guest = source.people.first || source.ensure_primary_person
     guest.update!(passport_category: PassportCategory.resolve('IN'), visa_tracking_enabled: false)
+    record = guest.visas.create!(visa_type: 'S', no_entries: 1, start_date: @start, end_date: @start + 10)
+    record.update_column(:no_entries, -1)
     result = AgentCalculations::Claim.new(token: source.signed_id(purpose: :agent_calculation),
                                           guest: nil, account: @person.user).call
     assert_equal false, result.person.reload.tracking_preference
+    copied = result.person.visas.sole
+    assert_nil copied.entry_limit
+    refute copied.update(no_entries: -2)
+    assert copied.update(no_entries: 1)
     assert @person.reload.visa_tracking?
   end
 

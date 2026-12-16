@@ -93,9 +93,7 @@ class Visit < ApplicationRecord
 
   # get number of entries allowed on current visa
   def visa_entries_allowed
-    visa = schengen_visa
-    return nil unless visa
-    visa.no_entries
+    schengen_visa&.entry_limit
   end
 
   # get the schengen visa for this visit
@@ -109,9 +107,10 @@ class Visit < ApplicationRecord
   end
 
   def visa_entry_overstay?
-    return false unless schengen? && visa_exists?
+    return false unless schengen?
 
-    visa_entries_allowed.positive? && visa_entry_count > visa_entries_allowed
+    limit = visa_entries_allowed
+    limit.to_i.positive? && visa_entry_count > limit
   end
 
   def visa_entry_count

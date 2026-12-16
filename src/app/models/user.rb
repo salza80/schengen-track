@@ -138,11 +138,7 @@ class User < ApplicationRecord
       copied_visit.save!
     end
 
-    source_person.visas.each do |visa|
-      copied_visa = visa.dup
-      copied_visa.person = target_person
-      copied_visa.save!
-    end
+    source_person.visas.each { |visa| visa.copy_to!(target_person) }
   end
 
   def create_primary_person

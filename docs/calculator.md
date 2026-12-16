@@ -45,6 +45,10 @@ See [CloudFront cache and forwarding rules](../deployment/docs/cloudfront.md) an
 - The planner applies the current [passport classification](visa-country-data.md) to all visits.
   CSV reports Visa on Entry for the first counted date, No. Entries for that record,
   and Days Outside Visa Dates across all recorded periods (blank without records).
+  Determine crossings from the entire itinerary before assigning them to visa records.
+  A change in visa dates during an uninterrupted stay does not consume an entry.
+  Zero means unlimited. Legacy negative limits remain editable and skip the entry check.
+  Tracking does not verify the permitted duration printed on the visa.
   None of these checks change the rolling allowance.
 - The [allowance preview](../src/app/controllers/visits_controller.rb) substitutes an unsaved
   draft for an edited visit in both day and visa entry counts. It omits departure details

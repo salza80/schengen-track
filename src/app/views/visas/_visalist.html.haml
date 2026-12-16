@@ -34,7 +34,10 @@
                   %span.text-nowrap= l(visa.end_date, format: :travel)
                 %small.trip-meta-note= "#{duration_days} #{t('visits.days')}"
               %td.visa-entries
-                %span.trip-days-value= visa.no_entries == 0 ? t('visits.multi') : visa.no_entries
+                - if visa.entry_limit.nil?
+                  %span.text-warning-emphasis= t('visas.check_limit')
+                - else
+                  %span.trip-days-value= visa.entry_limit.zero? ? t('visits.multi') : visa.entry_limit
                 %small.trip-meta-note= t('visas.columns.no_entries')
               %td.visa-status
                 - if visa.end_date < today

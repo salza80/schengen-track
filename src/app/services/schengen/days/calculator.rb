@@ -147,7 +147,7 @@ module Schengen
               sd.visa = find_visa_for_date(sd.the_date)
               sd.visa_recorded = @visa_history.recorded?
               if sd.visa
-                sd.visa_entries_allowed = sd.visa.no_entries
+                sd.visa_entries_allowed = sd.visa.entry_limit
                 sd.visa_entry_count = calc_visa_entry_count(sd.the_date, sd.visa)
               end
             end

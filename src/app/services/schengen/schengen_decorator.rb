@@ -15,7 +15,7 @@ module Schengen
     end
 
     def visa_entries_allowed
-      schengen_visa&.no_entries
+      schengen_visa&.entry_limit
     end
 
     attr_accessor :schengen_days, :trip_overstay
@@ -63,7 +63,8 @@ module Schengen
     end
 
     def visa_entry_overstay?
-      visa_exists? && visa_entries_allowed.positive? && visa_entry_count > visa_entries_allowed
+      limit = visa_entries_allowed
+      limit.to_i.positive? && visa_entry_count > limit
     end
 
     # number of visits on current visa

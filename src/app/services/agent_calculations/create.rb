@@ -107,7 +107,7 @@ module AgentCalculations
           visa_type: visa['visa_type'].presence || 'S',
           start_date: parse_date!(visa['start_date'], "visas[#{index}].start_date"),
           end_date: parse_date!(visa['end_date'], "visas[#{index}].end_date"),
-          no_entries: visa['no_entries'].presence || 0
+          no_entries: visa.fetch('no_entries', 0)
         )
       end
     end

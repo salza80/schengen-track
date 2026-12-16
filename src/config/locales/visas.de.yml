@@ -3,10 +3,12 @@ de:
   visas:
     add_first_visa_hint: Fügen Sie Ihre Schengen-Visuminformationen hinzu
     add_visa: Visum hinzufügen
+    check_limit: Einreiselimit prüfen
     columns:
       dates: Daten
       modify: Ändern
       no_entries: Keine Einträge
+    duration_note: Die Visumprüfung berücksichtigt nur Daten und Einreisen. Prüfen Sie die auf Ihrem Visum angegebene Aufenthaltsdauer.
     edit_title: Schengen-Visum bearbeiten
     list_caption: Liste der Schengen-Visa zur Verwendung für die Berechnung.
     no_visas: Noch keine Visa

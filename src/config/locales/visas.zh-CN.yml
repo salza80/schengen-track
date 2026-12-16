@@ -3,10 +3,12 @@ zh-CN:
   visas:
     add_first_visa_hint: 添加您的申根签证信息
     add_visa: 添加签证
+    check_limit: 请核对入境次数限制
     columns:
       dates: 日期
       modify: 修改
       no_entries: 无条目
+    duration_note: 签证跟踪仅核对日期和入境次数。请查看签证上允许的停留天数。
     edit_title: 编辑申根签证
     list_caption: 用于计算的申根签证列表。
     no_visas: 还没有签证

@@ -322,12 +322,13 @@ class VisitsController < ApplicationController
                            else
                              t('visits.no_visa_for_date')
                            end
-      if visa && visa.no_entries.positive?
+      limit = visa&.entry_limit
+      if limit.to_i.positive?
         count = preview ? visa_history.entry_count_for(preview) : visa_history.entry_count_on(date, visa)
-        info[:visa_entries_exceeded] = count > visa.no_entries
+        info[:visa_entries_exceeded] = count > limit
         info.delete(:visa_status) if info[:visa_entries_exceeded] && !info[:visa_missing]
         key = info[:visa_entries_exceeded] ? 'days.tooltip.entries_exceeded' : 'days.tooltip.entries'
-        info[:visa_entries] = t(key, count: count, total: visa.no_entries)
+        info[:visa_entries] = t(key, count: count, total: limit)
       end
       info
     end

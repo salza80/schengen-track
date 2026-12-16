@@ -1,7 +1,9 @@
 class Visa < ApplicationRecord
   include GuestCalculatorCapacity
   belongs_to :person
-  validates :start_date, :end_date, :person, :visa_type, :no_entries, presence: true
+  validates :start_date, :end_date, :person, :visa_type, presence: true
+  validates :no_entries, numericality: { only_integer: true, greater_than_or_equal_to: 0, less_than: 2**31 },
+                         except_on: :copy_saved_visa
   validates :visa_type, inclusion: { in: %w(R S), message: "%{value} is not a valid visa type" }
   validate :start_date_must_be_less_than_end
   validate :dates_must_not_overlap
@@ -9,6 +11,22 @@ class Visa < ApplicationRecord
   scope :schengen, -> { where(visa_type: 'S') }
   scope :residence, -> { where(visa_type: 'R') }
 
+  # Legacy negative limits are unknown. Only an explicit zero means unlimited.
+  def entry_limit
+    no_entries unless no_entries&.negative?
+  end
+
+  # Preserve an existing guest record through registration or a claim. Its
+  # original limit remains visible for correction in the edit form.
+  def copy_to!(traveller)
+    copy = dup
+    copy.person = traveller
+    if persisted? && no_entries_in_database&.negative? && !will_save_change_to_no_entries?
+      copy.save!(context: :copy_saved_visa)
+    else
+      copy.save!
+    end
+  end
 
   def self.find_visa_by_date(vstart_date, vend_date)
     return Visa.none if vstart_date.nil? && vend_date.nil?

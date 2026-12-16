@@ -3,10 +3,12 @@ pt-BR:
   visas:
     add_first_visa_hint: Adicione suas informações de visto Schengen
     add_visa: Adicionar Visto
+    check_limit: Confira o limite de entradas
     columns:
       dates: Datas
       modify: Modificar
       no_entries: Nº de Entradas
+    duration_note: O acompanhamento verifica apenas as datas e as entradas. Confira o tempo de permanência permitido no seu visto.
     edit_title: Editar Visto Schengen
     list_caption: Lista de Vistos Schengen para usar no cálculo.
     no_visas: Nenhum visto ainda

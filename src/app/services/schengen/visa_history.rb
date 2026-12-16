@@ -86,21 +86,21 @@ module Schengen
       return if @visit_entries
 
       @visit_entries, @day_entries = {}, {}
-      previous_by_visa = {}
+      previous = nil
       visits_for_entries.each do |visit|
-        visa = visa_for_date(visit.visa_check_date)
-        next unless visa
-
-        previous = previous_by_visa[visa.id]
-        previous_by_visa[visa.id] = visit
+        # A change in visa coverage never creates a border crossing. Include
+        # uncovered and outside stops when deciding whether travel continued.
+        prior = previous
+        previous = visit
         next unless visit.schengen?
 
-        # Record each crossing once. A visit sees the count at arrival, while
-        # Calendar includes every crossing through the end of the selected day.
+        date = visit.schengen_entry_date
+        entering = !prior&.schengen? || date - prior.exit_date > 1
+        visa = visa_for_date(date)
+        next unless visa
+
         timeline = (@day_entries[visa.id] ||= [])
-        if !previous || !previous.schengen? || visit.schengen_entry_date - previous.exit_date > 1
-          timeline << visit.schengen_entry_date
-        end
+        timeline << date if entering
         @visit_entries[visit.id] = timeline.length
       end
     end

@@ -54,6 +54,16 @@ header and the revocation action. They do not measure live partner activity.
 - Trips, Visas and People use an ad unit below the main content on larger screens. Check sidebar and auto-ad placements for interference with actions and results. In the Ad review center, inspect and block or report misleading creatives and review sensitive categories. A displayed ad alone does not distinguish contextual from personalized delivery.
 - Obtain privacy review of localized wording, third-party disclosures, transfers, lawful bases and retention. Publisher changes and that review require access outside this repository.
 
+## Footer and maintainer links
+
+On medium and wider screens, the [footer](../src/app/views/layouts/_footer.haml)
+links to the project Facebook page and Buy Me a Coffee. The
+[privacy page](../src/app/views/about/privacy.html.haml) lists the maintainer’s
+LinkedIn, X and GitHub profiles with a support button underneath. Its button
+image loads from `cdn.buymeacoffee.com`. Include this request in network checks
+even before anyone clicks the link. At smaller widths check that the privacy
+link and the consent control remain reachable when Google makes it available.
+
 ## Guest data
 
 The session identifies a server-side guest account. A missing session can leave

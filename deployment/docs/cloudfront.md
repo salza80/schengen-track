@@ -53,11 +53,17 @@ without origin headers. Keep the two-year HSTS policy and
   homepage `Permissions-Policy` response and the canonical `security.txt`.
   Cache warm-up also requests the other public policy URLs.
 
-Warm-up expands public routes from the generated country catalogues. Staging's
-`sample` profile fetches one passport page per locale. Production's `full`
-profile fetches all eligible passport pages. To preview URLs, generate the
-catalogues with `bundle exec rails country_catalog:generate` from `src/`,
-then run these commands from `deployment/`:
+CloudFront serves `/sitemap*` under the public SEO document policy. Both
+[warm-up profiles](../scripts/recache_urls.cjs) request the index and every
+localized sitemap. The [sitemap generator](../../docs/visa-country-data.md#guide-urls-and-sitemaps)
+excludes free-movement passports. Those Guide pages remain public.
+
+Warm-up chooses Guide URLs independently. Staging samples the US Guide.
+Production includes passport variants without a legacy match and destination
+slugs except those with legacy `visa_required` set to `F`. Both profiles warm
+English paths with and without `/en`. The warm-up runner only needs the JSON
+catalogues. To preview its URLs, run `bundle exec rails country_catalog:generate`
+from `src/`, then run these commands from `deployment/`.
 
 ```bash
 node scripts/recache_urls.cjs scripts/urls-staging.txt sample

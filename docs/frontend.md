@@ -3,8 +3,17 @@
 ## Assets
 
 Sprockets fingerprints the Rails assets. Bootstrap 5.3 compiles with Dart Sass via
-`dartsass-sprockets`. From `src`, run `bundle exec rails assets:precompile` to check the
-build.
+`dartsass-sprockets`. From `src`, use the same build order as the deployment image.
+
+```sh
+RAILS_ENV=production SECRET_KEY_BASE_DUMMY=1 bundle exec rails country_catalog:sitemaps assets:precompile
+```
+
+The [application layout](../src/app/views/layouts/application.html.erb) loads
+`application.css` and `core.js`. Calendar adds `calendar.css` and `calendar_bundle.js`.
+Trips and Visas share `visits_bundle.js`. Blog pages add `blog.css`. Keep the inline
+[critical styles](../src/app/assets/stylesheets/critical.css) sufficient to choose
+a passport on a narrow screen if the application stylesheet fails.
 
 - Share Sass tokens in `_theme.scss`, keep Bootstrap’s legacy imports isolated in
   [`_bootstrap_compat.scss`](../src/app/assets/stylesheets/_bootstrap_compat.scss), and
@@ -68,9 +77,17 @@ allows eval for AdSense and inline styles for existing widgets. Google’s live 
 advertising SDKs carry an accepted integrity risk because their contents change outside the
 bundled asset releases.
 
+Use `trusted_javascript_tag` for script entrypoints. Keep the CSP wrapper around
+the passport check. A returning traveller without a passport can get the picker
+directly from a `before_action`, skipping ordinary `after_action` callbacks.
+The wrapper collects the layout’s hashes after rendering, including this early
+response. Preserve any stricter policy already set by a sensitive page.
+
 ## Local asset regression checks
 
-From `src`, run the focused Chrome checks with the test database configured.
+From `src`, build the [catalogues and sitemaps](development.md#country-data-and-translations)
+and configure the test database. Run these checks with Chrome and ChromeDriver.
+Set `CHROME_BIN` and `CHROMEDRIVER_PATH` if detection fails.
 
 ```sh
 bundle exec rails test test/integration/document_content_security_browser_test.rb --include '/minimal_assets|inline_fallback|local_stylesheets/'

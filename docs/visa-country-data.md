@@ -18,8 +18,9 @@ place of residence or another traveller.
   dates. Translate `passports.notes.<id>` in every locale. A review deadline calls for a
   manual check and never changes the rule automatically. Keep optional reading links separate.
 - Run the [build and import](development.md#country-data-and-translations) in order.
-  The generated JSON contains the same SHA-256 revision of destination, passport and
-  condition data as the reference import. It excludes translated presentation changes.
+  The [builder](../src/app/services/passport_catalog/builder.rb) hashes the parsed
+  destinations, passport rows, conditions, sources and optional guidance links together.
+  Translation files and sitemap templates are outside this revision.
   The MCP image reads codes and English names from the same CSV. The build compares these
   names with English Rails labels. Run the catalog tests and MCP tests after edits.
   Retire codes by removing them from the source. Never reuse a code or delete referenced rows.
@@ -50,7 +51,13 @@ choose a document. The Guide keeps their URLs and asks for the actual passport.
 | AS EH | American Samoa and Western Sahara require the actual document and status. See [US nationality guidance](https://travel.state.gov/content/travel/en/legal/travel-legal-considerations/Relinquishing-US-Nationality/Dual-Nationality.html) and the [Commission recognition list](https://home-affairs.ec.europa.eu/document/travel-documents-issued-third-countries-and-territorial-entities-part-i_en). Recognition alone does not grant exemption. |
 | FO GL | Ask for the [Danish document](https://um.dk/nederlandene/nl/reis-en-verblijf/faq/). Keep `DK-FO` conditional given the [Faroe Islands protocol](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=OJ%3AL%3A1972%3A073%3AFULL#page=166). Keep `DK-GL` distinct under [Greenland’s EU arrangements](https://international-partnerships.ec.europa.eu/countries-obsolete/greenland_en). |
 
-## Automatic passport backfill (#368)
+## Passport migration history
+
+Current clients send `user.passport`. See the [API and MCP contract](#breaking-passport-contract-355).
+The rollout steps and rollback commits below describe specific releases. For a new
+release, choose a compatible rollback image that supports the current schema and API.
+
+### Automatic passport backfill (#368)
 
 The normal deployment runs migration `20261215130000` once per database, before
 the reference import. It fills blank `people.passport_category_id` values for all
@@ -66,7 +73,7 @@ evolves. On a populated database, missing reference rows are inserted by code.
 The regular import then refreshes the complete catalog. A clean install with no
 people skips the data update and relies on that import.
 
-### Verification and rollback
+#### Verification and rollback
 
 1. On a database with the current catalog already imported, the optional
    `bundle exec rails passports:backfill` dry run reports eligible travellers by
@@ -92,10 +99,11 @@ people skips the data update and relies on that import.
    Record the staging evidence before #355. Production rollout requires separate
    authorization and automatically includes the migration.
 
-## Release notes for #356
+### Release notes for #356
 
 The Guide, planner and agent results use the same passport requirements. Conditional
-passports keep their day count without a missing-visa warning. From the start of a
+passports default to day counting alone. Travellers can now enable
+[visa checks](calculator.md#visa-records-and-tracking) separately. From the start of a
 note’s review date, omit that note, retain the general guidance and verify the source
 before publishing a new deadline. The Guide limits its edge cache lifetime accordingly.
 An exit balance reflects days used on that date. A later arrival can allow a longer stay.
@@ -148,13 +156,27 @@ calculation API and MCP require the new field immediately. Retain public Guide s
 for localized headings. Direct Rails requests can still resolve old Guide queries.
 Use path links publicly because CloudFront strips queries on cached Guide pages.
 
+## Guide URLs and sitemaps
+
+The [catalogue generator](../src/app/services/country_catalog/generator.rb) uses
+the English demonym with spaces replaced by underscores across all locales.
+A missing or shared demonym uses the code. Passport variants without a destination
+row also use their code. Keep historically ambiguous names in
+[`SHARED_GUIDE_NAMES`](../src/app/models/country_catalog.rb) even after changing
+the labels. For example, “Virgin Islander” must still prompt for the actual passport.
+Check [canonical redirects](../src/test/integration/about_canonical_redirect_test.rb)
+when changing names.
+
 CI and the deployment image build run `country_catalog:sitemaps`, which builds the
-country catalogues first. Edit non-passport pages in `src/config/sitemaps/`.
+country catalogues first. Edit static page entries in each
+[locale template](../src/config/sitemaps/). The index uses the newest
+`lastmod` in each language. Keep dates tied to content changes, independent
+of build time.
 The passport URLs and index are generated automatically. Leave the generated
 XML in `src/public/` out of Git. To rebuild locally, run
 `bundle exec rails country_catalog:sitemaps` from `src`.
-Set `AboutController::GUIDE_MODIFIED`
-to the date of the Guide content change. This is separate from editorial review dates.
+Set `AboutController::GUIDE_MODIFIED` to the date of the Guide content change.
+This is separate from editorial review dates.
 Run `bundle exec rails test test/integration/sitemaps_test.rb` to check the index,
 dates, duplicates and eligible passport URLs for each language. The generator excludes
 passports flagged `freedom_of_movement` from sitemaps only. They remain selectable
@@ -171,7 +193,6 @@ and their Guide URLs still work. Evaluate each passport code independently.
   removal of land border checks did not change that date. See the
   [Bulgarian](https://www.mfa.bg/en/services-travel/consular-services/travel-bulgaria/visa-bulgaria)
   and [Romanian](https://eviza.mae.ro/QASchengen) foreign ministries.
-- Unique existing public slugs remain URL aliases for a single code. Shared demonyms open a choice page. Missing or shared demonyms use the code as their canonical slug.
 
 ## Official guidance and monthly review
 
@@ -185,8 +206,10 @@ that an article is guidance. For an unfamiliar host, confirm the authority
 through its government directory, for example [Palau’s embassy directory](https://www.palaugov.pw/executive-branch/ministries/state/embasies-consulates/).
 If automated access is blocked, verify the page manually before adding it.
 
-Choose a display `category` independently of the publisher `group`. The Guide and
-traveller settings show populated sections in this order.
+Choose a display `category` independently of the publisher `group`. The
+[shared partial](../src/app/views/shared/_passport_guidance.html.haml) shows
+populated sections in this order on the Guide and, for conditional passports
+only, in traveller settings.
 
 - `general` covers the passport across destinations. Prefer the issuing authority's
   Schengen guidance or the local EU delegation. Omit the destination code.
@@ -206,19 +229,38 @@ government page if it adds information specific to that passport, such as a
 bilateral procedure or a distinction between document types. A country name
 in a general visa table alone is insufficient. Leave unverified groups empty.
 
-The compiled catalog and reference import include these records in the revision.
-Keep mandatory condition citations in the conditions file.
+For example, New Zealand’s SafeTravel advice is general. A German authority
+explaining its arrangement with New Zealand belongs under bilateral with
+`destination_country_code="DE"`. The [Guide tests](../src/test/integration/guide_links_test.rb)
+cover these examples. Without a bilateral link, the Guide still explains the
+limits of the calculator.
 
-Run **Actions → Guidance audit → Run workflow** or run
-`RAILS_ENV=test bundle exec rails country_catalog:audit` from src. The same
-read-only check runs at 06:17 UTC on the first of each month. The job summary
-and the `guidance-audit` artifact (guidance-audit.json, format version 1)
-include the catalog revision, unique URLs, HTTP attempts, affected source IDs,
-passport codes, manual review dates and approaching or recent destination start
-dates. Download reports from successive runs to compare failures. Check the
-artifact even on a green run for blocks, redirects and upcoming deadlines.
+The [XML validator](../src/app/services/passport_catalog/guidance_links.rb)
+requires unique IDs and ISO dates. It rejects URLs already present in the
+conditions file. Keep mandatory citations there. Labels and publishers come
+directly from XML in every language. Headings and destination names are localized.
+The [database import](../src/app/models/passport_category.rb) stores the code,
+movement flag, requirement and revision. The generated JSON supplies links
+and notes without a database read.
 
-- Check annual reviews and explicit deadlines 35 days ahead. Overdue reviews
+### Monthly audit
+
+Run the [Guidance audit workflow](../.github/workflows/guidance-audit.yml)
+from GitHub Actions or run
+`RAILS_ENV=test bundle exec rails country_catalog:audit` from `src`. The task rebuilds the
+catalogues, checks the EU policy, passport sources, conditions and optional
+links, and writes `tmp/guidance-audit.json`. It leaves source files and the
+database unchanged. The same check runs at 06:17 UTC on the first of each month.
+
+The job summary shows unique URLs, HTTP attempts, affected source IDs,
+passport codes, manual review dates and approaching or recent destination
+start dates. The `guidance-audit` JSON artifact also records the catalogue
+revision and failure status (format version 1, retained for 90 days).
+Compare reports from successive runs. Check even a green run for blocks,
+redirects and upcoming deadlines.
+
+- Check annual reviews and explicit deadlines 35 days ahead. Destination
+  start dates within 35 days either side of the run are informational. Overdue reviews
   and reached deadlines fail the job. Inspect the current regulation, amendments
   and official guidance before changing a review date. A successful response
   alone never renews it. Review country dates against official announcements.

@@ -1,14 +1,13 @@
 ---
 zh-CN:
   passports:
-    authority_links: 护照签发机构的指引
+    additional_links: 补充信息
     conditional: 须符合条件
     conditional_label: 符合条件可免签
-    destination_links: 目的地专属指引
     enable_tracking: 启用签证跟踪
-    eu_links: 欧盟指引
     exempt: 持此护照短期停留通常无需签证。
     exempt_label: 免签
+    general_links: 此护照的官方旅行指南
     labels:
       BNO: 英国国民（海外）(BNO)
       BOC: 英国海外公民 (BOC)

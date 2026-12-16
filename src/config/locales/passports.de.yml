@@ -1,14 +1,13 @@
 ---
 de:
   passports:
-    authority_links: Hinweise der Passbehörde
+    additional_links: Weitere Hinweise
     conditional: Es gelten Bedingungen
     conditional_label: Visumfrei unter bestimmten Bedingungen
-    destination_links: Hinweise zum Reiseziel
     enable_tracking: Visumprüfung aktivieren
-    eu_links: Hinweise der Europäischen Union
     exempt: Mit diesem Reisepass ist für Kurzaufenthalte in der Regel kein Visum erforderlich.
     exempt_label: Visumfrei
+    general_links: Offizielle Hinweise zum Reisepass
     labels:
       BNO: Britischer Staatsangehöriger (Übersee) (BNO)
       BOC: Britischer Überseebürger (BOC)

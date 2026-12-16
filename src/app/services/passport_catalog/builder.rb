@@ -56,7 +56,7 @@ class PassportCatalog
         { code: code, name: name, legacy_code: legacy,
           guide_slug: @countries.dig(code, :guide_slug) || code,
           freedom_of_movement: movement, requirement: requirement,
-          guidance: @guidance.fetch(code, []).group_by { |link| link.fetch('group') },
+          guidance: @guidance.fetch(code, []).group_by { |link| link.fetch('category') },
           conditions: ids.map { |id| notes.fetch(id) },
           source_id: row.fetch('source'), source: @sources.fetch(row.fetch('source')),
           reviewed_on: row.fetch('reviewed_on') }

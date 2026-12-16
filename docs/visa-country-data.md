@@ -179,6 +179,18 @@ that an article is guidance. For an unfamiliar host, confirm the authority
 through its government directory, for example [Palau’s embassy directory](https://www.palaugov.pw/executive-branch/ministries/state/embasies-consulates/).
 If automated access is blocked, verify the page manually before adding it.
 
+Choose a display `category` independently of the publisher `group`. The Guide and
+traveller settings show populated sections in this order.
+
+- `general` covers the passport across destinations. Prefer the issuing authority's
+  Schengen guidance or the local EU delegation. Omit the destination code.
+- `bilateral` requires a destination code and an official source explicitly describing
+  that country's separate short-stay arrangement for this passport. The calculator
+  always uses the standard day count. Missing links do not establish eligibility.
+- `additional` covers other specific topics such as entry systems, document types
+  and visa application restrictions. Include the destination code when relevant.
+  EU-wide waiver texts belong here because they do not grant separate national stays.
+
 Use `passport_authority` for the traveller’s government or embassy, `eu_guidance`
 for passport-specific EU publications on europa.eu or its subdomains, and
 `destination_guidance` with a destination country code for the destination’s

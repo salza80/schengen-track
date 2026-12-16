@@ -1,14 +1,13 @@
 ---
 es:
   passports:
-    authority_links: Orientación de la autoridad que expide tu pasaporte
+    additional_links: Información adicional
     conditional: Se aplican condiciones
     conditional_label: Sin visado si se cumplen las condiciones
-    destination_links: Orientación por destino
     enable_tracking: Activar seguimiento de visados
-    eu_links: Orientación de la Unión Europea
     exempt: Con este pasaporte, por lo general no se necesita visado para estancias cortas.
     exempt_label: Sin visado
+    general_links: Información oficial para este pasaporte
     labels:
       BNO: Nacional británico de ultramar (BNO)
       BOC: Ciudadano británico de ultramar (BOC)

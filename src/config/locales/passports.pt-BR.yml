@@ -1,14 +1,13 @@
 ---
 pt-BR:
   passports:
-    authority_links: Orientações da autoridade emissora do seu passaporte
+    additional_links: Orientações adicionais
     conditional: Há condições
     conditional_label: Isento de visto se cumprir as condições
-    destination_links: Orientações por destino
     enable_tracking: Ativar acompanhamento de vistos
-    eu_links: Orientações da União Europeia
     exempt: Com este passaporte, em geral não é necessário visto para estadias curtas.
     exempt_label: Isento de visto
+    general_links: Orientações oficiais para este passaporte
     labels:
       BNO: Nacional britânico ultramarino (BNO)
       BOC: Cidadão britânico ultramarino (BOC)

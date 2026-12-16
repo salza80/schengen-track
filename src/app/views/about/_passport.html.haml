@@ -17,7 +17,6 @@
     %p.mb-4
       = raw(t('about.passport.calculation_description', country: @country.name, european_commision_link: link_to(t('about.passport.european_commision_link'), 'https://home-affairs.ec.europa.eu/policies/schengen/border-crossing_en', target: '_blank', rel: 'noopener noreferrer')))
 
-  = render 'shared/passport_guidance', passport: @country
-
-  %h4#additional= t('about.about.additional_requirements.heading')
-  %p.mb-0= t('about.about.additional_requirements.description')
+  = render 'shared/passport_guidance', passport: @country, guide: true
+  - unless @country.guidance.key?('bilateral')
+    %p#additional.small.mt-3.mb-0= t('about.about.additional_requirements.description')

@@ -16,36 +16,40 @@ class GuideLinksTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test 'EU publications are separate from passport authority advice, destination links and condition citations' do
-    %w[CN CO DM HN LC RU SC SM UA].each do |code|
-      passport = PassportCatalog.find_by_code(code)
-      get passport_guide_path(locale: :en, passport: passport.guide_slug)
-      assert_response :success
-      assert_select '[data-guidance-group=passport_authority]', count: 0
-      assert_select '[data-guidance-group=eu_guidance] strong', text: 'European Union guidance'
-      assert_select '[data-guidance-group=eu_guidance] a[href=?]', passport.guidance.fetch('eu_guidance').sole.fetch('url')
-      assert_select '.passport-conditions a', count: passport.active_conditions.size
-      assert_select '[data-guidance-group=destination_guidance] a', count: code == 'HN' ? 1 : 0
-    end
-  end
-
-  test 'official links render in the Guide HTML, separately from notes and generic guidance' do
-    { 'NZ' => [1, 2], 'CL' => [1, 2], 'IN' => [1, 1], 'HK' => [1, 1],
-      'GE' => [1, 0], 'PE' => [2, 0], 'BA' => [1, 0],
-      'DK-FO' => [1, 0], 'MK' => [1, 0], 'AL' => [1, 0],
-      'AD' => [1, 0], 'TL' => [1, 0], 'GB-BOTC' => [0, 1], 'DE' => [0, 0] }.each do |code, (authority, destinations)|
+  test 'sections use the topic regardless of publisher and only appear with links' do
+    { 'NZ' => { general: 1, bilateral: 4 }, 'KR' => { bilateral: 2 },
+      'CL' => { bilateral: 2, additional: 1 }, 'CN' => { general: 1 },
+      'IN' => { general: 1, additional: 2 }, 'RU' => { additional: 1 },
+      'GE' => { general: 1 }, 'DE' => {} }.each do |code, counts|
       passport = PassportCatalog.find_by_code(code)
       get passport_guide_path(locale: :en, passport: passport.guide_slug)
       assert_response :success
       assert_select '.passport-verification a[href=?]', PassportCatalog.official_guidance_url
-      assert_select '[data-guidance-group]', count: [authority, destinations].count(&:positive?)
-      assert_select '[data-guidance-group=passport_authority] a', count: authority
-      assert_select '[data-guidance-group=destination_guidance] a', count: destinations
-      passport.guidance.fetch('passport_authority', []).each do |link|
-        assert_select '[data-guidance-group=passport_authority] a[href=?]', link.fetch('url'), text: /#{Regexp.escape(link.fetch('publisher'))}/
-      end
       assert_select '.passport-conditions a', count: passport.active_conditions.size
-      assert_select '[data-guidance-group] a', text: /Denmark.*Danish Immigration Service/ if %w[CL NZ].include?(code)
+      assert_equal counts.keys.map(&:to_s), css_select('[data-guidance-category]').map { |node| node['data-guidance-category'] }
+      counts.each do |category, count|
+        assert_select "[data-guidance-category=#{category}] li a[target=_blank]", count: count
+      end
+      passport.guidance.each do |category, links|
+        links.each do |link|
+          assert_select "[data-guidance-category=#{category}] [data-guidance-group=#{link.fetch('group')}] a[href=?]",
+                        link.fetch('url'), text: /#{Regexp.escape(link.fetch('publisher'))}/
+        end
+      end
+      assert_select '.passport-result-card #additional', count: 1
+      assert_select '[data-guidance-category=bilateral] #additional + p', count: counts.key?(:bilateral) ? 1 : 0
     end
+  end
+
+  test 'China links to the EU delegation and New Zealand separates SafeTravel from destination waivers' do
+    get '/en/about/Chinese'
+    assert_select '[data-guidance-category=general] [data-guidance-group=eu_guidance] a[href^="https://www.eeas.europa.eu/delegations/china/"]'
+    assert_select '[data-guidance-category] a', text: /Germany/, count: 0
+
+    passport = PassportCatalog.find_by_code('NZ')
+    get passport_guide_path(locale: :en, passport: passport.guide_slug)
+    assert_select '[data-guidance-category=general] a', text: /SafeTravel/
+    assert_select '[data-guidance-category=bilateral] a', text: /Germany.*German Federal Foreign Office/
+    assert_equal %w[AT CH DE DK], passport.guidance.fetch('bilateral').pluck('destination_country_code').sort
   end
 end

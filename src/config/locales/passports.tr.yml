@@ -1,14 +1,13 @@
 ---
 tr:
   passports:
-    authority_links: Pasaportunuzu düzenleyen kurumun rehberi
+    additional_links: Ek bilgiler
     conditional: Koşullar geçerlidir
     conditional_label: Koşullar sağlanırsa vizesiz
-    destination_links: Seyahat edilecek ülkeye özel bilgiler
     enable_tracking: Vize takibini etkinleştir
-    eu_links: Avrupa Birliği rehberi
     exempt: Bu pasaportla kısa süreli kalışlar için genellikle vize gerekmez.
     exempt_label: Vizesiz
+    general_links: Bu pasaport için resmî bilgiler
     labels:
       BNO: Britanya denizaşırı uyruklusu (BNO)
       BOC: Britanya denizaşırı vatandaşı (BOC)

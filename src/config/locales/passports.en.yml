@@ -1,14 +1,13 @@
 ---
 en:
   passports:
-    authority_links: Guidance from your passport authority
+    additional_links: Additional guidance
     conditional: Conditions apply
     conditional_label: Visa-free if conditions are met
-    destination_links: Destination-specific guidance
     enable_tracking: Enable visa tracking
-    eu_links: European Union guidance
     exempt: A short-stay visa is generally not required for this passport.
     exempt_label: Visa-free
+    general_links: Official passport guidance
     labels:
       BNO: British National (Overseas) (BNO)
       BOC: British Overseas Citizen (BOC)

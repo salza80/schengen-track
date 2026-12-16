@@ -1,14 +1,13 @@
 ---
 fr:
   passports:
-    authority_links: Conseils de l’autorité qui délivre votre passeport
+    additional_links: Informations complémentaires
     conditional: Sous conditions
     conditional_label: Sans visa sous conditions
-    destination_links: Conseils par destination
     enable_tracking: Activer le suivi des visas
-    eu_links: Conseils de l’Union européenne
     exempt: Avec ce passeport, un visa de court séjour n’est généralement pas nécessaire.
     exempt_label: Sans visa
+    general_links: Conseils officiels pour ce passeport
     labels:
       BNO: Ressortissant britannique d’outre-mer (BNO)
       BOC: Citoyen britannique d’outre-mer (BOC)

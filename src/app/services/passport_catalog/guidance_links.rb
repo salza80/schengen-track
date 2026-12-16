@@ -2,7 +2,8 @@ require 'nokogiri'
 
 class PassportCatalog
   class GuidanceLinks
-    FIELDS = %w[id passport_code group label publisher reviewed_on url].freeze
+    CATEGORIES = %w[general bilateral additional].freeze
+    FIELDS = %w[id passport_code category group label publisher reviewed_on url].freeze
     GROUPS = %w[passport_authority eu_guidance destination_guidance].freeze
 
     def self.parse(xml, passports:, countries:, sources:)
@@ -14,7 +15,14 @@ class PassportCatalog
         row = node.attributes.transform_values(&:value)
         id = row['id']
         group = row['group']
-        fields = group == 'destination_guidance' ? FIELDS + ['destination_country_code'] : FIELDS
+        category = row['category']
+        destination = row['destination_country_code']
+        needs_destination = group == 'destination_guidance' || category == 'bilateral'
+        raise "Invalid guidance category #{id}" unless CATEGORIES.include?(category)
+        raise "Missing destination #{id}" if needs_destination && !destination
+        raise "General guidance cannot target a destination #{id}" if category == 'general' && destination
+
+        fields = destination ? FIELDS + ['destination_country_code'] : FIELDS
         unless node.name == 'link' && node.children.empty? && GROUPS.include?(group) &&
                row.keys.sort == fields.sort && row.values.none?(&:blank?)
           raise "Invalid guidance link #{id}"
@@ -24,7 +32,7 @@ class PassportCatalog
 
         seen[id] = true
         passports.fetch(row['passport_code'])
-        countries.fetch(row['destination_country_code']) if group == 'destination_guidance'
+        countries.fetch(destination) if destination
         Date.iso8601(row['reviewed_on'])
         url = URI.parse(row['url'])
         raise "Invalid guidance URL #{id}" unless url.is_a?(URI::HTTPS) && url.host.present? && !url.userinfo

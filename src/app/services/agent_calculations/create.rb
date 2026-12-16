@@ -171,7 +171,7 @@ module AgentCalculations
           message: passport.guidance_message,
           conditions: passport.active_conditions.map { |note| note.slice('id', 'text', 'url') },
           verify: I18n.t('passports.verify'),
-          official_url: PassportCatalog::OFFICIAL_GUIDANCE_URL,
+          official_url: PassportCatalog.official_guidance_url,
           guide_url: base_url + url_helpers.passport_guide_path(locale: :en, passport: passport.guide_slug)
         }
       end

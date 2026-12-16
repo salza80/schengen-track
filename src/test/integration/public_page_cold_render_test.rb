@@ -6,6 +6,7 @@ class PublicPageColdRenderTest < ActionDispatch::IntegrationTest
     '/about',
     '/about/American',
     '/about/Georgian',
+    '/about/Ukrainian',
     '/blog/extended-schengen-stay',
     '/disclaimer',
     '/privacy',

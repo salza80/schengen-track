@@ -1,0 +1,15 @@
+- passport.guidance.each do |group, links|
+  .mt-2.text-break{data: {guidance_group: group}}
+    %strong
+      - case group
+      - when 'passport_authority'
+        = t('passports.authority_links')
+      - when 'eu_guidance'
+        = t('passports.eu_links')
+      - when 'destination_guidance'
+        = t('passports.destination_links')
+    %ul.mb-1.ps-3
+      - links.each do |link|
+        - destination = CountryCatalog.find_by_code(link['destination_country_code']) if link['destination_country_code']
+        - label = [destination&.name, link.fetch('label'), link.fetch('publisher')].compact.join(' — ')
+        %li= link_to label, link.fetch('url'), target: '_blank', rel: 'noopener noreferrer'

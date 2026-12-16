@@ -118,6 +118,7 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
     assert_select 'a[href=?]', source, text: I18n.t('about.about.etias_commission_link', locale: :en)
     about_page = json_ld_objects.find { |item| item['@type'] == 'AboutPage' }
     assert_includes about_page.fetch('citation'), source
+    assert_includes about_page.fetch('citation'), PassportCatalog.official_guidance_url
   end
 
   test 'English return-date FAQ gives a worked itinerary and links to the calculator and official guide' do

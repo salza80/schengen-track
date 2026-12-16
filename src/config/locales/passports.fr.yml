@@ -1,9 +1,12 @@
 ---
 fr:
   passports:
+    authority_links: Conseils de l’autorité qui délivre votre passeport
     conditional: Sous conditions
     conditional_label: Sans visa sous conditions
+    destination_links: Conseils par destination
     enable_tracking: Activer le suivi des visas
+    eu_links: Conseils de l’Union européenne
     exempt: Avec ce passeport, un visa de court séjour n’est généralement pas nécessaire.
     exempt_label: Sans visa
     labels:

@@ -20,7 +20,8 @@ class CountryCatalog
         I18n.available_locales.each do |locale|
           payload = I18n.with_locale(locale) do
             {
-              version: 4,
+              version: 5,
+              eu_visa_policy: passports.official_guidance_url,
               passport_revision: passports.revision,
               passports: passports.build,
               locale: locale.to_s,

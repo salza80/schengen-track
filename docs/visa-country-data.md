@@ -14,7 +14,7 @@ place of residence or another traveller.
   optional legacy match, official source, review date and English display name.
   Use `not_applicable` for free movement. Otherwise choose `visa_free`, `visa_required` or
   `conditional`. A conditional row can have no notes. Missing selections have no verdict.
-- [Conditions](../src/db/data/passport_conditions.yml) own the shared source URLs and
+- [Conditions](../src/db/data/passport_conditions.yml) own the general EU policy URL (`sources.eu_visa_policy`), shared source URLs and
   dates. Translate `passports.notes.<id>` in every locale. A review deadline calls for a
   manual check and never changes the rule automatically. Keep optional reading links separate.
 - Run the [build and import](development.md#country-data-and-translations) in order.
@@ -160,3 +160,52 @@ Use path links publicly because CloudFront strips queries on cached Guide pages.
   [Bulgarian](https://www.mfa.bg/en/services-travel/consular-services/travel-bulgaria/visa-bulgaria)
   and [Romanian](https://eviza.mae.ro/QASchengen) foreign ministries.
 - Unique existing public slugs remain URL aliases for a single code. Shared demonyms open a choice page. Missing or shared demonyms use the code as their canonical slug.
+
+## Official guidance and monthly review
+
+Add optional reading to [passport_guidance_links.xml](../src/db/data/passport_guidance_links.xml).
+Use a unique stable ID, a passport code, a publisher, a short label, the HTTPS
+URL and the date you checked the content. Use only primary sources published
+by public authorities. Exclude news sites, government news articles, blogs,
+commercial visa services and unofficial mirrors. Check both the publisher and
+the final page after redirects. A government domain alone does not establish
+that an article is guidance. For an unfamiliar host, confirm the authority
+through its government directory, for example [Palau’s embassy directory](https://www.palaugov.pw/executive-branch/ministries/state/embasies-consulates/).
+If automated access is blocked, verify the page manually before adding it.
+
+Use `passport_authority` for the traveller’s government or embassy, `eu_guidance`
+for passport-specific EU publications on europa.eu or its subdomains, and
+`destination_guidance` with a destination country code for the destination’s
+government. Prefer the traveller’s own government or embassy. Classify by publisher even
+when that embassy covers a specific destination. Only include a destination
+government page if it adds information specific to that passport, such as a
+bilateral procedure or a distinction between document types. A country name
+in a general visa table alone is insufficient. Leave unverified groups empty.
+
+The compiled catalog and reference import include these records in the revision.
+Keep mandatory condition citations in the conditions file.
+
+Run **Actions → Guidance audit → Run workflow** or run
+`RAILS_ENV=test bundle exec rails country_catalog:audit` from src. The same
+read-only check runs at 06:17 UTC on the first of each month. The job summary
+and the `guidance-audit` artifact (guidance-audit.json, format version 1)
+include the catalog revision, unique URLs, HTTP attempts, affected source IDs,
+passport codes, manual review dates and approaching or recent destination start
+dates. Download reports from successive runs to compare failures. Check the
+artifact even on a green run for blocks, redirects and upcoming deadlines.
+
+- Check annual reviews and explicit deadlines 35 days ahead. Overdue reviews
+  and reached deadlines fail the job. Inspect the current regulation, amendments
+  and official guidance before changing a review date. A successful response
+  alone never renews it. Review country dates against official announcements.
+  Unrecorded rule changes and new countries require a separate manual review.
+- A 404 or 410 gets one retry. Two missing responses fail the job. Check in
+  a browser and compare previous runs before proposing a correction. Inspect
+  redirects for generic landing pages. Access blocks, rate limits, ambiguous
+  responses and network outages are inconclusive.
+- For an agent reviewing the latest scheduled run, compare the JSON with the
+  previous run, verify the publisher and passport scope of any replacement,
+  and propose a small PR with evidence. Replace or hide a confirmed dead
+  optional link. Preserve condition citations and generic verification advice.
+  Run the catalog build and focused tests before review. No automatic edits,
+  publication or changes to eligibility or day counts.

@@ -8,9 +8,24 @@ class VisaTrackingBrowserTest < JavascriptIntegrationTest
     choose_code('IN')
     assert_checked_field 'Enable visa tracking'
     assert_no_selector '[data-condition-link]'
-    choose_code('UA')
+    choose_code('HK')
     assert_unchecked_field 'Enable visa tracking'
     assert_selector '[data-condition-link][href]'
+    assert_selector '[data-guidance-passport] a', text: 'Hong Kong Immigration Department'
+    choose_code('UA')
+    assert_selector '[data-guidance-group=eu_guidance] a', text: 'European Commission'
+    assert_no_selector '[data-guidance-group=passport_authority]'
+    choose_code('DK-FO')
+    assert_no_selector '[data-guidance-group=eu_guidance]'
+    assert_selector '[data-guidance-passport] a', text: 'Føroya Politi'
+    assert_no_selector '[data-guidance-passport] a', text: 'Hong Kong Immigration Department'
+    choose_code('GE')
+    assert_selector '[data-guidance-passport] a', text: 'Ministry of Foreign Affairs of Georgia'
+    choose_code('HK')
+    assert_no_selector '[data-guidance-passport] a', text: 'Ministry of Foreign Affairs of Georgia'
+    choose_code('IN')
+    assert_no_selector '[data-guidance-passport]'
+    choose_code('HK')
     assert_text 'Visa-free if conditions are met'
     click_button 'Save'
     assert_current_path '/en/people'
@@ -19,10 +34,10 @@ class VisaTrackingBrowserTest < JavascriptIntegrationTest
     check 'Enable visa tracking'
     %w[US DE].each do |code|
       choose_code(code)
-      assert_no_selector '[data-condition-link], [data-tracking-control]'
+      assert_no_selector '[data-guidance-passport], [data-condition-link], [data-tracking-control]'
       assert_selector '#person_visa_tracking_enabled:disabled:not(:checked)', visible: :all
     end
-    choose_code('UA')
+    choose_code('HK')
     assert_checked_field 'Enable visa tracking'
     fill_in 'person_first_name', with: ' '
     click_button 'Save'
@@ -33,6 +48,7 @@ class VisaTrackingBrowserTest < JavascriptIntegrationTest
     assert person.reload.visa_tracking?
     visit my_details_path(locale: :en)
     uncheck 'Enable visa tracking'
+    assert_selector '[data-guidance-passport] a', text: 'Hong Kong Immigration Department'
     click_button 'Save'
     assert_current_path '/en/my/visits'
     assert_equal false, person.reload.tracking_preference

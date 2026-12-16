@@ -1,9 +1,12 @@
 ---
 es:
   passports:
+    authority_links: Orientación de la autoridad que expide tu pasaporte
     conditional: Se aplican condiciones
     conditional_label: Sin visado si se cumplen las condiciones
+    destination_links: Orientación por destino
     enable_tracking: Activar seguimiento de visados
+    eu_links: Orientación de la Unión Europea
     exempt: Con este pasaporte, por lo general no se necesita visado para estancias cortas.
     exempt_label: Sin visado
     labels:

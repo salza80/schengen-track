@@ -131,7 +131,7 @@ class AboutController < ApplicationController
       "inLanguage" => I18n.locale.to_s,
       "dateModified" => @last_reviewed_date.iso8601,
       "lastReviewed" => @last_reviewed_date.iso8601,
-      "citation" => ABOUT_OFFICIAL_SOURCE_URLS,
+      "citation" => ABOUT_OFFICIAL_SOURCE_URLS + [PassportCatalog.official_guidance_url],
       "isPartOf" => {
         "@type" => "WebSite",
         "@id" => "#{CANONICAL_SITE_URL}/#website",

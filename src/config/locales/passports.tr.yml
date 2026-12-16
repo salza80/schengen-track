@@ -1,9 +1,12 @@
 ---
 tr:
   passports:
+    authority_links: Pasaportunuzu düzenleyen kurumun rehberi
     conditional: Koşullar geçerlidir
     conditional_label: Koşullar sağlanırsa vizesiz
+    destination_links: Seyahat edilecek ülkeye özel bilgiler
     enable_tracking: Vize takibini etkinleştir
+    eu_links: Avrupa Birliği rehberi
     exempt: Bu pasaportla kısa süreli kalışlar için genellikle vize gerekmez.
     exempt_label: Vizesiz
     labels:

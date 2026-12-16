@@ -97,7 +97,7 @@
       %p.mb-4
         = link_to t('about.about.exempt_countries_official_link'), t('about.about.exempt_countries_official_url'), target: :_blank
       %p.mb-4
-        = t('about.about.non_eu_visa_requirement_html', link: link_to(t('about.about.eu_visa_policy_link'), ApplicationController::EU_VISA_POLICY_SOURCE_URL, target: :_blank, rel: 'noopener noreferrer')).html_safe
+        = t('about.about.non_eu_visa_requirement_html', link: link_to(t('about.about.eu_visa_policy_link'), PassportCatalog.official_guidance_url, target: :_blank, rel: 'noopener noreferrer')).html_safe
       %h3#etias.mb-4
         = t('about.about.etias_title')
       %p.mb-4

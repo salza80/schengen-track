@@ -1,9 +1,12 @@
 ---
 pt-BR:
   passports:
+    authority_links: Orientações da autoridade emissora do seu passaporte
     conditional: Há condições
     conditional_label: Isento de visto se cumprir as condições
+    destination_links: Orientações por destino
     enable_tracking: Ativar acompanhamento de vistos
+    eu_links: Orientações da União Europeia
     exempt: Com este passaporte, em geral não é necessário visto para estadias curtas.
     exempt_label: Isento de visto
     labels:

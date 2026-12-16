@@ -15,6 +15,9 @@
       link.hidden = !data.guide;
       if (data.guide) link.href = data.guide;
       else link.removeAttribute('href');
+      settings.querySelectorAll('[data-guidance-passport]').forEach(function(group) {
+        group.hidden = !data.guide || group.dataset.guidancePassport !== option.value;
+      });
       var control = settings.querySelector('[data-tracking-control]');
       if (!control) return;
 

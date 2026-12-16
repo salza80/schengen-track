@@ -1,9 +1,12 @@
 ---
 ar:
   passports:
+    authority_links: إرشادات جهة إصدار جواز سفرك
     conditional: تسري شروط
     conditional_label: بدون تأشيرة عند استيفاء الشروط
+    destination_links: إرشادات خاصة بالوجهة
     enable_tracking: تفعيل تتبع التأشيرات
+    eu_links: إرشادات الاتحاد الأوروبي
     exempt: لا يتطلب هذا الجواز عادةً تأشيرة للإقامة القصيرة.
     exempt_label: بدون تأشيرة
     labels:

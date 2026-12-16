@@ -44,9 +44,9 @@
   <link id="cl-poland" passport_code="CL" group="destination_guidance" destination_country_code="PL"
         label="Applications to extend a visa-free stay" publisher="Polish Office for Foreigners" reviewed_on="2026-12-16"
         url="https://www.mos.cudzoziemcy.gov.pl/en/categories-information/visas-movement-free/extension-of-the-period-of-permitted-visa-free-stay/"/>
-  <link id="cn-germany-travel" passport_code="CN" group="passport_authority"
-        label="Travel advice for Germany" publisher="Embassy of China in Germany" reviewed_on="2026-12-16"
-        url="https://de.china-embassy.gov.cn/chn/lsfw/jqtz/202604/t20260429_11902381.htm"/>
+  <link id="cn-eu-schengen-visa" passport_code="CN" group="eu_guidance"
+        label="Applying for a Schengen visa (中文)" publisher="EU Delegation to China" reviewed_on="2026-12-16"
+        url="https://www.eeas.europa.eu/delegations/china/%E7%94%B3%E6%A0%B9%E7%AD%BE%E8%AF%81%E7%94%B3%E8%AF%B7%E6%B5%81%E7%A8%8B%EF%BC%9A%E5%9F%BA%E6%9C%AC%E6%8C%87%E5%8D%97_zh-hans?s=166"/>
   <link id="co-eu-waiver" passport_code="CO" group="eu_guidance"
         label="EU–Colombia short-stay visa waiver agreement" publisher="EUR-Lex" reviewed_on="2026-12-16"
         url="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=uriserv%3AOJ.L_.2015.333.01.0003.01.SPA"/>

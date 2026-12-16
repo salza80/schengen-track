@@ -17,7 +17,7 @@ class GuideLinksTest < ActionDispatch::IntegrationTest
   end
 
   test 'EU publications are separate from passport authority advice, destination links and condition citations' do
-    %w[CO DM HN LC RU SC SM UA].each do |code|
+    %w[CN CO DM HN LC RU SC SM UA].each do |code|
       passport = PassportCatalog.find_by_code(code)
       get passport_guide_path(locale: :en, passport: passport.guide_slug)
       assert_response :success

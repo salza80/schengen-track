@@ -40,7 +40,9 @@ See [CloudFront cache and forwarding rules](../deployment/docs/cloudfront.md) an
 - Visa tracking defaults on for visa-required passports and off for conditional exemptions.
   A saved choice follows the traveler. Visa-free passports, free movement and missing
   selections always disable checks. Saved records remain editable until deleted.
-  Only active tracking allows new visas, warnings and visa columns in CSV.
+  Required and conditional passports can store visas even when tracking is off.
+  Saving a visa leaves the tracking preference unchanged. Only active tracking
+  enables visa checks, warnings and visa columns in CSV.
   Deploy the nullable column and restart any app processes that cached the old schema.
 - The planner applies the current [passport classification](visa-country-data.md) to all visits.
   CSV reports Visa on Entry for the first counted date, No. Entries for that record,

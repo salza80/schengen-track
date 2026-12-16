@@ -133,7 +133,7 @@ class ApplicationController < ActionController::Base
   end
 
   def visa_creation_available?
-    (!anonymous_calculator? || calculator_passport_selected?) && current_person.visa_tracking?
+    (!anonymous_calculator? || calculator_passport_selected?) && current_person.passport&.tracking_available?
   end
 
   def visas_tab_available?

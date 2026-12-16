@@ -154,13 +154,44 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
     refute @person.visa_tracking?
   end
 
-  test 'conditional tracking gates creation but preserves access to existing records' do
+  test 'tracking off keeps visas separate from checks and links to this traveller in every locale' do
+    @person.update!(passport_category: PassportCategory.resolve('CN'), visa_tracking_enabled: false)
+    I18n.available_locales.each do |locale|
+      get private_visits_path(locale: locale)
+      assert_select '[data-planner-switch=visas]'
+      assert_select '.visa-guidance', count: 0
+      get private_visas_path(locale: locale)
+      assert_response :success
+      assert_select '.visa-guidance strong', text: I18n.t!('visas.tracking_off', locale: locale)
+      assert_select '.visa-guidance', text: /#{Regexp.escape(I18n.t!('passports.required', locale: locale))}/
+      target = edit_person_path(@person, locale: locale, anchor: 'person_visa_tracking_enabled')
+      assert_select '.visa-guidance a[href=?]:not([target])', target
+      assert_select '.visa-guidance a[href=?][target="_blank"][rel="noopener noreferrer"]', PassportCatalog.official_guidance_url,
+                    text: I18n.t!('visas.verify_rules', locale: locale)
+      assert_select '.visa-duration-note, .planner-lead', count: 0
+      assert_select '[data-action=add-visa]', count: 1
+    end
+    post visas_path(locale: :en, format: :json), params: { visa: { start_date: @start, end_date: @start + 2, no_entries: 1 } }
+    assert_response :created
+    refute @person.reload.visa_tracking?
+    get private_visas_path(locale: :en)
+    assert_select '.visa-row', count: 1
+    assert_select '.visa-guidance', count: 1
+    assert_select '.visa-dates .trip-meta-note', text: 'Validity period · 3 days'
+    assert_select '#visas caption', text: 'Saved Schengen visas'
+    assert_select '[data-action=add-visa]', count: 1
+    assert_select '.visa-duration-note', count: 0
+    refute preview.fetch('entry_info').key?('visa_status')
+    get private_days_path(locale: :en, year: 2026)
+    assert_select '.day-cell.visa-warning, .day-visa-count, .visa-guidance', count: 0
+  end
+
+  test 'conditional tracking permits storing visas without checking them' do
     change('UA')
     attrs = { start_date: @start, end_date: @trip.exit_date, no_entries: 0 }
     post visas_path(locale: :en, format: :json), params: { visa: attrs }
-    assert_response :forbidden
-    change('UA', '1')
-    post visas_path(locale: :en, format: :json), params: { visa: attrs }
+    assert_response :created
+    refute @person.reload.visa_tracking?
     record = @person.visas.sole
     change('UA', '0')
     get private_visas_path(locale: :en)
@@ -173,7 +204,10 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
     delete visa_path(record, locale: :en, format: :json)
     assert_response :no_content
     get private_visas_path(locale: :en)
-    assert_response :redirect
+    assert_response :success
+    assert_select '[data-action=add-visa]'
+    assert_select '.visa-guidance a[href="/en/about/Ukrainian#nationality"][target="_blank"]'
+    assert_select '.visa-guidance', text: /Visa-free if conditions are met/
   end
 
   test 'a same-day internal transfer before departure uses only one entry everywhere' do

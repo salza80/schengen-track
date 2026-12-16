@@ -30,6 +30,4 @@
           %i.fa.fa-plus.me-1{'aria-hidden': 'true'}
           = t('visits.add_visa')
 
-= render 'shared/passport_notice'
-- if current_person.passport&.tracking_available? && !current_person.visa_tracking?
-  %small.d-block.text-muted.mb-2= t('passports.unchecked')
+= render 'shared/passport_notice' unless active_view == 'visas'

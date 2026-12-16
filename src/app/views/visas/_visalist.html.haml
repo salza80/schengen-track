@@ -32,7 +32,7 @@
                   %span.text-nowrap= l(visa.start_date, format: :travel)
                   = " #{t('visas.to')} "
                   %span.text-nowrap= l(visa.end_date, format: :travel)
-                %small.trip-meta-note= "#{duration_days} #{t('visits.days')}"
+                %small.trip-meta-note= "#{t('visas.validity_period')} · #{duration_days} #{t('visits.days')}"
               %td.visa-entries
                 - if visa.entry_limit.nil?
                   %span.text-warning-emphasis= t('visas.check_limit')

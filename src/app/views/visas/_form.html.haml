@@ -22,4 +22,5 @@
     = f.label :no_entries, class: 'form-label'
     = f.number_field :no_entries, class: 'form-control', min: 0, aria: { invalid: (true if @visa.errors[:no_entries].any?) }
     .form-text= t('common.multi_unlimited_entries')
-  %p.form-text.visa-duration-note.mb-0= t('visas.duration_note')
+  - if current_person.visa_tracking?
+    %p.form-text.visa-duration-note.mb-0= t('visas.duration_note')

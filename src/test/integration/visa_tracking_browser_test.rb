@@ -1,6 +1,26 @@
 require 'test_helper'
 
 class VisaTrackingBrowserTest < JavascriptIntegrationTest
+  test 'a traveller can store a visa and reach the disabled setting from the Visas tab' do
+    person = people(:sally_person)
+    person.update!(passport_category: PassportCategory.resolve('CN'), visa_tracking_enabled: false)
+    person.visas.delete_all
+    user_login
+    visit private_visits_path(locale: :en)
+    find('[data-planner-switch=visas]').click
+    assert_selector '.visa-guidance', text: 'Visa tracking is off'
+    find('[data-action=add-visa]').click
+    assert_selector '#visaModal.show #visa_start_date'
+    fill_in 'visa_start_date', with: Date.new(2027, 1, 1)
+    fill_in 'visa_end_date', with: Date.new(2027, 3, 31)
+    fill_in 'visa_no_entries', with: '2'
+    find('#saveVisaButton').click
+    assert_selector '.visa-row'
+    refute person.reload.visa_tracking?
+    find('.visa-guidance a[href*="person_visa_tracking_enabled"]').click
+    assert_unchecked_field 'Enable visa tracking'
+  end
+
   test 'the passport changes defaults and shows the Guide only for conditional passports' do
     person = people(:sally_person)
     user_login

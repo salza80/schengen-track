@@ -10,12 +10,17 @@ pt-BR:
       no_entries: Nº de Entradas
     duration_note: O acompanhamento verifica apenas as datas e as entradas. Confira o tempo de permanência permitido no seu visto.
     edit_title: Editar Visto Schengen
-    list_caption: Lista de Vistos Schengen para usar no cálculo.
+    list_caption: Vistos Schengen salvos
     no_visas: Nenhum visto ainda
+    optional_tracking: Salvar vistos é opcional. Ative o acompanhamento para verificar as datas de validade e o número de entradas permitidas.
     page_description: Adicione as datas de validade e o limite de entradas do seu visto Schengen para verificar suas viagens planejadas.
     page_title: Vistos Schengen
+    passport_guidance: Orientações para este passaporte
     saved_only: Você pode gerenciar os vistos salvos aqui. Para o passaporte selecionado, a calculadora só conta os dias.
     status_active: Dentro do período
     status_expired: Expirado
     status_upcoming: Próximo
     to: até
+    tracking_off: O acompanhamento de vistos está desativado
+    validity_period: Período de validade
+    verify_rules: Confira os requisitos oficiais antes de viajar

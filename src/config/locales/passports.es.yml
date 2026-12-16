@@ -30,5 +30,4 @@ es:
     required: Con este pasaporte, por lo general se necesita un visado Schengen de corta estancia.
     required_label: Visado obligatorio
     source: Fuente oficial
-    unchecked: Visado sin comprobar
     verify: Estas indicaciones se refieren a pasaportes ordinarios y estancias cortas. Los requisitos pueden variar según tu situación. Consulta las normas oficiales antes de viajar.

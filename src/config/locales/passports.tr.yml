@@ -30,5 +30,4 @@ tr:
     required: Bu pasaportla kısa süreli kalışlar için genellikle Schengen vizesi gerekir.
     required_label: Vize gerekli
     source: Resmî kaynak
-    unchecked: Vize kontrol edilmedi
     verify: Bu bilgiler umuma mahsus pasaportlarla yapılan kısa süreli seyahatler içindir. Koşullar durumunuza göre değişebilir. Seyahatten önce resmî kuralları kontrol edin.

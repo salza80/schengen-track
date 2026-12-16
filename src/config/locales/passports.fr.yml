@@ -30,5 +30,4 @@ fr:
     required: Avec ce passeport, un visa Schengen de court séjour est généralement nécessaire.
     required_label: Visa requis
     source: Source officielle
-    unchecked: Visa non vérifié
     verify: Ces indications concernent les passeports ordinaires et les courts séjours. Les règles peuvent varier selon votre situation. Consultez les sources officielles avant de voyager.

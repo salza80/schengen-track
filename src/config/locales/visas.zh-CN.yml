@@ -10,12 +10,17 @@ zh-CN:
       no_entries: 无条目
     duration_note: 签证跟踪仅核对日期和入境次数。请查看签证上允许的停留天数。
     edit_title: 编辑申根签证
-    list_caption: 用于计算的申根签证列表。
+    list_caption: 已保存的申根签证
     no_visas: 还没有签证
+    optional_tracking: 您可以选择是否保存签证。开启跟踪即可检查签证有效期和允许入境的次数。
     page_description: 添加您的申根签证有效期和入境次数限制，以检查计划行程是否合规。
     page_title: 申根签证
+    passport_guidance: 此护照的相关指南
     saved_only: 您可以在此管理已保存的签证。对于当前选择的护照，计算器仅计算停留天数。
     status_active: 日期范围内
     status_expired: 已过期
     status_upcoming: 即将生效
     to: 至
+    tracking_off: 签证跟踪已关闭
+    validity_period: 有效期
+    verify_rules: 出行前请查阅官方要求

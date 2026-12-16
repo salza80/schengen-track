@@ -21,6 +21,35 @@ class VisaTrackingBrowserTest < JavascriptIntegrationTest
     assert_unchecked_field 'Enable visa tracking'
   end
 
+  test 'passport and tracking use the traveller form columns and fit on mobile' do
+    person = people(:sally_person)
+    person.update!(passport_category: PassportCategory.resolve('CN'))
+    user_login
+    [edit_person_path(person, locale: :en), my_details_path(locale: :en)].each do |path|
+      visit path
+      assert_selector '[data-passport-settings] label.col-form-label', exact_text: 'Passport'
+      assert_selector '[data-tracking-control] label.col-form-label', exact_text: 'Enable visa tracking'
+      [1400, 390].each do |width|
+        page.current_window.resize_to(width, 900)
+        assert page.evaluate_script(<<~JS), "#{path} at #{width}px"
+          (() => {
+            const row = document.querySelector('[data-tracking-control]');
+            const label = row.querySelector('label').getBoundingClientRect();
+            const box = row.querySelector('[type=checkbox]').getBoundingClientRect();
+            const passport = document.querySelector('[data-passport-settings] select').getBoundingClientRect();
+            return box.left >= label.right && box.right <= innerWidth &&
+              box.top >= label.top && box.bottom <= label.bottom &&
+              (innerWidth < 576 || Math.abs(box.left - passport.left) < 1);
+          })()
+        JS
+      end
+      find('[data-tracking-control] label').click
+      assert_unchecked_field 'Enable visa tracking'
+    end
+  ensure
+    page.current_window.resize_to(1400, 900)
+  end
+
   test 'the passport changes defaults and shows the Guide only for conditional passports' do
     person = people(:sally_person)
     user_login

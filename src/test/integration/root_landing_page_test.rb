@@ -42,22 +42,19 @@ class RootLandingPageTest < ActionDispatch::IntegrationTest
     assert_select 'meta[property="og:image"][content*="og-card"]'
     assert_select 'meta[name="twitter:image"][content*="og-card"]'
     assert_select 'meta[name="twitter:creator"][content="@salza80"]'
-    assert_select 'footer a[href="https://www.facebook.com/schengencalculator"]'
-    assert_select 'footer a[href="https://x.com/salza80"][aria-label="X"]', count: 1, text: /\A\s*\z/ do
-      assert_select 'i.fa-x-twitter[aria-hidden="true"]', count: 1
-    end
-    assert_select 'footer a[href="https://www.linkedin.com/in/sally-m-15793532"]'
+    facebook = 'https://www.facebook.com/schengencalculator'
+    support = 'https://www.buymeacoffee.com/smclean17d'
+    assert_equal [facebook, support], css_select('footer a[href^="https://"]').map { |link| link['href'] }
+    assert_select 'footer a[href=?][target="_blank"] i.fa-facebook', facebook
     org = schemas.find { |s| s['@type'] == 'Organization' }
-    assert_includes org['sameAs'], 'https://www.facebook.com/schengencalculator'
-    assert_includes org['sameAs'], 'https://x.com/salza80'
-    assert_includes org['sameAs'], 'https://www.linkedin.com/in/sally-m-15793532'
-    assert_includes org['sameAs'], 'https://github.com/salza80'
+    assert_equal [facebook], org['sameAs']
 
     get '/en/privacy'
     assert_response :success
-    assert_select 'a[href="https://www.linkedin.com/in/sally-m-15793532"]'
-    assert_select 'a[href="https://x.com/salza80"]'
-    assert_select 'a[href="https://github.com/salza80"]'
+    assert_select 'main a[href="https://www.linkedin.com/in/sally-m-15793532"]'
+    assert_select 'main a[href="https://x.com/salza80"]'
+    assert_select 'main a[href="https://github.com/salza80"]'
+    assert_select 'main a[href=?][target="_blank"] img[alt="Buy Me A Coffee"]', support
 
     get '/en/about'
     assert_response :success

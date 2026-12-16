@@ -64,13 +64,7 @@ module ApplicationHelper
         "@type" => "ImageObject",
         "url" => canonical_social_image_url
       },
-      "sameAs" => [
-        "https://www.facebook.com/schengencalculator",
-        "https://x.com/salza80",
-        "https://www.linkedin.com/in/sally-m-15793532",
-        "https://github.com/salza80",
-        "https://www.buymeacoffee.com/smclean17d"
-      ]
+      "sameAs" => ["https://www.facebook.com/schengencalculator"]
     }.to_json.html_safe
   end
 

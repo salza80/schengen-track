@@ -54,5 +54,7 @@
           = link_to 'X', 'https://x.com/salza80', target: '_blank', rel: 'noopener noreferrer'
           ·
           = link_to 'GitHub', 'https://github.com/salza80', target: '_blank', rel: 'noopener noreferrer'
+      .mb-3
+        = render 'shared/support_button', height: 40
       %p= t('about.privacy.questions_comments_content')
       %p= mail_to 'support@schengen-calculator.com'

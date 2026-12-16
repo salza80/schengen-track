@@ -24,7 +24,7 @@ MCP-capable agents may connect to the hosted MCP endpoint and call the `create_s
 
 ## Agent Input Format
 
-Use the passport category code for `user.nationality` (for example US, GB or GB-BOTC). Ask which passport the traveller will use if unclear. Never infer it from residence, destination or birthplace. Use uppercase two-letter destination codes for trips. Dates must be `YYYY-MM-DD`; both entry and exit dates count as Schengen days when the visited country is in Schengen.
+Use the passport category code for `user.passport` (for example US, GB or GB-BOTC). Ask which passport the traveller will use if unclear. Never infer it from residence, destination or birthplace. Use uppercase two-letter destination codes for trips. Dates must be `YYYY-MM-DD`; both entry and exit dates count as Schengen days when the visited country is in Schengen.
 
 Working example:
 
@@ -33,7 +33,7 @@ Working example:
   "user": {
     "first_name": "Sam",
     "last_name": "Traveler",
-    "nationality": "US"
+    "passport": "US"
   },
   "trips": [
     {
@@ -59,7 +59,7 @@ For MCP clients, use `list_supported_passports` or `schengen://supported-passpor
 - Calculating remaining days under the rolling 90/180-day rule.
 - Supporting both visa-exempt travellers and travellers with short-stay Schengen visas.
 - Helping users remember which countries count toward the Schengen Area.
-- Offering nationality-oriented pages for common traveller groups, such as American, British, Australian, Canadian, Brazilian, Japanese, South Korean, Singaporean, Israeli, and New Zealander travellers.
+- Offering passport-oriented pages for common traveller groups, such as American, British, Australian, Canadian, Brazilian, Japanese, South Korean, Singaporean, Israeli, and New Zealander travellers.
 
 ## Important Limitations
 

@@ -1,11 +1,11 @@
-.planner-nationality-card.mt-4
+.planner-passport-card.mt-4
   %h1.h4= current_person.full_name
-  = form_with url: update_nationality_person_path(current_person, locale: I18n.locale), method: :patch, local: true do
+  = form_with url: update_passport_person_path(current_person, locale: I18n.locale), method: :patch, local: true do
     = hidden_field_tag :destination, controller_name
     - if controller_name == 'days'
       - %i[year month day].each do |key|
         = hidden_field_tag key, params[key] if params[key].present?
     = label_tag :required_passport, t('passports.picker'), class: 'form-label'
-    = select_tag :nationality_code, options_from_collection_for_select(PassportCatalog.all, :code, :name), id: 'required_passport', class: 'form-select', prompt: t('common.select_nationality'), required: true
+    = select_tag :passport_code, options_from_collection_for_select(PassportCatalog.all, :code, :name), id: 'required_passport', class: 'form-select', prompt: t('common.select_passport'), required: true
     = submit_tag t('common.continue'), class: 'btn btn-primary mt-3'
   = link_to t('common.manage_people'), people_path(locale: I18n.locale), class: 'd-block mt-3'

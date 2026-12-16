@@ -131,8 +131,8 @@
           var openType = continuation.get('open');
           continuation.delete('open');
           window.history.replaceState({}, '', window.location.pathname + (continuation.toString() ? '?' + continuation.toString() : ''));
-          if (openType === 'trip' && $('#visitModal').is('[data-nationality-required]')) {
-            var inlineForm = document.querySelector('.planner-nationality-card form.calculator-nationality-form');
+          if (openType === 'trip' && $('#visitModal').is('[data-passport-required]')) {
+            var inlineForm = document.querySelector('.planner-passport-card form.calculator-passport-form');
             if (inlineForm && !inlineForm.querySelector('input[name="open"]')) {
               var hiddenOpen = document.createElement('input');
               hiddenOpen.type = 'hidden';
@@ -241,7 +241,7 @@
     },
 
     openAddVisitModal: function() {
-      if ($('#visitModal').is('[data-nationality-required]')) {
+      if ($('#visitModal').is('[data-passport-required]')) {
         $('#deleteVisitButton').hide();
         $('#visitModal').modal('show');
         if (this.formRequest) this.formRequest.abort();

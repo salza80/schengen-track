@@ -14,7 +14,7 @@ es:
     calculator_service_unavailable: La calculadora no está disponible temporalmente. Inténtalo de nuevo más tarde.
     calendar: Calendario
     cancel: Cancelar
-    choose_nationality: Elige tu pasaporte
+    choose_passport: Elige tu pasaporte
     confirm_delete: Confirmar Eliminación
     continue: Continuar
     country: País
@@ -29,7 +29,7 @@ es:
     guest_traveler: Viajero invitado
     guide: Guía
     home: Inicio
-    invalid_nationality: Selecciona una nacionalidad válida.
+    invalid_passport: Selecciona un pasaporte válido.
     keep_plans_description: Tus viajes se guardan temporalmente para este navegador. El registro gratuito transfiere viajeros, viajes y visados para acceder desde otros dispositivos. Si inicias sesión en una cuenta existente, quedan separados.
     keep_plans_title: Conserva tus planes de viaje
     log_out: Cerrar sesión
@@ -38,19 +38,19 @@ es:
     manage_account: Gestionar cuenta
     manage_people: Gestionar viajeros
     multi_unlimited_entries: "(introduce 0 para entradas múltiples/ilimitadas)"
-    nationality_help: Tu nacionalidad determina qué reglas de Schengen y controles de visado se muestran.
-    nationality_summary: 'Nacionalidad: %{nationality}'
     'no': 'No'
     no_account_signed_in: Sin cuenta iniciada
     of: de
     or: o
+    passport_help: Tu pasaporte determina qué reglas de Schengen y controles de visado se muestran.
+    passport_summary: 'Pasaporte: %{passport}'
     person_not_set: Sin definir
     planner: Planificador
     privacy_policy: Política de Privacidad
     register_to_save: Regístrate para conservar tus planes
     save: Guardar
     schengen_calculator: Calculadora Schengen
-    select_nationality: Elige tu pasaporte
+    select_passport: Elige tu pasaporte
     signed_in_account: Sesión iniciada
     skip_to_content: Saltar al contenido principal
     to: hasta
@@ -59,7 +59,6 @@ es:
     traveler_settings: Ajustes del viajero
     trips: Viajes
     'true': Sí
-    update_nationality: Actualizar nacionalidad
     visas: Visados
     'yes': Sí
   continents:
@@ -140,13 +139,12 @@ es:
       person:
         first_name: Nombre
         last_name: Apellido
-        nationality_id: Nacionalidad
+        passport_code: Pasaporte
       user:
         email: Correo electrónico
         first_name: Nombre
         last_name: Apellido
-        nationality: Nacionalidad
-        nationality_id: Nacionalidad
+        passport_code: Pasaporte
         password: Contraseña
         password_confirmation: Confirmación de contraseña
       visa:
@@ -165,8 +163,8 @@ es:
         heading:
           one: "%{count} error impidió guardar a esta persona:"
           other: "%{count} errores impidieron guardar a esta persona:"
-      nationality_placeholder: Selecciona una nacionalidad
       optional_hint: Opcional
+      passport_placeholder: Selecciona un pasaporte
       required_hint: Obligatorio
     index:
       delete_person_warning: "¿Estás seguro de que deseas eliminar a %{person}? Esta acción no se puede deshacer."
@@ -185,7 +183,7 @@ es:
         columns:
           actions: Acciones
           name: Nombre
-          nationality: Nacionalidad
+          passport: Pasaporte
           status: Estado
         make_primary:
           aria: Convertir a %{name} en principal

@@ -12,7 +12,7 @@ pt-BR:
       button_text: Abrir o Calendário Schengen
       calculation_description:
         paragraph: Se a regra de 90 dias em 180 se aplica a você, a calculadora conta os dias passados no Espaço Schengen em cada período móvel de 180 dias. Compare datas de entrada e saída para ver os dias disponíveis.
-      calculator_description: Entenda a regra móvel de 90/180 dias, consulte os requisitos de visto por nacionalidade e planeje suas viagens ao espaço Schengen.
+      calculator_description: Entenda a regra móvel de 90/180 dias, consulte os requisitos de visto por passaporte e planeje suas viagens ao espaço Schengen.
       contents_title: Conteúdo
       countries_in_schengen: 'Os países na área Schengen incluem: Áustria, Bélgica, Bulgária, Croácia, República Tcheca, Dinamarca, Estônia, Finlândia, França, Alemanha, Grécia, Hungria, Islândia, Itália, Letônia, Liechtenstein, Lituânia, Luxemburgo, Malta, Países Baixos, Noruega, Polônia, Portugal, Romênia, Eslováquia, Eslovênia, Espanha, Suécia, Suíça.'
       country_separator: ", "
@@ -47,7 +47,7 @@ pt-BR:
           visa: 'Visto:'
           visa_days_over_stay: 'Visa Dias de Permanência Excessiva:'
           visa_days_over_stay_description: O número de dias na Área Schengen sem permissão do seu visto. Você não inseriu um visto, você saiu após a data final do visto, ou você entrou na Área Schengen mais vezes do que o permitido no Visto.
-          visa_description: Isso se aplica apenas a viajantes que precisam de um visto Schengen de curta duração de entrada única ou múltipla. As opções de visto aparecem depois que você seleciona sua nacionalidade e somente quando são necessárias.
+          visa_description: Isso se aplica apenas a viajantes que precisam de um visto Schengen de curta duração de entrada única ou múltipla. As opções de visto aparecem depois que você seleciona seu passaporte e somente quando são necessárias.
       disclaimer:
         description: Por favor, leia o %{link} antes de usar a Calculadora Schengen.
         link_text: Aviso Legal
@@ -116,14 +116,14 @@ pt-BR:
       how_to_use:
         entry_methods_note: Busca precisão? Use a página Viagens para informar as datas exatas de entrada e saída ou clique em qualquer dia do calendário para adicionar ou ajustar uma viagem — as duas visualizações permanecem sincronizadas.
         people:
-          description: Você pode rastrear viagens para várias pessoas usando a mesma conta. Use o seletor de pessoas no topo da página para adicionar e alternar entre diferentes viajantes. Cada pessoa pode ter sua própria nacionalidade, viagens e informações de visto. Isso é útil para famílias ou ao gerenciar viagens para várias pessoas.
+          description: Você pode rastrear viagens para várias pessoas usando a mesma conta. Use o seletor de pessoas no topo da página para adicionar e alternar entre diferentes viajantes. Cada pessoa pode ter seu próprio passaporte, viagens e informações de visto. Isso é útil para famílias ou ao gerenciar viagens para várias pessoas.
           title: 'Múltiplas Pessoas:'
         step_1:
-          description: Selecione sua nacionalidade na página Viagens. Se você começar por Adicionar viagem, a calculadora solicitará a nacionalidade antes de mostrar o formulário. Quando já existir um perfil de visitante ou uma conta, você poderá alterá-la nas configurações do viajante.
-          summary: Escolha sua nacionalidade
+          description: Selecione seu passaporte na página Viagens. Se você começar por Adicionar viagem, a calculadora solicitará o passaporte antes de mostrar o formulário. Quando já existir um perfil de visitante ou uma conta, você poderá alterá-lo nas configurações do viajante.
+          summary: Escolha seu passaporte
           title: 'Etapa 1:'
         step_2:
-          description: Se necessário, informe os dados do seu visto Schengen de curta duração. A seção Vistos aparece depois que você seleciona sua nacionalidade e somente quando é necessária.
+          description: Se necessário, informe os dados do seu visto Schengen de curta duração. A seção Vistos aparece depois que você seleciona seu passaporte e somente quando é necessária.
           summary: Adicione seu visto, se necessário
           title: 'Etapa 2:'
         step_3:
@@ -155,13 +155,13 @@ pt-BR:
           title: Países fora da Área Schengen
         title: Limitações
       more_information_link: Orientações do GOV.UK para viajar ao Espaço Schengen
-      nationality_dependent_visa_requirement: Passaportes comuns geralmente isentos de visto para estadias curtas
-      nationality_requirements_link: Requisitos Schengen para minha nacionalidade
-      nationality_section:
-        heading: Requisitos de entrada e duração de estadia turística Schengen / Europa para minha nacionalidade
       new_definition_as_of_2013: Nova definição desde 2013
-      non_eu_visa_requirement_html: A necessidade de visto Schengen de curta duração depende da sua nacionalidade. Consulte as %{link} para ver as listas oficiais e isenções.
+      non_eu_visa_requirement_html: A necessidade de visto Schengen de curta duração depende do seu passaporte. Consulte as %{link} para ver as listas oficiais e isenções.
       on_this_page: Nesta página
+      passport_dependent_visa_requirement: Passaportes comuns geralmente isentos de visto para estadias curtas
+      passport_requirements_link: Requisitos Schengen para meu passaporte
+      passport_section:
+        heading: Requisitos de entrada e duração de estadia turística Schengen / Europa para meu passaporte
       rule_summary: A maioria dos viajantes de curta duração pode permanecer até 90 dias no espaço Schengen dentro de qualquer período móvel de 180 dias. Tanto o dia de entrada quanto o de saída contam, e sair não zera a contagem.
       schengen_area_description: A Área Schengen compreende 29 países europeus sem fronteiras internas. Cidadãos, bem como muitos nacionais de fora da UE, viajantes a negócios e turistas, podem circular livremente sem controles de fronteira internos. Desde 1985, ela se expandiu para incluir quase todos os Estados da UE e alguns países associados de fora da UE.
       schengen_area_link: O que é a Área Schengen
@@ -228,8 +228,8 @@ pt-BR:
       headline_accent: ainda lhe restam?
       headline_prefix: Quantos dias Schengen
       lead: Informe viagens passadas e planejadas para ver quantos dias Schengen você ainda tem.
-      nationality_heading: Preciso de visto Schengen?
       open_calendar: Abrir o calendário
+      passport_heading: Preciso de visto Schengen?
       primary_cta: Adicionar sua primeira viagem
       read_full_guide: Ler o guia completo 90/180
       returning_cta: Ir para meu planejador
@@ -247,7 +247,7 @@ pt-BR:
       secondary_cta: Testar um exemplo
       see_all_faqs: Ver todas as perguntas frequentes
     link: Sobre
-    nationality:
+    passport:
       calculation_description: |
         Pessoas de %{country} usam o cálculo Schengen para determinar por quanto tempo podem permanecer na zona Schengen.
         A regra é definida como:

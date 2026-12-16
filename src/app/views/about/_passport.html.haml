@@ -1,5 +1,5 @@
-.nationality-result-card
-  %h3= t('about.nationality.short_stay_heading', country: @country.name)
+.passport-result-card
+  %h3= t('about.passport.short_stay_heading', country: @country.name)
   %p.mb-4
     = @country.guidance_message
   - if @conditions.any?
@@ -13,9 +13,9 @@
     = link_to t('about.about.eu_visa_policy_link'), PassportCatalog::OFFICIAL_GUIDANCE_URL, target: '_blank', rel: 'noopener noreferrer'
 
   - unless @country.freedom_of_movement
-    %h4= t('about.nationality.length_of_stay_calculation_title', nationality_plural: @country.guide_nationality_plural)
+    %h4= t('about.passport.length_of_stay_calculation_title', nationality_plural: @country.guide_nationality_plural)
     %p.mb-4
-      = raw(t('about.nationality.calculation_description', country: @country.name, european_commision_link: link_to(t('about.nationality.european_commision_link'), 'https://home-affairs.ec.europa.eu/policies/schengen/border-crossing_en')))
+      = raw(t('about.passport.calculation_description', country: @country.name, european_commision_link: link_to(t('about.passport.european_commision_link'), 'https://home-affairs.ec.europa.eu/policies/schengen/border-crossing_en')))
 
   %h4#additional= t('about.about.additional_requirements.heading')
   %p.mb-0= t('about.about.additional_requirements.description')

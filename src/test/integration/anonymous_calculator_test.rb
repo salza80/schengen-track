@@ -4,7 +4,7 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
 
   test 'exempt guests cannot open or create a visa directly' do
-    patch calculator_preferences_path(locale: :en), params: { nationality_code: 'AU', destination: 'trips' }
+    patch calculator_preferences_path(locale: :en), params: { passport_code: 'AU', destination: 'trips' }
     get new_visa_path(locale: :en, format: :json), xhr: true
     assert_response :forbidden
     assert_no_difference(['User.count', 'Person.count', 'Visa.count']) do
@@ -61,7 +61,7 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
 
   test 'conditional passports show the limitation before a guest saves a visit' do
     %w[TW HK UA DK-FO].each do |code|
-      patch calculator_preferences_path(locale: :en, format: :json), params: { nationality_code: code }
+      patch calculator_preferences_path(locale: :en, format: :json), params: { passport_code: code }
       get new_visit_path(locale: :en, format: :json), xhr: true
       assert_response :success
       form = Nokogiri::HTML.fragment(response.parsed_body['html'])
@@ -71,9 +71,9 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
   end
 
   test 'an anonymous draft previews its full stay without allocating a user or traveler' do
-    %w[AU IN].each do |nationality|
+    %w[AU IN].each do |passport|
       assert_no_difference(['User.count', 'Person.count', 'Visit.count']) do
-        patch calculator_preferences_path(locale: :en, format: :json), params: { nationality_code: nationality }
+        patch calculator_preferences_path(locale: :en, format: :json), params: { passport_code: passport }
         get max_stay_info_visits_path(locale: :en, format: :json), params: {
           date: '2027-04-01', exit_date: '2027-04-30', country_code: 'DE'
         }
@@ -85,11 +85,11 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test 'calendar nationality selection and dated form load use JSON without allocating a guest' do
+  test 'calendar passport selection and dated form load use JSON without allocating a guest' do
     assert_no_difference(['User.count', 'Person.count', 'Visit.count']) do
       queries = capture_database_queries do
         patch calculator_preferences_path(locale: :en, format: :json), params: {
-          nationality_code: 'IN', destination: 'calendar'
+          passport_code: 'IN', destination: 'calendar'
         }, xhr: true
         assert_response :success
         assert_equal true, response.parsed_body['selected']
@@ -109,16 +109,16 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
     assert_match(/private, no-store/, response.headers['Cache-Control'])
   end
 
-  test 'invalid JSON nationality stays in the dialog and keeps the previous preference' do
-    patch calculator_preferences_path(locale: :en, format: :json), params: { nationality_code: 'IN' }, xhr: true
-    patch calculator_preferences_path(locale: :en, format: :json), params: { nationality_code: 'invalid' }, xhr: true
+  test 'invalid JSON passport stays in the dialog and keeps the previous preference' do
+    patch calculator_preferences_path(locale: :en, format: :json), params: { passport_code: 'IN' }, xhr: true
+    patch calculator_preferences_path(locale: :en, format: :json), params: { passport_code: 'invalid' }, xhr: true
     assert_response :unprocessable_entity
-    assert_equal I18n.t('common.invalid_nationality'), response.parsed_body['error']
-    assert_equal 'IN', session[:calculator_nationality_code]
+    assert_equal I18n.t('common.invalid_passport'), response.parsed_body['error']
+    assert_equal 'IN', session[:calculator_passport_code]
   end
 
   test 'a JSON first save refreshes calculated days through the uncached private fragment' do
-    patch calculator_preferences_path(locale: :en, format: :json), params: { nationality_code: 'US' }, xhr: true
+    patch calculator_preferences_path(locale: :en, format: :json), params: { passport_code: 'US' }, xhr: true
     assert_difference(['User.count', 'Person.count', 'Visit.count'], 1) do
       post visits_path(locale: :en, format: :json), params: {
         visit: { entry_date: '2027-01-10', exit_date: '2027-01-15', country_code: 'DE' }
@@ -165,7 +165,7 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
     assert_not_includes response_cookie_headers, 'cache_country_guest='
 
     patch calculator_preferences_path(locale: :en), params: {
-      nationality_code: 'IN',
+      passport_code: 'IN',
       destination: 'trips'
     }
     assert_not_includes response_cookie_headers, 'cache_country_guest='
@@ -190,10 +190,10 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test 'nationality selection and first trip form use the static country catalogue without SQL' do
+  test 'passport selection and first trip form use the static country catalogue without SQL' do
     queries = capture_database_queries do
       patch calculator_preferences_path(locale: :en), params: {
-        nationality_code: 'IN',
+        passport_code: 'IN',
         destination: 'trips'
       }
       get new_visit_path(locale: :en, format: :json), xhr: true
@@ -205,10 +205,10 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
     assert_includes response.body, 'visit_country_search'
   end
 
-  test 'nationality preference survives calendar redirect without creating records' do
+  test 'passport preference survives calendar redirect without creating records' do
     assert_no_difference(['User.count', 'Person.count']) do
       patch calculator_preferences_path(locale: :en), params: {
-        nationality_code: 'IN',
+        passport_code: 'IN',
         destination: 'calendar',
         year: 2027,
         month: 4,
@@ -219,16 +219,16 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
     assert_redirected_to private_days_path(locale: :en, year: '2027', month: '4', day: '12')
     follow_redirect!
     assert_equal '1', cookies[:has_calculator_session]
-    assert_select 'select[name="nationality_code"]', count: 0
+    assert_select 'select[name="passport_code"]', count: 0
 
     get private_visits_path(locale: :en)
-    assert_select 'select[name="nationality_code"] option[selected]', text: countries(:India).localized_name
-    assert_select 'select[name="nationality_code"] option[value=""]', count: 0
+    assert_select 'select[name="passport_code"] option[selected]', text: countries(:India).localized_name
+    assert_select 'select[name="passport_code"] option[value=""]', count: 0
   end
 
   test 'first valid trip creates one guest and selected primary person atomically' do
     patch calculator_preferences_path(locale: :en), params: {
-      nationality_code: 'IN',
+      passport_code: 'IN',
       destination: 'trips'
     }
 
@@ -243,7 +243,7 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
     assert_redirected_to private_visits_path(locale: :en)
   end
 
-  test 'valid trip without an explicit nationality does not create calculator records' do
+  test 'valid trip without an explicit passport does not create calculator records' do
     assert_no_difference(['User.count', 'Person.count', 'Visit.count']) do
       post visits_path(locale: :en), params: {
         visit: { entry_date: '2027-01-10', exit_date: '2027-01-15', country_id: countries(:Germany).id }
@@ -254,7 +254,7 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
     assert_nil session[:guest_user_id]
   end
 
-  test 'stale anonymous trip form signals that the nationality step is required' do
+  test 'stale anonymous trip form signals that the passport step is required' do
     assert_no_difference(['User.count', 'Person.count', 'Visit.count']) do
       post visits_path(locale: :en, format: :json), params: {
         visit: { entry_date: '2027-01-10', exit_date: '2027-01-15', country_id: countries(:Germany).id }
@@ -267,7 +267,7 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
 
   test 'first valid visa creates one guest and visa' do
     patch calculator_preferences_path(locale: :en), params: {
-      nationality_code: 'IN',
+      passport_code: 'IN',
       destination: 'trips'
     }
 
@@ -281,7 +281,7 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
     assert User.where(guest: true).order(:id).last.people.find_by!(is_primary: true).visas.exists?
   end
 
-  test 'valid visa without an explicit nationality does not create calculator records' do
+  test 'valid visa without an explicit passport does not create calculator records' do
     assert_no_difference(['User.count', 'Person.count', 'Visa.count']) do
       post visas_path(locale: :en), params: {
         visa: { start_date: '2027-01-01', end_date: '2027-06-01', no_entries: 1 }
@@ -294,7 +294,7 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
 
   test 'invalid first save rolls back guest and person' do
     patch calculator_preferences_path(locale: :en), params: {
-      nationality_code: 'IN',
+      passport_code: 'IN',
       destination: 'trips'
     }
 
@@ -310,41 +310,41 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
 
   test 'invalid preference leaves prior selection unchanged' do
     patch calculator_preferences_path(locale: :en), params: {
-      nationality_code: 'IN',
+      passport_code: 'IN',
       destination: 'trips'
     }
     patch calculator_preferences_path(locale: :en), params: {
-      nationality_code: 'not-a-country',
+      passport_code: 'not-a-country',
       destination: 'trips'
     }
     follow_redirect!
 
-    assert_select 'select[name="nationality_code"] option[selected]', text: countries(:India).localized_name
+    assert_select 'select[name="passport_code"] option[selected]', text: countries(:India).localized_name
   end
 
-  test 'fresh Trips page uses unique IDs for the page and modal nationality controls' do
+  test 'fresh Trips page uses unique IDs for the page and modal passport controls' do
     get visits_path(locale: :en)
 
-    assert_select '#calculator_nationality_selector', count: 1
-    assert_select '#calculator_nationality_selector[required] option:first-child[value=""]', text: I18n.t('common.select_nationality')
-    assert_select '#calculator_nationality_selector option[selected]', count: 0
-    assert_select 'label[for="calculator_nationality_selector"]', count: 1
-    assert_select '#calculator_nationality_step', count: 1
-    assert_select '#calculator_nationality_step[required] option:first-child[value=""]', text: I18n.t('common.select_nationality')
-    assert_select '#calculator_nationality_step option[selected]', count: 0
-    assert_select 'label[for="calculator_nationality_step"]', count: 1
+    assert_select '#calculator_passport_selector', count: 1
+    assert_select '#calculator_passport_selector[required] option:first-child[value=""]', text: I18n.t('common.select_passport')
+    assert_select '#calculator_passport_selector option[selected]', count: 0
+    assert_select 'label[for="calculator_passport_selector"]', count: 1
+    assert_select '#calculator_passport_step', count: 1
+    assert_select '#calculator_passport_step[required] option:first-child[value=""]', text: I18n.t('common.select_passport')
+    assert_select '#calculator_passport_step option[selected]', count: 0
+    assert_select 'label[for="calculator_passport_step"]', count: 1
     assert_select 'form[data-csrf-bootstrap-url="/en/csrf_token"]', count: 2
     assert_select 'input[name="authenticity_token"]', count: 0
     assert_select '[data-action="add-visa"]', count: 0
-    assert_select '#nationality_code, #destination', count: 0
+    assert_select '#passport_code, #destination', count: 0
     assert_select '.guest-registration-card', count: 0
   end
 
-  test 'persisted guests and signed-in users skip the nationality step' do
+  test 'persisted guests and signed-in users skip the passport step' do
     sign_in users(:Sally)
     get private_visits_path(locale: :en, open: 'trip'), headers: { 'Cookie' => 'has_calculator_session=1' }
-    assert_select '#visitModal[data-nationality-required]', count: 0
-    assert_select '.nationality-step-form', count: 0
+    assert_select '#visitModal[data-passport-required]', count: 0
+    assert_select '.passport-step-form', count: 0
     assert_select '.guest-registration-card', count: 0
     sign_out :user
 
@@ -359,8 +359,8 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
     import_guest_calculation(guest)
     get private_visits_path(locale: :en, open: 'trip')
 
-    assert_select '#visitModal[data-nationality-required]', count: 0
-    assert_select '.nationality-step-form', count: 0
+    assert_select '#visitModal[data-passport-required]', count: 0
+    assert_select '.passport-step-form', count: 0
     assert_select '.guest-registration-card', count: 1
     assert_select '.guest-registration-card p', text: I18n.t('common.keep_plans_description')
     assert_select ".guest-registration-card a[href='#{new_user_registration_path(locale: :en)}']", count: 1

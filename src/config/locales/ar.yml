@@ -14,7 +14,7 @@ ar:
     calculator_service_unavailable: الحاسبة غير متاحة مؤقتًا. يرجى المحاولة مرة أخرى لاحقًا.
     calendar: التقويم
     cancel: إلغاء
-    choose_nationality: اختر جواز سفرك
+    choose_passport: اختر جواز سفرك
     confirm_delete: تأكيد الحذف
     continue: متابعة
     country: دولة
@@ -29,7 +29,7 @@ ar:
     guest_traveler: مسافر ضيف
     guide: الدليل
     home: الرئيسية
-    invalid_nationality: يرجى اختيار جنسية صالحة.
+    invalid_passport: يرجى اختيار جواز سفر صالح.
     keep_plans_description: تُحفظ رحلاتك مؤقتًا لهذا المتصفح. ينقل التسجيل المجاني المسافرين والرحلات والتأشيرات لاستخدامها عبر الأجهزة. تبقى منفصلة عند الدخول إلى حساب موجود.
     keep_plans_title: احتفظ بخطط سفرك
     log_out: تسجيل الخروج
@@ -38,19 +38,19 @@ ar:
     manage_account: إدارة الحساب
     manage_people: إدارة المسافرين
     multi_unlimited_entries: "(أدخل 0 للدخول المتعدد/غير المحدود)"
-    nationality_help: تحدد جنسيتك قواعد شنغن وخيارات التأشيرة التي تظهر لك.
-    nationality_summary: 'الجنسية: %{nationality}'
     'no': لا
     no_account_signed_in: لم يتم تسجيل الدخول
     of: من
     or: أو
+    passport_help: يحدد جواز سفرك قواعد شنغن وخيارات التأشيرة التي تظهر لك.
+    passport_summary: 'جواز السفر: %{passport}'
     person_not_set: غير محدد
     planner: المخطط
     privacy_policy: سياسة الخصوصية
     register_to_save: سجّل للاحتفاظ بخططك
     save: حفظ
     schengen_calculator: حاسبة شنغن
-    select_nationality: اختر جواز سفرك
+    select_passport: اختر جواز سفرك
     signed_in_account: تم تسجيل الدخول
     skip_to_content: الانتقال إلى المحتوى الرئيسي
     to: إلى
@@ -59,7 +59,6 @@ ar:
     traveler_settings: إعدادات المسافر
     trips: الرحلات
     'true': نعم
-    update_nationality: تحديث الجنسية
     visas: التأشيرات
     'yes': نعم
   continents:
@@ -143,13 +142,12 @@ ar:
       person:
         first_name: الاسم الأول
         last_name: اسم العائلة
-        nationality_id: الجنسية
+        passport_code: جواز السفر
       user:
         email: البريد الإلكتروني
         first_name: الاسم الأول
         last_name: اسم العائلة
-        nationality: الجنسية
-        nationality_id: الجنسية
+        passport_code: جواز السفر
         password: كلمة المرور
         password_confirmation: تأكيد كلمة المرور
       visa:
@@ -172,8 +170,8 @@ ar:
           other: "%{count} أخطاء منعت حفظ هذا الشخص:"
           two: "%{count} خطأين منعا حفظ هذا الشخص:"
           zero: لا أخطاء
-      nationality_placeholder: اختر الجنسية
       optional_hint: اختياري
+      passport_placeholder: اختر جواز السفر
       required_hint: إلزامي
     index:
       delete_person_warning: هل أنت متأكد من رغبتك في حذف %{person}؟ لا يمكن التراجع عن هذا الإجراء.
@@ -192,7 +190,7 @@ ar:
         columns:
           actions: الإجراءات
           name: الاسم
-          nationality: الجنسية
+          passport: جواز السفر
           status: الحالة
         make_primary:
           aria: اجعل %{name} الشخص الأساسي

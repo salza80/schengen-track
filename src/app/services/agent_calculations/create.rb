@@ -50,11 +50,11 @@ module AgentCalculations
     attr_reader :params, :url_helpers, :base_url
 
     def validate_required_params
-      if user_params['nationality'].blank?
-        add_error(code: 'missing_nationality', field: 'user.nationality',
+      if user_params['passport'].blank?
+        add_error(code: 'missing_passport', field: 'user.passport',
                   message: 'A passport code is required. Ask the traveller and use list_supported_passports.')
-      elsif !PassportCatalog.find_by_code(user_params['nationality'])
-        add_error(code: 'invalid_input', field: 'user.nationality',
+      elsif !PassportCatalog.find_by_code(user_params['passport'])
+        add_error(code: 'invalid_input', field: 'user.passport',
                   message: 'Unknown passport code. Choose a passport from list_supported_passports.')
       end
 
@@ -76,7 +76,7 @@ module AgentCalculations
     end
 
     def create_guest_user!
-      passport = PassportCategory.resolve(user_params['nationality'])
+      passport = PassportCategory.resolve(user_params['passport'])
       first_name = user_params['first_name'].presence || 'Guest'
       last_name = user_params['last_name'].presence || 'Traveler'
 
@@ -157,7 +157,7 @@ module AgentCalculations
         person: {
           first_name: person.first_name,
           last_name: person.last_name,
-          nationality: person.passport.code
+          passport: person.passport.code
         },
         trips: person.visits.map { |visit| visit_payload(visit) }
       }
@@ -172,7 +172,7 @@ module AgentCalculations
           conditions: passport.active_conditions.map { |note| note.slice('id', 'text', 'url') },
           verify: I18n.t('passports.verify'),
           official_url: PassportCatalog::OFFICIAL_GUIDANCE_URL,
-          guide_url: base_url + url_helpers.passport_guide_path(locale: :en, nationality: passport.guide_slug)
+          guide_url: base_url + url_helpers.passport_guide_path(locale: :en, passport: passport.guide_slug)
         }
       end
     end

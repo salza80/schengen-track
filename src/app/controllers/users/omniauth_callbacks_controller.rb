@@ -8,7 +8,7 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
     guest = guest_user
     guest_person_id = session[:current_person_id] if guest
     existing_account = User.find_by(provider: auth.provider, uid: auth.uid)
-    @user = User.from_omniauth(auth, guest, calculator_nationality_record)
+    @user = User.from_omniauth(auth, guest, calculator_passport_record)
 
     if @user.persisted?
       sign_in @user, :event => :authentication #this will throw if @user is not activated
@@ -31,7 +31,7 @@ class Users::OmniauthCallbacksController < Devise::OmniauthCallbacksController
         session.delete(:guest_current_person_id)
       end
       session.delete(:current_person_id)
-      clear_calculator_nationality_session
+      clear_calculator_passport_session
       set_flash_message(:notice, :success, :kind => "Facebook") if is_navigational_format?
       redirect_to private_visits_path
     elsif @user.errors.of_kind?(:email, :taken)

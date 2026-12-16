@@ -12,7 +12,7 @@ tr:
     no_visas: Henüz vize yok
     page_description: Planladığınız seyahatlerin uyumluluğunu kontrol etmek için Schengen vizenizin geçerlilik tarihlerini ve giriş sınırlarını ekleyin.
     page_title: Schengen Vizeleri
-    saved_only: Kayıtlı vizeleri buradan yönetebilirsiniz. Seçtiğiniz vatandaşlık için yalnızca gün sayısı hesaplanır.
+    saved_only: Kayıtlı vizeleri buradan yönetebilirsiniz. Seçtiğiniz pasaport için yalnızca gün sayısı hesaplanır.
     status_active: Aktif
     status_expired: Süresi Dolmuş
     status_upcoming: Yaklaşan

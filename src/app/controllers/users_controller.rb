@@ -30,7 +30,7 @@ class UsersController < ApplicationController
     @user.destroy
     
     sign_out
-    clear_session_hint unless guest_user || session[:calculator_nationality_code] || session[:calculator_nationality_id]
+    clear_session_hint unless guest_user || session[:calculator_passport_code]
     redirect_to root_path, notice: 'Your account has been successfully deleted.'
   end
 
@@ -50,7 +50,7 @@ class UsersController < ApplicationController
         people = @user.people.lock
         primary = people.find_by(is_primary: true) || people.first
         if clearing_passport?(attributes, primary)
-          @user.errors.add(:base, t('common.choose_nationality'))
+          @user.errors.add(:base, t('common.choose_passport'))
           next false
         end
 

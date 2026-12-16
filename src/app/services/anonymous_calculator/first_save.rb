@@ -8,15 +8,15 @@ module AnonymousCalculator
       end
     end
 
-    def self.call(nationality:, record_class:, attributes:)
-      new(nationality:, record_class:, attributes:).call
+    def self.call(passport:, record_class:, attributes:)
+      new(passport:, record_class:, attributes:).call
     end
 
-    def initialize(nationality:, record_class:, attributes:)
+    def initialize(passport:, record_class:, attributes:)
       raise ArgumentError, 'unsupported calculator record' unless [Visit, Visa].include?(record_class)
-      raise ArgumentError, 'nationality is required' unless nationality&.persisted?
+      raise ArgumentError, 'passport is required' unless passport&.persisted?
 
-      @nationality = nationality
+      @passport = passport
       @record_class = record_class
       @attributes = attributes
     end
@@ -31,7 +31,7 @@ module AnonymousCalculator
           password: Devise.friendly_token.first(20),
           first_name: 'Guest',
           last_name: 'User',
-          initial_passport: @nationality
+          initial_passport: @passport
         )
         person = user.people.find_by!(is_primary: true)
         record = person.public_send(association_name).build(@attributes)

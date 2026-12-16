@@ -62,14 +62,18 @@ class AppTest(unittest.TestCase):
         self.assertIn("show the returned website link to the user", tool["description"])
         self.assertIn("list_supported_countries", tools_by_name)
         self.assertIn("list_supported_passports", tools_by_name)
-        self.assertRegex("GB-BOTC", schema["properties"]["user"]["properties"]["nationality"]["pattern"])
+        user = schema["properties"]["user"]
+        self.assertEqual(["passport"], user["required"])
+        self.assertNotIn("nationality", user["properties"])
+        self.assertFalse(user["additionalProperties"])
+        self.assertRegex("GB-BOTC", schema["properties"]["user"]["properties"]["passport"]["pattern"])
         self.assertEqual(["user", "trips"], schema["required"])
         self.assertEqual("array", schema["properties"]["visas"]["type"])
         self.assertNotIn("visas", schema["required"])
         for phrase in ("several passports", "Guam", "France", "scan", "Never default to US"):
             self.assertIn(phrase, tool["description"])
             self.assertIn(phrase, tools_by_name["list_supported_passports"]["description"])
-        self.assertIn("US, GB, AU", schema["properties"]["user"]["properties"]["nationality"]["description"])
+        self.assertIn("US, GB, AU", schema["properties"]["user"]["properties"]["passport"]["description"])
         self.assertIn("FR, DE", schema["properties"]["trips"]["items"]["properties"]["country_code"]["description"])
         self.assertIn("Entry and exit", schema["properties"]["trips"]["description"])
         self.assertIn("do not pass country names", schema["properties"]["trips"]["description"])
@@ -252,7 +256,7 @@ class AppTest(unittest.TestCase):
 
         with mock.patch.object(self.app, "http_request", fake_urlopen):
             result = self.app.create_schengen_calculation(
-                user={"first_name": "Sam", "nationality": "GB-BOTC"},
+                user={"first_name": "Sam", "passport": "GB-BOTC"},
                 trips=[{"country_code": "FR", "entry_date": "2026-01-01", "exit_date": "2026-01-10"}],
             )
 
@@ -265,7 +269,7 @@ class AppTest(unittest.TestCase):
         self.assertIn('"web_url": "https://example.test/en/days"', result)
         self.assertEqual("https://test.schengen-calculator.com/api/v1/calculations", captured["url"])
         self.assertEqual(10, captured["timeout"])
-        self.assertEqual("GB-BOTC", captured["body"]["user"]["nationality"])
+        self.assertEqual("GB-BOTC", captured["body"]["user"]["passport"])
         self.assertEqual([], captured["body"]["visas"])
         self.assertEqual("mcp", captured["headers"]["x-schengen-agent-source"])
         self.assertEqual("agent-secret", captured["headers"]["x-schengen-agent-auth"])
@@ -348,7 +352,7 @@ class AppTest(unittest.TestCase):
         with mock.patch.dict(sys.modules, {"boto3": fake_boto3}):
             with mock.patch.object(self.app, "http_request", fake_urlopen):
                 self.app.create_schengen_calculation(
-                    user={"first_name": "Sam", "nationality": "US"},
+                    user={"first_name": "Sam", "passport": "US"},
                     trips=[{"country_code": "FR", "entry_date": "2026-01-01", "exit_date": "2026-01-10"}],
                 )
 
@@ -387,7 +391,7 @@ class AppTest(unittest.TestCase):
             {
                 "name": "create_schengen_calculation",
                 "arguments": {
-                    "user": {"nationality": "US"},
+                    "user": {"passport": "US"},
                     "trips": [{"country_code": "FR", "entry_date": "2026-01-01", "exit_date": "2026-01-10"}],
                 },
             },
@@ -477,7 +481,7 @@ class AppTest(unittest.TestCase):
 
         with mock.patch.object(self.app, "http_request", fake_urlopen):
             result = self.app.create_schengen_calculation(
-                user={"first_name": "Sam", "nationality": "US"},
+                user={"first_name": "Sam", "passport": "US"},
                 trips=[{"country_code": "FR", "entry_date": "2026-01-01", "exit_date": "2026-01-10"}],
             )
 
@@ -518,7 +522,7 @@ class AppTest(unittest.TestCase):
 
         with mock.patch.object(self.app, "http_request", fake_urlopen):
             self.app.create_schengen_calculation(
-                user={"first_name": "Sam", "nationality": "US"},
+                user={"first_name": "Sam", "passport": "US"},
                 trips=[{"country_code": "FR", "entry_date": "2026-01-01", "exit_date": "2026-01-10"}],
             )
 
@@ -572,7 +576,7 @@ class AppTest(unittest.TestCase):
                     {
                         "name": "create_schengen_calculation",
                         "arguments": {
-                            "user": {"nationality": "US"},
+                            "user": {"passport": "US"},
                             "trips": [{"country_code": "FR", "entry_date": "2026-01-01", "exit_date": "2026-03-31"}],
                         },
                     },

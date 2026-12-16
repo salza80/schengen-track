@@ -122,8 +122,8 @@ class VisitFormLocalizationTest < ActionDispatch::IntegrationTest
     assert_equal I18n.t('days.tooltip.entries_exceeded', count: 3, total: 2), response.parsed_body.dig('entry_info', 'visa_entries')
   end
 
-  test 'anonymous JSON visa forms localize nationality and retain prefilled dates' do
-    patch calculator_preferences_path(locale: :en), params: { nationality_code: 'IN', destination: 'calendar' }
+  test 'anonymous JSON visa forms localize passport and retain prefilled dates' do
+    patch calculator_preferences_path(locale: :en), params: { passport_code: 'IN', destination: 'calendar' }
     I18n.available_locales.each do |locale|
       get new_visa_path(locale: locale, format: :json), params: { start_date: '2027-04-12', end_date: '2027-04-16' }, xhr: true
       assert_response :success

@@ -162,7 +162,7 @@ class CalculationClaimSecurityTest < ActionDispatch::IntegrationTest
     get calculation_link_path(@token), headers: { 'Sec-Fetch-Site' => 'cross-site' }
     post user_registration_path(locale: :en), params: {
       authenticity_token: fresh_csrf,
-      user: { first_name: 'Victim', last_name: 'Traveler', nationality_id: countries(:USA).id,
+      user: { first_name: 'Victim', last_name: 'Traveler', passport_code: countries(:USA).country_code,
               email: 'claim-victim@example.com', password: 'password123', password_confirmation: 'password123' }
     }
     assert_response :redirect

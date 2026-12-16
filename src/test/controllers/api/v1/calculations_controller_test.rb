@@ -29,7 +29,8 @@ module Api
         assert_equal body['web_url'], body['claim_url']
         assert_includes body['user_message'], body['web_url']
         assert_includes body['user_message'], 'view, review, edit, or save'
-        assert_equal 'US', body.dig('person', 'nationality')
+        assert_equal 'US', body.dig('person', 'passport')
+        refute body.fetch('person').key?('nationality')
         assert_equal 'DE', body.dig('trips', 0, 'country_code')
 
         user = User.order(:created_at).last
@@ -354,27 +355,36 @@ module Api
       end
 
       test 'rejects arrays in place of a traveller object' do
-        [[], [{ nationality: 'US' }]].each do |user|
+        [[], [{ passport: 'US' }]].each do |user|
           post api_v1_calculations_path, params: calculation_payload.merge(user: user), as: :json
           assert_response :unprocessable_entity
           error = response.parsed_body.fetch('errors').first
-          assert_equal 'user.nationality', error.fetch('field')
+          assert_equal 'user.passport', error.fetch('field')
           assert_includes error.fetch('message'), 'list_supported_passports'
         end
       end
 
-      test 'returns structured validation error for missing nationality' do
+      test 'an old nationality field cannot select a passport' do
+        assert_no_difference('User.count') do
+          post api_v1_calculations_path, params: calculation_payload.merge(user: { nationality: 'US' }), as: :json
+        end
+        assert_response :unprocessable_entity
+        assert_equal 'missing_passport', response.parsed_body.dig('errors', 0, 'code')
+        assert_equal 'user.passport', response.parsed_body.dig('errors', 0, 'field')
+      end
+
+      test 'returns structured validation error for missing passport' do
         assert_no_difference('User.count') do
           post api_v1_calculations_path,
-               params: calculation_payload.deep_merge(user: { nationality: nil }),
+               params: calculation_payload.deep_merge(user: { passport: nil }),
                as: :json
         end
 
         assert_response :unprocessable_entity
 
         error = JSON.parse(response.body).fetch('errors').first
-        assert_equal 'missing_nationality', error['code']
-        assert_equal 'user.nationality', error['field']
+        assert_equal 'missing_passport', error['code']
+        assert_equal 'user.passport', error['field']
         assert_match(/list_supported_passports/, error['message'])
       end
 
@@ -644,6 +654,14 @@ module Api
         schema = JSON.parse(response.body)
         error_properties = schema.dig('components', 'schemas', 'ErrorResponse', 'properties', 'errors', 'items', 'properties')
 
+        schemas = schema.fetch('components').fetch('schemas')
+        user = schemas.dig('CalculationRequest', 'properties', 'user')
+        person = schemas.dig('CalculationResponse', 'properties', 'person')
+        [user, person].each do |traveller|
+          assert_includes traveller.fetch('required'), 'passport'
+          assert_equal 'string', traveller.dig('properties', 'passport', 'type')
+          refute traveller.fetch('properties').key?('nationality')
+        end
         assert_equal '3.1.0', schema['openapi']
         assert_equal '/', schema.dig('servers', 0, 'url')
         assert_equal 'integer', error_properties.dig('period_seconds', 'type')
@@ -699,7 +717,7 @@ module Api
           user: {
             first_name: 'Sam',
             last_name: 'Traveler',
-            nationality: 'US'
+            passport: 'US'
           },
           trips: [
             {

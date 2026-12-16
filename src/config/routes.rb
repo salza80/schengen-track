@@ -37,7 +37,9 @@ Rails.application.routes.draw do
       member do
         post :set_current
         post :make_primary
-        patch :update_nationality
+        patch :update_passport
+        # Retire with the browser form transition in #360.
+        patch 'update_nationality', action: :update_passport, as: nil
       end
     end
     
@@ -47,7 +49,7 @@ Rails.application.routes.draw do
     get 'about' => 'about#about'
     get 'blog' => 'blogs#index', as: :blog_index
     get 'blog/:slug' => 'blogs#show', as: :blog
-    get 'about/:nationality' => 'about#about', as: :passport_guide
+    get 'about/:passport' => 'about#about', as: :passport_guide
     get 'disclaimer' => 'about#disclaimer'
     get 'privacy' => 'about#privacy'
     get 'datadeletion' => 'about#datadeletion'

@@ -13,7 +13,7 @@ class AboutWaiverTest < ActionDispatch::IntegrationTest
         assert_select '#additional', count: 1
         assert_select '#additional', text: heading
         assert_select '#additional + p', text: notice
-        assert_select '.nationality-result-card #additional', count: suffix.empty? ? 0 : 1
+        assert_select '.passport-result-card #additional', count: suffix.empty? ? 0 : 1
       end
     end
   end

@@ -12,7 +12,7 @@ en:
       button_text: Open the Schengen Calendar
       calculation_description:
         paragraph: For travelers subject to the 90/180-day rule, the calculator counts days spent in Schengen in each rolling 180-day period. Try different entry and exit dates to compare your remaining days.
-      calculator_description: Understand the rolling 90/180-day rule, check visa requirements by nationality, and plan your Schengen trips.
+      calculator_description: Understand the rolling 90/180-day rule, check visa requirements by passport, and plan your Schengen trips.
       contents_title: Contents
       countries_in_schengen: 'The countries in the Schengen area include: Austria, Belgium, Bulgaria, Croatia, Czech Republic, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Iceland, Italy, Latvia, Liechtenstein, Lithuania, Luxembourg, Malta, Netherlands, Norway, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden, Switzerland.'
       country_separator: ", "
@@ -47,7 +47,7 @@ en:
           visa: 'Visa:'
           visa_days_over_stay: 'Visa Days Over Stay:'
           visa_days_over_stay_description: The number of days in the Schengen Area without permission on your visa. Either you have not entered a visa, you exited after the end date of the visa, or you entered the Schengen Area more times that was allowed on the Visa.
-          visa_description: This applies only to travelers who need a single- or multiple-entry short-stay Schengen visa. Visa options appear after you select your nationality and only when they are required.
+          visa_description: This applies only to travelers who need a single- or multiple-entry short-stay Schengen visa. Visa options appear after you select your passport and only when they are required.
       disclaimer:
         description: Please read the %{link} before using the Schengen Calculator.
         link_text: Disclaimer
@@ -116,14 +116,14 @@ en:
       how_to_use:
         entry_methods_note: Prefer precision? Use the Trips page for exact entry and exit dates, or click any day in the calendar to add or adjust a trip—both views stay in sync.
         people:
-          description: You can track trips for multiple people using the same account. Use the person switcher at the top of the page to add and switch between different travelers. Each person can have their own nationality, trips, and visa information. This is useful for families or when managing travel for multiple individuals.
+          description: You can track trips for multiple people using the same account. Use the person switcher at the top of the page to add and switch between different travelers. Each person can have their own passport, trips, and visa information. This is useful for families or when managing travel for multiple individuals.
           title: 'Multiple People:'
         step_1:
-          description: Select your nationality on the Trips page. If you start with Add Travel, the calculator asks for it before showing the travel form. Once a guest profile or account exists, you can change it in the traveler settings.
-          summary: Choose your nationality
+          description: Select your passport on the Trips page. If you start with Add Travel, the calculator asks for it before showing the travel form. Once a guest profile or account exists, you can change it in the traveler settings.
+          summary: Choose your passport
           title: 'Step 1:'
         step_2:
-          description: If required, enter the details of your short-term Schengen visa. The Visas section appears after you select your nationality and only when it is required.
+          description: If required, enter the details of your short-term Schengen visa. The Visas section appears after you select your passport and only when it is required.
           summary: Add your visa, if required
           title: 'Step 2:'
         step_3:
@@ -155,13 +155,13 @@ en:
           title: Countries outside of the Schengen Area
         title: Limitations
       more_information_link: GOV.UK guidance on travelling to the Schengen Area
-      nationality_dependent_visa_requirement: Ordinary passports generally exempt from a visa for short stays
-      nationality_requirements_link: Schengen requirements for my nationality
-      nationality_section:
-        heading: Schengen / Europe tourist travel entry and length of stay requirements for my nationality
       new_definition_as_of_2013: New definition as of 2013
-      non_eu_visa_requirement_html: Whether you need a short-stay Schengen visa depends on your nationality. See the %{link} for the official country lists and exemptions.
+      non_eu_visa_requirement_html: Whether you need a short-stay Schengen visa depends on your passport. See the %{link} for the official country lists and exemptions.
       on_this_page: On this page
+      passport_dependent_visa_requirement: Ordinary passports generally exempt from a visa for short stays
+      passport_requirements_link: Schengen requirements for my passport
+      passport_section:
+        heading: Schengen / Europe tourist travel entry and length of stay requirements for my passport
       rule_summary: Most short-stay travelers can spend up to 90 days in the Schengen Area within any rolling 180-day period. Both your entry and exit days count, and leaving does not reset the clock.
       schengen_area_description: The Schengen Area comprises 29 European countries without internal borders. Citizens, as well as many non-EU nationals, business people, and tourists, can freely circulate without facing border checks. Since 1985, it has expanded to include almost all EU states and a few associated non-EU countries.
       schengen_area_link: What is the Schengen Area
@@ -228,8 +228,8 @@ en:
       headline_accent: do you have left?
       headline_prefix: How many Schengen days
       lead: Enter past and planned trips to see how many Schengen days you have left.
-      nationality_heading: Do I need a Schengen visa?
       open_calendar: Open the Calendar
+      passport_heading: Do I need a Schengen visa?
       primary_cta: Add your first trip
       read_full_guide: Read the full 90/180 guide
       returning_cta: Go to my planner
@@ -247,7 +247,7 @@ en:
       secondary_cta: Try an example
       see_all_faqs: See all FAQs
     link: About
-    nationality:
+    passport:
       calculation_description: |
         People from %{country} use the Schengen calculation when working out how long they can stay in the Schengen zone.
         This is defined as:

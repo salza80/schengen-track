@@ -33,24 +33,18 @@ module AnonymousCalculator
       def last = nil
     end
 
-    attr_reader :first_name, :last_name, :nationality, :visits, :visas
+    attr_reader :first_name, :last_name, :passport, :visits, :visas
 
-    def initialize(nationality:, first_name: 'Guest', last_name: 'User')
+    def initialize(passport:, first_name: 'Guest', last_name: 'User')
       @first_name = first_name
       @last_name = last_name
-      @nationality = nationality
+      @passport = passport
       @visits = EmptyCollection.new.freeze
       @visas = EmptyCollection.new.freeze
     end
 
     def full_name
       [first_name, last_name].compact.join(' ')
-    end
-
-    def passport
-      return nationality if nationality.is_a?(PassportCatalog::Entry)
-
-      PassportCatalog.from_legacy(nationality&.country_code)
     end
 
     def visa_required?

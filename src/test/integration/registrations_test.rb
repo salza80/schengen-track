@@ -199,16 +199,16 @@ class RegistrationsTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "input[name='user[first_name]'][value='Anna']"
     assert_select "input[name='user[last_name]'][value='Traveller']"
-    assert_select "select[name='user[nationality_code]'] option[selected][value='AU']"
+    assert_select "select[name='user[passport_code]'] option[selected][value='AU']"
   end
 
-  test 'registration form renders its nationality selector from the static catalogue' do
+  test 'registration form renders its passport selector from the static catalogue' do
     Country.reset_column_information
     CountryCatalog.reset!
     queries = capture_database_queries { get new_user_registration_path(locale: :en) }
 
     assert_response :success
-    assert_select "select[name='user[nationality_code]'] option[value='IN']", text: 'India'
+    assert_select "select[name='user[passport_code]'] option[value='IN']", text: 'India'
     assert_empty queries.grep(/countries/i)
   end
 
@@ -219,7 +219,7 @@ class RegistrationsTest < ActionDispatch::IntegrationTest
       user: {
         first_name: 'Catalog',
         last_name: 'User',
-        nationality_code: 'AU',
+        passport_code: 'AU',
         email: email,
         password: 'password123',
         password_confirmation: 'password123'
@@ -233,7 +233,7 @@ class RegistrationsTest < ActionDispatch::IntegrationTest
     assert_select '#personDropdown .person-name', text: 'Catalog User'
   end
 
-  test 'registration uses the guest nationality when the submitted nationality is blank' do
+  test 'registration uses the guest passport when the submitted passport is blank' do
     guest = User.create!(
       first_name: 'Guest',
       last_name: 'User',
@@ -252,7 +252,7 @@ class RegistrationsTest < ActionDispatch::IntegrationTest
       user: {
         first_name: 'Anna',
         last_name: 'Traveller',
-        nationality_id: '',
+        passport_code: '',
         email: email,
         password: 'password123',
         password_confirmation: 'password123'
@@ -376,7 +376,7 @@ class RegistrationsTest < ActionDispatch::IntegrationTest
       user: {
         first_name: 'Registered',
         last_name: 'Account',
-        nationality_id: countries(:India).id,
+        passport_code: countries(:India).country_code,
         email: email,
         password: 'password123',
         password_confirmation: 'password123'
@@ -404,12 +404,12 @@ class RegistrationsTest < ActionDispatch::IntegrationTest
   end
 
   test 'guest user flow: visits page -> add data -> register -> data persists' do
-    # Step 1: Visit the calculator and select a nationality without creating a guest yet
+    # Step 1: Visit the calculator and select a passport without creating a guest yet
     get visits_path
     assert_response :success
 
     patch calculator_preferences_path(locale: :en), params: {
-      nationality_code: 'IN',
+      passport_code: 'IN',
       destination: 'trips'
     }
     assert_response :redirect
@@ -461,7 +461,7 @@ class RegistrationsTest < ActionDispatch::IntegrationTest
       user: {
         first_name: 'Integration',
         last_name: 'Test',
-        nationality_id: countries(:Australia).id,
+        passport_code: countries(:Australia).country_code,
         email: unique_email,
         password: 'password123',
         password_confirmation: 'password123'

@@ -29,7 +29,7 @@ class PlannerConsistencyTest < ActionDispatch::IntegrationTest
     departure = '2026-12-14'
     saved = trip(entry, departure)
     %w[GB-BOTC UA DK-FO IN].each do |code|
-      patch update_nationality_person_path(@person, locale: :en), params: { nationality_code: code }
+      patch update_passport_person_path(@person, locale: :en), params: { passport_code: code }
       assert_equal code, @person.reload.passport.code
       draft = preview(entry, departure, visit_id: saved.id)
       assert_equal 'Days used: 60/90', draft.dig('departure_info', 'days_used'), code
@@ -45,7 +45,7 @@ class PlannerConsistencyTest < ActionDispatch::IntegrationTest
       end
 
       post api_v1_calculations_path, as: :json, params: {
-        user: { nationality: code }, trips: [{ country_code: 'FR', entry_date: entry, exit_date: departure }]
+        user: { passport: code }, trips: [{ country_code: 'FR', entry_date: entry, exit_date: departure }]
       }
       assert_response :created
       totals = response.parsed_body.values_at('reference_date', 'days_used', 'days_remaining', 'overstay')
@@ -58,7 +58,7 @@ class PlannerConsistencyTest < ActionDispatch::IntegrationTest
       if guest
         sign_out users(:Sally)
         reset!
-        patch calculator_preferences_path(locale: :en), params: { nationality_code: 'US', destination: 'trips' }
+        patch calculator_preferences_path(locale: :en), params: { passport_code: 'US', destination: 'trips' }
         post visits_path(locale: :en), params: { visit: { entry_date: '2026-09-01', exit_date: '2026-10-30', country_code: 'FR' } }
         @person = User.find(session[:guest_user_id]).people.first
       else
@@ -119,7 +119,7 @@ class PlannerConsistencyTest < ActionDispatch::IntegrationTest
   test 'losing the browser session leaves the server record private' do
     sign_out users(:Sally)
     reset!
-    patch calculator_preferences_path(locale: :en), params: { nationality_code: 'US', destination: 'trips' }
+    patch calculator_preferences_path(locale: :en), params: { passport_code: 'US', destination: 'trips' }
     post visits_path(locale: :en), params: { visit: { country_code: 'FR', entry_date: '2026-09-01', exit_date: '2026-09-02' } }
     guest = User.find(session[:guest_user_id])
     saved = guest.people.first.visits.first

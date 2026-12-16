@@ -329,7 +329,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     page.execute_script(<<~JS)
       document.querySelector('#personDropdown .person-name').textContent =
         'Alexandria Catherine Montgomery-Worthington';
-      document.querySelector('#personDropdown .person-nationality').textContent =
+      document.querySelector('#personDropdown .person-passport').textContent =
         'Bosnian and Herzegovinian';
     JS
     person_name_metrics = page.evaluate_script(<<~JS)
@@ -374,7 +374,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     assert_selector 'details.faq-item', count: 13
     assert_match(/\Argb(?:a)?\(7, 93, 168(?:, 1)?\)\z/,
                  find('.step-number', match: :first).style('color')['color'])
-    assert_selector '.step-summary', text: 'Choose your nationality'
+    assert_selector '.step-summary', text: 'Choose your passport'
     assert_selector '.step-summary', text: 'Save your trips'
 
     page.current_window.resize_to(390, 844)
@@ -407,7 +407,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
   test 'citizenship label and selector share a row when space allows and wrap on mobile' do
     page.current_window.resize_to(1800, 1000)
     visit '/en/about'
-    row = find('.nationality-selector')
+    row = find('.passport-selector')
     label = row.find('label')
     select = row.find('select')
     heading = find('.about-section h4', match: :first)
@@ -422,7 +422,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     page.current_window.resize_to(1400, 1000)
   end
 
-  test 'citizenship selection remains visible after navigating between nationality pages' do
+  test 'citizenship selection remains visible after navigating between passport pages' do
     visit '/en/about'
     select 'United States', from: 'Passport you’ll travel with'
     assert_current_path '/en/about/American', ignore_query: true
@@ -454,9 +454,9 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     find("nav a[href='/en/visits']", match: :first).click
     assert_equal '/en/visits', page.current_path
     assert_no_selector '#personDropdown'
-    assert_selector '.planner-nationality-card .fa-globe'
-    assert_selector '.planner-nationality-card', text: I18n.t('common.select_nationality', locale: :en)
-    assert_selector 'select[name="nationality_code"]'
+    assert_selector '.planner-passport-card .fa-globe'
+    assert_selector '.planner-passport-card', text: I18n.t('common.select_passport', locale: :en)
+    assert_selector 'select[name="passport_code"]'
     assert_selector 'a', text: I18n.t('common.login', locale: :en)
     assert_selector "a.btn-add[href='/en/visits?open=trip']", text: I18n.t('visits.add_travel', locale: :en)
 
@@ -465,15 +465,15 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     assert_no_selector '#personDropdown'
   end
 
-  test 'first trip save replaces anonymous nationality selector with person menu' do
+  test 'first trip save replaces anonymous passport selector with person menu' do
     visit '/en/visits'
-    assert_no_selector '.calculator-nationality-form input[name="authenticity_token"]', visible: :all
-    select 'India', from: 'calculator_nationality_selector'
-    assert_selector 'select[name="nationality_code"] option[selected]', text: 'India'
+    assert_no_selector '.calculator-passport-form input[name="authenticity_token"]', visible: :all
+    select 'India', from: 'calculator_passport_selector'
+    assert_selector 'select[name="passport_code"] option[selected]', text: 'India'
 
     find('[data-action="add-visit"]', match: :first).click
     assert_selector '#visitModal.show', text: I18n.t('visits.add_record', locale: :en)
-    assert_no_selector '#visitModal .nationality-step-form'
+    assert_no_selector '#visitModal .passport-step-form'
     fill_in 'visit_entry_date', with: Date.iso8601('2027-01-10')
     fill_in 'visit_exit_date', with: Date.iso8601('2027-01-15')
     choose_visit_country('Germany')
@@ -481,7 +481,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
 
     assert_selector '#personDropdown', text: 'Guest User', wait: 10
     assert_equal 'Guest User', find('#personDropdown .person-name').text
-    assert_no_selector 'select[name="nationality_code"]'
+    assert_no_selector 'select[name="passport_code"]'
 
     assert_no_difference(['User.count', 'Person.count']) do
       visit '/fr/blog/extended-schengen-stay'
@@ -489,7 +489,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     end
   end
 
-  test 'add trip asks for nationality first when no preference was selected' do
+  test 'add trip asks for passport first when no preference was selected' do
     starting_users = User.count
     starting_people = Person.count
 
@@ -497,15 +497,15 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     within 'nav.navbar', match: :first do
       click_link I18n.t('visits.add_travel', locale: :en)
     end
-    assert_selector '#visitModal.show', text: I18n.t('common.choose_nationality', locale: :en)
+    assert_selector '#visitModal.show', text: I18n.t('common.choose_passport', locale: :en)
     within '#visitModal' do
-      select 'India', from: 'calculator_nationality_step'
+      select 'India', from: 'calculator_passport_step'
       click_button I18n.t('common.continue', locale: :en)
     end
 
     assert_current_path private_visits_path(locale: :en), ignore_query: true, wait: 10
     assert_selector '#visitModal.show', text: I18n.t('visits.add_record', locale: :en), wait: 10
-    assert_no_selector '#visitModal .nationality-step-form'
+    assert_no_selector '#visitModal .passport-step-form'
     assert_equal starting_users, User.count
     assert_equal starting_people, Person.count
 
@@ -516,14 +516,14 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     assert_equal starting_people, Person.count
   end
 
-  test 'fresh Trips page Add Travel button opens the nationality step' do
+  test 'fresh Trips page Add Travel button opens the passport step' do
     visit '/en/visits'
 
     add_travel_button = find('.empty-state [data-action="add-visit"]', match: :first)
     add_travel_button.click
 
-    assert_selector '#visitModal.show', text: I18n.t('common.choose_nationality', locale: :en)
-    assert_selector '#visitModal .nationality-step-form'
+    assert_selector '#visitModal.show', text: I18n.t('common.choose_passport', locale: :en)
+    assert_selector '#visitModal .passport-step-form'
     assert_no_selector '#visitModal form[id^="new_visit"]'
 
     within '#visitModal' do
@@ -535,7 +535,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     assert_equal add_travel_button, page.active_element
   end
 
-  test 'calendar nationality step preserves viewer month and day hidden by the edge cache' do
+  test 'calendar passport step preserves viewer month and day hidden by the edge cache' do
     visit '/en/days?year=2027&month=4&day=12'
 
     # CloudFront forwards only the normalized year to Rails, so the cached
@@ -547,12 +547,12 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     JS
 
     find('.day-cell[data-date="2027-04-12"]').click
-    assert_selector '#visitModal.show', text: I18n.t('common.choose_nationality', locale: :en)
+    assert_selector '#visitModal.show', text: I18n.t('common.choose_passport', locale: :en)
 
     within '#visitModal' do
       assert_equal '4', find('input[name="month"]', visible: :all).value
       assert_equal '12', find('input[name="day"]', visible: :all).value
-      select 'India', from: 'calculator_nationality_step'
+      select 'India', from: 'calculator_passport_step'
       click_button I18n.t('common.continue', locale: :en)
     end
 

@@ -3,6 +3,34 @@ require 'test_helper'
 class PassportSelectionTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
 
+  test 'forms opened before deployment still save the passport selected in the browser' do
+    patch calculator_preferences_path(locale: :en, format: :json), params: { nationality_code: 'GB-BOTC' }
+    assert_response :success
+    assert_equal 'GB-BOTC', session[:calculator_passport_code]
+
+    sign_in users(:Sally)
+    person = people(:sally_person)
+    patch person_path(person, locale: :en), params: { person: { nationality_code: 'GB-BOTC' } }
+    assert_equal 'GB-BOTC', person.reload.passport.code
+    patch my_details_path(locale: :en), params: { user: { nationality_code: 'IN' } }
+    assert_equal 'IN', person.reload.passport.code
+    patch "/en/people/#{person.id}/update_nationality", params: { nationality_code: 'UA' }
+    assert_equal 'UA', person.reload.passport.code
+    patch person_path(person, locale: :en), params: { person: { passport_code: 'AU', nationality_code: 'US' } }
+    assert_equal 'AU', person.reload.passport.code
+  end
+
+  test 'an open registration form overrides the previous anonymous choice' do
+    patch calculator_preferences_path(locale: :en), params: { passport_code: 'US' }
+    email = "cutover-#{SecureRandom.hex(8)}@example.com"
+    post user_registration_path(locale: :en), params: {
+      user: { first_name: 'Guest', last_name: 'Traveller', email: email, nationality_code: 'GB-BOTC',
+              password: 'password123', password_confirmation: 'password123' }
+    }
+    assert_redirected_to private_visits_path(locale: :en)
+    assert_equal 'GB-BOTC', User.find_by!(email: email).people.sole.passport.code
+  end
+
   test 'returning travellers choose independently and return to the requested calendar' do
     sign_in users(:Sally)
     person = people(:sally_person)
@@ -32,8 +60,8 @@ class PassportSelectionTest < ActionDispatch::IntegrationTest
     post set_current_person_path(person, locale: :en)
     follow_redirect!
     assert_select '#required_passport'
-    patch update_nationality_person_path(person, locale: :en),
-          params: { nationality_code: 'GB-BOTC', destination: 'days', year: 2027, month: 8 }
+    patch update_passport_person_path(person, locale: :en),
+          params: { passport_code: 'GB-BOTC', destination: 'days', year: 2027, month: 8 }
     assert_redirected_to private_days_path(locale: :en, year: 2027, month: 8)
     follow_redirect!
     assert_select '#required_passport', count: 0
@@ -47,15 +75,15 @@ class PassportSelectionTest < ActionDispatch::IntegrationTest
     person = people(:sally_person)
     person.update!(passport_category: PassportCategory.resolve('GB-BOTC'))
     get edit_person_path(person, locale: :en)
-    assert_select '#person_nationality_code[required] option[value=""]', count: 0
-    assert_select '#person_nationality_code[required] option[value="GB-BOTC"][selected]'
-    patch person_path(person, locale: :en), params: { person: { nationality_code: '' } }
+    assert_select '#person_passport_code[required] option[value=""]', count: 0
+    assert_select '#person_passport_code[required] option[value="GB-BOTC"][selected]'
+    patch person_path(person, locale: :en), params: { person: { passport_code: '' } }
     assert_response :unprocessable_entity
     assert_select '#error_explanation', text: /Choose your passport/
     get my_details_path(locale: :en)
-    assert_select '#user_nationality_code[required] option[value=""]', count: 0
-    assert_select '#user_nationality_code[required] option[value="GB-BOTC"][selected]'
-    patch my_details_path(locale: :en), params: { user: { nationality_code: '' } }
+    assert_select '#user_passport_code[required] option[value=""]', count: 0
+    assert_select '#user_passport_code[required] option[value="GB-BOTC"][selected]'
+    patch my_details_path(locale: :en), params: { user: { passport_code: '' } }
     assert_response :unprocessable_entity
     assert_select '#error_explanation', text: /Choose your passport/
     assert_equal 'GB-BOTC', person.reload.passport.code
@@ -66,12 +94,12 @@ class PassportSelectionTest < ActionDispatch::IntegrationTest
     person = people(:sally_person)
     person.update!(nationality: nil)
     get edit_person_path(person, locale: :en)
-    assert_select '#person_nationality_code:not([required]) option[value=""]'
-    patch person_path(person, locale: :en), params: { person: { first_name: 'Edited', nationality_code: '' } }
+    assert_select '#person_passport_code:not([required]) option[value=""]'
+    patch person_path(person, locale: :en), params: { person: { first_name: 'Edited', passport_code: '' } }
     assert_redirected_to people_path(locale: :en)
     assert_equal 'Edited', person.reload.first_name
     assert_nil person.passport
-    patch person_path(person, locale: :en), params: { person: { nationality_code: 'IN' } }
+    patch person_path(person, locale: :en), params: { person: { passport_code: 'IN' } }
     assert_equal 'IN', person.reload.passport.code
   end
 
@@ -87,7 +115,7 @@ class PassportSelectionTest < ActionDispatch::IntegrationTest
     assert_select '#required_passport'
     fields = Nokogiri::HTML(response.body).at_css('#required_passport').ancestors('form').first
     data = fields.css('input[type=hidden]').to_h { |input| [input['name'], input['value']] }
-    patch fields['action'], params: data.merge('nationality_code' => 'GB-BOTC')
+    patch fields['action'], params: data.merge('passport_code' => 'GB-BOTC')
     assert_redirected_to calendar
     follow_redirect!
     assert_select '#required_passport', count: 0
@@ -117,8 +145,8 @@ class PassportSelectionTest < ActionDispatch::IntegrationTest
     person.update!(nationality: nil)
     get private_visas_path(locale: :en)
     assert_select '#required_passport'
-    patch update_nationality_person_path(person, locale: :en),
-          params: { nationality_code: 'IN', destination: 'visas' }
+    patch update_passport_person_path(person, locale: :en),
+          params: { passport_code: 'IN', destination: 'visas' }
     assert_redirected_to private_visas_path(locale: :en)
     follow_redirect!
     assert_response :success
@@ -131,7 +159,7 @@ class PassportSelectionTest < ActionDispatch::IntegrationTest
     copy = import_guest_calculation(guest)
     get private_visits_path(locale: :en)
     assert_select '#required_passport'
-    patch update_nationality_person_path(copy.people.first, locale: :en), params: { nationality_code: 'US' }
+    patch update_passport_person_path(copy.people.first, locale: :en), params: { passport_code: 'US' }
     follow_redirect!
     assert_select '#required_passport', count: 0
     assert_equal 'US', copy.people.first.passport.code
@@ -140,10 +168,10 @@ class PassportSelectionTest < ActionDispatch::IntegrationTest
   test 'passport-only guide URL and anonymous first save preserve the code without inventing a country' do
     get '/en/about/GB-BOTC'
     assert_response :success
-    assert_select '#user_nationality_id option[value="GB-BOTC"][selected]'
-    patch calculator_preferences_path(locale: :en, format: :json), params: { nationality_code: 'GU' }
+    assert_select '#user_passport_code option[value="GB-BOTC"][selected]'
+    patch calculator_preferences_path(locale: :en, format: :json), params: { passport_code: 'GU' }
     assert_response :unprocessable_entity
-    patch calculator_preferences_path(locale: :en), params: { nationality_code: 'GB-BOTC' }
+    patch calculator_preferences_path(locale: :en), params: { passport_code: 'GB-BOTC' }
     post visits_path(locale: :en), params: {
       visit: { entry_date: '2027-03-01', exit_date: '2027-03-02', country_id: countries(:Germany).id }
     }

@@ -1,6 +1,14 @@
 require 'test_helper'
 
 class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
+  test 'legacy Guide queries redirect without overriding a passport path' do
+    get '/en/about', params: { nationality: 'American' }
+    assert_redirected_to '/en/about/American'
+    get '/en/about/Ukrainian', params: { nationality: 'American' }
+    assert_response :success
+    assert_select '#user_passport_code option[value="UA"][selected]'
+  end
+
   test 'the Guide lists only exempt countries in the active language' do
     I18n.available_locales.each do |locale|
       get "/#{locale}/about"
@@ -10,12 +18,12 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test 'shared legacy nationality links offer choices instead of guessing' do
+  test 'shared legacy passport links offer choices instead of guessing' do
     { 'Virgin_Islander' => %w[VG VI], 'Dominican' => %w[DM DO], 'Samoan' => %w[AS WS],
       'Congolese' => %w[CD CG], 'Guinean' => %w[GN GW], 'Sudanese' => %w[SD SS] }.each do |slug, codes|
       get "/en/about/#{slug}"
       assert_response :success
-      assert_select '.nationality-result-card', count: 0
+      assert_select '.passport-result-card', count: 0
       codes.each do |code|
         unless PassportCatalog.find_by_code(code)
           assert_select '.guide-hero-lead', text: /#{Regexp.escape(CountryCatalog.find_by_code(code).name)}/
@@ -31,16 +39,16 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
     %w[VI VG AS JE].each do |code|
       get "/en/about/#{code}"
       assert_response :success
-      assert_select '.nationality-result-card', count: 0
-      assert_select '#user_nationality_id option[selected]', count: 0
-      assert_select "#user_nationality_id option[value='#{code}']", count: 0
+      assert_select '.passport-result-card', count: 0
+      assert_select '#user_passport_code option[selected]', count: 0
+      assert_select "#user_passport_code option[value='#{code}']", count: 0
     end
     %w[DM DO WS].each do |code|
       get "/en/about/#{code}"
       assert_response :success
       country = CountryCatalog.find_by_code(code)
-      assert_select '#user_nationality_id option[selected]', count: 1
-      assert_select "#user_nationality_id option[value='#{code}'][selected]", text: country.name
+      assert_select '#user_passport_code option[selected]', count: 1
+      assert_select "#user_passport_code option[value='#{code}'][selected]", text: country.name
       assert_select 'h1', text: /#{Regexp.escape(country.name)}/
       expected = { 'DM' => /generally not required/, 'WS' => /generally not required/ }
       assert_select '.guide-hero-lead', text: expected.fetch(code, /generally required/)
@@ -58,7 +66,7 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
     get '/en/about/UA'
     assert_redirected_to '/en/about/Ukrainian'
     follow_redirect!
-    assert_select '.guide-hero-lead, .nationality-result-card p:first-of-type', text: /Conditions apply/, count: 2
+    assert_select '.guide-hero-lead, .passport-result-card p:first-of-type', text: /Conditions apply/, count: 2
     assert_select 'meta[name="description"][content*="Conditions apply"]'
     assert_select '.passport-conditions li', text: /biometric/, count: 1
   end
@@ -67,9 +75,9 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
     get '/en/about'
 
     assert_response :success
-    assert_select 'label[for="user_nationality_id"]', text: 'Passport you’ll travel with'
-    assert_select '#user_nationality_id', count: 1
-    assert_select '#user_nationality_id option[selected]:not([value=""])', count: 0
+    assert_select 'label[for="user_passport_code"]', text: 'Passport you’ll travel with'
+    assert_select '#user_passport_code', count: 1
+    assert_select '#user_passport_code option[selected]:not([value=""])', count: 0
   end
 
   test 'about page has a matching canonical and one alternate per locale' do
@@ -149,17 +157,17 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
     I18n.available_locales.each do |locale|
       assert_no_difference(['User.count', 'Person.count']) { get "/#{locale}/about/American" }
       assert_response :success
-      assert_select 'label[for="user_nationality_id"]', text: I18n.t('passports.picker', locale: locale)
-      assert_select '#user_nationality_id', count: 1
-      assert_select '#user_nationality_id option[selected]', count: 1
-      assert_select '#user_nationality_id option[value="US"][selected]'
+      assert_select 'label[for="user_passport_code"]', text: I18n.t('passports.picker', locale: locale)
+      assert_select '#user_passport_code', count: 1
+      assert_select '#user_passport_code option[selected]', count: 1
+      assert_select '#user_passport_code option[value="US"][selected]'
       document = Nokogiri::HTML(response.body)
-      selector = document.at_css('#user_nationality_id')
+      selector = document.at_css('#user_passport_code')
       heading = I18n.with_locale(locale) do
-        I18n.t('about.nationality.short_stay_heading',
+        I18n.t('about.passport.short_stay_heading',
                country: CountryCatalog.find_by_code('US', locale: locale).name)
       end
-      # The first following heading belongs to the nationality information.
+      # The first following heading belongs to the passport information.
       following_heading = selector.xpath('following::h3').first
       assert following_heading
       assert_equal heading, following_heading.text.strip
@@ -168,39 +176,39 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test 'redirects lowercase nationality to canonical stored slug' do
+  test 'redirects lowercase passport to canonical stored slug' do
     get '/about/american'
 
     assert_response :moved_permanently
     assert_redirected_to '/about/American'
   end
 
-  test 'redirects plural nationality to its singular canonical slug' do
+  test 'redirects plural passport to its singular canonical slug' do
     get '/about/Americans'
 
     assert_response :moved_permanently
     assert_redirected_to '/about/American'
   end
 
-  test 'former and current country names redirect to the same nationality guide' do
+  test 'former and current country names redirect to the same passport guide' do
     { 'Macedonia' => 'Macedonian', 'North_Macedonia' => 'Macedonian',
-      'Swaziland' => 'Swazi', 'Eswatini' => 'Swazi' }.each do |name, nationality|
+      'Swaziland' => 'Swazi', 'Eswatini' => 'Swazi' }.each do |name, passport|
       ['', '/de'].each do |prefix|
         get "#{prefix}/about/#{name}"
         assert_response :moved_permanently
-        assert_redirected_to "#{prefix}/about/#{nationality}"
+        assert_redirected_to "#{prefix}/about/#{passport}"
       end
     end
   end
 
-  test 'ignores query locale when redirecting to canonical nationality slug' do
+  test 'ignores query locale when redirecting to canonical passport slug' do
     get '/about/american', params: { locale: 'bad-locale' }
 
     assert_response :moved_permanently
     assert_redirected_to '/about/American'
   end
 
-  test 'uses route locale instead of query locale for canonical nationality slug' do
+  test 'uses route locale instead of query locale for canonical passport slug' do
     get '/fr/about/american', params: { locale: 'bad-locale' }
 
     assert_response :moved_permanently
@@ -226,7 +234,7 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
     assert_equal 'À propos', breadcrumb_items.second['name']
   end
 
-  test 'redirects space separated nationality to canonical underscore slug' do
+  test 'redirects space separated passport to canonical underscore slug' do
     get '/ar/about/Saudi%20Arabian'
 
     assert_response :moved_permanently
@@ -261,7 +269,7 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
     get '/tr/about'
     assert_response :success
     assert_select '#visa ~ p', text: /\bKuzey Makedonya\b/
-    assert_select '#user_nationality_id option[value="MK"]', text: 'Kuzey Makedonya'
+    assert_select '#user_passport_code option[value="MK"]', text: 'Kuzey Makedonya'
   end
 
   test 'the privacy policy publishes the support email in every locale' do

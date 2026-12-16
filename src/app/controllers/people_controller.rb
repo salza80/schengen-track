@@ -3,8 +3,8 @@ class PeopleController < ApplicationController
   include CalculatorVisits
   include CalculatorSidebarSummary
   before_action :require_calculator_account!, only: [:index, :new, :create]
-  before_action :require_calculator_record_account!, only: [:edit, :update, :destroy, :set_current, :make_primary, :update_nationality]
-  before_action :set_person, only: [:edit, :update, :destroy, :set_current, :make_primary, :update_nationality]
+  before_action :require_calculator_record_account!, only: [:edit, :update, :destroy, :set_current, :make_primary, :update_passport]
+  before_action :set_person, only: [:edit, :update, :destroy, :set_current, :make_primary, :update_passport]
 
   def index
     @people = current_user_or_guest_user.people.includes(:passport_category, :nationality).ordered
@@ -49,7 +49,7 @@ class PeopleController < ApplicationController
   def update
     attributes = person_params
     if clearing_passport?(attributes, @person)
-      @person.errors.add(:base, t('common.choose_nationality'))
+      @person.errors.add(:base, t('common.choose_passport'))
       return render :edit, status: :unprocessable_entity
     end
 
@@ -88,7 +88,7 @@ class PeopleController < ApplicationController
 
   def make_primary
     # Changing primary must not turn a conflicting legacy value into a selection,
-    # or compare the new primary to the previous account holder's nationality.
+    # or compare the new primary to the previous account holder's passport.
     current_user_or_guest_user.with_lock do
       previous = current_user_or_guest_user.people.lock.find_by(is_primary: true)
       if previous && !previous.passport_category_id && previous.legacy_passport_conflict?
@@ -103,10 +103,10 @@ class PeopleController < ApplicationController
     redirect_back_or_to people_path, notice: "#{@person.full_name} is now your primary person"
   end
 
-  def update_nationality
-    category = PassportCategory.resolve(params[:nationality_code])
+  def update_passport
+    category = PassportCategory.resolve(normalize_passport_form(params)[:passport_code])
     if category && @person.update(passport_category: category)
-      notice = t('common.nationality_summary', nationality: @person.passport.name)
+      notice = t('common.passport_summary', passport: @person.passport.name)
       case params[:destination]
       when 'days'
         redirect_to private_days_path(params.permit(:year, :month, :day).to_h.symbolize_keys.merge(locale: I18n.locale)), notice: notice
@@ -119,7 +119,7 @@ class PeopleController < ApplicationController
       end
     else
       redirect_back_or_to calculator_visits_path(locale: I18n.locale),
-                          alert: t('common.invalid_nationality')
+                          alert: t('common.invalid_passport')
     end
   end
 

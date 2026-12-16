@@ -39,7 +39,7 @@
             %thead
               %tr
                 %th{scope: "col"}= t('people.index.table.columns.name')
-                %th{scope: "col"}= t('people.index.table.columns.nationality')
+                %th{scope: "col"}= t('people.index.table.columns.passport')
                 %th{scope: "col"}= t('people.index.table.columns.status')
                 %th.text-end{scope: "col"}
                   %span.visually-hidden= t('people.index.table.columns.actions')
@@ -48,7 +48,7 @@
                 %tr{class: ('clickable-visit-row' unless person == current_person), data: {person_url: (set_current_person_path(person) unless person == current_person)}}
                   %th.person-name-cell{scope: "row"}
                     %span.trip-country-name{dir: "auto"}= person.full_name
-                  %td.person-nationality-cell
+                  %td.person-passport-cell
                     %span{dir: "auto"}= person.passport&.localized_name || t('common.person_not_set')
                   %td.person-status-cell{"data-stop-person-switch": true}
                     .d-flex.flex-wrap.gap-2.align-items-center

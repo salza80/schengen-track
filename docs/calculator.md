@@ -7,7 +7,7 @@ behaviors. Rails uses the generated `CountryCatalog` and a draft traveler to ren
 SQL. [Cold-render tests](../src/test/integration/public_page_cold_render_test.rb) enforce that
 boundary across all locales.
 
-Private `/my/visits` and `/my/days` routes validate registered, guest, or nationality session
+Private `/my/visits` and `/my/days` routes validate registered, guest, or passport session
 state before calculating. Responses bypass shared caches. Requests without calculator state
 redirect to the public page. Public CSV requests redirect to the private export.
 
@@ -18,7 +18,7 @@ redirect to the public page. Public CSV requests redirect to the private export.
 - Render flash messages as text. Use
   [DOMPurify](../src/vendor/assets/javascripts/dompurify/README.md) and the localized route
   allowlist for menu markup. Keep logout a native form submission.
-- Calendar writes and nationality changes use JSON. The private refresh renders the displayed
+- Calendar writes and passport changes use JSON. The private refresh renders the displayed
   year with the HTML page partial. Cancelled forms invalidate their pending loads and
   continuations. A completed save still refreshes totals if a newer form has opened. A page
   personalized in place revalidates the private route when restored from the browser’s

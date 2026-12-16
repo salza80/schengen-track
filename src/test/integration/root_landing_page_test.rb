@@ -14,7 +14,7 @@ class RootLandingPageTest < ActionDispatch::IntegrationTest
       assert_select 'article#example button.landing-scenario-btn[data-scenario="limit"].is-active'
       assert_select 'article#example button.landing-scenario-btn[data-scenario="rolloff"]'
       assert_select 'article#example button.landing-scenario-btn', count: 2
-      assert_select '#nationality #user_nationality_id'
+      assert_select '#nationality #user_passport_code'
       assert_select '#faq #faq-q3'
       assert_select 'a[href=?]', about_path(locale: locale)
       assert_select 'nav.navbar .nav-item.active', count: 0
@@ -141,13 +141,13 @@ class RootLandingPageBrowserTest < JavascriptIntegrationTest
     assert_selector '.calendar-sidebar-status .planner-status-head svg.status-card-globe.animated-globe.is-interactive'
   end
 
-  test 'fresh guest primary CTA carries open=trip through nationality setup once without saving a trip' do
+  test 'fresh guest primary CTA carries open=trip through passport setup once without saving a trip' do
     assert_no_difference(['Visit.count']) do
       visit '/'
       find('section.landing-hero a.landing-btn-primary').click
 
-      assert_selector '#visitModal.show #calculator_nationality_step'
-      select 'United Kingdom — British citizen', from: 'calculator_nationality_step'
+      assert_selector '#visitModal.show #calculator_passport_step'
+      select 'United Kingdom — British citizen', from: 'calculator_passport_step'
       click_button 'Continue'
 
       assert_current_path '/en/my/visits', ignore_query: true
@@ -184,7 +184,7 @@ class RootLandingPageBrowserTest < JavascriptIntegrationTest
     assert_current_path '/', ignore_query: true
   end
 
-  test 'mobile viewports (320px and 390px) handle homepage toggle, scenario tabs, guide TOC, blog, auth, and header nationality switcher' do
+  test 'mobile viewports (320px and 390px) handle homepage toggle, scenario tabs, guide TOC, blog, auth, and header passport switcher' do
     [320, 390].each do |width|
       page.driver.browser.execute_cdp('Emulation.setDeviceMetricsOverride', width: width, height: 844, deviceScaleFactor: 1, mobile: true)
       page.driver.browser.execute_cdp('Emulation.setTouchEmulationEnabled', enabled: true, maxTouchPoints: 1)
@@ -211,20 +211,20 @@ class RootLandingPageBrowserTest < JavascriptIntegrationTest
       end
     end
 
-    # 3. Mobile header native nationality picker updates traveler nationality in place on Trips
+    # 3. Mobile header native passport picker updates traveler passport in place on Trips
     page.driver.browser.execute_cdp('Emulation.setDeviceMetricsOverride', width: 390, height: 844, deviceScaleFactor: 1, mobile: true)
     page.driver.browser.execute_cdp('Emulation.setTouchEmulationEnabled', enabled: true, maxTouchPoints: 1)
     user_login
     visit private_visits_path(locale: :en)
     find('button.navbar-toggler').click
     find('#personDropdown').click
-    assert_selector '#header_nationality_code'
-    select 'India', from: 'header_nationality_code'
+    assert_selector '#header_passport_code'
+    select 'India', from: 'header_passport_code'
     assert_current_path private_visits_path(locale: :en)
-    # Switching to visa-required nationality (India) immediately surfaces the Visas tab
+    # Switching to visa-required passport (India) immediately surfaces the Visas tab
     assert_selector 'a[data-planner-switch="visas"]'
     overflow = page.evaluate_script('document.documentElement.scrollWidth - document.documentElement.clientWidth')
-    assert_operator overflow, :<=, 1, "Trips overflowed by #{overflow}px after mobile nationality switch"
+    assert_operator overflow, :<=, 1, "Trips overflowed by #{overflow}px after mobile passport switch"
 
     # Compact mobile header + status card keep Trips cards compact and above the fold
     status_height = page.evaluate_script('document.querySelector(".calendar-status-card")?.getBoundingClientRect().height || 0')
@@ -289,12 +289,12 @@ class RootLandingPageBrowserTest < JavascriptIntegrationTest
     find('#visitModal button.btn-close').click
     assert_no_selector '#visitModal.show'
 
-    # 4. Freedom of movement nationality (Germany) shows exempt note in Current Status and hides 90/180 limit badges on Trips
+    # 4. Freedom of movement passport (Germany) shows exempt note in Current Status and hides 90/180 limit badges on Trips
     visit private_visits_path(locale: :en)
     find('button.navbar-toggler').click
     find('#personDropdown').click
-    select 'Germany', from: 'header_nationality_code'
-    assert_selector '.calendar-status-card', text: 'The Schengen 90/180-day limit does not apply to your nationality.'
+    select 'Germany', from: 'header_passport_code'
+    assert_selector '.calendar-status-card', text: 'The Schengen 90/180-day limit does not apply to your passport.'
     within '.calendar-status-card' do
       assert_no_text '/ 90'
     end

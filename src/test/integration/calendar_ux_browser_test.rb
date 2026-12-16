@@ -25,7 +25,7 @@ class CalendarUxBrowserTest < JavascriptIntegrationTest
     page.current_window.resize_to(1400, 1000)
   end
 
-  test 'cancel during a delayed nationality refresh keeps the dialog closed' do
+  test 'cancel during a delayed passport refresh keeps the dialog closed' do
     original_index = DaysController.instance_method(:index)
     DaysController.define_method(:index) do
       sleep 2 if request.format.json?
@@ -34,8 +34,8 @@ class CalendarUxBrowserTest < JavascriptIntegrationTest
     page.current_window.resize_to(390, 844)
     visit '/en/days?year=2027&month=4&day=12'
     find('[data-date="2027-04-12"]').click
-    assert_selector '#visitModal.show .nationality-step-form'
-    select 'United States', from: 'calculator_nationality_step'
+    assert_selector '#visitModal.show .passport-step-form'
+    select 'United States', from: 'calculator_passport_step'
     click_button 'Continue'
     assert_selector '#calendar-visit-form', text: I18n.t('days.loading')
     within('#visitModal') { click_button 'Cancel' }

@@ -89,7 +89,7 @@ class PassportGuidanceTest < ActionDispatch::IntegrationTest
       end
     end
     post api_v1_calculations_path, as: :json, params: {
-      user: { nationality: 'US' }, trips: [@entry - 179, @entry].map { |d| { country_code: 'FR', entry_date: d, exit_date: d } }
+      user: { passport: 'US' }, trips: [@entry - 179, @entry].map { |d| { country_code: 'FR', entry_date: d, exit_date: d } }
     }
     assert_response :created
     assert_equal [2, 88], response.parsed_body.values_at('days_used', 'days_remaining')
@@ -128,18 +128,18 @@ class PassportGuidanceTest < ActionDispatch::IntegrationTest
   test 'place-only codes cannot identify a traveller and passport-only codes cannot identify a trip' do
     guam = countries(:Australia).dup
     guam.update!(country_code: 'GU', name: 'Guam')
-    payload = { user: { nationality: 'GB-BOTC' }, trips: [{ country_code: 'GU', entry_date: @entry, exit_date: @entry }] }
+    payload = { user: { passport: 'GB-BOTC' }, trips: [{ country_code: 'GU', entry_date: @entry, exit_date: @entry }] }
     post api_v1_calculations_path, params: payload, as: :json
     assert_response :created
     assert_equal 'visa_free', response.parsed_body.dig('passport_guidance', 'requirement')
     assert_equal 0, response.parsed_body['days_used']
     assert_no_difference('User.count') do
-      payload[:user][:nationality] = 'GU'
+      payload[:user][:passport] = 'GU'
       post api_v1_calculations_path, params: payload, as: :json
       assert_response :unprocessable_entity
-      assert_equal 'user.nationality', response.parsed_body.dig('errors', 0, 'field')
+      assert_equal 'user.passport', response.parsed_body.dig('errors', 0, 'field')
       assert_includes response.parsed_body.dig('errors', 0, 'message'), 'list_supported_passports'
-      payload[:user][:nationality] = 'US'
+      payload[:user][:passport] = 'US'
       payload[:trips].first[:country_code] = 'GB-BOTC'
       post api_v1_calculations_path, params: payload, as: :json
       assert_response :unprocessable_entity
@@ -185,6 +185,29 @@ class PassportGuidanceTest < ActionDispatch::IntegrationTest
     end
   end
 
+  %i[guest account].each do |target|
+    test "BOTC calculation can be claimed once into a #{target} with the same trip and balance" do
+      body = calculate('GB-BOTC', 60)
+      assert_equal 'GB-BOTC', body.dig('person', 'passport')
+      assert_equal [60, 30], body.values_at('days_used', 'days_remaining')
+      sign_in users(:Sally) if target == :account
+      path = URI.parse(body.fetch('claim_url')).path
+      get path
+      assert_response :success
+      post claim_calculation_path, params: { token: body.fetch('calculation_id') }
+      assert_response :see_other
+      owner = target == :account ? users(:Sally) : User.find(session[:guest_user_id])
+      traveller = owner.people.find(session[:current_person_id])
+      assert_equal 'GB-BOTC', traveller.passport_category.code
+      trip = traveller.visits.sole
+      assert_equal ['FR', @entry, @entry + 59], [trip.country.country_code, trip.entry_date, trip.exit_date]
+      day = Schengen::Days::Calculator.new(traveller).calculated_days.find { |d| d.the_date == trip.exit_date }
+      assert_equal body['days_used'], day.schengen_days_count
+      get path
+      assert_redirected_to root_path(locale: :en)
+    end
+  end
+
   private
 
   def exported_trip
@@ -195,7 +218,7 @@ class PassportGuidanceTest < ActionDispatch::IntegrationTest
 
   def calculate(code, length, visas = [])
     post api_v1_calculations_path, as: :json, params: {
-      user: { nationality: code }, visas: visas,
+      user: { passport: code }, visas: visas,
       trips: [{ country_code: 'FR', entry_date: @entry, exit_date: @entry + length - 1 }]
     }
     assert_response :created

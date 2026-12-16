@@ -147,7 +147,7 @@ calculator_status="$(curl --silent --show-error --compressed \
   -H 'Accept: application/json' \
   -H 'X-Requested-With: XMLHttpRequest' \
   -H "X-CSRF-Token: $calculator_token" \
-  --data-urlencode 'nationality_code=US' \
+  --data-urlencode 'passport_code=US' \
   --data-urlencode 'destination=trips')"
 [ "$calculator_status" = '200' ] || fail "calculator AJAX CSRF check returned HTTP $calculator_status instead of 200"
 jq -e '.selected == true' "$tmp_dir/calculator-csrf.body" >/dev/null || fail 'calculator preference was not accepted'

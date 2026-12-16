@@ -10,7 +10,7 @@ class AboutController < ApplicationController
   end
 
   # GET /about/
-  # GET /about/:nationality
+  # GET /about/:passport
   def about
     set_country_from_params
     return if performed?
@@ -45,15 +45,17 @@ class AboutController < ApplicationController
 
   def set_country_from_params
     @country = nil
-    return if params[:nationality].blank?
+    # Preserve bookmarked Guide queries. A path slug takes precedence.
+    slug = params[:passport].presence || params[:nationality]
+    return if slug.blank?
+    raise ActionController::RoutingError, 'Page Not Found' unless slug.is_a?(String)
 
-    slug = params[:nationality]
     codes = CountryCatalog.guide_codes(slug)
     codes = [slug.upcase] if PassportCatalog.find_by_code(slug)
     if codes.many? || (codes.one? && CountryCatalog.find_by_code(codes.first) && !PassportCatalog.find_by_code(codes.first))
       # A former territory URL is still reachable, but is never a passport verdict.
       if codes.one?
-        path = canonical_nationality_path(CountryCatalog.find_by_code(codes.first))
+        path = canonical_passport_path(CountryCatalog.find_by_code(codes.first))
         return redirect_to(path, status: :moved_permanently) unless request.path == path
       end
       @retired_places = codes.reject { |code| PassportCatalog.find_by_code(code) }
@@ -65,11 +67,11 @@ class AboutController < ApplicationController
     @country = PassportCatalog.find_by_code(codes.first)
     raise ActionController::RoutingError, 'Page Not Found' unless @country
 
-    canonical_path = canonical_nationality_path(@country)
+    canonical_path = canonical_passport_path(@country)
     redirect_to canonical_path, status: :moved_permanently unless request.path == canonical_path
   end
 
-  def canonical_nationality_path(country)
+  def canonical_passport_path(country)
     locale_prefix = route_locale ? "/#{route_locale}" : ''
     "#{locale_prefix}/about/#{ERB::Util.url_encode(country.guide_slug)}"
   end
@@ -78,9 +80,9 @@ class AboutController < ApplicationController
     @last_reviewed_date = REVIEW_DATES[I18n.locale]
 
     if @country
-      nationality_title = I18n.t('about.nationality.tourist_travel_requirements_title',
-                                 nationality_plural: @country.guide_nationality_plural)
-      @meta_title = "#{nationality_title} | #{I18n.t('common.schengen_calculator')}"
+      passport_title = I18n.t('about.passport.tourist_travel_requirements_title',
+                              nationality_plural: @country.guide_nationality_plural)
+      @meta_title = "#{passport_title} | #{I18n.t('common.schengen_calculator')}"
       @meta_description = "#{@country.name} — #{@country.guidance_message} #{I18n.t('passports.verify')}".squish.truncate(160)
     elsif is_home
       @meta_title = I18n.t('default_title')

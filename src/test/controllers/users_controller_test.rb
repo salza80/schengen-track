@@ -6,11 +6,11 @@ class UsersControllerTest < ActionController::TestCase
     @user = users(:Sally)
   end
 
-  test 'account edits resolve submitted country codes for the primary traveler' do
+  test 'account edits resolve submitted passport codes for the primary traveler' do
     login
     get :edit
-    assert_select 'select[name="user[nationality_code]"] option[value="IN"]'
-    patch :update, params: { user: { nationality_code: 'IN' } }
+    assert_select 'select[name="user[passport_code]"] option[value="IN"]'
+    patch :update, params: { user: { passport_code: 'IN' } }
     assert_equal 'IN', @user.reload.people.find_by!(is_primary: true).passport.code
   end
 
@@ -23,7 +23,7 @@ class UsersControllerTest < ActionController::TestCase
   test "should update person" do
     login
     primary_person = @user.people.find_by(is_primary: true)
-    patch :update, params: { user: { first_name: 'Updated', last_name: 'Name', nationality_id: @user.nationality_id }}
+    patch :update, params: { user: { first_name: 'Updated', last_name: 'Name', passport_code: 'GB-BOTC' }}
     assert_redirected_to private_visits_path
     
     # Check both user and primary person are updated
@@ -31,6 +31,7 @@ class UsersControllerTest < ActionController::TestCase
     primary_person.reload
     assert_equal 'Updated', @user.first_name
     assert_equal 'Name', @user.last_name
+    assert_equal 'GB-BOTC', primary_person.passport.code
     assert_equal 'Updated', primary_person.first_name
     assert_equal 'Name', primary_person.last_name
   end

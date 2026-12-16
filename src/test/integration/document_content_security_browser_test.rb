@@ -48,7 +48,7 @@ class DocumentContentSecurityBrowserTest < JavascriptIntegrationTest
     end
   end
 
-  test 'a first mobile calendar trip keeps its document and visible date through nationality and saves' do
+  test 'a first mobile calendar trip keeps its document and visible date through passport and saves' do
     original_forgery_protection = ActionController::Base.allow_forgery_protection
     ActionController::Base.allow_forgery_protection = true
     page.driver.browser.execute_cdp('Emulation.setTouchEmulationEnabled', enabled: true, maxTouchPoints: 1)
@@ -62,12 +62,12 @@ class DocumentContentSecurityBrowserTest < JavascriptIntegrationTest
     JS
     initial_top = page.evaluate_script('arguments[0].getBoundingClientRect().top', cell)
     touch_tap(cell)
-    assert_selector '#visitModal.show .nationality-step-form'
+    assert_selector '#visitModal.show .passport-step-form'
     assert_selector '#calendar-day-info-date', text: 'April 12, 2027'
     assert_selector '#calendar-day-info-content', text: 'Days used: 0/90'
     assert_no_selector '.tooltip.show'
     within '#visitModal' do
-      select 'United States', from: 'calculator_nationality_step'
+      select 'United States', from: 'calculator_passport_step'
       click_button I18n.t('common.continue')
     end
     assert_selector '#visitModal.show form[data-calendar-visit-form="true"]', wait: 10
@@ -152,8 +152,8 @@ class DocumentContentSecurityBrowserTest < JavascriptIntegrationTest
       arguments[0].scrollIntoView({ block: 'center', behavior: 'instant' });
     JS
     touch_tap(cell)
-    assert_selector '#visitModal.show .nationality-step-form'
-    select 'India', from: 'calculator_nationality_step'
+    assert_selector '#visitModal.show .passport-step-form'
+    select 'India', from: 'calculator_passport_step'
     click_button 'Continue'
     assert_selector '#visitModal.show form[data-visit-form-initialized="true"]'
     fill_in 'visit_exit_date', with: Date.new(2027, 4, 16)
@@ -366,11 +366,11 @@ class DocumentContentSecurityBrowserTest < JavascriptIntegrationTest
     assert_selector 'tr', text: 'India', wait: 10
   end
 
-  test 'a cached public nationality form opens an uncached calculator without an inline handler' do
+  test 'a cached public passport form opens an uncached calculator without an inline handler' do
     visit '/en/visits'
     assert_no_selector 'meta[name="csp-nonce"]', visible: :all
     assert_no_difference('User.count') do
-      find('#calculator_nationality_selector').select('India')
+      find('#calculator_passport_selector').select('India')
       assert_current_path private_visits_path(locale: :en), ignore_query: true, wait: 10
     end
     assert_selector 'meta[name="csp-nonce"]', visible: :all

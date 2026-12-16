@@ -14,7 +14,7 @@ pt-BR:
     calculator_service_unavailable: A calculadora está temporariamente indisponível. Tente novamente mais tarde.
     calendar: Calendário
     cancel: Cancelar
-    choose_nationality: Escolha seu passaporte
+    choose_passport: Escolha seu passaporte
     confirm_delete: Confirmar Exclusão
     continue: Continuar
     country: País
@@ -29,7 +29,7 @@ pt-BR:
     guest_traveler: Viajante convidado
     guide: Guia
     home: Início
-    invalid_nationality: Selecione uma nacionalidade válida.
+    invalid_passport: Selecione um passaporte válido.
     keep_plans_description: Suas viagens ficam salvas temporariamente para este navegador. O cadastro gratuito transfere viajantes, viagens e vistos para acesso em outros dispositivos. Ao entrar em uma conta existente, os dados ficam separados.
     keep_plans_title: Mantenha seus planos de viagem
     log_out: Sair
@@ -38,19 +38,19 @@ pt-BR:
     manage_account: Gerenciar Conta
     manage_people: Gerenciar viajantes
     multi_unlimited_entries: "(digite 0 para entradas múltiplas/ilimitadas)"
-    nationality_help: Sua nacionalidade determina quais regras de Schengen e controles de visto são exibidos.
-    nationality_summary: 'Nacionalidade: %{nationality}'
     'no': Não
     no_account_signed_in: Nenhuma conta conectada
     of: de
     or: ou
+    passport_help: Seu passaporte determina quais regras de Schengen e controles de visto são exibidos.
+    passport_summary: 'Passaporte: %{passport}'
     person_not_set: Não definido
     planner: Planejador
     privacy_policy: Política de Privacidade
     register_to_save: Registre-se para manter seus planos
     save: Salvar
     schengen_calculator: Calculadora Schengen
-    select_nationality: Escolha seu passaporte
+    select_passport: Escolha seu passaporte
     signed_in_account: Conectado
     skip_to_content: Pular para o conteúdo principal
     to: até
@@ -59,7 +59,6 @@ pt-BR:
     traveler_settings: Configurações do viajante
     trips: Viagens
     'true': Sim
-    update_nationality: Atualizar nacionalidade
     visas: Vistos
     'yes': Sim
   continents:
@@ -143,13 +142,12 @@ pt-BR:
       person:
         first_name: Nome
         last_name: Sobrenome
-        nationality_id: Nacionalidade
+        passport_code: Passaporte
       user:
         email: E-mail
         first_name: Nome
         last_name: Sobrenome
-        nationality: Nacionalidade
-        nationality_id: Nacionalidade
+        passport_code: Passaporte
         password: Senha
         password_confirmation: Confirmação de senha
       visa:
@@ -168,8 +166,8 @@ pt-BR:
         heading:
           one: "%{count} erro impediu que esta pessoa fosse salva:"
           other: "%{count} erros impediram que esta pessoa fosse salva:"
-      nationality_placeholder: Selecione uma nacionalidade
       optional_hint: Opcional
+      passport_placeholder: Selecione um passaporte
       required_hint: Obrigatório
     index:
       delete_person_warning: Tem certeza de que deseja excluir %{person}? Esta ação não pode ser desfeita.
@@ -188,7 +186,7 @@ pt-BR:
         columns:
           actions: Ações
           name: Nome
-          nationality: Nacionalidade
+          passport: Passaporte
           status: Status
         make_primary:
           aria: Tornar %{name} principal

@@ -19,9 +19,9 @@ class SessionHeadersController < ApplicationController
     flash.discard if messages.any?
 
     unless current_user_or_guest_user && current_person
-      # A nationality preference is valid calculator state, but it is not a
+      # A passport preference is valid calculator state, but it is not a
       # persisted person and therefore cannot produce a person menu.
-      clear_session_hint unless selected_calculator_nationality
+      clear_session_hint unless selected_calculator_passport
       # A deleted account can still have a confirmation to display. Commit the
       # consumed flash, without creating a guest or rendering a personal menu.
       return render json: { messages: messages } if messages.any?

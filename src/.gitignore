@@ -22,3 +22,5 @@ config/secrets.yml
 /config/master.key
 /config/country_catalog/*.json
 
+/public/sitemap.xml
+/public/sitemap-*.xml

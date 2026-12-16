@@ -72,8 +72,8 @@ jobs:
         env:
           CI: true
 
-      - name: Generate country catalogues
-        run: bundle exec rails country_catalog:generate
+      - name: Generate country catalogues and sitemaps
+        run: bundle exec rails country_catalog:sitemaps
         working-directory: src
         env:
           CI: true
@@ -105,7 +105,7 @@ jobs:
           "$python" -m unittest discover -s tests
 
       - name: Compile production assets
-        run: bundle exec rails country_catalog:generate assets:precompile
+        run: bundle exec rails country_catalog:sitemaps assets:precompile
         working-directory: src
         env:
           CI: true

@@ -6,7 +6,7 @@ class SitemapsTest < ActionDispatch::IntegrationTest
     I18n.available_locales.each do |locale|
       path = "/sitemap-#{locale}.xml"
       pages = sitemap_dates(path, 'url')
-      assert_operator index.fetch(path), :>=, pages.values.compact.max, path
+      assert_equal pages.values.compact.max, index.fetch(path), path
 
       prefix = locale == I18n.default_locale ? '' : "/#{locale}"
       %w[blog visits days privacy disclaimer datadeletion].each { |route| assert_includes pages, "#{prefix}/#{route}" }
@@ -37,6 +37,16 @@ class SitemapsTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select '#user_passport_code option[value="DK-GL"][selected]'
     assert_select '.passport-result-card', text: /Freedom of movement/
+  end
+
+  test 'a clean build reproduces every published sitemap without prior XML' do
+    Dir.mktmpdir do |dir|
+      output = Pathname(dir)
+      CountryCatalog::SitemapGenerator.generate!(output: output)
+      files = I18n.available_locales.map { |locale| "sitemap-#{locale}.xml" } << 'sitemap.xml'
+      assert_equal files.sort, output.children.map { |file| file.basename.to_s }.sort
+      files.each { |file| assert_equal Rails.public_path.join(file).read, output.join(file).read, file }
+    end
   end
 
   private

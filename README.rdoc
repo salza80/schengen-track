@@ -43,7 +43,7 @@ starts a local PostgreSQL instance. Then
 With PostgreSQL running, run from <tt>src</tt>:
 
   RAILS_ENV=test bundle exec rails db:prepare
-  RAILS_ENV=test bundle exec rails country_catalog:generate
+  RAILS_ENV=test bundle exec rails country_catalog:sitemaps
   bundle exec rails test
   bundle exec rails lint
 

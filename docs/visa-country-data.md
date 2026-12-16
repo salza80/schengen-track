@@ -148,8 +148,12 @@ calculation API and MCP require the new field immediately. Retain public Guide s
 for localized headings. Direct Rails requests can still resolve old Guide queries.
 Use path links publicly because CloudFront strips queries on cached Guide pages.
 
-After changing a passport or English demonym, run `bundle exec rails country_catalog:sitemaps`
-from `src` and commit the updated static sitemaps. Set `AboutController::GUIDE_MODIFIED`
+CI and the deployment image build run `country_catalog:sitemaps`, which builds the
+country catalogues first. Edit non-passport pages in `src/config/sitemaps/`.
+The passport URLs and index are generated automatically. Leave the generated
+XML in `src/public/` out of Git. To rebuild locally, run
+`bundle exec rails country_catalog:sitemaps` from `src`.
+Set `AboutController::GUIDE_MODIFIED`
 to the date of the Guide content change. This is separate from editorial review dates.
 Run `bundle exec rails test test/integration/sitemaps_test.rb` to check the index,
 dates, duplicates and eligible passport URLs for each language. The generator excludes

@@ -6,8 +6,8 @@ Start with the [README](../README.rdoc). In development and test, `src/config/se
 supplies defaults for environment variables that [AppConfig](../src/lib/app_config.rb) reads.
 Production uses [AWS Systems Manager Parameter Store](../deployment/docs/aws-setup.md).
 
-- `bin/dev` regenerates country catalogues before starting Rails. Restart it after editing
-  country data or translations. Run `bundle exec rails country_catalog:generate` before
+- `bin/dev` regenerates country catalogues and sitemaps before starting Rails. Restart it after editing
+  country data or translations. Run `bundle exec rails country_catalog:sitemaps` before
   starting Rails by another route.
 - Use `db:prepare` to initialize or migrate your local database. Reserve `db:seed` for
   disposable data because it deletes existing people, users, countries, and continents before
@@ -22,11 +22,11 @@ The [passport catalog](../src/db/data/passports.csv) defines traveller choices. 
 After applying migrations and editing inputs, run from `src` in this order.
 
 ```sh
-bundle exec rails country_catalog:generate
+bundle exec rails country_catalog:sitemaps
 bundle exec rails db:update_countries
 ```
 
-The first command validates and builds the localized catalogs. The second imports the
+The first command validates and builds the localized catalogs and sitemaps. The second imports the
 reference records by code. For translation-only changes, regenerate the catalogs.
 Deployments build catalogues into the Lambda image and update database reference data
 separately. Edit the sources because the generated JSON is ignored by Git.

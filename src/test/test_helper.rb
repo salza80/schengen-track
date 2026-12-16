@@ -152,7 +152,7 @@ class ActionDispatch::IntegrationTest
     fill_in 'Password', with: 'password'
     click_button 'Log in'
     assert_current_path private_visits_path(locale: :en), ignore_query: true, wait: 10
-    assert_text 'Visa Required', wait: 10
+    assert_selector '[data-planner-switch=visas]', wait: 10
   end
 end
 

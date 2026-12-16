@@ -130,6 +130,6 @@ class PeopleController < ApplicationController
   end
 
   def person_params
-    profile_attributes(:person)
+    profile_attributes(:person, @person)
   end
 end

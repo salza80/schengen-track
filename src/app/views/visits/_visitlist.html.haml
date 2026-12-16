@@ -40,9 +40,9 @@
                 %span.visually-hidden= t('visits.modify')
           %tbody
             - group[:visits].each do |visit|
-              - visa_missing = current_person.visa_required? && visit.schengen? && !visit.visa_exists?
-              - visa_entry_issue = current_person.visa_required? && visit.visa_exists? && visit.visa_entry_overstay?
-              - visa_days_issue = current_person.visa_required? && visit.visa_overstay_days.to_i > 0
+              - tracking = current_person.visa_tracking? && visit.schengen?
+              - visa_entry_issue = tracking && visit.visa_entry_overstay?
+              - visa_dates_issue = tracking && visit.visa_date_overstay_days != 0
               %tr.clickable-visit-row.trip-row{'data-clickable-row': 'true', 'data-entry-year': visit.entry_date.year, 'data-entry-month': visit.entry_date.month, 'data-entry-day': visit.entry_date.day}
                 %th.trip-destination{scope: "row"}
                   %span.trip-country-name= visit.country.name
@@ -52,13 +52,9 @@
                         = t('visits.schengen_from', date: l(visit.schengen_entry_date, format: :travel))
                       - else
                         = visit.schengen? ? t('visits.status_in_schengen') : t('visits.status_outside_schengen')
-                      - if current_person.visa_required? && visit.schengen?
+                      - if tracking && visit.visa_entries_allowed
                         %span.mx-1{"aria-hidden": "true"} ·
-                        - if visit.visa_exists?
-                          %span{class: ('text-danger fw-semibold' if visa_entry_issue || visa_days_issue)}
-                            = "#{visit.visa_entry_count} #{t('common.of')} #{visit.visa_entries_allowed == 0 ? t('visits.multi') : visit.visa_entries_allowed}"
-                        - else
-                          %span.text-danger.fw-semibold= t('visits.visa_required')
+                        %span= "#{visit.visa_entry_count} #{t('common.of')} #{visit.visa_entries_allowed == 0 ? t('visits.multi') : visit.visa_entries_allowed}"
                 %td.trip-dates
                   %span.text-nowrap= l(visit.entry_date, format: :travel)
                   = t('common.to')
@@ -77,12 +73,12 @@
                       %span.trip-status-pill.is-outside= t('visits.status_not_counted')
                     - elsif visit.schengen_overstay?
                       %span.trip-status-pill.is-overstay= t('planner.window_over', excess: visit.schengen_overstay_days)
-                    - elsif visa_missing
-                      %span.trip-status-pill.is-overstay= t('visits.visa_required')
-                    - elsif visa_entry_issue || visa_days_issue
-                      %span.trip-status-pill.is-overstay= t('days.visa_warning')
-                    - else
+                    - elsif !visa_entry_issue && !visa_dates_issue
                       %span.trip-status-pill.is-ok= t('visits.status_within_limit')
+                    - if visa_entry_issue
+                      %span.trip-status-pill.visa-warning= t('days.entry_limit_exceeded')
+                    - if visa_dates_issue
+                      %span.trip-status-pill.visa-warning= visit.visa_date_overstay_days.nil? ? t('days.tooltip.no_visa') : t('days.tooltip.outside_visa')
                 %td.trip-actions
                   .d-flex.gap-2.justify-content-end.align-items-center
                     %a.btn.btn-sm.trip-edit-btn.edit-visit-link{href: "#", "data-visit-id" => visit.id, title: t('common.edit'), "aria-label": "#{t('common.edit')} #{visit.country.name} #{t('visits.travel_record')}"}

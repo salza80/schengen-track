@@ -116,7 +116,7 @@ class CalculatorTest < ActiveSupport::TestCase
     a = as.find_visit(visits(:visaTwoEntry6).id)
     assert_equal(10, a.schengen_days)
     assert_equal(10, a.visa_overstay_days)
-    assert_equal(true, a.visa_entry_overstay?)
+    assert_equal(false, a.visa_entry_overstay?)
     assert_equal(10, a.visa_date_overstay_days)
 
     # v = Visa.new

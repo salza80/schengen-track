@@ -19,6 +19,7 @@ es:
     legend_outside: Fuera de Schengen
     legend_overstay: Exceso de estadía
     legend_safe: En Schengen
+    legend_visa: Revisar visados
     loading: Cargando…
     max_days_reached: Máximo
     max_remaining_days: Días máximos restantes - Es el tiempo máximo que puedes permanecer en el área Schengen si vuelves a entrar en este día.
@@ -47,14 +48,13 @@ es:
       entries: 'Entradas: %{count}/%{total}'
       entries_exceeded: 'Límite de entradas superado: %{count}/%{total}'
       no_schengen_limit: El límite de 90 días en 180 del espacio Schengen no se aplica a tu pasaporte.
-      no_visa: Sin visa
-      outside_visa: Fuera del período de visa
+      no_visa: Sin visado registrado
+      outside_visa: Fuera de las fechas del visado
       overstay:
         one: 'EXCESO EN SCHENGEN: +%{count} día'
         other: 'EXCESO EN SCHENGEN: +%{count} días'
-      valid_visa: Visa válida
+      valid_visa: Visado registrado
     until_date: hasta %{date}
     updating: Guardado. Actualizando totales…
-    visa_warning: "¡Visa Requerida!"
     visits_count: Visitas
     year_summary: Resumen de %{year}

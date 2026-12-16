@@ -64,6 +64,9 @@ class DaysController < ApplicationController
     
     # Calculate year summary
     @year_summary = calculate_year_summary(year_days, @selected_year)
+    if current_person.persisted? && year_days.any?(&:missing_visa?)
+      @visa_settings_path = edit_person_path(current_person, locale: I18n.locale, anchor: 'person_visa_tracking_enabled')
+    end
     
     # Format months (will create empty clickable days for months without data)
     @calendar_months = format_calendar_data(year_days, @selected_year)

@@ -7,7 +7,7 @@ module Schengen
     end
 
     def schengen_visa
-      @visa_history ? @visa_history.visa_for_date(visa_check_date) : __getobj__.schengen_visa
+      visa_history&.visa_for_date(visa_check_date) if schengen?
     end
 
     def visa_exists?
@@ -15,7 +15,7 @@ module Schengen
     end
 
     def visa_entries_allowed
-      schengen_visa&.no_entries
+      schengen_visa&.entry_limit
     end
 
     attr_accessor :schengen_days, :trip_overstay
@@ -38,43 +38,33 @@ module Schengen
       [schengen_days - 90, 0].max
     end
 
-    # check if visa has been overstayed by date
-    def visa_date_overstay?
-      return false unless visa_required?
-      visa = schengen_visa
-      return true unless visa
-      exit_date >  visa.end_date
+    def visa_history
+      return @visa_history if @visa_history
+
+      @visa_history = VisaHistory.new(person) if person.visa_tracking?
     end
-    # check of the visa has been overstayed (either by date or number of entries)
+
+    def visa_date_overstay_days
+      return @uncovered if defined?(@uncovered)
+
+      @uncovered = visa_history&.uncovered_days(self)
+    end
+
+    def visa_date_overstay?
+      visa_date_overstay_days.to_i.positive?
+    end
+
     def visa_overstay?
       visa_date_overstay? || visa_entry_overstay?
     end
 
-    # number of days overstay if has been overstayed by da
     def visa_overstay_days
-      if visa_entry_overstay?
-        return schengen_duration
-      elsif visa_date_overstay?
-        return visa_date_overstay_days
-      else
-        0
-      end
+      visa_entry_overstay? ? schengen_duration : visa_date_overstay_days
     end
 
-    # number of days overstay if visa dates have been overstayed
-    def visa_date_overstay_days
-      return nil unless exit_date
-      return 0 unless visa_date_overstay?
-      visa = schengen_visa
-      return schengen_duration unless visa
-      exit_date <= visa.end_date ? 0 : exit_date - visa.end_date
-    end
-    # check if visa has been overstayed by number of entry limit
     def visa_entry_overstay?
-      return false unless person.visa_required? && schengen?
-      return true unless visa_exists?
-      visa = schengen_visa
-      visa.no_entries != 0 && visa_entry_count > visa.no_entries
+      limit = visa_entries_allowed
+      limit.to_i.positive? && visa_entry_count > limit
     end
 
     # number of visits on current visa

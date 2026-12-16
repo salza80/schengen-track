@@ -3,7 +3,7 @@
   - show_actions = local_assigns.fetch(:show_actions, true)
   - display = status_summary_display(@status_summary, current_person)
   - visa_issue = display[:visa_issue]
-  - card_border_class = (visa_issue || (@status_summary && @status_summary[:status] == 'overstay')) ? 'border-danger' : nil
+  - card_border_class = (@status_summary && @status_summary[:status] == 'overstay') ? 'border-danger' : nil
   .calendar-status-card.card.mb-2.d-lg-none{class: card_border_class, role: "region", "aria-label": t('days.current_status')}
     -# Deep-navy header with center-peek animated globe matching desktop Current Status card
     .card-header.mobile-status-head.text-white
@@ -20,7 +20,7 @@
                 - if !visa_issue || @status_summary[:status] == 'overstay'
                   %span.badge{class: status_badge_class(@status_summary[:status])}= t("days.status_#{@status_summary[:status]}")
                 - if visa_issue
-                  %span.badge.text-bg-danger
+                  %span.badge.text-bg-warning.text-wrap
                     %i.fa.fa-exclamation-triangle{"aria-hidden": "true"}
                     = display[:visa_label]
           - if freedom_of_movement
@@ -76,8 +76,8 @@
         - if visa_issue
           .visa-status-info.d-flex.flex-wrap.align-items-center.justify-content-between.gap-2.mt-2.pt-2.border-top
             - if @status_summary[:visa_entries_display]
-              %small.text-danger.fw-bold= @status_summary[:visa_entries_display]
+              %small.text-warning-emphasis.fw-bold= @status_summary[:visa_entries_display]
             - if controller_name != 'visas'
               = link_to t('days.go_to_visas'), calculator_visas_path(locale: I18n.locale), class: 'btn btn-outline-primary btn-sm py-0 px-2 ms-auto'
-        - elsif current_person.visa_required? && @status_summary[:visa_entries_display].present?
+        - elsif current_person.visa_tracking? && @status_summary[:visa_entries_display].present?
           %small.text-muted.d-block.mt-1= @status_summary[:visa_entries_display]

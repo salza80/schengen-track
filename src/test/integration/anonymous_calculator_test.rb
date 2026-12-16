@@ -65,7 +65,7 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
       get new_visit_path(locale: :en, format: :json), xhr: true
       assert_response :success
       form = Nokogiri::HTML.fragment(response.parsed_body['html'])
-      assert_includes form.at_css('.passport-notice').text, 'Conditions apply'
+      assert_includes form.at_css('.passport-notice').text, 'Visa-free if conditions are met'
       assert_equal "/en/about/#{PassportCatalog.find_by_code(code).guide_slug}#nationality", form.at_css('.passport-notice a')['href']
     end
   end

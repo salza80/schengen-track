@@ -24,6 +24,18 @@ class PassportCatalog
       end
     end
 
+    def tracking_available?
+      !freedom_of_movement && (visa_required? || conditional?)
+    end
+
+    def classification
+      return I18n.t('passports.movement_label') if freedom_of_movement
+      return I18n.t('passports.required_label') if visa_required?
+      return I18n.t('passports.conditional_label') if conditional?
+
+      I18n.t('passports.exempt_label')
+    end
+
     def visa_required?
       requirement == 'visa_required'
     end

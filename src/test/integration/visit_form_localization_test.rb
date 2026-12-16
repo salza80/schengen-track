@@ -86,7 +86,7 @@ class VisitFormLocalizationTest < ActionDispatch::IntegrationTest
     I18n.available_locales.each do |locale|
       get max_stay_info_visits_path(locale: locale, format: :json), params: { date: '2027-04-12', country_code: 'DE' }
       assert_equal true, response.parsed_body.dig('entry_info', 'visa_missing')
-      assert_equal I18n.t('visits.no_visa_for_date', locale: locale), response.parsed_body.dig('entry_info', 'visa_status')
+      assert_equal I18n.t('days.tooltip.outside_visa', locale: locale), response.parsed_body.dig('entry_info', 'visa_status')
       get max_stay_info_visits_path(locale: locale, format: :json), params: { date: '2013-04-12', country_code: 'DE' }
       assert_equal false, response.parsed_body.dig('entry_info', 'visa_missing')
       assert_equal I18n.t('days.tooltip.valid_visa', locale: locale), response.parsed_body.dig('entry_info', 'visa_status')

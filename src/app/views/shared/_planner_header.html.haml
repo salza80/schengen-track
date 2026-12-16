@@ -31,3 +31,5 @@
           = t('visits.add_visa')
 
 = render 'shared/passport_notice'
+- if current_person.passport&.tracking_available? && !current_person.visa_tracking?
+  %small.d-block.text-muted.mb-2= t('passports.unchecked')

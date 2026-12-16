@@ -2,7 +2,10 @@
 de:
   passports:
     conditional: Es gelten Bedingungen
+    conditional_label: Visumfrei unter bestimmten Bedingungen
+    enable_tracking: Visumprüfung aktivieren
     exempt: Mit diesem Reisepass ist für Kurzaufenthalte in der Regel kein Visum erforderlich.
+    exempt_label: Visumfrei
     labels:
       BNO: Britischer Staatsangehöriger (Übersee) (BNO)
       BOC: Britischer Überseebürger (BOC)
@@ -10,7 +13,9 @@ de:
       BPP: Britische Schutzperson (BPP)
       GB: Britischer Staatsbürger
       GBSUB: Britischer Untertan
+    missing_help: Fügen Sie ein Visum hinzu oder deaktivieren Sie die Prüfung im Reiseprofil.
     movement: Es gilt Freizügigkeit. Die übliche 90/180-Tage-Regel gilt nicht.
+    movement_label: Freizügigkeit
     notes:
       biometric: Die Befreiung setzt einen anerkannten biometrischen Reisepass voraus.
       georgia_official: Die Befreiung ist für georgische Diplomaten-, Dienst- und amtliche Pässe vorübergehend ausgesetzt.
@@ -20,5 +25,7 @@ de:
     picker: Reisepass für diese Reise
     place: "%{place} allein bestimmt den Reisepass nicht. Wählen Sie die Staatsangehörigkeit und den Status aus Ihrem Reisedokument."
     required: Mit diesem Reisepass ist für Kurzaufenthalte in der Regel ein Schengen-Visum erforderlich.
+    required_label: Visum erforderlich
     source: Offizielle Quelle
+    unchecked: Visum nicht geprüft
     verify: Diese Hinweise gelten für gewöhnliche Reisepässe und Kurzaufenthalte. Je nach persönlicher Situation können andere Regeln gelten. Prüfen Sie vor der Reise die offiziellen Vorschriften.

@@ -43,11 +43,11 @@ module CalculatorSidebarSummary
       last_calculated_date: today_day.the_date
     }
 
-    if current_person.visa_required? && today_day.schengen?
+    if current_person.visa_tracking? && today_day.schengen?
       if today_day.respond_to?(:visa_valid?) && today_day.respond_to?(:visa_entry_valid?)
         if today_day.visa.nil?
           @status_summary[:visa_status] = 'warning'
-          @status_summary[:visa_issue_type] = 'no_visa'
+          @status_summary[:visa_issue_type] = today_day.visa_recorded ? 'outside_visa' : 'no_visa'
         elsif !today_day.visa_entry_valid?
           @status_summary[:visa_status] = 'warning'
           @status_summary[:visa_issue_type] = 'entry_limit_exceeded'

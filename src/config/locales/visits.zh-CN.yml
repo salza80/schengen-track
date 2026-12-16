@@ -37,7 +37,7 @@ zh-CN:
     modify: 修改
     multi: 多次
     no_trips: 还没有旅行
-    no_visa_for_date: 尚未记录此日期适用的签证。
+    no_visa_for_date: 未记录签证
     not_saved: 未保存
     page_description: 跟踪您到申根区的旅行，并监控您是否遵守 90/180 天规则。添加您过去和即将进行的访问，以查看剩余天数。
     page_title: 跟踪您的申根访问
@@ -55,4 +55,3 @@ zh-CN:
     stay_duration: "%{days} %{unit}，包括抵达和离境当天。"
     travel_record: 行程
     upcoming_title: 即将出行
-    visa_required: 需要签证！

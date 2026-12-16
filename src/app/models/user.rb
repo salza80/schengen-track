@@ -34,6 +34,9 @@ class User < ApplicationRecord
     return unless my_primary
 
     User.transaction do
+      unless guest_primary.tracking_preference.nil?
+        my_primary.update!(visa_tracking_enabled: guest_primary.tracking_preference)
+      end
       copy_person_records(guest_primary, my_primary)
 
       guest_people.each do |guest_person|
@@ -43,6 +46,7 @@ class User < ApplicationRecord
           first_name: guest_person.first_name,
           last_name: guest_person.last_name,
           nationality_id: guest_person.nationality_id,
+          **guest_person.tracking_attributes,
           passport_category_id: guest_person.passport_category_id,
           is_primary: false
         )
@@ -134,11 +138,7 @@ class User < ApplicationRecord
       copied_visit.save!
     end
 
-    source_person.visas.each do |visa|
-      copied_visa = visa.dup
-      copied_visa.person = target_person
-      copied_visa.save!
-    end
+    source_person.visas.each { |visa| visa.copy_to!(target_person) }
   end
 
   def create_primary_person

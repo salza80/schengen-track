@@ -347,13 +347,14 @@ class RegistrationsTest < ActionDispatch::IntegrationTest
       guest: true
     )
     guest_primary = guest.people.find_by!(is_primary: true)
+    guest_primary.update!(visa_tracking_enabled: false)
     guest_primary.visits.create!(
       entry_date: Date.new(2027, 1, 10),
       exit_date: Date.new(2027, 1, 15),
       country: countries(:Germany)
     )
     companion = guest.people.create!(
-      first_name: 'Travel',
+      first_name: 'Travel', visa_tracking_enabled: true,
       last_name: 'Companion',
       nationality: countries(:Australia)
     )
@@ -395,6 +396,8 @@ class RegistrationsTest < ActionDispatch::IntegrationTest
     assert_equal countries(:Germany), account_primary.visits.first.country
 
     copied_companion = account.people.find_by!(first_name: 'Travel', last_name: 'Companion')
+    assert_equal false, account_primary.tracking_preference
+    assert copied_companion.tracking_preference
     assert_equal countries(:Australia), copied_companion.nationality
     assert_not copied_companion.is_primary?
     assert_equal 1, copied_companion.visits.count

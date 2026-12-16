@@ -37,10 +37,19 @@ See [CloudFront cache and forwarding rules](../deployment/docs/cloudfront.md) an
   of arrival and accession. A visit ending before accession contributes no days. The calendar
   checks membership on the selected day. Visa coverage, preview and maximum stay start
   on the first counted day. The full itinerary duration still includes earlier days.
-- A change in the [country classification](visa-country-data.md) can stop visa checks.
-  Exempt travelers can edit and delete saved visas until they delete the last one.
-  Only travelers who require a visa can add one. The planner
-  uses the current classification for all visits and does not infer past rules from trip dates.
+- Visa tracking defaults on for visa-required passports and off for conditional exemptions.
+  A saved choice follows the traveler. Visa-free passports, free movement and missing
+  selections always disable checks. Saved records remain editable until deleted.
+  Only active tracking allows new visas, warnings and visa columns in CSV.
+  Deploy the nullable column and restart any app processes that cached the old schema.
+- The planner applies the current [passport classification](visa-country-data.md) to all visits.
+  CSV reports Visa on Entry for the first counted date, No. Entries for that record,
+  and Days Outside Visa Dates across all recorded periods (blank without records).
+  Determine crossings from the entire itinerary before assigning them to visa records.
+  A change in visa dates during an uninterrupted stay does not consume an entry.
+  Zero means unlimited. Legacy negative limits remain editable and skip the entry check.
+  Tracking does not verify the permitted duration printed on the visa.
+  None of these checks change the rolling allowance.
 - The [allowance preview](../src/app/controllers/visits_controller.rb) substitutes an unsaved
   draft for an edited visit in both day and visa entry counts. It omits departure details
   for overlapping drafts, reports the conflicting trip for the active traveler and
@@ -52,8 +61,8 @@ See [CloudFront cache and forwarding rules](../deployment/docs/cloudfront.md) an
   out-of-window records, and retained history counts toward visa entry limits. Day generation
   has a hard bound covering the 40-year window plus 190 days.
 - Each calculation owns a [visa-history snapshot](../src/app/services/schengen/visa_history.rb). It reuses indexed entry counts for Calendar, rows, and CSV. Overlapping visas follow the
-  model’s start-date, end-date, then record-ID ordering. Same-day border groups preserve each
-  visit’s count. Keep derived state off persistent model instances.
+  model’s start-date, end-date, then record-ID ordering. Visits use the count at arrival and Calendar includes all entries through that day.
+  Order stops by arrival, departure and record ID. A new draft follows exact ties and an edit keeps its position. Keep derived state off persistent model instances.
 
 ## Reading the planner
 

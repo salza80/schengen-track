@@ -45,9 +45,9 @@ tr:
           schengen_area_description: Evet = Schengen Bölgesindedir; Hayır = Schengen Bölgesinde değildir
           title: Ziyaretler/Seyahat Kaydı
           visa: 'Vize:'
-          visa_days_over_stay: 'Vizeyle Aşırı Kalış Günleri:'
-          visa_days_over_stay_description: Vize izni olmadan Schengen Bölgesinde geçirilen gün sayısı. Ya bir vize girmediğiniz, vizenin bitiş tarihinden sonra çıktığınız veya vizeye izin verilen giriş sayısından fazla giriş yaptınız.
-          visa_description: Bu yalnızca tek veya çok girişli kısa süreli Schengen vizesine ihtiyaç duyan yolcular için geçerlidir. Vize seçenekleri pasaportunuzu seçtikten sonra ve yalnızca gerekli olduğunda görünür.
+          visa_days_over_stay: Vize tarihleri dışındaki günler
+          visa_days_over_stay_description: Kayıtlı vizelerin tarihleri dışında kalan Schengen günleri. Vize kaydı yoksa alan boş kalır. Girişler ayrıca kontrol edilir.
+          visa_description: Vize gerekiyorsa takip varsayılan olarak açık, muafiyet koşulluysa kapalıdır. 90/180 gün hesabı değişmez.
       disclaimer:
         description: Lütfen Schengen Hesap Makinesini kullanmadan önce %{link}'i okuyun.
         link_text: Feragatname
@@ -123,8 +123,8 @@ tr:
           summary: Pasaportunuzu seçin
           title: 'Adım 1:'
         step_2:
-          description: Gerekirse kısa süreli Schengen vizenizin ayrıntılarını girin. Vizeler bölümü pasaportunuzu seçtikten sonra ve yalnızca gerekli olduğunda görünür.
-          summary: Gerekliyse vizenizi ekleyin
+          description: Yolcu ayarlarından takibi açıp kapatabilirsiniz. Vize eklemek için takibi açın. Kayıtlı vizeleri her zaman düzenleyebilir veya silebilirsiniz.
+          summary: Vize kayıtlarını kontrol edin
           title: 'Adım 2:'
         step_3:
           description_1: Seyahat kaydınızı (geçmiş ve gelecek) ekleyin. Son 180 gün içinde Schengen Bölgesi içinde yaptığınız herhangi bir seyahati en azından dahil etmelisiniz.

@@ -3,17 +3,19 @@ es:
   visas:
     add_first_visa_hint: Agregue la información de su visa Schengen
     add_visa: Agregar Visa
+    check_limit: Revisa el límite de entradas
     columns:
       dates: Fechas
       modify: Modificar
       no_entries: Sin Entradas
+    duration_note: El seguimiento solo comprueba las fechas y las entradas. Consulta la duración de estancia autorizada en tu visado.
     edit_title: Editar Visa Schengen
     list_caption: Lista de Visas Schengen para usar en el cálculo.
     no_visas: Aún no hay visas
     page_description: Añade las fechas de validez y el límite de entradas de tu visado Schengen para comprobar tus viajes planificados.
     page_title: Visados Schengen
     saved_only: Puedes gestionar aquí los visados guardados. Para el pasaporte seleccionado, la calculadora solo cuenta los días.
-    status_active: Vigente
+    status_active: Dentro de las fechas
     status_expired: Caducado
     status_upcoming: Próximo
     to: a

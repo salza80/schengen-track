@@ -39,7 +39,7 @@ module DaysHelper
 
     if day.respond_to?(:user_requires_visa?) && day.user_requires_visa? && day.schengen?
       if day.visa.nil?
-        parts << t('days.tooltip.no_visa')
+        parts << t(day.visa_recorded ? 'days.tooltip.outside_visa' : 'days.tooltip.no_visa')
       elsif !day.visa_valid?
         parts << t('days.tooltip.outside_visa')
       elsif day.has_limited_entries?
@@ -58,7 +58,7 @@ module DaysHelper
   def day_cell_class(day)
     # Check for critical violations first
     return 'overstay' if day.danger?
-    return 'overstay' if day.respond_to?(:visa_warning?) && day.visa_warning?
+    return 'visa-warning' if day.respond_to?(:visa_warning?) && day.visa_warning?
 
     return 'in-schengen-safe' if day.schengen?
     return 'outside-schengen' if day.hasCountry?
@@ -81,16 +81,16 @@ module DaysHelper
     if day.respond_to?(:user_requires_visa?) && day.user_requires_visa?
       if day.schengen?
         if day.visa.nil?
-          parts << content_tag(:span, "⚠️ #{t('days.tooltip.no_visa')}", class: 'text-danger')
+          parts << content_tag(:span, "⚠️ #{t(day.visa_recorded ? 'days.tooltip.outside_visa' : 'days.tooltip.no_visa')}", class: 'text-warning-emphasis')
         elsif !day.visa_valid?
-          parts << content_tag(:span, "⚠️ #{t('days.tooltip.outside_visa')}", class: 'text-danger')
+          parts << content_tag(:span, "⚠️ #{t('days.tooltip.outside_visa')}", class: 'text-warning-emphasis')
         else
-          parts << content_tag(:span, "✓ #{t('days.tooltip.valid_visa')}", class: 'text-success')
+          parts << content_tag(:span, t('days.tooltip.valid_visa'), class: 'text-muted')
           if day.has_limited_entries?
             if day.visa_entry_valid?
               parts << t('days.tooltip.entries', count: day.visa_entry_count, total: day.visa_entries_allowed)
             else
-              parts << content_tag(:span, "⚠️ #{t('days.tooltip.entries_exceeded', count: day.visa_entry_count, total: day.visa_entries_allowed)}", class: 'text-danger')
+              parts << content_tag(:span, "⚠️ #{t('days.tooltip.entries_exceeded', count: day.visa_entry_count, total: day.visa_entries_allowed)}", class: 'text-warning-emphasis')
             end
           end
         end
@@ -166,8 +166,12 @@ module DaysHelper
     status = summary&.dig(:status)
     fill_pct = max_days.positive? ? [[(used_days.to_f / max_days * 100).round, 0].max, 100].min : 0
     fill_state = status == 'overstay' ? 'is-overstay' : (status == 'warning' ? 'is-warning' : nil)
-    visa_issue = person.visa_required? && summary && summary[:visa_status].present? && summary[:visa_status] != 'ok'
-    visa_label = summary&.dig(:visa_issue_type) == 'entry_limit_exceeded' ? t('days.entry_limit_exceeded') : t('days.visa_warning')
+    visa_issue = person.visa_tracking? && summary && summary[:visa_status].present? && summary[:visa_status] != 'ok'
+    visa_label = case summary&.dig(:visa_issue_type)
+                 when 'entry_limit_exceeded' then t('days.entry_limit_exceeded')
+                 when 'no_visa' then t('days.tooltip.no_visa')
+                 else t('days.tooltip.outside_visa')
+                 end
 
     {
       used_days: used_days,

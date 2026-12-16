@@ -46,6 +46,7 @@
         conflict.hidden = true;
         conflict.textContent = '';
         form.dataset.visaStartDate = '';
+        form.dataset.visaEndDate = '';
       }
       function clearErrors() {
         resetPreview();
@@ -79,7 +80,8 @@
 
         var details = result.entry_info;
         info.querySelector('[data-entry-date-label]').textContent = details && !details.counted_from ? details.date : '';
-        form.dataset.visaStartDate = (details && details.counted_from_iso) || '';
+        form.dataset.visaStartDate = (details && (details.visa_start || details.counted_from_iso)) || '';
+        form.dataset.visaEndDate = (details && details.visa_end) || '';
         var heading = info.querySelector('[data-entry-heading]');
         if (heading) heading.textContent = (details && details.counted_from) || heading.dataset.entryHeading;
         var daysUsed = info.querySelector('[data-entry-days-used]');
@@ -88,12 +90,14 @@
         daysUsed.textContent = details ? details.days_used : '';
         daysUsed.classList.toggle('text-danger-emphasis', !!(details && details.overstay));
         visa.hidden = !details || !details.visa_status;
-        info.querySelector('[data-entry-visa-status]').textContent = details ? details.visa_status || '' : '';
-        visa.classList.toggle('text-danger-emphasis', !!(details && details.visa_missing));
+        info.querySelector('[data-entry-visa-status]').textContent =
+          details ? [details.visa_status, details.visa_gap].filter(Boolean).join(' · ') : '';
+        visa.classList.toggle('text-warning-emphasis', !!(details && details.visa_missing));
         info.querySelector('[data-visit-add-visa]').hidden = Boolean(result.validation_error) || !details || !details.visa_missing;
+        info.querySelector('[data-missing-help]').hidden = !details || !details.visa_missing;
         entries.hidden = !details || !details.visa_entries;
         entries.textContent = details ? details.visa_entries || '' : '';
-        entries.classList.toggle('text-danger-emphasis', !!(details && details.visa_entries_exceeded));
+        entries.classList.toggle('text-warning-emphasis', !!(details && details.visa_entries_exceeded));
         ['overstay', 'caution'].forEach(function(kind) {
           var warning = info.querySelector('[data-entry-' + kind + ']');
           warning.textContent = details ? details[kind] || '' : '';
@@ -120,7 +124,7 @@
             outcome.textContent = overstayText;
             outcome.className = 'visit-info-outcome is-overstay';
             outcome.hidden = false;
-          } else if (details && details.visa_entries_exceeded) {
+          } else if (details && (details.visa_entries_exceeded || details.visa_missing)) {
             outcome.hidden = true;
           } else if (details || departure) {
             outcome.textContent = form.dataset.outcomeOk || '';

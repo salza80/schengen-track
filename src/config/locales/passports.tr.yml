@@ -2,7 +2,10 @@
 tr:
   passports:
     conditional: Koşullar geçerlidir
+    conditional_label: Koşullar sağlanırsa vizesiz
+    enable_tracking: Vize takibini etkinleştir
     exempt: Bu pasaportla kısa süreli kalışlar için genellikle vize gerekmez.
+    exempt_label: Vizesiz
     labels:
       BNO: Britanya denizaşırı uyruklusu (BNO)
       BOC: Britanya denizaşırı vatandaşı (BOC)
@@ -10,7 +13,9 @@ tr:
       BPP: Britanya koruması altındaki kişi (BPP)
       GB: Britanya vatandaşı
       GBSUB: Britanya tebaası
+    missing_help: Vize ekleyin veya yolcu ayarlarından takibi kapatın.
     movement: Serbest dolaşım hakkı geçerlidir. 180 günde 90 günlük standart sınır uygulanmaz.
+    movement_label: Serbest dolaşım
     notes:
       biometric: Muafiyet için gerekli koşulları sağlayan biyometrik pasaport gerekir.
       georgia_official: Gürcistan’ın diplomatik, hizmet ve resmî pasaportları için muafiyet geçici olarak askıya alınmıştır.
@@ -20,5 +25,7 @@ tr:
     picker: Seyahatte kullanacağınız pasaport
     place: "%{place} tek başına pasaportu belirlemez. Seyahat belgenizde yazan vatandaşlığı ve statüyü seçin."
     required: Bu pasaportla kısa süreli kalışlar için genellikle Schengen vizesi gerekir.
+    required_label: Vize gerekli
     source: Resmî kaynak
+    unchecked: Vize kontrol edilmedi
     verify: Bu bilgiler umuma mahsus pasaportlarla yapılan kısa süreli seyahatler içindir. Koşullar durumunuza göre değişebilir. Seyahatten önce resmî kuralları kontrol edin.

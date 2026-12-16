@@ -45,9 +45,9 @@ en:
           schengen_area_description: Yes = Is in the Schengen Area; No = Is not in the Schengen Area
           title: Visits/Travel Record
           visa: 'Visa:'
-          visa_days_over_stay: 'Visa Days Over Stay:'
-          visa_days_over_stay_description: The number of days in the Schengen Area without permission on your visa. Either you have not entered a visa, you exited after the end date of the visa, or you entered the Schengen Area more times that was allowed on the Visa.
-          visa_description: This applies only to travelers who need a single- or multiple-entry short-stay Schengen visa. Visa options appear after you select your passport and only when they are required.
+          visa_days_over_stay: Days outside visa dates
+          visa_days_over_stay_description: Schengen days outside all recorded visa dates. Blank if no visa is saved. Entry limits are checked separately.
+          visa_description: Visa tracking is on by default if you need a visa. It is off by default if visa-free travel depends on meeting conditions. It never changes your 90/180 count.
       disclaimer:
         description: Please read the %{link} before using the Schengen Calculator.
         link_text: Disclaimer
@@ -123,8 +123,8 @@ en:
           summary: Choose your passport
           title: 'Step 1:'
         step_2:
-          description: If required, enter the details of your short-term Schengen visa. The Visas section appears after you select your passport and only when it is required.
-          summary: Add your visa, if required
+          description: Turn tracking on or off in traveler settings. Turn it on to add a visa. You can still edit or delete saved visas when tracking is off.
+          summary: Check visa records
           title: 'Step 2:'
         step_3:
           description_1: Add your travel record (past and future). You need to include at least any travel inside of the Schengen Area you have done for the last 180 days.

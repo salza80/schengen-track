@@ -2,7 +2,10 @@
 pt-BR:
   passports:
     conditional: Há condições
+    conditional_label: Isento de visto se cumprir as condições
+    enable_tracking: Ativar acompanhamento de vistos
     exempt: Com este passaporte, em geral não é necessário visto para estadias curtas.
+    exempt_label: Isento de visto
     labels:
       BNO: Nacional britânico ultramarino (BNO)
       BOC: Cidadão britânico ultramarino (BOC)
@@ -10,7 +13,9 @@ pt-BR:
       BPP: Pessoa sob proteção britânica (BPP)
       GB: Cidadão britânico
       GBSUB: Súdito britânico
+    missing_help: Adicione um visto ou desative o acompanhamento nas configurações do viajante.
     movement: Aplica-se a livre circulação. O limite habitual de 90 dias em 180 não se aplica.
+    movement_label: Livre circulação
     notes:
       biometric: A isenção exige um passaporte biométrico que atenda aos requisitos.
       georgia_official: A isenção está temporariamente suspensa para passaportes diplomáticos, de serviço e oficiais da Geórgia.
@@ -20,5 +25,7 @@ pt-BR:
     picker: Passaporte que você usará na viagem
     place: "%{place} não basta para identificar um passaporte. Escolha a nacionalidade e o status indicados no documento de viagem."
     required: Com este passaporte, em geral é necessário um visto Schengen de curta duração.
+    required_label: Visto obrigatório
     source: Fonte oficial
+    unchecked: Visto não verificado
     verify: Estas orientações se referem a passaportes comuns e estadias curtas. Os requisitos podem variar conforme sua situação. Confira as regras oficiais antes de viajar.

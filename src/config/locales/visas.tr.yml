@@ -3,17 +3,19 @@ tr:
   visas:
     add_first_visa_hint: Schengen vize bilgilerinizi ekleyin
     add_visa: Vize Ekle
+    check_limit: Giriş sınırını kontrol edin
     columns:
       dates: Tarihler
       modify: Düzenle
       no_entries: Giriş Yok
+    duration_note: Vize takibi yalnızca tarihleri ve girişleri kontrol eder. Vizenizde izin verilen kalış süresini kontrol edin.
     edit_title: Schengen Vizesini Düzenle
     list_caption: Hesaplama için kullanılacak Schengen Vizelerinin Listesi.
     no_visas: Henüz vize yok
     page_description: Planladığınız seyahatlerin uyumluluğunu kontrol etmek için Schengen vizenizin geçerlilik tarihlerini ve giriş sınırlarını ekleyin.
     page_title: Schengen Vizeleri
     saved_only: Kayıtlı vizeleri buradan yönetebilirsiniz. Seçtiğiniz pasaport için yalnızca gün sayısı hesaplanır.
-    status_active: Aktif
+    status_active: Tarih aralığında
     status_expired: Süresi Dolmuş
     status_upcoming: Yaklaşan
     to: il

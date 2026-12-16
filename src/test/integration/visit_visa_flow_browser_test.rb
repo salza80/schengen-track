@@ -67,7 +67,7 @@ class VisitVisaFlowBrowserTest < JavascriptIntegrationTest
       fill_in 'visit_entry_date', with: Date.new(2027, 4, 12)
       fill_in 'visit_exit_date', with: Date.new(2027, 4, 16)
       choose_visit_country('Germany')
-      assert_selector '#entry-date-info', text: I18n.t('visits.no_visa_for_date')
+      assert_selector '#entry-date-info', text: I18n.t('days.tooltip.outside_visa')
       page.execute_script("window.popupDocumentMarker = 'original'; window.originalVisitForm = document.querySelector('form[data-visit-form]')")
       find('[data-visit-add-visa]').click
       assert_selector '#visitModal form[data-inline-visa-form="true"]'
@@ -263,6 +263,10 @@ class VisitVisaFlowBrowserTest < JavascriptIntegrationTest
 
       release_save << true
       within('#visaModal') { click_button 'Cancel' }
+      # Avoid reading row elements from the outgoing document during navigation.
+      Selenium::WebDriver::Wait.new(timeout: 10).until do
+        page.evaluate_script("!window.visasDocumentBeforeSaves && document.readyState === 'complete'")
+      end
       assert_selector '.edit-visa-link', count: initial_visa_rows + 1, visible: :all, wait: 10
       refute page.evaluate_script('Boolean(window.visasDocumentBeforeSaves)')
     end

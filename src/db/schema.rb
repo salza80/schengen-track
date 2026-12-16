@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_130000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_16_010000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -97,6 +97,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_130000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "passport_category_id"
+    t.boolean "visa_tracking_enabled"
     t.index ["nationality_id"], name: "index_people_on_nationality_id"
     t.index ["passport_category_id"], name: "index_people_on_passport_category_id"
     t.index ["user_id"], name: "index_people_on_user_id"

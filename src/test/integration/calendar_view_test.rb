@@ -147,14 +147,13 @@ class CalendarViewTest < ActionDispatch::IntegrationTest
     assert has_css?('.calendar-year-summary'), "Should show year summary"
   end
   
-  test "visa-required user sees overstay styling for missing visa" do
+  test "visa tracking uses separate warning styling for missing records" do
     visa_user_login
     
     # Visit year with no visa (2016)
     visit private_days_path(locale: 'en', year: 2016, month: 2)
     
-    # Days with visits but no visa should show as overstay
-    assert has_css?('.calendar-cell.overstay'), "Should show overstay styling for missing visa"
+    assert has_css?('.calendar-cell.visa-warning[data-visa-missing]')
   end
   
   test "non-visa user calendar unchanged" do

@@ -8,6 +8,8 @@
       %span.legend-dot.outside-schengen.has-travel
       %span.legend-dot.in-schengen-safe
       %span.legend-dot.overstay
+      - if current_person.visa_tracking?
+        %span.legend-dot.visa-warning
     %i.fa.fa-chevron-down.calendar-legend-mobile-chevron{"aria-hidden": "true"}
   .calendar-legend-mobile-body
     .calendar-legend-mobile-items
@@ -15,3 +17,8 @@
       %span.calendar-legend-item.outside-schengen.has-travel= t('days.legend_outside')
       %span.calendar-legend-item.in-schengen-safe= t('days.legend_safe')
       %span.calendar-legend-item.overstay= t('days.legend_overstay')
+      - if current_person.visa_tracking?
+        %span.calendar-legend-item.visa-warning.flex-column
+          = "! #{t('days.legend_visa')}"
+          - if @visa_settings_path
+            = link_to t('common.traveler_settings'), @visa_settings_path

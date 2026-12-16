@@ -19,6 +19,7 @@ en:
     legend_outside: Outside Schengen
     legend_overstay: Overstay
     legend_safe: In Schengen
+    legend_visa: Check visa records
     loading: Loading…
     max_days_reached: Peak
     max_remaining_days: Max remaining days - Is the maximum amount of time you can stay in the Schengen area if you re-enter on this day.
@@ -44,14 +45,13 @@ en:
       entries: 'Entries: %{count}/%{total}'
       entries_exceeded: 'Entry limit exceeded: %{count}/%{total}'
       no_schengen_limit: The Schengen 90/180-day limit does not apply to your passport.
-      no_visa: NO VISA
-      outside_visa: Outside visa period
+      no_visa: No visa recorded
+      outside_visa: Outside visa dates
       overstay:
         one: 'SCHENGEN OVERSTAY: +%{count} day'
         other: 'SCHENGEN OVERSTAY: +%{count} days'
-      valid_visa: Valid visa
+      valid_visa: Visa recorded
     until_date: until %{date}
     updating: Saved. Updating totals…
-    visa_warning: Visa Required!
     visits_count: Visits
     year_summary: "%{year} Summary"

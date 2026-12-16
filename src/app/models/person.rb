@@ -35,6 +35,21 @@ class Person < ApplicationRecord
     passport&.visa_required? || false
   end
 
+  # The application can start before the additive migration completes.
+  def tracking_preference
+    self[:visa_tracking_enabled] if has_attribute?(:visa_tracking_enabled)
+  end
+
+  def tracking_attributes
+    has_attribute?(:visa_tracking_enabled) ? { visa_tracking_enabled: tracking_preference } : {}
+  end
+
+  def visa_tracking?
+    return false unless passport&.tracking_available?
+
+    tracking_preference.nil? ? visa_required? : tracking_preference
+  end
+
   def freedom_of_movement?
     passport&.freedom_of_movement || false
   end

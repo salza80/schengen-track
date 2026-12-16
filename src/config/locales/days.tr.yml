@@ -19,6 +19,7 @@ tr:
     legend_outside: Schengen Dışında
     legend_overstay: Süre Aşımı
     legend_safe: Schengen'de
+    legend_visa: Vize kayıtlarını kontrol edin
     loading: Yükleniyor…
     max_days_reached: Zirve
     max_remaining_days: Maksimum kalan günler - Bu günde yeniden girdiğinizde Schengen alanında kalabileceğiniz maksimum süre.
@@ -47,14 +48,13 @@ tr:
       entries: 'Girişler: %{count}/%{total}'
       entries_exceeded: 'Giriş sınırı aşıldı: %{count}/%{total}'
       no_schengen_limit: Schengen bölgesindeki 180 günde 90 gün sınırı pasaportunuz için geçerli değildir.
-      no_visa: Vize yok
-      outside_visa: Vize süresi dışında
+      no_visa: Kayıtlı vize yok
+      outside_visa: Vize tarihleri dışında
       overstay:
         one: 'SCHENGEN AŞIMI: +%{count} gün'
         other: 'SCHENGEN AŞIMI: +%{count} gün'
-      valid_visa: Geçerli vize
+      valid_visa: Vize kayıtlı
     until_date: "%{date} tarihine kadar"
     updating: Kaydedildi. Toplamlar güncelleniyor…
-    visa_warning: Vize Gerekli!
     visits_count: Ziyaretler
     year_summary: "%{year} Özeti"

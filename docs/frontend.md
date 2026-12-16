@@ -67,3 +67,19 @@ documents are nonce-free. Recovery and claim pages use a script-free policy. The
 allows eval for AdSense and inline styles for existing widgets. Google’s live Analytics and
 advertising SDKs carry an accepted integrity risk because their contents change outside the
 bundled asset releases.
+
+## Local asset regression checks
+
+From `src`, run the focused Chrome checks with the test database configured.
+
+```sh
+bundle exec rails test test/integration/document_content_security_browser_test.rb --include '/minimal_assets|inline_fallback|local_stylesheets/'
+```
+
+These tests also run in the normal CI suite. They check the expected local bundles
+with external HTTPS requests blocked, exercise calculator controls, and check the
+passport prompt at mobile and desktop widths. Keep the expected files in sync with
+intentional changes to the layout. The application, calendar and blog stylesheets
+must apply without JavaScript. Only optional web fonts use deferred activation.
+A separate check disables the application stylesheet to exercise the inline CSS
+fallback. It covers basic form usability, not full visual parity.

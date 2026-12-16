@@ -54,6 +54,24 @@ class GuestAllocationLimitsTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'over-capacity guest pages still authorize their layout scripts' do
+    select_passport
+    post visits_path(locale: :en, format: :json), params: { visit: trip }, xhr: true
+    assert_response :success
+
+    with_constant(GuestCalculations::Capacity, :MAX_RECORDS, 0) do
+      %w[visits days visas].each do |route|
+        get "/en/my/#{route}"
+        assert_response :too_many_requests
+        assert_select 'tr[data-visit-id]'
+        policy = response.headers.fetch('Content-Security-Policy')
+        assert_select 'script[src][integrity]', count: 2 do |tags|
+          tags.each { |tag| assert_includes policy, "'#{tag['integrity']}'" }
+        end
+      end
+    end
+  end
+
   test 'traveler capacity is enforced on the server' do
     guest = import_guest_calculation(source)
     with_constant(GuestCalculations::Capacity, :MAX_PEOPLE, 1) do

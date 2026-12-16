@@ -2,7 +2,6 @@
 (function(window, document) {
   'use strict';
   document.querySelectorAll('link[data-async-stylesheet]').forEach(function(link) {
-    link.rel = 'stylesheet';
     link.media = 'all';
   });
   document.addEventListener('change', function(event) {

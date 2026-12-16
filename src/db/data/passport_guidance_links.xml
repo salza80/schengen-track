@@ -189,8 +189,8 @@
         label="Reciprocal EU visa waiver (see the MOU section)" publisher="Solomon Islands Immigration Division" reviewed_on="2026-12-16"
         url="https://immigration.gov.sb/mutual-visa-eu/"/>
   <link id="sc-eu-waiver" passport_code="SC" group="eu_guidance"
-        label="EU–Seychelles short-stay visa waiver amendment (PDF)" publisher="EUR-Lex" reviewed_on="2026-12-16"
-        url="https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=oj%3AJOL_2019_018_R_0010"/>
+        label="EU–Seychelles short-stay visa waiver amendment" publisher="EUR-Lex" reviewed_on="2026-12-16"
+        url="https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=oj%3AJOL_2019_018_R_0010"/>
   <link id="sg-germany-travel" passport_code="SG" group="passport_authority"
         label="Travel to Germany" publisher="Singapore Ministry of Foreign Affairs" reviewed_on="2026-12-16"
         url="https://www.mfa.gov.sg/travelling-overseas/travel-advisories-notices-and-visa-information/germany/"/>

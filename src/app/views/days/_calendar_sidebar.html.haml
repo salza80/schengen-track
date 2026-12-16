@@ -43,7 +43,7 @@
                       %i.fa.fa-exclamation-triangle
                     = t("days.status_#{@status_summary[:status]}")
                 - if visa_issue
-                  %span.badge.text-bg-danger
+                  %span.badge.text-bg-warning.text-wrap
                     %i.fa.fa-exclamation-triangle{"aria-hidden": "true"}
                     = display[:visa_label]
               - else
@@ -58,12 +58,12 @@
         - if visa_issue
           .d-flex.flex-wrap.align-items-center.justify-content-between.gap-2.mt-2.pt-2.border-top
             - if @status_summary[:visa_entries_display]
-              %small.text-danger.fw-bold= @status_summary[:visa_entries_display]
+              %small.text-warning-emphasis.fw-bold= @status_summary[:visa_entries_display]
             - if controller_name != 'visas'
               = link_to calculator_visas_path(locale: I18n.locale), class: "btn btn-outline-primary btn-sm ms-auto", "aria-label": t('days.go_to_visas') do
                 %i.fa.fa-passport.me-1{"aria-hidden": "true"}
                 = t('days.go_to_visas')
-        - elsif current_person.visa_required? && @status_summary && @status_summary[:visa_entries_display].present?
+        - elsif current_person.visa_tracking? && @status_summary && @status_summary[:visa_entries_display].present?
           %small.text-muted.d-block.mt-1= @status_summary[:visa_entries_display]
   -# Legend
   - if show_legend && (@show_sidebar_legend.nil? || @show_sidebar_legend)
@@ -85,6 +85,10 @@
         .legend-item.d-flex.align-items-center.mb-2
           .legend-color.overstay.me-2{style: "width: 24px; height: 24px; border-radius: 4px;"}
           %small= t('days.legend_overstay')
+        - if current_person.visa_tracking?
+          .legend-item.d-flex.align-items-center.mb-2
+            .legend-color.visa-warning.me-2.text-center.fw-bold !
+            %small= t('days.legend_visa')
   -# Next entry options
   - if @next_entry_days && @next_entry_days.any?
     .sidebar-section.card.mb-2

@@ -45,9 +45,9 @@ de:
           schengen_area_description: Ja = Befindet sich im Schengen-Raum; Nein = Befindet sich nicht im Schengen-Raum
           title: Besuche / Reisebericht
           visa: 'Visum:'
-          visa_days_over_stay: 'Visum-Überziehungstage:'
-          visa_days_over_stay_description: Die Anzahl der Tage im Schengen-Raum ohne Genehmigung auf Ihrem Visum. Entweder haben Sie kein Visum eingegeben, Sie sind nach dem Ablaufdatum des Visums ausgereist oder Sie sind öfter in den Schengen-Raum eingereist, als das Visum erlaubt hat.
-          visa_description: Dies gilt nur für Reisende, die ein Schengen-Kurzaufenthaltsvisum für eine oder mehrere Einreisen benötigen. Die Visumoptionen erscheinen nach Auswahl Ihres Reisepasses und nur, wenn sie erforderlich sind.
+          visa_days_over_stay: Tage außerhalb der Visumzeiträume
+          visa_days_over_stay_description: Schengen-Tage außerhalb aller erfassten Visumzeiträume. Ohne Eintrag bleibt das Feld leer. Einreisen werden separat geprüft.
+          visa_description: Bei Visumpflicht ist die Prüfung standardmäßig aktiv, bei bedingter Visumfreiheit inaktiv. Die 90/180-Berechnung bleibt gleich.
       disclaimer:
         description: Bitte lesen Sie den %{link} vor der Verwendung des Schengen-Rechners.
         link_text: Haftungsausschluss
@@ -123,8 +123,8 @@ de:
           summary: Reisepass auswählen
           title: 'Schritt 1:'
         step_2:
-          description: Geben Sie bei Bedarf die Details Ihres Schengen-Kurzaufenthaltsvisums ein. Der Abschnitt „Visa“ erscheint nach Auswahl Ihres Reisepasses und nur, wenn er erforderlich ist.
-          summary: Visum hinzufügen, falls erforderlich
+          description: In den Einstellungen der reisenden Person können Sie die Prüfung ein- oder ausschalten. Zum Hinzufügen eines Visums aktivieren Sie sie. Gespeicherte Visa lassen sich jederzeit bearbeiten oder löschen.
+          summary: Visumeinträge prüfen
           title: 'Schritt 2:'
         step_3:
           description_1: Fügen Sie Ihren Reisebericht hinzu (Vergangenheit und Zukunft). Sie müssen mindestens alle Reisen innerhalb des Schengen-Raums angeben, die Sie in den letzten 180 Tagen unternommen haben.

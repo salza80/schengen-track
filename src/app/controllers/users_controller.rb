@@ -46,30 +46,33 @@ class UsersController < ApplicationController
 
     def save_account_details
       @user.with_lock do
-        attributes = user_params
         people = @user.people.lock
         primary = people.find_by(is_primary: true) || people.first
+        attributes = profile_attributes(:user, primary)
         if clearing_passport?(attributes, primary)
           @user.errors.add(:base, t('common.choose_passport'))
           next false
         end
 
         category = attributes.delete(:passport_category)
-        next false unless @user.update(attributes)
+        tracking = attributes.delete(:visa_tracking_enabled)
+        unless @user.update(attributes)
+          @submitted_person = primary || @user.people.build
+          @submitted_person.passport_category = category if category
+          @submitted_person.visa_tracking_enabled = tracking unless tracking.nil?
+          next false
+        end
 
         if primary
           primary.passport_category = category if category
+          primary.visa_tracking_enabled = tracking unless tracking.nil?
           primary.update!(@user.slice(:first_name, :last_name))
         else
           @user.initial_passport = category
-          @user.ensure_primary_person
+          created = @user.ensure_primary_person
+          created.update!(visa_tracking_enabled: tracking) unless tracking.nil?
         end
         true
       end
-    end
-
-    # Never trust parameters from the scary internet, only allow the white list through.
-    def user_params
-      profile_attributes(:user)
     end
 end

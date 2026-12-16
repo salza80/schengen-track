@@ -19,6 +19,7 @@ zh-CN:
     legend_outside: 申根区外
     legend_overstay: 超期停留
     legend_safe: 在申根区
+    legend_visa: 核对签证记录
     loading: 正在加载…
     max_days_reached: 峰值
     max_remaining_days: 最大剩余天数 - 如果您在此日期重新进入，您可以在申根区停留的最长时间。
@@ -47,14 +48,13 @@ zh-CN:
       entries: 入境次数：%{count}/%{total}
       entries_exceeded: 入境次数超限：%{count}/%{total}
       no_schengen_limit: 申根区每180天内停留90天的限制不适用于您的护照。
-      no_visa: 无签证
-      outside_visa: 超出签证有效期
+      no_visa: 未记录签证
+      outside_visa: 不在签证日期内
       overstay:
         one: 申根逗留超限：+%{count} 天
         other: 申根逗留超限：+%{count} 天
-      valid_visa: 签证有效
+      valid_visa: 已记录签证
     until_date: 直到 %{date}
     updating: 已保存。正在更新总计…
-    visa_warning: 需要签证！
     visits_count: 访问次数
     year_summary: "%{year}年摘要"

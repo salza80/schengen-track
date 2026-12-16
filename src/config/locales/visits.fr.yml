@@ -37,7 +37,7 @@ fr:
     modify: Modifier
     multi: Multiple
     no_trips: Pas encore de voyages
-    no_visa_for_date: Aucun visa enregistré pour cette date.
+    no_visa_for_date: Aucun visa enregistré
     not_saved: Non enregistré
     page_description: Suivez vos voyages dans l'espace Schengen et surveillez votre conformité avec la règle 90/180 jours. Ajoutez vos visites passées et à venir pour voir combien de jours il vous reste.
     page_title: Suivez vos visites Schengen
@@ -55,4 +55,3 @@ fr:
     stay_duration: "%{days} %{unit}, arrivée et départ inclus."
     travel_record: Voyages
     upcoming_title: À venir
-    visa_required: Visa requis !

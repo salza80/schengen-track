@@ -1,0 +1,192 @@
+require 'test_helper'
+require 'csv'
+
+class VisaTrackingTest < ActionDispatch::IntegrationTest
+  include Devise::Test::IntegrationHelpers
+
+  setup do
+    sign_in users(:Sally)
+    @person = people(:sally_person)
+    @person.update!(passport_category: PassportCategory.resolve('IN'))
+    @person.visits.delete_all
+    @person.visas.delete_all
+    france = countries(:Germany).dup
+    france.update!(country_code: 'FR', name: 'France')
+    @start = Date.new(2026, 9, 1)
+    @trip = @person.visits.create!(country: france, entry_date: @start, exit_date: @start + 59)
+    travel_to @trip.exit_date.noon
+  end
+
+  test 'missing records cannot establish visa overstay or an exceeded entry limit' do
+    assert_nil export['Days Outside Visa Dates']
+    refute @trip.visa_entry_overstay?
+    check_coverage(nil, 'No visa recorded')
+  end
+
+  test 'consecutive visas cover the trip and a one-day gap only counts once' do
+    visa(0, 29)
+    second = visa(30, 59)
+    assert_equal '0', export['Days Outside Visa Dates']
+    check_coverage(0, nil)
+    second.update!(start_date: @start + 31)
+    assert_equal %w[2026-10-01 2026-10-01], preview.fetch('entry_info').values_at('visa_start', 'visa_end')
+    check_coverage(1, 'Outside visa dates')
+  end
+
+  test 'CSV returns whole days outside recorded dates' do
+    visa(0, 44)
+    assert_equal '15', export['Days Outside Visa Dates']
+    check_coverage(15, 'Outside visa dates')
+  end
+
+  test 'unset follows passport and hidden tracking is inactive even with an explicit choice' do
+    other = @person.user.people.create!(first_name: 'Other', passport_category: PassportCategory.resolve('UA'))
+    assert @person.visa_tracking?
+    change('UA')
+    assert_nil @person.tracking_preference
+    refute @person.visa_tracking?
+    change('UA', '1')
+    assert @person.visa_tracking?
+    refute other.reload.visa_tracking?
+    %w[US DE].each do |code|
+      change(code, '0')
+      refute @person.visa_tracking?
+      assert @person.tracking_preference
+      get new_visa_path(locale: :en, format: :json)
+      assert_response :forbidden
+    end
+    change('UA')
+    assert @person.visa_tracking?
+    patch my_details_path(locale: :en), params: { user: { visa_tracking_enabled: '0' } }
+    assert_response :redirect
+    change('US')
+    change('IN')
+    assert_equal false, @person.tracking_preference
+    refute @person.visa_tracking?
+  end
+
+  test 'conditional tracking gates creation but preserves access to existing records' do
+    change('UA')
+    attrs = { start_date: @start, end_date: @trip.exit_date, no_entries: 0 }
+    post visas_path(locale: :en, format: :json), params: { visa: attrs }
+    assert_response :forbidden
+    change('UA', '1')
+    post visas_path(locale: :en, format: :json), params: { visa: attrs }
+    record = @person.visas.sole
+    change('UA', '0')
+    get private_visas_path(locale: :en)
+    assert_response :success
+    patch visa_path(record, locale: :en, format: :json), params: { visa: { end_date: @start + 58 } }
+    assert_response :success
+    change('UA', '1')
+    assert_equal '1', export['Days Outside Visa Dates']
+    change('UA', '0')
+    delete visa_path(record, locale: :en, format: :json)
+    assert_response :no_content
+    get private_visas_path(locale: :en)
+    assert_response :redirect
+  end
+
+  test 'an outside stop between adjacent days counts as another entry in both timelines' do
+    record = visa(0, 59)
+    record.update!(no_entries: 1)
+    @trip.update!(exit_date: @start + 2)
+    @person.visits.create!(country: countries(:USA), entry_date: @start + 2, exit_date: @start + 3)
+    last = @person.visits.create!(country: @trip.country, entry_date: @start + 3, exit_date: @start + 4)
+    history = Schengen::VisaHistory.new(@person)
+    assert_equal 2, history.entry_count_for(last)
+    assert_equal 2, history.entry_count_on(last.entry_date, record)
+  end
+
+  test 'settings retain the submitted choice while the account name is corrected' do
+    patch my_details_path(locale: :en), params: { user: { first_name: ' ', passport_code: 'UA', visa_tracking_enabled: '1' } }
+    assert_response :unprocessable_entity
+    assert_select '#user_passport_code option[selected][value=UA]'
+    assert_select '[data-tracking-control] input[type=hidden][value="1"]:not([disabled])'
+    assert_nil @person.reload.tracking_preference
+  end
+
+  test 'claims retain the guest preference without changing the account holder' do
+    source = User.create!(guest: true, first_name: 'Guest', last_name: 'Test', password: 'pass123456', email: 'tracking@example.org')
+    guest = source.people.first || source.ensure_primary_person
+    guest.update!(passport_category: PassportCategory.resolve('IN'), visa_tracking_enabled: false)
+    result = AgentCalculations::Claim.new(token: source.signed_id(purpose: :agent_calculation),
+                                          guest: nil, account: @person.user).call
+    assert_equal false, result.person.reload.tracking_preference
+    assert @person.reload.visa_tracking?
+  end
+
+  test '91 counted days remain an overstay with tracking enabled or disabled' do
+    @trip.update!(exit_date: @start + 90)
+    travel_to @trip.exit_date.noon
+    [true, false].each do |enabled|
+      @person.update!(visa_tracking_enabled: enabled)
+      assert_equal '1', export['Schengen Days Overstay']
+      get private_visits_path(locale: :en)
+      assert_select '.trip-row .is-overstay'
+      assert_select '.trip-row .visa-warning', count: enabled ? 1 : 0
+    end
+  end
+
+  private
+
+  def change(code, choice = nil)
+    patch person_path(@person, locale: :en), params: { person: { passport_code: code, visa_tracking_enabled: choice }.compact }
+    assert_response :redirect
+    @person.reload
+  end
+
+  def visa(first, last)
+    @person.visas.create!(visa_type: 'S', no_entries: 0, start_date: @start + first, end_date: @start + last)
+  end
+
+  def export
+    get private_visits_path(locale: :en, format: :csv)
+    assert_response :success
+    CSV.parse(response.body, headers: true).sole
+  end
+
+  def preview
+    get max_stay_info_visits_path(locale: :en, format: :json),
+        params: { date: @start, exit_date: @trip.exit_date, country_code: 'FR', visit_id: @trip.id }
+    assert_response :success
+    response.parsed_body
+  end
+
+  def check_balance
+    get people_path(locale: :en)
+    assert_select '.status-info strong.h4', text: '60'
+    assert_select '.status-info strong', text: '30'
+    options = css_select('.next-entry-item').map(&:text)
+    assert_not_empty options
+    options
+  end
+
+  def check_coverage(count, warning)
+    options = check_balance
+    row = export
+    assert_equal ['30', '0'], row.fields('Schengen Days Remaining', 'Schengen Days Overstay')
+    assert_equal [count&.to_s], row.fields('Days Outside Visa Dates')
+    get private_visits_path(locale: :en)
+    assert_select '.trip-row .visa-warning', count: warning ? 1 : 0
+    assert_select '.trip-row .visa-warning', text: warning if warning
+    get private_days_path(locale: :en, year: 2026)
+    assert_select '.day-cell[data-visa-missing]', count: count || 60
+    result = preview
+    assert_equal [count], [result.dig('entry_info', 'visa_days_outside')]
+    assert_equal warning, result.dig('entry_info', 'visa_status') if warning
+    @person.update!(visa_tracking_enabled: false)
+    assert_equal options, check_balance
+    disabled_row = export
+    assert_equal ['30', '0'], disabled_row.fields('Schengen Days Remaining', 'Schengen Days Overstay')
+    refute_includes disabled_row.headers, 'Days Outside Visa Dates'
+    get private_visits_path(locale: :en)
+    assert_select '.trip-row .visa-warning', count: 0
+    get private_days_path(locale: :en, year: 2026)
+    assert_select '.day-cell[data-visa-missing]', count: 0
+    disabled = preview
+    refute disabled.fetch('entry_info').key?('visa_status')
+    assert_equal result.values_at('max_days', 'departure_info'), disabled.values_at('max_days', 'departure_info')
+    @person.update!(visa_tracking_enabled: nil)
+  end
+end

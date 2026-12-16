@@ -13,7 +13,7 @@ pt-BR:
     page_description: Adicione as datas de validade e o limite de entradas do seu visto Schengen para verificar suas viagens planejadas.
     page_title: Vistos Schengen
     saved_only: Você pode gerenciar os vistos salvos aqui. Para o passaporte selecionado, a calculadora só conta os dias.
-    status_active: Ativo
+    status_active: Dentro do período
     status_expired: Expirado
     status_upcoming: Próximo
     to: até

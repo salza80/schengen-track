@@ -37,7 +37,7 @@ tr:
     modify: Düzenle
     multi: Çoklu
     no_trips: Henüz seyahat yok
-    no_visa_for_date: Bu tarih için kayıtlı vize yok.
+    no_visa_for_date: Kayıtlı vize yok
     not_saved: Kaydedilmedi
     page_description: Schengen Bölgesi'ne yaptığınız seyahatleri takip edin ve 90/180 gün kuralına uygunluğunuzu izleyin. Geçmiş ve gelecek ziyaretlerinizi ekleyerek kaç gününüzün kaldığını görün.
     page_title: Schengen Ziyaretlerinizi Takip Edin
@@ -55,4 +55,3 @@ tr:
     stay_duration: Giriş ve çıkış dahil %{days} %{unit}.
     travel_record: Seyahatler
     upcoming_title: Yaklaşan
-    visa_required: Vize Gerekli!

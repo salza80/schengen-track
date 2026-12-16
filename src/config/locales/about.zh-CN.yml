@@ -45,9 +45,9 @@ zh-CN:
           schengen_area_description: 是 = 在申根区内；否 = 不在申根区内
           title: 访问/旅行记录
           visa: 签证：
-          visa_days_over_stay: 签证超出停留天数：
-          visa_days_over_stay_description: 在申根区停留期间未获许可的天数。要么您没有输入签证，要么您在签证期限结束后出境，要么您进入申根区的次数超过了签证允许的次数。
-          visa_description: 这仅适用于需要单次或多次入境短期申根签证的旅客。选择护照后，只有在需要签证时才会显示签证选项。
+          visa_days_over_stay: 签证日期范围外的天数
+          visa_days_over_stay_description: 所有已记录签证日期范围之外的申根天数。未保存签证时留空。入境次数单独检查。
+          visa_description: 需要签证时默认开启跟踪，有条件免签时默认关闭。此设置不影响 90/180 天计算。
       disclaimer:
         description: 在使用申根签证计算器之前，请阅读%{link}。
         link_text: 免责声明
@@ -123,8 +123,8 @@ zh-CN:
           summary: 选择您的护照
           title: 步骤 1：
         step_2:
-          description: 如有需要，请输入申根短期签证的详细信息。选择护照后，只有在需要签证时才会显示“签证”部分。
-          summary: 如有需要，添加签证
+          description: 在旅客设置中开启或关闭签证跟踪。添加签证前请开启跟踪。关闭后仍可编辑或删除已保存的签证。
+          summary: 核对签证记录
           title: 步骤 2：
         step_3:
           description_1: 添加您的旅行记录（过去和未来）。您需要至少包括过去180天内您在申根地区内的任何旅行。

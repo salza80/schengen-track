@@ -37,10 +37,15 @@ See [CloudFront cache and forwarding rules](../deployment/docs/cloudfront.md) an
   of arrival and accession. A visit ending before accession contributes no days. The calendar
   checks membership on the selected day. Visa coverage, preview and maximum stay start
   on the first counted day. The full itinerary duration still includes earlier days.
-- A change in the [country classification](visa-country-data.md) can stop visa checks.
-  Exempt travelers can edit and delete saved visas until they delete the last one.
-  Only travelers who require a visa can add one. The planner
-  uses the current classification for all visits and does not infer past rules from trip dates.
+- Visa tracking defaults on for visa-required passports and off for conditional exemptions.
+  A saved choice follows the traveler. Visa-free passports, free movement and missing
+  selections always disable checks. Saved records remain editable until deleted.
+  Only active tracking allows new visas, warnings and visa columns in CSV.
+  Deploy the nullable column and restart any app processes that cached the old schema.
+- The planner applies the current [passport classification](visa-country-data.md) to all visits.
+  CSV reports Visa on Entry for the first counted date, No. Entries for that record,
+  and Days Outside Visa Dates across all recorded periods (blank without records).
+  None of these checks change the rolling allowance.
 - The [allowance preview](../src/app/controllers/visits_controller.rb) substitutes an unsaved
   draft for an edited visit in both day and visa entry counts. It omits departure details
   for overlapping drafts, reports the conflicting trip for the active traveler and

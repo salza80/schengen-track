@@ -86,8 +86,8 @@ class SchengenAccessionTest < ActionDispatch::IntegrationTest
   test 'visa coverage and entry history start on the first counted day' do
     @person.update!(passport_category: PassportCategory.resolve('IN'))
     trip = @person.visits.create!(country: @country, entry_date: @start - 6, exit_date: @start + 5)
-    assert_equal 6, trip.visa_date_overstay_days
-    assert_equal 6, Schengen::Calculator.new(@person).visits.first.visa_overstay_days
+    assert_nil trip.visa_date_overstay_days
+    assert_nil Schengen::Calculator.new(@person).visits.first.visa_overstay_days
     visa = @person.visas.create!(visa_type: 'S', no_entries: 1, start_date: @start, end_date: @start + 30)
     second = @person.visits.create!(country: @country, entry_date: @start + 10, exit_date: @start + 11)
     assert_equal visa, trip.schengen_visa

@@ -26,6 +26,28 @@ module Schengen
       end
     end
 
+    def recorded?
+      visas.any?
+    end
+
+    # No record means coverage is unknown. Use the same inclusive, indexed
+    # lookup as Calendar, even across consecutive or overlapping records.
+    def uncovered_days(visit)
+      return 0 unless visit.schengen?
+      return unless visit.exit_date && recorded?
+
+      (visit.schengen_entry_date..visit.exit_date).count { |date| visa_for_date(date).nil? }
+    end
+
+    def first_gap(visit)
+      dates = visit.schengen_entry_date..visit.exit_date
+      first = dates.find { |date| !visa_for_date(date) }
+      return unless first
+
+      covered = (first..visit.exit_date).find { |date| visa_for_date(date) }
+      first..(covered ? covered - 1 : visit.exit_date)
+    end
+
     def entry_count_for(visit)
       build_entries
       @visit_entries.fetch(visit.id) { visit.schengen? ? 1 : 0 }
@@ -66,7 +88,6 @@ module Schengen
 
       @visit_entries, @day_entries = {}, {}
       records_by_visa = Hash.new { |hash, key| hash[key] = [] }
-      previous_schengen, day_counts = {}, Hash.new(0)
       visits_for_entries.each do |visit|
         visa = visa_for_date(visit.visa_check_date)
         unless visa
@@ -75,24 +96,20 @@ module Schengen
         end
         key = visa.id
         records_by_visa[key] << visit
-
-        next unless visit.schengen?
-
-        prior_schengen = previous_schengen[key]
-        day_counts[key] += 1 if !prior_schengen || visit.schengen_entry_date - prior_schengen.exit_date > 1
-        (@day_entries[key] ||= []) << [visit.schengen_entry_date, day_counts[key]]
-        previous_schengen[key] = visit
       end
 
-      records_by_visa.each_value { |records| build_visit_entries(records) }
+      records_by_visa.each { |key, records| build_visit_entries(key, records) }
     end
 
-    def build_visit_entries(records)
+    def build_visit_entries(key, records)
       count, previous = 0, nil
       records.chunk(&:entry_date).each do |_date, group|
         before_group = previous
         group.each do |visit|
           count += entry_contribution(visit, previous)
+          if visit.schengen?
+            (@day_entries[key] ||= []) << [visit.schengen_entry_date, count]
+          end
           previous = visit
         end
         # The model includes every other record on the current entry date,

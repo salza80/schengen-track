@@ -13,7 +13,7 @@ de:
     page_description: Fügen Sie die Gültigkeitsdaten und Einreiselimits Ihres Schengen-Visums hinzu, um Ihre geplanten Reisen zu prüfen.
     page_title: Schengen-Visa
     saved_only: Hier können Sie gespeicherte Visa verwalten. Für den gewählten Reisepass prüft der Rechner nur die Aufenthaltstage.
-    status_active: Aktiv
+    status_active: Im Zeitraum
     status_expired: Abgelaufen
     status_upcoming: Bevorstehend
     to: bis

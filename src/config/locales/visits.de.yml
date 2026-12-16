@@ -37,7 +37,7 @@ de:
     modify: Ändern
     multi: Mehrfach
     no_trips: Noch keine Reisen
-    no_visa_for_date: Für dieses Datum ist kein Visum eingetragen.
+    no_visa_for_date: Kein Visum erfasst
     not_saved: Nicht gespeichert
     page_description: Verfolgen Sie Ihre Reisen in den Schengen-Raum und überwachen Sie Ihre Einhaltung der 90/180-Tage-Regel. Fügen Sie Ihre vergangenen und zukünftigen Besuche hinzu, um zu sehen, wie viele Tage Ihnen noch bleiben.
     page_title: Verfolgen Sie Ihre Schengen-Besuche
@@ -55,4 +55,3 @@ de:
     stay_duration: "%{days} %{unit}, einschließlich An- und Abreise."
     travel_record: Reisen
     upcoming_title: Bevorstehend
-    visa_required: Visum erforderlich!

@@ -19,6 +19,7 @@ ar:
     legend_outside: خارج شنغن
     legend_overstay: إقامة زائدة
     legend_safe: داخل شنغن
+    legend_visa: تحقق من سجلات التأشيرات
     loading: جارٍ التحميل…
     max_days_reached: الحد الأقصى
     max_remaining_days: الحد الأقصى للأيام المتبقية هو أطول مدة يمكنك قضاؤها داخل شنغن إذا دخلت في هذا اليوم.
@@ -44,8 +45,8 @@ ar:
       entries: 'عدد الدخولات: %{count}/%{total}'
       entries_exceeded: 'تم تجاوز حد الدخول: %{count}/%{total}'
       no_schengen_limit: لا ينطبق حد شنغن البالغ 90 يومًا خلال 180 يومًا على جواز سفرك.
-      no_visa: لا توجد تأشيرة
-      outside_visa: خارج فترة التأشيرة
+      no_visa: لا توجد تأشيرة مسجلة
+      outside_visa: خارج تواريخ التأشيرة
       overstay:
         few: 'إقامة زائدة في شنغن (بالأيام): +%{count}'
         many: 'إقامة زائدة في شنغن (بالأيام): +%{count}'
@@ -53,9 +54,8 @@ ar:
         other: 'إقامة زائدة في شنغن (بالأيام): +%{count}'
         two: 'إقامة زائدة في شنغن (بالأيام): +%{count}'
         zero: 'إقامة زائدة في شنغن (بالأيام): +%{count}'
-      valid_visa: تأشيرة صالحة
+      valid_visa: تأشيرة مسجلة
     until_date: حتى %{date}
     updating: تم الحفظ. جارٍ تحديث الإجماليات…
-    visa_warning: التأشيرة مطلوبة!
     visits_count: الزيارات
     year_summary: ملخص %{year}

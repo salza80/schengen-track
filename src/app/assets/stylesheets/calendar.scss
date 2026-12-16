@@ -198,6 +198,22 @@
   }
 }
 
+.tooltip-inner {
+  .text-warning-emphasis { color: #ffda6a !important; }
+  .text-muted { color: #fff !important; }
+}
+
+.legend-color.visa-warning { width: 24px; height: 24px; border-radius: 4px; }
+
+.legend-dot.visa-warning,
+.legend-color.visa-warning,
+.calendar-legend-item.visa-warning,
+.calendar-cell.visa-warning {
+  background-color: #fff3cd;
+  color: #664d03;
+  box-shadow: inset 0 0 0 2px #e2a300;
+}
+
 .overstay {
   background-color: $status-overstay-bg;
   color: $status-overstay-text;

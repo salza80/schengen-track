@@ -13,7 +13,7 @@ es:
     page_description: Añade las fechas de validez y el límite de entradas de tu visado Schengen para comprobar tus viajes planificados.
     page_title: Visados Schengen
     saved_only: Puedes gestionar aquí los visados guardados. Para el pasaporte seleccionado, la calculadora solo cuenta los días.
-    status_active: Vigente
+    status_active: Dentro de las fechas
     status_expired: Caducado
     status_upcoming: Próximo
     to: a

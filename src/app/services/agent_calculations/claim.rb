@@ -74,6 +74,7 @@ module AgentCalculations
         person = target.people.create!(
           first_name: original.first_name, last_name: original.last_name,
           nationality_id: original.passport && original.nationality_id,
+          **original.tracking_attributes,
           passport_category_id: original.passport_category_id, is_primary: false
         )
         selected ||= person

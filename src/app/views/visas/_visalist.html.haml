@@ -42,7 +42,7 @@
                 - elsif visa.start_date > today
                   %span.trip-status-pill.is-upcoming= t('visas.status_upcoming')
                 - else
-                  %span.trip-status-pill.is-ok= t('visas.status_active')
+                  %span.trip-status-pill.is-outside= t('visas.status_active')
               %td.trip-actions
                 .d-flex.gap-2.justify-content-end.align-items-center
                   %a.btn.btn-sm.trip-edit-btn.edit-visa-link{href: "#", "data-visa-id" => visa.id, title: t('common.edit'), "aria-label": t('common.edit')}

@@ -11,7 +11,7 @@ module Schengen
       source = visits || @person.visits
       source = source.includes(:country) if source.is_a?(ActiveRecord::Relation)
       @source_visits = source.to_a
-      @visa_history = VisaHistory.new(@person) if @person.visa_required?
+      @visa_history = VisaHistory.new(@person) if @person.visa_tracking?
       @visits = @source_visits.collect { |v| SchengenDecorator.new(v, visa_history: @visa_history) }
       calculate_by_days
     end
@@ -25,10 +25,8 @@ module Schengen
         header << "Country"
         header << "In Schengen Area"
         header << "No Days"
-        if @person.visa_required?
-          header << "Visa Exists"
-          header << "No. Entries"
-          header << "Visa Overstay"
+        if @person.visa_tracking?
+          header.concat(['Visa on Entry', 'No. Entries', 'Days Outside Visa Dates'])
         end
         header << "Schengen Days Calculation"
         header << "Schengen Days Remaining"
@@ -41,22 +39,19 @@ module Schengen
           row << visit.country.name
           row << visit.schengen? ? "Yes" : "No"
           row << visit.no_days
-          if @person.visa_required?
-            if visit.schengen? == false
-              row << "NA"
-            elsif visit.visa_exists?
-              row << "Yes"
+          if @person.visa_tracking?
+            if visit.schengen?
+              row << (visit.visa_exists? ? 'Yes' : 'No')
+              if visit.visa_exists?
+                limit = visit.visa_entries_allowed.zero? ? 'Multi' : visit.visa_entries_allowed
+                row << "#{visit.visa_entry_count} of #{limit}"
+              else
+                row << nil
+              end
+              row << visit.visa_date_overstay_days
             else
-             row << "No"
+              row.concat(%w[N/A N/A N/A])
             end
-            if visit.visa_exists?
-               row << visit.visa_entry_count.to_s + " of " +  (visit.visa_entries_allowed == 0 ? "Multi" : visit.visa_entries_allowed.to_s)
-            elsif visit.schengen? == false
-               row << "N/A"
-            else
-              row << "Visa Required!"
-            end
-            row << visit.visa_overstay_days
           end
           if @person.freedom_of_movement?
             row.concat(%w[N/A N/A N/A])

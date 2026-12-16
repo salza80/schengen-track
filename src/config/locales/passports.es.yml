@@ -2,7 +2,10 @@
 es:
   passports:
     conditional: Se aplican condiciones
+    conditional_label: Sin visado si se cumplen las condiciones
+    enable_tracking: Activar seguimiento de visados
     exempt: Con este pasaporte, por lo general no se necesita visado para estancias cortas.
+    exempt_label: Sin visado
     labels:
       BNO: Nacional británico de ultramar (BNO)
       BOC: Ciudadano británico de ultramar (BOC)
@@ -10,7 +13,9 @@ es:
       BPP: Persona bajo protección británica (BPP)
       GB: Ciudadano británico
       GBSUB: Súbdito británico
+    missing_help: Añade un visado o desactiva el seguimiento en los ajustes del viajero.
     movement: Se aplica la libre circulación. No se aplica el límite habitual de 90 días en 180.
+    movement_label: Libre circulación
     notes:
       biometric: La exención exige un pasaporte biométrico que cumpla los requisitos.
       georgia_official: La exención está suspendida temporalmente para los pasaportes diplomáticos, de servicio y oficiales de Georgia.
@@ -20,5 +25,7 @@ es:
     picker: Pasaporte con el que viajarás
     place: "%{place} no basta para identificar un pasaporte. Elige la nacionalidad y el estatus que figuran en tu documento de viaje."
     required: Con este pasaporte, por lo general se necesita un visado Schengen de corta estancia.
+    required_label: Visado obligatorio
     source: Fuente oficial
+    unchecked: Visado sin comprobar
     verify: Estas indicaciones se refieren a pasaportes ordinarios y estancias cortas. Los requisitos pueden variar según tu situación. Consulta las normas oficiales antes de viajar.

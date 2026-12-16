@@ -28,7 +28,7 @@ class PassportGuidanceTest < ActionDispatch::IntegrationTest
           remaining = [90 - length, 0].max
           trip = Schengen::Calculator.new(@person.reload).visits.sole
           assert_equal remaining, trip.schengen_days_remaining
-          assert_equal (expiry != visit.exit_date), trip.visa_overstay?
+          assert_equal (expiry.present? && expiry != visit.exit_date), trip.visa_overstay?
           row = exported_trip
           assert_equal remaining.to_s, row['Schengen Days Remaining']
           assert_equal [length - 90, 0].max.to_s, row['Schengen Days Overstay']

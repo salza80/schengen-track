@@ -2,7 +2,10 @@
 zh-CN:
   passports:
     conditional: 须符合条件
+    conditional_label: 符合条件可免签
+    enable_tracking: 启用签证跟踪
     exempt: 持此护照短期停留通常无需签证。
+    exempt_label: 免签
     labels:
       BNO: 英国国民（海外）(BNO)
       BOC: 英国海外公民 (BOC)
@@ -10,7 +13,9 @@ zh-CN:
       BPP: 受英国保护人士 (BPP)
       GB: 英国公民
       GBSUB: 英国臣民
+    missing_help: 请添加签证或在旅客设置中关闭跟踪。
     movement: 适用自由通行权，不受通常的每 180 天内停留 90 天的限制。
+    movement_label: 自由通行
     notes:
       biometric: 须持符合要求的生物识别护照方可免签。
       georgia_official: 格鲁吉亚外交、公务和官方护照的免签待遇暂时中止。
@@ -20,5 +25,7 @@ zh-CN:
     picker: 出行所用护照
     place: 仅凭%{place}无法确定护照类型。请选择旅行证件上注明的国籍和身份。
     required: 持此护照短期停留通常需要申根签证。
+    required_label: 需要签证
     source: 官方来源
+    unchecked: 未检查签证
     verify: 本指南适用于持普通护照短期停留的旅客。具体要求可能因个人情况而异，请在出行前查阅官方规定。

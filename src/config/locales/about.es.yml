@@ -45,9 +45,9 @@ es:
           schengen_area_description: Sí = Está en el Área de Schengen; No = No está en el Área de Schengen
           title: Visitas/Registro de Viaje
           visa: 'Visa:'
-          visa_days_over_stay: 'Días de Visa Excedidos:'
-          visa_days_over_stay_description: El número de días en el Área de Schengen sin permiso en tu visa. O no has ingresado una visa, saliste después de la fecha de finalización de la visa o ingresaste al Área de Schengen más veces de las permitidas en la Visa.
-          visa_description: Esto solo se aplica a quienes necesitan un visado Schengen de corta estancia de una o varias entradas. Las opciones de visado aparecen después de seleccionar el pasaporte y solo cuando son necesarias.
+          visa_days_over_stay: Días fuera de las fechas de los visados
+          visa_days_over_stay_description: Días Schengen fuera de todas las fechas registradas. El campo queda vacío si no hay visados guardados. Las entradas se comprueban por separado.
+          visa_description: Por defecto, el seguimiento está activado si se exige visado y desactivado si la exención es condicional. No cambia el cálculo de 90/180 días.
       disclaimer:
         description: Lee el %{link} antes de usar la Calculadora de Schengen.
         link_text: Descargo de Responsabilidad
@@ -123,8 +123,8 @@ es:
           summary: Elija su pasaporte
           title: 'Paso 1:'
         step_2:
-          description: Si es necesario, introduce los datos de tu visado Schengen de corta estancia. La sección Visados aparece después de seleccionar tu pasaporte y solo cuando es necesaria.
-          summary: Añada su visado, si es necesario
+          description: Activa o desactiva el seguimiento en los ajustes del viajero. Actívalo para añadir un visado. Siempre puedes editar o eliminar los visados guardados.
+          summary: Revisar los visados
           title: 'Paso 2:'
         step_3:
           description_1: Agrega tu registro de viaje (pasado y futuro). Debes incluir al menos cualquier viaje dentro del Área de Schengen que hayas realizado en los últimos 180 días.

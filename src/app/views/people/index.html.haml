@@ -50,6 +50,8 @@
                     %span.trip-country-name{dir: "auto"}= person.full_name
                   %td.person-passport-cell
                     %span{dir: "auto"}= person.passport&.localized_name || t('common.person_not_set')
+                    - if person.passport
+                      %small.d-block.text-muted= person.passport.classification
                   %td.person-status-cell{"data-stop-person-switch": true}
                     .d-flex.flex-wrap.gap-2.align-items-center
                       - if person == current_person

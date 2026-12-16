@@ -135,7 +135,7 @@ class ApplicationController < ActionController::Base
   end
 
   def visa_creation_available?
-    (!anonymous_calculator? || calculator_passport_selected?) && current_person.visa_required?
+    (!anonymous_calculator? || calculator_passport_selected?) && current_person.visa_tracking?
   end
 
   def visas_tab_available?
@@ -227,14 +227,24 @@ class ApplicationController < ActionController::Base
     fields
   end
 
-  def profile_attributes(scope)
-    attributes = normalize_passport_form(params.require(scope)).permit(:first_name, :last_name, :passport_code)
+  def profile_attributes(scope, person)
+    fields = normalize_passport_form(params.require(scope))
+    attributes = fields.permit(:first_name, :last_name, :passport_code)
     if attributes.key?(:passport_code)
       code = attributes.delete(:passport_code)
       category = PassportCategory.resolve(code)
       raise ActiveRecord::RecordNotFound if code.present? && !category
 
       attributes[:passport_category] = category
+    end
+    if fields.key?(:visa_tracking_enabled) && Person.column_names.include?('visa_tracking_enabled')
+      passport = attributes.key?(:passport_category) ? PassportCatalog.find_by_code(category&.code) : person&.passport
+      return attributes unless passport&.tracking_available?
+
+      choice = fields[:visa_tracking_enabled].to_s
+      raise ActionController::BadRequest unless %w[0 1 true false].include?(choice)
+
+      attributes[:visa_tracking_enabled] = ActiveModel::Type::Boolean.new.cast(choice)
     end
     attributes
   end

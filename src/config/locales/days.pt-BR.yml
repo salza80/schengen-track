@@ -19,6 +19,7 @@ pt-BR:
     legend_outside: Fora de Schengen
     legend_overstay: Permanência Excessiva
     legend_safe: Em Schengen
+    legend_visa: Conferir vistos
     loading: Carregando…
     max_days_reached: Pico
     max_remaining_days: Dias máximos restantes - É o tempo máximo que você pode permanecer na área Schengen se reentrar neste dia.
@@ -44,14 +45,13 @@ pt-BR:
       entries: 'Entradas: %{count}/%{total}'
       entries_exceeded: 'Limite de entradas excedido: %{count}/%{total}'
       no_schengen_limit: O limite de 90 dias em 180 no espaço Schengen não se aplica ao seu passaporte.
-      no_visa: Sem visto
-      outside_visa: Fora do período do visto
+      no_visa: Nenhum visto registrado
+      outside_visa: Fora das datas do visto
       overstay:
         one: 'EXCESSO NO SCHENGEN: +%{count} dia'
         other: 'EXCESSO NO SCHENGEN: +%{count} dias'
-      valid_visa: Visto válido
+      valid_visa: Visto registrado
     until_date: até %{date}
     updating: Salvo. Atualizando totais…
-    visa_warning: Visto Necessário!
     visits_count: Visitas
     year_summary: Resumo de %{year}

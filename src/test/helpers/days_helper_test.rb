@@ -217,7 +217,7 @@ class DaysHelperTest < ActionView::TestCase
   # E. Visa Display Tests
   # ====================
   
-  test "day_cell_class returns overstay for visa violation" do
+  test "day_cell_class separates visa warnings from day overstays" do
     day = OpenStruct.new(
       the_date: Date.new(2024, 1, 1),
       schengen?: true,
@@ -227,7 +227,7 @@ class DaysHelperTest < ActionView::TestCase
       visa_warning?: true
     )
     
-    assert_equal 'overstay', day_cell_class(day)
+    assert_equal 'visa-warning', day_cell_class(day)
   end
   
   test "day_cell_class prioritizes visa warning over safe" do
@@ -240,7 +240,7 @@ class DaysHelperTest < ActionView::TestCase
       visa_warning?: true
     )
     
-    assert_equal 'overstay', day_cell_class(day)
+    assert_equal 'visa-warning', day_cell_class(day)
   end
   
   test "day_tooltip includes visa valid status" do
@@ -260,8 +260,8 @@ class DaysHelperTest < ActionView::TestCase
     )
     
     tooltip = day_tooltip(day)
-    assert_includes tooltip, 'Valid visa'
-    assert_includes tooltip, 'text-success'
+    assert_includes tooltip, 'Visa recorded'
+    assert_includes tooltip, 'text-muted'
   end
   
   test "day_tooltip shows no visa warning" do
@@ -279,8 +279,8 @@ class DaysHelperTest < ActionView::TestCase
     )
     
     tooltip = day_tooltip(day)
-    assert_includes tooltip, 'NO VISA'
-    assert_includes tooltip, 'text-danger'
+    assert_includes tooltip, 'No visa recorded'
+    assert_includes tooltip, 'text-warning-emphasis'
   end
   
   test "day_tooltip shows visa entries when limited" do
@@ -327,7 +327,7 @@ class DaysHelperTest < ActionView::TestCase
     
     tooltip = day_tooltip(day)
     assert_includes tooltip, 'Entry limit exceeded: 3/2'
-    assert_includes tooltip, 'text-danger'
+    assert_includes tooltip, 'text-warning-emphasis'
   end
   
   test "day_tooltip shows both visa and schengen overstay" do
@@ -370,8 +370,8 @@ class DaysHelperTest < ActionView::TestCase
     )
     
     tooltip = day_tooltip(day)
-    assert_includes tooltip, 'Outside visa period'
-    assert_includes tooltip, 'text-danger'
+    assert_includes tooltip, 'Outside visa dates'
+    assert_includes tooltip, 'text-warning-emphasis'
   end
   
   test "day_tooltip does not show visa info for non-schengen days" do
@@ -389,6 +389,6 @@ class DaysHelperTest < ActionView::TestCase
     
     tooltip = day_tooltip(day)
     assert_not_includes tooltip, 'visa'
-    assert_not_includes tooltip, 'NO VISA'
+    assert_not_includes tooltip, 'No visa recorded'
   end
 end

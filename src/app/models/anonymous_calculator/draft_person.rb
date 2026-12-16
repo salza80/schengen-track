@@ -51,6 +51,10 @@ module AnonymousCalculator
       passport&.visa_required? || false
     end
 
+    def visa_tracking?
+      visa_required? && passport.tracking_available?
+    end
+
     def freedom_of_movement?
       passport&.freedom_of_movement || false
     end

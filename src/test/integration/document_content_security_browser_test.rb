@@ -203,7 +203,13 @@ class DocumentContentSecurityBrowserTest < JavascriptIntegrationTest
                                exited_country: countries(:Germany).localized_name(locale))
         assert_selector '[data-date="2014-03-22"] .day-country', text: country_label, visible: :all
         assert_includes find('[data-date="2014-03-22"]')['data-bs-title'], country_label
-        find('[data-date="2014-03-22"]').click
+        cell = find('[data-date="2014-03-22"]')
+        # Cancel delayed calendar positioning before Selenium scrolls to the target.
+        page.execute_script(<<~JS, cell)
+          document.dispatchEvent(new Event('pointerdown'));
+          arguments[0].scrollIntoView({ block: 'center', behavior: 'instant' });
+        JS
+        cell.click
         assert_selector '#visitModal.show #calendar-day-info'
         assert_selector '#calendar-day-info', text: country_label
         within '#calendar-visit-form' do
@@ -245,6 +251,7 @@ class DocumentContentSecurityBrowserTest < JavascriptIntegrationTest
   end
 
   test 'missing visa information before choosing a visit links directly to Add Visa' do
+    people(:visa_required_person).visas.delete_all
     people(:visa_required_person).visits.create!(country: countries(:Australia),
       entry_date: Date.new(2016, 3, 8), exit_date: Date.new(2016, 3, 9))
     visa_user_login

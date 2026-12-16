@@ -1,0 +1,104 @@
+require 'test_helper'
+
+class VisaTrackingBrowserTest < JavascriptIntegrationTest
+  test 'the passport changes defaults and shows the Guide only for conditional passports' do
+    person = people(:sally_person)
+    user_login
+    visit edit_person_path(person, locale: :en)
+    choose_code('IN')
+    assert_checked_field 'Enable visa tracking'
+    assert_no_selector '[data-condition-link]'
+    choose_code('UA')
+    assert_unchecked_field 'Enable visa tracking'
+    assert_selector '[data-condition-link][href]'
+    assert_text 'Visa-free if conditions are met'
+    click_button 'Save'
+    assert_current_path '/en/people'
+    assert_nil person.reload.tracking_preference
+    visit edit_person_path(person, locale: :en)
+    check 'Enable visa tracking'
+    %w[US DE].each do |code|
+      choose_code(code)
+      assert_no_selector '[data-condition-link], [data-tracking-control]'
+      assert_selector '#person_visa_tracking_enabled:disabled:not(:checked)', visible: :all
+    end
+    choose_code('UA')
+    assert_checked_field 'Enable visa tracking'
+    fill_in 'person_first_name', with: ' '
+    click_button 'Save'
+    assert_selector '#error_explanation'
+    fill_in 'person_first_name', with: 'Sally'
+    click_button 'Save'
+    assert_current_path '/en/people'
+    assert person.reload.visa_tracking?
+    visit my_details_path(locale: :en)
+    uncheck 'Enable visa tracking'
+    click_button 'Save'
+    assert_current_path '/en/my/visits'
+    assert_equal false, person.reload.tracking_preference
+  end
+
+  test 'a gap later in a saved trip is labeled and prefilled with only the missing dates' do
+    person = people(:sally_person)
+    person.update!(passport_category: PassportCategory.resolve('IN'))
+    person.visits.delete_all
+    person.visas.delete_all
+    first = Date.new(2026, 9, 1)
+    person.visits.create!(country: countries(:Germany), entry_date: first, exit_date: first + 59)
+    [[0, 29], [31, 59]].each do |start, finish|
+      person.visas.create!(visa_type: 'S', no_entries: 0, start_date: first + start, end_date: first + finish)
+    end
+    user_login
+    find('.edit-visit-link').click
+    assert_selector '[data-entry-visa-status]', text: "Outside visa dates · #{I18n.l(first + 30, format: :travel, locale: :en)}"
+    find('[data-visit-add-visa]').click
+    assert_equal '2026-10-01', find('#visa_start_date').value
+    assert_equal '2026-10-01', find('#visa_end_date').value
+  end
+
+  test 'day and visa warnings fit together at narrow widths in every locale' do
+    person = people(:sally_person)
+    person.update!(passport_category: PassportCategory.resolve('IN'))
+    person.visits.delete_all
+    person.visas.delete_all
+    person.visits.create!(country: countries(:Germany), entry_date: Date.current - 90, exit_date: Date.current)
+    user_login
+    [320, 375].each do |width|
+      page.driver.browser.execute_cdp('Emulation.setDeviceMetricsOverride', width: width, height: 844,
+                                     deviceScaleFactor: 1, mobile: true)
+      I18n.available_locales.each do |locale|
+        visit private_visits_path(locale: locale)
+        assert_selector '.trip-row .visa-warning'
+        assert_selector '.trip-row .is-overstay'
+        assert page.evaluate_script(<<~JS), "#{locale} at #{width}px"
+          (() => {
+            const tags = [...document.querySelectorAll('.trip-status-pill, .mobile-status-title .badge')];
+            const rects = tags.map(tag => tag.getBoundingClientRect());
+            return document.documentElement.scrollWidth <= innerWidth &&
+              tags.every(tag => tag.scrollWidth <= tag.clientWidth + 1) &&
+              rects.every((a, i) => a.left >= 0 && a.right <= innerWidth &&
+                rects.slice(i + 1).every(b => a.right <= b.left || b.right <= a.left ||
+                  a.bottom <= b.top || b.bottom <= a.top));
+          })()
+        JS
+        visit private_days_path(locale: locale)
+        find('.calendar-legend-mobile-summary').click
+        assert_selector '.calendar-legend-item.visa-warning'
+        assert page.evaluate_script(<<~JS), "Calendar legend in #{locale} at #{width}px"
+          (() => {
+            const item = document.querySelector('.calendar-legend-item.visa-warning');
+            return item.scrollWidth <= item.clientWidth + 1 && document.documentElement.scrollWidth <= innerWidth;
+          })()
+        JS
+      end
+    end
+  ensure
+    page.driver.browser.execute_cdp('Emulation.clearDeviceMetricsOverride')
+  end
+
+  private
+
+  def choose_code(code)
+    find("#person_passport_code option[value='#{code}']", visible: :all).select_option
+  end
+end

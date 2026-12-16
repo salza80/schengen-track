@@ -45,9 +45,9 @@ pt-BR:
           schengen_area_description: Sim = Está na Área Schengen; Não = Não está na Área Schengen
           title: Registro de Visitas/Viagens
           visa: 'Visto:'
-          visa_days_over_stay: 'Visa Dias de Permanência Excessiva:'
-          visa_days_over_stay_description: O número de dias na Área Schengen sem permissão do seu visto. Você não inseriu um visto, você saiu após a data final do visto, ou você entrou na Área Schengen mais vezes do que o permitido no Visto.
-          visa_description: Isso se aplica apenas a viajantes que precisam de um visto Schengen de curta duração de entrada única ou múltipla. As opções de visto aparecem depois que você seleciona seu passaporte e somente quando são necessárias.
+          visa_days_over_stay: Dias fora das datas dos vistos
+          visa_days_over_stay_description: Dias no espaço Schengen fora dos períodos registrados. O campo fica vazio se não houver visto salvo. As entradas são verificadas separadamente.
+          visa_description: Por padrão, o acompanhamento fica ativo quando o visto é obrigatório e desativado quando a isenção é condicional. A contagem de 90/180 dias não muda.
       disclaimer:
         description: Por favor, leia o %{link} antes de usar a Calculadora Schengen.
         link_text: Aviso Legal
@@ -123,8 +123,8 @@ pt-BR:
           summary: Escolha seu passaporte
           title: 'Etapa 1:'
         step_2:
-          description: Se necessário, informe os dados do seu visto Schengen de curta duração. A seção Vistos aparece depois que você seleciona seu passaporte e somente quando é necessária.
-          summary: Adicione seu visto, se necessário
+          description: Ative ou desative o acompanhamento nas configurações do viajante. Ative para adicionar um visto. Você sempre pode editar ou excluir vistos salvos.
+          summary: Conferir os vistos
           title: 'Etapa 2:'
         step_3:
           description_1: Adicione seu histórico de viagens, passadas e futuras. Você deve incluir pelo menos todas as viagens dentro da Área Schengen realizadas nos últimos 180 dias.

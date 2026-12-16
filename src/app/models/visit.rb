@@ -93,13 +93,13 @@ class Visit < ApplicationRecord
 
   # get the schengen visa for this visit
   def schengen_visa
-    return nil unless person.visa_required?
+    return nil unless person.visa_tracking?
     person.visas.find_schengen_visa(visa_check_date, exit_date)
   end
   
   #get all previous visits on the current visa
   def previous_visits_on_current_visa
-    return previous_visits unless person.visa_required?
+    return previous_visits unless person.visa_tracking?
     visa = schengen_visa
     return Visit.none unless visa
 
@@ -109,20 +109,14 @@ class Visit < ApplicationRecord
     end
   end
 
- # number of days overstay if visa dates have been overstayed
   def visa_date_overstay_days
-    return nil unless exit_date
-    return 0 unless visa_required?
-    visa = schengen_visa
-    return schengen_duration unless visa
-    exit_date <= visa.end_date ? 0 : exit_date - visa.end_date
+    Schengen::VisaHistory.new(person).uncovered_days(self) if person.visa_tracking?
   end
-  # check if visa has been overstayed by number of entry limit
+
   def visa_entry_overstay?
-    return false unless person.visa_required? && schengen?
-    return true unless visa_exists?
-    visa = schengen_visa
-    visa.no_entries != 0 && visa_entry_count > visa.no_entries
+    return false unless schengen? && visa_exists?
+
+    visa_entries_allowed.positive? && visa_entry_count > visa_entries_allowed
   end
 
   # number of visits on current visa

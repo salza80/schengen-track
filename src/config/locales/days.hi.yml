@@ -19,6 +19,7 @@ hi:
     legend_outside: Schengen के बाहर
     legend_overstay: अधिक ठहराव
     legend_safe: Schengen में
+    legend_visa: वीज़ा रिकॉर्ड जाँचें
     loading: लोड हो रहा है…
     max_days_reached: शिखर
     max_remaining_days: अधिकतम शेष दिन - यदि आप इस दिन पर पुनः प्रवेश करें, तो आप शेंगेन क्षेत्र में रहने के लिए अधिकतम समय रख सकते हैं।
@@ -47,14 +48,13 @@ hi:
       entries: 'प्रवेश: %{count}/%{total}'
       entries_exceeded: 'प्रवेश सीमा पार: %{count}/%{total}'
       no_schengen_limit: आपके पासपोर्ट पर शेंगेन की 180 दिनों में 90 दिनों की सीमा लागू नहीं होती।
-      no_visa: कोई वीज़ा नहीं
-      outside_visa: वीज़ा अवधि के बाहर
+      no_visa: कोई वीज़ा दर्ज नहीं
+      outside_visa: वीज़ा की तारीखों से बाहर
       overstay:
         one: 'शेंगेन ओवरस्टे: +%{count} दिन'
         other: 'शेंगेन ओवरस्टे: +%{count} दिन'
-      valid_visa: मान्य वीज़ा
+      valid_visa: वीज़ा दर्ज है
     until_date: "%{date} तक"
     updating: सहेजा गया। कुल गणना अपडेट हो रही है…
-    visa_warning: वीजा आवश्यक!
     visits_count: यात्राएं
     year_summary: "%{year} सारांश"

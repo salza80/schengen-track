@@ -26,14 +26,7 @@
         = text_field_tag :email, @user.email, class: "form-control", disabled: true
         %small.text-muted To change your email, please contact support.
   
-  .mb-3.row
-    .col-sm-2.my-auto
-      = f.label :passport_code, t('passports.picker'), class: "col-form-label"
-    .col-sm-10
-      - passport = @user.people.find_by(is_primary: true)&.passport
-      - choices = options_from_collection_for_select(PassportCatalog.all, :code, :name, passport&.code)
-      = select_tag f.field_name(:passport_code), choices, id: f.field_id(:passport_code), include_blank: passport.nil?, required: passport.present?, class: 'form-select'
-  
+  = render 'shared/passport_settings', f: f, person: @submitted_person || @user.people.find_by(is_primary: true)
   .actions
     .mb-3.row
       .col-sm-12

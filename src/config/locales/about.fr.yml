@@ -45,9 +45,9 @@ fr:
           schengen_area_description: Oui = Est dans l'espace Schengen ; Non = N'est pas dans l'espace Schengen
           title: Visites / Registre de voyage
           visa: 'Visa :'
-          visa_days_over_stay: 'Jours de visa dépassés :'
-          visa_days_over_stay_description: Le nombre de jours dans l'espace Schengen sans autorisation sur votre visa. Soit vous n'avez pas entré de visa, soit vous êtes sorti après la date de fin du visa, soit vous êtes entré dans l'espace Schengen plus de fois que le visa ne l'autorise.
-          visa_description: Cela concerne uniquement les voyageurs qui ont besoin d'un visa Schengen de court séjour à entrée unique ou multiple. Les options de visa apparaissent après la sélection de votre passeport et seulement si elles sont nécessaires.
+          visa_days_over_stay: Jours hors des dates des visas
+          visa_days_over_stay_description: Jours Schengen non couverts par les dates enregistrées. Champ vide si aucun visa n’est enregistré. Les entrées sont vérifiées séparément.
+          visa_description: Le suivi est activé par défaut si un visa est requis et désactivé si l’exemption est conditionnelle. Le calcul des 90/180 jours reste identique.
       disclaimer:
         description: Veuillez lire la %{link} avant d'utiliser la calculatrice Schengen.
         link_text: Clause de non-responsabilité
@@ -123,8 +123,8 @@ fr:
           summary: Choisissez votre passeport
           title: 'Étape 1 :'
         step_2:
-          description: Si nécessaire, saisissez les informations de votre visa Schengen de court séjour. La section Visas apparaît après la sélection de votre passeport et seulement si elle est nécessaire.
-          summary: Ajoutez votre visa si nécessaire
+          description: Activez ou désactivez le suivi dans les paramètres du voyageur. Activez-le pour ajouter un visa. Vous pouvez toujours modifier ou supprimer les visas enregistrés.
+          summary: Vérifier les visas enregistrés
           title: 'Étape 2 :'
         step_3:
           description_1: Ajoutez votre enregistrement de voyage (passé et futur). Vous devez inclure au moins tous les voyages dans l'espace Schengen que vous avez effectués au cours des 180 derniers jours.

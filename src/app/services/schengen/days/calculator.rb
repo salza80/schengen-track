@@ -20,8 +20,8 @@ module Schengen
         @schengen_overstay_dates = []
         @next_entry_days=[]
         @freedom_of_movement = @person.freedom_of_movement?
-        @person_requires_visa = @person.visa_required?
-        @visa_history = visa_history || VisaHistory.new(@person) if @person_requires_visa
+        @track_visas = @person.visa_tracking?
+        @visa_history = visa_history || VisaHistory.new(@person) if @track_visas
         generate_days
       end
 
@@ -139,12 +139,13 @@ module Schengen
           @calculated_days[sd.the_date]=sd
           @schengen_day_flags << sd.schengen_day_int
           
-          # Track visa information if person requires visa
-          if @person_requires_visa
+          # Only annotate days when the traveller tracks visa records
+          if @track_visas
             sd.user_requires_visa = true
             if sd.schengen?
               # Find visa for this date
               sd.visa = find_visa_for_date(sd.the_date)
+              sd.visa_recorded = @visa_history.recorded?
               if sd.visa
                 sd.visa_entries_allowed = sd.visa.no_entries
                 sd.visa_entry_count = calc_visa_entry_count(sd.the_date, sd.visa)
@@ -197,7 +198,7 @@ module Schengen
       end
 
       def find_visa_for_date(date)
-        return nil unless @person_requires_visa
+        return nil unless @track_visas
         @visa_history.visa_for_date(date)
       end
 
@@ -209,7 +210,7 @@ module Schengen
     end
 
     class SchengenDay
-        attr_accessor :the_date, :entered_country, :stayed_country, :exited_country,  :schengen_days_count, :max_remaining_days, :notes, :visa, :visa_entry_count, :visa_entries_allowed, :user_requires_visa
+        attr_accessor :the_date, :entered_country, :stayed_country, :exited_country,  :schengen_days_count, :max_remaining_days, :notes, :visa_recorded, :visa, :visa_entry_count, :visa_entries_allowed, :user_requires_visa
 
         def initialize(date, freedom_of_movement: false)
           @the_date = date

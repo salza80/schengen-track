@@ -50,14 +50,13 @@ module Schengen
 
     def entry_count_for(visit)
       build_entries
-      @visit_entries.fetch(visit.id) { visit.schengen? ? 1 : 0 }
+      @visit_entries.fetch(visit.id, 0)
     end
 
     def entry_count_on(date, visa)
       build_entries
       timeline = @day_entries.fetch(visa.id, [])
-      finish = timeline.bsearch_index { |entry_date, _count| entry_date > date } || timeline.length
-      finish.zero? ? 0 : timeline[finish - 1][1]
+      timeline.bsearch_index { |entry_date| entry_date > date } || timeline.length
     end
 
     private
@@ -80,56 +79,30 @@ module Schengen
       visits = visits.where.not(id: @replacing_id) if @replacing_id
       return visits unless @preview
 
-      (visits.to_a + [@preview]).sort_by { |visit| [visit.entry_date, visit.exit_date, visit.id || 0] }
+      Visit.with_preview(visits.to_a, @preview, @replacing_id)
     end
 
     def build_entries
       return if @visit_entries
 
       @visit_entries, @day_entries = {}, {}
-      records_by_visa = Hash.new { |hash, key| hash[key] = [] }
+      previous_by_visa = {}
       visits_for_entries.each do |visit|
         visa = visa_for_date(visit.visa_check_date)
-        unless visa
-          @visit_entries[visit.id] = visit.schengen? ? 1 : 0
-          next
+        next unless visa
+
+        previous = previous_by_visa[visa.id]
+        previous_by_visa[visa.id] = visit
+        next unless visit.schengen?
+
+        # Record each crossing once. A visit sees the count at arrival, while
+        # Calendar includes every crossing through the end of the selected day.
+        timeline = (@day_entries[visa.id] ||= [])
+        if !previous || !previous.schengen? || visit.schengen_entry_date - previous.exit_date > 1
+          timeline << visit.schengen_entry_date
         end
-        key = visa.id
-        records_by_visa[key] << visit
+        @visit_entries[visit.id] = timeline.length
       end
-
-      records_by_visa.each { |key, records| build_visit_entries(key, records) }
-    end
-
-    def build_visit_entries(key, records)
-      count, previous = 0, nil
-      records.chunk(&:entry_date).each do |_date, group|
-        before_group = previous
-        group.each do |visit|
-          count += entry_contribution(visit, previous)
-          if visit.schengen?
-            (@day_entries[key] ||= []) << [visit.schengen_entry_date, count]
-          end
-          previous = visit
-        end
-        # The model includes every other record on the current entry date,
-        # then appends the current visit. Adjust just its two neighbors rather
-        # than rescanning the group for every same-day border record.
-        group.each_with_index do |visit, index|
-          prior = index.zero? ? before_group : group[index - 1]
-          following = group[index + 1]
-          without = count - entry_contribution(visit, prior)
-          without += entry_contribution(following, prior) - entry_contribution(following, visit) if following
-          last_other = index == group.length - 1 ? prior : group.last
-          @visit_entries[visit.id] = without + entry_contribution(visit, last_other)
-        end
-      end
-    end
-
-    def entry_contribution(visit, previous)
-      return 0 unless visit&.schengen?
-
-      !previous || !previous.schengen? || visit.schengen_entry_date - previous.exit_date > 1 ? 1 : 0
     end
   end
 end

@@ -7,6 +7,13 @@ class Visit < ApplicationRecord
   
   default_scope { order('entry_date ASC, exit_date ASC, id ASC') }
 
+  # Match the persisted order for ties. An edit keeps its ID and a new
+  # record will receive an ID after all existing stops with identical dates.
+  def self.with_preview(history, preview, replacing_id)
+    draft_id = replacing_id.present? ? replacing_id.to_i : Float::INFINITY
+    (history + [preview]).sort_by { |visit| [visit.entry_date, visit.exit_date, visit.id || draft_id] }
+  end
+
   def self.allowed_date_range
     (Date.today - 20.years)..(Date.today + 20.years)
   end
@@ -97,18 +104,6 @@ class Visit < ApplicationRecord
     person.visas.find_schengen_visa(visa_check_date, exit_date)
   end
   
-  #get all previous visits on the current visa
-  def previous_visits_on_current_visa
-    return previous_visits unless person.visa_tracking?
-    visa = schengen_visa
-    return Visit.none unless visa
-
-    history = Schengen::VisaHistory.new(person)
-    previous_visits.includes(:country).where('exit_date >= ? OR exit_date IS NULL', visa.start_date).select do |visit|
-      history.visa_for_date(visit.visa_check_date) == visa
-    end
-  end
-
   def visa_date_overstay_days
     Schengen::VisaHistory.new(person).uncovered_days(self) if person.visa_tracking?
   end
@@ -119,23 +114,12 @@ class Visit < ApplicationRecord
     visa_entries_allowed.positive? && visa_entry_count > visa_entries_allowed
   end
 
-  # number of visits on current visa
   def visa_entry_count
-    p = previous_visits_on_current_visa.to_a << self
-    return nil unless p
-    cnt = 0
-    prev_visit = nil
-    p.each do |v|
-      if v.schengen?
-        if prev_visit.nil? == false && prev_visit.schengen?
-          cnt += 1 if v.schengen_entry_date - prev_visit.exit_date > 1
-        else
-          cnt += 1
-        end
-      end
-      prev_visit = v
-    end
-    cnt
+    return 0 unless schengen? && person.visa_tracking?
+
+    draft = new_record? || has_changes_to_save?
+    history = Schengen::VisaHistory.new(person, preview: (self if draft), replacing_id: (id if draft))
+    history.entry_count_for(self)
   end
 
  # Scopes

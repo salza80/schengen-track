@@ -12,7 +12,32 @@ module Schengen
         person.visits.create!(country: countries(country), entry_date: '2027-06-01', exit_date: '2027-06-01')
       end
       history = VisaHistory.new(person)
-      records.each { |visit| assert_equal visit.visa_entry_count, history.entry_count_for(visit) }
+      assert_equal [1, 1, 0], records.map { |visit| history.entry_count_for(visit) }
+      assert_equal [1, 1, 0], records.map(&:visa_entry_count)
+    end
+
+    test 'same-day drafts keep the edited position and new stops follow existing ties' do
+      person = people(:sally_person)
+      person.update!(passport_category: PassportCategory.resolve('IN'))
+      person.visits.delete_all
+      person.visas.delete_all
+      date = Date.new(2027, 6, 1)
+      visa = person.visas.create!(visa_type: 'S', no_entries: 1, start_date: date, end_date: date)
+      first = person.visits.create!(country: countries(:Germany), entry_date: date, exit_date: date)
+      person.visits.create!(country: countries(:Australia), entry_date: date, exit_date: date)
+      draft = first.dup
+      edit = VisaHistory.new(person, preview: draft, replacing_id: first.id.to_s)
+      assert_equal 1, edit.entry_count_on(date, visa)
+      addition = VisaHistory.new(person, preview: draft)
+      assert_equal 2, addition.entry_count_for(draft)
+      assert_equal 2, addition.entry_count_on(date, visa)
+      draft.save!
+      assert_equal 1, first.visa_entry_count
+      assert_equal 2, draft.visa_entry_count
+      reopened = draft.dup
+      edit = VisaHistory.new(person, preview: reopened, replacing_id: draft.id.to_s)
+      assert_equal 2, edit.entry_count_for(reopened)
+      assert_equal 2, edit.entry_count_on(date, visa)
     end
 
     test 'duplicate one-day visas use deterministic ID precedence in model and snapshot' do
@@ -27,11 +52,11 @@ module Schengen
       assert_equal expected, VisaHistory.new(person).visa_for_date(visit.entry_date)
     end
 
-    test 'indexed same-day counts match the model for every four-stop border pattern' do
+    test 'each same-day stop counts only entries up to that stop across every four-stop pattern' do
       person = people(:sally_person)
       person.update!(passport_category: PassportCategory.resolve('IN'))
       person.visas.delete_all
-      person.visas.create!(visa_type: 'S', no_entries: 0, start_date: '2027-01-01', end_date: '2027-12-31')
+      visa = person.visas.create!(visa_type: 'S', no_entries: 0, start_date: '2027-01-01', end_date: '2027-12-31')
       [:Germany, :Australia].each do |previous_country|
         [:Germany, :Australia].repeated_permutation(4) do |pattern|
           person.visits.delete_all
@@ -40,9 +65,16 @@ module Schengen
             person.visits.create!(country: countries(country), entry_date: '2027-06-01', exit_date: '2027-06-01')
           end
           history = VisaHistory.new(person)
-          records.each do |visit|
-            assert_equal visit.visa_entry_count, history.entry_count_for(visit), "#{previous_country}: #{pattern.inspect}"
+          route = [previous_country]
+          records.each_with_index do |visit, index|
+            route << pattern[index]
+            entries = route.chunk(&:itself).count { |country, _| country == :Germany }
+            expected = visit.schengen? ? entries : 0
+            assert_equal expected, history.entry_count_for(visit), route.inspect
+            assert_equal expected, visit.visa_entry_count, route.inspect
           end
+          assert_equal route.chunk(&:itself).count { |country, _| country == :Germany },
+                       history.entry_count_on(records.last.entry_date, visa)
         end
       end
     end
@@ -78,8 +110,7 @@ module Schengen
       visits = [Date.new(2027, 4, 20), Date.new(2027, 5, 3), Date.new(2027, 5, 10), Date.new(2027, 5, 20), Date.new(2027, 6, 1)].map do |date|
         person.visits.create!(country: countries(:Germany), entry_date: date, exit_date: date + 1)
       end
-      current = visits[-2]
-      assert_equal [visits[0].id, visits[2].id], current.previous_visits_on_current_visa.pluck(:id)
+      assert_equal [1, 1, 2, 3, 1], visits.map(&:visa_entry_count)
       calendar = Days::Calculator.new(person)
       assert_equal second, calendar.find_by_date(visits.last.entry_date).visa
       assert_equal visits.last.visa_entry_count, calendar.find_by_date(visits.last.entry_date).visa_entry_count

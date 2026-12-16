@@ -57,8 +57,8 @@ See [CloudFront cache and forwarding rules](../deployment/docs/cloudfront.md) an
   out-of-window records, and retained history counts toward visa entry limits. Day generation
   has a hard bound covering the 40-year window plus 190 days.
 - Each calculation owns a [visa-history snapshot](../src/app/services/schengen/visa_history.rb). It reuses indexed entry counts for Calendar, rows, and CSV. Overlapping visas follow the
-  model’s start-date, end-date, then record-ID ordering. Same-day border groups preserve each
-  visit’s count. Keep derived state off persistent model instances.
+  model’s start-date, end-date, then record-ID ordering. Visits use the count at arrival and Calendar includes all entries through that day.
+  Order stops by arrival, departure and record ID. A new draft follows exact ties and an edit keeps its position. Keep derived state off persistent model instances.
 
 ## Reading the planner
 

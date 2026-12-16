@@ -87,6 +87,26 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
     assert_response :redirect
   end
 
+  test 'a same-day internal transfer before departure uses only one entry everywhere' do
+    visa(0, 59).update!(no_entries: 1)
+    date = @start + 2
+    @trip.update!(exit_date: date)
+    @person.visits.create!(country: countries(:Australia), entry_date: date, exit_date: date + 2)
+    transfer = @person.visits.create!(country: countries(:Germany), entry_date: date, exit_date: date)
+    assert_equal 1, transfer.visa_entry_count
+    get private_visits_path(locale: :en)
+    assert_select '.trip-row .visa-warning', count: 0
+    get private_visits_path(locale: :en, format: :csv)
+    rows = CSV.parse(response.body, headers: true)
+    assert_equal '1 of 1', rows.find { |row| row['Country'] == 'Germany' }['No. Entries']
+    get private_days_path(locale: :en, year: 2026)
+    assert_select ".day-cell[data-date='#{date}'] .day-visa-count strong", text: '1'
+    get max_stay_info_visits_path(locale: :en, format: :json),
+        params: { date: date, exit_date: date, country_code: 'DE', visit_id: transfer.id }
+    assert_equal false, response.parsed_body.dig('entry_info', 'visa_entries_exceeded')
+    assert_equal 'Entries: 1/1', response.parsed_body.dig('entry_info', 'visa_entries')
+  end
+
   test 'an outside stop between adjacent days counts as another entry in both timelines' do
     record = visa(0, 59)
     record.update!(no_entries: 1)

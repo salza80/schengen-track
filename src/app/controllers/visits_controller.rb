@@ -233,7 +233,7 @@ class VisitsController < ApplicationController
     if is_schengen && !current_person.freedom_of_movement?
       source = source.includes(:country) if source.is_a?(ActiveRecord::Relation)
       history = source.to_a
-      records = preview ? (history + [preview]).sort_by { |visit| [visit.entry_date, visit.exit_date, visit.id || 0] } : history
+      records = preview ? Visit.with_preview(history, preview, params[:visit_id]) : history
       if current_person.visa_tracking?
         visa_history = Schengen::VisaHistory.new(current_person, preview: preview, replacing_id: params[:visit_id].presence)
       end

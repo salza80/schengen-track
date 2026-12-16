@@ -11,7 +11,6 @@ pt-BR:
     title: Entrar
   my_details_page:
     delete_account: Excluir Conta
-    delete_account_confirm: Tem certeza de que deseja excluir sua conta? Todos os seus dados serão perdidos. Esta ação não pode ser desfeita.
   new_password_page:
     reset: Enviar Redefinição
   sign_up_page:

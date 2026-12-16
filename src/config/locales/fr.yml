@@ -156,6 +156,14 @@ fr:
         country: Pays
         entry_date: Date d'entrée
         exit_date: Date de sortie
+  install_app:
+    android: Dans le menu Chrome, cherchez l’option d’installation ou d’ajout à l’écran d’accueil, puis touchez Installer.
+    button: Installer l’appli
+    close: Fermer
+    description: Ouvrez le calculateur Schengen depuis votre écran d’accueil ou votre bureau.
+    desktop: Dans le menu Chrome, choisissez Caster, enregistrer et partager → Installer la page en tant qu’application.
+    ios: Dans Safari, touchez Partager, puis Sur l’écran d’accueil. Activez Ouvrir comme app web si cette option apparaît, puis touchez Ajouter.
+    mac: Dans Safari, choisissez Fichier → Ajouter au Dock.
   keywords: Schengen, Calculateur Schengen, 90 jours sur 180, règle des 90 jours, calculateur 180 jours, calculateur 90 jours, Visa Schengen, Voyage, Visa Europe, Espace Schengen, Zone Schengen
   people:
     form:

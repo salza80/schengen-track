@@ -13,7 +13,7 @@ zh-CN:
     list_caption: 已保存的申根签证
     no_visas: 还没有签证
     optional_tracking: 您可以选择是否保存签证。开启跟踪即可检查签证有效期和允许入境的次数。
-    page_description: 添加您的申根签证有效期和入境次数限制，以检查计划行程是否合规。
+    page_description: 保存签证有效期和入境次数限制，以便与行程对照。
     page_title: 申根签证
     passport_guidance: 此护照的相关指南
     saved_only: 您可以在此管理已保存的签证。对于当前选择的护照，计算器仅计算停留天数。

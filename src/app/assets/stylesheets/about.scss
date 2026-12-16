@@ -2,19 +2,13 @@
 
 // About & reference guide styles
 
-a.passport_anchor {
-  display: block;
-  position: relative;
-  top: -120px;
-  visibility: hidden;
-}
-
 // Scroll offset for all heading anchors
 .about-section {
   h1[id],
   h2[id],
   h3[id],
   h4[id],
+  .guide-passport-card[id],
   .faq-item[id] {
     scroll-margin-top: 120px; // Offset for sticky header
   }
@@ -453,65 +447,72 @@ html[dir="rtl"] .guide-hero-globe {
   }
 }
 
-// How-to steps card list
+// Keep each heading aligned with its instructions, including in RTL locales.
 .how-to-section {
-  margin-top: 1.5rem;
-  margin-bottom: 2.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0 1.25rem;
+  list-style: none;
+  background: $white;
+  border: 1px solid $brand-line;
+  border-radius: 0.9rem;
+  counter-reset: guide-step;
 
   .how-to-item {
-    background: $white;
-    border: 1px solid $brand-line;
-    border-radius: 0.9rem;
-    padding: 1.15rem 1.35rem;
-    margin-bottom: 1rem;
+    position: relative;
+    padding: 1.15rem 0;
+    padding-inline-start: 2.75rem;
+    counter-increment: guide-step;
+    scroll-margin-top: 120px;
 
-    &:last-child {
-      margin-bottom: 0;
-    }
+    + .how-to-item { border-top: 1px solid $brand-line; }
 
-    .step-title {
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: $heading-color;
-      margin-top: 0;
-      margin-bottom: 0.65rem;
-      line-height: 1.4;
-    }
-
-    .step-number {
-      display: inline-block;
-      padding: 0.12rem 0.55rem;
-      margin-inline-end: 0.45rem;
-      vertical-align: 1px;
-      border-radius: 999px;
+    &::before {
+      content: counter(guide-step);
+      position: absolute;
+      inset-inline-start: 0;
+      top: 1rem;
+      width: 2rem;
+      line-height: 2rem;
+      border-radius: 50%;
+      text-align: center;
       background: $brand-tint;
-      border: 1px solid $brand-line;
       color: $brand-blue;
-      font-size: 0.78rem;
       font-weight: 800;
-      letter-spacing: 0.02em;
     }
+  }
 
-    .step-optional {
-      color: $brand-green;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-inline-end: 0.35rem;
-    }
+  .step-title {
+    margin: 0 0 0.45rem;
+    font-size: 1.12rem;
+    line-height: 1.45;
+    font-weight: 700;
+    color: $heading-color;
+  }
 
-    .step-description {
+  .step-optional {
+    font-size: 0.86rem;
+    color: $brand-green;
+    font-weight: 600;
+  }
+
+  .step-description {
+    color: $content-text-color;
+
+    p {
+      margin: 0;
       font-size: 0.98rem;
-      line-height: 1.7;
-      color: $content-text-color;
-
-      p {
-        margin-bottom: 0;
-      }
-
-      p + p {
-        margin-top: 0.75rem;
-      }
+      line-height: 1.6;
     }
+
+    p + p { margin-top: 0.55rem; }
+    a { font-weight: 600; }
+  }
+
+  @media (max-width: 575px) {
+    padding: 0 0.9rem;
+
+    .how-to-item { padding-inline-start: 0; }
+    .step-title { padding-inline-start: 2.5rem; min-height: 2rem; }
   }
 }
 
@@ -652,4 +653,42 @@ html[dir="rtl"] .guide-hero-globe {
       width: 100%;
     }
   }
+}
+
+.about-section.legal-page {
+  max-width: 49rem;
+  margin: clamp(1rem, 3vw, 2.5rem) auto;
+  padding: clamp(1rem, 4vw, 2.75rem);
+  background: $white;
+  border: 1px solid $brand-line;
+  border-radius: 1rem;
+  overflow-wrap: anywhere;
+
+  .legal-page-title {
+    margin: 0 0 1.25rem;
+    padding-bottom: 0.85rem;
+    font-size: clamp(1.65rem, 4vw, 2.15rem);
+    letter-spacing: -0.025em;
+  }
+
+  .legal-page-subheading {
+    font-size: clamp(1.2rem, 3vw, 1.4rem);
+    margin: 1.65rem 0 0.65rem;
+  }
+
+  p { margin-bottom: 0.9rem; }
+  > :last-child { margin-bottom: 0; }
+
+  .legal-note {
+    background: $brand-tint;
+    border-inline-start: 4px solid $brand-blue;
+    padding: 0.9rem 1.1rem;
+    border-radius: 0.45rem;
+    color: $brand-ink;
+  }
+
+  ul, ol { padding-inline-start: 1.5rem; }
+  li { padding-inline-start: 0.35rem; }
+  li + li { margin-top: 0.45rem; }
+  li::marker { color: $brand-blue; font-weight: 700; }
 }

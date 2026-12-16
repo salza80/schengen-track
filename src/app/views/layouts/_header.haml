@@ -21,6 +21,9 @@
         %a.nav-link{href: blog_index_path(locale: blog_locale)}
           %i.fa.fa-newspaper.me-2{"aria-hidden": "true"}
           = t('common.blog')
+    %button.nav-link.install-action{type: 'button', hidden: true, data: {install_app: true}, title: t('install_app.button'), 'aria-label': t('install_app.button')}
+      %i.fa.fa-download{'aria-hidden': 'true'}
+      %span= t('install_app.button')
     %ul.navbar-nav.ms-auto.text-end{id: (@public_static_page ? "public-user-menu" : nil), data: (@public_static_page ? {session_header_url: session_header_path(locale: I18n.locale)} : {})}
       - if @public_static_page || anonymous_calculator?
         %li.nav-item
@@ -47,3 +50,18 @@
           = link_to datadeletion_path(locale: I18n.locale), class: "d-block px-3 py-2 text-muted small" do
             %i.fa.fa-trash.me-2
             = t('common.data_deletion')
+
+%dialog#install-help{'aria-labelledby': 'install-title', 'aria-describedby': 'install-description'}
+  %h2#install-title.h4= t('install_app.button')
+  %p#install-description= t('install_app.description')
+  %dl
+    %dt Android
+    %dd= t('install_app.android')
+    %dt iPhone / iPad
+    %dd= t('install_app.ios')
+    %dt Chrome
+    %dd= t('install_app.desktop')
+    %dt Safari (Mac)
+    %dd= t('install_app.mac')
+  %form.text-end{method: 'dialog'}
+    %button.btn.btn-primary{autofocus: true}= t('install_app.close')

@@ -1,60 +1,45 @@
-.row
-  .col-md-12(role="main")
-    .about-section
-      %h2= t('about.privacy.privacy_policy_title')
-      %h3= t('about.privacy.introduction_title')
-      %p= t('about.privacy.introduction_content')
-      %h3= t('planner.settings')
-      %p= t('planner.services')
-      %p
-        = link_to t('planner.settings'), root_path(locale: I18n.locale, anchor: 'privacy-settings'), class: 'btn btn-outline-primary btn-sm'
-        = link_to t('planner.partners'), 'https://support.google.com/adsense/answer/9012903', target: '_blank', rel: 'noopener noreferrer'
-      %h3= t('common.keep_plans_title')
-      %p= t('common.keep_plans_description')
-      %p= t('planner.retention')
-      %p= link_to t('common.data_deletion'), datadeletion_path(locale: I18n.locale)
-      %h3 Facebook
-      %p= t('planner.facebook')
-      %h3= t('about.privacy.what_we_do_title')
-      %p= t('about.privacy.personally_identifiable_info_content')
-      %ul
-        - items = t('about.privacy.list_items', default: nil)
-        - if items.nil? || items.empty?
-          %li No items found
-        - else
-          - items.each do |item|
-            %li= item
+%article.about-section.legal-page
+  %h1.legal-page-title= t('about.privacy.privacy_policy_title')
+  %p= t('about.privacy.introduction')
 
-      %p= t('about.privacy.other_info_content')
-      %h3= t('about.privacy.cookies_title')
-      %p= t('about.privacy.cookies_content')
-      %h3= t('about.privacy.external_storage_title')
-      %p= t('about.privacy.external_storage_content')
-      %h3= t('about.privacy.privacy_responsibilities_title')
-      %p= t('about.privacy.privacy_responsibilities_content')
-      %ul
-        - responsibilities = t('about.privacy.responsibilities_list', default: nil)
-        - if responsibilities.nil? || responsibilities.empty?
-          %li No responsibilities found
-        - else
-          - responsibilities.each do |responsibility|
-            %li= responsibility
-      %h3= t('about.privacy.eu_notice_title')
-      %p= t('about.privacy.eu_notice_content')
-      %h3= t('about.privacy.children_info_title')
-      %p= t('about.privacy.children_info_content')
-      %h3= t('about.privacy.changes_policy_title')
-      %p= t('about.privacy.changes_policy_content')
-      %h3= t('about.privacy.questions_comments_title')
-      %p
-        = t('about.privacy.operator_notice', name: 'Sally McLean')
-        %span.ms-1
-          = link_to 'LinkedIn', 'https://www.linkedin.com/in/sally-m-15793532', target: '_blank', rel: 'noopener noreferrer'
-          ·
-          = link_to 'X', 'https://x.com/salza80', target: '_blank', rel: 'noopener noreferrer'
-          ·
-          = link_to 'GitHub', 'https://github.com/salza80', target: '_blank', rel: 'noopener noreferrer'
-      .mb-3
-        = render 'shared/support_button', height: 40
-      %p= t('about.privacy.questions_comments_content')
-      %p= mail_to 'support@schengen-calculator.com'
+  %h2.legal-page-subheading= t('about.privacy.plans_title')
+  %p= t('about.privacy.plans')
+  %p= t('about.privacy.guests')
+  %p.legal-note= t('about.datadeletion.retention')
+
+  %h2.legal-page-subheading= t('about.privacy.accounts_title')
+  %p= t('about.privacy.accounts')
+  %p= t('planner.facebook')
+  %p= link_to t('common.data_deletion'), datadeletion_path(locale: I18n.locale)
+
+  %h2.legal-page-subheading= t('about.privacy.cookies_title')
+  %p= t('about.privacy.cookies')
+  %p
+    = t('about.privacy.installed_app')
+    = t('about.privacy.uninstall')
+  %p= t('about.privacy.analytics')
+  %p= t('about.privacy.ads')
+
+  %h2.legal-page-subheading= t('planner.settings')
+  %p= t('planner.services', settings: t('planner.settings'))
+  %ul
+    %li= link_to t('about.privacy.ad_settings'), 'https://myadcenter.google.com/', target: '_blank', rel: 'noopener noreferrer'
+    %li= link_to t('planner.google_data'), 'https://policies.google.com/technologies/partner-sites', target: '_blank', rel: 'noopener noreferrer'
+    %li= link_to t('planner.partners'), 'https://support.google.com/adsense/answer/9012903', target: '_blank', rel: 'noopener noreferrer'
+
+  %h2.legal-page-subheading= t('about.privacy.hosting_title')
+  %p= t('about.privacy.hosting')
+
+  %h2.legal-page-subheading= t('about.privacy.rights_title')
+  %p= t('about.privacy.rights')
+  %p= mail_to 'support@schengen-calculator.com'
+  %p
+    = t('about.privacy.operator_notice', name: 'Sally McLean')
+    %span.ms-1
+      = link_to 'LinkedIn', 'https://www.linkedin.com/in/sally-m-15793532', target: '_blank', rel: 'noopener noreferrer'
+      ·
+      = link_to 'X', 'https://x.com/salza80', target: '_blank', rel: 'noopener noreferrer'
+      ·
+      = link_to 'GitHub', 'https://github.com/salza80', target: '_blank', rel: 'noopener noreferrer'
+  .mb-3
+    = render 'shared/support_button', height: 40

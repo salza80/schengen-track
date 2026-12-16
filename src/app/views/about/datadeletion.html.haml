@@ -1,13 +1,18 @@
-.row
-  .col-md-12{:role => "main"}
-    .about-section
-      %h1.legal-page-title= t('about.datadeletion.title')
-      %h2.legal-page-subheading= t('about.datadeletion.subtitle')
-      %ol.data-deletion-steps
-        %li= t('about.datadeletion.step1')
-        %li= t('about.datadeletion.step2')
-        %li= t('about.datadeletion.step3')
-        %li= t('about.datadeletion.step4')
-        %li= t('about.datadeletion.step5')
-      %p
-        = t('about.datadeletion.conclusion')
+%article.about-section.legal-page
+  %h1.legal-page-title= t('about.datadeletion.title')
+  %h2.legal-page-subheading= t('about.datadeletion.subtitle')
+  %ol.data-deletion-steps
+    %li= t('about.datadeletion.step1')
+    %li= t('about.datadeletion.step2')
+    %li= t('about.datadeletion.step3', manage: t('common.manage_account'))
+    %li= t('about.datadeletion.step4', remove: t('my_details_page.delete_account'))
+    %li= t('about.datadeletion.step5', confirm: t('common.delete'))
+  %p.legal-note= t('about.datadeletion.conclusion')
+  %p= t('about.privacy.uninstall')
+  %h2.legal-page-subheading= t('about.datadeletion.guest_title')
+  %p= t('about.datadeletion.individual')
+  %p= t('about.datadeletion.retention')
+  %p= t('about.privacy.guests')
+  %p.d-flex.flex-wrap.gap-3
+    = link_to t('common.privacy_policy'), privacy_path(locale: I18n.locale)
+    = mail_to 'support@schengen-calculator.com'

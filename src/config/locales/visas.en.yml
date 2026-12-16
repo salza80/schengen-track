@@ -13,7 +13,7 @@ en:
     list_caption: Saved Schengen visas
     no_visas: No visas yet
     optional_tracking: Saving visas is optional. Turn on tracking to check visa dates and entry limits.
-    page_description: Add your Schengen visa validity dates and entry limits to check compliance across your planned trips.
+    page_description: Save visa dates and entry limits to compare with your trips.
     page_title: Schengen Visas
     passport_guidance: Passport guidance
     saved_only: You can manage saved visas here. The calculator only checks days for your current passport selection.

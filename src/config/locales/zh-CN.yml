@@ -161,6 +161,14 @@ zh-CN:
         country: 国家
         entry_date: 入境日期
         exit_date: 出境日期
+  install_app:
+    android: 在 Chrome 菜单中找到安装或添加到主屏幕的选项，然后点按“安装”。
+    button: 安装应用
+    close: 关闭
+    description: 从主屏幕或桌面直接打开申根计算器。
+    desktop: 在 Chrome 菜单中选择“投放、保存和分享”→“将网页安装为应用”。
+    ios: 在 Safari 中，轻点“分享”，再选择“添加到主屏幕”。如果出现“作为网页 App 打开”，请将其打开，然后轻点“添加”。
+    mac: 在 Safari 中，选择“文件”→“添加到程序坞”。
   keywords: 申根, 申根签证计算器, 180天内90天, 90天规则, 180天计算器, 90天计算器, 申根签证, 旅行, 欧洲签证, 申根区, 申根区域
   people:
     form:

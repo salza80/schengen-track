@@ -3,13 +3,14 @@ de:
   planner:
     conflict: Überschneidung mit Ihrer Reise nach %{country} (%{start} – %{finish}). Ändern Sie die Daten oder bearbeiten Sie diese Reise.
     facebook: Bei Anmeldung mit Facebook erhalten wir eine Konto-ID und eventuell Namen und E-Mail-Adresse zur Kontoerstellung oder Zuordnung.
+    google_data: So verwendet Google Ihre Daten
     invalid_dates: Prüfen Sie die Daten. Die Ausreise darf nicht vor der Einreise liegen. Beide Daten müssen innerhalb von 20 Jahren ab heute liegen.
     manual: EU-Rechnerhandbuch
     ongoing: Laufend
-    partners: Werbepartner
-    retention: Gastdaten liegen auf unseren Servern. Bei Sitzungsverlust kann der Zugriff enden. Wöchentlich werden Gastprofile zur Löschung ausgewählt, deren letzte Aktualisierung mindestens 30 Tage zurückliegt. Reisen anzusehen oder zu speichern verlängert den Zugriff nicht unbedingt. Einzelne Einträge können Sie im Planer löschen.
+    partners: Googles Verzeichnis der Werbetechnologiepartner
     rolling: Die maximale Dauer zählt den Anreisetag mit. Wenn ältere Tage aus dem 180-Tage-Zeitraum fallen, kann der Aufenthalt länger sein, als das heutige Guthaben vermuten lässt.
-    services: Google Analytics misst die Nutzung. Google AdSense und Partner können Cookies und Gerätedaten für Werbung nutzen. Google kann weitere Optionen anzeigen. Auf Seiten mit Werbung können Sie in den Google-Einstellungen die Einwilligung verwalten und der Verarbeitung aufgrund berechtigter Interessen widersprechen.
+    services: Auf Seiten mit Werbung können Sie über „%{settings}“ in der Fußzeile, sofern verfügbar, Ihre Einwilligung ändern oder der Verarbeitung aufgrund berechtigter Interessen widersprechen.
     settings: Datenschutzeinstellungen
     trip_over: 'Tage über der 90-Tage-Grenze auf dieser Reise: %{total} (davon %{forecast} nach heute geplant). Erster Tag darüber: %{first}.'
+    trip_prompt: Tragen Sie vergangene und geplante Reisen im Kalender oder im Reiseformular ein, um Ihre verbleibenden Schengen-Tage nach der 90/180-Tage-Regel zu berechnen.
     window_over: 'Überschreitung in diesem 180-Tage-Zeitraum: %{excess} Tage'

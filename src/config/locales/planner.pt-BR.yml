@@ -3,13 +3,14 @@ pt-BR:
   planner:
     conflict: Estas datas coincidem com sua viagem a %{country} (%{start} – %{finish}). Altere as datas ou edite essa viagem.
     facebook: Ao entrar com Facebook, recebemos um identificador e talvez seu nome e e-mail para criar ou localizar a conta.
+    google_data: Como o Google usa seus dados
     invalid_dates: Confira as datas. A saída não pode ser anterior à entrada e ambas devem estar a até 20 anos de hoje.
     manual: Manual da calculadora da UE
     ongoing: Em andamento
-    partners: Parceiros de publicidade
-    retention: Os dados de visitante ficam nos nossos servidores. Perder a sessão pode encerrar o acesso. A limpeza semanal inclui perfis sem atualização há pelo menos 30 dias. Ver ou salvar viagens nem sempre prolonga o acesso. Exclua registros no planejador.
+    partners: Diretório de parceiros de tecnologia de publicidade do Google
     rolling: A duração máxima inclui o dia de entrada. Quando dias antigos saem da janela de 180 dias, você pode ficar mais tempo do que o saldo de hoje indica.
-    services: Google Analytics mede o uso. Google AdSense e parceiros podem usar cookies e dados do dispositivo para anúncios. O Google pode oferecer outras opções. Nas páginas com anúncios, use as configurações do Google para gerenciar consentimento e se opor ao tratamento por interesse legítimo.
+    services: Nas páginas com anúncios, use “%{settings}” no rodapé, quando disponível, para alterar seu consentimento ou se opor ao tratamento com base em interesses legítimos.
     settings: Opções de privacidade
     trip_over: 'Dias acima do limite de 90 nesta viagem: %{total} (%{forecast} previstos após hoje). Primeiro dia de excesso: %{first}.'
+    trip_prompt: Adicione viagens passadas e planejadas pelo calendário ou formulário de viagem para calcular quantos dias restam no espaço Schengen pela regra de 90 dias em 180.
     window_over: 'Excesso nesta janela de 180 dias: %{excess} dias'

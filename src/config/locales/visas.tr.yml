@@ -13,7 +13,7 @@ tr:
     list_caption: Kayıtlı Schengen vizeleri
     no_visas: Henüz vize yok
     optional_tracking: Vize kaydetmek isteğe bağlıdır. Geçerlilik tarihlerini ve izin verilen giriş sayısını kontrol etmek için takibi açın.
-    page_description: Planladığınız seyahatlerin uyumluluğunu kontrol etmek için Schengen vizenizin geçerlilik tarihlerini ve giriş sınırlarını ekleyin.
+    page_description: Vize tarihlerini ve giriş sınırlarını seyahatlerinizle karşılaştırmak için kaydedin.
     page_title: Schengen Vizeleri
     passport_guidance: Bu pasaport için bilgiler
     saved_only: Kayıtlı vizeleri buradan yönetebilirsiniz. Seçtiğiniz pasaport için yalnızca gün sayısı hesaplanır.

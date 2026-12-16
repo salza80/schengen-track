@@ -13,7 +13,7 @@ fr:
     list_caption: Visas Schengen enregistrés
     no_visas: Pas encore de visas
     optional_tracking: L’enregistrement des visas est facultatif. Activez le suivi pour vérifier les dates de validité et le nombre d’entrées autorisées.
-    page_description: Ajoutez les dates de validité et la limite d'entrées de votre visa Schengen pour vérifier vos voyages prévus.
+    page_description: Enregistrez les dates et les entrées autorisées de vos visas pour les comparer à vos voyages.
     page_title: Visas Schengen
     passport_guidance: Informations pour ce passeport
     saved_only: Vous pouvez gérer ici les visas enregistrés. Pour le passeport sélectionné, le calculateur compte uniquement les jours.

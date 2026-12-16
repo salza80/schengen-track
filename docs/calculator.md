@@ -58,7 +58,7 @@ See [CloudFront cache and forwarding rules](../deployment/docs/cloudfront.md) an
 - An unset preference defaults on for visa-required passports and off for conditional
   passports. Preserve explicit choices across passport changes. Visa-free, free movement
   and missing selections always disable checks.
-- Saving a visa leaves tracking unchanged. Only active tracking enables warnings and
+- Saving a visa leaves tracking unchanged. Only active tracking enables visa warnings and
   visa columns in CSV. Visa checks never change the rolling allowance.
 
 The planner applies the current [passport classification](visa-country-data.md) to all visits.

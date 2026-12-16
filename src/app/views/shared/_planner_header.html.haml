@@ -5,8 +5,9 @@
 .planner-header.mb-4
   .planner-header-copy
     %h1.planner-title= local_assigns.fetch(:title, t('common.travel_planner'))
-    - if local_assigns[:subtitle].present?
-      %p.planner-lead= local_assigns[:subtitle]
+    - subtitle = local_assigns[:show_trip_prompt] ? t('planner.trip_prompt') : local_assigns[:subtitle]
+    - if subtitle.present?
+      %p.planner-lead= subtitle
   .planner-header-controls
     %nav.planner-switch{'aria-label': t('common.main_navigation')}
       = link_to calculator_visits_path(locale: I18n.locale), class: ['planner-switch-link', ('is-active' if active_view == 'trips')], 'aria-current': (active_view == 'trips' ? 'page' : nil), data: { planner_switch: 'trips' } do

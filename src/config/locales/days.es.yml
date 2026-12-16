@@ -28,7 +28,6 @@ es:
     next_entry_options: Próximas fechas de entrada según la regla 90/180
     no_visits_this_year: Sin visitas en %{year}
     overstay_tooltip: Ha excedido los 90/180 días
-    page_description: Use este calendario Schengen interactivo para registrar viajes, calcular su límite móvil de 90/180 días y planificar futuros desplazamientos.
     page_title: Calculadora de Días 90/180 Schengen
     reentry_caution: Has registrado una estancia excedida en el año anterior. Consulta con las autoridades antes de volver a entrar.
     refresh_error: No se pudo actualizar el calendario. Inténtalo de nuevo para ver los últimos resultados.

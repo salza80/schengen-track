@@ -1,9 +1,9 @@
 namespace :db do
   desc 'Remove guest accounts.'
   task :guest_cleanup, [:limit_date, :max_batches, :stats_file] => :environment do | t, args |
-    args.with_defaults(:limit_date => Time.now - 30.days, :max_batches => nil, :stats_file => '/tmp/guest_cleanup_stats.json')
-
-    limit_date = args.limit_date.presence || Time.now - 30.days
+    # Activity is sampled daily. Allow for the final unrecorded day so a
+    # guest always gets at least 30 full days after using the planner.
+    limit_date = args.limit_date.presence || Time.current - 30.days - User::GUEST_ACTIVITY_INTERVAL
     max_batches = args.max_batches.present? ? args.max_batches.to_i : nil
     stats_file = args.stats_file.presence || '/tmp/guest_cleanup_stats.json'
     batches_processed = 0
@@ -36,35 +36,39 @@ namespace :db do
         Rails.logger.info 'Acquired guest cleanup advisory lock'
       end
 
-      # Delete all guest users over 30 days old or up to the limit_date passed in.
-      # Commit each batch independently so a large cleanup cannot hold one
-      # transaction open for the entire run or roll back completed batches.
-      User.where("updated_at <= :limit AND guest=:istrue", { limit: limit_date, istrue: true }).select(:id).find_in_batches(batch_size: 100) do | ids |
+      # The account timestamp is indexed. Also spare guests whose last save
+      # predates activity tracking, without a bulk rewrite of existing users.
+      eligible = User.where(guest: true, updated_at: ..limit_date).where(<<~SQL, cutoff: limit_date)
+        NOT EXISTS (
+          SELECT 1 FROM people p WHERE p.user_id = users.id AND (
+            p.updated_at > :cutoff OR
+            EXISTS (SELECT 1 FROM visits WHERE person_id = p.id AND updated_at > :cutoff) OR
+            EXISTS (SELECT 1 FROM visas WHERE person_id = p.id AND updated_at > :cutoff)
+          )
+        )
+      SQL
+
+      eligible.select(:id).find_in_batches(batch_size: 100) do |batch|
         break if max_batches && batches_processed >= max_batches
 
-        ActiveRecord::Base.transaction do
-          # For guest users, we bypass the prevent_last_person_deletion callback
-          # by deleting people and their associations directly without callbacks
-          user_ids = ids.map(&:id)
-
-          # Delete visits and visas through people (using delete_all to skip callbacks)
+        # Recheck under the account lock in case the guest returned after selection.
+        removed = ActiveRecord::Base.transaction do
+          user_ids = eligible.where(id: batch.map(&:id)).order(:id).lock.pluck(:id)
           person_ids = Person.where(user_id: user_ids).pluck(:id)
           Visit.where(person_id: person_ids).delete_all
           Visa.where(person_id: person_ids).delete_all
           Person.where(id: person_ids).delete_all
-
-          # Now delete the users
           User.where(id: user_ids).delete_all
         end
 
-        deleted_count += ids.size
+        deleted_count += removed
         batches_processed += 1
         batch_message = "Deleted guest cleanup batch #{batches_processed}; #{deleted_count} users deleted so far"
         puts batch_message
         Rails.logger.info batch_message
 
         if max_batches && batches_processed >= max_batches
-          remaining_count = User.where("updated_at <= :limit AND guest=:istrue", { limit: limit_date, istrue: true }).count
+          remaining_count = eligible.count
           puts "Reached max_batches limit (#{max_batches}). Deleted #{deleted_count} users. #{remaining_count} old guest users remaining."
           Rails.logger.info "Reached max_batches limit (#{max_batches}). Deleted #{deleted_count} users. #{remaining_count} old guest users remaining."
           break

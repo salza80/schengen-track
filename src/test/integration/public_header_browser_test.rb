@@ -364,16 +364,38 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     page.current_window.resize_to(1400, 1000)
   end
 
+  test 'guide highlights the passport section when scrolling or using the sidebar' do
+    page.current_window.resize_to(1400, 900)
+    %w[/en/about /en/about/Ukrainian].each do |path|
+      visit path
+      link = '.page-sidebar a[href="#nationality"]'
+      assert_selector '#nationality.guide-passport-card'
+      %w[visa nationality faq nationality].each do |section|
+        page.execute_script("document.getElementById(arguments[0]).scrollIntoView({behavior: 'instant'})", section)
+        assert_selector %(.page-sidebar a.active[aria-current="location"][href="##{section}"])
+        assert_selector '.page-sidebar a.active', count: 1
+      end
+      find('.page-sidebar a[href="#length"]').click
+      assert_selector '.page-sidebar a.active[href="#length"]'
+      find(link).click
+      assert_selector "#{link}.active"
+      assert_in_delta 120, page.evaluate_script("document.querySelector('#nationality').getBoundingClientRect().top"), 1
+    end
+  ensure
+    page.current_window.resize_to(1400, 1000)
+  end
+
   test 'how-to steps and FAQ accordions render cleanly with brand blue headings' do
     visit '/en/about'
     assert_selector '.how-to-item', count: 5
     assert_selector '.about-section .guide-info-card h3', text: 'Multiple People:'
     assert_no_selector '.how-to-section h3', text: 'Multiple People:'
-    assert_selector '.how-to-item:nth-child(3) .step-description p', count: 3
-    assert_selector '.step-title', text: 'Step 5: (optional)'
+    assert_selector 'ol.how-to-section > li:nth-child(3) .step-description p', count: 2
+    assert_no_selector '.step-description ul'
+    assert_selector '.step-summary + .step-optional', text: '(optional)', count: 2
     assert_selector 'details.faq-item', count: 13
     assert_match(/\Argb(?:a)?\(7, 93, 168(?:, 1)?\)\z/,
-                 find('.step-number', match: :first).style('color')['color'])
+                 page.evaluate_script("getComputedStyle(document.querySelector('.how-to-item'), '::before').color"))
     assert_selector '.step-summary', text: 'Choose your passport'
     assert_selector '.step-summary', text: 'Save your trips'
 
@@ -398,7 +420,9 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     end
 
     visit '/en/datadeletion'
-    assert_equal '0px', find('.about-section').style('padding-top')['padding-top']
+    legal_page = find('.about-section.legal-page')
+    assert_operator legal_page.style('padding-top')['padding-top'].to_i, :>=, 16
+    assert_operator legal_page.native.rect.width, :<, page.current_window.size.first
     assert_no_selector '.about-page-section'
   ensure
     page.current_window.resize_to(1400, 1000)

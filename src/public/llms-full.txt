@@ -65,7 +65,7 @@ For MCP clients, use `list_supported_passports` or `schengen://supported-passpor
 
 - Schengen Calculator is informational only.
 - Travellers should confirm requirements with official EU pages, destination-country authorities, consulates, or immigration professionals before travel.
-- The calculator does not account for every possible bilateral visa-waiver arrangement, residence permit, long-stay visa, diplomatic passport rule, family-member rule, emergency exception, or country-specific border decision.
+- The calculator does not apply bilateral visa-waiver agreements. It cannot cover every residence permit, long-stay visa, diplomatic passport rule, family-member rule, emergency exception, or country-specific border decision.
 - The calculator focuses on the Schengen Area and short-stay rules; it does not provide full entry requirements for non-Schengen countries.
 
 ## Current Schengen Area Facts

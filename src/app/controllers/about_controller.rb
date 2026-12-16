@@ -30,16 +30,16 @@ class AboutController < ApplicationController
 
   # GET /disclaimer/
   def disclaimer
-    set_page_meta_tags('Disclaimer')
+    set_page_meta_tags(t('common.disclaimer'))
   end
   
   # GET /privacy/
   def privacy
-    set_page_meta_tags('Privacy Policy')
+    set_page_meta_tags(t('about.privacy.privacy_policy_title'))
   end
 
   def datadeletion
-    set_page_meta_tags('Data Deletion')
+    set_page_meta_tags(t('about.datadeletion.title'))
   end
   
   private

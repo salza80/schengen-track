@@ -13,7 +13,7 @@ es:
     list_caption: Visados Schengen guardados
     no_visas: Aún no hay visas
     optional_tracking: Guardar visados es opcional. Activa el seguimiento para comprobar las fechas de validez y el número de entradas permitidas.
-    page_description: Añade las fechas de validez y el límite de entradas de tu visado Schengen para comprobar tus viajes planificados.
+    page_description: Guarda las fechas y los límites de entradas del visado para compararlos con tus viajes.
     page_title: Visados Schengen
     passport_guidance: Información para este pasaporte
     saved_only: Puedes gestionar aquí los visados guardados. Para el pasaporte seleccionado, la calculadora solo cuenta los días.

@@ -39,7 +39,6 @@ pt-BR:
     no_trips: Nenhuma viagem ainda
     no_visa_for_date: Nenhum visto registrado
     not_saved: Não salvo
-    page_description: Rastreie suas viagens para a Área Schengen e monitore sua conformidade com a regra de 90/180 dias. Adicione suas visitas passadas e futuras para ver quantos dias você tem restantes.
     page_title: Rastreie Suas Visitas Schengen
     passport_set_to: Seu passaporte está definido como %{passport}. %{settings_link} se necessário.
     past_title: Viagens anteriores

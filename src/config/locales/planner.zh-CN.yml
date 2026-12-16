@@ -3,13 +3,14 @@ zh-CN:
   planner:
     conflict: 日期与您前往%{country}的行程（%{start} – %{finish}）重叠。请更改日期或编辑该行程。
     facebook: 使用 Facebook 登录时，我们会收到账号标识符，也可能收到姓名和电子邮件地址，用于创建或查找账户。
+    google_data: Google 如何使用您的数据
     invalid_dates: 请检查日期。离境不得早于入境，且日期与今天相差不得超过20年。
     manual: 欧盟计算器手册
     ongoing: 进行中
-    partners: 广告合作伙伴
-    retention: 访客数据存储在我们的服务器上。会话丢失可能导致无法访问。每周清理至少30天未更新的访客账户。查看或保存行程不一定会延长访问时间。您可以在规划器中删除记录。
+    partners: Google 广告技术合作伙伴目录
     rolling: 最长停留时间包括入境当天。随着较早的天数移出180天窗口，您可能比今天的剩余天数停留更久。
-    services: Google Analytics 用于统计使用情况。Google AdSense 及合作伙伴可能使用 Cookie 和设备数据投放广告。Google 可能提供其他选项。请在有广告页面的 Google 设置中管理授权并反对基于合法利益的数据处理。
+    services: 在有广告的页面上，如果页脚显示“%{settings}”，您可以通过该选项更改同意设置或反对基于合法利益的数据处理。
     settings: 隐私选项
     trip_over: 此行超过90天限制的天数：%{total}（其中预计今天之后%{forecast}天）。首次超限：%{first}。
+    trip_prompt: 通过日历或行程表单添加过去和计划中的行程，按每 180 天内最多停留 90 天的规则，计算您还可在申根区停留多少天。
     window_over: 此180天内超限%{excess}天

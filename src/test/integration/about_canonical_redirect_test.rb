@@ -242,6 +242,23 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
     assert_redirected_to '/ar/about/Saudi_Arabian'
   end
 
+  test 'guide links to optional visa tracking and traveler actions in each locale' do
+    I18n.available_locales.each do |locale|
+      get "/#{locale}/about"
+      assert_response :success
+      assert_select '#faq-q9 a[href="#visa-tracking"]', text: I18n.t('about.about.how_to_use.step_2.summary', locale: locale)
+      assert_select '#visa-tracking .step-optional', text: I18n.t('about.about.how_to_use.step_5.optional', locale: locale)
+      instructions = css_select('#visa-tracking .step-description p').text
+      %w[common.visas common.manage_people common.edit passports.enable_tracking common.save].each do |key|
+        assert_includes instructions, I18n.t(key, locale: locale)
+      end
+      %w[visa-tracking travelers].each do |section|
+        assert_select "##{section} a[href=?]", people_path(locale: locale), text: I18n.t('common.manage_people', locale: locale)
+      end
+      assert_select '#travelers a[href=?]', new_person_path(locale: locale), text: I18n.t('common.add_person', locale: locale)
+    end
+  end
+
   test 'transit FAQ and official travel links are present in every locale' do
     I18n.available_locales.each do |locale|
       get "/#{locale}/about"
@@ -273,13 +290,18 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
     assert_select '#user_passport_code option[value="MK"]', text: 'Kuzey Makedonya'
   end
 
-  test 'the privacy policy publishes the support email in every locale' do
+  test 'the privacy policy links to support and Google disclosures in every locale' do
     I18n.available_locales.each do |locale|
       get "/#{locale}/privacy"
       assert_response :success
       assert_select 'a[href="mailto:support@schengen-calculator.com"]',
                     text: 'support@schengen-calculator.com', count: 1
       refute_match(/support@company/i, response.body)
+      assert_select 'main h1', text: I18n.t('about.privacy.privacy_policy_title', locale: locale)
+      assert_select 'main a[href="https://myadcenter.google.com/"][target="_blank"]', count: 1
+      assert_select 'main a[href$="#privacy-settings"]', count: 0
+      assert_select 'main a[href="https://policies.google.com/technologies/partner-sites"][target="_blank"]', count: 1
+      assert_select 'main a[href="https://support.google.com/adsense/answer/9012903"][target="_blank"]', count: 1
     end
   end
 

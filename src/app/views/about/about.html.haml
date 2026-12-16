@@ -128,8 +128,7 @@
           = t('about.about.additional_requirements.heading')
         %p.mb-4
           = t('about.about.additional_requirements.description')
-      %a.passport_anchor#nationality.mb-4
-      .guide-passport-card.mb-4
+      %section.guide-passport-card.mb-4#nationality
         %h2.mt-0.mb-3
           = t('about.about.passport_section.heading')
         .passport-selector.mb-3
@@ -240,6 +239,7 @@
               = t('about.about.faq.q9.question')
           .faq-answer
             %p= t('about.about.faq.q9.answer')
+            = link_to t('about.about.how_to_use.step_2.summary'), '#visa-tracking'
 
         %details.faq-item#faq-q10
           %summary.faq-summary
@@ -256,43 +256,49 @@
 
       %h2#how.mb-4
         = t('about.about.how_to_use.title')
-      .how-to-section
-        .how-to-item
+      %ol.how-to-section{role: "list"}
+        %li.how-to-item
           %h3.step-title
-            %span.step-number= t('about.about.how_to_use.step_1.title')
+            %span.visually-hidden= t('about.about.how_to_use.step_1.title')
             %span.step-summary= t('about.about.how_to_use.step_1.summary')
           .step-description
             %p= t('about.about.how_to_use.step_1.description')
-        .how-to-item
+        %li.how-to-item#visa-tracking
           %h3.step-title
-            %span.step-number= t('about.about.how_to_use.step_2.title')
+            %span.visually-hidden= t('about.about.how_to_use.step_2.title')
             %span.step-summary= t('about.about.how_to_use.step_2.summary')
+            %span.step-optional= t('about.about.how_to_use.step_5.optional')
           .step-description
-            %p= t('about.about.how_to_use.step_2.description')
-        .how-to-item
+            %p= t('about.about.how_to_use.step_2.description', visas: t('common.visas'))
+            %p= t('about.about.how_to_use.step_2.settings_html', manage: link_to(t('common.manage_people'), people_path(locale: I18n.locale)), edit: t('common.edit'), tracking: t('passports.enable_tracking'), save: t('common.save'))
+        %li.how-to-item
           %h3.step-title
-            %span.step-number= t('about.about.how_to_use.step_3.title')
+            %span.visually-hidden= t('about.about.how_to_use.step_3.title')
             %span.step-summary= t('about.about.how_to_use.step_3.summary')
           .step-description
-            %p= t('about.about.how_to_use.step_3.description_1')
-            %p= t('about.about.how_to_use.step_3.description_2')
-            %p.text-muted= t('about.about.how_to_use.entry_methods_note')
-        .how-to-item
+            %p
+              = t('about.about.how_to_use.step_3.description_1')
+              = t('about.about.how_to_use.step_3.description_2')
+            %p= t('about.about.how_to_use.entry_methods_note')
+        %li.how-to-item
           %h3.step-title
-            %span.step-number= t('about.about.how_to_use.step_4.title')
+            %span.visually-hidden= t('about.about.how_to_use.step_4.title')
             %span.step-summary= t('about.about.how_to_use.step_4.summary')
           .step-description
             %p= t('about.about.how_to_use.step_4.description')
-        .how-to-item
+        %li.how-to-item
           %h3.step-title
-            %span.step-number= t('about.about.how_to_use.step_5.title')
-            %span.step-optional= t('about.about.how_to_use.step_5.optional')
+            %span.visually-hidden= t('about.about.how_to_use.step_5.title')
             %span.step-summary= t('about.about.how_to_use.step_5.summary')
+            %span.step-optional= t('about.about.how_to_use.step_5.optional')
           .step-description
             %p= t('common.keep_plans_description')
-      .guide-info-card.mb-3
+      .guide-info-card.mb-3#travelers
         %h3.mt-0.mb-2= t('about.about.how_to_use.people.title')
-        %p.mb-0= t('about.about.how_to_use.people.description')
+        %p.mb-2= t('about.about.how_to_use.people.description')
+        .d-flex.flex-wrap.gap-3
+          = link_to t('common.add_person'), new_person_path(locale: I18n.locale)
+          = link_to t('common.manage_people'), people_path(locale: I18n.locale)
 
       .guide-info-card.guide-limitations-card.mb-4
         %h3#limitations.mt-0.mb-3

@@ -17,19 +17,19 @@ waits for CONSENT_MODE_DATA_READY. GA4 loads only when Google reports analytics
 storage as granted or not applicable. A missing, unknown or unconfigured decision
 keeps it off. This includes pages without a visible ad slot where the provider
 never loads. The footer exposes Google's revocation control once its API is ready.
-The ad-free policy page links to the homepage footer. Reopening the settings
-disables measurement pending a new decision. Google's [partner directory](https://support.google.com/adsense/answer/9012903)
+Reopening settings pauses measurement pending a new decision. Google's [partner directory](https://support.google.com/adsense/answer/9012903)
 covers potential providers. Actual partners vary by publisher configuration and region.
 
-Same-origin jQuery writes forward an affirmative Google analytics decision for
-that request only. Rails skips browser events without that signal, including
+Same-origin jQuery writes send `X-Analytics-Allowed: 1` only for granted or
+not-applicable decisions. Rails skips browser events without that signal, including
 ordinary navigation, form submissions without AJAX and events with no request.
-Direct API traffic keeps its separate measurement behavior. Session security,
+Direct API events bypass this header check and can include a hashed client ID,
+trip and visa counts, day totals and overstay status. Session security,
 hosting logs and font requests are independent of this integration.
 
 ## Consent checks
 
-Chrome regression tests at 390 and 1400 pixels block vendor downloads and
+Chrome regression tests at 390 and 1400 pixels block Google analytics and ad scripts and
 simulate Google's documented callbacks. They check the GA4 loader, the request
 header and the revocation action. They do not measure live partner activity.
 
@@ -49,8 +49,8 @@ header and the revocation action. They do not measure live partner activity.
 
 ## Guest data
 
-The session identifies a server-side guest account. A missing session can leave
-saved data inaccessible before cleanup. Reading a guest profile does not touch the
-user timestamp. Saving a visit or visa updates the child record without automatically
-touching its parent user. The weekly cleanup selects guest users whose updated_at is
-at least 30 days old and processes bounded batches.
+A session cookie gives access to server-side guest data. The private planner
+refreshes `users.updated_at` at most once per 24 hours for views and changes.
+Public pages and header hydration do not count. The [weekly job](../.github/workflows/guest-cleanup.yml)
+allows one extra day beyond 30 days of inactivity to cover the sampling interval.
+It also protects recent saves made before activity tracking was deployed.

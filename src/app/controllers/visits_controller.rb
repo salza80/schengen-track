@@ -403,7 +403,7 @@ class VisitsController < ApplicationController
           "@type" => "SoftwareApplication",
           "name" => I18n.t('common.schengen_calculator'),
           "applicationCategory" => "UtilitiesApplication",
-          "description" => I18n.t('visits.page_description', default: I18n.t('default_description'))
+          "description" => I18n.t('planner.trip_prompt')
         }
       }
     end

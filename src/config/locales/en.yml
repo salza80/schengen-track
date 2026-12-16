@@ -131,7 +131,6 @@ en:
       overstay: "+%{count} %{unit}"
       per_limit: "/%{limit} %{unit}"
     meta_description: Visual Schengen calendar for tracking the 90/180-day rule. Add past and future trips, calculate days used, and plan when to enter again.
-    page_description: Use this interactive Schengen 90/180 day calendar to record trips, calculate your rolling allowance, and plan future travel.
     page_title: Schengen Calendar
   default_description: Check how many Schengen days you have left with our free 90/180 day calculator. Enter past and planned trips, no account needed. Add your first trip now.
   default_title: Schengen Calculator | Free 90/180 Day Rule Tracker
@@ -159,6 +158,14 @@ en:
         country: Country
         entry_date: Entry date
         exit_date: Exit date
+  install_app:
+    android: In Chrome, open the menu and choose Install and create shortcut (or Add to Home screen), then Install.
+    button: Install app
+    close: Close
+    description: Open Schengen Calculator directly from your home screen or desktop.
+    desktop: In Chrome, open the menu and choose Cast, save and share → Install page as app.
+    ios: In Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if shown, then tap Add.
+    mac: In Safari, choose File → Add to Dock.
   keywords: Schengen, Schengen Calculator,90 days in 180, 90 day rule, 180 day calculator, 90 day calculator, Schengen Visa, Travel, Europe Visa, Schengen Area, Schengen Zone
   people:
     form:

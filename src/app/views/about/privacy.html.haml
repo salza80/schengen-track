@@ -8,7 +8,7 @@
       %p= t('planner.services')
       %p
         = link_to t('planner.settings'), root_path(locale: I18n.locale, anchor: 'privacy-settings'), class: 'btn btn-outline-primary btn-sm'
-        = link_to t('planner.partners'), 'https://support.google.com/adsense/answer/9012903', rel: 'noopener noreferrer'
+        = link_to t('planner.partners'), 'https://support.google.com/adsense/answer/9012903', target: '_blank', rel: 'noopener noreferrer'
       %h3= t('common.keep_plans_title')
       %p= t('common.keep_plans_description')
       %p= t('planner.retention')

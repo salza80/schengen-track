@@ -31,8 +31,8 @@ pt-BR:
   AR_nationality: Argentino/Argentina
   AR_nationality_plural: Argentinos
   AS_name: Samoa Americana
-  AS_nationality: Samoano/Samoana
-  AS_nationality_plural: Samoanos
+  AS_nationality: Habitante da Samoa Americana
+  AS_nationality_plural: Habitantes da Samoa Americana
   AT_name: Áustria
   AT_nationality: Austríaco/Austríaca
   AT_nationality_plural: Austríacos
@@ -388,8 +388,8 @@ pt-BR:
   LI_nationality: Liechtensteiniense
   LI_nationality_plural: Liechtensteinienses
   LK_name: Sri Lanka
-  LK_nationality: Cingalês/Cingalesa
-  LK_nationality_plural: Cingaleses
+  LK_nationality: Cidadão do Sri Lanka
+  LK_nationality_plural: Cidadãos do Sri Lanka
   LR_name: Libéria
   LR_nationality: Liberiano/Liberiana
   LR_nationality_plural: Liberianos
@@ -459,7 +459,7 @@ pt-BR:
   MT_name: Malta
   MT_nationality: Maltês/Maltesa
   MT_nationality_plural: Malteses
-  MU_name: Maurícia
+  MU_name: Maurício
   MU_nationality: Mauriciano/Mauriciana
   MU_nationality_plural: Mauricianos
   MV_name: Maldivas
@@ -495,9 +495,9 @@ pt-BR:
   NI_name: Nicarágua
   NI_nationality: Nicaraguense
   NI_nationality_plural: Nicaraguenses
-  NL_name: Holanda
-  NL_nationality: Holandês/Holandesa
-  NL_nationality_plural: Holandeses
+  NL_name: Países Baixos
+  NL_nationality: Neerlandês/Neerlandesa
+  NL_nationality_plural: Neerlandeses
   NO_name: Noruega
   NO_nationality: Norueguês/Norueguesa
   NO_nationality_plural: Noruegueses

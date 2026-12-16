@@ -15,7 +15,7 @@
   - unless @country.freedom_of_movement
     %h4= t('about.passport.length_of_stay_calculation_title', nationality_plural: @country.guide_nationality_plural)
     %p.mb-4
-      = raw(t('about.passport.calculation_description', country: @country.name, european_commision_link: link_to(t('about.passport.european_commision_link'), 'https://home-affairs.ec.europa.eu/policies/schengen/border-crossing_en')))
+      = raw(t('about.passport.calculation_description', country: @country.name, european_commision_link: link_to(t('about.passport.european_commision_link'), 'https://home-affairs.ec.europa.eu/policies/schengen/border-crossing_en', target: '_blank', rel: 'noopener noreferrer')))
 
   = render 'shared/passport_guidance', passport: @country
 

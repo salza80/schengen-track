@@ -40,6 +40,17 @@ class CountryCatalogTest < ActiveSupport::TestCase
     end
   end
 
+  test 'translated labels distinguish commonly confused countries' do
+    I18n.available_locales.each do |locale|
+      [%w[SD SS], %w[NE NG], %w[GN GW], %w[VG VI], %w[AS WS]].each do |codes|
+        pair = codes.map { |code| CountryCatalog.find_by_code(code, locale: locale) }
+        %i[name localized_nationality nationality_plural].each do |field|
+          assert_equal 2, pair.map(&field).uniq.size, "#{locale} #{codes} #{field}"
+        end
+      end
+    end
+  end
+
   test 'updated English country names retain their existing country codes' do
     assert_equal 'North Macedonia', CountryCatalog.find_by_code('MK', locale: :en).name
     assert_equal 'Eswatini', CountryCatalog.find_by_code('SZ', locale: :en).name

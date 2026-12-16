@@ -10,6 +10,13 @@ class CountryCatalog
   CATALOG_DIRECTORY = Rails.root.join('config', 'country_catalog').freeze
   FORMER_GUIDE_NAMES = { 'MK' => 'Macedonia', 'SZ' => 'Swaziland' }.freeze
 
+  # Previously shared demonyms must not silently select one passport when
+  # translated labels become more specific. These pages keep code-based URLs.
+  SHARED_GUIDE_NAMES = {
+    'Samoan' => %w[AS WS], 'Guinean' => %w[GN GW], 'Sudanese' => %w[SD SS],
+    'Virgin Islander' => %w[VG VI]
+  }.freeze
+
   # Read-only Country-compatible value object. Its translated fields belong to
   # the locale of the catalogue from which it was loaded.
   Entry = Struct.new(
@@ -147,7 +154,7 @@ class CountryCatalog
     end
 
     def guide_aliases(countries)
-      aliases = {}
+      aliases = SHARED_GUIDE_NAMES.to_h { |name, codes| [normalize_slug(name), codes.dup] }
       countries.each do |country|
         code = country.country_code
         [country.base_nationality, country.base_name, FORMER_GUIDE_NAMES[code]].compact_blank.each do |name|

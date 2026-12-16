@@ -81,7 +81,7 @@
         = t('about.about.countries_in_schengen')
       %p.mb-4
         = t('about.about.abolished_internal_borders')
-        = link_to t('about.about.european_commission_website_link'), ApplicationController::SCHENGEN_AREA_SOURCE_URL, target: :_blank
+        = link_to t('about.about.european_commission_website_link'), ApplicationController::SCHENGEN_AREA_SOURCE_URL, target: :_blank, rel: 'noopener noreferrer'
       %h2#travel.mb-4
         = t('about.about.travelling_in_schengen')
       %h3#visa.mb-4
@@ -95,7 +95,7 @@
       %p.mb-3.conditional-passports= PassportCatalog.all.select(&:conditional?).map(&:name).join(separator)
       %p.mb-2= t('passports.verify')
       %p.mb-4
-        = link_to t('about.about.exempt_countries_official_link'), t('about.about.exempt_countries_official_url'), target: :_blank
+        = link_to t('about.about.exempt_countries_official_link'), t('about.about.exempt_countries_official_url'), target: :_blank, rel: 'noopener noreferrer'
       %p.mb-4
         = t('about.about.non_eu_visa_requirement_html', link: link_to(t('about.about.eu_visa_policy_link'), PassportCatalog.official_guidance_url, target: :_blank, rel: 'noopener noreferrer')).html_safe
       %h3#etias.mb-4
@@ -115,14 +115,14 @@
       %p.mb-4
         = t('about.about.etias_additional_info')
       %p.mb-4
-        = link_to t('about.about.etias_link'), t('about.about.etias_link_url'), target: :_blank
+        = link_to t('about.about.etias_link'), t('about.about.etias_link_url'), target: :_blank, rel: 'noopener noreferrer'
       %p.mb-4
         = link_to t('about.about.etias_commission_link'), ApplicationController::ETIAS_LAUNCH_SOURCE_URL, target: :_blank, rel: 'noopener noreferrer'
       %h3#brexit.mb-4
         = t('about.about.uk_citizens')
       %p.mb-4
         = t('about.about.uk_citizens_can_use', date: l(Time.new(2021, 1, 1), format: :mid))
-        = link_to t('about.about.more_information_link'), ApplicationController::UK_SCHENGEN_TRAVEL_SOURCE_URL, target: :_blank
+        = link_to t('about.about.more_information_link'), ApplicationController::UK_SCHENGEN_TRAVEL_SOURCE_URL, target: :_blank, rel: 'noopener noreferrer'
       - unless @country
         %h3#additional.mb-4
           = t('about.about.additional_requirements.heading')
@@ -181,7 +181,7 @@
             %p= t('about.about.faq.q3.answer')
             - if I18n.locale == :en
               %p= link_to t('about.about.faq.q3.calculator_link'), visits_path(locale: I18n.locale)
-              %p= link_to t('about.about.faq.q3.source_link'), ApplicationController::SHORT_STAY_CALCULATOR_SOURCE_URL
+              %p= link_to t('about.about.faq.q3.source_link'), ApplicationController::SHORT_STAY_CALCULATOR_SOURCE_URL, target: '_blank', rel: 'noopener noreferrer'
 
         %details.faq-item#faq-q12
           %summary.faq-summary
@@ -225,7 +225,7 @@
               = t('about.about.faq.q7.question')
           .faq-answer
             %p= t('about.about.faq.q7.answer')
-            %p= link_to t('about.about.airport_transit_guidance_link'), ApplicationController::AIRPORT_TRANSIT_SOURCE_URL
+            %p= link_to t('about.about.airport_transit_guidance_link'), ApplicationController::AIRPORT_TRANSIT_SOURCE_URL, target: '_blank', rel: 'noopener noreferrer'
 
         %details.faq-item#faq-q8
           %summary.faq-summary

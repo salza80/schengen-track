@@ -148,6 +148,12 @@ calculation API and MCP require the new field immediately. Retain public Guide s
 for localized headings. Direct Rails requests can still resolve old Guide queries.
 Use path links publicly because CloudFront strips queries on cached Guide pages.
 
+After changing a passport or English demonym, run `bundle exec rails country_catalog:sitemaps`
+from `src` and commit the updated static sitemaps. Set `AboutController::GUIDE_MODIFIED`
+to the date of the Guide content change. This is separate from editorial review dates.
+Run `bundle exec rails test test/integration/sitemaps_test.rb` to check the index,
+dates, duplicates and the complete canonical passport list for each language.
+
 ## Sources and exceptions
 
 - Review [Regulation (EU) 2018/1806, Annexes I and II](https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng) including commencement conditions, subsequent amendments and suspensions. Check [EU document conditions](https://travel-europe.europa.eu/etias/how-to-apply/what-you-need-to-apply). ETIAS eligibility alone is insufficient to classify a visa exemption.

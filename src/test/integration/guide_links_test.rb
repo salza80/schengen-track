@@ -1,8 +1,23 @@
 require 'test_helper'
 
 class GuideLinksTest < ActionDispatch::IntegrationTest
+  test 'external Guide links open separately in every language' do
+    I18n.available_locales.each do |locale|
+      get passport_guide_path(locale: locale, passport: 'Ukrainian')
+      assert_response :success
+      assert_select 'a[href^="https://"]' do |links|
+        links.each do |link|
+          next if URI(link['href']).host == request.host
+
+          assert_equal '_blank', link['target'], link['href']
+          assert_includes link['rel'].to_s.split, 'noopener', link['href']
+        end
+      end
+    end
+  end
+
   test 'EU publications are separate from passport authority advice, destination links and condition citations' do
-    %w[CO DM HN LC SC SM UA].each do |code|
+    %w[CO DM HN LC RU SC SM UA].each do |code|
       passport = PassportCatalog.find_by_code(code)
       get passport_guide_path(locale: :en, passport: passport.guide_slug)
       assert_response :success

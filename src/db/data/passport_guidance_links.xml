@@ -185,6 +185,9 @@
   <link id="rs-nl-travel" passport_code="RS" group="passport_authority"
         label="Travel to the Netherlands" publisher="Ministry of Foreign Affairs of Serbia" reviewed_on="2026-12-16"
         url="https://www.mfa.gov.rs/en/citizens/travel-abroad/visas-and-states-travel-advisory/netherlands"/>
+  <link id="ru-eu-multiple-entry" passport_code="RU" group="eu_guidance"
+        label="Multiple-entry short-stay visa rules for Russian nationals living and applying in Russia (PDF)" publisher="European Commission" reviewed_on="2026-12-16"
+        url="https://home-affairs.ec.europa.eu/document/download/409a8179-9885-49f8-ab40-9c1a07b1f581_en?filename=Commission+implementing+decision+establishing+rules+on+the+issuing+of+multiple-entry+visas+to+Russian+nationals_en.pdf"/>
   <link id="sb-eu-waiver" passport_code="SB" group="passport_authority"
         label="Reciprocal EU visa waiver (see the MOU section)" publisher="Solomon Islands Immigration Division" reviewed_on="2026-12-16"
         url="https://immigration.gov.sb/mutual-visa-eu/"/>

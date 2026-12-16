@@ -31,8 +31,8 @@ ar:
   AR_nationality: أرجنتيني
   AR_nationality_plural: أرجنتينيون
   AS_name: ساموا الأمريكية
-  AS_nationality: ساموي
-  AS_nationality_plural: ساموي
+  AS_nationality: من ساموا الأمريكية
+  AS_nationality_plural: سكان ساموا الأمريكية
   AT_name: النمسا
   AT_nationality: نمساوي
   AT_nationality_plural: نمساويون
@@ -74,16 +74,16 @@ ar:
   BI_nationality_plural: بورونديون
   BJ_name: بنين
   BJ_nationality: بنيني
-  BJ_nationality_plural: بنيني
+  BJ_nationality_plural: بنينيون
   BL_name: سان بارتليمي
   BL_nationality: بارثيليمي
-  BL_nationality_plural: بارثيليمي
+  BL_nationality_plural: بارثيليميون
   BM_name: برمودا
   BM_nationality: برمودي
   BM_nationality_plural: برموديون
   BN_name: بروناي
   BN_nationality: بروناي
-  BN_nationality_plural: بروناي
+  BN_nationality_plural: برونايون
   BO_name: بوليفيا
   BO_nationality: بوليفي
   BO_nationality_plural: بوليفيون
@@ -95,10 +95,10 @@ ar:
   BR_nationality_plural: برازيليون
   BS_name: جزر البهاما
   BS_nationality: باهامي
-  BS_nationality_plural: باهامي
+  BS_nationality_plural: باهاميون
   BT_name: بوتان
   BT_nationality: بوتاني
-  BT_nationality_plural: بوتاني
+  BT_nationality_plural: بوتانيون
   BV_name: جزيرة بوفيه
   BV_nationality: ساكن جزيرة بوفيه
   BV_nationality_plural: سكان جزيرة بوفيه
@@ -119,16 +119,16 @@ ar:
   CC_nationality_plural: كوكوسيون
   CD_name: الكونغو - كينشاسا
   CD_nationality: كونغولي
-  CD_nationality_plural: كونغولي
+  CD_nationality_plural: كونغوليون
   CF_name: جمهورية أفريقيا الوسطى
   CF_nationality: أفريقي وسطي
   CF_nationality_plural: أفارقة وسطيون
   CG_name: الكونغو - برازافيل
   CG_nationality: كونغولي
-  CG_nationality_plural: كونغولي
+  CG_nationality_plural: كونغوليون
   CH_name: سويسرا
   CH_nationality: سويسري
-  CH_nationality_plural: سويسري
+  CH_nationality_plural: سويسريون
   CI_name: ساحل العاج
   CI_nationality: إيفواري
   CI_nationality_plural: إيفواريون
@@ -143,7 +143,7 @@ ar:
   CM_nationality_plural: كاميرونيون
   CN_name: الصين
   CN_nationality: صيني
-  CN_nationality_plural: صيني
+  CN_nationality_plural: صينيون
   CO_name: كولومبيا
   CO_nationality: كولومبي
   CO_nationality_plural: كولومبيون
@@ -178,8 +178,8 @@ ar:
   DK_nationality: دنماركي
   DK_nationality_plural: دنماركيون
   DM_name: دومينيكا
-  DM_nationality: دومينيكي
-  DM_nationality_plural: دومينيكيون
+  DM_nationality: من دومينيكا
+  DM_nationality_plural: مواطنو دومينيكا
   DO_name: جمهورية الدومينيكان
   DO_nationality: دومينيكي
   DO_nationality_plural: دومينيكيون
@@ -203,7 +203,7 @@ ar:
   ER_nationality_plural: إريتريون
   ES_name: إسبانيا
   ES_nationality: إسباني
-  ES_nationality_plural: إسباني
+  ES_nationality_plural: إسبانيون
   ET_name: إثيوبيا
   ET_nationality: إثيوبي
   ET_nationality_plural: إثيوبيون
@@ -221,16 +221,16 @@ ar:
   FM_nationality_plural: ميكرونيزيون
   FO_name: جزر فارو
   FO_nationality: فاروي
-  FO_nationality_plural: فاروي
+  FO_nationality_plural: فارويون
   FR_name: فرنسا
   FR_nationality: فرنسي
-  FR_nationality_plural: فرنسي
+  FR_nationality_plural: فرنسيون
   GA_name: الغابون
   GA_nationality: غابوني
-  GA_nationality_plural: غابوني
+  GA_nationality_plural: غابونيون
   GB_name: المملكة المتحدة
   GB_nationality: بريطاني
-  GB_nationality_plural: بريطاني
+  GB_nationality_plural: بريطانيون
   GD_name: غرينادا
   GD_nationality: غرينادي
   GD_nationality_plural: غريناديون
@@ -239,10 +239,10 @@ ar:
   GE_nationality_plural: جورجيون
   GF_name: غويانا الفرنسية
   GF_nationality: غوياني فرنسي
-  GF_nationality_plural: غوياني فرنسي
+  GF_nationality_plural: غوياني فرنسيون
   GG_name: غيرنزي
-  GG_nationality: ساكن جزر القنال
-  GG_nationality_plural: سكان جزر القنال
+  GG_nationality: من غيرنزي
+  GG_nationality_plural: سكان غيرنزي
   GH_name: غانا
   GH_nationality: غاني
   GH_nationality_plural: غانيون
@@ -277,11 +277,11 @@ ar:
   GU_nationality: غوامي
   GU_nationality_plural: غواميون
   GW_name: غينيا بيساو
-  GW_nationality: غيني
-  GW_nationality_plural: غينيون
+  GW_nationality: من غينيا بيساو
+  GW_nationality_plural: مواطنو غينيا بيساو
   GY_name: غيانا
   GY_nationality: غياني
-  GY_nationality_plural: غياني
+  GY_nationality_plural: غيانيون
   HK_name: هونغ كونغ الصينية (منطقة إدارية خاصة)
   HK_nationality: هونغ كونغي
   HK_nationality_plural: هونغ كونغيون
@@ -305,13 +305,13 @@ ar:
   ID_nationality_plural: إندونيسيون
   IE_name: أيرلندا
   IE_nationality: إيرلندي
-  IE_nationality_plural: إيرلندي
+  IE_nationality_plural: إيرلنديون
   IL_name: إسرائيل
   IL_nationality: إسرائيلي
   IL_nationality_plural: إسرائيليون
   IM_name: جزيرة مان
   IM_nationality: مانكسي
-  IM_nationality_plural: مانكسي
+  IM_nationality_plural: مانكسيون
   IN_name: الهند
   IN_nationality: هندي
   IN_nationality_plural: هنود
@@ -331,8 +331,8 @@ ar:
   IT_nationality: إيطالي
   IT_nationality_plural: إيطاليون
   JE_name: جيرسي
-  JE_nationality: ساكن جزر القنال
-  JE_nationality_plural: سكان جزر القنال
+  JE_nationality: من جيرزي
+  JE_nationality_plural: سكان جيرزي
   JM_name: جامايكا
   JM_nationality: جامايكي
   JM_nationality_plural: جامايكيون
@@ -341,7 +341,7 @@ ar:
   JO_nationality_plural: أردنيون
   JP_name: اليابان
   JP_nationality: ياباني
-  JP_nationality_plural: ياباني
+  JP_nationality_plural: يابانيون
   KE_name: كينيا
   KE_nationality: كيني
   KE_nationality_plural: كينيون
@@ -353,7 +353,7 @@ ar:
   KH_nationality_plural: كمبوديون
   KI_name: كيريباتي
   KI_nationality: كيريباتي
-  KI_nationality_plural: كيريباتي
+  KI_nationality_plural: كيريباتيون
   KM_name: جزر القمر
   KM_nationality: قمري
   KM_nationality_plural: قمريون
@@ -380,7 +380,7 @@ ar:
   LA_nationality_plural: لاوسيون
   LB_name: لبنان
   LB_nationality: لبناني
-  LB_nationality_plural: لبناني
+  LB_nationality_plural: لبنانيون
   LC_name: سانت لوسيا
   LC_nationality: لوسياني
   LC_nationality_plural: لوسيانيون
@@ -395,7 +395,7 @@ ar:
   LR_nationality_plural: ليبيريون
   LS_name: ليسوتو
   LS_nationality: ليسوتي
-  LS_nationality_plural: ليسوتي
+  LS_nationality_plural: ليسوتيون
   LT_name: ليتوانيا
   LT_nationality: ليتواني
   LT_nationality_plural: ليتوانيون
@@ -418,8 +418,8 @@ ar:
   MD_nationality: مولدوفي
   MD_nationality_plural: مولدوفيون
   ME_name: الجبل الأسود
-  ME_nationality: جبل أسود
-  ME_nationality_plural: جبل أسوديون
+  ME_nationality: من الجبل الأسود
+  ME_nationality_plural: مواطنو الجبل الأسود
   MF_name: سان مارتن
   MF_nationality: ساكن سان مارتن
   MF_nationality_plural: سكان سان مارتن
@@ -428,7 +428,7 @@ ar:
   MG_nationality_plural: مدغشقريون
   MH_name: جزر مارشال
   MH_nationality: مارشالي
-  MH_nationality_plural: مارشالي
+  MH_nationality_plural: مارشاليون
   MK_name: مقدونيا الشمالية
   MK_nationality: مقدوني
   MK_nationality_plural: مقدونيون
@@ -437,13 +437,13 @@ ar:
   ML_nationality_plural: ماليون
   MM_name: ميانمار (بورما)
   MM_nationality: ميانماري
-  MM_nationality_plural: ميانماري
+  MM_nationality_plural: ميانماريون
   MN_name: منغوليا
   MN_nationality: منغولي
   MN_nationality_plural: منغوليون
   MO_name: منطقة ماكاو الإدارية الخاصة
   MO_nationality: ماكاوي
-  MO_nationality_plural: ماكاوي
+  MO_nationality_plural: ماكاويون
   MP_name: جزر ماريانا الشمالية
   MP_nationality: ساكن جزر ماريانا الشمالية
   MP_nationality_plural: سكان جزر ماريانا الشمالية
@@ -458,7 +458,7 @@ ar:
   MS_nationality_plural: مونتسراتيون
   MT_name: مالطا
   MT_nationality: مالطي
-  MT_nationality_plural: مالطي
+  MT_nationality_plural: مالطيون
   MU_name: موريشيوس
   MU_nationality: موريشيوسي
   MU_nationality_plural: موريشيوسيون
@@ -484,8 +484,8 @@ ar:
   NC_nationality: كاليدوني جديد
   NC_nationality_plural: كاليدونيون جدد
   NE_name: النيجر
-  NE_nationality: نيجيري
-  NE_nationality_plural: نيجيريون
+  NE_nationality: من النيجر
+  NE_nationality_plural: مواطنو النيجر
   NF_name: جزيرة نورفولك
   NF_nationality: ساكن جزيرة نورفولك
   NF_nationality_plural: سكان جزيرة نورفولك
@@ -497,13 +497,13 @@ ar:
   NI_nationality_plural: نيكاراغويون
   NL_name: هولندا
   NL_nationality: هولندي
-  NL_nationality_plural: هولندي
+  NL_nationality_plural: هولنديون
   NO_name: النرويج
   NO_nationality: نرويجي
   NO_nationality_plural: نرويجيون
   NP_name: نيبال
   NP_nationality: نيبالي
-  NP_nationality_plural: نيبالي
+  NP_nationality_plural: نيباليون
   NR_name: ناورو
   NR_nationality: ناوروي
   NR_nationality_plural: ناورويون
@@ -536,10 +536,10 @@ ar:
   PK_nationality_plural: باكستانيون
   PL_name: بولندا
   PL_nationality: بولندي
-  PL_nationality_plural: بولندي
+  PL_nationality_plural: بولنديون
   PM_name: سان بيير ومكويلون
   PM_nationality: سان بييري
-  PM_nationality_plural: سان بييري
+  PM_nationality_plural: سان بييريون
   PN_name: جزر بيتكيرن
   PN_nationality: ساكن جزر بيتكيرن
   PN_nationality_plural: سكان جزر بيتكيرن
@@ -551,7 +551,7 @@ ar:
   PS_nationality_plural: فلسطينيون
   PT_name: البرتغال
   PT_nationality: برتغالي
-  PT_nationality_plural: برتغالي
+  PT_nationality_plural: برتغاليون
   PW_name: بالاو
   PW_nationality: بالاوي
   PW_nationality_plural: بالاويون
@@ -563,7 +563,7 @@ ar:
   QA_nationality_plural: قطريون
   RE_name: روينيون
   RE_nationality: ريونيوني
-  RE_nationality_plural: ريونيوني
+  RE_nationality_plural: ريونيونيون
   RO_name: رومانيا
   RO_nationality: روماني
   RO_nationality_plural: رومانيون
@@ -584,10 +584,10 @@ ar:
   SB_nationality_plural: سكان جزر سليمان
   SC_name: سيشل
   SC_nationality: سيشلي
-  SC_nationality_plural: سيشلي
+  SC_nationality_plural: سيشليون
   SD_name: السودان
   SD_nationality: سوداني
-  SD_nationality_plural: سوداني
+  SD_nationality_plural: سودانيون
   SE_name: السويد
   SE_nationality: سويدي
   SE_nationality_plural: سويديون
@@ -611,10 +611,10 @@ ar:
   SL_nationality_plural: سيراليونيون
   SM_name: سان مارينو
   SM_nationality: سان ماريني
-  SM_nationality_plural: سان ماريني
+  SM_nationality_plural: سان مارينيون
   SN_name: السنغال
   SN_nationality: سنغالي
-  SN_nationality_plural: سنغالي
+  SN_nationality_plural: سنغاليون
   SO_name: الصومال
   SO_nationality: صومالي
   SO_nationality_plural: صوماليون
@@ -622,11 +622,11 @@ ar:
   SR_nationality: سورينامي
   SR_nationality_plural: سورينا ميون
   SS_name: جنوب السودان
-  SS_nationality: سوداني
-  SS_nationality_plural: سوداني
+  SS_nationality: جنوب سوداني
+  SS_nationality_plural: جنوب سودانيون
   ST_name: ساو تومي وبرينسيبي
   ST_nationality: ساو تومي
-  ST_nationality_plural: ساو تومي
+  ST_nationality_plural: ساو توميون
   SV_name: السلفادور
   SV_nationality: سلفادوري
   SV_nationality_plural: سلفادوريون
@@ -650,7 +650,7 @@ ar:
   TF_nationality_plural: مقيمون في الأقاليم الجنوبية الفرنسية
   TG_name: توغو
   TG_nationality: توغولي
-  TG_nationality_plural: توغولي
+  TG_nationality_plural: توغوليون
   TH_name: تايلاند
   TH_nationality: تايلاندي
   TH_nationality_plural: تايلانديون
@@ -662,7 +662,7 @@ ar:
   TK_nationality_plural: توكيلاويون
   TL_name: تيمور - ليشتي
   TL_nationality: تيموري
-  TL_nationality_plural: تيموري
+  TL_nationality_plural: تيموريون
   TM_name: تركمانستان
   TM_nationality: تركماني
   TM_nationality_plural: تركمانيون
@@ -683,7 +683,7 @@ ar:
   TV_nationality_plural: توفالويون
   TW_name: تايوان
   TW_nationality: تايواني
-  TW_nationality_plural: تايواني
+  TW_nationality_plural: تايوانيون
   TZ_name: تنزانيا
   TZ_nationality: تنزاني
   TZ_nationality_plural: تنزانيون
@@ -707,7 +707,7 @@ ar:
   UZ_nationality_plural: أوزبك
   VA_name: الفاتيكان
   VA_nationality: فاتيكاني
-  VA_nationality_plural: فاتيكاني
+  VA_nationality_plural: فاتيكانيون
   VC_name: سانت فنسنت وجزر غرينادين
   VC_nationality: فنسنتي
   VC_nationality_plural: فنسنتيون
@@ -715,23 +715,23 @@ ar:
   VE_nationality: فنزويلي
   VE_nationality_plural: فنزويليون
   VG_name: جزر فيرجن البريطانية
-  VG_nationality: ساكن جزر فيرجن
-  VG_nationality_plural: سكان جزر فيرجن
+  VG_nationality: من جزر فيرجن البريطانية
+  VG_nationality_plural: سكان جزر فيرجن البريطانية
   VI_name: جزر فيرجن التابعة للولايات المتحدة
-  VI_nationality: ساكن جزر فيرجن
-  VI_nationality_plural: سكان جزر فيرجن
+  VI_nationality: من جزر فيرجن الأمريكية
+  VI_nationality_plural: سكان جزر فيرجن الأمريكية
   VN_name: فيتنام
   VN_nationality: فيتنامي
-  VN_nationality_plural: فيتنامي
+  VN_nationality_plural: فيتناميون
   VU_name: فانواتو
   VU_nationality: فانواتوي
-  VU_nationality_plural: فانواتوي
+  VU_nationality_plural: فانواتويون
   WF_name: جزر والس وفوتونا
   WF_nationality: والسي
   WF_nationality_plural: والسيون
   WS_name: ساموا
   WS_nationality: ساموي
-  WS_nationality_plural: ساموي
+  WS_nationality_plural: سامويون
   XK_name: كوسوفو
   XK_nationality: كوسوفي
   XK_nationality_plural: كوسوفيون

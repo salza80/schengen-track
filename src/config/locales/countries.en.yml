@@ -4,14 +4,14 @@ en:
   AD_nationality: Andorran
   AD_nationality_plural: Andorrans
   AE_name: United Arab Emirates
-  AE_nationality: Emirian
-  AE_nationality_plural: Emirians
+  AE_nationality: Emirati
+  AE_nationality_plural: Emiratis
   AF_name: Afghanistan
-  AF_nationality: Afghani
-  AF_nationality_plural: Afghanis
+  AF_nationality: Afghan
+  AF_nationality_plural: Afghans
   AG_name: Antigua and Barbuda
-  AG_nationality: Antiguan
-  AG_nationality_plural: Antiguans
+  AG_nationality: Antiguan or Barbudan
+  AG_nationality_plural: Antiguans and Barbudans
   AI_name: Anguilla
   AI_nationality: Anguillan
   AI_nationality_plural: Anguillans
@@ -31,8 +31,8 @@ en:
   AR_nationality: Argentine
   AR_nationality_plural: Argentines
   AS_name: American Samoa
-  AS_nationality: Samoan
-  AS_nationality_plural: Samoans
+  AS_nationality: American Samoan
+  AS_nationality_plural: American Samoans
   AT_name: Austria
   AT_nationality: Austrian
   AT_nationality_plural: Austrians
@@ -40,11 +40,11 @@ en:
   AU_nationality: Australian
   AU_nationality_plural: Australians
   AW_name: Aruba
-  AW_nationality: Arubian
-  AW_nationality_plural: Arubians
-  AX_name: Aland Islands
-  AX_nationality: Alandic
-  AX_nationality_plural: Alandics
+  AW_nationality: Aruban
+  AW_nationality_plural: Arubans
+  AX_name: Åland Islands
+  AX_nationality: Åland Islander
+  AX_nationality_plural: Åland Islanders
   AZ_name: Azerbaijan
   AZ_nationality: Azerbaijani
   AZ_nationality_plural: Azerbaijanis
@@ -67,35 +67,35 @@ en:
   BG_nationality: Bulgarian
   BG_nationality_plural: Bulgarians
   BH_name: Bahrain
-  BH_nationality: Bahrainian
-  BH_nationality_plural: Bahrainians
+  BH_nationality: Bahraini
+  BH_nationality_plural: Bahrainis
   BI_name: Burundi
   BI_nationality: Burundian
   BI_nationality_plural: Burundians
   BJ_name: Benin
   BJ_nationality: Beninese
   BJ_nationality_plural: Beninese
-  BL_name: Saint Barthelemy
+  BL_name: Saint Barthélemy
   BL_nationality: Barthélemois
   BL_nationality_plural: Barthélemois
   BM_name: Bermuda
-  BM_nationality: Bermudan
-  BM_nationality_plural: Bermudans
+  BM_nationality: Bermudian
+  BM_nationality_plural: Bermudians
   BN_name: Brunei
   BN_nationality: Bruneian
   BN_nationality_plural: Bruneians
   BO_name: Bolivia
   BO_nationality: Bolivian
   BO_nationality_plural: Bolivians
-  BQ_name: Bonaire, Saint Eustatius and Saba
-  BQ_nationality: Bonaire, Saint Eustatius and Saba Islander
-  BQ_nationality_plural: Bonaire, Saint Eustatius and Saba Islanders
+  BQ_name: Bonaire, Sint Eustatius and Saba
+  BQ_nationality: Caribbean Netherlands resident
+  BQ_nationality_plural: Caribbean Netherlands residents
   BR_name: Brazil
   BR_nationality: Brazilian
   BR_nationality_plural: Brazilians
   BS_name: Bahamas
-  BS_nationality: Bahameese
-  BS_nationality_plural: Bahameese
+  BS_nationality: Bahamian
+  BS_nationality_plural: Bahamians
   BT_name: Bhutan
   BT_nationality: Bhutanese
   BT_nationality_plural: Bhutanese
@@ -104,7 +104,7 @@ en:
   BV_nationality_plural: Bouvet Islanders
   BW_name: Botswana
   BW_nationality: Motswana
-  BW_nationality_plural: Motswanas
+  BW_nationality_plural: Batswana
   BY_name: Belarus
   BY_nationality: Belarusian
   BY_nationality_plural: Belarusians
@@ -114,9 +114,9 @@ en:
   CA_name: Canada
   CA_nationality: Canadian
   CA_nationality_plural: Canadians
-  CC_name: Cocos Islands
-  CC_nationality: Cocossian
-  CC_nationality_plural: Cocossians
+  CC_name: Cocos (Keeling) Islands
+  CC_nationality: Cocos Islander
+  CC_nationality_plural: Cocos Islanders
   CD_name: Democratic Republic of the Congo
   CD_nationality: Congolese
   CD_nationality_plural: Congolese
@@ -128,7 +128,7 @@ en:
   CG_nationality_plural: Congolese
   CH_name: Switzerland
   CH_nationality: Swiss
-  CH_nationality_plural: Swiss
+  CH_nationality_plural: Swiss citizens
   CI_name: Ivory Coast
   CI_nationality: Ivorian
   CI_nationality_plural: Ivorians
@@ -156,7 +156,7 @@ en:
   CV_name: Cape Verde
   CV_nationality: Cape Verdean
   CV_nationality_plural: Cape Verdeans
-  CW_name: Curacao
+  CW_name: Curaçao
   CW_nationality: Curaçaoan
   CW_nationality_plural: Curaçaoans
   CX_name: Christmas Island
@@ -203,7 +203,7 @@ en:
   ER_nationality_plural: Eritreans
   ES_name: Spain
   ES_nationality: Spanish
-  ES_nationality_plural: Spanish
+  ES_nationality_plural: Spaniards
   ET_name: Ethiopia
   ET_nationality: Ethiopian
   ET_nationality_plural: Ethiopians
@@ -224,13 +224,13 @@ en:
   FO_nationality_plural: Faroese
   FR_name: France
   FR_nationality: French
-  FR_nationality_plural: French
+  FR_nationality_plural: French citizens
   GA_name: Gabon
   GA_nationality: Gabonese
   GA_nationality_plural: Gabonese
   GB_name: United Kingdom
   GB_nationality: British
-  GB_nationality_plural: British
+  GB_nationality_plural: British citizens
   GD_name: Grenada
   GD_nationality: Grenadian
   GD_nationality_plural: Grenadians
@@ -241,14 +241,14 @@ en:
   GF_nationality: French Guianese
   GF_nationality_plural: French Guianese
   GG_name: Guernsey
-  GG_nationality: Channel Islander
-  GG_nationality_plural: Channel Islanders
+  GG_nationality: Guernsey Islander
+  GG_nationality_plural: Guernsey Islanders
   GH_name: Ghana
   GH_nationality: Ghanaian
   GH_nationality_plural: Ghanaians
   GI_name: Gibraltar
-  GI_nationality: Gibralterian
-  GI_nationality_plural: Gibralterians
+  GI_nationality: Gibraltarian
+  GI_nationality_plural: Gibraltarians
   GL_name: Greenland
   GL_nationality: Greenlander
   GL_nationality_plural: Greenlanders
@@ -277,14 +277,14 @@ en:
   GU_nationality: Guamanian
   GU_nationality_plural: Guamanians
   GW_name: Guinea-Bissau
-  GW_nationality: Guinean
-  GW_nationality_plural: Guineans
+  GW_nationality: Bissau-Guinean
+  GW_nationality_plural: Bissau-Guineans
   GY_name: Guyana
   GY_nationality: Guyanese
   GY_nationality_plural: Guyanese
   HK_name: Hong Kong
   HK_nationality: Hong Konger
-  HK_nationality_plural: Hong Kongers
+  HK_nationality_plural: Hong Kong SAR passport holders
   HM_name: Heard Island and McDonald Islands
   HM_nationality: Heard and McDonald Islander
   HM_nationality_plural: Heard and McDonald Islanders
@@ -305,7 +305,7 @@ en:
   ID_nationality_plural: Indonesians
   IE_name: Ireland
   IE_nationality: Irish
-  IE_nationality_plural: Irish
+  IE_nationality_plural: Irish citizens
   IL_name: Israel
   IL_nationality: Israeli
   IL_nationality_plural: Israelis
@@ -331,8 +331,8 @@ en:
   IT_nationality: Italian
   IT_nationality_plural: Italians
   JE_name: Jersey
-  JE_nationality: Channel Islander
-  JE_nationality_plural: Channel Islanders
+  JE_nationality: Jersey Islander
+  JE_nationality_plural: Jersey Islanders
   JM_name: Jamaica
   JM_nationality: Jamaican
   JM_nationality_plural: Jamaicans
@@ -358,8 +358,8 @@ en:
   KM_nationality: Comoran
   KM_nationality_plural: Comorans
   KN_name: Saint Kitts and Nevis
-  KN_nationality: Kittian
-  KN_nationality_plural: Kittians
+  KN_nationality: Kittitian or Nevisian
+  KN_nationality_plural: Kittitians and Nevisians
   KP_name: North Korea
   KP_nationality: North Korean
   KP_nationality_plural: North Koreans
@@ -395,7 +395,7 @@ en:
   LR_nationality_plural: Liberians
   LS_name: Lesotho
   LS_nationality: Mosotho
-  LS_nationality_plural: Mosotho
+  LS_nationality_plural: Basotho
   LT_name: Lithuania
   LT_nationality: Lithuanian
   LT_nationality_plural: Lithuanians
@@ -412,8 +412,8 @@ en:
   MA_nationality: Moroccan
   MA_nationality_plural: Moroccans
   MC_name: Monaco
-  MC_nationality: Monacan
-  MC_nationality_plural: Monacans
+  MC_nationality: Monégasque
+  MC_nationality_plural: Monégasques
   MD_name: Moldova
   MD_nationality: Moldovan
   MD_nationality_plural: Moldovans
@@ -425,7 +425,7 @@ en:
   MF_nationality_plural: Saint Martin Islanders
   MG_name: Madagascar
   MG_nationality: Malagasy
-  MG_nationality_plural: Malagasies
+  MG_nationality_plural: Malagasy
   MH_name: Marshall Islands
   MH_nationality: Marshallese
   MH_nationality_plural: Marshallese
@@ -437,13 +437,13 @@ en:
   ML_nationality_plural: Malians
   MM_name: Myanmar
   MM_nationality: Myanmarese
-  MM_nationality_plural: Myanmarese
+  MM_nationality_plural: Myanmar citizens
   MN_name: Mongolia
   MN_nationality: Mongolian
   MN_nationality_plural: Mongolians
   MO_name: Macau
   MO_nationality: Macanese
-  MO_nationality_plural: Macanese
+  MO_nationality_plural: Macau SAR passport holders
   MP_name: Northern Mariana Islands
   MP_nationality: Northern Mariana Islander
   MP_nationality_plural: Northern Mariana Islanders
@@ -463,8 +463,8 @@ en:
   MU_nationality: Mauritian
   MU_nationality_plural: Mauritians
   MV_name: Maldives
-  MV_nationality: Maldivan
-  MV_nationality_plural: Maldivans
+  MV_nationality: Maldivian
+  MV_nationality_plural: Maldivians
   MW_name: Malawi
   MW_nationality: Malawian
   MW_nationality_plural: Malawians
@@ -497,7 +497,7 @@ en:
   NI_nationality_plural: Nicaraguans
   NL_name: Netherlands
   NL_nationality: Dutch
-  NL_nationality_plural: Dutch
+  NL_nationality_plural: Dutch citizens
   NO_name: Norway
   NO_nationality: Norwegian
   NO_nationality_plural: Norwegians
@@ -536,7 +536,7 @@ en:
   PK_nationality_plural: Pakistanis
   PL_name: Poland
   PL_nationality: Polish
-  PL_nationality_plural: Polish
+  PL_nationality_plural: Poles
   PM_name: Saint Pierre and Miquelon
   PM_nationality: Saint-Pierrais
   PM_nationality_plural: Saint-Pierrais
@@ -551,7 +551,7 @@ en:
   PS_nationality_plural: Palestinians
   PT_name: Portugal
   PT_nationality: Portuguese
-  PT_nationality_plural: Portuguese
+  PT_nationality_plural: Portuguese citizens
   PW_name: Palau
   PW_nationality: Palauan
   PW_nationality_plural: Palauans
@@ -561,7 +561,7 @@ en:
   QA_name: Qatar
   QA_nationality: Qatari
   QA_nationality_plural: Qataris
-  RE_name: Reunion
+  RE_name: Réunion
   RE_nationality: Reunionese
   RE_nationality_plural: Reunionese
   RO_name: Romania
@@ -610,8 +610,8 @@ en:
   SL_nationality: Sierra Leonean
   SL_nationality_plural: Sierra Leoneans
   SM_name: San Marino
-  SM_nationality: Sanmarinese
-  SM_nationality_plural: Sanmarinese
+  SM_nationality: Sammarinese
+  SM_nationality_plural: Sammarinese
   SN_name: Senegal
   SN_nationality: Senegalese
   SN_nationality_plural: Senegalese
@@ -622,9 +622,9 @@ en:
   SR_nationality: Surinamer
   SR_nationality_plural: Surinamers
   SS_name: South Sudan
-  SS_nationality: Sudanese
-  SS_nationality_plural: Sudanese
-  ST_name: Sao Tome and Principe
+  SS_nationality: South Sudanese
+  SS_nationality_plural: South Sudanese
+  ST_name: São Tomé and Príncipe
   ST_nationality: São Tomean
   ST_nationality_plural: São Tomeans
   SV_name: El Salvador
@@ -676,8 +676,8 @@ en:
   TR_nationality: Turkish
   TR_nationality_plural: Turks
   TT_name: Trinidad and Tobago
-  TT_nationality: Trinidadian
-  TT_nationality_plural: Trinidadians
+  TT_nationality: Trinidadian or Tobagonian
+  TT_nationality_plural: Trinidadians and Tobagonians
   TV_name: Tuvalu
   TV_nationality: Tuvaluan
   TV_nationality_plural: Tuvaluans
@@ -704,22 +704,22 @@ en:
   UY_nationality_plural: Uruguayans
   UZ_name: Uzbekistan
   UZ_nationality: Uzbekistani
-  UZ_nationality_plural: Uzbeks
+  UZ_nationality_plural: Uzbekistani citizens
   VA_name: Vatican
-  VA_nationality: Vatican
-  VA_nationality_plural: Vatican
+  VA_nationality: Vatican citizen
+  VA_nationality_plural: Vatican citizens
   VC_name: Saint Vincent and the Grenadines
-  VC_nationality: Saint Vincentian
-  VC_nationality_plural: Saint Vincentians
+  VC_nationality: Vincentian
+  VC_nationality_plural: Vincentians
   VE_name: Venezuela
   VE_nationality: Venezuelan
   VE_nationality_plural: Venezuelans
   VG_name: British Virgin Islands
-  VG_nationality: Virgin Islander
-  VG_nationality_plural: Virgin Islanders
+  VG_nationality: British Virgin Islander
+  VG_nationality_plural: British Virgin Islanders
   VI_name: U.S. Virgin Islands
-  VI_nationality: Virgin Islander
-  VI_nationality_plural: Virgin Islanders
+  VI_nationality: U.S. Virgin Islander
+  VI_nationality_plural: U.S. Virgin Islanders
   VN_name: Vietnam
   VN_nationality: Vietnamese
   VN_nationality_plural: Vietnamese

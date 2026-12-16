@@ -4,8 +4,8 @@ tr:
   AD_nationality: Andorralı
   AD_nationality_plural: Andorralılar
   AE_name: Birleşik Arap Emirlikleri
-  AE_nationality: Emirli
-  AE_nationality_plural: Emirliler
+  AE_nationality: Birleşik Arap Emirlikleri vatandaşı
+  AE_nationality_plural: Birleşik Arap Emirlikleri vatandaşları
   AF_name: Afganistan
   AF_nationality: Afgan
   AF_nationality_plural: Afganlar
@@ -31,8 +31,8 @@ tr:
   AR_nationality: Arjantinli
   AR_nationality_plural: Arjantinliler
   AS_name: Amerikan Samoası
-  AS_nationality: Samoalı
-  AS_nationality_plural: Samoalılar
+  AS_nationality: Amerikan Samoalı
+  AS_nationality_plural: Amerikan Samoalılar
   AT_name: Avusturya
   AT_nationality: Avusturyalı
   AT_nationality_plural: Avusturyalılar
@@ -76,10 +76,10 @@ tr:
   BJ_nationality: Beninli
   BJ_nationality_plural: Beninliler
   BL_name: Saint Barthelemy
-  BL_nationality: Barthélemoisler
-  BL_nationality_plural: Barthélemoisler
+  BL_nationality: Saint Barthélemy sakini
+  BL_nationality_plural: Saint Barthélemy sakinleri
   BM_name: Bermuda
-  BM_nationality: Bermuda'lı
+  BM_nationality: Bermudalı
   BM_nationality_plural: Bermudalılar
   BN_name: Brunei
   BN_nationality: Bruneili
@@ -109,8 +109,8 @@ tr:
   BY_nationality: Beyaz Rusyalı
   BY_nationality_plural: Beyaz Ruslar
   BZ_name: Belize
-  BZ_nationality: Belize'li
-  BZ_nationality_plural: Belize'liler
+  BZ_nationality: Belizeli
+  BZ_nationality_plural: Belizeliler
   CA_name: Kanada
   CA_nationality: Kanadalı
   CA_nationality_plural: Kanadalılar
@@ -119,19 +119,19 @@ tr:
   CC_nationality_plural: Cocos Adalıları
   CD_name: Kongo Demokratik Cumhuriyeti
   CD_nationality: Kongolu
-  CD_nationality_plural: Kongolu
+  CD_nationality_plural: Kongolular
   CF_name: Orta Afrika Cumhuriyeti
   CF_nationality: Orta Afrikalı
   CF_nationality_plural: Orta Afrikalılar
   CG_name: Kongo Cumhuriyeti
   CG_nationality: Kongolu
-  CG_nationality_plural: Kongolu
+  CG_nationality_plural: Kongolular
   CH_name: İsviçre
   CH_nationality: İsviçreli
   CH_nationality_plural: İsviçreliler
   CI_name: Fildişi Sahili
   CI_nationality: Fildişi Sahilli
-  CI_nationality_plural: Fildişi Sahilli
+  CI_nationality_plural: Fildişi Sahilliler
   CK_name: Cook Adaları
   CK_nationality: Cook Adalı
   CK_nationality_plural: Cook Adalıları
@@ -154,11 +154,11 @@ tr:
   CU_nationality: Kübalı
   CU_nationality_plural: Kübalılar
   CV_name: Cape Verde
-  CV_nationality: Cape Verde'li
-  CV_nationality_plural: Cape Verde'liler
+  CV_nationality: Cape Verdeli
+  CV_nationality_plural: Cape Verdeliler
   CW_name: Curaçao
-  CW_nationality: Curaçao'lu
-  CW_nationality_plural: Curaçao'lular
+  CW_nationality: Curaçaolu
+  CW_nationality_plural: Curaçaolular
   CX_name: Christmas Adası
   CX_nationality: Christmas Adalı
   CX_nationality_plural: Christmas Adalıları
@@ -181,8 +181,8 @@ tr:
   DM_nationality: Dominikalı
   DM_nationality_plural: Dominikalılar
   DO_name: Dominik Cumhuriyeti
-  DO_nationality: Dominikalı
-  DO_nationality_plural: Dominikalılar
+  DO_nationality: Dominik Cumhuriyeti vatandaşı
+  DO_nationality_plural: Dominik Cumhuriyeti vatandaşları
   DZ_name: Cezayir
   DZ_nationality: Cezayirli
   DZ_nationality_plural: Cezayirliler
@@ -200,7 +200,7 @@ tr:
   EH_nationality_plural: Batı Sahralılar
   ER_name: Eritre
   ER_nationality: Eritreli
-  ER_nationality_plural: Eritreli
+  ER_nationality_plural: Eritreliler
   ES_name: İspanya
   ES_nationality: İspanyol
   ES_nationality_plural: İspanyollar
@@ -211,8 +211,8 @@ tr:
   FI_nationality: Fin
   FI_nationality_plural: Finliler
   FJ_name: Fiji
-  FJ_nationality: Fiji'li
-  FJ_nationality_plural: Fiji'liler
+  FJ_nationality: Fijili
+  FJ_nationality_plural: Fijililer
   FK_name: Falkland Adaları
   FK_nationality: Falkland Adalı
   FK_nationality_plural: Falkland Adalıları
@@ -229,8 +229,8 @@ tr:
   GA_nationality: Gabonlu
   GA_nationality_plural: Gabonlular
   GB_name: Birleşik Krallık
-  GB_nationality: İngiliz
-  GB_nationality_plural: İngilizler
+  GB_nationality: Britanyalı
+  GB_nationality_plural: Britanyalılar
   GD_name: Grenada
   GD_nationality: Grenadalı
   GD_nationality_plural: Grenadalılar
@@ -241,13 +241,13 @@ tr:
   GF_nationality: Fransız Guyanalı
   GF_nationality_plural: Fransız Guyanalılar
   GG_name: Guernsey
-  GG_nationality: Manş Adalısı
-  GG_nationality_plural: Manş Adalıları
+  GG_nationality: Guernsey sakini
+  GG_nationality_plural: Guernsey sakinleri
   GH_name: Gana
   GH_nationality: Ganalı
   GH_nationality_plural: Ganalılar
   GI_name: Cebelitarık
-  GI_nationality: Cebelitarık'lı
+  GI_nationality: Cebelitarıklı
   GI_nationality_plural: Cebelitarıklılar
   GL_name: Grönland
   GL_nationality: Grönlandlı
@@ -256,14 +256,14 @@ tr:
   GM_nationality: Gambiyalı
   GM_nationality_plural: Gambiyalılar
   GN_name: Gine
-  GN_nationality: Gine'li
-  GN_nationality_plural: Gine'liler
+  GN_nationality: Gineli
+  GN_nationality_plural: Gineliler
   GP_name: Guadeloupe
   GP_nationality: Guadeluplu
   GP_nationality_plural: Guadeloupelular
   GQ_name: Ekvator Ginesi
-  GQ_nationality: Ekvator Ginesi'li
-  GQ_nationality_plural: Ekvator Ginesi'nden
+  GQ_nationality: Ekvator Gineli
+  GQ_nationality_plural: Ekvator Gineliler
   GR_name: Yunanistan
   GR_nationality: Yunan
   GR_nationality_plural: Yunanlar
@@ -277,7 +277,7 @@ tr:
   GU_nationality: Guamlı
   GU_nationality_plural: Guamlılar
   GW_name: Gine-Bissau
-  GW_nationality: Gine'li
+  GW_nationality: Gine-Bissaulu
   GW_nationality_plural: Gine-Bissaulular
   GY_name: Guyana
   GY_nationality: Guyanalı
@@ -295,8 +295,8 @@ tr:
   HR_nationality: Hırvat
   HR_nationality_plural: Hırvatlar
   HT_name: Haiti
-  HT_nationality: Haiti'li
-  HT_nationality_plural: Haiti'liler
+  HT_nationality: Haitili
+  HT_nationality_plural: Haitililer
   HU_name: Macaristan
   HU_nationality: Macar
   HU_nationality_plural: Macarlar
@@ -331,8 +331,8 @@ tr:
   IT_nationality: İtalyan
   IT_nationality_plural: İtalyanlar
   JE_name: Jersey
-  JE_nationality: Manş Adalısı
-  JE_nationality_plural: Manş Adalıları
+  JE_nationality: Jersey sakini
+  JE_nationality_plural: Jersey sakinleri
   JM_name: Jamaika
   JM_nationality: Jamaikalı
   JM_nationality_plural: Jamaikalılar
@@ -358,8 +358,8 @@ tr:
   KM_nationality: Komorlu
   KM_nationality_plural: Komorlular
   KN_name: Saint Kitts ve Nevis
-  KN_nationality: Kitsli
-  KN_nationality_plural: Kittis
+  KN_nationality: Saint Kitts ve Nevis vatandaşı
+  KN_nationality_plural: Saint Kitts ve Nevis vatandaşları
   KP_name: Kuzey Kore
   KP_nationality: Kuzey Koreli
   KP_nationality_plural: Kuzey Koreliler
@@ -406,7 +406,7 @@ tr:
   LV_nationality: Leton
   LV_nationality_plural: Letonyalılar
   LY_name: Libya
-  LY_nationality: Libya'lı
+  LY_nationality: Libyalı
   LY_nationality_plural: Libyalılar
   MA_name: Fas
   MA_nationality: Faslı
@@ -425,7 +425,7 @@ tr:
   MF_nationality_plural: Saint Martin Adalıları
   MG_name: Madagaskar
   MG_nationality: Madagaskarlı
-  MG_nationality_plural: Madagaskarlilar
+  MG_nationality_plural: Madagaskarlılar
   MH_name: Marshall Adaları
   MH_nationality: Marshall Adalı
   MH_nationality_plural: Marshall Adalıları
@@ -433,8 +433,8 @@ tr:
   MK_nationality: Makedon
   MK_nationality_plural: Makedonlar
   ML_name: Mali
-  ML_nationality: Mali'li
-  ML_nationality_plural: Mali'ler
+  ML_nationality: Malili
+  ML_nationality_plural: Malililer
   MM_name: Myanmar
   MM_nationality: Myanmarlı
   MM_nationality_plural: Myanmarlılar
@@ -442,8 +442,8 @@ tr:
   MN_nationality: Moğol
   MN_nationality_plural: Moğollar
   MO_name: Makao
-  MO_nationality: Makao'lu
-  MO_nationality_plural: Makao'lular
+  MO_nationality: Makaolu
+  MO_nationality_plural: Makaolular
   MP_name: Kuzey Mariana Adaları
   MP_nationality: Kuzey Mariana Adalı
   MP_nationality_plural: Kuzey Mariana Adalıları
@@ -457,7 +457,7 @@ tr:
   MS_nationality: Montserratlı
   MS_nationality_plural: Montserratlılar
   MT_name: Malta
-  MT_nationality: Malta'lı
+  MT_nationality: Maltalı
   MT_nationality_plural: Maltalılar
   MU_name: Mauritius
   MU_nationality: Mauritiuslu
@@ -502,8 +502,8 @@ tr:
   NO_nationality: Norveçli
   NO_nationality_plural: Norveçliler
   NP_name: Nepal
-  NP_nationality: Nepal'li
-  NP_nationality_plural: Nepalililer
+  NP_nationality: Nepalli
+  NP_nationality_plural: Nepalliler
   NR_name: Nauru
   NR_nationality: Naurulu
   NR_nationality_plural: Naurulular
@@ -520,14 +520,14 @@ tr:
   PA_nationality: Panamalı
   PA_nationality_plural: Panamalılar
   PE_name: Peru
-  PE_nationality: Peru'lu
+  PE_nationality: Perulu
   PE_nationality_plural: Perulular
   PF_name: Fransız Polinezyası
   PF_nationality: Fransız Polinezyalı
   PF_nationality_plural: Fransız Polinezyalılar
   PG_name: Papua Yeni Gine
-  PG_nationality: Papua Yeni Gine'li
-  PG_nationality_plural: Papua Yeni Gine'liler
+  PG_nationality: Papua Yeni Gineli
+  PG_nationality_plural: Papua Yeni Gineliler
   PH_name: Filipinler
   PH_nationality: Filipinli
   PH_nationality_plural: Filipinliler
@@ -538,8 +538,8 @@ tr:
   PL_nationality: Polonyalı
   PL_nationality_plural: Polonyalılar
   PM_name: Saint Pierre ve Miquelon
-  PM_nationality: Saint Pierreliler
-  PM_nationality_plural: Saint Pierreliler
+  PM_nationality: Saint Pierre ve Miquelon sakini
+  PM_nationality_plural: Saint Pierre ve Miquelon sakinleri
   PN_name: Pitcairn Adaları
   PN_nationality: Pitcairn Adalı
   PN_nationality_plural: Pitcairn Adalıları
@@ -569,7 +569,7 @@ tr:
   RO_nationality_plural: Rumenler
   RS_name: Sırbistan
   RS_nationality: Sırp
-  RS_nationality_plural: Sırp
+  RS_nationality_plural: Sırplar
   RU_name: Rusya
   RU_nationality: Rus
   RU_nationality_plural: Ruslar
@@ -611,19 +611,19 @@ tr:
   SL_nationality_plural: Sierra Leoneliler
   SM_name: San Marino
   SM_nationality: San Marinolu
-  SM_nationality_plural: San Marinolu
+  SM_nationality_plural: San Marinolular
   SN_name: Senegal
   SN_nationality: Senegalli
   SN_nationality_plural: Senegalliler
   SO_name: Somali
-  SO_nationality: Somali
-  SO_nationality_plural: Somali'ler
+  SO_nationality: Somalili
+  SO_nationality_plural: Somalililer
   SR_name: Surinam
   SR_nationality: Surinamlı
   SR_nationality_plural: Surinamlılar
   SS_name: Güney Sudan
-  SS_nationality: Sudanlı
-  SS_nationality_plural: Sudanlılar
+  SS_nationality: Güney Sudanlı
+  SS_nationality_plural: Güney Sudanlılar
   ST_name: São Tomé ve Príncipe
   ST_nationality: São Tomeli
   ST_nationality_plural: São Tomeliler
@@ -637,8 +637,8 @@ tr:
   SY_nationality: Suriyeli
   SY_nationality_plural: Suriyeliler
   SZ_name: Esvatini
-  SZ_nationality: Svazilendli
-  SZ_nationality_plural: Svazilend'liler
+  SZ_nationality: Esvatinili
+  SZ_nationality_plural: Esvatinililer
   TC_name: Turks ve Caicos Adaları
   TC_nationality: Turks ve Caicos Adalı
   TC_nationality_plural: Turks ve Caicos Adalıları
@@ -661,8 +661,8 @@ tr:
   TK_nationality: Tokelau Adalı
   TK_nationality_plural: Tokelau Adalıları
   TL_name: Doğu Timor
-  TL_nationality: Timorlu
-  TL_nationality_plural: Timorlu
+  TL_nationality: Doğu Timorlu
+  TL_nationality_plural: Doğu Timorlular
   TM_name: Türkmenistan
   TM_nationality: Türkmen
   TM_nationality_plural: Türkmenler
@@ -676,7 +676,7 @@ tr:
   TR_nationality: Türk
   TR_nationality_plural: Türkler
   TT_name: Trinidad ve Tobago
-  TT_nationality: Trinidadli
+  TT_nationality: Trinidad ve Tobagolu
   TT_nationality_plural: Trinidad ve Tobagolular
   TV_name: Tuvalu
   TV_nationality: Tuvalulu
@@ -715,11 +715,11 @@ tr:
   VE_nationality: Venezuelalı
   VE_nationality_plural: Venezuelalılar
   VG_name: Britanya Virjin Adaları
-  VG_nationality: Virgin Adalı
-  VG_nationality_plural: Virgin Adalıları
+  VG_nationality: Britanya Virjin Adaları sakini
+  VG_nationality_plural: Britanya Virjin Adaları sakinleri
   VI_name: ABD Virjin Adaları
-  VI_nationality: Virgin Adalı
-  VI_nationality_plural: Virgin Adalıları
+  VI_nationality: ABD Virjin Adaları sakini
+  VI_nationality_plural: ABD Virjin Adaları sakinleri
   VN_name: Vietnam
   VN_nationality: Vietnamlı
   VN_nationality_plural: Vietnamlılar

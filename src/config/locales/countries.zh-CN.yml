@@ -31,8 +31,8 @@ zh-CN:
   AR_nationality: 阿根廷人
   AR_nationality_plural: 阿根廷人
   AS_name: 美属萨摩亚
-  AS_nationality: 萨摩亚人
-  AS_nationality_plural: 萨摩亚人
+  AS_nationality: 美属萨摩亚人
+  AS_nationality_plural: 美属萨摩亚人
   AT_name: 奥地利
   AT_nationality: 奥地利人
   AT_nationality_plural: 奥地利人
@@ -76,8 +76,8 @@ zh-CN:
   BJ_nationality: 贝宁人
   BJ_nationality_plural: 贝宁人
   BL_name: 圣巴泰勒米
-  BL_nationality: 巴特勒米人
-  BL_nationality_plural: 巴塞罗那人
+  BL_nationality: 圣巴泰勒米人
+  BL_nationality_plural: 圣巴泰勒米人
   BM_name: 百慕大
   BM_nationality: 百慕大人
   BM_nationality_plural: 百慕大人
@@ -88,8 +88,8 @@ zh-CN:
   BO_nationality: 玻利维亚人
   BO_nationality_plural: 玻利维亚人
   BQ_name: 博内尔、圣尤斯特歇斯和萨巴
-  BQ_nationality: 博奈尔岛民
-  BQ_nationality_plural: 博奈尔岛民
+  BQ_nationality: 荷兰加勒比区居民
+  BQ_nationality_plural: 荷兰加勒比区居民
   BR_name: 巴西
   BR_nationality: 巴西人
   BR_nationality_plural: 巴西人
@@ -241,8 +241,8 @@ zh-CN:
   GF_nationality: 法属圭亚那人
   GF_nationality_plural: 法属圭亚那人
   GG_name: 根西岛
-  GG_nationality: 海峡群岛民
-  GG_nationality_plural: 海峡群岛民
+  GG_nationality: 根西岛人
+  GG_nationality_plural: 根西岛人
   GH_name: 加纳
   GH_nationality: 加纳人
   GH_nationality_plural: 加纳人
@@ -331,8 +331,8 @@ zh-CN:
   IT_nationality: 意大利人
   IT_nationality_plural: 意大利人
   JE_name: 泽西岛
-  JE_nationality: 海峡群岛民
-  JE_nationality_plural: 海峡群岛民
+  JE_nationality: 泽西岛人
+  JE_nationality_plural: 泽西岛人
   JM_name: 牙买加
   JM_nationality: 牙买加人
   JM_nationality_plural: 牙买加人
@@ -420,9 +420,9 @@ zh-CN:
   ME_name: 黑山
   ME_nationality: 黑山人
   ME_nationality_plural: 黑山人
-  MF_name: 圣马丁
-  MF_nationality: 圣马丁岛民
-  MF_nationality_plural: 圣马丁岛民
+  MF_name: 法属圣马丁
+  MF_nationality: 法属圣马丁岛民
+  MF_nationality_plural: 法属圣马丁岛民
   MG_name: 马达加斯加
   MG_nationality: 马达加斯加人
   MG_nationality_plural: 马达加斯加人
@@ -623,14 +623,14 @@ zh-CN:
   SR_nationality_plural: 苏里南人
   SS_name: 南苏丹
   SS_nationality: 南苏丹人
-  SS_nationality_plural: 苏丹人
+  SS_nationality_plural: 南苏丹人
   ST_name: 圣多美和普林西比
   ST_nationality: 圣多美人
   ST_nationality_plural: 圣多美人
   SV_name: 萨尔瓦多
   SV_nationality: 萨尔瓦多人
   SV_nationality_plural: 萨尔瓦多人
-  SX_name: 圣马丁岛
+  SX_name: 荷属圣马丁
   SX_nationality: 荷属圣马丁岛民
   SX_nationality_plural: 荷属圣马丁岛民
   SY_name: 叙利亚

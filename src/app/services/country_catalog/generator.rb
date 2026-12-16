@@ -70,7 +70,9 @@ class CountryCatalog
         counts = countries.pluck(:base_nationality).tally
         countries.each do |country|
           name = country.fetch(:base_nationality)
-          country[:guide_slug] = name.present? && counts[name] == 1 ? name.tr(' ', '_') : country.fetch(:country_code)
+          code = country.fetch(:country_code)
+          shared = SHARED_GUIDE_NAMES.values.any? { |codes| codes.include?(code) }
+          country[:guide_slug] = name.present? && counts[name] == 1 && !shared ? name.tr(' ', '_') : code
         end
       end
 

@@ -1,5 +1,6 @@
 class AboutController < ApplicationController
   include PublicPage
+  GUIDE_MODIFIED = Date.new(2026, 12, 16)
   REVIEW_DATES = Hash.new(Date.new(2026, 12, 4)).merge(en: Date.new(2026, 12, 11), tr: Date.new(2026, 12, 5)).freeze
 
   # GET /
@@ -129,7 +130,7 @@ class AboutController < ApplicationController
       "description" => @meta_description,
       "url" => page_url,
       "inLanguage" => I18n.locale.to_s,
-      "dateModified" => @last_reviewed_date.iso8601,
+      "dateModified" => (is_home ? @last_reviewed_date : GUIDE_MODIFIED).iso8601,
       "lastReviewed" => @last_reviewed_date.iso8601,
       "citation" => ABOUT_OFFICIAL_SOURCE_URLS + [PassportCatalog.official_guidance_url],
       "isPartOf" => {

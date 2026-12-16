@@ -6,10 +6,15 @@ class SitemapsTest < ActionDispatch::IntegrationTest
     I18n.available_locales.each do |locale|
       path = "/sitemap-#{locale}.xml"
       pages = sitemap_dates(path, 'url')
-      assert_operator index.fetch(path), :>=, pages.values.max, path
+      assert_operator index.fetch(path), :>=, pages.values.compact.max, path
 
       prefix = locale == I18n.default_locale ? '' : "/#{locale}"
-      assert_includes pages, "#{prefix}/blog"
+      %w[blog visits days privacy disclaimer datadeletion].each { |route| assert_includes pages, "#{prefix}/#{route}" }
+      expected = PassportCatalog.all(locale: locale).map do |passport|
+        "#{prefix}/about/#{ERB::Util.url_encode(passport.guide_slug)}"
+      end
+      assert_equal expected.sort, pages.keys.grep(%r{/about/}).sort, path
+      expected.each { |url| assert_equal AboutController::GUIDE_MODIFIED, pages.fetch(url), url }
       { '/blog/cyprus-schengen-2027' => 'BlogPosting', '/about' => 'AboutPage', '/blog/extended-schengen-stay' => 'BlogPosting' }.each do |suffix, type|
         page_path = "#{prefix}#{suffix}"
         get page_path
@@ -30,11 +35,14 @@ class SitemapsTest < ActionDispatch::IntegrationTest
     namespace = { 'sm' => 'http://www.sitemaps.org/schemas/sitemap/0.9' }
     field_order = entry == 'url' ? %w[loc lastmod changefreq priority] : %w[loc lastmod]
     xml.xpath("//sm:#{entry}", namespace).each_with_object({}) do |node, dates|
-      location = URI(node.at_css('loc').text).path
+      uri = URI(node.at_css('loc').text)
+      assert_equal "#{ApplicationController::CANONICAL_SITE_URL}#{uri.path}", uri.to_s
+      location = uri.path
+      refute dates.key?(location), "Duplicate #{location} in #{path}"
       fields = node.xpath('sm:*', namespace).map(&:name)
       assert_equal field_order & fields, fields, "Field order for #{location} in #{path}"
       lastmod = node.at_css('lastmod')
-      dates[location] = Date.iso8601(lastmod.text) if lastmod
+      dates[location] = lastmod && Date.iso8601(lastmod.text)
     end
   end
 end

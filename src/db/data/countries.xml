@@ -14,7 +14,7 @@
 	<record>
 		<country_code>AE</country_code>
 		<name>United Arab Emirates</name>
-		<nationality>Emirian</nationality>
+		<nationality>Emirati</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
 		<EU_memeber_state>false</EU_memeber_state>
@@ -25,7 +25,7 @@
 	<record>
 		<country_code>AF</country_code>
 		<name>Afghanistan</name>
-		<nationality>Afghani</nationality>
+		<nationality>Afghan</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
 		<EU_memeber_state>false</EU_memeber_state>
@@ -36,7 +36,7 @@
 	<record>
 		<country_code>AG</country_code>
 		<name>Antigua and Barbuda</name>
-		<nationality>Antiguan</nationality>
+		<nationality>Antiguan or Barbudan</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
 		<EU_memeber_state>false</EU_memeber_state>
@@ -114,7 +114,7 @@
 	<record>
 		<country_code>AS</country_code>
 		<name>American Samoa</name>
-		<nationality>Samoan</nationality>
+		<nationality>American Samoan</nationality>
 		<continent_code>OC</continent_code>
 		<schengen_start_date/>
 		<EU_memeber_state>false</EU_memeber_state>
@@ -147,7 +147,7 @@
 	<record>
 		<country_code>AW</country_code>
 		<name>Aruba</name>
-		<nationality>Arubian</nationality>
+		<nationality>Aruban</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
 		<EU_memeber_state>false</EU_memeber_state>
@@ -157,8 +157,8 @@
 	</record>
 	<record>
 		<country_code>AX</country_code>
-		<name>Aland Islands</name>
-		<nationality>Alandic</nationality>
+		<name>Åland Islands</name>
+		<nationality>Åland Islander</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date/>
 		<EU_memeber_state>false</EU_memeber_state>
@@ -247,7 +247,7 @@
 	<record>
 		<country_code>BH</country_code>
 		<name>Bahrain</name>
-		<nationality>Bahrainian</nationality>
+		<nationality>Bahraini</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
 		<EU_memeber_state>false</EU_memeber_state>
@@ -279,7 +279,7 @@
 	</record>
 	<record>
 		<country_code>BL</country_code>
-		<name>Saint Barthelemy</name>
+		<name>Saint Barthélemy</name>
 		<nationality>Barthélemois</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
@@ -291,7 +291,7 @@
 	<record>
 		<country_code>BM</country_code>
 		<name>Bermuda</name>
-		<nationality>Bermudan</nationality>
+		<nationality>Bermudian</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
 		<EU_memeber_state>false</EU_memeber_state>
@@ -323,7 +323,7 @@
 	</record>
 	<record>
 		<country_code>BQ</country_code>
-		<name>Bonaire, Saint Eustatius and Saba </name>
+		<name>Bonaire, Sint Eustatius and Saba</name>
 		<nationality/>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
@@ -346,7 +346,7 @@
 	<record>
 		<country_code>BS</country_code>
 		<name>Bahamas</name>
-		<nationality>Bahameese</nationality>
+		<nationality>Bahamian</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
 		<EU_memeber_state>false</EU_memeber_state>
@@ -422,8 +422,8 @@
 	</record>
 	<record>
 		<country_code>CC</country_code>
-		<name>Cocos Islands</name>
-		<nationality>Cocossian</nationality>
+		<name>Cocos (Keeling) Islands</name>
+		<nationality>Cocos Islander</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
 		<EU_memeber_state>false</EU_memeber_state>
@@ -576,7 +576,7 @@
 	</record>
 	<record>
 		<country_code>CW</country_code>
-		<name>Curacao</name>
+		<name>Curaçao</name>
 		<nationality>Curaçaoan</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
@@ -956,7 +956,7 @@
 	<record>
 		<country_code>GI</country_code>
 		<name>Gibraltar</name>
-		<nationality>Gibralterian</nationality>
+		<nationality>Gibraltarian</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date/>
 		<EU_memeber_state>false</EU_memeber_state>
@@ -1078,7 +1078,7 @@
 	<record>
 		<country_code>GW</country_code>
 		<name>Guinea-Bissau</name>
-		<nationality>Guinean</nationality>
+		<nationality>Bissau-Guinean</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
 		<EU_memeber_state>false</EU_memeber_state>
@@ -1387,7 +1387,7 @@
 	<record>
 		<country_code>KN</country_code>
 		<name>Saint Kitts and Nevis</name>
-		<nationality>Kittian</nationality>
+		<nationality>Kittitian or Nevisian</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
 		<EU_memeber_state>false</EU_memeber_state>
@@ -1530,7 +1530,7 @@
 	<record>
 		<country_code>LT</country_code>
 		<name>Lithuania</name>
-		<nationality>Lithunian</nationality>
+		<nationality>Lithuanian</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date>2007-12-21</schengen_start_date>
 		<EU_memeber_state>true</EU_memeber_state>
@@ -1585,7 +1585,7 @@
 	<record>
 		<country_code>MC</country_code>
 		<name>Monaco</name>
-		<nationality>Monacan</nationality>
+		<nationality>Monégasque</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date/>
 		<EU_memeber_state>false</EU_memeber_state>
@@ -1775,7 +1775,7 @@
 	<record>
 		<country_code>MV</country_code>
 		<name>Maldives</name>
-		<nationality>Maldivan</nationality>
+		<nationality>Maldivian</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
 		<EU_memeber_state>false</EU_memeber_state>
@@ -2149,7 +2149,7 @@
 	</record>
 	<record>
 		<country_code>RE</country_code>
-		<name>Reunion</name>
+		<name>Réunion</name>
 		<nationality/>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
@@ -2327,7 +2327,7 @@
 	<record>
 		<country_code>SM</country_code>
 		<name>San Marino</name>
-		<nationality>Sanmarinese</nationality>
+		<nationality>Sammarinese</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date/>
 		<EU_memeber_state>false</EU_memeber_state>
@@ -2371,7 +2371,7 @@
 	<record>
 		<country_code>SS</country_code>
 		<name>South Sudan</name>
-		<nationality>Sudanese</nationality>
+		<nationality>South Sudanese</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
 		<EU_memeber_state>false</EU_memeber_state>
@@ -2381,7 +2381,7 @@
 	</record>
 	<record>
 		<country_code>ST</country_code>
-		<name>Sao Tome and Principe</name>
+		<name>São Tomé and Príncipe</name>
 		<nationality>São Tomean</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
@@ -2569,7 +2569,7 @@
 	<record>
 		<country_code>TT</country_code>
 		<name>Trinidad and Tobago</name>
-		<nationality>Trinidadian</nationality>
+		<nationality>Trinidadian or Tobagonian</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
 		<EU_memeber_state>false</EU_memeber_state>
@@ -2692,7 +2692,7 @@
 	<record>
 		<country_code>VA</country_code>
 		<name>Vatican</name>
-		<nationality>Vatican</nationality>
+		<nationality>Vatican citizen</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date/>
 		<EU_memeber_state>false</EU_memeber_state>
@@ -2703,7 +2703,7 @@
 	<record>
 		<country_code>VC</country_code>
 		<name>Saint Vincent and the Grenadines</name>
-		<nationality>Saint Vincentian</nationality>
+		<nationality>Vincentian</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
 		<EU_memeber_state>false</EU_memeber_state>
@@ -2725,7 +2725,7 @@
 	<record>
 		<country_code>VG</country_code>
 		<name>British Virgin Islands</name>
-		<nationality>Virgin Islander</nationality>
+		<nationality>British Virgin Islander</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
 		<EU_memeber_state>false</EU_memeber_state>
@@ -2736,7 +2736,7 @@
 	<record>
 		<country_code>VI</country_code>
 		<name>U.S. Virgin Islands</name>
-		<nationality>Virgin Islander</nationality>
+		<nationality>U.S. Virgin Islander</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
 		<EU_memeber_state>false</EU_memeber_state>

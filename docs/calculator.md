@@ -53,19 +53,13 @@ See [CloudFront cache and forwarding rules](../deployment/docs/cloudfront.md) an
 
 ## Visa records and tracking
 
-The [Visas tab](../src/app/views/visas/index.html.haml) is available for visa-required
-and conditional passports, even with no records. Travellers can add, edit and delete
-visas with tracking off. Saving a visa leaves the preference unchanged. If a traveller
-switches to visa-free or free movement, existing records remain editable. They cannot
-add new ones and the tab disappears after the last deletion.
-
-Tracking defaults on for visa-required passports and off for conditional passports.
-An explicit preference follows the traveller across passport changes. Visa-free,
-free movement and missing selections always disable checks. Only active tracking
-enables visa warnings and visa columns in CSV. The Visas page still shows the
-passport guidance when checks are off. For a saved traveller it links to the
-checkbox in traveller settings. Conditional passports and those with optional
-reading also link to their Guide when tracking is available.
+- Visa-required and conditional passports allow visa storage regardless of tracking.
+  Other passports retain edit and delete access to existing records only.
+- An unset preference defaults on for visa-required passports and off for conditional
+  passports. Preserve explicit choices across passport changes. Visa-free, free movement
+  and missing selections always disable checks.
+- Saving a visa leaves tracking unchanged. Only active tracking enables warnings and
+  visa columns in CSV. Visa checks never change the rolling allowance.
 
 The planner applies the current [passport classification](visa-country-data.md) to all visits.
 CSV reports Visa on Entry for the first counted date, No. Entries for that record,
@@ -74,11 +68,6 @@ Determine crossings from the entire itinerary before assigning them to visa reco
 A change in visa dates during an uninterrupted stay does not consume an entry.
 Zero means unlimited. Legacy negative limits remain editable and skip the entry check.
 Tracking does not verify the permitted duration printed on the visa.
-None of these checks change the rolling allowance.
-
-Check the saved preference and the link back to the correct traveller with
-`bundle exec rails test test/integration/visa_tracking_test.rb test/integration/visa_tracking_browser_test.rb`
-from `src`.
 
 ## Reading the planner
 

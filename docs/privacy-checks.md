@@ -27,14 +27,7 @@ ordinary navigation, form submissions without AJAX and events with no request.
 Direct API traffic keeps its separate measurement behavior. Session security,
 hosting logs and font requests are independent of this integration.
 
-## Evidence and limits
-
-A fresh desktop Chrome visit to production Trips before this patch showed Consent
-and Manage options. The page exposed googlefc and the TCF API. Before any click,
-the browser reported _ga, _ga_E9CCZDHLJF and FCCDCF cookies and calls to Tag Manager,
-Analytics, DoubleClick, AdSense and Funding Choices. No cookie values or identifiers
-are recorded here. This observation does not establish personalization or the content
-of an ad after rejection.
+## Consent checks
 
 Chrome regression tests at 390 and 1400 pixels block vendor downloads and
 simulate Google's documented callbacks. They check the GA4 loader, the request
@@ -54,23 +47,10 @@ header and the revocation action. They do not measure live partner activity.
 - Trips, Visas and People use an ad unit below the main content on larger screens. Check sidebar and auto-ad placements for interference with actions and results. In the Ad review center, inspect and block or report misleading creatives and review sensitive categories. A displayed ad alone does not distinguish contextual from personalized delivery.
 - Obtain privacy review of localized wording, third-party disclosures, transfers, lawful bases and retention. Publisher changes and that review require access outside this repository.
 
-## Footer and maintainer links
-
-On medium and wider screens, the [footer](../src/app/views/layouts/_footer.haml)
-links to the project Facebook page and Buy Me a Coffee. The
-[privacy page](../src/app/views/about/privacy.html.haml) lists the maintainer’s
-LinkedIn, X and GitHub profiles with a support button underneath. Its button
-image loads from `cdn.buymeacoffee.com`. Include this request in network checks
-even before anyone clicks the link. At smaller widths check that the privacy
-link and the consent control remain reachable when Google makes it available.
-
 ## Guest data
 
 The session identifies a server-side guest account. A missing session can leave
 saved data inaccessible before cleanup. Reading a guest profile does not touch the
 user timestamp. Saving a visit or visa updates the child record without automatically
 touching its parent user. The weekly cleanup selects guest users whose updated_at is
-at least 30 days old and processes bounded batches. The
-[13 December 2026 production run](https://github.com/salza80/schengen-track/actions/runs/49138156061)
-reported 22 guest deletions in one batch and zero eligible accounts remaining.
-This is one run, not a deletion deadline.
+at least 30 days old and processes bounded batches.

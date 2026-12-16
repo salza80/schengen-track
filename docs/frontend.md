@@ -9,12 +9,6 @@ Sprockets fingerprints the Rails assets. Bootstrap 5.3 compiles with Dart Sass v
 RAILS_ENV=production SECRET_KEY_BASE_DUMMY=1 bundle exec rails country_catalog:sitemaps assets:precompile
 ```
 
-The [application layout](../src/app/views/layouts/application.html.erb) loads
-`application.css` and `core.js`. Calendar adds `calendar.css` and `calendar_bundle.js`.
-Trips and Visas share `visits_bundle.js`. Blog pages add `blog.css`. Keep the inline
-[critical styles](../src/app/assets/stylesheets/critical.css) sufficient to choose
-a passport on a narrow screen if the application stylesheet fails.
-
 - Share Sass tokens in `_theme.scss`, keep Bootstrap’s legacy imports isolated in
   [`_bootstrap_compat.scss`](../src/app/assets/stylesheets/_bootstrap_compat.scss), and
   preserve the helper aliases in `application.scss` used by Bootstrap’s `@extend` rules.
@@ -77,11 +71,9 @@ allows eval for AdSense and inline styles for existing widgets. Google’s live 
 advertising SDKs carry an accepted integrity risk because their contents change outside the
 bundled asset releases.
 
-Use `trusted_javascript_tag` for script entrypoints. Keep the CSP wrapper around
-the passport check. A returning traveller without a passport can get the picker
-directly from a `before_action`, skipping ordinary `after_action` callbacks.
-The wrapper collects the layout’s hashes after rendering, including this early
-response. Preserve any stricter policy already set by a sensitive page.
+Register scripts with `trusted_javascript_tag`. Keep CSP in an `around_action`
+so the layout’s hashes apply even when a passport prompt rendered by a
+`before_action` skips the regular action and its after callbacks.
 
 ## Local asset regression checks
 
@@ -93,10 +85,7 @@ Set `CHROME_BIN` and `CHROMEDRIVER_PATH` if detection fails.
 bundle exec rails test test/integration/document_content_security_browser_test.rb --include '/minimal_assets|inline_fallback|local_stylesheets/'
 ```
 
-These tests also run in the normal CI suite. They check the expected local bundles
-with external HTTPS requests blocked, exercise calculator controls, and check the
-passport prompt at mobile and desktop widths. Keep the expected files in sync with
-intentional changes to the layout. The application, calendar and blog stylesheets
-must apply without JavaScript. Only optional web fonts use deferred activation.
-A separate check disables the application stylesheet to exercise the inline CSS
-fallback. It covers basic form usability, not full visual parity.
+When changing the [layout](../src/app/views/layouts/application.html.erb), update
+the expected bundles in these tests. Page styles must load without JavaScript.
+Keep the [inline fallback](../src/app/assets/stylesheets/critical.css) sufficient
+to select a passport on mobile if the application stylesheet fails.

@@ -44,11 +44,8 @@ the application rate-limit store. It then invalidates CloudFront, waits for
 signed origin requests to succeed, runs smoke checks, and warms the public
 cache. [Guest cleanup](../.github/workflows/guest-cleanup.yml) runs separately.
 
-The [Rails image build](../src/Dockerfile) runs `country_catalog:sitemaps`
-before asset precompilation. The image serves the generated catalogues and
-sitemaps without a separate upload. The Ops task updates the database
-reference rows separately. After a catalogue change, check the deployed
-`/sitemap.xml`, a localized sitemap and a passport Guide after invalidation.
+The [Rails image](../src/Dockerfile) builds the catalogues and sitemaps before
+asset precompilation. The Ops task imports database reference rows separately.
 
 ## Maintenance guides
 

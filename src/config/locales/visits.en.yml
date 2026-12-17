@@ -27,7 +27,7 @@ en:
     entry_date: Entry date
     entry_info: Entry date information
     exit_date: Exit date
-    export_to_csv: Export to CSV
+    export_to_csv: Export CSV
     list_caption: Past and planned trips
     max_stay_days_until: "%{days} days until %{date}"
     max_stay_label: 'Maximum stay:'
@@ -43,6 +43,8 @@ en:
     passport_set_to: Your passport is set to %{passport}. %{settings_link} if needed.
     past_title: Past trips
     remaining_after_visit: 'Days remaining after this visit: %{count}'
+    schengen_days: Schengen days
+    schengen_days_help: Days used in the 180 days ending on the last day of this trip, including earlier trips.
     schengen_from: In Schengen from %{date}
     schengen_visa_list: Visas
     shared_entry_note: Excludes the next visit’s Schengen arrival on this date.

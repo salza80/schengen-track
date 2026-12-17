@@ -7,3 +7,9 @@
 //= require globe_interaction
 
 //= require visit_form
+
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.trip-days-help').forEach(function(button) {
+    bootstrap.Tooltip.getOrCreateInstance(button);
+  });
+});

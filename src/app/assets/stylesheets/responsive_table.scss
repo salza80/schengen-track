@@ -93,6 +93,20 @@ $bp-bart: 48em;
     color: $brand-ink;
   }
 
+  .trip-days-help {
+    font-size: 0.875rem;
+    line-height: 1;
+  }
+
+  .trip-days-value bdi {
+    white-space: nowrap;
+  }
+
+  .trip-days-limit {
+    color: $brand-muted;
+    font-weight: 500;
+  }
+
   .trip-meta-note {
     display: block;
     font-size: 0.78rem;
@@ -137,6 +151,25 @@ $bp-bart: 48em;
   &.is-overstay {
     white-space: normal;
     overflow-wrap: anywhere;
+  }
+}
+
+// The planner sidebar takes a quarter of the available width starting at lg.
+@include media-breakpoint-between(md, xl) {
+  .visits-modern-table {
+    thead th,
+    tbody th,
+    tbody td {
+      padding-inline: 0.375rem;
+    }
+
+    .trip-status-pill {
+      white-space: normal;
+    }
+
+    .trip-country-name {
+      overflow-wrap: anywhere;
+    }
   }
 }
 
@@ -199,32 +232,23 @@ $bp-bart: 48em;
       margin-top: 0.1rem;
     }
 
+    .trip-duration {
+      display: inline-block;
+      margin-top: 0;
+
+      &::before {
+        content: "·";
+        margin-inline-end: 0.3rem;
+      }
+    }
+
     .trip-days {
       grid-column: 1;
       grid-row: 3;
       min-width: 0;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 0.15rem 0.4rem;
-      font-size: 0.82rem;
+      font-size: 0.875rem;
+      overflow-wrap: anywhere;
       margin-top: 0.15rem;
-
-      .trip-days-value,
-      .trip-meta-note {
-        display: inline;
-        margin-top: 0;
-      }
-
-      .trip-meta-note:not(.shared-entry-note)::before {
-        content: "·";
-        margin-inline-end: 0.35rem;
-        color: $brand-muted;
-      }
-
-      .shared-entry-note {
-        flex-basis: 100%;
-      }
     }
 
     .trip-status {

@@ -43,6 +43,8 @@ de:
     passport_set_to: Ihr Reisepass ist auf %{passport} eingestellt. %{settings_link} falls erforderlich.
     past_title: Vergangene Reisen
     remaining_after_visit: 'Verbleibende Tage nach dieser Reise: %{count}'
+    schengen_days: Schengen-Tage
+    schengen_days_help: Genutzte Tage im Zeitraum von 180 Tagen bis einschließlich zum letzten Reisetag. Frühere Reisen zählen mit.
     schengen_from: Im Schengen-Raum ab %{date}
     schengen_visa_list: Visa
     shared_entry_note: Die Schengen-Einreise der nächsten Reise an diesem Datum ist nicht enthalten.

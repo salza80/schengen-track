@@ -43,6 +43,8 @@ pt-BR:
     passport_set_to: Seu passaporte está definido como %{passport}. %{settings_link} se necessário.
     past_title: Viagens anteriores
     remaining_after_visit: 'Dias restantes após esta viagem: %{count}'
+    schengen_days: Dias Schengen
+    schengen_days_help: Dias usados no período de 180 dias que termina no último dia desta viagem, incluindo viagens anteriores.
     schengen_from: No espaço Schengen a partir de %{date}
     schengen_visa_list: Vistos
     shared_entry_note: Não inclui a entrada em Schengen da próxima viagem nesta data.

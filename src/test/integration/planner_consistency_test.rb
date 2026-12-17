@@ -24,6 +24,40 @@ class PlannerConsistencyTest < ActionDispatch::IntegrationTest
     response.parsed_body
   end
 
+  test 'trip duration stays with the dates even when the rolling allowance does not apply' do
+    trip('2026-09-01', '2026-09-30')
+    trip('2026-10-01', '2026-10-20')
+    trip('2026-10-21', '2026-10-21', countries(:Australia))
+    get private_visits_path(locale: :en)
+    assert_select '.trip-days-heading', text: /Schengen days/
+    assert_select '.trip-row[data-entry-month="10"][data-entry-day="1"]' do
+      assert_select '.trip-dates .trip-duration', text: '20 days'
+      assert_select '.trip-days-value bdi', text: /50\s*\/ 90/
+    end
+    assert_select '.trip-row[data-entry-day="21"]' do
+      assert_select '.trip-duration', text: '1 day'
+      assert_select '.trip-days', text: '—'
+      assert_select '.trip-status-pill.is-outside'
+    end
+
+    @person.update!(passport_category: PassportCategory.resolve('DE'))
+    get private_visits_path(locale: :en)
+    assert_select '.trip-days, .trip-days-heading, .trip-status', count: 0
+    assert_select '.trip-duration', count: 3
+  end
+
+  test 'one planner export covers past, ongoing and upcoming trips for this traveller' do
+    get private_visits_path(locale: :en)
+    assert_select '.trips-export-btn', count: 0
+    dates = %w[2026-09-01 2026-12-14 2027-01-01]
+    dates.each { |day| trip(day, day) }
+    get private_visits_path(locale: :en)
+    assert_select '.trips-export-btn', count: 1
+    assert_select '.planner-header-cta a.trips-export-btn[href=?]', private_visits_path(locale: :en, format: :csv)
+    get private_visits_path(locale: :en, format: :csv)
+    assert_equal dates, CSV.parse(response.body, headers: true)['Entry Date'].sort
+  end
+
   test 'passport changes preserve the same balance across preview, Trips, Calendar and API' do
     entry = '2026-10-16'
     departure = '2026-12-14'
@@ -89,7 +123,7 @@ class PlannerConsistencyTest < ActionDispatch::IntegrationTest
     assert_match /16 .*1 projected/, draft.dig('departure_info', 'trip_overstay')
     trip('2026-10-31', '2026-12-15')
     get private_visits_path(locale: :en)
-    assert_select '.trips-group-ongoing .trip-days', text: /106 of 90/
+    assert_select '.trips-group-ongoing .trip-days', text: /106\s*\/ 90/
     assert_select '.calendar-sidebar-status .status-info', text: /105.*window: 15/m
     assert_select '.trips-export-btn', count: 1
     assert_select '.trips-group-upcoming', count: 0

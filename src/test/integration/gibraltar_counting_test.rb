@@ -19,6 +19,7 @@ class GibraltarCountingTest < ActionDispatch::IntegrationTest
     [[@cutoff - 1, @cutoff - 1, 0], [@cutoff, @cutoff, 1], [@cutoff - 1, @cutoff + 1, 2]].each do |arrival, departure, count|
       visit = @person.visits.build(country: @gibraltar, entry_date: arrival, exit_date: departure)
       assert_equal count, visit.schengen_duration
+      assert_equal count.positive?, @gibraltar.counts_toward_90_180?(departure)
       assert_nil visit.schengen_membership_entry_date
       refute @gibraltar.schengen?(departure)
     end
@@ -49,7 +50,7 @@ class GibraltarCountingTest < ActionDispatch::IntegrationTest
     get private_visits_path(locale: :en)
     assert_response :success
     assert_select '.trip-meta-note', text: /Counts toward 90\/180/
-    assert_select 'a[href=?]', Schengen::ShortStayRule::GIBRALTAR_GUIDANCE_URL
+    assert_select 'a[href=?]', Country::GIBRALTAR_GUIDANCE_URL
 
     get private_visits_path(locale: :en, format: :csv)
     assert_response :success
@@ -68,13 +69,33 @@ class GibraltarCountingTest < ActionDispatch::IntegrationTest
     assert_equal 0, calc.find_by_date(@cutoff + 181).schengen_days_count
   end
 
-  test 'does not generalize to other passports or unrelated non-member destinations' do
+  test 'ordinary short-stay passports share the rule but free movement does not use the allowance' do
     @person.visits.create!(country: countries(:Australia), entry_date: @cutoff - 2, exit_date: @cutoff - 2)
     @person.visits.create!(country: @gibraltar, entry_date: @cutoff, exit_date: @cutoff)
-    assert_equal 1, Schengen::Days::Calculator.new(@person).total_schengen_days
-    %w[US GB-BOTC DE].each do |code|
+    %w[GB CA IN].each do |code|
       @person.update!(passport_category: PassportCategory.resolve(code))
-      assert_equal 0, Schengen::Days::Calculator.new(@person).total_schengen_days, code
+      calendar = Schengen::Days::Calculator.new(@person)
+      assert_equal 1, calendar.total_schengen_days, code
+      assert_equal 0, calendar.find_by_date(@cutoff - 2).schengen_days_count
+      assert_equal 1, calendar.find_by_date(@cutoff).schengen_days_count
     end
+
+    @person.update!(passport_category: PassportCategory.resolve('DE'))
+    calendar = Schengen::Days::Calculator.new(@person)
+    assert_equal 0, calendar.total_schengen_days
+    assert_nil calendar.maximum_stay_from(@cutoff)
+  end
+
+  test 'including Gibraltar in the day count does not enable its visa checks' do
+    @person.update!(passport_category: PassportCategory.resolve('IN'))
+    assert @person.visa_tracking?
+    trip = @person.visits.create!(country: @gibraltar, entry_date: @cutoff, exit_date: @cutoff)
+    get max_stay_info_visits_path(locale: :en, format: :json),
+        params: { country_code: 'GI', date: @cutoff.iso8601, exit_date: @cutoff.iso8601, visit_id: trip.id }
+    assert_response :success
+    assert_equal 'Days used: 1/90', response.parsed_body.dig('departure_info', 'days_used')
+    assert_nil response.parsed_body.dig('entry_info', 'visa_status')
+    refute Schengen::Days::Calculator.new(@person).find_by_date(@cutoff).visa_warning?
+    assert_equal 0, trip.visa_entry_count
   end
 end

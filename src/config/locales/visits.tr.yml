@@ -30,7 +30,7 @@ tr:
     exit_date: Çıkış tarihi
     export_to_csv: CSV'ye Aktar
     gibraltar_official: Cebelitarık hakkında resmî bilgi
-    gibraltar_scope: Planlayıcı, British Citizen pasaportuyla yapılan kısa süreli ziyaretlerde 15 Temmuz 2026 tarihinden itibaren Cebelitarık günlerini sayar. İkamet durumunu veya diğer muafiyetleri denetlemez. Diğer durumlarda hesaplamaya güvenmeden önce kuralları doğrulayın.
+    gibraltar_scope: 15 Temmuz 2026’dan itibaren Cebelitarık, 90/180 kuralına tabi kısa süreli ziyaretlerde bu sınıra dâhildir. Cebelitarık’ta ikamet edenler ve Cebelitarık kimlik kartı sahipleri için farklı kurallar geçerli olabilir. Planlayıcı muafiyetleri denetlemez.
     list_caption: Geçmiş ve planlanan seyahatler
     max_stay_days_until: "%{date} tarihine kadar %{days} gün"
     max_stay_label: 'Maksimum kalış süresi:'

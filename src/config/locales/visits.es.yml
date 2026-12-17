@@ -30,7 +30,7 @@ es:
     exit_date: Fecha de Salida
     export_to_csv: Exportar a CSV
     gibraltar_official: Información oficial sobre Gibraltar
-    gibraltar_scope: El planificador cuenta Gibraltar desde el 15 de julio de 2026 para estancias cortas con pasaporte de ciudadano británico (British Citizen). No verifica la residencia ni otras exenciones. En otros casos, consulta las normas antes de fiarte del cálculo.
+    gibraltar_scope: Desde el 15 de julio de 2026, Gibraltar cuenta para el límite de 90/180 en las estancias cortas sujetas a esa regla. Los residentes y titulares de un documento de identidad de Gibraltar pueden tener reglas distintas. El planificador no comprueba las exenciones.
     list_caption: Viajes anteriores y previstos
     max_stay_days_until: "%{days} días hasta %{date}"
     max_stay_label: 'Estancia máxima:'

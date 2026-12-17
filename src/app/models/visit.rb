@@ -53,9 +53,8 @@ class Visit < ApplicationRecord
   end
 
   # The rolling allowance and physical membership can start on different dates.
-  def schengen_entry_date(traveller: nil)
-    traveller ||= person if country&.country_code == 'GI'
-    entry_from(Schengen::ShortStayRule.start_date(country, traveller: traveller))
+  def schengen_entry_date
+    entry_from(country&.short_stay_counting_start_date)
   end
 
   def schengen_membership_entry_date

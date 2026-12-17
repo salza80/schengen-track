@@ -55,7 +55,7 @@ module Schengen
       end
 
       def trip_overstay(visit, today: Time.zone.today)
-        first = visit.schengen_entry_date(traveller: @person)
+        first = visit.schengen_entry_date
         return unless first && visit.exit_date
 
         dates = @schengen_overstay_dates
@@ -132,7 +132,7 @@ module Schengen
         i = 0
         begin_date.upto(end_date) do | date |
           visit =  @visits[v]
-          sd = SchengenDay.new(date, freedom_of_movement: @freedom_of_movement, traveller: @person)
+          sd = SchengenDay.new(date, freedom_of_movement: @freedom_of_movement)
 
           #set the country/s
           unless visit.nil?
@@ -221,9 +221,8 @@ module Schengen
     class SchengenDay
         attr_accessor :the_date, :entered_country, :stayed_country, :exited_country,  :schengen_days_count, :max_remaining_days, :notes, :visa_recorded, :visa, :visa_entry_count, :visa_entries_allowed, :user_requires_visa
 
-        def initialize(date, freedom_of_movement: false, traveller: nil)
+        def initialize(date, freedom_of_movement: false)
           @the_date = date
-          @traveller = traveller
           @freedom_of_movement = freedom_of_movement
           @user_requires_visa = false
           @schengen_days_count = 0
@@ -334,7 +333,13 @@ module Schengen
 
         private
         def counts_on?(country)
-          ShortStayRule.counts_on?(country, the_date, traveller: @traveller)
+          return false unless country
+
+          # Free-movement profiles still display actual Schengen travel days
+          # without participating in the rolling allowance.
+          return country.schengen?(the_date) if freedom_of_movement?
+
+          country.counts_toward_90_180?(the_date)
         end
 
         def from_non_to_schengen?

@@ -30,7 +30,7 @@ fr:
     exit_date: Date de sortie
     export_to_csv: Exporter en CSV
     gibraltar_official: Informations officielles sur Gibraltar
-    gibraltar_scope: Le calculateur compte Gibraltar à partir du 15 juillet 2026 pour les courts séjours avec un passeport de citoyen britannique (British Citizen). Il ne vérifie pas la résidence ni les autres exemptions. Dans les autres cas, vérifiez les règles avant de vous fier au calcul.
+    gibraltar_scope: Depuis le 15 juillet 2026, les courts séjours à Gibraltar soumis à la règle des 90 jours sur 180 sont comptabilisés dans cette limite. Des règles différentes peuvent s’appliquer aux résidents et aux titulaires d’une carte d’identité de Gibraltar. Le calculateur ne vérifie pas les exemptions.
     list_caption: Voyages passés et prévus
     max_stay_days_until: "%{days} jours jusqu'au %{date}"
     max_stay_label: 'Séjour maximum :'

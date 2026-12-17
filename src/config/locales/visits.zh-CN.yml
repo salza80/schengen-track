@@ -30,7 +30,7 @@ zh-CN:
     exit_date: 出境日期
     export_to_csv: 导出为 CSV
     gibraltar_official: 直布罗陀官方指南
-    gibraltar_scope: 对于持英国公民（British Citizen）护照短期停留的旅行者，行程规划器从2026年7月15日起计入直布罗陀停留天数。不核查居留身份或其他豁免情形。其他情况下，请先核实规定，再参考剩余天数。
+    gibraltar_scope: 自2026年7月15日起，受90/180天规则约束的短期停留，其直布罗陀停留天数计入该限额。直布罗陀居民和直布罗陀身份证持有人可能适用不同规定。行程规划器不核查豁免情形。
     list_caption: 过往和计划中的行程
     max_stay_days_until: 直到%{date}还有%{days}天
     max_stay_label: 最长停留时间：

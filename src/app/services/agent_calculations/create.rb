@@ -231,9 +231,9 @@ module AgentCalculations
     end
 
     def gibraltar_guidance_for(trips)
-      return unless trips.any? { |trip| Schengen::ShortStayRule.gibraltar_guidance?(trip.country, trip.exit_date) }
+      return unless trips.any? { |trip| trip.country.gibraltar_guidance_on?(trip.exit_date) }
 
-      { message: I18n.t('visits.gibraltar_scope', locale: :en), official_url: Schengen::ShortStayRule::GIBRALTAR_GUIDANCE_URL }
+      { message: I18n.t('visits.gibraltar_scope', locale: :en), official_url: Country::GIBRALTAR_GUIDANCE_URL }
     end
 
     def user_message_for(summary, view_url, reference_date:, reentry_caution:, guidance:, gibraltar_guidance:)

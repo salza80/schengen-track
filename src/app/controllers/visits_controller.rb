@@ -223,10 +223,10 @@ class VisitsController < ApplicationController
                 Country.find(params[:country_id])
               end
     draft = visit_allowance_preview(country, date)
-    counted_start = draft&.schengen_entry_date(traveller: current_person)
+    counted_start = draft&.schengen_entry_date
     preview = draft if counted_start && draft.errors.empty? && !current_person.freedom_of_movement?
     first_counted = preview ? counted_start : date
-    counts_toward_allowance = country.nil? || Schengen::ShortStayRule.counts_on?(country, first_counted, traveller: current_person)
+    counts_toward_allowance = country.nil? || country.counts_toward_90_180?(first_counted)
     entry_info = nil
     departure_info = nil
     remaining = nil
@@ -266,7 +266,7 @@ class VisitsController < ApplicationController
 
     exit_date = first_counted + (remaining - 1).days if remaining&.positive?
     result = { show: false, outside_schengen: !counts_toward_allowance,
-               gibraltar_guidance: Schengen::ShortStayRule.gibraltar_guidance?(country, draft&.exit_date || date),
+               gibraltar_guidance: country&.gibraltar_guidance_on?(draft&.exit_date || date),
                entry_info: entry_info, departure_info: departure_info }
     result[:validation_error] = draft.errors.full_messages.first if draft&.errors&.any?
     # A later trip cannot grant days when the Schengen allowance is exhausted.

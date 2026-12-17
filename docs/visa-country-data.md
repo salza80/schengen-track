@@ -108,15 +108,15 @@ month at 06:17 UTC. To run locally from `src`, use
 ### Gibraltar and the rolling allowance
 
 Keep `GI` outside the Schengen membership catalogue. From **15 July 2026**,
-the planner includes Gibraltar in the rolling 90/180 allowance for an ordinary
-short stay on a full British citizen passport (`GB`). For a trip spanning the
-start date, count only the dates from 15 July inclusive. Shared travel days are
-counted once. This is a calculation rule, not a change to membership, saved
-travel dates, or the visa checker.
+Gibraltar shares the rolling 90/180 allowance for ordinary non-resident
+short stays subject to that limit. The `Country` model keeps the non-member
+counting date separate from `schengen_start_date`; this applies regardless of
+which passport the ordinary short-stay visitor uses. For a trip spanning the
+start date, count only the dates from 15 July inclusive. Shared travel days
+are counted once. No trip dates or visa checks are changed.
 
-The app does not collect Gibraltar residence or other special entitlements.
-It does not generalize this calculator rule to other passport categories.
-For those cases, do not treat the displayed allowance alone as authoritative.
-See the [UK travel guidance](https://www.gov.uk/foreign-travel-advice/gibraltar/entry-requirements#visa-requirements)
-the [provisional application decision](https://eur-lex.europa.eu/eli/dec/2026/1732/oj/eng),
-and [agreement, Articles 41–47](https://eur-lex.europa.eu/eli/agree_internation/2026/1562/oj/eng).
+The app does not collect Gibraltar residence, Gibraltar identity cards or
+other special entitlements. In those cases, do not treat the displayed
+allowance alone as authoritative. See [Gibraltar's treaty guidance](https://www.gibraltar.gov.gi/treaty/residents-and-travellers),
+the [UK government's confirmation for non-resident visitors](https://hansard.parliament.uk/Lords/2026-10-20/debates/f519256b-9c41-4636-a7f8-bac1bb589a0c/GrandCommittee),
+and the [provisional application decision](https://eur-lex.europa.eu/eli/dec/2026/1732/oj/eng).

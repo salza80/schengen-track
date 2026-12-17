@@ -30,7 +30,7 @@ en:
     exit_date: Exit date
     export_to_csv: Export CSV
     gibraltar_official: Official Gibraltar guidance
-    gibraltar_scope: This planner counts Gibraltar from 15 July 2026 for short stays on a full British citizen passport. It does not check residency or other exemptions. For other cases, verify the rules before relying on your balance.
+    gibraltar_scope: From 15 July 2026, Gibraltar counts toward 90/180 for ordinary short stays subject to that limit. Gibraltar residents and Gibraltar identity-card holders can have different rules. This planner does not check exemptions.
     list_caption: Past and planned trips
     max_stay_days_until: "%{days} days until %{date}"
     max_stay_label: 'Maximum stay:'

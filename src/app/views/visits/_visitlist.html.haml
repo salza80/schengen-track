@@ -53,7 +53,7 @@
                         = t('visits.schengen_from', date: l(visit.schengen_entry_date, format: :travel))
                       - else
                         = visit.schengen? ? t('visits.status_in_schengen') : t('visits.status_outside_schengen')
-                      - if Schengen::ShortStayRule.gibraltar_guidance?(visit.country, visit.exit_date)
+                      - if visit.country.gibraltar_guidance_on?(visit.exit_date)
                         %span.d-block= render 'visits/gibraltar_guidance'
                       - if tracking && visit.visa_entries_allowed
                         %span.mx-1{"aria-hidden": "true"} ·

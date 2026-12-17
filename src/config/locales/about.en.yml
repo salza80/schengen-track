@@ -152,7 +152,7 @@ en:
           description: The Schengen Calculator does not take into account any additional Visa Waiver Agreements that may exist.
           title: Additional Visa Waiver Agreements
         countries_outside_schengen:
-          description: The Schengen Calculator does not give any information on visa, entry requirements, or length of stay requirements for countries outside of the Schengen Area. These will be marked N/A – Not Applicable.
+          description: Trips outside the Schengen Area generally do not count toward the 90/180-day limit. The calculator does not check separate visa, entry, or length-of-stay requirements for those destinations. Gibraltar is outside Schengen, but it is an exception to the day count.
           title: Countries outside of the Schengen Area
         title: Limitations
       more_information_link: GOV.UK guidance on travelling to the Schengen Area

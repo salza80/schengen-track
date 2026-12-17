@@ -152,7 +152,7 @@ es:
           description: La Calculadora de Schengen no tiene en cuenta los Acuerdos de Exención de Visa Adicionales que puedan existir.
           title: Acuerdos de Exención de Visa Adicionales
         countries_outside_schengen:
-          description: La Calculadora de Schengen no proporciona información sobre visa, requisitos de entrada o requisitos de duración de la estadía para países fuera del Área de Schengen. Estos se marcarán como N/A – No Aplicable.
+          description: Los viajes fuera del espacio Schengen normalmente no cuentan para el límite de 90 días en un período de 180 días. La calculadora no comprueba los requisitos de visado, entrada ni duración de la estancia propios de esos destinos. Gibraltar está fuera del espacio Schengen, pero es una excepción en el cómputo de días.
           title: Países fuera del Área de Schengen
         title: Limitaciones
       more_information_link: Información de GOV.UK sobre viajes al espacio Schengen

@@ -2,12 +2,6 @@ require 'test_helper'
 
 class CountryTest < ActiveSupport::TestCase
 
-  # Remove with the rollout guards in #384, once both databases have migrated.
-  test 'models ignore retired fields while the app can still start on the old schema' do
-    assert_empty %w[visa_required biometric_required affiliate_booking_html] - Country.ignored_columns
-    [User, Person].each { |model| assert_includes model.ignored_columns, 'nationality_id' }
-  end
-
   test 'retirement removes obsolete columns and preserves passport reporting and traveller references' do
     db = ActiveRecord::Base.connection
     retired = %w[visa_required biometric_required affiliate_booking_html]

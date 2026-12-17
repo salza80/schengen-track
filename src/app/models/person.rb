@@ -1,6 +1,4 @@
 class Person < ApplicationRecord
-  # Keep through the drop release so warm Lambda instances never cache retired columns.
-  self.ignored_columns += %w[nationality_id]
   include GuestCalculatorCapacity
   belongs_to :passport_category, optional: true
   belongs_to :user

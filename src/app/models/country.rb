@@ -1,6 +1,4 @@
 class Country < ApplicationRecord
-  # Keep through the drop release so warm Lambda instances never cache retired columns.
-  self.ignored_columns += %w[visa_required biometric_required affiliate_booking_html]
   has_many :visits
   belongs_to :continent
   validates :country_code, :name, :continent, presence: true

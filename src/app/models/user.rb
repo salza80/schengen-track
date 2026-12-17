@@ -1,6 +1,4 @@
 class User < ApplicationRecord
-  # Keep through the drop release so warm Lambda instances never cache retired columns.
-  self.ignored_columns += %w[nationality_id]
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable and :omniauthable
   attr_accessor :initial_passport

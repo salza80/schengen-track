@@ -158,7 +158,7 @@ class FacebookOauthLinkTest < ActionDispatch::IntegrationTest
 
   def create_facebook_guest
     User.create!(
-      first_name: 'Guest', last_name: 'Traveller', nationality: countries(:Australia),
+      first_name: 'Guest', last_name: 'Traveller', initial_passport: passport_categories(:passport_AU),
       email: 'facebook-callback-guest@example.com', password: 'guest-test-password', guest: true
     )
   end

@@ -69,7 +69,7 @@ class PlannerConsistencyTest < ActionDispatch::IntegrationTest
       assert_select '.calendar-sidebar-status .status-info strong', text: '30', count: 2
       assert_select '.next-entry-item:first-of-type .entry-date', text: /December 14, 2026/
       assert_select '.next-entry-item:first-of-type .entry-until', text: /January 12, 2027/
-      empty = @person.user.people.create!(first_name: 'Other', nationality: countries(:USA))
+      empty = @person.user.people.create!(first_name: 'Other', passport_category: passport_categories(:passport_US))
       post set_current_person_path(empty, locale: :en)
       get people_path(locale: :en)
       assert_select '.calendar-sidebar-status .status-badge-empty', count: 2

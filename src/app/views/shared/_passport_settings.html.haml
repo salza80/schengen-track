@@ -13,11 +13,10 @@
           - next unless candidate.conditional? && candidate.guidance.any?
           %div{hidden: candidate.code != passport&.code, data: {guidance_passport: candidate.code}}
             = render 'shared/passport_guidance', passport: candidate
-  - if Person.column_names.include?('visa_tracking_enabled')
-    .mb-3.row.align-items-center{hidden: !passport&.tracking_available?, data: {tracking_control: true, preference: person&.tracking_preference&.to_s}}
-      .col.col-sm-2
-        = f.label :visa_tracking_enabled, t('passports.enable_tracking'), class: 'col-form-label'
-      .col-auto.col-sm-10
-        %input.form-check-input.mt-0{type: 'checkbox', id: f.field_id(:visa_tracking_enabled), checked: person&.visa_tracking?, disabled: !passport&.tracking_available?}
-        - pending = person&.will_save_change_to_visa_tracking_enabled? && passport&.tracking_available?
-        = hidden_field_tag f.field_name(:visa_tracking_enabled), (person.tracking_preference ? '1' : '0' if pending), id: nil, disabled: !pending
+  .mb-3.row.align-items-center{hidden: !passport&.tracking_available?, data: {tracking_control: true, preference: person&.visa_tracking_enabled&.to_s}}
+    .col.col-sm-2
+      = f.label :visa_tracking_enabled, t('passports.enable_tracking'), class: 'col-form-label'
+    .col-auto.col-sm-10
+      %input.form-check-input.mt-0{type: 'checkbox', id: f.field_id(:visa_tracking_enabled), checked: person&.visa_tracking?, disabled: !passport&.tracking_available?}
+      - pending = person&.will_save_change_to_visa_tracking_enabled? && passport&.tracking_available?
+      = hidden_field_tag f.field_name(:visa_tracking_enabled), (person.visa_tracking_enabled ? '1' : '0' if pending), id: nil, disabled: !pending

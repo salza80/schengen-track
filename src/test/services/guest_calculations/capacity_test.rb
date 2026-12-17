@@ -8,7 +8,7 @@ module GuestCalculations
 
     setup do
       @guest = User.create!(guest: true, email: "capacity_#{SecureRandom.hex(8)}@example.com", password: 'password123',
-                            first_name: 'Guest', last_name: 'Traveler', nationality: countries(:India))
+                            first_name: 'Guest', last_name: 'Traveler', initial_passport: passport_categories(:passport_IN))
     end
 
     teardown do
@@ -20,7 +20,7 @@ module GuestCalculations
     end
 
     test 'concurrent allocations across travelers cannot exceed the combined guest capacity' do
-      people = [@guest.people.first, @guest.people.create!(first_name: 'Other', nationality: countries(:India))]
+      people = [@guest.people.first, @guest.people.create!(first_name: 'Other', passport_category: passport_categories(:passport_IN))]
       previous_limit = Capacity::MAX_RECORDS
       Capacity.send(:remove_const, :MAX_RECORDS)
       Capacity.const_set(:MAX_RECORDS, 1)

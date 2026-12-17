@@ -33,6 +33,7 @@ class AppTest(unittest.TestCase):
         os.environ.pop("CLOUDFRONT_SIGNER_ROLE_ARN", None)
         os.environ.pop("SCHENGEN_MCP_MAX_REQUEST_BYTES", None)
         os.environ.pop("SCHENGEN_MCP_UPSTREAM_TIMEOUT_SECONDS", None)
+        os.environ.pop("GA_ENABLED", None)
         os.environ.pop("GA_MEASUREMENT_ID", None)
         os.environ.pop("GA_API_SECRET", None)
         os.environ.pop("GA_API_SECRET_PARAM", None)
@@ -115,6 +116,7 @@ class AppTest(unittest.TestCase):
                 self.assertEqual(expected + "/api/v1/calculations", send.call_args.args[0].full_url)
 
     def test_tools_list_tracks_ga_event_when_configured(self):
+        os.environ["GA_ENABLED"] = "true"
         os.environ["GA_MEASUREMENT_ID"] = "G-TEST"
         os.environ["GA_API_SECRET"] = "secret"
         ga_payloads = []
@@ -167,6 +169,7 @@ class AppTest(unittest.TestCase):
         self.assertTrue(france["schengen"])
 
     def test_list_supported_countries_tracks_ga_event_when_configured(self):
+        os.environ["GA_ENABLED"] = "true"
         os.environ["GA_MEASUREMENT_ID"] = "G-TEST"
         os.environ["GA_API_SECRET"] = "secret"
         ga_payloads = []
@@ -491,6 +494,7 @@ class AppTest(unittest.TestCase):
 
     def test_create_schengen_calculation_tracks_ga_event_when_configured(self):
         os.environ["SCHENGEN_API_BASE_URL"] = "https://test.schengen-calculator.com"
+        os.environ["GA_ENABLED"] = "true"
         os.environ["GA_MEASUREMENT_ID"] = "G-TEST"
         os.environ["GA_API_SECRET"] = "secret"
         ga_payloads = []
@@ -531,6 +535,13 @@ class AppTest(unittest.TestCase):
         self.assertEqual("safe", event["params"]["upstream_status"])
         self.assertEqual(1, event["params"]["trip_count"])
         self.assertEqual("mcp", event["params"]["source"])
+
+    def test_staging_skips_analytics_even_with_credentials(self):
+        os.environ["GA_MEASUREMENT_ID"] = "G-TEST"
+        os.environ["GA_API_SECRET"] = "secret"
+        with mock.patch.object(self.app, "ga_api_secret") as secret:
+            self.app.track_ga_event("test", {})
+            secret.assert_not_called()
 
     def test_ga_api_secret_reads_configured_ssm_parameter(self):
         os.environ["GA_API_SECRET_PARAM"] = "/scheng/test/ga_api_secret"

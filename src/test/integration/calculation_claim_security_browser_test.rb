@@ -47,6 +47,6 @@ class CalculationClaimSecurityBrowserTest < JavascriptIntegrationTest
 
   def create_source
     User.create!(guest: true, email: "browser_claim_#{SecureRandom.hex(8)}@example.com", password: 'password123',
-                 first_name: 'Browser', last_name: 'Claim', nationality: countries(:USA))
+                 first_name: 'Browser', last_name: 'Claim', initial_passport: passport_categories(:passport_US))
   end
 end

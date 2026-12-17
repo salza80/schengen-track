@@ -28,6 +28,24 @@ const viewerRequest = (uri: string, querystring: any = {}, host = 'example.com')
   viewer: { ip: '192.0.2.1' }
 });
 
+test('only the production Rails API and MCP can send analytics', () => {
+  expect(JSON.stringify(resources)).not.toMatch(/ga_api_secret|GA_MEASUREMENT_ID|GA_ENABLED/);
+  const production = Template.fromStack(new RailsLambdaStack(new cdk.App(), 'ProductionTest', {
+    env: { account: '123456789012', region: 'eu-central-1' },
+    domain: 'schengen-calculator.com',
+    altDomain: 'www.schengen-calculator.com',
+    sslArn: 'arn:aws:acm:us-east-1:123456789012:certificate/test',
+    paramPath: '/prod/',
+  }));
+  const functions = Object.values(production.findResources('AWS::Lambda::Function'));
+  const reporting = functions.filter(fn => fn.Properties.Environment?.Variables?.GA_MEASUREMENT_ID);
+  expect(reporting).toHaveLength(2);
+  for (const fn of reporting) {
+    expect(fn.Properties.Environment.Variables.GA_ENABLED).toBe('true');
+    expect(fn.Properties.Environment.Variables.GA_API_SECRET_PARAM).toBe('/prod/secrets/ga_api_secret');
+  }
+});
+
 test('every behavior sends HSTS while preserving a stronger origin policy', () => {
   for (const b of [config.DefaultCacheBehavior, ...config.CacheBehaviors]) {
     expect(responseConfig(b).SecurityHeadersConfig.StrictTransportSecurity).toEqual({

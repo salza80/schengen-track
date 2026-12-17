@@ -5,7 +5,7 @@ module PlannerBrowserHelpers
 
   def resume_guest
     guest = User.create!(guest: true, email: 'returning-guest@example.test', password: 'password123',
-                         first_name: 'Returning', last_name: 'Guest', nationality: countries(:USA))
+                         first_name: 'Returning', last_name: 'Guest', initial_passport: passport_categories(:passport_US))
     guest.people.first.visits.create!(country: countries(:Germany),
                                      entry_date: Date.new(2027, 4, 12), exit_date: Date.new(2027, 4, 16))
     visit calculation_link_path(guest.signed_id(purpose: :agent_calculation))

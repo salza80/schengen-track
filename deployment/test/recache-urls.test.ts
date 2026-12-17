@@ -3,7 +3,7 @@ import * as fs from 'fs';
 
 const { buildUrls } = require('../scripts/recache_urls.cjs');
 
-test.each(['prod', 'staging'])('warm-up covers public pages and eligible nationalities for %s', environment => {
+test.each(['prod', 'staging'])('warm-up covers public pages and eligible passports for %s', environment => {
   const origin = environment === 'prod' ? 'https://schengen-calculator.com' : 'https://test.schengen-calculator.com';
   const profile = environment === 'prod' ? 'full' : 'sample';
   const urls: string[] = buildUrls(path.join(__dirname, `../scripts/urls-${environment}.txt`), { profile });
@@ -32,8 +32,8 @@ test.each(['prod', 'staging'])('warm-up covers public pages and eligible nationa
     if (profile === 'full') {
       expect(urls).toContain(`${origin}/${locale}/about/GB-BOTC`);
       expect(urls).toContain(`${origin}/${locale}/about/Brazilian`);
-      expect(urls).toContain(`${origin}/${locale}/about/VG`);
-      expect(urls).toContain(`${origin}/${locale}/about/VI`);
+      expect(urls).not.toContain(`${origin}/${locale}/about/VG`);
+      expect(urls).not.toContain(`${origin}/${locale}/about/VI`);
       expect(urls).not.toContain(`${origin}/${locale}/about/Virgin_Islander`);
       expect(urls).toContain(`${origin}/${locale}/about/Sri_Lankan`);
     }

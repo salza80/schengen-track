@@ -1,8 +1,8 @@
 class Person < ApplicationRecord
+  self.ignored_columns += %w[nationality_id]
   include GuestCalculatorCapacity
   belongs_to :passport_category, optional: true
   belongs_to :user
-  belongs_to :nationality, class_name: 'Country', foreign_key: :nationality_id, optional: true
   has_many :visits, dependent: :delete_all
   has_many :visas, dependent: :delete_all
 
@@ -19,35 +19,18 @@ class Person < ApplicationRecord
     [first_name, last_name].compact.join(' ')
   end
 
-  # Before the one-time backfill, only an unambiguous original selection is usable.
   def passport
-    return PassportCatalog.find_by_code(passport_category&.code) if passport_category_id
-    return if legacy_passport_conflict?
-
-    PassportCatalog.from_legacy(nationality&.country_code)
-  end
-
-  def legacy_passport_conflict?
-    is_primary? && user&.nationality_id.present? && nationality_id.present? && user.nationality_id != nationality_id
+    PassportCatalog.find_by_code(passport_category&.code)
   end
 
   def visa_required?
     passport&.visa_required? || false
   end
 
-  # The application can start before the additive migration completes.
-  def tracking_preference
-    self[:visa_tracking_enabled] if has_attribute?(:visa_tracking_enabled)
-  end
-
-  def tracking_attributes
-    has_attribute?(:visa_tracking_enabled) ? { visa_tracking_enabled: tracking_preference } : {}
-  end
-
   def visa_tracking?
     return false unless passport&.tracking_available?
 
-    tracking_preference.nil? ? visa_required? : tracking_preference
+    visa_tracking_enabled.nil? ? visa_required? : visa_tracking_enabled
   end
 
   def freedom_of_movement?

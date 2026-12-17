@@ -3,28 +3,22 @@ require 'test_helper'
 class PassportSelectionTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
 
-  test 'forms opened before deployment still save the passport selected in the browser' do
+  test 'obsolete form fields cannot choose a passport' do
     patch calculator_preferences_path(locale: :en, format: :json), params: { nationality_code: 'GB-BOTC' }
-    assert_response :success
-    assert_equal 'GB-BOTC', session[:calculator_passport_code]
+    assert_response :unprocessable_entity
+    assert_nil session[:calculator_passport_code]
 
     sign_in users(:Sally)
     person = people(:sally_person)
-    patch person_path(person, locale: :en), params: { person: { nationality_code: 'GB-BOTC' } }
+    patch person_path(person, locale: :en), params: { person: { passport_code: 'GB-BOTC', nationality_code: 'US' } }
     assert_equal 'GB-BOTC', person.reload.passport.code
-    patch my_details_path(locale: :en), params: { user: { nationality_code: 'IN' } }
-    assert_equal 'IN', person.reload.passport.code
-    patch "/en/people/#{person.id}/update_nationality", params: { nationality_code: 'UA' }
-    assert_equal 'UA', person.reload.passport.code
-    patch person_path(person, locale: :en), params: { person: { passport_code: 'AU', nationality_code: 'US' } }
-    assert_equal 'AU', person.reload.passport.code
   end
 
   test 'an open registration form overrides the previous anonymous choice' do
     patch calculator_preferences_path(locale: :en), params: { passport_code: 'US' }
     email = "cutover-#{SecureRandom.hex(8)}@example.com"
     post user_registration_path(locale: :en), params: {
-      user: { first_name: 'Guest', last_name: 'Traveller', email: email, nationality_code: 'GB-BOTC',
+      user: { first_name: 'Guest', last_name: 'Traveller', email: email, passport_code: 'GB-BOTC',
               password: 'password123', password_confirmation: 'password123' }
     }
     assert_redirected_to private_visits_path(locale: :en)
@@ -34,7 +28,7 @@ class PassportSelectionTest < ActionDispatch::IntegrationTest
   test 'returning travellers choose independently and return to the requested calendar' do
     sign_in users(:Sally)
     person = people(:sally_person)
-    person.update!(nationality: nil)
+    person.update!(passport_category: nil)
     trips = person.visits.ids.sort
     2.times do
       get private_days_path(locale: :en, year: 2027, month: 8)
@@ -92,7 +86,7 @@ class PassportSelectionTest < ActionDispatch::IntegrationTest
   test 'unresolved travellers stay blank on name edits and can still choose a passport' do
     sign_in users(:Sally)
     person = people(:sally_person)
-    person.update!(nationality: nil)
+    person.update!(passport_category: nil)
     get edit_person_path(person, locale: :en)
     assert_select '#person_passport_code:not([required]) option[value=""]'
     patch person_path(person, locale: :en), params: { person: { first_name: 'Edited', passport_code: '' } }
@@ -106,7 +100,7 @@ class PassportSelectionTest < ActionDispatch::IntegrationTest
   test 'switching to an unresolved traveller on Calendar keeps the requested date through confirmation' do
     sign_in users(:Sally)
     other = people(:sally_person_alt)
-    other.update!(nationality: nil)
+    other.update!(passport_category: nil)
     calendar = private_days_url(locale: :de, year: 2027, month: 8, day: 14)
     get calendar
     post set_current_person_path(other, locale: :de), headers: { 'HTTP_REFERER' => calendar }
@@ -122,27 +116,22 @@ class PassportSelectionTest < ActionDispatch::IntegrationTest
     assert_equal 'GB-BOTC', other.reload.passport.code
   end
 
-  test 'changing the primary traveller cannot resolve a legacy conflict by accident' do
+  test 'changing primary preserves both a blank and an explicit passport' do
     sign_in users(:Sally)
     primary = people(:sally_person)
-    primary.update!(nationality: countries(:USA))
+    primary.update!(passport_category: nil)
     other = people(:sally_person_alt)
-    post make_primary_person_path(other, locale: :en)
-    assert_redirected_to edit_person_path(primary, locale: :en)
-    assert_nil primary.reload.passport
-    assert primary.is_primary?
-    primary.update!(passport_category: PassportCategory.resolve('GB-BOTC'))
-    other.update!(nationality: countries(:USA))
+    other.update!(passport_category: PassportCategory.resolve('GB-BOTC'))
     post make_primary_person_path(other, locale: :en)
     assert other.reload.is_primary?
-    assert_equal 'US', other.passport.code
-    assert_equal 'GB-BOTC', primary.reload.passport.code
+    assert_equal 'GB-BOTC', other.passport.code
+    assert_nil primary.reload.passport
   end
 
   test 'confirming a passport from the visa page works without a referrer' do
     sign_in users(:Sally)
     person = people(:sally_person)
-    person.update!(nationality: nil)
+    person.update!(passport_category: nil)
     get private_visas_path(locale: :en)
     assert_select '#required_passport'
     patch update_passport_person_path(person, locale: :en),
@@ -176,7 +165,6 @@ class PassportSelectionTest < ActionDispatch::IntegrationTest
       visit: { entry_date: '2027-03-01', exit_date: '2027-03-02', country_id: countries(:Germany).id }
     }
     person = Person.find(session[:current_person_id])
-    assert_nil person.nationality_id
     assert_equal 'GB-BOTC', person.passport.code
   end
 end

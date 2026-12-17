@@ -368,7 +368,7 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
       password: 'password',
       first_name: 'Guest',
       last_name: 'User',
-      nationality: countries(:India)
+      initial_passport: passport_categories(:passport_IN)
     )
     import_guest_calculation(guest)
     get private_visits_path(locale: :en, open: 'trip')

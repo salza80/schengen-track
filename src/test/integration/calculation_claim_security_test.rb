@@ -127,7 +127,7 @@ class CalculationClaimSecurityTest < ActionDispatch::IntegrationTest
 
   test 'confirmation preserves existing guest travelers in a fresh private identity' do
     existing = import_guest_calculation(create_source(first_name: 'Existing'))
-    existing.people.create!(first_name: 'Companion', last_name: 'Traveler', nationality: countries(:USA))
+    existing.people.create!(first_name: 'Companion', last_name: 'Traveler', passport_category: passport_categories(:passport_US))
     get calculation_link_path(@token)
     assert_equal existing.id, session[:guest_user_id]
     post claim_calculation_path, params: { token: @token, authenticity_token: form_csrf }
@@ -214,7 +214,7 @@ class CalculationClaimSecurityTest < ActionDispatch::IntegrationTest
 
   def create_source(first_name: 'Source')
     User.create!(guest: true, email: "source_#{SecureRandom.hex(8)}@example.com", password: 'password123',
-                 first_name: first_name, last_name: 'Traveler', nationality: countries(:USA)).tap do |guest|
+                 first_name: first_name, last_name: 'Traveler', initial_passport: passport_categories(:passport_US)).tap do |guest|
       person = guest.people.find_by!(is_primary: true)
       person.visits.create!(country: countries(:Germany), entry_date: '2027-01-01', exit_date: '2027-01-05')
       person.visas.create!(visa_type: 'S', no_entries: 0, start_date: '2027-01-01', end_date: '2027-06-01')

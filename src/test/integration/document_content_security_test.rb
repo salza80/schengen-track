@@ -8,7 +8,7 @@ class DocumentContentSecurityTest < ActionDispatch::IntegrationTest
   { visits: 'visits_bundle', days: 'calendar_bundle', visas: 'visits_bundle' }.each do |route, bundle|
     test "missing passport prompt on #{route} authorizes the core and #{bundle} scripts" do
       sign_in users(:Sally)
-      people(:sally_person).update!(passport_category: nil, nationality: nil)
+      people(:sally_person).update!(passport_category: nil)
 
       get "/en/my/#{route}"
       assert_response :success

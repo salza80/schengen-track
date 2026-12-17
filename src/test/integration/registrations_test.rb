@@ -19,7 +19,7 @@ class RegistrationsTest < ActionDispatch::IntegrationTest
     account = User.create!(
       first_name: 'Existing',
       last_name: 'Account',
-      nationality: countries(:Australia),
+      initial_passport: passport_categories(:passport_AU),
       email: "hint-clear-#{SecureRandom.hex(8)}@example.com",
       password: 'password123'
     )
@@ -37,14 +37,14 @@ class RegistrationsTest < ActionDispatch::IntegrationTest
     account = User.create!(
       first_name: 'Existing',
       last_name: 'Account',
-      nationality: countries(:Australia),
+      initial_passport: passport_categories(:passport_AU),
       email: "existing_#{SecureRandom.hex(8)}@example.com",
       password: 'password123'
     )
     guest = User.create!(
       first_name: 'Guest',
       last_name: 'Traveller',
-      nationality: countries(:India),
+      initial_passport: passport_categories(:passport_IN),
       email: "guest_#{SecureRandom.hex(8)}@example.com",
       password: 'password',
       guest: true
@@ -58,7 +58,7 @@ class RegistrationsTest < ActionDispatch::IntegrationTest
     guest_companion = guest.people.create!(
       first_name: 'Guest',
       last_name: 'Companion',
-      nationality: countries(:Australia)
+      passport_category: passport_categories(:passport_AU)
     )
     guest_companion.visits.create!(
       entry_date: Date.new(2027, 2, 10),
@@ -112,7 +112,7 @@ class RegistrationsTest < ActionDispatch::IntegrationTest
     account = User.create!(
       first_name: 'Existing',
       last_name: 'Facebook',
-      nationality: countries(:Australia),
+      initial_passport: passport_categories(:passport_AU),
       email: "facebook_#{SecureRandom.hex(8)}@example.com",
       password: 'password123',
       provider: 'facebook',
@@ -121,7 +121,7 @@ class RegistrationsTest < ActionDispatch::IntegrationTest
     guest = User.create!(
       first_name: 'Facebook',
       last_name: 'Guest',
-      nationality: countries(:India),
+      initial_passport: passport_categories(:passport_IN),
       email: "guest_#{SecureRandom.hex(8)}@example.com",
       password: 'password',
       guest: true
@@ -181,7 +181,7 @@ class RegistrationsTest < ActionDispatch::IntegrationTest
     guest = User.create!(
       first_name: 'Guest',
       last_name: 'User',
-      nationality: countries(:India),
+      initial_passport: passport_categories(:passport_IN),
       email: "guest_#{SecureRandom.hex(8)}@example.com",
       password: 'password',
       guest: true
@@ -227,7 +227,7 @@ class RegistrationsTest < ActionDispatch::IntegrationTest
     }
 
     assert_redirected_to private_visits_path(locale: :en)
-    assert_equal countries(:Australia), User.find_by!(email: email).nationality
+    assert_equal 'AU', User.find_by!(email: email).people.find_by!(is_primary: true).passport.code
     follow_redirect!
     assert_response :success
     assert_select '#personDropdown .person-name', text: 'Catalog User'
@@ -237,7 +237,7 @@ class RegistrationsTest < ActionDispatch::IntegrationTest
     guest = User.create!(
       first_name: 'Guest',
       last_name: 'User',
-      nationality: countries(:India),
+      initial_passport: passport_categories(:passport_IN),
       email: "guest_#{SecureRandom.hex(8)}@example.com",
       password: 'password',
       guest: true
@@ -260,7 +260,7 @@ class RegistrationsTest < ActionDispatch::IntegrationTest
     }
 
     assert_response :redirect
-    assert_equal countries(:Australia), User.find_by!(email: email).nationality
+    assert_equal 'AU', User.find_by!(email: email).people.find_by!(is_primary: true).passport.code
   end
 
   test 'new user registers and inherits guest user data' do
@@ -268,7 +268,7 @@ class RegistrationsTest < ActionDispatch::IntegrationTest
     guest = User.create!(
       first_name: 'Guest',
       last_name: 'User',
-      nationality_id: countries(:India).id,
+      initial_passport: passport_categories(:passport_IN),
       email: "guest_#{SecureRandom.hex(8)}@example.com",
       password: 'password',
       guest: true
@@ -294,7 +294,7 @@ class RegistrationsTest < ActionDispatch::IntegrationTest
     new_user = User.create!(
       first_name: 'Test',
       last_name: 'Signup',
-      nationality_id: countries(:Australia).id,
+      initial_passport: passport_categories(:passport_AU),
       email: unique_email,
       password: 'password123',
       password_confirmation: 'password123'
@@ -341,7 +341,7 @@ class RegistrationsTest < ActionDispatch::IntegrationTest
     guest = User.create!(
       first_name: 'Primary',
       last_name: 'Guest',
-      nationality: countries(:India),
+      initial_passport: passport_categories(:passport_IN),
       email: "multi-person-guest-#{SecureRandom.hex(8)}@example.com",
       password: 'password',
       guest: true
@@ -356,7 +356,7 @@ class RegistrationsTest < ActionDispatch::IntegrationTest
     companion = guest.people.create!(
       first_name: 'Travel', visa_tracking_enabled: true,
       last_name: 'Companion',
-      nationality: countries(:Australia)
+      passport_category: passport_categories(:passport_AU)
     )
     companion.visits.create!(
       entry_date: Date.new(2027, 2, 1),
@@ -396,9 +396,9 @@ class RegistrationsTest < ActionDispatch::IntegrationTest
     assert_equal countries(:Germany), account_primary.visits.first.country
 
     copied_companion = account.people.find_by!(first_name: 'Travel', last_name: 'Companion')
-    assert_equal false, account_primary.tracking_preference
-    assert copied_companion.tracking_preference
-    assert_equal countries(:Australia), copied_companion.nationality
+    assert_equal false, account_primary.visa_tracking_enabled
+    assert copied_companion.visa_tracking_enabled
+    assert_equal 'AU', copied_companion.passport.code
     assert_not copied_companion.is_primary?
     assert_equal 1, copied_companion.visits.count
     assert_equal countries(:Croatia), copied_companion.visits.first.country
@@ -520,7 +520,7 @@ class RegistrationsTest < ActionDispatch::IntegrationTest
     user = User.new(
       first_name: 'Test',
       last_name: 'NoPerson',
-      nationality_id: countries(:Australia).id,
+      initial_passport: passport_categories(:passport_AU),
       email: "no_person_#{SecureRandom.hex(8)}@example.com",
       password: 'password123',
       password_confirmation: 'password123',
@@ -555,9 +555,7 @@ class RegistrationsTest < ActionDispatch::IntegrationTest
     assert_not_nil person, "Person should exist"
     assert_equal 'Test', person.first_name
     assert_equal 'NoPerson', person.last_name
-    assert_nil person.nationality_id
     assert_nil person.passport
-    assert_equal countries(:Australia).id, user.nationality_id
     get private_visits_path(locale: :en)
     assert_select '#required_passport'
     assert person.is_primary, "Person should be marked as primary"

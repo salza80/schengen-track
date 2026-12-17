@@ -2,17 +2,15 @@ require 'test_helper'
 
 class CountryTest < ActiveSupport::TestCase
 
-  test 'country reads before the migration can use the generated passport flag' do
-    country = countries(:Australia)
-    country.update!(country_code: 'UA')
-    assert Country.select(:country_code).find(country.id).biometric_required
-    refute country.biometric_required
+  test 'obsolete fields are invisible even before the database drop' do
+    assert_empty Country.column_names & %w[visa_required biometric_required nationality additional_visa_waiver]
+    [User, Person].each { |model| refute_includes model.column_names, 'nationality_id' }
   end
 
   test 'should have the necessary required validators' do
     a = Country.new
     assert a.invalid?
-    assert_equal [:continent, :country_code, :name, :visa_required, :EU_member_state, :additional_visa_waiver], a.errors.attribute_names
+    assert_equal [:continent, :country_code, :name, :EU_member_state], a.errors.attribute_names
   end
 
   test 'should return false to schengen? if no schengen start_date' do

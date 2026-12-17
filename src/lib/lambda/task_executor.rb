@@ -24,9 +24,6 @@ module Lambda
           { success: true }
         when 'guest_cleanup'
           guest_cleanup(event)
-        when 'fix_people_migration'
-          run_rake('db:fix_people_migration')
-          { success: true }
         else
           raise ArgumentError, "Unsupported command: #{command}"
         end
@@ -53,23 +50,12 @@ module Lambda
             end
 
             log_task_message("Starting database migrations (attempt #{attempt})")
-            attempt_logs.concat(migrate_with_reports)
+            run_rake('db:migrate')
             log_task_message("Database migrations completed (attempt #{attempt})")
             attempt_logs
           end
         end
         { success: true, logs: logs.compact }
-      end
-
-      def migrate_with_reports
-        reports = []
-        subscriber = lambda do |_name, _start, _finish, _id, payload|
-          reports << "Passport backfill: #{payload.fetch(:totals).to_json}"
-        end
-        ActiveSupport::Notifications.subscribed(subscriber, 'passport_backfill.migration') do
-          run_rake('db:migrate')
-        end
-        reports
       end
 
       def guest_cleanup(event)

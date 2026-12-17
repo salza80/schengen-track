@@ -5,7 +5,7 @@ class DaysHelperTest < ActionView::TestCase
   include DaysHelper
 
   test 'freedom of movement tooltips explain the exemption without a false allowance' do
-    person = Person.new(nationality: countries(:Germany))
+    person = Person.new(passport_category: passport_categories(:passport_DE))
     trip = Visit.new(country: countries(:Germany), entry_date: '2027-01-01', exit_date: '2027-04-01')
     day = Schengen::Days::Calculator.new(person, visits: [trip]).find_by_date(Date.new(2027, 4, 1))
     I18n.available_locales.each do |locale|

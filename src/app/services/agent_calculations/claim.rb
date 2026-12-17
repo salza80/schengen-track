@@ -46,7 +46,6 @@ module AgentCalculations
             guest: true, email: "guest_#{SecureRandom.hex(16)}@example.com",
             password: Devise.friendly_token[0, 20],
             first_name: primary_profile.first_name, last_name: primary_profile.last_name,
-            nationality: primary_profile.passport && primary_profile.nationality,
             initial_passport: primary_profile.passport_category
           )
           target.copy_from(profile)
@@ -73,8 +72,7 @@ module AgentCalculations
       source.people.order(is_primary: :desc, id: :asc).each do |original|
         person = target.people.create!(
           first_name: original.first_name, last_name: original.last_name,
-          nationality_id: original.passport && original.nationality_id,
-          **original.tracking_attributes,
+          visa_tracking_enabled: original.visa_tracking_enabled,
           passport_category_id: original.passport_category_id, is_primary: false
         )
         selected ||= person

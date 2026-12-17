@@ -132,7 +132,7 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
     other = @person.user.people.create!(first_name: 'Other', passport_category: PassportCategory.resolve('UA'))
     assert @person.visa_tracking?
     change('UA')
-    assert_nil @person.tracking_preference
+    assert_nil @person.visa_tracking_enabled
     refute @person.visa_tracking?
     change('UA', '1')
     assert @person.visa_tracking?
@@ -140,7 +140,7 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
     %w[US DE].each do |code|
       change(code, '0')
       refute @person.visa_tracking?
-      assert @person.tracking_preference
+      assert @person.visa_tracking_enabled
       get new_visa_path(locale: :en, format: :json)
       assert_response :forbidden
     end
@@ -150,7 +150,7 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
     assert_response :redirect
     change('US')
     change('IN')
-    assert_equal false, @person.tracking_preference
+    assert_equal false, @person.visa_tracking_enabled
     refute @person.visa_tracking?
   end
 
@@ -246,7 +246,7 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_entity
     assert_select '#user_passport_code option[selected][value=UA]'
     assert_select '[data-tracking-control] input[type=hidden][value="1"]:not([disabled])'
-    assert_nil @person.reload.tracking_preference
+    assert_nil @person.reload.visa_tracking_enabled
   end
 
   test 'claims retain the guest preference without changing the account holder' do
@@ -257,7 +257,7 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
     record.update_column(:no_entries, -1)
     result = AgentCalculations::Claim.new(token: source.signed_id(purpose: :agent_calculation),
                                           guest: nil, account: @person.user).call
-    assert_equal false, result.person.reload.tracking_preference
+    assert_equal false, result.person.reload.visa_tracking_enabled
     copied = result.person.visas.sole
     assert_nil copied.entry_limit
     refute copied.update(no_entries: -2)

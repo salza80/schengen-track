@@ -14,7 +14,7 @@ class CalculatorReadOnlyTest < ActionDispatch::IntegrationTest
   test 'guest calculator navigation also preserves out-of-range records' do
     delete destroy_user_session_path(locale: :en)
     source = User.create!(guest: true, email: "read_guest_#{SecureRandom.hex(8)}@example.com", password: 'password123',
-                          first_name: 'Guest', last_name: 'Traveler', nationality: countries(:USA))
+                          first_name: 'Guest', last_name: 'Traveler', initial_passport: passport_categories(:passport_US))
     guest = import_guest_calculation(source)
     @person = guest.people.find_by!(is_primary: true)
     legacy_visit(Date.today - 21.years)

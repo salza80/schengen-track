@@ -24,8 +24,6 @@ class PassportCatalog
       links = GuidanceLinks.parse(guidance, passports: @passports, countries: @countries, sources: @sources.values)
       @guidance = links.group_by { |link| link.fetch('passport_code') }
       @revision = Digest::SHA256.hexdigest(JSON.generate([countries, rows, rules, links]))
-      legacy = rows.filter_map { |row| row['legacy_code'] }
-      raise 'Duplicate legacy passport mapping' unless legacy.uniq == legacy
     end
 
     def build
@@ -39,9 +37,7 @@ class PassportCatalog
         requirement = row.fetch('requirement')
         movement = { 'true' => true, 'false' => false }.fetch(row.fetch('freedom_of_movement'))
         ids = row.fetch('conditions').to_s.split
-        legacy = row.fetch('legacy_code')
         raise "Invalid passport code #{code}" unless code.match?(/\A[A-Z]{2}(?:-[A-Z]{2,4})?\z/)
-        raise "Invalid legacy code #{legacy}" if legacy && (code != legacy || !@countries.key?(legacy))
         raise "Invalid requirement for #{code}" unless REQUIREMENTS.include?(requirement)
         raise "Conflicting movement for #{code}" if movement != (requirement == 'not_applicable')
         raise "Invalid conditions for #{code}" if ids.uniq != ids || (ids.any? && requirement != 'conditional')
@@ -53,7 +49,7 @@ class PassportCatalog
           raise "MCP and Guide passport labels differ for #{code}"
         end
 
-        { code: code, name: name, legacy_code: legacy,
+        { code: code, name: name,
           guide_slug: @countries.dig(code, :guide_slug) || code,
           freedom_of_movement: movement, requirement: requirement,
           guidance: @guidance.fetch(code, []).group_by { |link| link.fetch('category') },

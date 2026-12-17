@@ -75,6 +75,19 @@ class PublicPageSessionTest < ActionDispatch::IntegrationTest
     refute_match(/has_calculator_session=;.*max-age=0/, response_cookie_headers)
   end
 
+  test 'a guest menu reads the account, travellers and passports once each' do
+    establish_guest_session
+    assert_menu_query_count
+  end
+
+  test 'switching traveller reuses the loaded signed-in menu and passport records' do
+    sign_in users(:Sally)
+    other = people(:sally_person_alt)
+    post set_current_person_path(other, locale: :en)
+    assert_menu_query_count
+    assert_includes response.parsed_body.fetch('html'), "/en/people/#{other.id}/update_passport"
+  end
+
   test 'existing guests receive only their own menu and stale sessions create nothing' do
     guest = establish_guest_session
     person = guest.people.first
@@ -195,6 +208,13 @@ class PublicPageSessionTest < ActionDispatch::IntegrationTest
 
   private
 
+  def assert_menu_query_count
+    ActiveRecord::Base.connection.clear_query_cache
+    queries = capture_database_queries { get '/en/session_header' }
+    assert_response :success
+    assert_equal 3, queries.size, queries.inspect
+  end
+
   def establish_guest_session
     guest = User.create!(
       guest: true,
@@ -202,7 +222,7 @@ class PublicPageSessionTest < ActionDispatch::IntegrationTest
       password: 'password',
       first_name: 'Guest',
       last_name: 'User',
-      nationality: countries(:USA)
+      initial_passport: passport_categories(:passport_US)
     )
     guest = import_guest_calculation(guest)
     follow_redirect!

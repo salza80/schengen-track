@@ -14,7 +14,7 @@ class RollingWindowContractTest < ActiveSupport::TestCase
 
   test 'the Commission planning examples release actual historical days at the correct boundary' do
     calc = calculate([['2024-01-01', '2024-01-10', :Germany], ['2024-03-01', '2024-03-30', :Germany],
-                      ['2024-05-01', '2024-06-09', :Germany]], nationality: :India)
+                      ['2024-05-01', '2024-06-09', :Germany]], passport: :passport_IN)
     { '2024-06-19' => 20, '2024-08-07' => 20, '2024-08-08' => 50, '2024-09-08' => 90 }.each do |date, expected|
       assert_equal expected, calc.maximum_stay_from(Date.iso8601(date)), date
     end
@@ -66,15 +66,15 @@ class RollingWindowContractTest < ActiveSupport::TestCase
     calc = calculate([])
     assert_empty calc.calculated_days
     assert_equal 90, calc.maximum_stay_from(Date.new(2027, 4, 1))
-    calc = calculate([['2027-01-01', '2027-07-01', :Germany]], nationality: :Germany)
+    calc = calculate([['2027-01-01', '2027-07-01', :Germany]], passport: :passport_DE)
     assert_nil calc.maximum_stay_from(Date.new(2027, 4, 1))
     assert_equal 0, calc.find_by_date(Date.new(2027, 4, 1)).schengen_days_count
   end
 
   private
 
-  def calculate(rows, nationality: :Australia)
-    person = Person.new(nationality: countries(nationality))
+  def calculate(rows, passport: :passport_AU)
+    person = Person.new(passport_category: passport_categories(passport))
     records = rows.map do |entry, exit, country|
       Visit.new(person: person, country: countries(country), entry_date: entry, exit_date: exit)
     end

@@ -393,9 +393,13 @@ def xml_text(record: ET.Element, tag: str) -> str:
 
 
 def track_ga_event(event_name: str, params: dict[str, Any]) -> None:
-    measurement_id = os.environ.get("GA_MEASUREMENT_ID", "G-E9CCZDHLJF")
+    if os.environ.get("GA_ENABLED") != "true":
+        return
+    measurement_id = os.environ.get("GA_MEASUREMENT_ID", "").strip()
+    if not measurement_id:
+        return
     api_secret = ga_api_secret()
-    if not measurement_id or not api_secret:
+    if not api_secret:
         return
 
     payload = {

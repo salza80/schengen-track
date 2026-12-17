@@ -9,9 +9,8 @@ Production uses [AWS Systems Manager Parameter Store](../deployment/docs/aws-set
 - `bin/dev` regenerates country catalogues and sitemaps before starting Rails. Restart it after editing
   country data or translations. Run `bundle exec rails country_catalog:sitemaps` before
   starting Rails by another route.
-- Use `db:prepare` to initialize or migrate your local database. Reserve `db:seed` for
-  disposable data because it deletes existing people, users, countries, and continents before
-  loading seed data.
+- Use `db:prepare` to initialize or migrate your local database. Seeding uses the same
+  reference import as deployment and adds a sample traveller only in an empty development database.
 - If precompiled assets hide local changes, run `bundle exec rails assets:clobber` from `src`.
 
 ## Country data and translations

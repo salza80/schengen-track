@@ -27,7 +27,7 @@ Use the prefix for the target environment, `/scheng/staging/` or
 | `secrets/db_pooler_url` | Pooled Neon connection for Rails HTTP requests |
 | `secrets/db_direct_url` | Direct Neon connection for Ops Lambda tasks |
 | `secrets/rails_master_key`, `secrets/secret_key_base`, `secrets/facebook_secret`, `secrets/brevo_password` | Rails boot |
-| `secrets/ga_api_secret`, `secrets/schengen_agent_auth_header` | Loaded on demand for Analytics and agent requests |
+| `secrets/ga_api_secret`, `secrets/schengen_agent_auth_header` | Loaded on demand for Analytics (production only) and agent requests |
 
 CDK passes secret parameter names to Lambda. The function loads the values at
 runtime using grants scoped to the required parameters.

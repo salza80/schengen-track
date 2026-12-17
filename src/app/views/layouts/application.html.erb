@@ -88,6 +88,9 @@
       <%= trusted_javascript_tag 'landing_example' %>
     <% end %>
   <% end %>
+  <% if (measurement_id = AppConfig.google_analytics_measurement_id) %>
+    <meta name="ga-measurement-id" content="<%= measurement_id %>">
+  <% end %>
   <%= csrf_meta_tags unless @public_static_page %>
   <%= csp_meta_tag unless @public_static_page %>
 

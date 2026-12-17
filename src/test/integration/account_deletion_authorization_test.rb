@@ -93,7 +93,7 @@ class AccountDeletionAuthorizationTest < ActionDispatch::IntegrationTest
 
   def establish_calculation_guest
     source = User.create!(guest: true, email: "delete_guest_#{SecureRandom.hex(8)}@example.com", password: 'password123',
-                          first_name: 'Guest', last_name: 'Traveler', nationality: countries(:USA))
+                          first_name: 'Guest', last_name: 'Traveler', initial_passport: passport_categories(:passport_US))
     person = source.people.find_by!(is_primary: true)
     person.visits.create!(country: countries(:Germany), entry_date: '2027-01-01', exit_date: '2027-01-05')
     person.visas.create!(visa_type: 'S', start_date: '2027-01-01', end_date: '2027-06-01', no_entries: 0)

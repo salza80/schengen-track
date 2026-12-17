@@ -20,7 +20,7 @@ class CountryCatalog
         I18n.available_locales.each do |locale|
           payload = I18n.with_locale(locale) do
             {
-              version: 6,
+              version: 7,
               eu_visa_policy: passports.official_guidance_url,
               passport_revision: passports.revision,
               passports: passports.build,
@@ -48,23 +48,12 @@ class CountryCatalog
             base_name: record.at_xpath('name').text,
             base_nationality: record.at_xpath('nationality').text,
             schengen_start_date: record.at_xpath('schengen_start_date').text.presence,
-            EU_member_state: boolean_value(record, 'EU_memeber_state'),
-            visa_required: record.at_xpath('visa_required').text,
-            biometric_required: record.at_xpath('biometric_required')&.text == 'true',
-            additional_visa_waiver: boolean_value(record, 'additional_visa_waiver')
+            EU_member_state: boolean_value(record, 'EU_memeber_state')
           }
         end
 
         codes = countries.pluck(:country_code)
         raise 'Invalid or duplicate country codes' unless codes.uniq == codes && codes.all? { |code| code.match?(/\A[A-Z]{2}\z/) }
-
-        countries.each do |country|
-          flag = country.fetch(:visa_required)
-          raise "Invalid visa classification for #{country[:country_code]}" unless %w[A F P V].include?(flag)
-          if country[:biometric_required] && flag != 'A'
-            raise "Biometric exemption requires an exempt country: #{country[:country_code]}"
-          end
-        end
 
         # Keep established URLs unless the demonym is missing or shared.
         counts = countries.pluck(:base_nationality).tally
@@ -84,7 +73,6 @@ class CountryCatalog
         code = country.fetch(:country_code)
         country.merge(
           name: I18n.t("#{code}_name", default: country.fetch(:base_name)),
-          localized_nationality: I18n.t("#{code}_nationality", default: country.fetch(:base_nationality)),
           nationality_plural: I18n.t("#{code}_nationality_plural", default: country.fetch(:base_nationality))
         )
       end

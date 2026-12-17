@@ -115,11 +115,15 @@ export class HttpApiConstruct extends Construct {
 
     // Request-only configuration belongs on the HTTP API Lambda, not the
     // administrative Ops Lambda.
+    // Staging runs Rails in production mode as well. Only the live site gets analytics.
+    const analytics = customDomain === 'schengen-calculator.com' ? {
+      environment: { GA_ENABLED: 'true', GA_MEASUREMENT_ID: 'G-E9CCZDHLJF', GA_API_SECRET_PARAM: gaApiSecretParamName },
+      secretArn: gaApiSecretParamArn,
+    } : undefined;
     const apiContainerEnvironment = {
       ...railsBootEnvironment,
       DB_URL_PARAM: pooledDbUrlParamName,
-      GA_MEASUREMENT_ID: 'G-E9CCZDHLJF',
-      GA_API_SECRET_PARAM: gaApiSecretParamName,
+      ...analytics?.environment,
       SCHENGEN_AGENT_AUTH_PARAM: agentAuthParamName,
     };
 
@@ -156,7 +160,7 @@ export class HttpApiConstruct extends Construct {
       effect: iam.Effect.ALLOW,
       actions: ['ssm:GetParameter', 'ssm:GetParameters'],
       resources: [
-        gaApiSecretParamArn,
+        ...(analytics ? [analytics.secretArn] : []),
         agentAuthParamArn,
         pooledDbUrlParamArn,
         ...runtimeSecretParamArns,
@@ -196,8 +200,7 @@ export class HttpApiConstruct extends Construct {
       domain: customDomain,
       agentAuthParamName,
       agentAuthParamArn,
-      googleAnalyticsApiSecretParamName: gaApiSecretParamName,
-      googleAnalyticsApiSecretParamArn: gaApiSecretParamArn,
+      analytics,
     });
 
     const sslCertificateArn = props.sslArn;

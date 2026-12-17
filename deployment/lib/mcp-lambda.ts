@@ -12,8 +12,7 @@ export interface McpLambdaConstructProps {
   domain: string;
   agentAuthParamName: string;
   agentAuthParamArn: string;
-  googleAnalyticsApiSecretParamName: string;
-  googleAnalyticsApiSecretParamArn: string;
+  analytics?: { environment: Record<string, string>; secretArn: string };
 }
 
 export class McpLambdaConstruct extends Construct {
@@ -48,8 +47,7 @@ export class McpLambdaConstruct extends Construct {
         SCHENGEN_AGENT_AUTH_PARAM: props.agentAuthParamName,
         SCHENGEN_MCP_MAX_REQUEST_BYTES: '65536',
         SCHENGEN_MCP_UPSTREAM_TIMEOUT_SECONDS: '10',
-        GA_MEASUREMENT_ID: 'G-E9CCZDHLJF',
-        GA_API_SECRET_PARAM: props.googleAnalyticsApiSecretParamName,
+        ...props.analytics?.environment,
       },
       timeout: cdk.Duration.seconds(30),
       tracing: lambda.Tracing.ACTIVE,
@@ -59,7 +57,7 @@ export class McpLambdaConstruct extends Construct {
       effect: iam.Effect.ALLOW,
       actions: ['ssm:GetParameter'],
       resources: [
-        props.googleAnalyticsApiSecretParamArn,
+        ...(props.analytics ? [props.analytics.secretArn] : []),
         props.agentAuthParamArn,
       ],
     }));

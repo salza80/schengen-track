@@ -145,9 +145,9 @@ class PublicPageCalculatorCacheTest < ActionDispatch::IntegrationTest
       password: 'password',
       first_name: 'Cache',
       last_name: 'Guest',
-      nationality: countries(:India)
+      initial_passport: passport_categories(:passport_IN)
     )
-    guest.people.create!(first_name: 'Cache', last_name: 'Guest', nationality: countries(:India), is_primary: true)
+    guest.people.create!(first_name: 'Cache', last_name: 'Guest', passport_category: passport_categories(:passport_IN), is_primary: true)
     import_guest_calculation(guest)
     follow_redirect!
     assert_private_response
@@ -181,12 +181,12 @@ class PublicPageCalculatorCacheTest < ActionDispatch::IntegrationTest
       password: 'password',
       first_name: 'Cache',
       last_name: 'Guest',
-      nationality: countries(:Australia)
+      initial_passport: passport_categories(:passport_AU)
     )
     guest_person = guest.people.create!(
       first_name: 'Cache',
       last_name: 'Guest',
-      nationality: countries(:Australia),
+      passport_category: passport_categories(:passport_AU),
       is_primary: true
     )
     guest_person.visits.create!(

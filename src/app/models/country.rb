@@ -1,27 +1,9 @@
 class Country < ApplicationRecord
-  has_many :users
+  self.ignored_columns += %w[visa_required biometric_required additional_visa_waiver nationality]
   has_many :visits
   belongs_to :continent
-  validates :country_code, :name, :continent, :visa_required, presence: true
-  validates_inclusion_of :EU_member_state,
-                         :additional_visa_waiver,
-                         :biometric_required,
-                         in: [true, false]
-
-  # The release workflow switches Lambda versions before the column is added.
-  def biometric_required
-    return self[:biometric_required] if has_attribute?(:biometric_required)
-
-    CountryCatalog.find_by_code(country_code)&.biometric_required || false
-  end
-
-  def self.outside_schengen
-    where('visa_required <> :free', free: 'F')
-  end
-
-  def self.order_by_name
-    order(:name)
-  end
+  validates :country_code, :name, :continent, presence: true
+  validates_inclusion_of :EU_member_state, in: [true, false]
 
   def name
     return self[:name] if I18n.locale == :en
@@ -33,40 +15,9 @@ class Country < ApplicationRecord
     translated_value_for(key, locale) || translated_value_for(key, I18n.default_locale) || self[:name]
   end
 
-  def nationality_translated
-    return self[:nationality] if I18n.locale == :en
-
-    key = "#{country_code}_nationality"
-    translated_value_for(key, I18n.locale) || translated_value_for(key, I18n.default_locale) || self[:nationality]
-  end
-
-  def nationality_english
-    return nationality
-  end
-
-  def nationality_plural
-    key = "#{country_code}_nationality_plural"
-    translated_value_for(key, I18n.locale) || translated_value_for(key, I18n.default_locale) || name
-  end
-
   def schengen?(use_date = Time.now)
     return false if schengen_start_date.nil?
     schengen_start_date <= use_date
-  end
-
-  def visa_required_desc
-    case  visa_required
-    when 'F'
-      return 'Freedom of Movement'
-    when 'A'
-      return 'Automatic Schengen Visa'
-    when 'P'
-      return 'Depends on passport nationality'
-    when 'V'
-      return 'Visa Required'
-    else
-      return nil
-    end
   end
 
   private

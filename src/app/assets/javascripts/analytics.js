@@ -3,7 +3,7 @@
 (function(window, document, $) {
   'use strict';
 
-  const measurementId = 'G-E9CCZDHLJF';
+  const measurementId = document.querySelector('meta[name="ga-measurement-id"]')?.content;
   const disableKey = 'ga-disable-' + measurementId;
   let loaded = false;
   let ready = false;
@@ -12,7 +12,7 @@
 
   function analyticsAllowed() {
     const fc = window.googlefc;
-    if (!ready || !fc || !fc.ConsentModePurposeStatusEnum || typeof fc.getGoogleConsentModeValues !== 'function') return false;
+    if (!measurementId || !ready || !fc || !fc.ConsentModePurposeStatusEnum || typeof fc.getGoogleConsentModeValues !== 'function') return false;
     let values;
     try {
       values = fc.getGoogleConsentModeValues();
@@ -28,6 +28,7 @@
   }
 
   function updateAnalytics() {
+    if (!measurementId) return;
     ready = true;
     window[disableKey] = !analyticsAllowed();
     if (window[disableKey] || loaded) return;
@@ -57,7 +58,7 @@
       button.hidden = false;
       button.onclick = function() {
         ready = false;
-        window[disableKey] = true;
+        if (measurementId) window[disableKey] = true;
         window.googlefc.showRevocationMessage();
       };
     });

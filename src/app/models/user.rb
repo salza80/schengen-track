@@ -1,7 +1,7 @@
 class User < ApplicationRecord
+  self.ignored_columns += %w[nationality_id]
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable and :omniauthable
-  belongs_to :nationality, class_name: 'Country', optional: true
   attr_accessor :initial_passport
   has_many :people, dependent: :delete_all
   validates :first_name, :last_name, presence: true
@@ -14,10 +14,6 @@ class User < ApplicationRecord
 
   def full_name
     [first_name, last_name].join(' ').strip
-  end
-
-  def visa_required?
-    people.find_by(is_primary: true)&.visa_required? || false
   end
 
   # Used when a guest registers a new account. The registered user's primary
@@ -34,8 +30,8 @@ class User < ApplicationRecord
     return unless my_primary
 
     User.transaction do
-      unless guest_primary.tracking_preference.nil?
-        my_primary.update!(visa_tracking_enabled: guest_primary.tracking_preference)
+      unless guest_primary.visa_tracking_enabled.nil?
+        my_primary.update!(visa_tracking_enabled: guest_primary.visa_tracking_enabled)
       end
       copy_person_records(guest_primary, my_primary)
 
@@ -45,8 +41,7 @@ class User < ApplicationRecord
         copied_person = people.create!(
           first_name: guest_person.first_name,
           last_name: guest_person.last_name,
-          nationality_id: guest_person.nationality_id,
-          **guest_person.tracking_attributes,
+          visa_tracking_enabled: guest_person.visa_tracking_enabled,
           passport_category_id: guest_person.passport_category_id,
           is_primary: false
         )
@@ -74,7 +69,6 @@ class User < ApplicationRecord
       user.first_name = guest_profile&.first_name || auth.info.first_name || "New"
       user.last_name = guest_profile&.last_name || auth.info.last_name || "User"
       user.initial_passport = guest_profile ? PassportCategory.resolve(guest_profile.passport&.code) : fallback_passport
-      user.nationality = Country.find_by(country_code: user.initial_passport.code) if user.initial_passport
     end
     return user unless user.save
 
@@ -158,7 +152,6 @@ class User < ApplicationRecord
     people.create!(
       first_name: first_name,
       last_name: last_name,
-      nationality_id: nationality_id,
       passport_category: initial_passport,
       is_primary: true
     )

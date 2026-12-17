@@ -16,13 +16,9 @@ from a destination, residence or display name.
    both. For example, see the [Bulgarian](https://www.mfa.bg/en/services-travel/consular-services/travel-bulgaria/visa-bulgaria) and
    [Romanian](https://eviza.mae.ro/QASchengen) sources and the [boundary test](../src/test/models/country_catalog_test.rb).
    See the [calculation rules](calculator.md#allowance-and-stored-history).
-3. Add the name and demonyms in every [countries.*.yml](../src/config/locales/).
-   For Australia the keys are `AU_name`, `AU_nationality` and `AU_nationality_plural`.
+3. Add the name and plural demonym in every [countries.*.yml](../src/config/locales/).
+   For Australia the keys are `AU_name` and `AU_nationality_plural`.
    Check [Guide URLs](#guide-urls-and-sitemaps) before changing an English demonym.
-
-Keep the legacy `visa_required` flag (`A`, `F`, `P` or `V`) for existing consumers.
-The [generator](../src/app/services/country_catalog/generator.rb) only accepts
-`biometric_required=true` with `A`. The passport catalogue owns current visa guidance.
 
 ## Add or change a passport
 
@@ -38,12 +34,11 @@ The [generator](../src/app/services/country_catalog/generator.rb) only accepts
   [passport_conditions.yml](../src/db/data/passport_conditions.yml) and translate
   `passports.notes.<id>` in every locale. A note disappears on its `review_by`
   date. The underlying classification stays in effect.
-- Set `legacy_code` only for an unambiguous match to the same destination code.
-  Otherwise leave it blank and ask the traveller to choose. Update the
+- Update the
   [mapping tests](../src/test/models/passport_catalog_test.rb) for new exclusions
   or variants. Leave the [frozen backfill](../src/db/migrate/20261215130000_backfill_traveller_passports.rb)
   unchanged. Never reuse codes or delete referenced database rows.
-  Keep the legacy fields until [the cleanup](https://github.com/salza80/schengen-track/issues/360).
+  Travellers without a saved passport choose one when they return.
 
 When reviewing an exemption, check [Regulation (EU) 2018/1806, Annexes I and II](https://eur-lex.europa.eu/eli/reg/2018/1806/2025-12-30/eng)
 and later amendments for effective dates and document scope. For example, check

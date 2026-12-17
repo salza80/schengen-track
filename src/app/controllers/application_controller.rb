@@ -44,7 +44,7 @@ class ApplicationController < ActionController::Base
   protect_from_forgery with: :exception
   # skip_before_action :verify_authenticity_token
 
-  helper_method :current_user_or_guest_user, :current_person, :anonymous_calculator?,
+  helper_method :menu_people, :current_user_or_guest_user, :current_person, :anonymous_calculator?,
                 :calculator_passport_selected?, :visa_creation_available?, :visas_tab_available?, :seo_canonical_path,
                 :calculator_visits_path, :calculator_days_path, :calculator_visas_path
 
@@ -111,6 +111,10 @@ class ApplicationController < ActionController::Base
     return @current_user_or_guest_user = nil if public_static_page?
 
     @current_user_or_guest_user = current_user || guest_user
+  end
+
+  def menu_people
+    @menu_people ||= current_user_or_guest_user.people.includes(:passport_category).ordered.to_a
   end
 
   def current_person
@@ -205,28 +209,13 @@ class ApplicationController < ActionController::Base
     return @selected_calculator_passport if defined?(@selected_calculator_passport)
     return @selected_calculator_passport = nil if public_static_page?
 
-    # Every current write clears the old key. If both exist, the previous
-    # release wrote a newer selection during rollback.
-    if session.key?(:calculator_nationality_code)
-      session[:calculator_passport_code] = session.delete(:calculator_nationality_code)
-    end
     @selected_calculator_passport = PassportCatalog.find_by_code(
       session[:calculator_passport_code], locale: route_locale || I18n.default_locale
     )
   end
 
-  # Temporary until #360. A browser tab opened before cutover can still
-  # submit the same passport picker under its former form name.
-  def normalize_passport_form(fields)
-    if request.form_data? && fields.is_a?(ActionController::Parameters) &&
-       !fields.key?(:passport_code) && fields.key?(:nationality_code)
-      fields[:passport_code] = fields.delete(:nationality_code)
-    end
-    fields
-  end
-
   def profile_attributes(scope, person)
-    fields = normalize_passport_form(params.require(scope))
+    fields = params.require(scope)
     attributes = fields.permit(:first_name, :last_name, :passport_code)
     if attributes.key?(:passport_code)
       code = attributes.delete(:passport_code)
@@ -235,7 +224,7 @@ class ApplicationController < ActionController::Base
 
       attributes[:passport_category] = category
     end
-    if fields.key?(:visa_tracking_enabled) && Person.column_names.include?('visa_tracking_enabled')
+    if fields.key?(:visa_tracking_enabled)
       passport = attributes.key?(:passport_category) ? PassportCatalog.find_by_code(category&.code) : person&.passport
       return attributes unless passport&.tracking_available?
 
@@ -248,7 +237,7 @@ class ApplicationController < ActionController::Base
   end
 
   # A partial update may omit the picker. An explicit blank must not silently
-  # retain an existing selection or re-activate a legacy nationality.
+  # retain an existing selection.
   def clearing_passport?(attributes, person)
     attributes.key?(:passport_category) && attributes[:passport_category].nil? && person&.passport.present?
   end
@@ -258,6 +247,7 @@ class ApplicationController < ActionController::Base
   end
 
   def clear_calculator_passport_session
+    # Until this release is the rollback floor, prevent older builds from restoring a stale choice.
     session.delete(:calculator_nationality_id)
     session.delete(:calculator_nationality_code)
     session.delete(:calculator_passport_code)

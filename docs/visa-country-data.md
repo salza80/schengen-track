@@ -18,6 +18,7 @@ from a destination, residence or display name.
    See the [calculation rules](calculator.md#allowance-and-stored-history).
 3. Add the name and both singular and plural demonyms in every [countries.*.yml](../src/config/locales/).
    For Australia the keys are `AU_name`, `AU_nationality` and `AU_nationality_plural`.
+   Keep the XML demonym for English reporting in `countries.nationality` and Guide aliases.
    Check [Guide URLs](#guide-urls-and-sitemaps) before changing an English demonym.
 
 ## Add or change a passport

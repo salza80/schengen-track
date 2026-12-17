@@ -30,10 +30,12 @@ class CountryCatalogTest < ActiveSupport::TestCase
        Visa.order(:id).pluck(:id, :person_id, :start_date, :end_date),
        Person.order(:id).pluck(:id, :user_id, :passport_category_id, :visa_tracking_enabled)]
     end
+    expected_demonyms = CountryCatalog.all(locale: :en).to_h { |entry| [entry.country_code, entry.base_nationality] }
     original = snapshot.call
     2.times do
       CountryCatalog::Importer.call
       assert_equal original, snapshot.call
+      assert_equal expected_demonyms, Country.where(country_code: expected_demonyms.keys).pluck(:country_code, :nationality).to_h
       assert_equal 'GB-BOTC', person.reload.passport.code
       assert_equal PassportCatalog.all.map(&:code).sort, PassportCategory.order(:code).pluck(:code).sort
       assert_equal CountryCatalog.find_by_code('DE').schengen_start_date, countries(:Germany).reload.schengen_start_date

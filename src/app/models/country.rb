@@ -1,5 +1,5 @@
 class Country < ApplicationRecord
-  self.ignored_columns += %w[visa_required biometric_required additional_visa_waiver nationality affiliate_booking_html]
+  self.ignored_columns += %w[visa_required biometric_required additional_visa_waiver affiliate_booking_html]
   has_many :visits
   belongs_to :continent
   validates :country_code, :name, :continent, presence: true

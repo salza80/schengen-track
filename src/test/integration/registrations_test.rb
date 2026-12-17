@@ -1,6 +1,25 @@
 require 'test_helper'
 
 class RegistrationsTest < ActionDispatch::IntegrationTest
+  test 'signup preserves a guest trip that has aged out of the input window' do
+    guest = User.create!(guest: true, first_name: 'Guest', last_name: 'Traveller',
+                         email: 'aged-trip@example.com', password: 'password123',
+                         initial_passport: passport_categories(:passport_AU))
+    start = Visit.allowed_date_range.begin
+    guest.people.sole.visits.create!(country: countries(:Germany), entry_date: start, exit_date: start)
+    travel 1.day do
+      import_guest_calculation(guest)
+      email = 'registered-trip@example.com'
+      post user_registration_path(locale: :en), params: {
+        user: { first_name: 'New', last_name: 'User', email: email, passport_code: 'AU',
+                password: 'password123', password_confirmation: 'password123' }
+      }
+      assert_redirected_to private_visits_path(locale: :en)
+      trip = User.find_by!(email: email).people.sole.visits.sole
+      assert_equal [start, start, countries(:Germany)], [trip.entry_date, trip.exit_date, trip.country]
+    end
+  end
+
   test 'successful email login tracks a user login event' do
     capture_analytics_events do |events|
       post user_session_path(locale: :en), params: {

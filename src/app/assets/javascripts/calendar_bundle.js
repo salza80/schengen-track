@@ -2,6 +2,7 @@
 // Contains calendar-specific functionality for visual interactions,
 // drag-to-select date ranges, and visit management
 
+//= require planner_sticky_offsets
 //= require calendar
 //= require modal_interactions
 //= require calendar_refresh

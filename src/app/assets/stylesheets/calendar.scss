@@ -14,7 +14,7 @@
   border-radius: 0.85rem;
 
   &.sticky-top {
-    top: var(--calendar-header-height, 0px);
+    top: var(--planner-header-height, 0px);
     background: $white !important;
   }
 
@@ -116,7 +116,7 @@
   padding: 0.15rem;
   cursor: pointer;
   transition: border 0.3s ease, transform 0.15s ease, box-shadow 0.15s ease;
-  scroll-margin-block: calc(var(--calendar-header-height, 0px) + var(--calendar-year-nav-height, 0px) + 1rem) 80px;
+  scroll-margin-block: calc(var(--planner-header-height, 0px) + var(--calendar-year-nav-height, 0px) + 1rem) 80px;
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
@@ -285,35 +285,6 @@
 #calendar-day-info-content {
   font-size: 0.9rem;
   line-height: 1.6;
-}
-
-// Calendar sidebar
-.calendar-sidebar {
-  z-index: 50; // Below footer (100)
-  &.sticky-top {
-    z-index: 50;
-  }
-  
-  // Smooth scrolling for sidebar content
-  scrollbar-width: thin;
-  scrollbar-color: rgba(0,0,0,0.2) transparent;
-  
-  &::-webkit-scrollbar {
-    width: 6px;
-  }
-  
-  &::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  
-  &::-webkit-scrollbar-thumb {
-    background-color: rgba(0,0,0,0.2);
-    border-radius: 3px;
-  }
-  
-  &::-webkit-scrollbar-thumb:hover {
-    background-color: rgba(0,0,0,0.3);
-  }
 }
 
 // Calendar interaction styles

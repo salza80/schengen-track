@@ -92,6 +92,18 @@ See [privacy checks](privacy-checks.md) for guest storage and optional services.
 
 ## API and guest limits
 
+The API and MCP report `overstay_days` across all trips, counting each occupied
+date over the limit once. `peak_window_excess_days` is the largest excess in one
+180-day window. A 214-day stay gives 124 and 90 respectively. `days_used` and
+`days_remaining` describe the final departure. All four are null for free movement.
+
+API and MCP calculations default `user.visa_tracking_enabled` to false. The claim
+preserves the preference. `person.visa_tracking_enabled` reports whether tracking
+is active for that passport. Always relay `passport_guidance` regardless of tracking.
+
+Visa records are optional. Each submitted visa requires an integer `no_entries`.
+Use zero only for unlimited entries. Omit the visa if its limit is unknown.
+
 | Operation | Limit |
 | --- | --- |
 | [API calculation creation](../src/app/controllers/api/v1/calculations_controller.rb) | 30 requests per 10 minutes per limiter identity |

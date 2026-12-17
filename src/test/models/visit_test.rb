@@ -2,6 +2,17 @@ require 'test_helper'
 require 'pry'
 
 class VisitTest < ActiveSupport::TestCase
+  test 'copying history still rejects overlaps and out-of-range input' do
+    start = Visit.allowed_date_range.begin
+    trip = people(:sally_person).visits.create!(country: countries(:Germany), entry_date: start, exit_date: start + 2)
+    travel 1.day do
+      error = assert_raises(ActiveRecord::RecordInvalid) { trip.copy_to!(trip.person) }
+      assert error.record.errors[:base].present?
+      trip.entry_date = start - 1
+      assert_raises(ActiveRecord::RecordInvalid) { trip.copy_to!(people(:sally_person_alt)) }
+      assert_raises(ActiveRecord::RecordInvalid) { trip.dup.copy_to!(people(:sally_person_alt)) }
+    end
+  end
  
   test 'should have the necessary required validators' do
     a = Visit.new

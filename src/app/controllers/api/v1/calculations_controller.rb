@@ -108,7 +108,7 @@ module Api
 
       def calculation_params
         params.permit(
-          user: [:first_name, :last_name, :passport],
+          user: [:first_name, :last_name, :passport, :visa_tracking_enabled],
           trips: [:country_code, :entry_date, :exit_date],
           visas: [:visa_type, :start_date, :end_date, :no_entries]
         )

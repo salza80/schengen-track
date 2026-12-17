@@ -32,6 +32,21 @@ class CalculationClaimSecurityTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'an unexpired claim preserves a trip that aged past the input window' do
+    trip = @source.people.sole.visits.sole
+    start = Visit.allowed_date_range.begin
+    trip.update!(entry_date: start, exit_date: start + 2)
+    sign_in users(:Sally)
+    travel 1.day do
+      get calculation_link_path(@token)
+      post claim_calculation_path, params: { token: @token, authenticity_token: form_csrf }
+      assert_response :see_other
+      copied = users(:Sally).people.find(session[:current_person_id]).visits.sole
+      assert_equal [start, start + 2, trip.country_id], [copied.entry_date, copied.exit_date, copied.country_id]
+      assert @source.reload.calculation_claimed_at
+    end
+  end
+
   test 'both legacy query entry points lead to confirmation without adopting identity' do
     [days_path(locale: :en), visits_path(locale: :en)].each do |path|
       assert_no_difference(['User.count', 'Person.count', 'Visit.count']) do

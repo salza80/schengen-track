@@ -60,6 +60,9 @@ CREATE_CALCULATION_SCHEMA = {
     "description": (
         "Create a guest Schengen 90/180-day calculation using list_supported_passports for user.passport and list_supported_countries for destinations. "
         f"{PASSPORT_INSTRUCTIONS} A day count does not establish visa eligibility or permission to enter. "
+        "Report overstay_days across all trips separately from peak_window_excess_days in one 180-day window. "
+        "Days used and remaining are the balance on reference_date, even if an earlier trip exceeded the limit. "
+        "Always report when a visa is generally required, even with tracking off. "
         "Preserve passport guidance, conditions and official links. If status is not_applicable, report that the standard allowance does not apply. "
         "Returns assistant-ready text plus a website link the user can open to review, edit, or save the calculation. "
         "After calling this tool, show the returned website link to the user so they can check the calculation."
@@ -80,6 +83,15 @@ CREATE_CALCULATION_SCHEMA = {
                         "type": "string",
                         "description": "Optional traveler last name. Use Traveler if unknown.",
                         "examples": ["Traveler"],
+                    },
+                    "visa_tracking_enabled": {
+                        "type": "boolean",
+                        "default": False,
+                        "description": (
+                            "Only enable if the traveler asks for visa tracking in the planner. "
+                            "Available for visa-required and conditional passports. Visa records are optional "
+                            "and supplying them does not enable tracking."
+                        ),
                     },
                     "passport": {
                         "type": "string",
@@ -157,11 +169,13 @@ CREATE_CALCULATION_SCHEMA = {
                         },
                         "no_entries": {
                             "type": "integer",
-                            "description": "Number of entries allowed by the visa. Use 0 if unknown.",
+                            "minimum": 0,
+                            "maximum": 2147483647,
+                            "description": "Number of entries allowed. Use 0 only for confirmed unlimited entries. If unknown, ask the traveller or omit this visa.",
                             "examples": [0],
                         },
                     },
-                    "required": ["start_date", "end_date"],
+                    "required": ["start_date", "end_date", "no_entries"],
                     "additionalProperties": False,
                 },
             },
@@ -206,8 +220,10 @@ def create_schengen_calculation(
 
     Args:
         user: Object with the selected code in user.passport, e.g. US, GB or GB-BOTC. Do not pass country names, cities, or demonyms.
+            Set user.visa_tracking_enabled to true only on request. Tracking defaults off.
         trips: Array of visits. trips[].country_code must be an uppercase ISO 3166-1 alpha-2 visited-country code, e.g. FR, DE. Dates must be YYYY-MM-DD. Entry and exit both count.
-        visas: Optional array of visa records. Dates must be YYYY-MM-DD.
+        visas: Optional visa records with YYYY-MM-DD dates and an explicit no_entries count.
+            Use 0 only for confirmed unlimited entries. Omit a visa if the limit is unknown.
     """
     payload = {
         "user": user,
@@ -500,20 +516,24 @@ def format_tool_response(result: dict[str, Any]) -> str:
     days_used = result.get("days_used")
     days_remaining = result.get("days_remaining")
     overstay_days = result.get("overstay_days")
+    peak = result.get("peak_window_excess_days")
     next_entry_date = result.get("next_entry_date")
     reentry_caution = result.get("reentry_caution")
 
     lines = []
+    itinerary_totals = isinstance(overstay_days, int) and isinstance(peak, int)
+    if itinerary_totals:
+        lines.append(f"Total overstay days across all trips: {overstay_days}.")
+        lines.append(f"Peak excess in a single 180-day window: {peak} day{'s' if peak != 1 else ''}.")
     if reference_date:
         lines.append(f"Totals as of {reference_date} (end of the last recorded trip).")
-    lines.append(summary)
+    if not itinerary_totals:
+        lines.append(summary)
 
     if isinstance(days_used, int) and isinstance(days_remaining, int):
         lines.append(f"Days used: {days_used}. Days remaining: {days_remaining}.")
 
-    if status == "overstay" and isinstance(overstay_days, int):
-        lines.append(f"Overstay: yes, by {overstay_days} day{'s' if overstay_days != 1 else ''}.")
-    elif status and status != "not_applicable":
+    if status and status not in ("not_applicable", "overstay"):
         lines.append(f"Day-count status: {status}.")
 
     if next_entry_date:

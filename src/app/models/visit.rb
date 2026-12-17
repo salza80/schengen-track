@@ -14,8 +14,21 @@ class Visit < ApplicationRecord
     (history + [preview]).sort_by { |visit| [visit.entry_date, visit.exit_date, visit.id || draft_id] }
   end
 
-  def self.allowed_date_range
-    (Date.today - 20.years)..(Date.today + 20.years)
+  def self.allowed_date_range(as_of = Date.today)
+    (as_of - 20.years)..(as_of + 20.years)
+  end
+
+  def copy_to!(traveller)
+    copy = dup
+    copy.person = traveller
+    if persisted? && entry_date && entry_date < self.class.allowed_date_range.begin &&
+       !will_save_change_to_entry_date? && !will_save_change_to_exit_date?
+      # Preserve the original cutoff across a claim followed by registration.
+      copy.created_at = created_at_in_database
+      copy.save!(context: :copy_saved_visit)
+    else
+      copy.save!
+    end
   end
 
   # initialise a new visit
@@ -173,6 +186,9 @@ class Visit < ApplicationRecord
 
   def dates_must_be_within_reasonable_range
     allowed_dates = self.class.allowed_date_range
+    if validation_context == :copy_saved_visit && created_at
+      allowed_dates = self.class.allowed_date_range(created_at.to_date).begin..allowed_dates.end
+    end
 
     if entry_date.present? && !allowed_dates.cover?(entry_date)
       errors.add(:entry_date, 'must be within 20 years of today')

@@ -76,7 +76,7 @@ module AgentCalculations
           passport_category_id: original.passport_category_id, is_primary: false
         )
         selected ||= person
-        original.visits.each { |visit| visit.dup.tap { |copy| copy.person = person }.save! }
+        original.visits.each { |visit| visit.copy_to!(person) }
         original.visas.each { |visa| visa.copy_to!(person) }
       end
       raise Unavailable unless selected

@@ -62,14 +62,14 @@ module AgentCalculations
       end
     end
 
-    test 'invalid visa entry limits roll back the calculation' do
-      [-1, 1.5, 'multiple', 2**31].each do |limit|
+    test 'invalid visa entry limits reject the calculation before saving' do
+      [nil, false, -1, 1.5, '0', 'multiple', 2**31].each do |limit|
         visa = { 'start_date' => '2026-07-01', 'end_date' => '2026-07-31', 'no_entries' => limit }
         assert_no_difference('User.count') do
           result = Create.new(params: calculation_params.merge('visas' => [visa]),
                               url_helpers: Rails.application.routes.url_helpers, base_url: 'http://www.example.com').call
           refute result.success?
-          assert_equal 'visa', result.errors.first[:field]
+          assert_equal 'visas[0].no_entries', result.errors.first[:field]
         end
       end
     end

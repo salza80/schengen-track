@@ -6,6 +6,7 @@ import sys
 import types
 import unittest
 import urllib.error
+from datetime import date, timedelta
 from pathlib import Path
 from unittest import mock
 
@@ -65,12 +66,21 @@ class AppTest(unittest.TestCase):
         self.assertIn("list_supported_passports", tools_by_name)
         user = schema["properties"]["user"]
         self.assertEqual(["passport"], user["required"])
+        tracking = user["properties"]["visa_tracking_enabled"]
+        self.assertEqual("boolean", tracking["type"])
+        self.assertIs(False, tracking["default"])
         self.assertNotIn("nationality", user["properties"])
         self.assertFalse(user["additionalProperties"])
         self.assertRegex("GB-BOTC", schema["properties"]["user"]["properties"]["passport"]["pattern"])
         self.assertEqual(["user", "trips"], schema["required"])
         self.assertEqual("array", schema["properties"]["visas"]["type"])
         self.assertNotIn("visas", schema["required"])
+        visa = schema["properties"]["visas"]["items"]
+        self.assertIn("no_entries", visa["required"])
+        limit = visa["properties"]["no_entries"]
+        self.assertEqual((0, 2147483647), (limit["minimum"], limit["maximum"]))
+        self.assertIn("0 only for confirmed unlimited entries", limit["description"])
+        self.assertIn("omit this visa", limit["description"])
         for phrase in ("several passports", "Guam", "France", "scan", "Never default to US"):
             self.assertIn(phrase, tool["description"])
             self.assertIn(phrase, tools_by_name["list_supported_passports"]["description"])
@@ -259,7 +269,7 @@ class AppTest(unittest.TestCase):
 
         with mock.patch.object(self.app, "http_request", fake_urlopen):
             result = self.app.create_schengen_calculation(
-                user={"first_name": "Sam", "passport": "GB-BOTC"},
+                user={"first_name": "Sam", "passport": "GB-BOTC", "visa_tracking_enabled": True},
                 trips=[{"country_code": "FR", "entry_date": "2026-01-01", "exit_date": "2026-01-10"}],
             )
 
@@ -273,10 +283,31 @@ class AppTest(unittest.TestCase):
         self.assertEqual("https://test.schengen-calculator.com/api/v1/calculations", captured["url"])
         self.assertEqual(10, captured["timeout"])
         self.assertEqual("GB-BOTC", captured["body"]["user"]["passport"])
+        self.assertIs(True, captured["body"]["user"]["visa_tracking_enabled"])
         self.assertEqual([], captured["body"]["visas"])
         self.assertEqual("mcp", captured["headers"]["x-schengen-agent-source"])
         self.assertEqual("agent-secret", captured["headers"]["x-schengen-agent-auth"])
         self.assertTrue(captured["headers"]["x-schengen-agent-client-id"])
+
+    def test_required_visa_guidance_is_relayed_without_tracking_or_visa_records(self):
+        message = "A short-stay Schengen visa is generally required for this passport."
+        result = {
+            "person": {"passport": "IN", "visa_tracking_enabled": False},
+            "passport_guidance": {
+                "requirement": "visa_required", "message": message, "conditions": [],
+                "verify": "Verify requirements.", "official_url": "https://example.org/policy",
+                "guide_url": "https://example.org/guide",
+            },
+        }
+        with mock.patch.object(self.app, "post_calculation", return_value=result) as post:
+            answer = self.app.create_schengen_calculation(
+                user={"passport": "IN", "visa_tracking_enabled": False},
+                trips=[{"country_code": "FR", "entry_date": "2026-01-01", "exit_date": "2026-01-10"}],
+            )
+        payload = post.call_args.args[0]
+        self.assertIs(False, payload["user"]["visa_tracking_enabled"])
+        self.assertEqual([], payload["visas"])
+        self.assertIn(message, answer.split("Raw calculation data:")[0])
 
     def test_guidance_keeps_ordered_sources_and_handles_inapplicable_limits(self):
         guidance = {
@@ -307,6 +338,39 @@ class AppTest(unittest.TestCase):
     def test_day_counts_do_not_imply_visa_eligibility_without_a_next_entry_date(self):
         message = self.app.format_tool_response({"status": "safe", "days_used": 0})
         self.assertIn("Check visa and other entry requirements separately.", message)
+
+    def test_tool_keeps_trip_history_separate_from_departure_balance(self):
+        def day(offset):
+            return (date(2026, 1, 1) + timedelta(days=offset)).isoformat()
+
+        for segments, total, peak, used in [
+            ([(0, 89)], 0, 0, 90), ([(0, 90)], 1, 1, 91), ([(0, 213)], 124, 90, 180),
+            ([(0, 90), (90, 92)], 3, 3, 93), ([(0, 90), (271, 361)], 2, 1, 91),
+            ([(0, 90), (271, 272)], 1, 1, 2),
+        ]:
+            with self.subTest(segments=segments):
+                trips = [
+                    {"country_code": code, "entry_date": day(start), "exit_date": day(end)}
+                    for code, (start, end) in zip(["FR", "DE"], segments)
+                ]
+                result = {
+                    "status": "overstay" if total else "warning",
+                    "reference_date": trips[-1]["exit_date"],
+                    "overstay_days": total, "peak_window_excess_days": peak,
+                    "days_used": used, "days_remaining": max(90 - used, 0),
+                }
+                with mock.patch.object(self.app, "post_calculation", return_value=result):
+                    response = self.app.lambda_handler(json_rpc_event("tools/call", {
+                        "name": "create_schengen_calculation",
+                        "arguments": {"user": {"passport": "US"}, "trips": trips},
+                    }), None)
+                text = json.loads(response["body"])["result"]["content"][0]["text"]
+                visible, raw = text.split("Raw calculation data:\n")
+                self.assertEqual(result, json.loads(raw))
+                self.assertIn(f"Total overstay days across all trips: {total}.", visible)
+                self.assertIn(f"Peak excess in a single 180-day window: {peak} day", visible)
+                self.assertIn(f"Days used: {used}. Days remaining: {max(90 - used, 0)}.", visible)
+                self.assertIn("Check visa and other entry requirements separately.", visible)
 
     def test_mcp_shows_the_reentry_caution_directly_after_the_date(self):
         caution = "Overstay in the year before entry. Check with the authorities before re-entering."

@@ -26,6 +26,8 @@ module AgentCalculations
       ActiveRecord::Base.transaction do
         user = create_guest_user!
         person = user.people.where(is_primary: true).first || user.people.first
+        # API claims must retain an explicit opt-out even for visa-required passports.
+        person.update!(visa_tracking_enabled: tracking_preference && person.passport.tracking_available?)
         create_visits!(person)
         create_visas!(person)
       end
@@ -49,6 +51,10 @@ module AgentCalculations
 
     attr_reader :params, :url_helpers, :base_url
 
+    def tracking_preference
+      user_params.fetch('visa_tracking_enabled', false)
+    end
+
     def validate_required_params
       if user_params['passport'].blank?
         add_error(code: 'missing_passport', field: 'user.passport',
@@ -56,6 +62,10 @@ module AgentCalculations
       elsif !PassportCatalog.find_by_code(user_params['passport'])
         add_error(code: 'invalid_input', field: 'user.passport',
                   message: 'Unknown passport code. Choose a passport from list_supported_passports.')
+      end
+
+      unless [true, false].include?(tracking_preference)
+        add_error(code: 'invalid_input', field: 'user.visa_tracking_enabled', message: 'Use true or false, or omit this setting.')
       end
 
       validate_collection_shape(
@@ -73,6 +83,15 @@ module AgentCalculations
         too_many_code: 'too_many_visas',
         max: MAX_VISAS
       )
+      return if @errors.any?
+
+      visas.each_with_index do |visa, index|
+        limit = visa['no_entries']
+        next if limit.is_a?(Integer) && limit.between?(0, Visa::MAX_ENTRIES)
+
+        add_error(code: 'invalid_input', field: "visas[#{index}].no_entries",
+                  message: "Provide an integer from 0 to #{Visa::MAX_ENTRIES}. Use 0 only for unlimited entries. Omit the visa if unknown.")
+      end
     end
 
     def create_guest_user!
@@ -107,7 +126,7 @@ module AgentCalculations
           visa_type: visa['visa_type'].presence || 'S',
           start_date: parse_date!(visa['start_date'], "visas[#{index}].start_date"),
           end_date: parse_date!(visa['end_date'], "visas[#{index}].end_date"),
-          no_entries: visa.fetch('no_entries', 0)
+          no_entries: visa.fetch('no_entries')
         )
       end
     end
@@ -130,13 +149,14 @@ module AgentCalculations
         # The exit balance differs from a future stay as earlier days expire.
         days_remaining = [90 - days_used, 0].max
         overstay = calc.schengen_overstay?
-        overstay_days = days.map(&:overstay_days).compact.max || 0
+        overstay_days = calc.total_overstay_days
+        peak_window_excess_days = calc.peak_window_excess_days
         next_entry_on = calc.next_entry_days.first&.the_date
         if next_entry_on && calc.recent_schengen_overstay?(before: next_entry_on)
           reentry_caution = I18n.t('days.reentry_caution', locale: :en)
         end
         status = status_for(calc, days_used)
-        summary = summary_for(calc, days_used, days_remaining, overstay_days)
+        summary = summary_for(days_used, days_remaining, overstay_days, peak_window_excess_days)
       end
 
       {
@@ -148,6 +168,7 @@ module AgentCalculations
         days_remaining: days_remaining,
         overstay: overstay,
         overstay_days: overstay_days,
+        peak_window_excess_days: peak_window_excess_days,
         next_entry_date: next_entry_on&.iso8601,
         reentry_caution: reentry_caution,
         summary: summary,
@@ -157,7 +178,8 @@ module AgentCalculations
         person: {
           first_name: person.first_name,
           last_name: person.last_name,
-          passport: person.passport.code
+          passport: person.passport.code,
+          visa_tracking_enabled: person.visa_tracking?
         },
         trips: person.visits.map { |visit| visit_payload(visit) }
       }
@@ -193,9 +215,11 @@ module AgentCalculations
       'safe'
     end
 
-    def summary_for(calc, days_used, days_remaining, overstay_days)
-      if calc.schengen_overstay?
-        "The recorded trips exceed the Schengen allowance by #{overstay_days} #{'day'.pluralize(overstay_days)}."
+    def summary_for(days_used, days_remaining, overstay_days, peak)
+      if overstay_days.positive?
+        "The recorded trips include #{overstay_days} #{'day'.pluralize(overstay_days)} over the limit in total. " \
+          "The largest excess was #{peak} #{'day'.pluralize(peak)} in a single 180-day window. " \
+          "At final departure, #{days_used} #{'day'.pluralize(days_used)} used, #{days_remaining} #{'day'.pluralize(days_remaining)} remaining."
       elsif days_remaining.zero?
         'The recorded trips use all 90 Schengen days.'
       else

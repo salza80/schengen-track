@@ -70,7 +70,7 @@ class PassportGuidanceTest < ActionDispatch::IntegrationTest
     %w[DE DK-GL].each do |code|
       result = calculate(code, 91)
       assert_equal 'not_applicable', result['status']
-      %w[days_used days_remaining overstay overstay_days next_entry_date].each do |field|
+      %w[days_used days_remaining overstay overstay_days peak_window_excess_days next_entry_date].each do |field|
         assert_nil result.fetch(field), field
       end
       assert_match(/does not apply/, result['summary'])
@@ -79,13 +79,14 @@ class PassportGuidanceTest < ActionDispatch::IntegrationTest
   end
 
   test 'API balances are independent of visa coverage and distinguish maximum stay from exit balance' do
-    [60, 90, 91].each do |length|
+    [60, 90, 91, 214].each do |length|
       [[], [{ start_date: @entry, end_date: @entry + length, no_entries: 0 }]].each do |visas|
         result = calculate('IN', length, visas)
-        assert_equal length, result['days_used']
+        assert_equal [length, 180].min, result['days_used']
         assert_equal [90 - length, 0].max, result['days_remaining']
         assert_equal (length > 90), result['overstay']
         assert_equal [length - 90, 0].max, result['overstay_days']
+        assert_equal (length - 90).clamp(0, 90), result['peak_window_excess_days']
       end
     end
     post api_v1_calculations_path, as: :json, params: {
@@ -93,6 +94,29 @@ class PassportGuidanceTest < ActionDispatch::IntegrationTest
     }
     assert_response :created
     assert_equal [2, 88], response.parsed_body.values_at('days_used', 'days_remaining')
+  end
+
+  test 'the API separates total overstay dates from peak excess and the final balance' do
+    @entry = Date.new(2026, 1, 1)
+    result = calculate('US', 214)
+    assert_equal '2026-08-02', result['reference_date']
+    assert_equal [124, 90, 180, 0], result.values_at('overstay_days', 'peak_window_excess_days', 'days_used', 'days_remaining')
+    assert_includes result['summary'], '124 days over the limit'
+    assert_includes result['user_message'], '90 days in a single 180-day window'
+    assert_includes result['user_message'], '0 days remaining'
+  end
+
+  test 'the API counts a shared overstay date once and excludes unoccupied days between trips' do
+    first = { country_code: 'FR', entry_date: @entry, exit_date: @entry + 90 }
+    [[90, 2, 3, 3, 93], [271, 90, 2, 1, 91], [271, 1, 1, 1, 2]].each do |offset, duration, total, peak, used|
+      arrival = @entry + offset
+      second = { country_code: 'DE', entry_date: arrival, exit_date: arrival + duration }
+      post api_v1_calculations_path, as: :json, params: { user: { passport: 'US' }, trips: [first, second] }
+      assert_response :created
+      result = response.parsed_body
+      assert_equal [total, peak, used, [90 - used, 0].max],
+                   result.values_at('overstay_days', 'peak_window_excess_days', 'days_used', 'days_remaining')
+    end
   end
 
   test 'the Guide and API show ordered active conditions and always link to official guidance' do
@@ -186,6 +210,27 @@ class PassportGuidanceTest < ActionDispatch::IntegrationTest
   end
 
   %i[guest account].each do |target|
+    [{}, { visa_tracking_enabled: false }, { visa_tracking_enabled: true }].each do |options|
+      test "API tracking #{options.fetch(:visa_tracking_enabled, :omitted)} survives a #{target} claim independently of visa records" do
+        enabled = options.fetch(:visa_tracking_enabled, false)
+        visas = enabled ? [] : [{ start_date: @entry, end_date: @entry + 59, no_entries: 1 }]
+        body = calculate('IN', 60, visas, **options)
+        assert_equal enabled, body.fetch('person').fetch('visa_tracking_enabled')
+        assert_equal 'visa_required', body.dig('passport_guidance', 'requirement')
+        assert_includes body.fetch('user_message'), 'visa is generally required'
+        assert_equal [60, 30], body.values_at('days_used', 'days_remaining')
+
+        sign_in users(:Sally) if target == :account
+        post claim_calculation_path, params: { token: body.fetch('calculation_id') }
+        assert_response :see_other
+        owner = target == :account ? users(:Sally) : User.find(session[:guest_user_id])
+        traveller = owner.people.find(session[:current_person_id])
+        assert_equal enabled, traveller.visa_tracking_enabled
+        assert_equal enabled, traveller.visa_tracking?
+        assert_equal visas.size, traveller.visas.count
+      end
+    end
+
     test "BOTC calculation can be claimed once into a #{target} with the same trip and balance" do
       body = calculate('GB-BOTC', 60)
       assert_equal 'GB-BOTC', body.dig('person', 'passport')
@@ -216,9 +261,9 @@ class PassportGuidanceTest < ActionDispatch::IntegrationTest
     CSV.parse(response.body, headers: true).sole
   end
 
-  def calculate(code, length, visas = [])
+  def calculate(code, length, visas = [], **options)
     post api_v1_calculations_path, as: :json, params: {
-      user: { passport: code }, visas: visas,
+      user: { passport: code, **options }, visas: visas,
       trips: [{ country_code: 'FR', entry_date: @entry, exit_date: @entry + length - 1 }]
     }
     assert_response :created

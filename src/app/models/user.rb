@@ -138,12 +138,7 @@ class User < ApplicationRecord
   private
 
   def copy_person_records(source_person, target_person)
-    source_person.visits.each do |visit|
-      copied_visit = visit.dup
-      copied_visit.person = target_person
-      copied_visit.save!
-    end
-
+    source_person.visits.each { |visit| visit.copy_to!(target_person) }
     source_person.visas.each { |visa| visa.copy_to!(target_person) }
   end
 

@@ -62,6 +62,92 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
     assert_response :success
   end
 
+  test 'accented canonical Guide URLs return success when directly requested or decoded by the edge' do
+    slugs = CountryCatalog.all(locale: :en).map(&:guide_slug).reject(&:ascii_only?)
+    assert_equal %w[Barthélemois Curaçaoan Monégasque São_Tomean Åland_Islander].sort, slugs.sort
+    prefixes = [''] + I18n.available_locales.map { |locale| "/#{locale}" }
+
+    slugs.each do |slug|
+      encoded_slug = ERB::Util.url_encode(slug)
+      prefixes.each do |prefix|
+        encoded_path = "#{prefix}/about/#{encoded_slug}"
+        canonical_path = prefix == '/en' ? encoded_path.delete_prefix('/en') : encoded_path
+        canonical_url = "https://www.example.com#{canonical_path}"
+
+        get encoded_path
+        assert_response :success, encoded_path
+        assert_select 'link[rel="canonical"][href=?]', canonical_url
+
+        get encoded_path, env: { 'PATH_INFO' => "#{prefix}/about/#{slug}" }
+        assert_response :success, "edge-decoded #{encoded_path}"
+        assert_select 'link[rel="canonical"][href=?]', canonical_url
+      end
+    end
+  end
+
+  test 'accented Guide pages keep localized territory prompts and passport guidance when decoded by the edge' do
+    { 'BL' => false, 'CW' => false, 'ST' => true }.each do |code, passport_page|
+      I18n.available_locales.each do |locale|
+        country = CountryCatalog.find_by_code(code, locale: locale)
+        prefix = locale == :en ? '' : "/#{locale}"
+        encoded_path = "#{prefix}/about/#{ERB::Util.url_encode(country.guide_slug)}"
+
+        get encoded_path, env: { 'PATH_INFO' => "#{prefix}/about/#{country.guide_slug}" }
+
+        assert_response :success, "#{locale} #{code}"
+        if passport_page
+          assert_select ".passport-result-card[data-passport=#{code}][data-locale='#{locale}']"
+        else
+          assert_select 'h1', text: I18n.t('passports.picker', locale: locale)
+          assert_select '.guide-hero-lead', text: /#{Regexp.escape(country.name)}/
+          assert_select '.passport-result-card', count: 0
+        end
+      end
+    end
+  end
+
+  test 'accented aliases redirect once to the encoded localized canonical Guide' do
+    aliases = [
+      %w[barthélemois BL Barthélemois],
+      %w[BL BL Barthélemois],
+      %w[curaçaoans CW Curaçaoan],
+      %w[CW CW Curaçaoan],
+      %w[são_tomean ST São_Tomean],
+      %w[ST ST São_Tomean]
+    ]
+    aliases.each do |slug, code, canonical_slug|
+      ['', '/zh-CN'].each do |prefix|
+        get "#{prefix}/about/#{ERB::Util.url_encode(slug)}"
+        canonical_path = "#{prefix}/about/#{ERB::Util.url_encode(canonical_slug)}"
+
+        assert_response :moved_permanently
+        assert_redirected_to canonical_path
+        get canonical_path, env: { 'PATH_INFO' => "#{prefix}/about/#{canonical_slug}" }
+        assert_response :success, "#{code} #{prefix}"
+      end
+    end
+
+    get '/zh-CN/about', params: { nationality: 'São_Tomean' }
+    assert_response :moved_permanently
+    assert_redirected_to '/zh-CN/about/S%C3%A3o_Tomean'
+  end
+
+  test 'decomposed accented Guide aliases resolve to the composed canonical URL' do
+    slug = CountryCatalog.find_by_code('BL').guide_slug.unicode_normalize(:nfd)
+    encoded_path = "/about/#{ERB::Util.url_encode(slug)}"
+    [{}, { 'PATH_INFO' => "/about/#{slug}" }].each do |env|
+      get encoded_path, env: env
+      assert_response :success
+      assert_select 'link[rel="canonical"][href="https://www.example.com/about/Barth%C3%A9lemois"]'
+    end
+  end
+
+  test 'unknown Guide slugs still fail without redirecting' do
+    ['/about/Unknown_Place', '/about/Unknown%20Place', '/about/%C3%89tranger'].each do |path|
+      assert_raises(ActionController::RoutingError) { get path }
+    end
+  end
+
   test 'code redirects preserve established URLs and qualify biometric exemptions' do
     get '/en/about/UA'
     assert_redirected_to '/en/about/Ukrainian'

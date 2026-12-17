@@ -83,9 +83,25 @@ class ApplicationController < ActionController::Base
   def seo_canonical_path(path = request.path, locale: I18n.locale)
     page_path = path.to_s.sub(SEO_LOCALE_PREFIX_PATTERN, '').presence || '/'
     page_path = page_path.sub(%r{\A/my/(visits|days)(?=\.|/|\z)}, '/\1')
+    page_path = encode_path(page_path)
     return page_path if locale.to_sym == I18n.default_locale.to_sym
 
     "/#{locale}#{page_path == '/' ? '' : page_path}"
+  end
+
+  def encode_path(path)
+    normalized_path = normalized_utf8_path(path)
+    return path unless normalized_path
+
+    normalized_path.split('/', -1).map { |segment| ERB::Util.url_encode(segment) }.join('/')
+  end
+
+  def normalized_utf8_path(path)
+    decoded = Rack::Utils.unescape_path(path.to_s)
+    decoded = decoded.dup.force_encoding(Encoding::UTF_8) if decoded.encoding == Encoding::ASCII_8BIT
+    decoded.unicode_normalize(:nfc)
+  rescue ArgumentError, EncodingError
+    nil
   end
 
   def canonical_asset_url(asset_name)

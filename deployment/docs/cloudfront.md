@@ -54,8 +54,10 @@ without origin headers. Keep the two-year HSTS policy and
   Cache warm-up also requests the other public policy URLs.
 
 Both [warm-up profiles](../scripts/recache_urls.cjs) request the sitemap index
-and all localized sitemaps. Warm-up chooses Guide URLs independently of
-[sitemap eligibility](../../docs/visa-country-data.md#guide-urls-and-sitemaps).
+and all localized sitemaps. The staging `sample` profile also includes every
+accented Guide slug in the passport catalogue, and the deployed smoke script
+requests encoded accented Guide paths directly. Warm-up chooses Guide URLs
+independently of [sitemap eligibility](../../docs/visa-country-data.md#guide-urls-and-sitemaps).
 To preview the staging sample and production list, run
 `bundle exec rails country_catalog:generate` from `src/`, then from `deployment/` run
 
@@ -63,3 +65,33 @@ To preview the staging sample and production list, run
 node scripts/recache_urls.cjs scripts/urls-staging.txt sample
 node scripts/recache_urls.cjs scripts/urls-prod.txt full
 ```
+
+To verify the production-style full list against staging, keep all affected
+pages and curl's default redirect handling, then run from `deployment/scripts/`:
+
+```bash
+./recache.sh urls-staging.txt full
+```
+
+## Accented Guide URLs and cached redirects
+
+Guide slugs use English demonyms, including UTF-8 characters such as
+`Barthélemois`, `Curaçaoan`, `São_Tomean`, `Monégasque` and `Åland_Islander`.
+The deployed edge must return HTTP 200 for their percent-encoded canonical
+URLs; aliases and legacy forms may redirect once to the encoded canonical path.
+
+CloudFront can retain an old 301 after the origin is fixed. Every deployment
+invalidates `/*` and waits for completion before the signed-origin checks,
+deployed smoke tests and cache warm-up run. When fixing an environment manually,
+also create an invalidation covering the affected `/about/...` paths (or `/*`)
+and wait for `invalidation-completed`; a query string does not bypass the public
+path cache key. Verify fresh responses without following redirects, for example:
+
+```bash
+curl --silent --show-error --proto '=https' --max-redirs 0 \
+  -o /dev/null -w '%{http_code}\n' \
+  https://test.schengen-calculator.com/zh-CN/about/Barth%C3%A9lemois
+```
+
+The response must be `200` without a `Location` header. Repeat across the full
+warm-up list and all locale prefixes before warming the cache.

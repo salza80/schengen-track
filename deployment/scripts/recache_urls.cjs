@@ -35,7 +35,9 @@ function buildUrls(listFile, { profile = 'full', catalogDirectory = path.resolve
       }
       for (const passport of passports) {
         if (passport.freedom_of_movement) continue;
-        if (profile === 'sample' && passport.code !== 'US') continue;
+        // Staging also checks accented Guide slugs so edge URL decoding is exercised.
+        const accented = /[^\x00-\x7F]/.test(passport.guide_slug);
+        if (profile === 'sample' && passport.code !== 'US' && !accented) continue;
         const slug = encodeURIComponent(passport.guide_slug);
         urls.add(`${origin}${prefix}/about/${slug}`);
       }

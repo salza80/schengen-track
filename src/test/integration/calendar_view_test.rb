@@ -114,12 +114,9 @@ class CalendarViewTest < ActionDispatch::IntegrationTest
     
     visit private_days_path(locale: 'en', year: 2014)
     
-    # Mobile legend should exist (even if hidden on desktop)
-    # It has d-lg-none class which hides it on large screens
-    within('.calendar-legend-mobile-items') do
-      assert has_content?('Outside Schengen'), "Should show the outside travel legend item"
-      assert has_content?('Counts toward 90/180'), "Should label days counted in the allowance"
-    end
+    labels = rendered_mobile_legend_labels
+    assert_includes labels, 'Outside Schengen'
+    assert_includes labels, 'Counts toward 90/180'
   end
 
   test "free movement calendar still labels physical Schengen travel" do
@@ -129,10 +126,9 @@ class CalendarViewTest < ActionDispatch::IntegrationTest
     visit private_days_path(locale: 'en', year: 2014)
 
     assert has_css?('.calendar-year-summary', text: 'Days in Schengen')
-    within('.calendar-legend-mobile-items') do
-      assert has_content?('In Schengen')
-      assert_not has_content?('Counts toward 90/180')
-    end
+    labels = rendered_mobile_legend_labels
+    assert_includes labels, 'In Schengen'
+    refute_includes labels, 'Counts toward 90/180'
   end
   
   # ====================
@@ -215,5 +211,14 @@ class CalendarViewTest < ActionDispatch::IntegrationTest
     # Verify it has year and month data attributes for navigation
     assert first_row['data-entry-year'].present?, "Should have data-entry-year attribute"
     assert first_row['data-entry-month'].present?, "Should have data-entry-month attribute"
+  end
+
+  private
+
+  def rendered_mobile_legend_labels
+    # RackTest does not open the native disclosure. Check its rendered markup.
+    Nokogiri::HTML(page.html)
+      .css('details.calendar-legend-mobile .calendar-legend-item')
+      .map { |item| item.text.strip }
   end
 end

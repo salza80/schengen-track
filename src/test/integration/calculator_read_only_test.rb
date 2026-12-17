@@ -1,4 +1,5 @@
 require 'test_helper'
+require 'csv'
 
 class CalculatorReadOnlyTest < ActionDispatch::IntegrationTest
   setup do
@@ -81,7 +82,8 @@ class CalculatorReadOnlyTest < ActionDispatch::IntegrationTest
 
     get private_visits_path(locale: :en, format: :csv)
     assert_response :success
-    assert_includes response.body, '2 of Multi'
+    row = CSV.parse(response.body, headers: true).sole
+    assert_equal %w[2 Unlimited], row.fields('Entries Used', 'Entries Allowed')
     assert_not_includes response.body, old.entry_date.iso8601
     assert Visit.exists?(old.id)
 

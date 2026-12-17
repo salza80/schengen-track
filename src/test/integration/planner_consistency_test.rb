@@ -1,4 +1,5 @@
 require 'test_helper'
+require 'csv'
 
 class PlannerConsistencyTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
@@ -50,12 +51,38 @@ class PlannerConsistencyTest < ActionDispatch::IntegrationTest
     get private_visits_path(locale: :en)
     assert_select '.trips-export-btn', count: 0
     dates = %w[2026-09-01 2026-12-14 2027-01-01]
-    dates.each { |day| trip(day, day) }
+    dates.reverse_each { |day| trip(day, day) }
     get private_visits_path(locale: :en)
     assert_select '.trips-export-btn', count: 1
     assert_select '.planner-header-cta a.trips-export-btn[href=?]', private_visits_path(locale: :en, format: :csv)
     get private_visits_path(locale: :en, format: :csv)
-    assert_equal dates, CSV.parse(response.body, headers: true)['Entry Date'].sort
+    assert_response :success
+    assert_equal 'text/csv', response.media_type
+    assert_includes response.headers['Content-Disposition'], 'attachment'
+    assert_includes response.headers['Content-Disposition'], 'schengen-trips-2026-12-14.csv'
+    rows = CSV.parse(response.body, headers: true)
+    assert_equal dates, rows['Entry Date']
+    assert_equal %w[1 1 1], rows['Trip Days']
+    assert_equal %w[1 2 3], rows['Schengen Days Used']
+    assert_equal ['Within limit'] * 3, rows['Status']
+    assert_equal %w[0 0 0], rows['Trip Overstay Days']
+    assert_equal [nil] * 3, rows['First Overstay Date']
+  end
+
+  test 'CSV distinguishes window excess at departure from every over-limit day of a long trip' do
+    trip('2026-01-01', '2026-08-02')
+    get private_visits_path(locale: :en, format: :csv)
+    row = CSV.parse(response.body, headers: true).sole
+    assert_equal ['Country', 'Entry Date', 'Exit Date', 'Trip Days', 'Schengen Days Used', 'Days Remaining',
+                  'Days Over Limit', 'Status', 'Trip Overstay Days', 'First Overstay Date'], row.headers
+    assert_equal ['France', '2026-01-01', '2026-08-02', '214', '180', '0', '90', 'Over limit', '124', '2026-04-01'], row.fields
+  end
+
+  test 'an empty export still supplies the English headers on localized routes' do
+    get private_visits_path(locale: :de, format: :csv)
+    rows = CSV.parse(response.body, headers: true)
+    assert_empty rows
+    assert_includes rows.headers, 'Schengen Days Used'
   end
 
   test 'passport changes preserve the same balance across preview, Trips, Calendar and API' do

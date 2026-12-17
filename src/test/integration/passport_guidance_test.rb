@@ -30,8 +30,8 @@ class PassportGuidanceTest < ActionDispatch::IntegrationTest
           assert_equal remaining, trip.schengen_days_remaining
           assert_equal (expiry.present? && expiry != visit.exit_date), trip.visa_overstay?
           row = exported_trip
-          assert_equal remaining.to_s, row['Schengen Days Remaining']
-          assert_equal [length - 90, 0].max.to_s, row['Schengen Days Overstay']
+          assert_equal remaining.to_s, row['Days Remaining']
+          assert_equal [length - 90, 0].max.to_s, row['Days Over Limit']
           [private_days_path(locale: :en), private_visits_path(locale: :en)].each do |path|
             get path
             assert_response :success
@@ -51,8 +51,8 @@ class PassportGuidanceTest < ActionDispatch::IntegrationTest
       @person.update!(passport_category: PassportCategory.resolve(code))
       assert_nil Schengen::Calculator.new(@person.reload).visits.sole.schengen_days_remaining
       row = exported_trip
-      assert_equal '60', row['No Days']
-      assert_equal ['N/A'] * 3, row.fields('Schengen Days Calculation', 'Schengen Days Remaining', 'Schengen Days Overstay')
+      assert_equal '60', row['Trip Days']
+      assert_equal ['Country', 'Entry Date', 'Exit Date', 'Trip Days'], row.headers
       get max_stay_info_visits_path(locale: :en, format: :json),
           params: { date: @entry, exit_date: visit.exit_date, country_code: 'FR', visit_id: visit.id }
       assert_response :success
@@ -61,7 +61,7 @@ class PassportGuidanceTest < ActionDispatch::IntegrationTest
     end
     %w[US GB-BOTC UA DK-FO].each do |code|
       @person.update!(passport_category: PassportCategory.resolve(code))
-      assert_equal '30', exported_trip['Schengen Days Remaining']
+      assert_equal '30', exported_trip['Days Remaining']
     end
     assert_equal [@entry, @entry + 59], [visit.reload.entry_date, visit.exit_date]
   end

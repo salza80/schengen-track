@@ -1,4 +1,5 @@
 require 'test_helper'
+require 'csv'
 
 module Schengen
   class VisaHistoryTest < ActiveSupport::TestCase
@@ -139,7 +140,8 @@ module Schengen
           end
         end
         assert_equal 80, calc.visits.last.visa_entry_count
-        assert_includes calc.to_csv, '80 of Multi'
+        export = CSV.parse(calc.to_csv, headers: true)
+        assert_equal %w[80 Unlimited], export[-1].fields('Entries Used', 'Entries Allowed')
       end
       selects = queries.select { |sql| sql.match?(/\ASELECT/i) }
       assert_operator selects.length, :<=, 12, selects.join("\n")

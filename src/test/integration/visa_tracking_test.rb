@@ -50,8 +50,11 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
     assert_select '.trip-row .visa-warning', count: 0
     get private_visits_path(locale: :en, format: :csv)
     rows = CSV.parse(response.body, headers: true)
-    assert_equal ['1 of 1', '0 of 1', 'N/A', '1 of 1'], rows['No. Entries']
-    assert_equal '75', rows[-1]['Schengen Days Remaining']
+    assert_equal ['1', '0', nil, '1'], rows['Entries Used']
+    assert_equal ['1', '1', nil, '1'], rows['Entries Allowed']
+    assert_equal ['Yes', 'Yes', nil, 'Yes'], rows['Visa Recorded on Entry']
+    assert_nil rows[2]['Days Outside Visa Dates']
+    assert_equal '75', rows[-1]['Days Remaining']
     get private_days_path(locale: :en, year: 2026)
     assert_select '.day-cell.visa-warning', count: 0
     assert_select '.day-cell[data-date="2026-09-07"] .day-visa-count strong', text: '0'
@@ -78,13 +81,13 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
     patch visa_path(record, locale: :en, format: :json), params: { visa: { no_entries: -1 } }
     assert_response :unprocessable_entity
     assert_equal 0, record.reload.no_entries
-    assert_equal '1 of Multi', export['No. Entries']
+    assert_equal %w[1 Unlimited], export.fields('Entries Used', 'Entries Allowed')
   end
 
   test 'legacy invalid entry limits retain date coverage without a fabricated entry warning' do
     record = visa(0, 59)
     record.update_column(:no_entries, -1)
-    assert_nil export['No. Entries']
+    assert_equal ['Yes', nil, nil], export.fields('Visa Recorded on Entry', 'Entries Used', 'Entries Allowed')
     assert_equal '0', export['Days Outside Visa Dates']
     refute preview.fetch('entry_info').key?('visa_entries')
     get private_days_path(locale: :en, year: 2026)
@@ -107,7 +110,7 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
   end
 
   test 'missing records cannot establish visa overstay or an exceeded entry limit' do
-    assert_nil export['Days Outside Visa Dates']
+    assert_equal ['No', nil, nil, nil], export.fields('Visa Recorded on Entry', 'Entries Used', 'Entries Allowed', 'Days Outside Visa Dates')
     refute @trip.visa_entry_overstay?
     check_coverage(nil, 'No visa recorded')
   end
@@ -221,7 +224,7 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
     assert_select '.trip-row .visa-warning', count: 0
     get private_visits_path(locale: :en, format: :csv)
     rows = CSV.parse(response.body, headers: true)
-    assert_equal '1 of 1', rows.find { |row| row['Country'] == 'Germany' }['No. Entries']
+    assert_equal %w[1 1], rows.find { |row| row['Country'] == 'Germany' }.fields('Entries Used', 'Entries Allowed')
     get private_days_path(locale: :en, year: 2026)
     assert_select ".day-cell[data-date='#{date}'] .day-visa-count strong", text: '1'
     get max_stay_info_visits_path(locale: :en, format: :json),
@@ -270,7 +273,7 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
     travel_to @trip.exit_date.noon
     [true, false].each do |enabled|
       @person.update!(visa_tracking_enabled: enabled)
-      assert_equal '1', export['Schengen Days Overstay']
+      assert_equal '1', export['Days Over Limit']
       get private_visits_path(locale: :en)
       assert_select '.trip-row .is-overstay'
       assert_select '.trip-row .visa-warning', count: enabled ? 1 : 0
@@ -314,7 +317,7 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
   def check_coverage(count, warning)
     options = check_balance
     row = export
-    assert_equal ['30', '0'], row.fields('Schengen Days Remaining', 'Schengen Days Overstay')
+    assert_equal ['30', '0'], row.fields('Days Remaining', 'Days Over Limit')
     assert_equal [count&.to_s], row.fields('Days Outside Visa Dates')
     get private_visits_path(locale: :en)
     assert_select '.trip-row .visa-warning', count: warning ? 1 : 0
@@ -327,8 +330,8 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
     @person.update!(visa_tracking_enabled: false)
     assert_equal options, check_balance
     disabled_row = export
-    assert_equal ['30', '0'], disabled_row.fields('Schengen Days Remaining', 'Schengen Days Overstay')
-    refute_includes disabled_row.headers, 'Days Outside Visa Dates'
+    assert_equal ['30', '0'], disabled_row.fields('Days Remaining', 'Days Over Limit')
+    assert_empty disabled_row.headers & ['Visa Recorded on Entry', 'Entries Used', 'Entries Allowed', 'Days Outside Visa Dates']
     get private_visits_path(locale: :en)
     assert_select '.trip-row .visa-warning', count: 0
     get private_days_path(locale: :en, year: 2026)

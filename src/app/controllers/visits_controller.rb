@@ -44,7 +44,7 @@ class VisitsController < ApplicationController
             value: 1
           }
         )
-        send_data csv
+        send_data csv, filename: "schengen-trips-#{Date.current.iso8601}.csv", type: 'text/csv; charset=utf-8'
       end
     end
   end

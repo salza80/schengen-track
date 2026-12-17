@@ -1,4 +1,5 @@
 require 'test_helper'
+require 'csv'
 require 'pry'
 
 class CalculatorTest < ActiveSupport::TestCase
@@ -69,8 +70,9 @@ class CalculatorTest < ActiveSupport::TestCase
     refute calc.find_visit(outside.id).schengen_overstay?
     assert_equal 0, calc.find_visit(outside.id).schengen_overstay_days
     csv = CSV.parse(calc.to_csv, headers: true)
-    assert_equal %w[true false], csv['In Schengen Area']
-    assert_equal %w[1 0], csv.map { |row| row['Schengen Days Overstay'] }
+    assert_equal ['Over limit', 'Not counted'], csv['Status']
+    assert_equal ['1', nil], csv['Days Over Limit']
+    assert_equal ['Australia', '2026-04-01', '2026-04-05', '5', nil, nil, nil, 'Not counted', nil, nil], csv[1].fields
   end
 
   test 'test single entry' do

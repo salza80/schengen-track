@@ -57,11 +57,21 @@ class CountryCatalogTest < ActiveSupport::TestCase
     end
   end
 
+  test 'every locale supplies both demonyms even when the two forms are identical' do
+    I18n.available_locales.each do |locale|
+      CountryCatalog.all(locale: locale).each do |country|
+        code = country.country_code
+        assert_equal I18n.t!("#{code}_nationality", locale: locale, fallback: false), country.localized_nationality
+        assert_equal I18n.t!("#{code}_nationality_plural", locale: locale, fallback: false), country.nationality_plural
+      end
+    end
+  end
+
   test 'translated labels distinguish commonly confused countries' do
     I18n.available_locales.each do |locale|
       [%w[SD SS], %w[NE NG], %w[GN GW], %w[VG VI], %w[AS WS]].each do |codes|
         pair = codes.map { |code| CountryCatalog.find_by_code(code, locale: locale) }
-        %i[name nationality_plural].each do |field|
+        %i[name localized_nationality nationality_plural].each do |field|
           assert_equal 2, pair.map(&field).uniq.size, "#{locale} #{codes} #{field}"
         end
       end

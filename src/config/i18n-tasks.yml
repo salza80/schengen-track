@@ -160,7 +160,7 @@ ignore_unused:
   - 'common.yes'
   - 'common.no'
   - 'common.to'
-  # Country codes are dynamically interpolated in Country model (XX_name, XX_nationality, XX_nationality_plural)
+  # Keep both demonyms as country catalogue data, even when the UI only uses the plural.
   - '*_name'
   - '*_nationality'
   - '*_nationality_plural'

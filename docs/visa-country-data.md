@@ -16,8 +16,8 @@ from a destination, residence or display name.
    both. For example, see the [Bulgarian](https://www.mfa.bg/en/services-travel/consular-services/travel-bulgaria/visa-bulgaria) and
    [Romanian](https://eviza.mae.ro/QASchengen) sources and the [boundary test](../src/test/models/country_catalog_test.rb).
    See the [calculation rules](calculator.md#allowance-and-stored-history).
-3. Add the name and plural demonym in every [countries.*.yml](../src/config/locales/).
-   For Australia the keys are `AU_name` and `AU_nationality_plural`.
+3. Add the name and both singular and plural demonyms in every [countries.*.yml](../src/config/locales/).
+   For Australia the keys are `AU_name`, `AU_nationality` and `AU_nationality_plural`.
    Check [Guide URLs](#guide-urls-and-sitemaps) before changing an English demonym.
 
 ## Add or change a passport

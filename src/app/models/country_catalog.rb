@@ -25,6 +25,7 @@ class CountryCatalog
     :name,
     :base_nationality,
     :guide_slug,
+    :localized_nationality,
     :nationality_plural,
     :schengen_start_date,
     :EU_member_state,
@@ -107,6 +108,7 @@ class CountryCatalog
           name: country.fetch('name'),
           base_nationality: country.fetch('base_nationality'),
           guide_slug: country.fetch('guide_slug'),
+          localized_nationality: country.fetch('localized_nationality'),
           nationality_plural: country.fetch('nationality_plural'),
           schengen_start_date: country['schengen_start_date'].present? ? Date.iso8601(country['schengen_start_date']) : nil,
           EU_member_state: country.fetch('EU_member_state')

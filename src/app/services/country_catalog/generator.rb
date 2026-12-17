@@ -73,6 +73,7 @@ class CountryCatalog
         code = country.fetch(:country_code)
         country.merge(
           name: I18n.t("#{code}_name", default: country.fetch(:base_name)),
+          localized_nationality: I18n.t("#{code}_nationality", default: country.fetch(:base_nationality)),
           nationality_plural: I18n.t("#{code}_nationality_plural", default: country.fetch(:base_nationality))
         )
       end

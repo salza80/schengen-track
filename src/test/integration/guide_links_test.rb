@@ -20,7 +20,7 @@ class GuideLinksTest < ActionDispatch::IntegrationTest
     { 'NZ' => { general: 1, bilateral: 4 }, 'KR' => { bilateral: 2 },
       'CL' => { bilateral: 2, additional: 1 }, 'CN' => { general: 1, additional: 1 },
       'IN' => { general: 1, additional: 3 }, 'RU' => { additional: 1 },
-      'GE' => { general: 1 }, 'DE' => {} }.each do |code, counts|
+      'MX' => { bilateral: 1, additional: 1 }, 'GE' => { general: 1 }, 'DE' => {} }.each do |code, counts|
       passport = PassportCatalog.find_by_code(code)
       get passport_guide_path(locale: :en, passport: passport.guide_slug)
       assert_response :success

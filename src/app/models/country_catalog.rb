@@ -28,6 +28,7 @@ class CountryCatalog
     :localized_nationality,
     :nationality_plural,
     :schengen_start_date,
+    :additional_visa_waiver,
     :EU_member_state,
     keyword_init: true
   ) do
@@ -111,6 +112,7 @@ class CountryCatalog
           localized_nationality: country.fetch('localized_nationality'),
           nationality_plural: country.fetch('nationality_plural'),
           schengen_start_date: country['schengen_start_date'].present? ? Date.iso8601(country['schengen_start_date']) : nil,
+          additional_visa_waiver: country.fetch('additional_visa_waiver'),
           EU_member_state: country.fetch('EU_member_state')
         ).freeze
       end.sort_by { |country| country.name.downcase }

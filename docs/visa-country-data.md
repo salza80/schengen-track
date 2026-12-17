@@ -5,6 +5,10 @@ traveller’s guidance. Use codes for lookups. For example, Guam (`GU`) is a
 destination only, while `GB-BOTC` is a passport only. Never infer a passport
 from a destination, residence or display name.
 
+The catalogue build validates each source XML file against its adjacent XSD.
+Keep both in sync. The country flag `additional_visa_waiver` is reporting
+metadata only. Bilateral guidance comes from verified links and never adds days.
+
 ## Add or change a destination
 
 1. Edit [countries.xml](../src/db/data/countries.xml). Follow an existing record,

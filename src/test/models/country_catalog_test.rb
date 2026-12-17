@@ -35,6 +35,10 @@ class CountryCatalogTest < ActiveSupport::TestCase
     2.times do
       CountryCatalog::Importer.call
       assert_equal original, snapshot.call
+      waivers = CountryCatalog.all.select(&:additional_visa_waiver).map(&:country_code).sort
+      assert_includes waivers, 'MX'
+      assert_equal waivers, Country.where(additional_visa_waiver: true).order(:country_code).pluck(:country_code)
+      assert_equal false, Country.find_by!(country_code: 'DE').additional_visa_waiver
       assert_equal expected_demonyms, Country.where(country_code: expected_demonyms.keys).pluck(:country_code, :nationality).to_h
       assert_equal 'GB-BOTC', person.reload.passport.code
       assert_equal PassportCatalog.all.map(&:code).sort, PassportCategory.order(:code).pluck(:code).sort
@@ -45,7 +49,7 @@ class CountryCatalogTest < ActiveSupport::TestCase
   test 'destination payloads do not duplicate passport rules' do
     I18n.available_locales.each do |locale|
       catalog = CountryCatalog.payload(locale)
-      assert_empty catalog.fetch('countries').flat_map(&:keys).uniq & %w[visa_required biometric_required additional_visa_waiver]
+      assert_empty catalog.fetch('countries').flat_map(&:keys).uniq & %w[visa_required biometric_required]
       refute catalog.fetch('passports').any? { |row| row.key?('legacy_code') }
     end
   end

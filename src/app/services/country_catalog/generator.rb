@@ -2,15 +2,12 @@
 
 require 'fileutils'
 require 'json'
-require 'nokogiri'
 
 class CountryCatalog
   # Build-time generator kept separate from the runtime catalogue reader. It
   # turns the authoritative XML and locale files into immutable JSON shipped in
   # the Lambda image; serving a request never invokes this class.
   class Generator
-    COUNTRIES_SOURCE = Rails.root.join('db', 'data', 'countries.xml').freeze
-
     class << self
       def generate!
         FileUtils.mkdir_p(CountryCatalog::CATALOG_DIRECTORY)
@@ -42,12 +39,13 @@ class CountryCatalog
       end
 
       def parse_country_source
-        countries = Nokogiri::XML(File.read(COUNTRIES_SOURCE)).xpath('//record').map do |record|
+        countries = XmlSource.destinations.last.map do |record|
           {
             country_code: record.at_xpath('country_code').text,
             base_name: record.at_xpath('name').text,
             base_nationality: record.at_xpath('nationality').text,
             schengen_start_date: record.at_xpath('schengen_start_date').text.presence,
+            additional_visa_waiver: boolean_value(record, 'additional_visa_waiver'),
             EU_member_state: boolean_value(record, 'EU_memeber_state')
           }
         end

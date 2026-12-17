@@ -43,8 +43,17 @@ module Schengen
         @schengen_overstay_dates.any?
       end
 
-      # Each date appears once, including shared travel days. Window excess
-      # on exit remains a separate metric used by the calendar and API.
+      # Each date appears once, including shared travel days.
+      def total_overstay_days
+        @schengen_overstay_dates.size
+      end
+
+      def peak_window_excess_days
+        @schengen_overstay_dates.reduce(0) do |peak, date|
+          [peak, @calculated_days.fetch(date).overstay_days].max
+        end
+      end
+
       def trip_overstay(visit, today: Time.zone.today)
         first = visit.schengen_entry_date
         return unless first && visit.exit_date

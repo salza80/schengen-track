@@ -139,13 +139,14 @@ module AgentCalculations
         # The exit balance differs from a future stay as earlier days expire.
         days_remaining = [90 - days_used, 0].max
         overstay = calc.schengen_overstay?
-        overstay_days = days.map(&:overstay_days).compact.max || 0
+        overstay_days = calc.total_overstay_days
+        peak_window_excess_days = calc.peak_window_excess_days
         next_entry_on = calc.next_entry_days.first&.the_date
         if next_entry_on && calc.recent_schengen_overstay?(before: next_entry_on)
           reentry_caution = I18n.t('days.reentry_caution', locale: :en)
         end
         status = status_for(calc, days_used)
-        summary = summary_for(calc, days_used, days_remaining, overstay_days)
+        summary = summary_for(days_used, days_remaining, overstay_days, peak_window_excess_days)
       end
 
       {
@@ -157,6 +158,7 @@ module AgentCalculations
         days_remaining: days_remaining,
         overstay: overstay,
         overstay_days: overstay_days,
+        peak_window_excess_days: peak_window_excess_days,
         next_entry_date: next_entry_on&.iso8601,
         reentry_caution: reentry_caution,
         summary: summary,
@@ -202,9 +204,11 @@ module AgentCalculations
       'safe'
     end
 
-    def summary_for(calc, days_used, days_remaining, overstay_days)
-      if calc.schengen_overstay?
-        "The recorded trips exceed the Schengen allowance by #{overstay_days} #{'day'.pluralize(overstay_days)}."
+    def summary_for(days_used, days_remaining, overstay_days, peak)
+      if overstay_days.positive?
+        "The recorded trips include #{overstay_days} #{'day'.pluralize(overstay_days)} over the limit in total. " \
+          "The largest excess was #{peak} #{'day'.pluralize(peak)} in a single 180-day window. " \
+          "At final departure, #{days_used} #{'day'.pluralize(days_used)} used, #{days_remaining} #{'day'.pluralize(days_remaining)} remaining."
       elsif days_remaining.zero?
         'The recorded trips use all 90 Schengen days.'
       else

@@ -6,6 +6,7 @@ import sys
 import types
 import unittest
 import urllib.error
+from datetime import date, timedelta
 from pathlib import Path
 from unittest import mock
 
@@ -313,6 +314,39 @@ class AppTest(unittest.TestCase):
     def test_day_counts_do_not_imply_visa_eligibility_without_a_next_entry_date(self):
         message = self.app.format_tool_response({"status": "safe", "days_used": 0})
         self.assertIn("Check visa and other entry requirements separately.", message)
+
+    def test_tool_keeps_trip_history_separate_from_departure_balance(self):
+        def day(offset):
+            return (date(2026, 1, 1) + timedelta(days=offset)).isoformat()
+
+        for segments, total, peak, used in [
+            ([(0, 89)], 0, 0, 90), ([(0, 90)], 1, 1, 91), ([(0, 213)], 124, 90, 180),
+            ([(0, 90), (90, 92)], 3, 3, 93), ([(0, 90), (271, 361)], 2, 1, 91),
+            ([(0, 90), (271, 272)], 1, 1, 2),
+        ]:
+            with self.subTest(segments=segments):
+                trips = [
+                    {"country_code": code, "entry_date": day(start), "exit_date": day(end)}
+                    for code, (start, end) in zip(["FR", "DE"], segments)
+                ]
+                result = {
+                    "status": "overstay" if total else "warning",
+                    "reference_date": trips[-1]["exit_date"],
+                    "overstay_days": total, "peak_window_excess_days": peak,
+                    "days_used": used, "days_remaining": max(90 - used, 0),
+                }
+                with mock.patch.object(self.app, "post_calculation", return_value=result):
+                    response = self.app.lambda_handler(json_rpc_event("tools/call", {
+                        "name": "create_schengen_calculation",
+                        "arguments": {"user": {"passport": "US"}, "trips": trips},
+                    }), None)
+                text = json.loads(response["body"])["result"]["content"][0]["text"]
+                visible, raw = text.split("Raw calculation data:\n")
+                self.assertEqual(result, json.loads(raw))
+                self.assertIn(f"Total overstay days across all trips: {total}.", visible)
+                self.assertIn(f"Peak excess in a single 180-day window: {peak} day", visible)
+                self.assertIn(f"Days used: {used}. Days remaining: {max(90 - used, 0)}.", visible)
+                self.assertIn("Check visa and other entry requirements separately.", visible)
 
     def test_mcp_shows_the_reentry_caution_directly_after_the_date(self):
         caution = "Overstay in the year before entry. Check with the authorities before re-entering."

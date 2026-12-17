@@ -179,7 +179,7 @@
           "status": {
             "type": "string",
             "enum": ["safe", "warning", "overstay", "not_applicable"],
-            "description": "Day count only. This does not confirm visa eligibility or permission to enter. For not_applicable, allowance and overstay fields are null."
+            "description": "Day count only. Overstay flags any overstay across all trips, even when days remain at final departure. This does not confirm visa eligibility or permission to enter. For not_applicable, allowance and overstay fields are null."
           },
           "passport_guidance": {
             "type": "object",
@@ -211,10 +211,22 @@
             "format": "date",
             "description": "Departure date of the last recorded trip. days_remaining is the balance at this date. A later stay may be longer as old days expire."
           },
-          "days_used": { "type": ["integer", "null"] },
-          "days_remaining": { "type": ["integer", "null"] },
-          "overstay": { "type": ["boolean", "null"] },
-          "overstay_days": { "type": ["integer", "null"] },
+          "days_used": { "type": ["integer", "null"], "description": "Schengen days in the 180-day window ending on reference_date." },
+          "days_remaining": { "type": ["integer", "null"], "description": "Unused allowance on reference_date, floored at zero." },
+          "overstay": { "type": ["boolean", "null"], "description": "Whether any recorded Schengen day exceeded the rolling limit." },
+          "overstay_days": {
+            "type": ["integer", "null"],
+            "minimum": 0,
+            "description": "Total distinct Schengen dates over the limit across all trips, counting shared travel dates once. A continuous 214-day stay has 124 overstay days.",
+            "example": 124
+          },
+          "peak_window_excess_days": {
+            "type": ["integer", "null"],
+            "minimum": 0,
+            "maximum": 90,
+            "description": "Largest excess over 90 days in any single 180-day window. A continuous 214-day stay has a peak excess of 90 days.",
+            "example": 90
+          },
           "next_entry_date": {
             "type": ["string", "null"],
             "format": "date",

@@ -94,7 +94,8 @@ module Api
         assert_response :created
         body = response.parsed_body
         assert_equal 'overstay', body['status']
-        assert_equal 1, body['overstay_days']
+        assert_equal 2, body['overstay_days']
+        assert_equal 1, body['peak_window_excess_days']
         assert_equal '2026-07-01', body['next_entry_date']
         assert_equal I18n.t('days.reentry_caution', locale: :en), body['reentry_caution']
         assert_includes body['user_message'], body['reentry_caution']
@@ -111,6 +112,8 @@ module Api
         body = response.parsed_body
         assert_equal 'overstay', body['status']
         assert_equal '2027-04-05', body['next_entry_date']
+        assert_equal [1, 1, 2, 88], body.values_at('overstay_days', 'peak_window_excess_days', 'days_used', 'days_remaining')
+        assert_includes body['summary'], '88 days remaining'
         assert_nil body['reentry_caution']
       end
 

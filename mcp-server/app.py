@@ -63,6 +63,8 @@ CREATE_CALCULATION_SCHEMA = {
         "Report overstay_days across all trips separately from peak_window_excess_days in one 180-day window. "
         "Days used and remaining are the balance on reference_date, even if an earlier trip exceeded the limit. "
         "Always report when a visa is generally required, even with tracking off. "
+        "Gibraltar is not a Schengen member. Preserve the Gibraltar scope notice and official link when returned; "
+        "do not infer residence or permission to enter from a passport. "
         "Preserve passport guidance, conditions and official links. If status is not_applicable, report that the standard allowance does not apply. "
         "Returns assistant-ready text plus a website link the user can open to review, edit, or save the calculation. "
         "After calling this tool, show the returned website link to the user so they can check the calculation."
@@ -216,7 +218,7 @@ def create_schengen_calculation(
     trips: list[dict[str, Any]],
     visas: list[dict[str, Any]] = None,
 ) -> str:
-    """Create a guest Schengen calculation. Include the returned website link in user-facing answers.
+    """Create a guest Schengen calculation. Include the returned website link and any Gibraltar scope notice.
 
     Args:
         user: Object with the selected code in user.passport, e.g. US, GB or GB-BOTC. Do not pass country names, cities, or demonyms.
@@ -548,6 +550,10 @@ def format_tool_response(result: dict[str, Any]) -> str:
         lines.extend([guidance["verify"], guidance["official_url"], guidance["guide_url"]])
     else:
         lines.append("Check visa and other entry requirements separately.")
+
+    gibraltar = result.get("gibraltar_guidance")
+    if gibraltar:
+        lines.extend(["", gibraltar["message"], gibraltar["official_url"]])
 
     if web_url:
         lines.extend(

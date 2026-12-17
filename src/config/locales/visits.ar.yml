@@ -7,6 +7,7 @@ ar:
     add_travel: إضافة رحلة
     add_visa: إضافة تأشيرة
     change_settings: تغيير الإعدادات
+    counted_from: يُحتسب ضمن حد 90/180 اعتبارًا من %{date}
     country_badge_outside: خارج شنغن
     country_badge_schengen: شنغن
     country_clear: مسح الدولة
@@ -32,6 +33,8 @@ ar:
     entry_info: معلومات تاريخ الدخول
     exit_date: تاريخ الخروج
     export_to_csv: تصدير إلى CSV
+    gibraltar_official: الإرشادات الرسمية بشأن جبل طارق
+    gibraltar_scope: تحتسب الأداة أيام الإقامة القصيرة في جبل طارق ابتداءً من 15 يوليو 2026 لحاملي جواز سفر مواطن بريطاني (British Citizen). ولا تتحقق من الإقامة أو الإعفاءات الأخرى. في الحالات الأخرى، تحقّق من القواعد قبل الاعتماد على الرصيد.
     list_caption: الرحلات السابقة والمخطط لها
     max_stay_days_until: "%{days} يوم حتى %{date}"
     max_stay_label: 'الحد الأقصى للإقامة:'

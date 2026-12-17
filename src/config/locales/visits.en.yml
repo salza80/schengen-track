@@ -7,6 +7,7 @@ en:
     add_travel: Add Travel
     add_visa: Add Visa
     change_settings: Change settings
+    counted_from: Counts toward 90/180 from %{date}
     country_badge_outside: Outside
     country_badge_schengen: Schengen
     country_clear: Clear country
@@ -28,6 +29,8 @@ en:
     entry_info: Entry date information
     exit_date: Exit date
     export_to_csv: Export CSV
+    gibraltar_official: Official Gibraltar guidance
+    gibraltar_scope: This planner counts Gibraltar from 15 July 2026 for short stays on a full British citizen passport. It does not check residency or other exemptions. For other cases, verify the rules before relying on your balance.
     list_caption: Past and planned trips
     max_stay_days_until: "%{days} days until %{date}"
     max_stay_label: 'Maximum stay:'

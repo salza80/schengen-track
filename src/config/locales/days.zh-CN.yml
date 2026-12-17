@@ -1,6 +1,7 @@
 ---
 zh-CN:
   days:
+    counted_days_in_year: 计入90/180天限额的天数
     country_labels:
       country_change: 入境：%{entered_country} · 出境：%{exited_country}
       same_day_trip: 入境及出境：%{country}
@@ -15,6 +16,7 @@ zh-CN:
     jump_to_today: 前往今天
     learn_about_rule: 了解90/180天规则
     legend: 图例
+    legend_counted: 计入90/180天限额
     legend_no_trip: 无行程
     legend_outside: 申根区外
     legend_overstay: 超期停留

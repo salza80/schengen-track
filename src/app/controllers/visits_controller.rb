@@ -223,14 +223,15 @@ class VisitsController < ApplicationController
                 Country.find(params[:country_id])
               end
     draft = visit_allowance_preview(country, date)
-    preview = draft if draft && draft.errors.empty? && draft.schengen? && !current_person.freedom_of_movement?
-    first_counted = preview&.schengen_entry_date || date
-    is_schengen = country.nil? || country.schengen?(first_counted)
+    counted_start = draft&.schengen_entry_date(traveller: current_person)
+    preview = draft if counted_start && draft.errors.empty? && !current_person.freedom_of_movement?
+    first_counted = preview ? counted_start : date
+    counts_toward_allowance = country.nil? || Schengen::ShortStayRule.counts_on?(country, first_counted, traveller: current_person)
     entry_info = nil
     departure_info = nil
     remaining = nil
 
-    if is_schengen && !current_person.freedom_of_movement?
+    if counts_toward_allowance && !current_person.freedom_of_movement?
       source = source.includes(:country) if source.is_a?(ActiveRecord::Relation)
       history = source.to_a
       records = preview ? Visit.with_preview(history, preview, params[:visit_id]) : history
@@ -240,10 +241,12 @@ class VisitsController < ApplicationController
       calculator = Schengen::Days::Calculator.new(current_person, visits: records, visa_history: visa_history)
       day = calculator.find_by_date(first_counted)
       remaining = calculator.maximum_stay_from(first_counted)
-      entry_info = visit_entry_info(first_counted, day, visa_history, preview)
+      entry_visa_history = visa_history if country.nil? || country.schengen?(first_counted)
+      entry_info = visit_entry_info(first_counted, day, entry_visa_history, preview)
       if first_counted != date
         entry_info[:counted_from_iso] = first_counted.iso8601
-        entry_info[:counted_from] = t('visits.schengen_from', date: I18n.l(first_counted, format: :long))
+        label = country.schengen?(first_counted) ? 'visits.schengen_from' : 'visits.counted_from'
+        entry_info[:counted_from] = t(label, date: I18n.l(first_counted, format: :long))
       end
       if calculator.recent_schengen_overstay?(before: first_counted)
         entry_info[:caution] = t('days.reentry_caution')
@@ -262,7 +265,9 @@ class VisitsController < ApplicationController
     end
 
     exit_date = first_counted + (remaining - 1).days if remaining&.positive?
-    result = { show: false, outside_schengen: !is_schengen, entry_info: entry_info, departure_info: departure_info }
+    result = { show: false, outside_schengen: !counts_toward_allowance,
+               gibraltar_guidance: Schengen::ShortStayRule.gibraltar_guidance?(country, draft&.exit_date || date),
+               entry_info: entry_info, departure_info: departure_info }
     result[:validation_error] = draft.errors.full_messages.first if draft&.errors&.any?
     # A later trip cannot grant days when the Schengen allowance is exhausted.
     blocked = remaining && remaining <= 0

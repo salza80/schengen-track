@@ -52,13 +52,14 @@ class Visit < ApplicationRecord
     (exit_date - entry_date).to_i + 1
   end
 
-  # Membership has one inclusive start and no end. Only the part of the
-  # visit on or after accession counts, even when arrival was earlier.
-  def schengen_entry_date
-    start = country&.schengen_start_date
-    return unless start && entry_date && start <= (exit_date || entry_date)
+  # The rolling allowance and physical membership can start on different dates.
+  def schengen_entry_date(traveller: nil)
+    traveller ||= person if country&.country_code == 'GI'
+    entry_from(Schengen::ShortStayRule.start_date(country, traveller: traveller))
+  end
 
-    [entry_date, start].max
+  def schengen_membership_entry_date
+    entry_from(country&.schengen_start_date)
   end
 
   def schengen?
@@ -73,7 +74,7 @@ class Visit < ApplicationRecord
 
   # Outside stops still separate entries in the visa history.
   def visa_check_date
-    schengen_entry_date || entry_date
+    schengen_membership_entry_date || entry_date
   end
 
   # get all previous visits
@@ -95,7 +96,7 @@ class Visit < ApplicationRecord
 
   #check if a visa is required before entry
   def visa_required?
-    person.visa_required? && schengen?
+    person.visa_required? && schengen_membership_entry_date.present?
   end
 
  
@@ -120,14 +121,14 @@ class Visit < ApplicationRecord
   end
 
   def visa_entry_overstay?
-    return false unless schengen?
+    return false unless schengen_membership_entry_date
 
     limit = visa_entries_allowed
     limit.to_i.positive? && visa_entry_count > limit
   end
 
   def visa_entry_count
-    return 0 unless schengen? && person.visa_tracking?
+    return 0 unless schengen_membership_entry_date && person.visa_tracking?
 
     draft = new_record? || has_changes_to_save?
     history = Schengen::VisaHistory.new(person, preview: (self if draft), replacing_id: (id if draft))
@@ -174,6 +175,12 @@ class Visit < ApplicationRecord
   private
 
   
+  def entry_from(start)
+    return unless start && entry_date && start <= (exit_date || entry_date)
+
+    [entry_date, start].max
+  end
+
   # Custom Validation Methods
 
   def conflicting_visit(visits)

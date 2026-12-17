@@ -1,6 +1,7 @@
 ---
 hi:
   days:
+    counted_days_in_year: 90/180 की सीमा में गिने गए दिन
     country_labels:
       country_change: 'प्रवेश: %{entered_country} · प्रस्थान: %{exited_country}'
       same_day_trip: 'प्रवेश और प्रस्थान: %{country}'
@@ -15,6 +16,7 @@ hi:
     jump_to_today: आज पर जाएं
     learn_about_rule: 90/180 दिन नियम के बारे में जानें
     legend: संकेत
+    legend_counted: 90/180 की सीमा में गिना गया
     legend_no_trip: कोई यात्रा नहीं
     legend_outside: Schengen के बाहर
     legend_overstay: अधिक ठहराव

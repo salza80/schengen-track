@@ -7,6 +7,7 @@ pt-BR:
     add_travel: Adicionar Viagem
     add_visa: Adicionar Visto
     change_settings: Alterar configurações
+    counted_from: Conta para o limite de 90/180 a partir de %{date}
     country_badge_outside: Fora
     country_badge_schengen: Schengen
     country_clear: Limpar país
@@ -28,6 +29,8 @@ pt-BR:
     entry_info: Informações da data de entrada
     exit_date: Data de saída
     export_to_csv: Exportar para CSV
+    gibraltar_official: Orientações oficiais sobre Gibraltar
+    gibraltar_scope: O planejador conta Gibraltar a partir de 15 de julho de 2026 para estadias curtas com passaporte de cidadão britânico (British Citizen). Ele não verifica residência nem outras isenções. Nos demais casos, confira as regras antes de usar o saldo calculado.
     list_caption: Viagens anteriores e planejadas
     max_stay_days_until: "%{days} dias até %{date}"
     max_stay_label: 'Permanência máxima:'

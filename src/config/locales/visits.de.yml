@@ -7,6 +7,7 @@ de:
     add_travel: Reise hinzufügen
     add_visa: Visum hinzufügen
     change_settings: Einstellungen ändern
+    counted_from: Zählt ab %{date} zur 90/180-Tage-Regel
     country_badge_outside: Außerhalb
     country_badge_schengen: Schengen
     country_clear: Land löschen
@@ -28,6 +29,8 @@ de:
     entry_info: Informationen zur Einreise
     exit_date: Ausreisedatum
     export_to_csv: Exportieren als CSV
+    gibraltar_official: Offizielle Hinweise zu Gibraltar
+    gibraltar_scope: Für Kurzaufenthalte mit einem britischen Reisepass der Kategorie British Citizen zählt Gibraltar ab dem 15. Juli 2026. Wohnsitz und andere Ausnahmen werden nicht geprüft. Prüfen Sie in anderen Fällen die Regeln, bevor Sie sich auf die Berechnung verlassen.
     list_caption: Vergangene und geplante Reisen
     max_stay_days_until: "%{days} Tage bis %{date}"
     max_stay_label: 'Maximaler Aufenthalt:'

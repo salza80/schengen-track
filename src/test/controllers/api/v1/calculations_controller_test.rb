@@ -87,6 +87,21 @@ module Api
         assert_match(/\Aagent_guest_/, user.email)
       end
 
+      test 'counts Gibraltar for ordinary British citizen short stays without marking it a member' do
+        Country.create!(country_code: 'GI', name: 'Gibraltar', continent: countries(:Germany).continent,
+                        EU_member_state: false)
+        params = calculation_payload.merge(user: { passport: 'GB' }, trips: [
+          { country_code: 'DE', entry_date: '2026-08-01', exit_date: '2026-10-29' },
+          { country_code: 'GI', entry_date: '2026-10-30', exit_date: '2026-10-30' }
+        ])
+        post api_v1_calculations_path, params: params, as: :json
+        assert_response :created
+        body = response.parsed_body
+        assert_equal [91, 0, 1, 1], body.values_at('days_used', 'days_remaining', 'overstay_days', 'peak_window_excess_days')
+        assert_equal [false, true], body.fetch('trips').last.values_at('schengen', 'counts_toward_90_180')
+        assert_includes body.fetch('user_message'), Schengen::ShortStayRule::GIBRALTAR_GUIDANCE_URL
+      end
+
       test 'dates historical totals by the final trip and dates re-entry by the last Schengen stay' do
         params = calculation_payload.merge(trips: [
           { country_code: 'DE', entry_date: '2026-01-01', exit_date: '2026-01-10' },

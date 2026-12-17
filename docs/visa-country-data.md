@@ -104,3 +104,19 @@ month at 06:17 UTC. To run locally from `src`, use
   either side of the run. Verify the current official text before changing data
   or renewing a date. The audit cannot detect unrecorded rule changes and never
   updates the sources.
+
+### Gibraltar and the rolling allowance
+
+Keep `GI` outside the Schengen membership catalogue. From **15 July 2026**,
+the planner includes Gibraltar in the rolling 90/180 allowance for an ordinary
+short stay on a full British citizen passport (`GB`). For a trip spanning the
+start date, count only the dates from 15 July inclusive. Shared travel days are
+counted once. This is a calculation rule, not a change to membership, saved
+travel dates, or the visa checker.
+
+The app does not collect Gibraltar residence or other special entitlements.
+It does not generalize this calculator rule to other passport categories.
+For those cases, do not treat the displayed allowance alone as authoritative.
+See the [UK travel guidance](https://www.gov.uk/foreign-travel-advice/gibraltar/entry-requirements#visa-requirements)
+the [provisional application decision](https://eur-lex.europa.eu/eli/dec/2026/1732/oj/eng),
+and [agreement, Articles 41–47](https://eur-lex.europa.eu/eli/agree_internation/2026/1562/oj/eng).

@@ -15,7 +15,7 @@
     .calendar-legend-mobile-items
       %span.calendar-legend-item.legend-no-trip= t('days.legend_no_trip')
       %span.calendar-legend-item.outside-schengen.has-travel= t('days.legend_outside')
-      %span.calendar-legend-item.in-schengen-safe= t('days.legend_safe')
+      %span.calendar-legend-item.in-schengen-safe= current_person.freedom_of_movement? ? t('days.legend_safe') : t('days.legend_counted')
       %span.calendar-legend-item.overstay= t('days.legend_overstay')
       - if current_person.visa_tracking?
         %span.calendar-legend-item.visa-warning.flex-column

@@ -36,6 +36,7 @@
       var maxStayRequest;
       var info = form.querySelector('#entry-date-info');
       var outsideNote = form.querySelector('#outside-schengen-note');
+      var gibraltarGuidance = form.querySelector('[data-gibraltar-guidance]');
       var conflict = form.querySelector('[data-visit-conflict]');
       var version = 0;
       function resetPreview() {
@@ -43,6 +44,7 @@
         if (maxStayRequest) maxStayRequest.abort();
         if (info) info.hidden = true;
         if (outsideNote) outsideNote.hidden = true;
+        if (gibraltarGuidance) gibraltarGuidance.hidden = true;
         conflict.hidden = true;
         conflict.textContent = '';
         form.dataset.visaStartDate = '';
@@ -70,6 +72,7 @@
       }
 
       function updateEntryInfo(result) {
+        if (gibraltarGuidance) gibraltarGuidance.hidden = !result.gibraltar_guidance;
         var countrySelected = Boolean($form.find('#visit_country_code').val());
         if (result.outside_schengen) {
           info.hidden = true;

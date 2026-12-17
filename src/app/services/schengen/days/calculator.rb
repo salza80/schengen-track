@@ -55,7 +55,7 @@ module Schengen
       end
 
       def trip_overstay(visit, today: Time.zone.today)
-        first = visit.schengen_entry_date
+        first = visit.schengen_entry_date(traveller: @person)
         return unless first && visit.exit_date
 
         dates = @schengen_overstay_dates
@@ -132,7 +132,7 @@ module Schengen
         i = 0
         begin_date.upto(end_date) do | date |
           visit =  @visits[v]
-          sd = SchengenDay.new(date, freedom_of_movement: @freedom_of_movement)
+          sd = SchengenDay.new(date, freedom_of_movement: @freedom_of_movement, traveller: @person)
 
           #set the country/s
           unless visit.nil?
@@ -149,7 +149,7 @@ module Schengen
           @schengen_day_flags << sd.schengen_day_int
           
           # Only annotate days when the traveller tracks visa records
-          if @track_visas
+          if @track_visas && (!sd.schengen? || sd.schengen_member_day?)
             sd.user_requires_visa = true
             if sd.schengen?
               # Find visa for this date
@@ -221,8 +221,9 @@ module Schengen
     class SchengenDay
         attr_accessor :the_date, :entered_country, :stayed_country, :exited_country,  :schengen_days_count, :max_remaining_days, :notes, :visa_recorded, :visa, :visa_entry_count, :visa_entries_allowed, :user_requires_visa
 
-        def initialize(date, freedom_of_movement: false)
+        def initialize(date, freedom_of_movement: false, traveller: nil)
           @the_date = date
+          @traveller = traveller
           @freedom_of_movement = freedom_of_movement
           @user_requires_visa = false
           @schengen_days_count = 0
@@ -236,7 +237,7 @@ module Schengen
           return if visit.nil?
           t = true
           if @the_date == visit.entry_date
-             @entered_country = visit.country if entered_country.nil? || !entered_country.schengen?(the_date)
+             @entered_country = visit.country if entered_country.nil? || !counts_on?(entered_country)
              t=false
           end
           if @the_date == visit.exit_date
@@ -260,7 +261,11 @@ module Schengen
         end
 
         def schengen?
-          (entered_country && entered_country.schengen?(the_date)) || (stayed_country && stayed_country.schengen?(the_date)) || (exited_country && exited_country.schengen?(the_date))
+          counts_on?(entered_country) || counts_on?(stayed_country) || counts_on?(exited_country)
+        end
+
+        def schengen_member_day?
+          [entered_country, stayed_country, exited_country].compact.any? { |country| country.schengen?(the_date) }
         end
 
         def schengen_day_int 
@@ -283,18 +288,18 @@ module Schengen
 
         def entered_schengen?
           return false unless entered_country
-          return false unless entered_country.schengen?(the_date)
+          return false unless counts_on?(entered_country)
           return false if exited_country == entered_country
           return true unless exited_country
-          return !exited_country.schengen?(the_date)
+          return !counts_on?(exited_country)
         end
 
         def exited_schengen?
           return false unless exited_country
-          return false unless exited_country.schengen?(the_date)
+          return false unless counts_on?(exited_country)
           return false if exited_country == entered_country
           return true unless entered_country
-          return !entered_country.schengen?(the_date)
+          return !counts_on?(entered_country)
         end
 
         def user_requires_visa?
@@ -328,11 +333,15 @@ module Schengen
         end
 
         private
+        def counts_on?(country)
+          ShortStayRule.counts_on?(country, the_date, traveller: @traveller)
+        end
+
         def from_non_to_schengen?
           return false if stayed_country
           return false unless entered_country && exited_country
-          return false if exited_country.schengen?(the_date)
-          !exited_country.schengen?(the_date) && entered_country.schengen?(the_date)
+          return false if counts_on?(exited_country)
+          counts_on?(entered_country)
         end
     end
   end

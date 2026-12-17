@@ -384,6 +384,18 @@ class AppTest(unittest.TestCase):
         main_text = result.split("\n\nRaw calculation data:", 1)[0]
         self.assertIn(f"Next entry after the last recorded Schengen stay (90/180-day rule): 2026-07-01.\n{caution}", main_text)
 
+    def test_mcp_keeps_the_gibraltar_scope_notice_and_official_link_visible(self):
+        message = "Gibraltar residence or other exemptions are not checked."
+        url = "https://www.gov.uk/foreign-travel-advice/gibraltar/entry-requirements#visa-requirements"
+        result = self.app.format_tool_response({
+            "status": "overstay",
+            "days_used": 91,
+            "days_remaining": 0,
+            "gibraltar_guidance": {"message": message, "official_url": url},
+        })
+        visible = result.split("\n\nRaw calculation data:", 1)[0]
+        self.assertIn(f"{message}\n{url}", visible)
+
     def test_create_schengen_calculation_reads_agent_auth_from_ssm_parameter(self):
         os.environ["SCHENGEN_API_BASE_URL"] = "https://test.schengen-calculator.com"
         os.environ["SCHENGEN_AGENT_AUTH_PARAM"] = "/scheng/test/schengen_agent_auth_header"

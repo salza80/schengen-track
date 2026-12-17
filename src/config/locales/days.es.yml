@@ -1,6 +1,7 @@
 ---
 es:
   days:
+    counted_days_in_year: Días que cuentan para el límite de 90/180
     country_labels:
       country_change: 'Entrada: %{entered_country} · Salida: %{exited_country}'
       same_day_trip: 'Entrada y salida: %{country}'
@@ -15,6 +16,7 @@ es:
     jump_to_today: Ir a hoy
     learn_about_rule: Aprenda sobre la Regla de 90/180 Días
     legend: Leyenda
+    legend_counted: Cuenta para el límite de 90/180
     legend_no_trip: Sin viaje
     legend_outside: Fuera de Schengen
     legend_overstay: Exceso de estadía

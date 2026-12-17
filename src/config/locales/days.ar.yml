@@ -1,6 +1,7 @@
 ---
 ar:
   days:
+    counted_days_in_year: الأيام المحتسبة ضمن حد 90/180
     country_labels:
       country_change: 'الدخول: %{entered_country} · الخروج: %{exited_country}'
       same_day_trip: 'الدخول والخروج: %{country}'
@@ -15,6 +16,7 @@ ar:
     jump_to_today: اذهب إلى اليوم
     learn_about_rule: تعرّف على قاعدة ٩٠/١٨٠ يوماً
     legend: الدليل اللوني
+    legend_counted: يُحتسب ضمن حد 90/180
     legend_no_trip: لا توجد رحلة
     legend_outside: خارج شنغن
     legend_overstay: إقامة زائدة

@@ -7,7 +7,7 @@ module Schengen
     end
 
     def schengen_visa
-      visa_history&.visa_for_date(visa_check_date) if schengen?
+      visa_history&.visa_for_date(visa_check_date) if schengen_membership_entry_date
     end
 
     def visa_exists?
@@ -34,7 +34,7 @@ module Schengen
     # number of days over the 90 day limit
     def schengen_overstay_days
       return nil unless schengen_days
-      return 0 unless country.schengen?(exit_date)
+      return 0 unless schengen?
       [schengen_days - 90, 0].max
     end
 

@@ -6,7 +6,7 @@
           %small.text-muted.d-block= t('days.visits_count')
           %strong= @year_summary[:visits_count]
         .col-4
-          %small.text-muted.d-block= t('days.schengen_days_in_year')
+          %small.text-muted.d-block= current_person.freedom_of_movement? ? t('days.schengen_days_in_year') : t('days.counted_days_in_year')
           %strong= @year_summary[:schengen_days]
         .col-4
           %small.text-muted.d-block= t('days.max_days_reached')

@@ -1,6 +1,7 @@
 ---
 de:
   days:
+    counted_days_in_year: Gezählte Tage nach der 90/180-Tage-Regel
     country_labels:
       country_change: 'Einreise: %{entered_country} · Ausreise: %{exited_country}'
       same_day_trip: 'Ein- und Ausreise: %{country}'
@@ -15,6 +16,7 @@ de:
     jump_to_today: Zu heute
     learn_about_rule: Mehr über die 90/180-Tage-Regel erfahren
     legend: Legende
+    legend_counted: Zählt zur 90/180-Tage-Regel
     legend_no_trip: Keine Reise
     legend_outside: Außerhalb Schengen
     legend_overstay: Überschreitung

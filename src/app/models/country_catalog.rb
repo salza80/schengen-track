@@ -136,7 +136,11 @@ class CountryCatalog
     end
 
     def normalize_slug(value)
-      value.to_s.downcase.tr(' ', '_')
+      string = value.to_s
+      string = string.dup.force_encoding(Encoding::UTF_8) if string.encoding == Encoding::ASCII_8BIT
+      string.unicode_normalize(:nfc).downcase.tr(' ', '_')
+    rescue ArgumentError, EncodingError
+      ''
     end
   end
 end

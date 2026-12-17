@@ -76,7 +76,7 @@ class AboutController < ApplicationController
       # A former territory URL is still reachable, but is never a passport verdict.
       if codes.one?
         path = canonical_passport_path(CountryCatalog.find_by_code(codes.first))
-        return redirect_to(path, status: :moved_permanently) unless request.path == path
+        return redirect_to(path, status: :moved_permanently) unless canonical_passport_request?(path)
       end
       @retired_places = codes.reject { |code| PassportCatalog.find_by_code(code) }
                              .filter_map { |code| CountryCatalog.find_by_code(code)&.name }
@@ -88,12 +88,20 @@ class AboutController < ApplicationController
     raise ActionController::RoutingError, 'Page Not Found' unless @country
 
     canonical_path = canonical_passport_path(@country)
-    redirect_to canonical_path, status: :moved_permanently unless request.path == canonical_path
+    redirect_to canonical_path, status: :moved_permanently unless canonical_passport_request?(canonical_path)
   end
 
   def canonical_passport_path(country)
     locale_prefix = route_locale ? "/#{route_locale}" : ''
     "#{locale_prefix}/about/#{ERB::Util.url_encode(country.guide_slug)}"
+  end
+
+  # API Gateway supplies a decoded UTF-8 path while direct Rack requests keep
+  # percent escapes. Compare both in the same decoded, composed form.
+  def canonical_passport_request?(canonical_path)
+    canonical_path = normalized_utf8_path(canonical_path)
+    request_path = normalized_utf8_path(request.path)
+    canonical_path && request_path && request_path == canonical_path
   end
   
   def set_about_meta_tags(is_home: false)

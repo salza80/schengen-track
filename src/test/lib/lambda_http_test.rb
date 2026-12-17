@@ -184,6 +184,20 @@ class LambdaHttpTest < ActiveSupport::TestCase
     refute_includes response.fetch('body'), 'name="csrf-token"'
   end
 
+  test 'API Gateway decoded accented Guide paths return localized pages' do
+    {
+      '/en/about/Barthélemois' => 'https://www.example.com/about/Barth%C3%A9lemois',
+      '/zh-CN/about/Curaçaoan' => 'https://www.example.com/zh-CN/about/Cura%C3%A7aoan',
+      '/about/São_Tomean' => 'https://www.example.com/about/S%C3%A3o_Tomean'
+    }.each do |path, canonical_url|
+      response = lambda_get(path)
+
+      assert_equal 200, response.fetch('statusCode'), path
+      assert_match 'text/html', response.fetch('headers').fetch('content-type'), path
+      assert_includes response.fetch('body'), %(<link rel="canonical" href="#{canonical_url}" />), path
+    end
+  end
+
   test 'serves the OpenAPI document directly from the Lambda adapter' do
     event = {
       'requestContext' => {

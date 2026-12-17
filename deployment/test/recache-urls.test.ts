@@ -16,8 +16,14 @@ test.each(['prod', 'staging'])('warm-up covers public pages and eligible passpor
   expect(urls).toContain(`${origin}/blog/extended-schengen-stay`);
   expect(urls).toContain(`${origin}/about/American`);
   expect(urls).toContain(`${origin}/en/about/American`);
+  expect(urls).toContain(`${origin}/about/Mon%C3%A9gasque`);
+  expect(urls).toContain(`${origin}/en/about/Mon%C3%A9gasque`);
+  expect(urls).toContain(`${origin}/about/S%C3%A3o_Tomean`);
+  expect(urls).toContain(`${origin}/en/about/S%C3%A3o_Tomean`);
   if (profile === 'sample') {
-    expect(urls.filter(url => url.includes('/about/')).every(url => url.endsWith('/American'))).toBe(true);
+    const guideUrls = urls.filter(url => url.includes('/about/'));
+    expect(guideUrls.every(url => url.endsWith('/American') || /%[0-9A-F]{2}/.test(url))).toBe(true);
+    expect(guideUrls).not.toContain(`${origin}/about/Brazilian`);
   }
 
   const catalogDirectory = path.join(__dirname, '../../src/config/country_catalog');
@@ -29,6 +35,8 @@ test.each(['prod', 'staging'])('warm-up covers public pages and eligible passpor
       expect(urls).toContain(`${origin}/${locale}/${page}`);
     }
     expect(urls).toContain(`${origin}/${locale}/about/American`);
+    expect(urls).toContain(`${origin}/${locale}/about/Mon%C3%A9gasque`);
+    expect(urls).toContain(`${origin}/${locale}/about/S%C3%A3o_Tomean`);
     if (profile === 'full') {
       expect(urls).toContain(`${origin}/${locale}/about/GB-BOTC`);
       expect(urls).toContain(`${origin}/${locale}/about/Brazilian`);

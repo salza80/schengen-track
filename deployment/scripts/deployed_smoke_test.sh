@@ -65,6 +65,20 @@ security_status="$(fetch security-txt /.well-known/security.txt --write-out '%{h
 [ -s "$tmp_dir/security-txt.body" ] || fail 'security.txt was empty'
 assert_header security-txt content-type 'text/plain[[:space:]]*;[[:space:]]*charset=utf-8'
 
+echo "Checking encoded accented Guide URLs"
+for guide_path in \
+  /zh-CN/about/Barth%C3%A9lemois \
+  /zh-CN/about/Cura%C3%A7aoan \
+  /zh-CN/about/Mon%C3%A9gasque \
+  /zh-CN/about/S%C3%A3o_Tomean \
+  /zh-CN/about/%C3%85land_Islander
+do
+  guide_status="$(fetch accented-guide "$guide_path" --write-out '%{http_code}')"
+  [ "$guide_status" = '200' ] || fail "accented Guide $guide_path returned HTTP $guide_status instead of 200"
+  [ -s "$tmp_dir/accented-guide.body" ] || fail "accented Guide $guide_path was empty"
+  assert_no_header accented-guide location
+done
+
 echo "Checking anonymous calculator caching"
 fetch visits-first /en/visits
 assert_eventual_cache_hit visits-second /en/visits

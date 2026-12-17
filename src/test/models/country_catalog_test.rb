@@ -124,6 +124,11 @@ class CountryCatalogTest < ActiveSupport::TestCase
     assert_equal 'American', country.base_nationality
   end
 
+  test 'malformed nationality slugs do not match aliases' do
+    assert_empty CountryCatalog.guide_codes("\xFF".b)
+    assert_empty CountryCatalog.guide_codes("\xFF".force_encoding(Encoding::UTF_8))
+  end
+
   test 'search options include all countries and use localized names without SQL' do
     options = nil
     queries = capture_database_queries { options = CountryCatalog.country_options(locale: :de) }

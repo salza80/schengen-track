@@ -36,7 +36,7 @@ class VisaTrackingBrowserTest < JavascriptIntegrationTest
             const row = document.querySelector('[data-tracking-control]');
             const label = row.querySelector('label').getBoundingClientRect();
             const box = row.querySelector('[type=checkbox]').getBoundingClientRect();
-            const passport = document.querySelector('[data-passport-settings] select').getBoundingClientRect();
+            const passport = document.querySelector('[data-passport-settings] [role=combobox]').getBoundingClientRect();
             return box.left >= label.right && box.right <= innerWidth &&
               box.top >= label.top && box.bottom <= label.bottom &&
               (innerWidth < 576 || Math.abs(box.left - passport.left) < 1);
@@ -173,6 +173,6 @@ class VisaTrackingBrowserTest < JavascriptIntegrationTest
   end
 
   def choose_code(code)
-    find("#person_passport_code option[value='#{code}']", visible: :all).select_option
+    pick_passport PassportCatalog.find_by_code(code).name, from: 'person_passport_code'
   end
 end

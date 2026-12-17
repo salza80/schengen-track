@@ -18,6 +18,25 @@ RAILS_ENV=production SECRET_KEY_BASE_DUMMY=1 bundle exec rails country_catalog:s
   [vendor README](../src/vendor/assets/stylesheets/font-awesome/README.md) for version and
   update instructions.
 
+## Personalising cached pages
+
+Start in [public_page/session.js](../src/app/assets/javascripts/public_page/session.js).
+It coordinates startup, history restoration and `PublicPage.refresh()` after in-place
+calendar changes. Use the existing `/session_header` response for personalisation.
+Keep [public HTML session-free](calculator.md#public-pages-and-private-calculations).
+
+- `context.js` reads page and cookie hints. Only the server validates a session.
+- `navigation.js` updates planner links and validates private redirects.
+- `user_menu.js` sanitises menu markup and manages its per-tab cache.
+- `planner_loading.js` ends the pre-paint wait and releases pending planner actions.
+  Use `PublicPage.onContinuation` for actions that must wait for a possible redirect.
+
+Run the matching [JavaScript tests](../deployment/test/public_page) from `deployment/`
+with `npm test -- --runInBand public_page`. They cover cookie hints, routing, session
+responses and planner actions. From `src/`, run `bundle exec rails test test/integration/public_page`
+for [cache, SQL and browser regressions](../src/test/integration/public_page), including
+delayed validation, expired sessions and logout.
+
 ## Visit forms and dialogs
 
 Trips and Calendar share [`visits/_form`](../src/app/views/visits/_form.html.haml) and
@@ -26,11 +45,19 @@ the fields so async updates leave the country control in place. The panel separa
 visa details from departure-day usage and warnings. The selected-day summary belongs to
 passport and visit-choice steps.
 
-The [country matcher](../src/app/assets/javascripts/country_picker/search.js) shares
-normalization between search and exact validation. It handles locale collation, legacy aliases,
-transliteration, and punctuation. Exact codes rank ahead of prefixes and substrings. Enter
-commits the highlighted suggestion or an exact name. Clearing resets the submitted country code
-and restores focus. Visit country selection is independent of passport and continent.
+[Searchable selects](../src/app/assets/javascripts/searchable_select.js) share keyboard,
+touch and localized matching. The [destination adapter](../src/app/assets/javascripts/country_picker.js)
+adds Schengen groups, legacy aliases and ranked matches. Only destinations accept exact
+typed names. Each search adapter supplies its code accessor.
+
+Render [passport fields](../src/app/views/shared/_passport_picker.html.haml) with a unique
+`field_id`. Use `mode: :settings` for tracking metadata or `mode: :lookup` for Guide links.
+Only immediate-save fields opt into `auto_submit: true`. The [passport adapter](../src/app/assets/javascripts/passport_picker.js)
+enhances native selects, including replaced headers and modals.
+
+The [homepage lookup](../src/app/assets/javascripts/passport_lookup.js) fetches one public `/about/answers/:code` fragment in the current locale.
+It shares the Guide partial and cache deadline. CloudFront ignores query strings on
+`/about*`, so keep the code in the path and the plain form redirect at `/passport-lookup`.
 
 [`modal_interactions.js`](../src/app/assets/javascripts/modal_interactions.js) handles JSON
 form transport, sanitized markup, focus, and the `modal:form-rendered` event. Page modules
@@ -71,7 +98,9 @@ allows eval for AdSense and inline styles for existing widgets. Google’s live 
 advertising SDKs carry an accepted integrity risk because their contents change outside the
 bundled asset releases.
 
-Register scripts with `trusted_javascript_tag`. Keep CSP in an `around_action`
+Register scripts with `trusted_javascript_tag`. The public planner's pre-paint cookie check
+is a fixed script authorised by its exact CSP hash. Never interpolate request data into it.
+Keep CSP in an `around_action`
 so the layout’s hashes apply even when a passport prompt rendered by a
 `before_action` skips the regular action and its after callbacks.
 

@@ -2,7 +2,8 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as vm from 'vm';
 
-const script = fs.readFileSync(path.join(__dirname, '../../src/app/assets/javascripts/country_picker/search.js'), 'utf8');
+const script = fs.readFileSync(path.join(__dirname, '../../src/app/assets/javascripts/select_search.js'), 'utf8') +
+  fs.readFileSync(path.join(__dirname, '../../src/app/assets/javascripts/country_picker/search.js'), 'utf8');
 type Country = { country_code: string; name: string };
 function matcher(countries: Country[], locale: string) {
   const window: any = { App: {} };
@@ -63,4 +64,19 @@ test('ISO matches and prefixes outrank substrings while partial input remains in
   expect(search.matches('us')[0].country_code).toBe('US');
   expect(search.exact('ger')).toBeUndefined();
   expect(search.exact('US')).toBeUndefined();
+});
+
+test('accent-equivalent names need an explicit choice', () => {
+  const search = matcher([{ country_code: 'AA', name: 'Café' }, { country_code: 'BB', name: 'Cafe' }], 'fr');
+  expect(search.matches('cafe')).toHaveLength(2);
+  expect(search.exact('cafe')).toBeUndefined();
+});
+
+test('unranked search uses the supplied code accessor for matching and selection', () => {
+  const window: any = { App: {} };
+  vm.runInNewContext(script, { window, Intl });
+  const item = { id: 'GB-BOTC', name: 'British Overseas Territories Citizen' };
+  const search = new window.App.SelectSearch([item], 'en', { code: (entry: typeof item) => entry.id });
+  expect(search.matches('gb-botc')).toEqual([item]);
+  expect(search.code(search.exact(item.name))).toBe(item.id);
 });

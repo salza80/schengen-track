@@ -145,8 +145,8 @@ class RootLandingPageBrowserTest < JavascriptIntegrationTest
       visit '/'
       find('section.landing-hero a.landing-btn-primary').click
 
-      assert_selector '#visitModal.show #calculator_passport_step'
-      select 'United Kingdom — British citizen', from: 'calculator_passport_step'
+      assert_selector '#visitModal.show #calculator_passport_step_search'
+      pick_passport 'United Kingdom — British citizen', from: 'calculator_passport_step'
       click_button 'Continue'
 
       assert_current_path '/en/my/visits', ignore_query: true
@@ -210,15 +210,15 @@ class RootLandingPageBrowserTest < JavascriptIntegrationTest
       end
     end
 
-    # 3. Mobile header native passport picker updates traveler passport in place on Trips
+    # 3. Mobile header passport picker updates traveler passport in place on Trips
     page.driver.browser.execute_cdp('Emulation.setDeviceMetricsOverride', width: 390, height: 844, deviceScaleFactor: 1, mobile: true)
     page.driver.browser.execute_cdp('Emulation.setTouchEmulationEnabled', enabled: true, maxTouchPoints: 1)
     user_login
     visit private_visits_path(locale: :en)
     find('button.navbar-toggler').click
     find('#personDropdown').click
-    assert_selector '#header_passport_code'
-    select 'India', from: 'header_passport_code'
+    assert_selector '#header_passport_code_search'
+    pick_passport 'India', from: 'header_passport_code'
     assert_current_path private_visits_path(locale: :en)
     # Switching to visa-required passport (India) immediately surfaces the Visas tab
     assert_selector 'a[data-planner-switch="visas"]'
@@ -293,7 +293,7 @@ class RootLandingPageBrowserTest < JavascriptIntegrationTest
     visit private_visits_path(locale: :en)
     find('button.navbar-toggler').click
     find('#personDropdown').click
-    select 'Germany', from: 'header_passport_code'
+    pick_passport 'Germany', from: 'header_passport_code'
     assert_selector '.calendar-status-card', text: 'The Schengen 90/180-day limit does not apply to your passport.'
     within '.calendar-status-card' do
       assert_no_text '/ 90'

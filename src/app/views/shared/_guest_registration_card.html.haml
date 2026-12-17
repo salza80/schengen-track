@@ -1,4 +1,4 @@
-- if !user_signed_in? && current_user_or_guest_user&.is_guest?
+- if current_user_or_guest_user&.is_guest? && !user_signed_in?
   .guest-registration-card.card.mt-3.mb-4
     .card-body
       %h3.section-heading.mt-0

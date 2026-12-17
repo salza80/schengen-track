@@ -1,0 +1,6 @@
+- mode = local_assigns.fetch(:mode, :form)
+- selected = local_assigns[:selected]
+- prompt = local_assigns.fetch(:prompt) { t('common.select_passport') }
+- data = { passport_picker: true }
+- data[:auto_submit] = true if local_assigns[:auto_submit]
+= select_tag local_assigns.fetch(:field_name, :passport_code), passport_options(selected, mode: mode), id: field_id, class: class_names('form-select', local_assigns[:extra_class]), include_blank: prompt, required: local_assigns.fetch(:required, false), autocomplete: 'off', data: data

@@ -89,6 +89,16 @@ class CountryPickerBrowserTest < JavascriptIntegrationTest
     assert_equal 'ger', find('#visit_country_search').value
     assert_equal '', find('#visit_country_code', visible: :all).value
     assert_selector '#visit_country_search[aria-expanded="true"]'
+
+    # Some IMEs finish without another input event after compositionend.
+    page.execute_script(<<~JS)
+      const field = document.getElementById('visit_country_search');
+      field.value = 'Germany';
+      field.dispatchEvent(new InputEvent('input', { isComposing: true, bubbles: true }));
+    JS
+    assert_equal '', find('#visit_country_code', visible: :all).value
+    page.execute_script("document.getElementById('visit_country_search').dispatchEvent(new CompositionEvent('compositionend'))")
+    assert_equal 'DE', find('#visit_country_code', visible: :all).value
   end
 
 
@@ -99,7 +109,7 @@ class CountryPickerBrowserTest < JavascriptIntegrationTest
     assert_selector '#visitModal.show form[data-visit-form-initialized="true"]'
     fill_in 'visit_country_search', with: 'ger'
     assert_selector '#visit_country_results [role="option"]', text: 'Germany', exact_text: true
-    find('[data-country-clear]').send_keys(:enter)
+    find('[data-picker-clear]').send_keys(:enter)
     assert_selector '#visit_country_search:focus'
     assert_selector '#visit_country_results:not([hidden])'
     # The scrollable list contains the full catalogue, including offscreen rows.
@@ -125,6 +135,9 @@ class CountryPickerBrowserTest < JavascriptIntegrationTest
       fill_in 'visit_entry_date', with: Date.iso8601('2027-04-12')
       fill_in 'visit_exit_date', with: Date.iso8601('2027-04-14')
       choose_visit_country('Germany')
+      assert_selector '#visitModal [data-entry-allowance] a[target="_blank"][rel="noopener noreferrer"]',
+                      text: I18n.t('planner.manual')
+      assert_no_selector '#visitModal a[href^="https://"]:not([target="_blank"])', visible: :all
       choose_visit_country('India')
       assert_equal 'IN', find('#visit_country_code', visible: :all).value
       click_button 'Save'
@@ -196,8 +209,8 @@ class CountryPickerBrowserTest < JavascriptIntegrationTest
     assert_selector '#visitModal.show form[data-visit-form-initialized="true"]'
     find('#visit_country_search').click
 
-    assert_selector '#visit_country_results .country-group-header', count: 2
-    assert_selector '#visit_country_results .country-group-separator', text: /\A#{Regexp.escape(I18n.t('visits.country_group_other'))}\z/i
+    assert_selector '#visit_country_results .picker-group-header', count: 2
+    assert_selector '#visit_country_results .picker-group-separator', text: /\A#{Regexp.escape(I18n.t('visits.country_group_other'))}\z/i
     # First option is Austria (first Schengen country alphabetically), not Afghanistan
     assert_selector '#visit_country_results [role="option"]', text: 'Austria'
     first_option = page.evaluate_script(<<~JS)
@@ -217,7 +230,7 @@ class CountryPickerBrowserTest < JavascriptIntegrationTest
     # Typing 1+ characters switches to flat best-match ordering without group headers,
     # while keeping Schengen / Outside indicators on each option
     fill_in 'visit_country_search', with: 'a'
-    assert_no_selector '#visit_country_results .country-group-header'
+    assert_no_selector '#visit_country_results .picker-group-header'
     assert_selector '#visit_country_results [role="option"]', text: 'Afghanistan'
     first_match = page.evaluate_script(<<~JS)
       (() => {
@@ -255,14 +268,14 @@ class CountryPickerBrowserTest < JavascriptIntegrationTest
     assert_selector '#visitModal.show form[data-visit-form-initialized="true"]'
     choose_visit_country('Germany')
     assert_no_difference('Visit.count') do
-      button = find('[data-country-clear]')
+      button = find('[data-picker-clear]')
       assert_equal I18n.t('visits.country_clear'), button['aria-label']
       button.send_keys(:enter)
       assert_equal '', find('#visit_country_search').value
       assert_equal '', find('#visit_country_code', visible: :all).value
       assert_selector '#visit_country_search:focus'
       assert_selector '#visit_country_results [role="option"]', minimum: 100
-      assert_no_selector '[data-country-clear]'
+      assert_no_selector '[data-picker-clear]'
     end
     choose_visit_country('India')
     assert_equal 'IN', find('#visit_country_code', visible: :all).value
@@ -320,7 +333,7 @@ class CountryPickerBrowserTest < JavascriptIntegrationTest
         find('#visit_country_results-option-UM').click
         assert_equal CountryCatalog.find_by_code('UM', locale: locale).name, find('#visit_country_search').value
         assert_equal width, page.evaluate_script('innerWidth')
-        button = find('[data-country-clear]')
+        button = find('[data-picker-clear]')
         assert_equal I18n.t('visits.country_clear', locale: locale), button['aria-label']
         assert page.evaluate_script('document.documentElement.scrollWidth <= innerWidth')
         assert page.evaluate_script(<<~JS)

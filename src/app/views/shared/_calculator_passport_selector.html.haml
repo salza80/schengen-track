@@ -5,5 +5,5 @@
   = hidden_field_tag :destination, destination, id: 'calculator_passport_selector_destination'
   .mb-2
     = label_tag passport_control_id, local_assigns[:label] || t('passports.picker'), class: (local_assigns[:hide_label] ? 'visually-hidden' : 'form-label fw-bold')
-    = select_tag :passport_code, options_from_collection_for_select(PassportCatalog.all, :code, :localized_name, selected_passport_code), id: passport_control_id, class: 'form-select', prompt: passport_prompt, required: true
+    = render 'shared/passport_picker', field_id: passport_control_id, selected: selected_passport_code, prompt: passport_prompt, required: true, auto_submit: true
     %small.form-text.text-muted= t('common.passport_help')

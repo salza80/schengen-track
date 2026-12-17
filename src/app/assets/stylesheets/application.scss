@@ -19,7 +19,7 @@
 @use "landing"; // Root landing page hero and core overview
 @use "responsive_table";
 @use "calendar_status_card";
-@use "country_picker";
+@use "searchable_select";
 @use "calculator_forms";
 
 @media (display-mode: standalone) and (prefers-reduced-motion: no-preference) {
@@ -126,7 +126,7 @@
     margin-bottom: 0.35rem;
   }
 
-  .header-passport-select {
+  .header-passport-select, .header-picker input {
     min-height: 38px;
     font-size: 0.86rem;
     border-color: #9bb9d0;
@@ -712,7 +712,7 @@ $header-full-breakpoint: 1280px;
             align-items: center;
           }
 
-          .header-passport-select {
+          .header-passport-select, .header-picker input {
             min-height: 44px;
             font-size: 1rem;
           }
@@ -764,7 +764,7 @@ $header-full-breakpoint: 1280px;
           margin-bottom: 0.3rem;
         }
 
-        .header-passport-select {
+        .header-passport-select, .header-picker input {
           min-height: 44px;
           font-size: 1rem;
         }

@@ -17,4 +17,4 @@
     .col-sm-2.my-auto
       = label_tag passport_control_id, t('passports.picker'), class: 'col-form-label'
     .col-sm-10
-      = select_tag :passport_code, options_from_collection_for_select(PassportCatalog.all, :code, :localized_name), id: passport_control_id, class: 'form-select', prompt: t('common.select_passport'), required: true
+      = render 'shared/passport_picker', field_id: passport_control_id, required: true

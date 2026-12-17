@@ -10,7 +10,7 @@ shipped. The Apache 2.0 license is included in `LICENSE`.
 Local SHA-256 for `purify.js`:
 `28169f99ccbf663f59d4ba77b7fff2176e77cfd0f5855ed981804d7a21d0edeb`.
 
-Sprockets includes this local copy in `core.js` before `public_header.js`;
+Sprockets includes this local copy in `core.js` before `public_page/user_menu.js`;
 there is no CDN dependency or Node build step. The header sanitizer permits
 only its required tags and attributes, then restricts links and forms to its
 localized application routes. Flash messages bypass HTML parsing entirely.

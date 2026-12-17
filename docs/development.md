@@ -58,7 +58,7 @@ Pass a path to run one Rails test file. Minitest 6 uses `--include` or `-i` to s
 name:
 
 ```sh
-bundle exec rails test test/integration/public_header_browser_test.rb --include '/touch_calendar_shows_a_day_popover/'
+bundle exec rails test test/integration/site_ui_browser_test.rb --include '/touch_calendar_shows_a_day_popover/'
 ```
 
 When updating deployment dependencies, align `@types/node` with

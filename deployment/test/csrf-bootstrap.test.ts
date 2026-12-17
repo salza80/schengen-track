@@ -2,17 +2,16 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as vm from 'vm';
 
-const script = ['public_page_hydration.js', 'csrf_bootstrap.js'].map(file => fs.readFileSync(
+const script = ['csrf_bootstrap.js'].map(file => fs.readFileSync(
   path.join(__dirname, '../../src/app/assets/javascripts', file),
   'utf8'
 )).join('\n');
 
-function setup(cookie = '') {
+function setup() {
   const listeners: Record<string, Function> = {};
   const metas: Record<string, any> = {};
   const hidden: Record<string, any> = {};
   const requestSubmit = jest.fn();
-  const reload = jest.fn();
   const alert = jest.fn();
   const fetch = jest.fn(async () => ({
     ok: true,
@@ -25,7 +24,6 @@ function setup(cookie = '') {
     requestSubmit
   };
   const document: any = {
-    cookie,
     body: { dataset: { publicCalculatorPage: 'true' } },
     head: { appendChild: (element: any) => { metas[`meta[name="${element.name}"]`] = element; } },
     addEventListener: (name: string, listener: Function) => { listeners[name] = listener; },
@@ -35,7 +33,6 @@ function setup(cookie = '') {
   };
   const window: any = {
     addEventListener: (name: string, listener: Function) => { listeners[name] = listener; },
-    location: { reload },
     alert,
     console
   };
@@ -49,7 +46,7 @@ function setup(cookie = '') {
     HTMLFormElement: function() {}
   });
 
-  return { listeners, metas, hidden, requestSubmit, reload, alert, fetch, form, window, document };
+  return { listeners, metas, hidden, requestSubmit, alert, fetch, form, window, document };
 }
 
 test('public form fetches and installs a CSRF token before resubmitting', async () => {
@@ -84,19 +81,4 @@ test('concurrent submit attempts start only one bootstrap request', async () => 
 
   expect(state.fetch).toHaveBeenCalledTimes(1);
   expect(state.requestSubmit).toHaveBeenCalledTimes(1);
-});
-
-test('back-forward restoration reloads public calculator HTML after state exists', () => {
-  const state = setup('has_calculator_session=1');
-  state.listeners.pageshow({ persisted: true });
-  expect(state.reload).toHaveBeenCalledTimes(1);
-});
-
-test('a calendar personalized in place revalidates on history restoration after its session is cleared', () => {
-  const state = setup();
-  state.document.body.dataset = { privateCalendar: 'true' };
-  state.listeners.pageshow({ persisted: false });
-  expect(state.reload).not.toHaveBeenCalled();
-  state.listeners.pageshow({ persisted: true });
-  expect(state.reload).toHaveBeenCalledTimes(1);
 });

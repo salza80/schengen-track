@@ -29,7 +29,7 @@
 
         <div class="mb-3">
           <%= label_tag 'user_passport_code', t('passports.picker'), class: "form-label" %>
-          <%= select_tag 'user[passport_code]', options_from_collection_for_select(PassportCatalog.all, :code, :name, @selected_passport_code), include_blank: true, id: 'user_passport_code', class: "form-select" %>
+          <%= render 'shared/passport_picker', field_id: 'user_passport_code', field_name: 'user[passport_code]', selected: @selected_passport_code, prompt: true %>
         </div>
 
         <div class="mb-3">

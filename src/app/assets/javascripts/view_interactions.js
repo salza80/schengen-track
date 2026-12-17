@@ -39,14 +39,6 @@
       if (destination.origin !== window.location.origin) return;
       window.location.assign(destination.href);
     }
-    if (event.target.matches('[data-about-passport]')) {
-      App.goToPassport(event.target.value, document.documentElement.lang);
-    }
-    if (event.target.matches('#calculator_passport_selector, .header-passport-select')) {
-      var form = event.target.form;
-      if (form.requestSubmit) form.requestSubmit();
-      else form.submit();
-    }
   });
   document.addEventListener('click', function(event) {
     if (event.target.closest && event.target.closest('.account-passport-quick')) {
@@ -86,7 +78,7 @@
   } else {
     scheduleToastAutoDismiss(document);
   }
-  document.addEventListener('public-header:settled', function() { scheduleToastAutoDismiss(document); });
+  document.addEventListener('public-page:settled', function() { scheduleToastAutoDismiss(document); });
 })(window, document);
 
 (function() {

@@ -6,6 +6,6 @@
       - %i[year month day].each do |key|
         = hidden_field_tag key, params[key] if params[key].present?
     = label_tag :required_passport, t('passports.picker'), class: 'form-label'
-    = select_tag :passport_code, options_from_collection_for_select(PassportCatalog.all, :code, :name), id: 'required_passport', class: 'form-select', prompt: t('common.select_passport'), required: true
+    = render 'shared/passport_picker', field_id: 'required_passport', required: true
     = submit_tag t('common.continue'), class: 'btn btn-primary mt-3'
   = link_to t('common.manage_people'), people_path(locale: I18n.locale), class: 'd-block mt-3'

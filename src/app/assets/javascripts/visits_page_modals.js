@@ -124,7 +124,7 @@
 
       // CloudFront intentionally does not forward Trips query parameters to
       // Rails. Continue the Add Travel flow from the viewer URL instead,
-      // waiting for public_header.js if a private calculator redirect is pending.
+      // waiting for public_page/session.js if a private calculator redirect is pending.
       var runContinuation = function() {
         var continuation = new URLSearchParams(window.location.search);
         if (continuation.get('open') === 'trip' || continuation.get('open') === 'visa') {
@@ -146,8 +146,8 @@
         }
       };
 
-      if (window.PublicPageHydration && window.PublicPageHydration.onContinuation) {
-        window.PublicPageHydration.onContinuation(runContinuation);
+      if (window.PublicPage && window.PublicPage.onContinuation) {
+        window.PublicPage.onContinuation(runContinuation);
       } else {
         runContinuation();
       }

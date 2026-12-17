@@ -67,7 +67,7 @@ class DocumentContentSecurityBrowserTest < JavascriptIntegrationTest
     assert_selector '#calendar-day-info-content', text: 'Days used: 0/90'
     assert_no_selector '.tooltip.show'
     within '#visitModal' do
-      select 'United States', from: 'calculator_passport_step'
+      pick_passport 'United States', from: 'calculator_passport_step'
       click_button I18n.t('common.continue')
     end
     assert_selector '#visitModal.show form[data-calendar-visit-form="true"]', wait: 10
@@ -81,7 +81,7 @@ class DocumentContentSecurityBrowserTest < JavascriptIntegrationTest
     fill_in 'visit_country_search', with: 'Germany'
     touch_tap(find('#visit_country_results [role="option"]', text: 'Germany', exact_text: true))
     assert_equal 'DE', find('#visit_country_code', visible: :all).value
-    touch_tap(find('[data-country-clear]'))
+    touch_tap(find('[data-picker-clear]'))
     assert_equal '', find('#visit_country_code', visible: :all).value
     assert_selector '#visit_country_search:focus'
     fill_in 'visit_country_search', with: 'Germany'
@@ -153,7 +153,7 @@ class DocumentContentSecurityBrowserTest < JavascriptIntegrationTest
     JS
     touch_tap(cell)
     assert_selector '#visitModal.show .passport-step-form'
-    select 'India', from: 'calculator_passport_step'
+    pick_passport 'India', from: 'calculator_passport_step'
     click_button 'Continue'
     assert_selector '#visitModal.show form[data-visit-form-initialized="true"]'
     fill_in 'visit_exit_date', with: Date.new(2027, 4, 16)
@@ -172,7 +172,11 @@ class DocumentContentSecurityBrowserTest < JavascriptIntegrationTest
     assert_equal '2027-04-16', find('#visit_exit_date').value
     assert_equal 'DE', find('#visit_country_code', visible: :all).value
     assert_equal 'original', page.evaluate_script('window.popupDocumentMarker')
-    assert_selector '#visit_country_search:focus'
+    assert_selector '#visit_country_search:focus[aria-expanded="false"]'
+    assert_no_selector '#visit_country_results'
+    find('#visit_country_search').send_keys(:arrow_down)
+    assert_selector '#visit_country_results [role=option]', exact_text: 'Germany'
+    find('#visit_country_search').send_keys(:escape)
     assert_difference('Visit.count', 1) do
       click_button 'Save'
       assert_no_selector '#visitModal.show', wait: 10
@@ -331,7 +335,7 @@ class DocumentContentSecurityBrowserTest < JavascriptIntegrationTest
 
       visit '/en/about'
       assert_local_assets %w[core globe_interaction]
-      find('[data-about-passport]').find('option[value="UA"]').select_option
+      pick_passport 'Ukraine'
       assert_selector '.passport-conditions'
 
       visit '/en/blog/extended-schengen-stay'
@@ -339,7 +343,7 @@ class DocumentContentSecurityBrowserTest < JavascriptIntegrationTest
 
       visit '/en/visits'
       assert_local_assets %w[core visits_bundle]
-      find('#calculator_passport_selector').select('India')
+      pick_passport 'India', from: 'calculator_passport_selector'
       assert_current_path private_visits_path(locale: :en), ignore_query: true
       find('[data-action="add-visit"]', match: :first).click
       assert_selector '#visitModal.show form[data-visit-form-initialized="true"]'
@@ -360,7 +364,7 @@ class DocumentContentSecurityBrowserTest < JavascriptIntegrationTest
         page.current_window.resize_to(width, 844)
         %w[visits days visas].each do |route|
           visit "/en/my/#{route}"
-          assert_selector '#required_passport'
+          assert_selector '#required_passport_search'
           assert_selector '.planner-passport-card [type=submit]'
           if route == 'days'
             assert_local_assets %w[core calendar_bundle], %w[application calendar]
@@ -370,7 +374,7 @@ class DocumentContentSecurityBrowserTest < JavascriptIntegrationTest
           end
           assert_equal 'object', page.evaluate_script('typeof window.ModalInteractions')
           assert page.evaluate_script(<<~JS), "#{route} at #{width}px"
-            Array.from(document.querySelectorAll('#required_passport, .planner-passport-card [type=submit]'))
+            Array.from(document.querySelectorAll('#required_passport_search, .planner-passport-card [type=submit]'))
               .every(control => {
                 const rect = control.getBoundingClientRect();
                 return rect.left >= 0 && rect.right <= innerWidth && rect.height >= 32 && rect.width > 0;
@@ -378,7 +382,7 @@ class DocumentContentSecurityBrowserTest < JavascriptIntegrationTest
           JS
         end
       end
-      find('#required_passport').find('option[value="IN"]').select_option
+      pick_passport 'India', from: 'required_passport'
       find('.planner-passport-card [type=submit]').click
       assert_selector '[data-action="add-visa"]'
       visit '/en/people'
@@ -394,18 +398,30 @@ class DocumentContentSecurityBrowserTest < JavascriptIntegrationTest
     page.execute_script(<<~JS)
       document.querySelector('link[rel="stylesheet"][href*="/assets/application-"]').disabled = true;
     JS
-    assert_selector '#calculator_passport_selector'
+    assert_selector '#calculator_passport_selector_search'
     assert_no_selector '.modal, .dropdown-menu'
     assert page.evaluate_script(<<~JS)
       (() => {
         const card = document.querySelector('.planner-passport-card').getBoundingClientRect();
-        const field = document.querySelector('#calculator_passport_selector').getBoundingClientRect();
+        const field = document.querySelector('#calculator_passport_selector_search').getBoundingClientRect();
         return card.left >= 0 && card.right <= innerWidth && field.left >= card.left &&
           field.right <= card.right && field.height >= 36;
       })()
     JS
   ensure
     page.current_window.resize_to(1400, 1000)
+  end
+
+  test 'passport lookup still reaches the localized Guide without core JavaScript' do
+    with_blocked_requests(['*/assets/core-*.js*']) do
+      visit '/fr'
+      within '#nationality' do
+        find('#user_passport_code option[value=GB-BOTC]', visible: :all).select_option
+        find('button[type=submit]').click
+      end
+      assert_current_path '/fr/about/GB-BOTC'
+      assert_selector '.passport-result-card[data-passport=GB-BOTC]'
+    end
   end
 
   test 'local stylesheets apply even if the core script fails to load' do
@@ -481,7 +497,7 @@ class DocumentContentSecurityBrowserTest < JavascriptIntegrationTest
     visit '/en/visits'
     assert_no_selector 'meta[name="csp-nonce"]', visible: :all
     assert_no_difference('User.count') do
-      find('#calculator_passport_selector').select('India')
+      pick_passport 'India', from: 'calculator_passport_selector'
       assert_current_path private_visits_path(locale: :en), ignore_query: true, wait: 10
     end
     assert_selector 'meta[name="csp-nonce"]', visible: :all

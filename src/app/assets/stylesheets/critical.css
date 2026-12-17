@@ -1,5 +1,7 @@
 /* Critical CSS for above-the-fold first paint (inlined in <head>, minified in production) */
 *, *::before, *::after { box-sizing: border-box; }
+#planner-loading, .planner-pending #main-content { display: none; }
+.planner-pending #planner-loading { display: block; }
 body {
   margin: 0;
   color: #172e49;

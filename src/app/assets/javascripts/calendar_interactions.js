@@ -119,8 +119,8 @@
         }
       };
 
-      if (window.PublicPageHydration && window.PublicPageHydration.onContinuation) {
-        window.PublicPageHydration.onContinuation(runContinuation);
+      if (window.PublicPage && window.PublicPage.onContinuation) {
+        window.PublicPage.onContinuation(runContinuation);
       } else {
         runContinuation();
       }

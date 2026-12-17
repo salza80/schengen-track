@@ -1,6 +1,7 @@
 require 'test_helper'
 
-class PrivateCalculatorRoutingTest < ActionDispatch::IntegrationTest
+# A cookie hint can be stale. Rails must validate private routes and preserve only supported parameters.
+class PublicPagePlannerRoutingTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
 
   test 'language links retain only calendar presentation parameters on public and private routes' do
@@ -28,7 +29,9 @@ class PrivateCalculatorRoutingTest < ActionDispatch::IntegrationTest
     person.update!(first_name: 'PrivateOnlyCalculatorName')
     get session_header_path(locale: :en) # Finish Devise's test-only deferred sign-in.
     [visits_path(locale: :en), days_path(locale: :en)].each do |path|
-      queries = capture_database_queries { get path, headers: { 'Cookie' => 'has_calculator_session=1' } }
+      # Keep the real session cookie and expose reads cached by the header request.
+      ActiveRecord::Base.connection.clear_query_cache
+      queries = capture_database_queries { get path }
       assert_response :success
       assert_empty queries
       assert_includes response.headers['Cache-Control'], 'public'

@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as vm from 'vm';
 
-const script = ['public_page_hydration.js', 'calendar.js'].map(file => fs.readFileSync(
+const script = ['public_page/context.js', 'calendar.js'].map(file => fs.readFileSync(
   path.join(__dirname, '../../src/app/assets/javascripts', file),
   'utf8'
 )).join('\n');

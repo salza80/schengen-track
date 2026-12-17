@@ -1,6 +1,7 @@
 require 'test_helper'
 
-class CalculatorPageCacheTest < ActionDispatch::IntegrationTest
+# Only anonymous HTML may be shared. Private data and form tokens must bypass the edge cache.
+class PublicPageCalculatorCacheTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
   include ActiveSupport::Testing::TimeHelpers
 

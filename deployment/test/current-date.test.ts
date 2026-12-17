@@ -3,7 +3,7 @@ import * as path from 'path';
 import * as vm from 'vm';
 
 const script = [
-  'public_page_hydration.js',
+  'public_page/context.js',
   'current_year.js',
   'public_calculator_date_hydration.js'
 ].map(file => fs.readFileSync(

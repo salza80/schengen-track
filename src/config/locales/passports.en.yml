@@ -2,11 +2,13 @@
 en:
   passports:
     additional_links: Additional guidance
+    clear: Clear passport
     conditional: Conditions apply
     conditional_label: Visa-free if conditions are met
     enable_tracking: Enable visa tracking
     exempt: A short-stay visa is generally not required for this passport.
     exempt_label: Visa-free
+    full_guide: View full guide
     general_links: Official passport guidance
     labels:
       BNO: British National (Overseas) (BNO)
@@ -15,9 +17,11 @@ en:
       BPP: British protected person (BPP)
       GB: British citizen
       GBSUB: British subject
+    lookup_failed: Could not load guidance.
     missing_help: Add a visa or turn off tracking in traveller settings.
     movement: Freedom of movement applies. The standard 90/180-day limit does not apply.
     movement_label: Freedom of movement
+    no_matches: No matching passports.
     notes:
       biometric: The exemption requires a qualifying biometric passport.
       georgia_official: The exemption is temporarily suspended for Georgian diplomatic, service and official passports.
@@ -28,5 +32,6 @@ en:
     place: "%{place} alone does not identify a passport. Choose the nationality and status printed on your travel document."
     required: A short-stay Schengen visa is generally required for this passport.
     required_label: Visa required
+    results: 'Matching passports: %{matches}'
     source: Official source
     verify: This guidance covers ordinary passports for short stays. Your circumstances may change the requirements. Check the official rules before travelling.

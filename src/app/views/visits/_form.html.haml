@@ -53,4 +53,4 @@
         %span#max-stay-info
         %small.d-block.mt-1
           = t('planner.rolling')
-          = link_to t('planner.manual'), 'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/short-stay-calculator_en', target: '_blank', rel: 'noopener noreferrer'
+          = link_to t('planner.manual'), ApplicationController::SHORT_STAY_CALCULATOR_SOURCE_URL, target: '_blank', rel: 'noopener noreferrer'

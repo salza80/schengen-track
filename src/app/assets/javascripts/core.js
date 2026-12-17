@@ -12,6 +12,7 @@
 //= require public_page_hydration
 //= require csrf_bootstrap
 //= require dompurify/purify
+//= require html_fragment
 //= require public_header
 //= require current_year
 //= require public_calculator_date_hydration

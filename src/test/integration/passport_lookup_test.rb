@@ -56,7 +56,8 @@ class PassportLookupBrowserTest < JavascriptIntegrationTest
     assert_no_selector '#user_passport_code_results [data-schengen]'
     input.send_keys(:enter)
     assert_selector '.passport-result-card[data-passport=NZ] [data-guidance-category=bilateral] a'
-    assert_selector '.passport-result-card a', text: /SafeTravel/
+    assert_selector '.passport-result-card a[target="_blank"][rel="noopener noreferrer"]', text: /SafeTravel/
+    assert_no_selector '.passport-result-card a[href^="https://"]:not([target="_blank"])'
     assert_equal url, page.current_url
     assert_equal history, page.evaluate_script('history.length')
     assert_selector "[data-full-guide][href='/en/about/#{PassportCatalog.find_by_code('NZ').guide_slug}']"

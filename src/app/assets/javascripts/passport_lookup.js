@@ -85,7 +85,7 @@
           credentials: 'omit', signal: request.signal, redirect: 'error'
         });
         if (!response.ok) throw new Error('Unavailable');
-        var fragment = window.DOMPurify.sanitize(await response.text(), { RETURN_DOM_FRAGMENT: true, ADD_ATTR: ['target'] });
+        var fragment = window.App.htmlFragment(await response.text());
         if (current !== request || select.value !== code) return;
         var card = fragment.querySelector('.passport-result-card');
         var heading = card && card.querySelector('h3');

@@ -136,9 +136,7 @@
     },
 
     renderForm: function(modalSelector, containerSelector, buttonSelector, data) {
-      document.querySelector(containerSelector).replaceChildren(window.DOMPurify.sanitize(
-        data.html, { USE_PROFILES: { html: true }, RETURN_DOM_FRAGMENT: true }
-      ));
+      document.querySelector(containerSelector).replaceChildren(window.App.htmlFragment(data.html));
       document.querySelector(modalSelector + ' .modal-body').scrollTop = 0;
       $(modalSelector + ' .modal-title').text(data.title);
       $(buttonSelector).data('save-label', data.save_label).text(data.save_label)

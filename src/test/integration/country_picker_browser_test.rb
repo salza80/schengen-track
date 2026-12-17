@@ -135,6 +135,9 @@ class CountryPickerBrowserTest < JavascriptIntegrationTest
       fill_in 'visit_entry_date', with: Date.iso8601('2027-04-12')
       fill_in 'visit_exit_date', with: Date.iso8601('2027-04-14')
       choose_visit_country('Germany')
+      assert_selector '#visitModal [data-entry-allowance] a[target="_blank"][rel="noopener noreferrer"]',
+                      text: I18n.t('planner.manual')
+      assert_no_selector '#visitModal a[href^="https://"]:not([target="_blank"])', visible: :all
       choose_visit_country('India')
       assert_equal 'IN', find('#visit_country_code', visible: :all).value
       click_button 'Save'

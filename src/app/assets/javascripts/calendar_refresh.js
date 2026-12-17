@@ -5,10 +5,6 @@
   var feedbackTimer;
   var refreshVersion = 0;
 
-  function fragment(html) {
-    return window.DOMPurify.sanitize(html, { USE_PROFILES: { html: true }, RETURN_DOM_FRAGMENT: true });
-  }
-
   function feedback(message, retry, keepVisible) {
     window.clearTimeout(feedbackTimer);
     var container = document.getElementById('calendar-feedback');
@@ -61,7 +57,7 @@
       var top = anchor && anchor.getBoundingClientRect().top;
       var scrollY = window.scrollY;
       var focusedDate = document.activeElement && document.activeElement.getAttribute('data-date');
-      var html = fragment(data.html);
+      var html = window.App.htmlFragment(data.html);
 
       if (window.CalendarInteractions && window.CalendarInteractions.hideTouchDayPopover) {
         window.CalendarInteractions.hideTouchDayPopover();

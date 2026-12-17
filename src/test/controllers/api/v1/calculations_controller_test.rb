@@ -5,6 +5,28 @@ require 'securerandom'
 module Api
   module V1
     class CalculationsControllerTest < ActionDispatch::IntegrationTest
+      test 'tracking requires an actual boolean when supplied' do
+        assert_no_difference 'User.count' do
+          [nil, 'false', 1].each do |value|
+            payload = calculation_payload.merge(user: { passport: 'IN', visa_tracking_enabled: value })
+            post api_v1_calculations_path, params: payload, as: :json
+            assert_response 422
+            assert_equal 'user.visa_tracking_enabled', response.parsed_body.dig('errors', 0, 'field')
+          end
+        end
+      end
+
+      test 'tracking opt-in respects the selected passport' do
+        { 'UA' => true, 'US' => false, 'DE' => false }.each do |code, enabled|
+          payload = calculation_payload.merge(user: { passport: code, visa_tracking_enabled: true })
+          post api_v1_calculations_path, params: payload, as: :json
+          assert_response :created
+          assert_equal enabled, response.parsed_body.dig('person', 'visa_tracking_enabled')
+          source = AgentCalculations::Claim.find_available_source!(response.parsed_body.fetch('calculation_id'))
+          assert_equal enabled, source.people.sole.visa_tracking_enabled
+        end
+      end
+
       test 'a missing visa limit is not silently saved as unlimited' do
         visas = [
           { start_date: '2026-07-01', end_date: '2026-07-10', no_entries: 1 },
@@ -687,7 +709,10 @@ module Api
         assert_equal [0, Visa::MAX_ENTRIES], visa.dig('properties', 'no_entries').values_at('minimum', 'maximum')
         user = schemas.dig('CalculationRequest', 'properties', 'user')
         person = schemas.dig('CalculationResponse', 'properties', 'person')
+        assert_equal false, user.dig('properties', 'visa_tracking_enabled', 'default')
+        refute_includes user.fetch('required'), 'visa_tracking_enabled'
         [user, person].each do |traveller|
+          assert_equal 'boolean', traveller.dig('properties', 'visa_tracking_enabled', 'type')
           assert_includes traveller.fetch('required'), 'passport'
           assert_equal 'string', traveller.dig('properties', 'passport', 'type')
           refute traveller.fetch('properties').key?('nationality')

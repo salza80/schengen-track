@@ -26,6 +26,8 @@ module AgentCalculations
       ActiveRecord::Base.transaction do
         user = create_guest_user!
         person = user.people.where(is_primary: true).first || user.people.first
+        # API claims must retain an explicit opt-out even for visa-required passports.
+        person.update!(visa_tracking_enabled: tracking_preference && person.passport.tracking_available?)
         create_visits!(person)
         create_visas!(person)
       end
@@ -49,6 +51,10 @@ module AgentCalculations
 
     attr_reader :params, :url_helpers, :base_url
 
+    def tracking_preference
+      user_params.fetch('visa_tracking_enabled', false)
+    end
+
     def validate_required_params
       if user_params['passport'].blank?
         add_error(code: 'missing_passport', field: 'user.passport',
@@ -56,6 +62,10 @@ module AgentCalculations
       elsif !PassportCatalog.find_by_code(user_params['passport'])
         add_error(code: 'invalid_input', field: 'user.passport',
                   message: 'Unknown passport code. Choose a passport from list_supported_passports.')
+      end
+
+      unless [true, false].include?(tracking_preference)
+        add_error(code: 'invalid_input', field: 'user.visa_tracking_enabled', message: 'Use true or false, or omit this setting.')
       end
 
       validate_collection_shape(
@@ -168,7 +178,8 @@ module AgentCalculations
         person: {
           first_name: person.first_name,
           last_name: person.last_name,
-          passport: person.passport.code
+          passport: person.passport.code,
+          visa_tracking_enabled: person.visa_tracking?
         },
         trips: person.visits.map { |visit| visit_payload(visit) }
       }

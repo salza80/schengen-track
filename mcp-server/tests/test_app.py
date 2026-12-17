@@ -66,6 +66,9 @@ class AppTest(unittest.TestCase):
         self.assertIn("list_supported_passports", tools_by_name)
         user = schema["properties"]["user"]
         self.assertEqual(["passport"], user["required"])
+        tracking = user["properties"]["visa_tracking_enabled"]
+        self.assertEqual("boolean", tracking["type"])
+        self.assertIs(False, tracking["default"])
         self.assertNotIn("nationality", user["properties"])
         self.assertFalse(user["additionalProperties"])
         self.assertRegex("GB-BOTC", schema["properties"]["user"]["properties"]["passport"]["pattern"])
@@ -266,7 +269,7 @@ class AppTest(unittest.TestCase):
 
         with mock.patch.object(self.app, "http_request", fake_urlopen):
             result = self.app.create_schengen_calculation(
-                user={"first_name": "Sam", "passport": "GB-BOTC"},
+                user={"first_name": "Sam", "passport": "GB-BOTC", "visa_tracking_enabled": True},
                 trips=[{"country_code": "FR", "entry_date": "2026-01-01", "exit_date": "2026-01-10"}],
             )
 
@@ -280,10 +283,31 @@ class AppTest(unittest.TestCase):
         self.assertEqual("https://test.schengen-calculator.com/api/v1/calculations", captured["url"])
         self.assertEqual(10, captured["timeout"])
         self.assertEqual("GB-BOTC", captured["body"]["user"]["passport"])
+        self.assertIs(True, captured["body"]["user"]["visa_tracking_enabled"])
         self.assertEqual([], captured["body"]["visas"])
         self.assertEqual("mcp", captured["headers"]["x-schengen-agent-source"])
         self.assertEqual("agent-secret", captured["headers"]["x-schengen-agent-auth"])
         self.assertTrue(captured["headers"]["x-schengen-agent-client-id"])
+
+    def test_required_visa_guidance_is_relayed_without_tracking_or_visa_records(self):
+        message = "A short-stay Schengen visa is generally required for this passport."
+        result = {
+            "person": {"passport": "IN", "visa_tracking_enabled": False},
+            "passport_guidance": {
+                "requirement": "visa_required", "message": message, "conditions": [],
+                "verify": "Verify requirements.", "official_url": "https://example.org/policy",
+                "guide_url": "https://example.org/guide",
+            },
+        }
+        with mock.patch.object(self.app, "post_calculation", return_value=result) as post:
+            answer = self.app.create_schengen_calculation(
+                user={"passport": "IN", "visa_tracking_enabled": False},
+                trips=[{"country_code": "FR", "entry_date": "2026-01-01", "exit_date": "2026-01-10"}],
+            )
+        payload = post.call_args.args[0]
+        self.assertIs(False, payload["user"]["visa_tracking_enabled"])
+        self.assertEqual([], payload["visas"])
+        self.assertIn(message, answer.split("Raw calculation data:")[0])
 
     def test_guidance_keeps_ordered_sources_and_handles_inapplicable_limits(self):
         guidance = {

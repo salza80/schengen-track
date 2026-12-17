@@ -62,6 +62,7 @@ CREATE_CALCULATION_SCHEMA = {
         f"{PASSPORT_INSTRUCTIONS} A day count does not establish visa eligibility or permission to enter. "
         "Report overstay_days across all trips separately from peak_window_excess_days in one 180-day window. "
         "Days used and remaining are the balance on reference_date, even if an earlier trip exceeded the limit. "
+        "Always report when a visa is generally required, even with tracking off. "
         "Preserve passport guidance, conditions and official links. If status is not_applicable, report that the standard allowance does not apply. "
         "Returns assistant-ready text plus a website link the user can open to review, edit, or save the calculation. "
         "After calling this tool, show the returned website link to the user so they can check the calculation."
@@ -82,6 +83,15 @@ CREATE_CALCULATION_SCHEMA = {
                         "type": "string",
                         "description": "Optional traveler last name. Use Traveler if unknown.",
                         "examples": ["Traveler"],
+                    },
+                    "visa_tracking_enabled": {
+                        "type": "boolean",
+                        "default": False,
+                        "description": (
+                            "Only enable if the traveler asks for visa tracking in the planner. "
+                            "Available for visa-required and conditional passports. Visa records are optional "
+                            "and supplying them does not enable tracking."
+                        ),
                     },
                     "passport": {
                         "type": "string",
@@ -210,6 +220,7 @@ def create_schengen_calculation(
 
     Args:
         user: Object with the selected code in user.passport, e.g. US, GB or GB-BOTC. Do not pass country names, cities, or demonyms.
+            Set user.visa_tracking_enabled to true only on request. Tracking defaults off.
         trips: Array of visits. trips[].country_code must be an uppercase ISO 3166-1 alpha-2 visited-country code, e.g. FR, DE. Dates must be YYYY-MM-DD. Entry and exit both count.
         visas: Optional visa records with YYYY-MM-DD dates and an explicit no_entries count.
             Use 0 only for confirmed unlimited entries. Omit a visa if the limit is unknown.

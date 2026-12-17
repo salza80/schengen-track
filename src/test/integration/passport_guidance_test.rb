@@ -210,6 +210,27 @@ class PassportGuidanceTest < ActionDispatch::IntegrationTest
   end
 
   %i[guest account].each do |target|
+    [{}, { visa_tracking_enabled: false }, { visa_tracking_enabled: true }].each do |options|
+      test "API tracking #{options.fetch(:visa_tracking_enabled, :omitted)} survives a #{target} claim independently of visa records" do
+        enabled = options.fetch(:visa_tracking_enabled, false)
+        visas = enabled ? [] : [{ start_date: @entry, end_date: @entry + 59, no_entries: 1 }]
+        body = calculate('IN', 60, visas, **options)
+        assert_equal enabled, body.fetch('person').fetch('visa_tracking_enabled')
+        assert_equal 'visa_required', body.dig('passport_guidance', 'requirement')
+        assert_includes body.fetch('user_message'), 'visa is generally required'
+        assert_equal [60, 30], body.values_at('days_used', 'days_remaining')
+
+        sign_in users(:Sally) if target == :account
+        post claim_calculation_path, params: { token: body.fetch('calculation_id') }
+        assert_response :see_other
+        owner = target == :account ? users(:Sally) : User.find(session[:guest_user_id])
+        traveller = owner.people.find(session[:current_person_id])
+        assert_equal enabled, traveller.visa_tracking_enabled
+        assert_equal enabled, traveller.visa_tracking?
+        assert_equal visas.size, traveller.visas.count
+      end
+    end
+
     test "BOTC calculation can be claimed once into a #{target} with the same trip and balance" do
       body = calculate('GB-BOTC', 60)
       assert_equal 'GB-BOTC', body.dig('person', 'passport')
@@ -240,9 +261,9 @@ class PassportGuidanceTest < ActionDispatch::IntegrationTest
     CSV.parse(response.body, headers: true).sole
   end
 
-  def calculate(code, length, visas = [])
+  def calculate(code, length, visas = [], **options)
     post api_v1_calculations_path, as: :json, params: {
-      user: { passport: code }, visas: visas,
+      user: { passport: code, **options }, visas: visas,
       trips: [{ country_code: 'FR', entry_date: @entry, exit_date: @entry + length - 1 }]
     }
     assert_response :created

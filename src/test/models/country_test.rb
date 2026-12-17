@@ -3,7 +3,7 @@ require 'test_helper'
 class CountryTest < ActiveSupport::TestCase
 
   test 'obsolete fields are invisible even before the database drop' do
-    assert_empty Country.column_names & %w[visa_required biometric_required nationality additional_visa_waiver]
+    assert_empty Country.column_names & %w[visa_required biometric_required nationality additional_visa_waiver affiliate_booking_html]
     [User, Person].each { |model| refute_includes model.column_names, 'nationality_id' }
   end
 

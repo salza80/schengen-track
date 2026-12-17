@@ -126,7 +126,7 @@ class CountryCatalogTest < ActiveSupport::TestCase
 
   test 'malformed nationality slugs do not match aliases' do
     assert_empty CountryCatalog.guide_codes("\xFF".b)
-    assert_empty CountryCatalog.guide_codes("\xFF".force_encoding(Encoding::UTF_8))
+    assert_empty CountryCatalog.guide_codes("\xFF".dup.force_encoding(Encoding::UTF_8))
   end
 
   test 'search options include all countries and use localized names without SQL' do

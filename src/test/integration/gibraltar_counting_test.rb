@@ -97,5 +97,33 @@ class GibraltarCountingTest < ActionDispatch::IntegrationTest
     assert_nil response.parsed_body.dig('entry_info', 'visa_status')
     refute Schengen::Days::Calculator.new(@person).find_by_date(@cutoff).visa_warning?
     assert_equal 0, trip.visa_entry_count
+
+    travel_to @cutoff do
+      get private_days_path(locale: :en)
+      assert_response :success
+      assert_select '.mobile-status-title .text-bg-warning', count: 0
+    end
+  end
+
+  test 'the Calendar checks a Schengen arrival after a same-day Gibraltar stop' do
+    @person.update!(passport_category: PassportCategory.resolve('IN'))
+    @person.visas.delete_all
+    @person.visits.create!(country: @gibraltar, entry_date: @cutoff, exit_date: @cutoff)
+    @person.visits.create!(country: @spain, entry_date: @cutoff, exit_date: @cutoff + 1)
+
+    calendar = Schengen::Days::Calculator.new(@person)
+    shared_day = calendar.find_by_date(@cutoff)
+    assert_equal 1, shared_day.schengen_days_count
+    assert shared_day.schengen_member_day?
+    assert_equal @spain, shared_day.entered_country
+    assert_equal @gibraltar, shared_day.exited_country
+    assert shared_day.visa_warning?
+    assert_equal 2, calendar.total_schengen_days
+
+    travel_to @cutoff do
+      get private_days_path(locale: :en)
+      assert_response :success
+      assert_select '.mobile-status-title .text-bg-warning', text: /#{I18n.t('days.tooltip.no_visa', locale: :en)}/
+    end
   end
 end

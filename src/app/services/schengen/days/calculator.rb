@@ -151,7 +151,7 @@ module Schengen
           # Only annotate days when the traveller tracks visa records
           if @track_visas && (!sd.schengen? || sd.schengen_member_day?)
             sd.user_requires_visa = true
-            if sd.schengen?
+            if sd.schengen_member_day?
               # Find visa for this date
               sd.visa = find_visa_for_date(sd.the_date)
               sd.visa_recorded = @visa_history.recorded?
@@ -225,6 +225,7 @@ module Schengen
           @the_date = date
           @freedom_of_movement = freedom_of_movement
           @user_requires_visa = false
+          @schengen_member_day = false
           @schengen_days_count = 0
         end
 
@@ -233,17 +234,24 @@ module Schengen
         end
 
         def set_country(visit)
-          return if visit.nil?
+          return unless visit && @the_date.between?(visit.entry_date, visit.exit_date)
+
+          # The calendar only retains a couple of display countries. A later
+          # same-day stop in a member country must still receive its visa check.
+          member_visit = visit.country.schengen?(@the_date)
+          @schengen_member_day ||= member_visit
           t = true
           if @the_date == visit.entry_date
-             @entered_country = visit.country if entered_country.nil? || !counts_on?(entered_country)
+             if !counts_on?(entered_country) || (member_visit && !entered_country.schengen?(@the_date))
+               @entered_country = visit.country
+             end
              t=false
           end
           if @the_date == visit.exit_date
              @exited_country = visit.country if exited_country.nil? 
              t=false
           end
-          if t && @the_date.between?(visit.entry_date, visit.exit_date)
+          if t
              @stayed_country = visit.country
           end
         end
@@ -264,7 +272,7 @@ module Schengen
         end
 
         def schengen_member_day?
-          [entered_country, stayed_country, exited_country].compact.any? { |country| country.schengen?(the_date) }
+          @schengen_member_day
         end
 
         def schengen_day_int 

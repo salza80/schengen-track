@@ -539,7 +539,7 @@ def format_tool_response(result: dict[str, Any]) -> str:
         lines.append(f"Day-count status: {status}.")
 
     if next_entry_date:
-        lines.append(f"Next entry after the last recorded Schengen stay (90/180-day rule): {next_entry_date}.")
+        lines.append(f"Next entry under the 90/180 rule after the last counted stay: {next_entry_date}.")
         if reentry_caution:
             lines.append(reentry_caution)
     guidance = result.get("passport_guidance")

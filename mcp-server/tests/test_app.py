@@ -275,7 +275,7 @@ class AppTest(unittest.TestCase):
 
         self.assertTrue(result.startswith("Totals as of 2026-01-10 (end of the last recorded trip).\n"))
         self.assertIn("The recorded trips use 10 Schengen days, with 80 days remaining.", result)
-        self.assertIn("Next entry after the last recorded Schengen stay (90/180-day rule): 2026-01-11.", result)
+        self.assertIn("Next entry under the 90/180 rule after the last counted stay: 2026-01-11.", result)
         self.assertIn("Show this website link to the user", result)
         self.assertIn("https://example.test/en/days", result)
         self.assertIn("France: 2026-01-01 to 2026-01-10, 10 days", result)
@@ -382,7 +382,7 @@ class AppTest(unittest.TestCase):
         })
 
         main_text = result.split("\n\nRaw calculation data:", 1)[0]
-        self.assertIn(f"Next entry after the last recorded Schengen stay (90/180-day rule): 2026-07-01.\n{caution}", main_text)
+        self.assertIn(f"Next entry under the 90/180 rule after the last counted stay: 2026-07-01.\n{caution}", main_text)
 
     def test_mcp_keeps_the_gibraltar_scope_notice_and_official_link_visible(self):
         message = "Gibraltar residence or other exemptions are not checked."

@@ -43,7 +43,7 @@ module CalculatorSidebarSummary
       last_calculated_date: today_day.the_date
     }
 
-    if current_person.visa_tracking? && today_day.schengen?
+    if current_person.visa_tracking? && today_day.schengen_member_day?
       if today_day.respond_to?(:visa_valid?) && today_day.respond_to?(:visa_entry_valid?)
         if today_day.visa.nil?
           @status_summary[:visa_status] = 'warning'

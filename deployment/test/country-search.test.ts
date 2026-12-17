@@ -71,3 +71,12 @@ test('accent-equivalent names need an explicit choice', () => {
   expect(search.matches('cafe')).toHaveLength(2);
   expect(search.exact('cafe')).toBeUndefined();
 });
+
+test('unranked search uses the supplied code accessor for matching and selection', () => {
+  const window: any = { App: {} };
+  vm.runInNewContext(script, { window, Intl });
+  const item = { id: 'GB-BOTC', name: 'British Overseas Territories Citizen' };
+  const search = new window.App.SelectSearch([item], 'en', { code: (entry: typeof item) => entry.id });
+  expect(search.matches('gb-botc')).toEqual([item]);
+  expect(search.code(search.exact(item.name))).toBe(item.id);
+});

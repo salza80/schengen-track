@@ -26,7 +26,7 @@
       .account-passport-quick
         = form_with url: update_passport_person_path(current_person, locale: I18n.locale), method: :patch, local: true, html: { class: 'header-passport-form m-0', data: { turbo: false } } do
           = label_tag 'header_passport_code', t('passports.picker'), class: 'account-menu-sublabel'
-          = select_tag :passport_code, options_from_collection_for_select(PassportCatalog.all, :code, :name, current_person.passport&.code), prompt: t('common.select_passport'), id: 'header_passport_code', class: 'form-select form-select-sm header-passport-select'
+          = render 'shared/passport_picker', field_id: 'header_passport_code', selected: current_person.passport&.code, auto_submit: true, extra_class: 'form-select-sm header-passport-select'
     .account-menu-section.header-desktop-only
       .account-menu-label= t('common.traveler_settings')
       = link_to new_person_path(locale: I18n.locale), class: "dropdown-item" do
@@ -56,7 +56,7 @@
     .mobile-single-traveler-passport
       = form_with url: update_passport_person_path(current_person, locale: I18n.locale), method: :patch, local: true, html: { class: 'header-passport-form m-0', data: { turbo: false } } do
         = label_tag 'mobile_header_passport_code', t('passports.picker'), class: 'account-menu-sublabel'
-        = select_tag :passport_code, options_from_collection_for_select(PassportCatalog.all, :code, :name, current_person.passport&.code), prompt: t('common.select_passport'), id: 'mobile_header_passport_code', class: 'form-select form-select-sm header-passport-select'
+        = render 'shared/passport_picker', field_id: 'mobile_header_passport_code', selected: current_person.passport&.code, auto_submit: true, extra_class: 'form-select-sm header-passport-select'
 %li.nav-item.header-mobile-only
   = link_to new_person_path(locale: I18n.locale), class: "nav-link" do
     %i.fa.fa-plus.me-2{"aria-hidden": "true"}

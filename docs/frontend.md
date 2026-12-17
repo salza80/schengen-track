@@ -29,11 +29,14 @@ passport and visit-choice steps.
 [Searchable selects](../src/app/assets/javascripts/searchable_select.js) share keyboard,
 touch and localized matching. The [destination adapter](../src/app/assets/javascripts/country_picker.js)
 adds Schengen groups, legacy aliases and ranked matches. Only destinations accept exact
-typed names. The [passport adapter](../src/app/assets/javascripts/passport_picker.js)
-enhances native passport selects, including replaced headers and modals. Keep select IDs
-unique and option values as passport codes. Only committed choices trigger actions.
+typed names. Each search adapter supplies its code accessor.
 
-The homepage fetches one public `/about/answers/:code` fragment in the current locale.
+Render [passport fields](../src/app/views/shared/_passport_picker.html.haml) with a unique
+`field_id`. Use `mode: :settings` for tracking metadata or `mode: :lookup` for Guide links.
+Only immediate-save fields opt into `auto_submit: true`. The [passport adapter](../src/app/assets/javascripts/passport_picker.js)
+enhances native selects, including replaced headers and modals.
+
+The [homepage lookup](../src/app/assets/javascripts/passport_lookup.js) fetches one public `/about/answers/:code` fragment in the current locale.
 It shares the Guide partial and cache deadline. CloudFront ignores query strings on
 `/about*`, so keep the code in the path and the plain form redirect at `/passport-lookup`.
 

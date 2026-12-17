@@ -89,6 +89,16 @@ class CountryPickerBrowserTest < JavascriptIntegrationTest
     assert_equal 'ger', find('#visit_country_search').value
     assert_equal '', find('#visit_country_code', visible: :all).value
     assert_selector '#visit_country_search[aria-expanded="true"]'
+
+    # Some IMEs finish without another input event after compositionend.
+    page.execute_script(<<~JS)
+      const field = document.getElementById('visit_country_search');
+      field.value = 'Germany';
+      field.dispatchEvent(new InputEvent('input', { isComposing: true, bubbles: true }));
+    JS
+    assert_equal '', find('#visit_country_code', visible: :all).value
+    page.execute_script("document.getElementById('visit_country_search').dispatchEvent(new CompositionEvent('compositionend'))")
+    assert_equal 'DE', find('#visit_country_code', visible: :all).value
   end
 
 

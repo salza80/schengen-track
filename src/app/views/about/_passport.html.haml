@@ -5,7 +5,7 @@
   - if conditions.any?
     %ul.passport-conditions
       - conditions.each do |note|
-        %li.mb-2
+        %li.mb-2{data: {expires_at: (Date.iso8601(note['review_by']).in_time_zone.iso8601 if note['review_by'])}}
           = note.fetch('text')
           = link_to t('passports.source'), note.fetch('url'), target: '_blank', rel: 'noopener noreferrer'
   %p.passport-verification

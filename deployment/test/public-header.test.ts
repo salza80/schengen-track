@@ -9,6 +9,7 @@ const script = ['public_page_hydration.js', 'public_header.js'].map(file => fs.r
 
 class ElementStub {
   children: ElementStub[] = [];
+  get childNodes() { return this.children; }
   attributes: Record<string, string> = {};
   className = '';
   id = '';
@@ -22,7 +23,10 @@ class ElementStub {
   get textContent(): string { return this.text + this.children.map(child => child.textContent).join(''); }
   setAttribute(name: string, value: string) { this.attributes[name] = value; }
   appendChild(child: ElementStub) { this.children.push(child); }
-  replaceChildren(fragment: ElementStub) { this.text = ''; this.children = fragment.children; }
+  replaceChildren(...nodes: ElementStub[]) {
+    this.text = '';
+    this.children = nodes.flatMap(node => node.tagName === '#fragment' ? node.children : [node]);
+  }
   querySelectorAll() { return []; }
 }
 
@@ -31,7 +35,9 @@ async function runHeader(cookie: string, status: number, fail = false,
                          sanitizer: boolean | 'unsupported' = true,
                          pageUrl = 'https://schengen.test/fr/about', publicCalculator = false) {
   const menu = new ElementStub('UL');
-  menu.textContent = 'Log in';
+  const login = new ElementStub('LI');
+  login.textContent = 'Log in';
+  menu.appendChild(login);
   menu.dataset.sessionHeaderUrl = '/fr/session_header';
   const notices = new ElementStub('DIV');
   const meta: Record<string, any> = {};
@@ -53,6 +59,7 @@ async function runHeader(cookie: string, status: number, fail = false,
   const replace = jest.fn();
   vm.runInNewContext(script, {
     window: {
+      addEventListener: jest.fn(),
       location: { href: currentUrl.href, origin: currentUrl.origin, pathname: currentUrl.pathname,
         search: currentUrl.search, hash: currentUrl.hash, replace },
       DOMPurify: sanitizer ? { sanitize, isSupported: sanitizer !== 'unsupported' } : undefined,

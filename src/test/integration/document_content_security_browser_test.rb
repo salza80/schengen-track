@@ -172,7 +172,11 @@ class DocumentContentSecurityBrowserTest < JavascriptIntegrationTest
     assert_equal '2027-04-16', find('#visit_exit_date').value
     assert_equal 'DE', find('#visit_country_code', visible: :all).value
     assert_equal 'original', page.evaluate_script('window.popupDocumentMarker')
-    assert_selector '#visit_country_search:focus'
+    assert_selector '#visit_country_search:focus[aria-expanded="false"]'
+    assert_no_selector '#visit_country_results'
+    find('#visit_country_search').send_keys(:arrow_down)
+    assert_selector '#visit_country_results [role=option]', exact_text: 'Germany'
+    find('#visit_country_search').send_keys(:escape)
     assert_difference('Visit.count', 1) do
       click_button 'Save'
       assert_no_selector '#visitModal.show', wait: 10

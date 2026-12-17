@@ -2,14 +2,19 @@ module ApplicationHelper
   # List of RTL (Right-to-Left) locales
   RTL_LOCALES = [:ar].freeze
 
-  def passport_choices
-    PassportCatalog.all.map do |entry|
-      data = { classification: entry.classification, tracking: entry.tracking_available?, default: entry.visa_required? }
-      if entry.conditional?
-        data[:guide] = passport_guide_path(locale: I18n.locale, passport: entry.guide_slug)
+  def passport_options(selected, mode:)
+    choices = PassportCatalog.all.map do |entry|
+      data = {}
+      if mode == :settings
+        data = { classification: entry.classification, tracking: entry.tracking_available?, default: entry.visa_required? }
+      end
+      if mode == :lookup || (mode == :settings && entry.conditional?)
+        locale = mode == :lookup ? request.path_parameters[:locale] : I18n.locale
+        data[:guide] = passport_guide_path(locale: locale, passport: entry.guide_slug)
       end
       [entry.name, entry.code, { data: data }]
     end
+    options_for_select(choices, selected)
   end
 
   def title(page_title)

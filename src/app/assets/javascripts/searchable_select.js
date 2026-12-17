@@ -9,6 +9,7 @@
     var locale = document.documentElement.lang;
     var matcher = adapter.search;
     var numbers = new Intl.NumberFormat(locale);
+    var dismissed = false;
     var active = -1;
     var matches = [];
     var lastPointerType = '';
@@ -26,7 +27,7 @@
     }
 
     function setCode(item) {
-      var next = item ? adapter.code(item) : '';
+      var next = item ? matcher.code(item) : '';
       var changed = code.value !== next;
       code.value = next;
       input.setCustomValidity(next || (!input.required && !input.value) ? '' : root.dataset.requiredMessage);
@@ -36,8 +37,10 @@
     function choose(item, options) {
       input.value = item.name;
       updateClearButton();
-      setCode(item);
+      if (code.value === matcher.code(item) && adapter.onReselect) adapter.onReselect();
+      else setCode(item);
       close();
+      dismissed = true;
       // On touch devices, release focus so the on-screen keyboard closes after picking an item.
       if (options && options.releaseFocus) input.blur();
     }
@@ -68,6 +71,7 @@
     }
 
     function search() {
+      dismissed = false;
       matches = matcher.matches(input.value);
       var nodes = document.createDocumentFragment();
       var group;
@@ -78,7 +82,7 @@
           group = next;
         }
         var option = document.createElement('div');
-        option.id = list.id + '-option-' + adapter.code(item);
+        option.id = list.id + '-option-' + matcher.code(item);
         option.className = 'list-group-item list-group-item-action picker-option';
         option.setAttribute('role', 'option');
         option.setAttribute('aria-selected', 'false');
@@ -106,21 +110,40 @@
       input.removeAttribute('aria-activedescendant');
     }
 
+    this.onDismiss = function(cancel) {
+      root.addEventListener('focusout', function(event) {
+        if (!root.contains(event.relatedTarget)) cancel();
+      });
+      input.addEventListener('keydown', function(event) {
+        if (event.isComposing || event.keyCode === 229) return;
+        if (event.key === 'Escape') cancel();
+        if (event.key === 'Enter') event.preventDefault();
+      });
+    };
+
     this.restore = function() {
-      var selected = items.find(function(item) { return adapter.code(item) === code.value; });
+      var selected = items.find(function(item) { return matcher.code(item) === code.value; });
       input.value = selected ? selected.name : '';
       setCode(selected);
       updateClearButton();
       close();
     };
     this.restore();
-    input.addEventListener('focus', function() { search(); });
+    // Returning focus to a trip after editing a visa must not reopen its options.
+    input.addEventListener('focus', function() {
+      if (!dismissed || !adapter.keepDismissed) search();
+    });
     input.addEventListener('click', function() { if (list.hidden) search(); });
     input.addEventListener('input', function(event) {
       updateClearButton();
       setCode(adapter.commitOnInput && !event.isComposing ? matcher.exact(input.value) : null);
       search();
     });
+    if (adapter.commitOnInput) {
+      input.addEventListener('compositionend', function() {
+        setCode(matcher.exact(input.value));
+      });
+    }
     input.addEventListener('blur', close);
     clear.addEventListener('click', function() {
       input.value = '';
@@ -147,6 +170,7 @@
         event.preventDefault();
         event.stopPropagation();
         close();
+        dismissed = true;
       }
     });
   };

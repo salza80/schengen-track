@@ -1,68 +1,23 @@
 (function(document) {
   'use strict';
 
-  function lookup(root, select, picker) {
-    var current;
-    var status = root.querySelector('[data-lookup-status]');
-    var result = root.querySelector('[data-lookup-result]');
-    var link = root.querySelector('[data-full-guide]');
-    // Restore the server-rendered Guide when Back returns a frozen page.
-    if (!link) {
-      var original = result.firstElementChild;
-      window.addEventListener('pageshow', function(event) {
-        if (!event.persisted) return;
-        select.value = original ? original.dataset.passport : '';
-        picker.restore();
-        if (original) result.replaceChildren(original);
-      });
-    }
-    select.form.querySelector('[type=submit]').hidden = true;
-    select.form.addEventListener('submit', function(event) { event.preventDefault(); });
-
-    select.addEventListener('change', async function() {
-      if (current) current.abort();
-      current = null;
-      var code = select.value;
-      var option = select.selectedOptions[0];
-      result.replaceChildren();
-      status.classList.remove('visually-hidden');
-      status.textContent = '';
-      if (link) {
-        link.hidden = true;
-        link.removeAttribute('href');
-      }
-      if (!code || !option || !option.dataset.guide) return;
-      if (!link) {
-        window.location.assign(option.dataset.guide);
-        return;
-      }
-
-      link.href = option.dataset.guide;
-      link.hidden = false;
-      status.textContent = root.dataset.loading;
-      var request = new AbortController();
-      current = request;
-      var timer = setTimeout(function() { request.abort(); }, 12000);
-      try {
-        var response = await fetch(root.dataset.endpoint.replace('CODE', encodeURIComponent(code)), {
-          credentials: 'omit', signal: request.signal, redirect: 'error'
-        });
-        if (!response.ok) throw new Error('Unavailable');
-        var fragment = window.DOMPurify.sanitize(await response.text(), { RETURN_DOM_FRAGMENT: true, ADD_ATTR: ['target'] });
-        if (current !== request || select.value !== code) return;
-        var card = fragment.querySelector('.passport-result-card');
-        if (!card || card.dataset.passport !== code || card.dataset.locale !== document.documentElement.lang) {
-          throw new Error('Unexpected answer');
-        }
-        result.replaceChildren(card);
-        status.classList.add('visually-hidden');
-        status.textContent = card.querySelector('h3').textContent;
-      } catch (error) {
-        if (current === request && select.value === code) status.textContent = root.dataset.failure;
-      } finally {
-        clearTimeout(timer);
-      }
+  // Quick changes save immediately. Leaving the field without choosing should
+  // show the last committed passport, never a search string that looks saved.
+  function bindQuickChoice(select, picker) {
+    var committed = select.value;
+    select.addEventListener('change', function() {
+      if (!select.value) return;
+      committed = select.value;
+      var form = select.form;
+      if (form.requestSubmit) form.requestSubmit();
+      else form.submit();
     });
+    function cancel() {
+      if (select.value) return;
+      select.value = committed;
+      picker.restore();
+    }
+    picker.onDismiss(cancel);
   }
 
   function enhance(select) {
@@ -83,21 +38,24 @@
     var items = Array.from(select.options).filter(function(option) {
       return option.value && !option.disabled;
     }).map(function(option) { return { code: option.value, name: option.text }; });
-    var picker = new App.SearchableSelect(root, select, items, {
-      search: new App.SelectSearch(items, document.documentElement.lang, {}),
-      code: function(item) { return item.code; }
-    });
+    var adapter = {
+      search: new App.SelectSearch(items, document.documentElement.lang, {
+        code: function(item) { return item.code; }
+      })
+    };
+    var picker = new App.SearchableSelect(root, select, items, adapter);
     select.required = false;
     select.hidden = true;
     labels.forEach(function(label) { label.htmlFor = input.id; });
     select.after(root);
     var container = select.closest('[data-passport-lookup]');
-    if (container) lookup(container, select, picker);
+    if (container) adapter.onReselect = App.PassportLookup(container, select, picker);
+    if (select.dataset.autoSubmit === 'true') bindQuickChoice(select, picker);
   }
 
   // Session headers and modal forms can be replaced without a page load.
   function initialize(node) {
-    var selector = 'select[data-about-passport], select[name="passport_code"], select[name$="[passport_code]"]';
+    var selector = 'select[data-passport-picker]';
     if (node.matches(selector)) enhance(node);
     node.querySelectorAll(selector).forEach(enhance);
   }

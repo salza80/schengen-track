@@ -3,6 +3,7 @@
   'use strict';
 
   window.App.SelectSearch = function(items, locale, adapter) {
+    this.code = adapter.code;
     var collator = new Intl.Collator(locale, { sensitivity: 'base' });
 
     function normalize(value) {
@@ -16,7 +17,8 @@
 
     var entries = items.map(function(item) {
       var names = [normalize(item.name)];
-      var legacyName = adapter.aliases && adapter.aliases[adapter.code(item)];
+      var code = adapter.code(item);
+      var legacyName = adapter.aliases && adapter.aliases[code];
       if (legacyName) names.push(normalize(legacyName));
       if (locale.split('-')[0] === 'de') {
         var substitutions = { 'ä': 'ae', 'ö': 'oe', 'ü': 'ue', 'ß': 'ss' };
@@ -26,7 +28,7 @@
         var alternative = normalize(expanded);
         if (alternative !== names[0]) names.push(alternative);
       }
-      return { item: item, names: names };
+      return { item: item, code: code, names: names };
     }).sort(function(left, right) { return collator.compare(left.item.name, right.item.name); });
 
     this.exact = function(value) {
@@ -37,13 +39,13 @@
 
     this.matches = function(value) {
       var query = normalize(value);
+      var code = value.trim().toUpperCase();
       if (!adapter.rank) {
         return entries.filter(function(entry) {
-          return !query || entry.item.code === value.trim().toUpperCase() ||
+          return !query || entry.code === code ||
             entry.names.some(function(name) { return name.includes(query); });
         }).map(function(entry) { return entry.item; });
       }
-      var code = value.trim().toUpperCase();
       return entries.map(function(entry) {
         var rank = adapter.rank(entry, query, code);
         return { item: entry.item, rank: rank };

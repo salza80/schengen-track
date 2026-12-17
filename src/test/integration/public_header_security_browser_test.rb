@@ -72,17 +72,55 @@ class PublicHeaderSecurityBrowserTest < JavascriptIntegrationTest
     assert_selector '#public-notices #success', text: 'Switched to Sally Alternative'
     assert_selector '#public-user-menu #personDropdown', text: 'Sally Alternative'
 
+    assert_selector '#public-user-menu #header_passport_code_search', visible: :all
+    assert page.evaluate_script("Object.keys(sessionStorage).some(key => key.startsWith('schengen_header_menu_'))")
+    page.execute_script("sessionStorage.setItem('schengen_header_menu_v1:en', 'old traveller')")
     click_button I18n.t('common.log_out', locale: :fr)
     assert_current_path '/fr/visits', ignore_query: true
     assert_no_selector '#personDropdown'
     assert_selector '.header-auth-button', text: I18n.t('common.login', locale: :fr)
+    assert_no_traveller_menu
+    page.go_back
+    assert_current_path '/fr/about', ignore_query: true
+    assert_signed_out_public_header
     visit '/fr/about'
-    assert_no_selector '#personDropdown'
+    assert_signed_out_public_header
   ensure
     ActionController::Base.allow_forgery_protection = original_forgery_protection
   end
 
+  test 'a frozen public page resets the traveller menu when the session hint is gone' do
+    user_login
+    visit '/fr/about'
+    assert_selector '#public-user-menu #personDropdown', text: 'Sally Mclean'
+    page.execute_script(<<~JS)
+      document.cookie = 'has_calculator_session=; max-age=0; path=/';
+      window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
+    JS
+    assert_signed_out_public_header
+  end
+
+  test 'a stale session hint cannot leave a cached traveller in the public menu' do
+    visit '/fr/about'
+    page.execute_script(<<~JS)
+      document.cookie = 'has_calculator_session=1; path=/';
+      sessionStorage.setItem('schengen_header_menu_v2:fr', '<li><a id="personDropdown" href="#">Former traveller</a></li>');
+      window.PublicHeader.refresh();
+    JS
+    assert_signed_out_public_header
+  end
+
   private
+
+  def assert_no_traveller_menu
+    assert_no_selector '#personDropdown, #logout-form, .header-passport-form, .header-picker', visible: :all
+    assert_empty page.evaluate_script("Object.keys(sessionStorage).filter(key => key.startsWith('schengen_header_menu_'))")
+  end
+
+  def assert_signed_out_public_header
+    assert_selector '#public-user-menu .header-auth-button', text: I18n.t('common.login', locale: :fr)
+    assert_no_traveller_menu
+  end
 
   def stub_header_response(payload)
     script = page.driver.browser.execute_cdp('Page.addScriptToEvaluateOnNewDocument', source: <<~JS).fetch('identifier')

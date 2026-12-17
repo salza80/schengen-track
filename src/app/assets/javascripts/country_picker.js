@@ -6,7 +6,7 @@
     var countries = JSON.parse(root.dataset.countryOptions);
     new window.App.SearchableSelect(root, root.querySelector('[data-country-value]'), countries, {
       search: new window.App.CountrySearch(countries, document.documentElement.lang),
-      code: function(country) { return country.country_code; },
+      keepDismissed: true,
       commitOnInput: true,
       group: function(country) {
         return country.schengen ? root.dataset.schengenGroupLabel : root.dataset.otherGroupLabel;

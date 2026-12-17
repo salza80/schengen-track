@@ -42,7 +42,7 @@
       ALLOWED_TAGS: ['li', 'a', 'span', 'small', 'div', 'i', 'form', 'input', 'button', 'label', 'select', 'option'],
       ALLOWED_ATTR: ['id', 'class', 'dir', 'href', 'action', 'method', 'type', 'name', 'value', 'for', 'selected',
         'aria-label', 'aria-labelledby', 'aria-haspopup', 'aria-expanded', 'aria-hidden',
-        'data-bs-toggle', 'data-turbo'],
+        'data-bs-toggle', 'data-turbo', 'data-passport-picker', 'data-auto-submit'],
       ALLOW_DATA_ATTR: false,
       ALLOW_ARIA_ATTR: false,
       RETURN_DOM_FRAGMENT: true
@@ -78,11 +78,12 @@
     return fragment;
   }
 
-  var HEADER_CACHE_PREFIX = 'schengen_header_menu_v1:';
+  var HEADER_CACHE_PREFIX = 'schengen_header_menu_';
 
   function headerCacheKey() {
     var locale = (document.documentElement && document.documentElement.lang) || 'en';
-    return HEADER_CACHE_PREFIX + locale;
+    // Read only the current markup, but clear all versions on account changes.
+    return HEADER_CACHE_PREFIX + 'v2:' + locale;
   }
 
   function readCachedHeader() {
@@ -152,6 +153,18 @@
     }
   }
 
+  // Keep the original localized login links so an expired session can undo
+  // a cached menu without rebuilding the header or reloading the page.
+  var anonymousMenu;
+  var headerVersion = 0;
+
+  function showAnonymousMenu(container) {
+    clearCachedHeaders();
+    container.replaceChildren(...anonymousMenu);
+    updateReturningCtas(false);
+    setHydrating(container, false);
+  }
+
   function hydratePublicHeader() {
     var container = document.getElementById('public-user-menu');
     if (!container) {
@@ -159,10 +172,12 @@
       return;
     }
 
+    if (!anonymousMenu) anonymousMenu = Array.from(container.childNodes);
+    var version = ++headerVersion;
     var hasSession = window.PublicPageHydration.hasCookie('has_calculator_session', '1');
     var hasFlash = window.PublicPageHydration.hasCookie('has_flash_message', '1');
     if (!hasSession) {
-      clearCachedHeaders();
+      showAnonymousMenu(container);
       if (!hasFlash) return;
     }
 
@@ -195,10 +210,9 @@
         return response.json();
       })
       .then(function (data) {
+        if (version !== headerVersion) return;
         if (!data) {
-          clearCachedHeaders();
-          updateReturningCtas(false);
-          setHydrating(container, false);
+          showAnonymousMenu(container);
           notifySettled();
           return;
         }
@@ -224,6 +238,8 @@
             var menu = sanitizedMenu(data.html, container.dataset.sessionHeaderUrl);
             if (menu) container.replaceChildren(menu);
           }
+        } else {
+          showAnonymousMenu(container);
         }
         if (data.csrf_token && window.CsrfBootstrap) {
           window.CsrfBootstrap.installToken({
@@ -235,8 +251,8 @@
         notifySettled();
       })
       .catch(function () {
-        /* Keep the public navigation usable on failure. */
-        setHydrating(container, false);
+        if (version !== headerVersion) return;
+        showAnonymousMenu(container);
         notifySettled();
       });
   }
@@ -259,6 +275,14 @@
       if (isHeaderMutatingForm(event.target)) clearCachedHeaders();
     });
   }
+  window.addEventListener('pageshow', function(event) {
+    if (!event.persisted) return;
+    var container = document.getElementById('public-user-menu');
+    if (!container || !anonymousMenu) return;
+    // A frozen page can predate logout or a switch back to a guest account.
+    container.replaceChildren(...anonymousMenu);
+    hydratePublicHeader();
+  });
   window.PublicHeader = { refresh: hydratePublicHeader };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hydratePublicHeader);
   else hydratePublicHeader();

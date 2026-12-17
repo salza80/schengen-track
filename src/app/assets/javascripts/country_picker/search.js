@@ -16,7 +16,7 @@
       rank: function(entry, query, code) {
         if (!query) return entry.item.schengen ? 0 : 1;
         var rank = -1;
-        if (entry.item.country_code === code) rank = 0;
+        if (entry.code === code) rank = 0;
         else if (entry.names.some(function(name) { return name.startsWith(query); })) rank = 1;
         else if (entry.names.some(function(name) { return name.includes(query); })) rank = 2;
         return rank;

@@ -37,18 +37,40 @@ class PublicPageColdRenderTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'cold passport answers are shared without SQL or cookies across locales' do
+    locale_prefixes.product(%w[NZ GE GB-BOTC CN]).each do |prefix, code|
+      assert_cold_render_without_sql("#{prefix}/about/answers/#{code}")
+      assert_nil response.headers['Set-Cookie']
+      assert_includes response.headers['Cache-Control'], 'public'
+      assert_includes response.headers['Cache-Control'], 's-maxage='
+      assert_equal 'noindex', response.headers['X-Robots-Tag']
+      assert_select '.passport-result-card[data-passport=?]', code
+    end
+  end
+
+  test 'cold passport lookup redirects preserve locale without SQL or shared caching' do
+    locale_prefixes.each do |prefix|
+      assert_cold_render_without_sql("#{prefix}/passport-lookup?code=UA", status: :found)
+      assert_redirected_to "#{prefix}/about/Ukrainian"
+      assert_includes response.headers['Cache-Control'], 'no-store'
+      assert_nil response.headers['Set-Cookie']
+    end
+  end
+
   private
 
-  def public_html_paths
-    locale_prefixes = [''] + I18n.available_locales.map { |locale| "/#{locale}" }
+  def locale_prefixes
+    [''] + I18n.available_locales.map { |locale| "/#{locale}" }
+  end
 
+  def public_html_paths
     locale_prefixes.product(PUBLIC_HTML_SUFFIXES).map do |prefix, suffix|
       path = "#{prefix}#{suffix}"
       path.empty? ? '/' : path
     end
   end
 
-  def assert_cold_render_without_sql(path)
+  def assert_cold_render_without_sql(path, status: :success)
     reset!
     reset_model_metadata!
     CountryCatalog.reset!
@@ -56,7 +78,7 @@ class PublicPageColdRenderTest < ActionDispatch::IntegrationTest
 
     queries = capture_database_queries { get path }
 
-    assert_response :success, "expected #{path} to render successfully"
+    assert_response status, "expected #{path} to return #{status}"
     assert_empty queries, "expected #{path} to render without SQL, got:\n#{queries.join("\n")}"
   end
 

@@ -15,5 +15,8 @@
 //= require public_header
 //= require current_year
 //= require public_calculator_date_hydration
+//= require select_search
+//= require searchable_select
+//= require passport_picker
 //= require view_interactions
 //= require pwa_register

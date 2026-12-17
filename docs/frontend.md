@@ -26,11 +26,16 @@ the fields so async updates leave the country control in place. The panel separa
 visa details from departure-day usage and warnings. The selected-day summary belongs to
 passport and visit-choice steps.
 
-The [country matcher](../src/app/assets/javascripts/country_picker/search.js) shares
-normalization between search and exact validation. It handles locale collation, legacy aliases,
-transliteration, and punctuation. Exact codes rank ahead of prefixes and substrings. Enter
-commits the highlighted suggestion or an exact name. Clearing resets the submitted country code
-and restores focus. Visit country selection is independent of passport and continent.
+[Searchable selects](../src/app/assets/javascripts/searchable_select.js) share keyboard,
+touch and localized matching. The [destination adapter](../src/app/assets/javascripts/country_picker.js)
+adds Schengen groups, legacy aliases and ranked matches. Only destinations accept exact
+typed names. The [passport adapter](../src/app/assets/javascripts/passport_picker.js)
+enhances native passport selects, including replaced headers and modals. Keep select IDs
+unique and option values as passport codes. Only committed choices trigger actions.
+
+The homepage fetches one public `/about/answers/:code` fragment in the current locale.
+It shares the Guide partial and cache deadline. CloudFront ignores query strings on
+`/about*`, so keep the code in the path and the plain form redirect at `/passport-lookup`.
 
 [`modal_interactions.js`](../src/app/assets/javascripts/modal_interactions.js) handles JSON
 form transport, sanitized markup, focus, and the `modal:form-rendered` event. Page modules

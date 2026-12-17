@@ -161,6 +161,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     within('.mobile-status-person-switcher .dropdown-menu') do
       click_button 'Sally Alternative'
     end
+    assert_selector '.navbar .person-switcher .person-name', text: 'Sally Alternative', visible: :all
     find('.navbar-toggler').click
     assert page.has_css?('.navbar .person-switcher .person-name', text: 'Sally Alternative', visible: true)
 
@@ -406,7 +407,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     [390, 1400].each do |width|
       page.driver.browser.execute_cdp('Emulation.setDeviceMetricsOverride', width: width, height: 844, deviceScaleFactor: 1, mobile: width == 390)
       visit '/en/about'
-      find('[data-about-passport] option[value="UA"]', visible: :all).select_option
+      pick_passport 'Ukraine'
       assert_selector '#nationality .passport-conditions'
       assert_equal '/en/about/Ukrainian', page.current_path
       assert_equal '', page.evaluate_script('window.location.hash')
@@ -485,7 +486,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     visit '/en/about'
     row = find('.passport-selector')
     label = row.find('label')
-    select = row.find('select')
+    select = row.find('[role=combobox]')
     heading = find('.about-section h4', match: :first)
     assert_equal heading.style('font-size', 'font-weight', 'color'), label.style('font-size', 'font-weight', 'color')
     assert_operator select.native.rect.x, :>, label.native.rect.x
@@ -500,18 +501,22 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
 
   test 'citizenship selection remains visible after navigating between passport pages' do
     visit '/en/about'
-    select 'United States', from: 'Passport you’ll travel with'
+    pick_passport 'United States'
     assert_current_path '/en/about/American', ignore_query: true
     assert_equal '/en/about/American', page.current_path
-    assert_selector :select, 'Passport you’ll travel with', selected: 'United States'
+    assert_field 'user_passport_code_search', with: 'United States'
 
-    select 'Australia', from: 'Passport you’ll travel with'
+    pick_passport 'Australia'
     assert_current_path '/en/about/Australian', ignore_query: true
-    assert_selector :select, 'Passport you’ll travel with', selected: 'Australia'
+    assert_field 'user_passport_code_search', with: 'Australia'
     assert_no_text 'Select another country'
+    page.go_back
+    assert_current_path '/en/about/American'
+    assert_field 'user_passport_code_search', with: 'United States'
+    assert_selector '.passport-result-card[data-passport=US]'
 
     assert_no_selector 'option[value="VG"], option[value="VI"]', visible: :all
-    select 'United Kingdom — British Overseas Territories Citizen (BOTC)', from: 'Passport you’ll travel with'
+    pick_passport 'United Kingdom — British Overseas Territories Citizen (BOTC)'
     assert_current_path '/en/about/GB-BOTC', ignore_query: true
     assert_selector 'h1', text: 'British Overseas Territories Citizen'
   end
@@ -531,8 +536,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     assert_equal '/en/visits', page.current_path
     assert_no_selector '#personDropdown'
     assert_selector '.planner-passport-card .fa-globe'
-    assert_selector '.planner-passport-card', text: I18n.t('common.select_passport', locale: :en)
-    assert_selector 'select[name="passport_code"]'
+    assert_equal I18n.t('common.select_passport', locale: :en), find('#calculator_passport_selector_search')[:placeholder]
     assert_selector 'a', text: I18n.t('common.login', locale: :en)
     assert_selector "a.btn-add[href='/en/visits?open=trip']", text: I18n.t('visits.add_travel', locale: :en)
 
@@ -544,8 +548,9 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
   test 'first trip save replaces anonymous passport selector with person menu' do
     visit '/en/visits'
     assert_no_selector '.calculator-passport-form input[name="authenticity_token"]', visible: :all
-    select 'India', from: 'calculator_passport_selector'
-    assert_selector 'select[name="passport_code"] option[selected]', text: 'India'
+    pick_passport 'India', from: 'calculator_passport_selector'
+    assert_current_path private_visits_path(locale: :en), ignore_query: true
+    assert_field 'calculator_passport_selector_search', with: 'India'
 
     find('[data-action="add-visit"]', match: :first).click
     assert_selector '#visitModal.show', text: I18n.t('visits.add_record', locale: :en)
@@ -557,7 +562,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
 
     assert_selector '#personDropdown', text: 'Guest User', wait: 10
     assert_equal 'Guest User', find('#personDropdown .person-name').text
-    assert_no_selector 'select[name="passport_code"]'
+    assert_no_selector '#calculator_passport_selector_search'
 
     assert_no_difference(['User.count', 'Person.count']) do
       visit '/fr/blog/extended-schengen-stay'
@@ -575,7 +580,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     end
     assert_selector '#visitModal.show', text: I18n.t('common.choose_passport', locale: :en)
     within '#visitModal' do
-      select 'India', from: 'calculator_passport_step'
+      pick_passport 'India', from: 'calculator_passport_step'
       click_button I18n.t('common.continue', locale: :en)
     end
 
@@ -628,7 +633,7 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     within '#visitModal' do
       assert_equal '4', find('input[name="month"]', visible: :all).value
       assert_equal '12', find('input[name="day"]', visible: :all).value
-      select 'India', from: 'calculator_passport_step'
+      pick_passport 'India', from: 'calculator_passport_step'
       click_button I18n.t('common.continue', locale: :en)
     end
 

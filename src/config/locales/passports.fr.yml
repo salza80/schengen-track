@@ -2,11 +2,13 @@
 fr:
   passports:
     additional_links: Informations complémentaires
+    clear: Effacer le passeport
     conditional: Sous conditions
     conditional_label: Sans visa sous conditions
     enable_tracking: Activer le suivi des visas
     exempt: Avec ce passeport, un visa de court séjour n’est généralement pas nécessaire.
     exempt_label: Sans visa
+    full_guide: Voir le guide complet
     general_links: Conseils officiels pour ce passeport
     labels:
       BNO: Ressortissant britannique d’outre-mer (BNO)
@@ -15,9 +17,11 @@ fr:
       BPP: Personne sous protection britannique (BPP)
       GB: Citoyen britannique
       GBSUB: Sujet britannique
+    lookup_failed: Impossible de charger les conseils.
     missing_help: Ajoutez un visa ou désactivez le suivi dans les paramètres du voyageur.
     movement: La libre circulation s’applique. La règle habituelle des 90 jours sur 180 ne s’applique pas.
     movement_label: Libre circulation
+    no_matches: Aucun passeport correspondant.
     notes:
       biometric: L’exemption exige un passeport biométrique conforme.
       georgia_official: L’exemption est temporairement suspendue pour les passeports géorgiens diplomatiques, de service et officiels.
@@ -28,5 +32,6 @@ fr:
     place: "%{place} ne suffit pas à identifier un passeport. Choisissez la nationalité et le statut indiqués sur votre document de voyage."
     required: Avec ce passeport, un visa Schengen de court séjour est généralement nécessaire.
     required_label: Visa requis
+    results: 'Passeports trouvés: %{matches}'
     source: Source officielle
     verify: Ces indications concernent les passeports ordinaires et les courts séjours. Les règles peuvent varier selon votre situation. Consultez les sources officielles avant de voyager.

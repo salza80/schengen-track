@@ -1,18 +1,18 @@
 @use "theme" as *;
 
-.country-picker {
-  .country-search {
+.searchable-select {
+  .picker-search {
     position: relative;
   }
 
-  [data-country-search] {
+  [data-picker-search] {
     min-width: 0;
     width: 100%;
     padding-inline-end: 3rem;
     background-color: $white;
   }
 
-  .country-clear {
+  .picker-clear {
     position: absolute;
     inset-inline-end: 0;
     top: 50%;
@@ -29,7 +29,7 @@
     }
   }
 
-  .country-options {
+  .picker-options {
     position: relative;
     max-height: min(12rem, 30dvh);
     overflow-y: auto;
@@ -38,7 +38,7 @@
     box-shadow: 0 10px 26px rgba($brand-navy, 0.1);
     margin-top: 0.35rem;
 
-    .country-group-header {
+    .picker-group-header {
       padding: 0.4rem 0.85rem;
       font-size: 0.72rem;
       font-weight: 800;
@@ -51,7 +51,7 @@
       pointer-events: none;
     }
 
-    .country-group-separator {
+    .picker-group-separator {
       border-top: 2px solid $brand-line;
       color: $brand-muted;
     }
@@ -62,13 +62,13 @@
       border-color: $brand-line;
       color: $brand-ink;
 
-      &.country-option {
+      &.picker-option {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 0.65rem;
 
-        &::after {
+        &[data-schengen-badge]::after {
           content: attr(data-schengen-badge);
           flex-shrink: 0;
           font-size: 0.7rem;

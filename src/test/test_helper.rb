@@ -140,6 +140,11 @@ class ActionDispatch::IntegrationTest
     assert_text 'Sally Mclean', wait: 10
   end
 
+  def pick_passport(name, from: 'user_passport_code')
+    fill_in "#{from}_search", with: name
+    find("##{from}_results [role=option]", exact_text: name).click
+  end
+
   def choose_visit_country(name)
     fill_in 'visit_country_search', with: name
     find('#visit_country_results [role="option"]', text: name, exact_text: true).click

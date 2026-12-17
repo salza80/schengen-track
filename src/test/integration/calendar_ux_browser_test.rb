@@ -35,7 +35,7 @@ class CalendarUxBrowserTest < JavascriptIntegrationTest
     visit '/en/days?year=2027&month=4&day=12'
     find('[data-date="2027-04-12"]').click
     assert_selector '#visitModal.show .passport-step-form'
-    select 'United States', from: 'calculator_passport_step'
+    pick_passport 'United States', from: 'calculator_passport_step'
     click_button 'Continue'
     assert_selector '#calendar-visit-form', text: I18n.t('days.loading')
     within('#visitModal') { click_button 'Cancel' }

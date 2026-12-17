@@ -1,0 +1,9 @@
+- field_id = "#{prefix}_search"
+- results_id = "#{prefix}_results"
+- status_id = "#{prefix}_status"
+.picker-search
+  = text_field_tag nil, selected, id: field_id, class: 'form-control', placeholder: placeholder, required: true, autocomplete: 'off', spellcheck: false, role: 'combobox', 'aria-autocomplete': 'list', 'aria-expanded': 'false', 'aria-controls': results_id, 'aria-describedby': status_id, data: { picker_search: true }
+  %button.picker-clear.btn.btn-link{type: 'button', hidden: true, 'aria-label': clear, data: { picker_clear: true }}
+    %span{'aria-hidden': 'true'} ×
+.picker-options.list-group{id: results_id, role: 'listbox', 'aria-label': label, hidden: true, data: { picker_results: true }}
+.form-text{id: status_id, role: 'status', 'aria-live': 'polite', data: { picker_status: true }}

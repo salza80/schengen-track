@@ -1,10 +1,10 @@
-.passport-result-card
-  %h3= t('about.passport.short_stay_heading', country: @country.name)
+.passport-result-card{data: {passport: passport.code, locale: I18n.locale}}
+  %h3= t('about.passport.short_stay_heading', country: passport.name)
   %p.mb-4
-    = @country.guidance_message
-  - if @conditions.any?
+    = passport.guidance_message
+  - if conditions.any?
     %ul.passport-conditions
-      - @conditions.each do |note|
+      - conditions.each do |note|
         %li.mb-2
           = note.fetch('text')
           = link_to t('passports.source'), note.fetch('url'), target: '_blank', rel: 'noopener noreferrer'
@@ -12,11 +12,11 @@
     = t('passports.verify')
     = link_to t('about.about.eu_visa_policy_link'), PassportCatalog.official_guidance_url, target: '_blank', rel: 'noopener noreferrer'
 
-  - unless @country.freedom_of_movement
-    %h4= t('about.passport.length_of_stay_calculation_title', nationality_plural: @country.guide_nationality_plural)
+  - unless passport.freedom_of_movement
+    %h4= t('about.passport.length_of_stay_calculation_title', nationality_plural: passport.guide_nationality_plural)
     %p.mb-4
-      = raw(t('about.passport.calculation_description', country: @country.name, european_commision_link: link_to(t('about.passport.european_commision_link'), 'https://home-affairs.ec.europa.eu/policies/schengen/border-crossing_en', target: '_blank', rel: 'noopener noreferrer')))
+      = raw(t('about.passport.calculation_description', country: passport.name, european_commision_link: link_to(t('about.passport.european_commision_link'), 'https://home-affairs.ec.europa.eu/policies/schengen/border-crossing_en', target: '_blank', rel: 'noopener noreferrer')))
 
-  = render 'shared/passport_guidance', passport: @country, guide: true
-  - unless @country.guidance.key?('bilateral')
+  = render 'shared/passport_guidance', passport: passport, guide: true
+  - unless passport.guidance.key?('bilateral')
     %p#additional.small.mt-3.mb-0= t('about.about.additional_requirements.description')

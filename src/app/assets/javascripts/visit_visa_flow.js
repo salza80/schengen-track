@@ -52,7 +52,7 @@
     // Other modal hide guards finish before focus returns to the visit input.
     window.setTimeout(function() {
       if (document.documentElement.contains(previous.form)) {
-        previous.form.querySelector('[data-country-search]').focus({ preventScroll: true });
+        previous.form.querySelector('[data-picker-search]').focus({ preventScroll: true });
       }
     }, 0);
   }

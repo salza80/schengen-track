@@ -1,0 +1,13 @@
+- locale = request.path_parameters[:locale]
+- options = PassportCatalog.all.map { |entry| [entry.name, entry.code, { data: { guide: passport_guide_path(locale: locale, passport: entry.guide_slug) } }] }
+%div{data: {passport_lookup: inline ? 'inline' : 'guide', endpoint: passport_answer_path(locale: locale, code: 'CODE'), loading: t('days.loading'), failure: t('passports.lookup_failed')}}
+  = form_tag passport_lookup_path(locale: locale), method: :get, class: 'passport-selector mb-3' do
+    = label_tag :user_passport_code, t('passports.picker'), class: 'form-label d-block'
+    = select_tag :code, options_for_select(options, passport&.code), prompt: t('passports.picker'), id: 'user_passport_code', autocomplete: 'off', class: 'form-select', data: { about_passport: true }
+    %button.btn.btn-primary{type: 'submit'}= t('passports.full_guide')
+  %div{role: 'status', data: {lookup_status: true}}
+  %div{data: {lookup_result: true}}
+    - if passport
+      = render 'passport', passport: passport, conditions: conditions
+  - if inline
+    %a.mt-2{hidden: true, data: {full_guide: true}}= t('passports.full_guide')

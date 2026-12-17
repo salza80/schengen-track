@@ -16,16 +16,25 @@ class AboutController < ApplicationController
     set_country_from_params
     return if performed?
 
-    if @country
-      @conditions = @country.active_conditions
-      # An edge copy must never outlive a temporary note's review deadline.
-      deadline = @conditions.filter_map { |note| note['review_by'] }.min
-      if deadline
-        ttl = (Date.iso8601(deadline).in_time_zone - Time.current).floor.clamp(0, PublicPage::EDGE_TTL)
-        response.headers['Cache-Control'] = "public, max-age=0, s-maxage=#{ttl}, must-revalidate"
-      end
-    end
+    load_conditions if @country
     set_about_meta_tags
+  end
+
+  # Public /about paths discard query strings at the edge. A plain GET form
+  # needs a separate redirect route when the picker script is unavailable.
+  def lookup
+    response.headers['Cache-Control'] = 'no-store'
+    passport = PassportCatalog.find_by_code(params[:code]) if params[:code].is_a?(String)
+    redirect_to passport ? canonical_passport_path(passport) : about_path(locale: route_locale)
+  end
+
+  def answer
+    response.headers['X-Robots-Tag'] = 'noindex'
+    @country = PassportCatalog.find_by_code(params[:code])
+    return head :not_found unless @country && @country.code == params[:code]
+
+    load_conditions
+    render partial: 'passport', locals: { passport: @country, conditions: @conditions }
   end
 
   # GET /disclaimer/
@@ -43,6 +52,16 @@ class AboutController < ApplicationController
   end
   
   private
+
+  def load_conditions
+    @conditions = @country.active_conditions
+    # An edge copy must never outlive a temporary note's review deadline.
+    deadline = @conditions.filter_map { |note| note['review_by'] }.min
+    if deadline
+      ttl = (Date.iso8601(deadline).in_time_zone - Time.current).floor.clamp(0, PublicPage::EDGE_TTL)
+      response.headers['Cache-Control'] = "public, max-age=0, s-maxage=#{ttl}, must-revalidate"
+    end
+  end
 
   def set_country_from_params
     @country = nil

@@ -39,10 +39,7 @@
       if (destination.origin !== window.location.origin) return;
       window.location.assign(destination.href);
     }
-    if (event.target.matches('[data-about-passport]')) {
-      App.goToPassport(event.target.value, document.documentElement.lang);
-    }
-    if (event.target.matches('#calculator_passport_selector, .header-passport-select')) {
+    if (event.target.value && event.target.matches('#calculator_passport_selector, .header-passport-select')) {
       var form = event.target.form;
       if (form.requestSubmit) form.requestSubmit();
       else form.submit();

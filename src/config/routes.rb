@@ -49,6 +49,8 @@ Rails.application.routes.draw do
     get 'about' => 'about#about'
     get 'blog' => 'blogs#index', as: :blog_index
     get 'blog/:slug' => 'blogs#show', as: :blog
+    get 'passport-lookup', to: 'about#lookup', as: :passport_lookup
+    get 'about/answers/:code', to: 'about#answer', as: :passport_answer, format: false
     get 'about/:passport' => 'about#about', as: :passport_guide
     get 'disclaimer' => 'about#disclaimer'
     get 'privacy' => 'about#privacy'

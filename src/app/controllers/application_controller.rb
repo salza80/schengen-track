@@ -247,9 +247,6 @@ class ApplicationController < ActionController::Base
   end
 
   def clear_calculator_passport_session
-    # Until this release is the rollback floor, prevent older builds from restoring a stale choice.
-    session.delete(:calculator_nationality_id)
-    session.delete(:calculator_nationality_code)
     session.delete(:calculator_passport_code)
     remove_instance_variable(:@selected_calculator_passport) if defined?(@selected_calculator_passport)
   end

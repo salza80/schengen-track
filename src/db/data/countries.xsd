@@ -28,9 +28,8 @@
               <xs:element name="nationality" type="xs:string"/>
               <xs:element name="continent_code" type="code"/>
               <xs:element name="schengen_start_date" type="optionalDate"/>
-              <xs:element name="EU_memeber_state" type="flag"/>
+              <xs:element name="EU_member_state" type="flag"/>
               <xs:element name="additional_visa_waiver" type="flag"/>
-              <xs:element name="affiliate_booking_html" type="xs:string"/>
             </xs:sequence>
           </xs:complexType>
         </xs:element>

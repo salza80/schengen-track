@@ -5,6 +5,8 @@ class PassportBackfillTest < ActiveSupport::TestCase
   # Recreate the historical schema inside this test's transaction after column retirement.
   setup do
     connection = ActiveRecord::Base.connection
+    # Invalidate prepared SELECTs before changing the shape of the test tables.
+    connection.clear_cache!
     %w[users people].each do |table|
       connection.execute("ALTER TABLE #{table} ADD COLUMN IF NOT EXISTS nationality_id bigint")
     end
@@ -13,6 +15,11 @@ class PassportBackfillTest < ActiveSupport::TestCase
       FROM countries JOIN passport_categories ON countries.country_code = passport_categories.code
       WHERE people.passport_category_id = passport_categories.id
     SQL
+  end
+
+  teardown do
+    # Rollback removes the temporary columns. Later tests must prepare fresh queries.
+    ActiveRecord::Base.connection.clear_cache!
   end
 
   test 'migration and rerun preserve conflicts, unmatched records, travel history and explicit choices' do

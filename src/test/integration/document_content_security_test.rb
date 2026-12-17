@@ -40,7 +40,14 @@ class DocumentContentSecurityTest < ActionDispatch::IntegrationTest
       refute_includes script_policy, "'unsafe-inline'"
       refute_includes policy, "'nonce-"
       assert_select 'meta[name="csp-nonce"], [nonce], [onclick], [onchange], [onload]', count: 0
-      assert_select 'script:not([src]):not([type="application/ld+json"])', count: 0
+      inline = css_select('script:not([src]):not([type="application/ld+json"])')
+      if path.end_with?('/visits', '/days')
+        assert_equal DocumentContentSecurityHelper::PLANNER_BOOT, inline.sole.text
+        digest = Base64.strict_encode64(Digest::SHA256.digest(inline.sole.text))
+        assert_includes script_policy, "'sha256-#{digest}'"
+      else
+        assert_empty inline
+      end
       entrypoints = css_select('script[src]').map { |script| [script['src'], script['integrity']] }
       assert entrypoints.any?
       entrypoints.each do |src, integrity|

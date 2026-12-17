@@ -133,6 +133,21 @@
 
   function updateReturningCtas(active) {
     if (typeof document.querySelectorAll !== 'function') return;
+    // Only rewrite local planner paths. Keep dates, actions and anchors intact.
+    var route = /^(\/(?:[a-z]{2}(?:-[A-Z]{2})?\/)?)(visits|days)(?=[?#]|$)/;
+    document.querySelectorAll('a[href^="/"]:not([data-returning-cta])').forEach(function (link) {
+      if (!active) {
+        if (link.dataset.publicPlannerHref) {
+          link.setAttribute('href', link.dataset.publicPlannerHref);
+          delete link.dataset.publicPlannerHref;
+        }
+        return;
+      }
+      var href = link.getAttribute('href');
+      if (href.startsWith('/my/') || !route.test(href)) return;
+      link.dataset.publicPlannerHref = href;
+      link.setAttribute('href', href.replace(route, '$1my/$2'));
+    });
     document.querySelectorAll('[data-returning-cta="true"]').forEach(function (link) {
       if (active) {
         if (!link.dataset.originalLabel) link.dataset.originalLabel = link.textContent;
@@ -146,7 +161,15 @@
     });
   }
 
+  function finishPlannerWait() {
+    if (!window.plannerFallback) return;
+    window.clearTimeout(window.plannerFallback);
+    window.plannerFallback = null;
+    document.documentElement.classList.remove('planner-pending');
+  }
+
   function notifySettled() {
+    finishPlannerWait();
     if (window.PublicPageHydration) window.PublicPageHydration.headerSettled = true;
     if (typeof document.dispatchEvent === 'function' && typeof window.CustomEvent === 'function') {
       document.dispatchEvent(new window.CustomEvent('public-header:settled'));
@@ -174,17 +197,22 @@
 
     if (!anonymousMenu) anonymousMenu = Array.from(container.childNodes);
     var version = ++headerVersion;
+    if (window.plannerTimedOut && window.PublicPageHydration.isCalculatorPage()) {
+      notifySettled();
+      return;
+    }
     var hasSession = window.PublicPageHydration.hasCookie('has_calculator_session', '1');
     var hasFlash = window.PublicPageHydration.hasCookie('has_flash_message', '1');
     if (!hasSession) {
       showAnonymousMenu(container);
+      finishPlannerWait();
       if (!hasFlash) return;
     }
 
     // Paint cached signed-in menu immediately (zero flash) or hide anonymous buttons until fetch settles.
     var appliedCachedHtml = null;
     if (hasSession) {
-      updateReturningCtas(true);
+      updateReturningCtas(false);
       var cachedHtml = readCachedHeader();
       if (cachedHtml) {
         var cachedMenu = sanitizedMenu(cachedHtml, container.dataset.sessionHeaderUrl);
@@ -231,6 +259,7 @@
         }
         renderMessages(document.getElementById('public-notices'), data.messages);
         if (typeof data.html === 'string' && data.html) {
+          updateReturningCtas(true);
           writeCachedHeader(data.html);
           var dropdownOpen = typeof container.querySelector === 'function' &&
             container.querySelector('#personDropdown[aria-expanded="true"]');
@@ -271,6 +300,13 @@
   }
 
   if (typeof document.addEventListener === 'function') {
+    document.addEventListener('planner:timeout', function () {
+      // Ignore a late redirect once the visitor can start editing the public form.
+      headerVersion++;
+      var container = document.getElementById('public-user-menu');
+      if (container && anonymousMenu) showAnonymousMenu(container);
+      notifySettled();
+    });
     document.addEventListener('submit', function (event) {
       if (isHeaderMutatingForm(event.target)) clearCachedHeaders();
     });

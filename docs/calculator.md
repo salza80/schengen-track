@@ -13,8 +13,10 @@ redirect to the public page. Public CSV requests redirect to the private export.
 
 - Public header hydration calls `/session_header` only with a session or flash hint. A
   validated session can continue to the matching private URL while keeping Calendar parameters
-  and flash messages. The public Trips and Calendar tabs link to the public URLs. Without a
-  hint, the generic header stays until an uncached calculator request restores it.
+  and flash messages. After the menu response validates a traveller, public pages link
+  directly to private Trips and Calendar. Keep the cached links public.
+- On direct planner visits a session hint shows a temporary loading state. Reveal the
+  public form on failure or timeout and ignore late redirects once editing is possible.
 - Render flash messages as text. Use
   [DOMPurify](../src/vendor/assets/javascripts/dompurify/README.md) and the localized route
   allowlist for menu markup. Keep logout a native form submission.

@@ -79,7 +79,9 @@ allows eval for AdSense and inline styles for existing widgets. Google’s live 
 advertising SDKs carry an accepted integrity risk because their contents change outside the
 bundled asset releases.
 
-Register scripts with `trusted_javascript_tag`. Keep CSP in an `around_action`
+Register scripts with `trusted_javascript_tag`. The public planner's pre-paint cookie check
+is a fixed script authorised by its exact CSP hash. Never interpolate request data into it.
+Keep CSP in an `around_action`
 so the layout’s hashes apply even when a passport prompt rendered by a
 `before_action` skips the regular action and its after callbacks.
 

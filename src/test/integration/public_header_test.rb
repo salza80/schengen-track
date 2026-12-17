@@ -24,6 +24,26 @@ class PublicHeaderTest < ActionDispatch::IntegrationTest
     assert_not_includes response.body, users(:Sally).full_name
   end
 
+  test 'returning guests get shared public pages and only one account read for planner continuation' do
+    establish_guest_session
+    %w[about visits days].each do |route|
+      ActiveRecord::Base.connection.clear_query_cache
+      assert_empty capture_database_queries { get "/en/#{route}" }
+      assert_response :success
+      assert_includes response.headers['Cache-Control'], 'public'
+      assert_includes response.headers['Cache-Control'], 's-maxage='
+      assert_nil response.headers['Set-Cookie']
+      assert_select 'nav .nav-tabs a[href="/en/visits"]'
+      next if route == 'about'
+
+      ActiveRecord::Base.connection.clear_query_cache
+      queries = capture_database_queries { get "/en/session_header?calculator_page=#{route}" }
+      assert_equal 1, queries.size, queries.inspect
+      assert_equal "/en/my/#{route}", response.parsed_body.fetch('calculator_path')
+      assert_includes response.headers['Cache-Control'], 'no-store'
+    end
+  end
+
   test 'header endpoint never creates a guest for a new visitor' do
     assert_no_difference(['User.count', 'Person.count']) { get '/en/session_header' }
     assert_response :no_content

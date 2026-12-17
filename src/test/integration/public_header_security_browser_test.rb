@@ -118,6 +118,8 @@ class PublicHeaderSecurityBrowserTest < JavascriptIntegrationTest
   end
 
   def assert_signed_out_public_header
+    assert_selector 'nav .nav-tabs a[href="/fr/visits"]'
+    assert_no_selector 'a.btn-calendar-start[href="/fr/my/days"]'
     assert_selector '#public-user-menu .header-auth-button', text: I18n.t('common.login', locale: :fr)
     assert_no_traveller_menu
   end

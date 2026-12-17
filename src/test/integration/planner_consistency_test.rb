@@ -64,7 +64,7 @@ class PlannerConsistencyTest < ActionDispatch::IntegrationTest
     assert_equal dates, rows['Entry Date']
     assert_equal %w[1 1 1], rows['Trip Days']
     assert_equal %w[1 2 3], rows['Schengen Days Used']
-    assert_equal ['Within limit'] * 3, rows['Status']
+    assert_equal ['Within limit'] * 3, rows['90/180 Status at Departure']
     assert_equal %w[0 0 0], rows['Trip Overstay Days']
     assert_equal [nil] * 3, rows['First Overstay Date']
   end
@@ -74,7 +74,7 @@ class PlannerConsistencyTest < ActionDispatch::IntegrationTest
     get private_visits_path(locale: :en, format: :csv)
     row = CSV.parse(response.body, headers: true).sole
     assert_equal ['Country', 'Entry Date', 'Exit Date', 'Trip Days', 'Schengen Days Used', 'Days Remaining',
-                  'Days Over Limit', 'Status', 'Trip Overstay Days', 'First Overstay Date'], row.headers
+                  'Days Over Limit', '90/180 Status at Departure', 'Trip Overstay Days', 'First Overstay Date'], row.headers
     assert_equal ['France', '2026-01-01', '2026-08-02', '214', '180', '0', '90', 'Over limit', '124', '2026-04-01'], row.fields
   end
 

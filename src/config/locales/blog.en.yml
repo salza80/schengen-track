@@ -137,7 +137,7 @@ en:
       understandingContent: The Schengen Area comprises 29 European countries, offering a seamless travel experience without internal borders. However, the 90/180 rule mandates that within any 180-day period, your stay in the Schengen Area cannot exceed 90 days. This rule operates on a rolling basis, meaning each day counts towards your total stay.
       understandingTitle: 'Understanding the Schengen Area and the 90/180 Rule:'
     index:
-      description: Follow changes to the Schengen Area, explore destinations and plan trips around the 90/180-day rule.
+      description_html: Follow changes to the Schengen Area, explore destinations and use the free %{calculator} to plan trips around the 90/180-day rule.
       heading: Schengen travel news and guides
       meta_description: Schengen Area travel news, 90/180-day rule guides, and Europe trip-planning tips — from Cyprus joining Schengen to staying longer in Europe.
       reading_time: "%{minutes} min read"

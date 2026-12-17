@@ -1161,36 +1161,49 @@ html[dir='rtl'] {
   }
 }
 
-// Shared sidebar navigation (used by about and blog pages)
-// Moved here to avoid duplication between about.scss and blog.scss bundles
+// Desktop sidebars stay below the header and scroll only when taller than the viewport.
+@media screen and (min-width: 992px) {
+  nav.page-sidebar,
+  .calendar-sidebar-col > .calendar-sidebar {
+    position: sticky;
+    top: var(--sidebar-top, 88px);
+    max-height: calc(100vh - var(--sidebar-top, 88px) - var(--sidebar-gap, 20px));
+    max-height: calc(100dvh - var(--sidebar-top, 88px) - var(--sidebar-gap, 20px));
+    overflow-y: auto;
+    scrollbar-width: thin;
+
+    // Custom scrollbar styling
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: $brand-paper;
+      border-radius: 10px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #c5daec;
+      border-radius: 10px;
+
+      &:hover {
+        background: #9bb9d0;
+      }
+    }
+  }
+
+  .calendar-sidebar-col > .calendar-sidebar {
+    --sidebar-top: calc(var(--planner-header-height, 72px) + 1rem);
+    --sidebar-gap: 1rem;
+  }
+}
+
 nav.page-sidebar {
   background-color: $white;
   border: 1px solid $brand-line;
   border-radius: 1rem;
   box-shadow: 0 10px 28px rgba($brand-navy, 0.05);
   padding: 1.25rem;
-  top: 88px !important; // Sticky positioning below navbar
-  max-height: calc(100vh - 108px);
-  overflow-y: auto;
-
-  // Custom scrollbar styling
-  &::-webkit-scrollbar {
-    width: 6px;
-  }
-
-  &::-webkit-scrollbar-track {
-    background: $brand-paper;
-    border-radius: 10px;
-  }
-
-  &::-webkit-scrollbar-thumb {
-    background: #c5daec;
-    border-radius: 10px;
-
-    &:hover {
-      background: #9bb9d0;
-    }
-  }
 
   .title {
     font-size: 0.82rem;

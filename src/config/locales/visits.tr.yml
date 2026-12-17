@@ -37,7 +37,6 @@ tr:
     modify: Düzenle
     multi: Çoklu
     no_trips: Henüz seyahat yok
-    no_visa_for_date: Kayıtlı vize yok
     not_saved: Kaydedilmedi
     page_title: Schengen Ziyaretlerinizi Takip Edin
     passport_set_to: Pasaportunuz %{passport} olarak ayarlanmıştır. Gerekirse %{settings_link}.

@@ -4,7 +4,8 @@
     = render_breadcrumbs(breadcrumbs)
 
   %h1= t('blog.index.heading')
-  %p.lead.mb-4= t('blog.index.description')
+  - calculator = link_to t('common.schengen_calculator'), calculator_visits_path(locale: I18n.locale)
+  %p.lead.mb-4= t('blog.index.description_html', calculator: calculator)
   .row.g-4
     - @blog_posts.each_with_index do |post, index|
       - base_name = post.fetch(:hero_image).sub(/\.\w+\z/, '')
@@ -28,16 +29,13 @@
             %h2.h4.mt-2= link_to post[:title], article_path
             %p.card-text= post[:description]
 
-  .blog-article.mt-5
-    .article-content
-      %section.cta-section
-        .cta-box
-          %h2.h3
-            %i.fa.fa-calculator{"aria-hidden" => "true"}
-            = t('common.schengen_calculator')
-          %p= t('blog.extendedTravel.schengenButtonIntro')
-          = link_to calculator_visits_path(locale: I18n.locale), class: "btn btn-add cta-button" do
-            = t('blog.extendedTravel.schengenButtonTitle')
-            %i.fa.fa-arrow-right{"aria-hidden" => "true"}
-          %p.mt-3.mb-0
-            = link_to t('blog.extendedTravel.schengenAboutLink'), about_path(locale: I18n.locale), class: "link-dark text-decoration-underline"
+  %section.blog-index-cta.mt-4
+    %h2.h3
+      %i.fa.fa-calculator{"aria-hidden" => "true"}
+      = t('common.schengen_calculator')
+    %p= t('blog.extendedTravel.schengenButtonIntro')
+    = link_to calculator_visits_path(locale: I18n.locale), class: "btn btn-add cta-button" do
+      = t('blog.extendedTravel.schengenButtonTitle')
+      %i.fa.fa-arrow-right{"aria-hidden" => "true"}
+    %p.mt-3.mb-0
+      = link_to t('blog.extendedTravel.schengenAboutLink'), about_path(locale: I18n.locale), class: "link-dark text-decoration-underline"

@@ -38,7 +38,6 @@ Rails.application.routes.draw do
         post :set_current
         post :make_primary
         patch :update_passport
-        # Retire with the browser form transition in #360.
       end
     end
     

@@ -41,7 +41,6 @@ ar:
     modify: تعديل
     multi: متعدد
     no_trips: لا توجد رحلات بعد
-    no_visa_for_date: لا توجد تأشيرة مسجلة
     not_saved: غير محفوظ
     page_title: تتبّع زياراتك إلى شنغن
     passport_set_to: جواز سفرك مضبوط على %{passport}. %{settings_link} إذا لزم الأمر.

@@ -26,11 +26,17 @@ class PlannerConsistencyBrowserTest < JavascriptIntegrationTest
     travel_to Time.zone.local(2026, 12, 14, 12)
     person = people(:sally_person)
     person.visits.delete_all
+    person.visas.delete_all
+    person.update!(passport_category: PassportCategory.resolve('IN'), visa_tracking_enabled: true)
+    # Check both the plain status pill and the longer outside-date warning.
+    person.visas.create!(visa_type: 'S', no_entries: 0, start_date: '2027-01-01', end_date: '2027-01-31')
+    person.visits.create!(country: countries(:Germany), entry_date: '2027-01-02', exit_date: '2027-01-03')
     person.visits.create!(country: countries(:Germany), entry_date: '2026-09-01', exit_date: '2026-09-30')
     user_login
     I18n.available_locales.each do |locale|
       visit private_visits_path(locale: locale)
-      assert_selector '.trip-row'
+      assert_selector '.trip-status-pill.is-ok'
+      assert_selector '.trip-status-pill.visa-warning'
       [320, 768, 992, 1200].each do |width|
         page.driver.browser.execute_cdp('Emulation.setDeviceMetricsOverride', width: width, height: 900, deviceScaleFactor: 1, mobile: false)
         clipped = page.evaluate_script(<<~JS)
@@ -40,6 +46,12 @@ class PlannerConsistencyBrowserTest < JavascriptIntegrationTest
         assert_empty clipped, "#{locale} at #{width}px"
       end
     end
+
+    # Without any saved visa the shorter warning fits on one line on desktop.
+    person.visas.delete_all
+    visit private_visits_path(locale: :en)
+    warning = find('.trip-status-pill.visa-warning', text: 'No visa saved', match: :first)
+    assert_operator warning.native.rect.height, :<, 2 * warning.style('line-height')['line-height'].to_f
   ensure
     page.driver.browser.execute_cdp('Emulation.clearDeviceMetricsOverride')
   end

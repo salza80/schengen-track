@@ -139,7 +139,7 @@ de:
       understandingContent: Der Schengen-Raum umfasst 29 europäische Länder und bietet ein nahtloses Reiseerlebnis ohne innere Grenzen. Die 90/180-Regel besagt jedoch, dass Ihr Aufenthalt im Schengen-Raum innerhalb eines Zeitraums von 180 Tagen insgesamt 90 Tage nicht überschreiten darf. Diese Regel gilt fortlaufend, was bedeutet, dass jeder Tag zu Ihrem Gesamtaufenthalt zählt.
       understandingTitle: 'Verständnis des Schengen-Raums und der 90/180-Regel:'
     index:
-      description: Erfahren Sie, was sich im Schengen-Raum ändert, entdecken Sie Reiseziele und planen Sie mit der 90/180-Tage-Regel.
+      description_html: Erfahren Sie, was sich im Schengen-Raum ändert, entdecken Sie Reiseziele und planen Sie Ihre Reisen mit dem kostenlosen %{calculator} nach der 90/180-Tage-Regel.
       heading: Reisen im Schengen-Raum – Nachrichten und Tipps
       meta_description: Aktuelle Nachrichten zum Schengen-Raum, Ratgeber zur 90/180-Tage-Regel und Tipps für Europareisen – vom Schengen-Beitritt Zyperns bis zu längeren Aufenthalten.
       reading_time: "%{minutes} Min. Lesezeit"

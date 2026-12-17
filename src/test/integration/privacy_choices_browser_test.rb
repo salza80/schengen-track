@@ -10,7 +10,7 @@ class PrivacyChoicesBrowserTest < JavascriptIntegrationTest
       assert_nil measurement_header
       assert_no_selector 'script[src*="googletagmanager.com"]', visible: :all
     end
-    find('footer [data-privacy-open]').click
+    open_privacy_choices
     assert_selector 'body[data-revoked]'
   end
 
@@ -40,7 +40,7 @@ class PrivacyChoicesBrowserTest < JavascriptIntegrationTest
       assert_selector analytics, visible: :all, count: 1
       assert_equal '1', measurement_header
       assert_nil measurement_header('https://example.org/')
-      find('footer [data-privacy-open]').click
+      open_privacy_choices
       assert_selector 'body[data-revoked]'
       assert_nil measurement_header
       signal('DENIED')
@@ -67,6 +67,12 @@ class PrivacyChoicesBrowserTest < JavascriptIntegrationTest
   end
 
   private
+
+  def open_privacy_choices
+    button = find('footer [data-privacy-open]')
+    page.execute_script("arguments[0].scrollIntoView({block: 'center', behavior: 'instant'})", button)
+    button.click
+  end
 
   def simulate_google
     page.execute_script(<<~JS)

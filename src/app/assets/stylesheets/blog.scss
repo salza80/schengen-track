@@ -1,4 +1,4 @@
-// Blog and article styling - Standalone bundle for blogs#show
+// Blog and article styling - Standalone bundle for the blog index and articles
 // Note: .page-sidebar styles are in application.scss (shared component)
 @use "theme" as *;
 
@@ -337,59 +337,6 @@
       margin: 3rem 0;
     }
 
-    // Call-to-action boxes
-    .cta-box {
-      background-color: $brand-paper;
-      border: 1px solid $brand-line;
-      border-block-start: 4px solid $brand-leaf;
-      padding: clamp(1.25rem, 4vw, 2.25rem);
-      border-radius: 1rem;
-
-      h3 {
-        font-size: 1.75rem;
-        margin-top: 0;
-
-        i {
-          color: $calendar-safe-text;
-          margin-inline-end: 0.4rem;
-        }
-      }
-
-      p {
-        max-width: 65ch;
-        line-height: 1.6;
-        margin-bottom: 1.25rem;
-
-        &:last-child {
-          margin-bottom: 0;
-        }
-      }
-
-      .cta-button {
-        max-width: 100%;
-        white-space: normal;
-        font-size: 1rem;
-
-        i {
-          margin-inline-start: 0.35rem;
-        }
-
-        &:dir(rtl) i {
-          transform: scaleX(-1);
-        }
-      }
-
-      .link-dark {
-        font-weight: 600;
-        text-underline-offset: 0.15em;
-      }
-
-      a:focus-visible {
-        outline: 2px solid $dark;
-        outline-offset: 3px;
-      }
-    }
-
     // Info/Highlight boxes (matches mockup .sample mint-green editorial callout)
     .info-box {
       background-color: $brand-mint;
@@ -534,6 +481,68 @@
   }
 }
 
+// Call-to-action boxes
+.blog-article .article-content .cta-box,
+.blog-index-cta {
+  background-color: $brand-paper;
+  border: 1px solid $brand-line;
+  border-block-start: 4px solid $brand-leaf;
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  border-radius: 1rem;
+
+  h3 {
+    font-size: 1.75rem;
+    margin-top: 0;
+
+    i {
+      color: $calendar-safe-text;
+      margin-inline-end: 0.4rem;
+    }
+  }
+
+  p {
+    max-width: 65ch;
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .cta-button {
+    max-width: 100%;
+    white-space: normal;
+    font-size: 1rem;
+
+    i {
+      margin-inline-start: 0.35rem;
+    }
+
+    &:dir(rtl) i {
+      transform: scaleX(-1);
+    }
+  }
+
+  .link-dark {
+    font-weight: 600;
+    text-underline-offset: 0.15em;
+  }
+
+  a:focus-visible {
+    outline: 2px solid $dark;
+    outline-offset: 3px;
+  }
+}
+
+.blog-index-cta {
+  color: $content-text-color;
+
+  h2 {
+    margin-top: 0;
+  }
+}
+
 // Responsive adjustments
 @media (max-width: 768px) {
   .blog-article {
@@ -564,7 +573,7 @@
   }
 }
 
-// Blog sidebar - extends page-sidebar from about.scss
+// Blog sidebar - extends page-sidebar from application.scss
 .page-sidenav {
   .post-date {
     font-size: 0.85rem;

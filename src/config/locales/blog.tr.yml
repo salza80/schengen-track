@@ -137,7 +137,7 @@ tr:
       understandingContent: Schengen Alanı, iç sınırlar olmadan sorunsuz bir seyahat deneyimi sunan 29 Avrupa ülkesinden oluşur. Ancak, 90/180 kuralı, herhangi bir 180 günlük dönem içinde Schengen Alanı'nda kalışınızın 90 günü aşamayacağını zorunlu kılar. Bu kural, bir devirli hesaplamada işler, her gün toplam kalışınıza katkıda bulunur.
       understandingTitle: 'Schengen Alanı ve 90/180 Kuralını Anlama:'
     index:
-      description: Schengen Bölgesi’ndeki değişiklikleri takip edin, yeni yerler keşfedin ve seyahatinizi 180 günde 90 gün kuralına göre planlayın.
+      description_html: Schengen Bölgesi’ndeki değişiklikleri takip edin, yeni yerler keşfedin ve ücretsiz %{calculator} ile seyahatlerinizi 180 günde 90 gün kuralına göre planlayın.
       heading: Schengen seyahat haberleri ve rehberleri
       meta_description: Schengen Bölgesi haberleri, 90/180 gün kuralı rehberleri ve Avrupa seyahat ipuçları — Kıbrıs’ın Schengen sürecinden Avrupa’da daha uzun kalmaya kadar.
       reading_time: "%{minutes} dk okuma"

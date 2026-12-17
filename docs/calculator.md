@@ -84,7 +84,7 @@ The first affected date and the subset after today come from the same daily hist
 For a continuous 214-day stay with no earlier travel, those figures are 90 excess
 days at departure and 124 days over during the trip. Visa warnings are separate.
 CSV exports the active traveller’s displayed trips in chronological order.
-Days Over Limit and Status describe the rolling window at departure. Trip
+Days Over Limit and 90/180 Status at Departure describe the rolling window. Trip
 Overstay Days and First Overstay Date describe the trip, including planned days.
 Outside trips have blank allowance figures. Free movement omits those columns.
 

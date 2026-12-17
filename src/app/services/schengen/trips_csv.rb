@@ -7,7 +7,7 @@ module Schengen
   # Keep numeric cells blank when a check does not apply or its result is unknown.
   class TripsCsv
     TRIP = ['Country', 'Entry Date', 'Exit Date', 'Trip Days'].freeze
-    ALLOWANCE = ['Schengen Days Used', 'Days Remaining', 'Days Over Limit', 'Status',
+    ALLOWANCE = ['Schengen Days Used', 'Days Remaining', 'Days Over Limit', '90/180 Status at Departure',
                  'Trip Overstay Days', 'First Overstay Date'].freeze
     VISA = ['Visa Recorded on Entry', 'Entries Used', 'Entries Allowed', 'Days Outside Visa Dates'].freeze
 

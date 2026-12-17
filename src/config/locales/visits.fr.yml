@@ -37,7 +37,6 @@ fr:
     modify: Modifier
     multi: Multiple
     no_trips: Pas encore de voyages
-    no_visa_for_date: Aucun visa enregistré
     not_saved: Non enregistré
     page_title: Suivez vos visites Schengen
     passport_set_to: Votre passeport est défini comme %{passport}. %{settings_link} si nécessaire.

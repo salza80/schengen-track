@@ -164,14 +164,6 @@
   }
 }
 
-// The column stretches with the planner. Keep the cards in the page's scroll flow.
-@media screen and (min-width: 992px) {
-  .calendar-sidebar-col > .calendar-sidebar {
-    position: sticky;
-    top: calc(var(--planner-header-height, 72px) + 1rem);
-  }
-}
-
 // Modernized deep-navy rolling-count status card (sidebar & mobile)
 .calendar-sidebar-status {
   overflow: hidden;

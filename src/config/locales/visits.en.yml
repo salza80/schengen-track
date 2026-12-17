@@ -37,7 +37,6 @@ en:
     modify: Modify
     multi: Multi
     no_trips: No trips yet
-    no_visa_for_date: No visa recorded
     not_saved: Not saved
     page_title: Track Your Schengen Visits
     passport_set_to: Your passport is set to %{passport}. %{settings_link} if needed.

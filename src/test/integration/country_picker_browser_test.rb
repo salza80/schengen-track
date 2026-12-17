@@ -249,10 +249,10 @@ class CountryPickerBrowserTest < JavascriptIntegrationTest
     find('[data-date="2027-04-12"]').click
     assert_selector '#visitModal.show form[data-visit-form-initialized="true"]'
     fill_in 'visit_country_search', with: 'ger'
-    assert_equal 'Germany', first('#visit_country_results [role="option"]').text
+    assert_selector '#visit_country_results [role="option"]:first-child', exact_text: 'Germany'
     assert_selector '#visit_country_results [role="option"]', text: 'Algeria', exact_text: true
     fill_in 'visit_country_search', with: 'us'
-    assert_equal 'United States', first('#visit_country_results [role="option"]').text
+    assert_selector '#visit_country_results [role="option"]:first-child', exact_text: 'United States'
     find('#visit_country_search').send_keys(:arrow_down, :enter)
     assert_equal 'US', find('#visit_country_code', visible: :all).value
     fill_in 'visit_country_search', with: 'india'

@@ -139,7 +139,7 @@ es:
       understandingContent: El Área Schengen comprende 29 países europeos, ofreciendo una experiencia de viaje sin fronteras internas. Sin embargo, la regla de 90/180 establece que dentro de cualquier período de 180 días, tu estadía en el Área Schengen no puede exceder los 90 días. Esta regla opera de manera continua, lo que significa que cada día cuenta para tu estadía total.
       understandingTitle: 'Comprensión del Área Schengen y la Regla de 90/180:'
     index:
-      description: Descubre qué cambia en el espacio Schengen, explora destinos y organiza tus viajes según la regla de los 90 días en 180.
+      description_html: Descubre qué cambia en el espacio Schengen, explora destinos y usa la %{calculator} gratuita para organizar tus viajes según la regla de los 90 días en 180.
       heading: Noticias y guías de viaje sobre Schengen
       meta_description: Noticias del espacio Schengen, guías sobre la regla de los 90/180 días y consejos para viajar por Europa, desde la adhesión de Chipre hasta estancias más largas.
       reading_time: "%{minutes} min de lectura"

@@ -111,6 +111,8 @@ class BlogsTest < ActionDispatch::IntegrationTest
       get "#{prefix}/blog"
       assert_response :success
       assert_select 'h1', text: I18n.t('blog.index.heading', locale: locale)
+      assert_select 'p.lead a[href=?]', visits_path(locale: locale), text: I18n.t('common.schengen_calculator', locale: locale)
+      assert_select 'section.blog-index-cta a.cta-button[href=?]', visits_path(locale: locale)
       assert_select 'title', text: "#{I18n.t('blog.index.heading', locale: locale)} | #{I18n.t('common.schengen_calculator', locale: locale)}"
       assert_select 'meta[name=description][content=?]', I18n.t('blog.index.meta_description', locale: locale)
       assert_select 'meta[property="og:site_name"][content=?]', I18n.t('common.schengen_calculator', locale: locale)

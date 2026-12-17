@@ -37,7 +37,6 @@ zh-CN:
     modify: 修改
     multi: 多次
     no_trips: 还没有旅行
-    no_visa_for_date: 未记录签证
     not_saved: 未保存
     page_title: 跟踪您的申根访问
     passport_set_to: 您的护照设置为 %{passport}。如有需要，%{settings_link}。

@@ -112,7 +112,7 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
   test 'missing records cannot establish visa overstay or an exceeded entry limit' do
     assert_equal ['No', nil, nil, nil], export.fields('Visa Recorded on Entry', 'Entries Used', 'Entries Allowed', 'Days Outside Visa Dates')
     refute @trip.visa_entry_overstay?
-    check_coverage(nil, 'No visa recorded')
+    check_coverage(nil, 'No visa saved')
   end
 
   test 'consecutive visas cover the trip and a one-day gap only counts once' do
@@ -318,6 +318,7 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
     options = check_balance
     row = export
     assert_equal ['30', '0'], row.fields('Days Remaining', 'Days Over Limit')
+    assert_equal 'Within limit', row['90/180 Status at Departure']
     assert_equal [count&.to_s], row.fields('Days Outside Visa Dates')
     get private_visits_path(locale: :en)
     assert_select '.trip-row .visa-warning', count: warning ? 1 : 0

@@ -143,7 +143,14 @@ $bp-bart: 48em;
   &.visa-warning {
     background: $status-visa-bg;
     color: $status-visa-text;
+    text-align: center;
     max-width: 100%;
+
+    @include media-breakpoint-up(xl) {
+      width: max-content;
+      max-width: 8rem;
+    }
+
     white-space: normal;
     overflow-wrap: anywhere;
   }
@@ -155,7 +162,7 @@ $bp-bart: 48em;
 }
 
 // The planner sidebar takes a quarter of the available width starting at lg.
-@include media-breakpoint-between(md, xl) {
+@include media-breakpoint-between(md, xxl) {
   .visits-modern-table {
     thead th,
     tbody th,
@@ -167,7 +174,9 @@ $bp-bart: 48em;
       white-space: normal;
     }
 
+    thead th,
     .trip-country-name {
+      hyphens: auto;
       overflow-wrap: anywhere;
     }
   }

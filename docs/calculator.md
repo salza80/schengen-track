@@ -4,7 +4,7 @@
 
 Public `/visits` and `/days` HTML stays session-free. CloudFront strips cookies on the public
 behaviors. Rails uses the generated `CountryCatalog` and a draft traveler to render without
-SQL. [Cold-render tests](../src/test/integration/public_page_cold_render_test.rb) enforce that
+SQL. [Cold-render tests](../src/test/integration/public_page/cold_render_test.rb) enforce that
 boundary across all locales.
 
 Private `/my/visits` and `/my/days` routes validate registered, guest, or passport session

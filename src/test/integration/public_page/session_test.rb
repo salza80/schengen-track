@@ -1,6 +1,7 @@
 require 'test_helper'
 
-class PublicHeaderTest < ActionDispatch::IntegrationTest
+# Public HTML must stay identical across accounts. Only the private session endpoint may personalise it.
+class PublicPageSessionTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
 
   test 'public pages never create guest accounts or embed session-specific markup' do

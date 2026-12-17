@@ -1,6 +1,7 @@
 require 'test_helper'
 
-class PrivateCalculatorRoutingTest < ActionDispatch::IntegrationTest
+# A cookie hint can be stale. Rails must validate private routes and preserve only supported parameters.
+class PublicPagePlannerRoutingTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
 
   test 'language links retain only calendar presentation parameters on public and private routes' do

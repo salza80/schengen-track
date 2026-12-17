@@ -31,6 +31,12 @@ Keep [public HTML session-free](calculator.md#public-pages-and-private-calculati
 - `planner_loading.js` ends the pre-paint wait and releases pending planner actions.
   Use `PublicPage.onContinuation` for actions that must wait for a possible redirect.
 
+Run the matching [JavaScript tests](../deployment/test/public_page) from `deployment/`
+with `npm test -- --runInBand public_page`. They cover cookie hints, routing, session
+responses and planner actions. From `src/`, run `bundle exec rails test test/integration/public_page`
+for [cache, SQL and browser regressions](../src/test/integration/public_page), including
+delayed validation, expired sessions and logout.
+
 ## Visit forms and dialogs
 
 Trips and Calendar share [`visits/_form`](../src/app/views/visits/_form.html.haml) and

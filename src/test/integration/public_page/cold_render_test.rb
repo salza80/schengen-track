@@ -1,5 +1,6 @@
 require 'test_helper'
 
+# A cold Rails process must serve shared pages and passport answers without waking PostgreSQL.
 class PublicPageColdRenderTest < ActionDispatch::IntegrationTest
   PUBLIC_HTML_SUFFIXES = [
     '',

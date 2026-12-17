@@ -1,6 +1,7 @@
 require 'test_helper'
 
-class PublicHeaderSecurityBrowserTest < JavascriptIntegrationTest
+# Cached menu HTML must be safe to insert and must disappear on logout, including after Back.
+class PublicPageUserMenuBrowserTest < JavascriptIntegrationTest
   test 'hydration treats flash messages as text and sanitizes an untrusted menu response' do
     payload = '<img src=x onerror="window.headerXss=true"> & <script>window.headerXss=true</script>'
     html = <<~HTML

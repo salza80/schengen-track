@@ -25,6 +25,32 @@ class PublicPagePlannerLoadingBrowserTest < JavascriptIntegrationTest
     end
   end
 
+  test 'finishing the opening animation keeps a chosen passport closed and Continue in place' do
+    visit '/en/visits'
+    # Hold the Bootstrap focus handoff until after selection, then finish it explicitly.
+    page.execute_script(<<~JS)
+      const dialog = document.querySelector('#visitModal .modal-dialog');
+      dialog.style.transitionDuration = '10s';
+      dialog.style.transform = 'none';
+      jQuery('#visitModal').one('shown.bs.modal', () => document.body.dataset.dialogReady = 'true');
+    JS
+    find('.empty-state [data-action="add-visit"]').click
+    pick_passport 'India', from: 'calculator_passport_step'
+    assert_no_selector 'body[data-dialog-ready]'
+    assert_equal 'IN', find('#calculator_passport_step', visible: :all).value
+    page.execute_script(<<~JS)
+      const dialog = document.querySelector('#visitModal .modal-dialog');
+      dialog.style.transitionDuration = '';
+      dialog.dispatchEvent(new Event('transitionend', { bubbles: true }));
+    JS
+    assert_selector 'body[data-dialog-ready]'
+    assert_selector '#calculator_passport_step_search:focus[aria-expanded="false"]'
+    assert_no_selector '#calculator_passport_step_results'
+    click_button I18n.t('common.continue', locale: :en)
+    assert_current_path private_visits_path(locale: :en), ignore_query: true
+    assert_selector '#visitModal.show form[data-visit-form]'
+  end
+
   test 'expired sessions reveal the public form and keep public navigation' do
     visit '/en/about'
     page.execute_script("document.cookie = 'has_calculator_session=1; path=/'")

@@ -39,6 +39,8 @@
       return option.value && !option.disabled;
     }).map(function(option) { return { code: option.value, name: option.text }; });
     var adapter = {
+      // Bootstrap restores focus after opening. Reopening the list moves Continue mid-click.
+      keepDismissed: !!select.closest('.modal'),
       search: new App.SelectSearch(items, document.documentElement.lang, {
         code: function(item) { return item.code; }
       })

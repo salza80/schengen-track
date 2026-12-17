@@ -18,8 +18,8 @@ class GuideLinksTest < ActionDispatch::IntegrationTest
 
   test 'sections use the topic regardless of publisher and only appear with links' do
     { 'NZ' => { general: 1, bilateral: 4 }, 'KR' => { bilateral: 2 },
-      'CL' => { bilateral: 2, additional: 1 }, 'CN' => { general: 1 },
-      'IN' => { general: 1, additional: 2 }, 'RU' => { additional: 1 },
+      'CL' => { bilateral: 2, additional: 1 }, 'CN' => { general: 1, additional: 1 },
+      'IN' => { general: 1, additional: 3 }, 'RU' => { additional: 1 },
       'GE' => { general: 1 }, 'DE' => {} }.each do |code, counts|
       passport = PassportCatalog.find_by_code(code)
       get passport_guide_path(locale: :en, passport: passport.guide_slug)
@@ -39,6 +39,16 @@ class GuideLinksTest < ActionDispatch::IntegrationTest
       assert_select '.passport-result-card #additional', count: 1
       assert_select '[data-guidance-category=bilateral] #additional + p', count: counts.key?(:bilateral) ? 1 : 0
     end
+  end
+
+  test 'Pakistan separates the EU application checklist from its own advice for Switzerland' do
+    passport = PassportCatalog.find_by_code('PK')
+    get passport_guide_path(locale: :en, passport: passport.guide_slug)
+    assert_response :success
+    assert_select '[data-guidance-category=general] [data-guidance-group=eu_guidance] a', text: /applications in Pakistan/
+    assert_select '[data-guidance-category=additional] [data-guidance-group=passport_authority] a[href^="https://mofa.gov.pk/"]',
+                  text: /Switzerland.*Ministry of Foreign Affairs of Pakistan/
+    assert_select '[data-guidance-category=general] [data-guidance-group=passport_authority]', count: 0
   end
 
   test 'China links to the EU delegation and New Zealand separates SafeTravel from destination waivers' do

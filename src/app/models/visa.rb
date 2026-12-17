@@ -1,8 +1,9 @@
 class Visa < ApplicationRecord
   include GuestCalculatorCapacity
+  MAX_ENTRIES = (2**31) - 1
   belongs_to :person
   validates :start_date, :end_date, :person, :visa_type, presence: true
-  validates :no_entries, numericality: { only_integer: true, greater_than_or_equal_to: 0, less_than: 2**31 },
+  validates :no_entries, numericality: { only_integer: true, greater_than_or_equal_to: 0, less_than_or_equal_to: MAX_ENTRIES },
                          except_on: :copy_saved_visa
   validates :visa_type, inclusion: { in: %w(R S), message: "%{value} is not a valid visa type" }
   validate :start_date_must_be_less_than_end

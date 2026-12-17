@@ -73,6 +73,15 @@ module AgentCalculations
         too_many_code: 'too_many_visas',
         max: MAX_VISAS
       )
+      return if @errors.any?
+
+      visas.each_with_index do |visa, index|
+        limit = visa['no_entries']
+        next if limit.is_a?(Integer) && limit.between?(0, Visa::MAX_ENTRIES)
+
+        add_error(code: 'invalid_input', field: "visas[#{index}].no_entries",
+                  message: "Provide an integer from 0 to #{Visa::MAX_ENTRIES}. Use 0 only for unlimited entries. Omit the visa if unknown.")
+      end
     end
 
     def create_guest_user!
@@ -107,7 +116,7 @@ module AgentCalculations
           visa_type: visa['visa_type'].presence || 'S',
           start_date: parse_date!(visa['start_date'], "visas[#{index}].start_date"),
           end_date: parse_date!(visa['end_date'], "visas[#{index}].end_date"),
-          no_entries: visa.fetch('no_entries', 0)
+          no_entries: visa.fetch('no_entries')
         )
       end
     end

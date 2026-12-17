@@ -71,6 +71,12 @@ class AppTest(unittest.TestCase):
         self.assertEqual(["user", "trips"], schema["required"])
         self.assertEqual("array", schema["properties"]["visas"]["type"])
         self.assertNotIn("visas", schema["required"])
+        visa = schema["properties"]["visas"]["items"]
+        self.assertIn("no_entries", visa["required"])
+        limit = visa["properties"]["no_entries"]
+        self.assertEqual((0, 2147483647), (limit["minimum"], limit["maximum"]))
+        self.assertIn("0 only for confirmed unlimited entries", limit["description"])
+        self.assertIn("omit this visa", limit["description"])
         for phrase in ("several passports", "Guam", "France", "scan", "Never default to US"):
             self.assertIn(phrase, tool["description"])
             self.assertIn(phrase, tools_by_name["list_supported_passports"]["description"])

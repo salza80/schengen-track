@@ -152,7 +152,7 @@
             "maxItems": 20,
             "items": {
               "type": "object",
-              "required": ["start_date", "end_date"],
+              "required": ["start_date", "end_date", "no_entries"],
               "properties": {
                 "visa_type": {
                   "type": "string",
@@ -163,7 +163,9 @@
                 "end_date": { "type": "string", "format": "date" },
                 "no_entries": {
                   "type": "integer",
-                  "description": "0 means multiple/unlimited entries."
+                  "minimum": 0,
+                  "maximum": 2147483647,
+                  "description": "Use 0 only for confirmed unlimited entries. If the limit is unknown, ask the traveller or omit this visa."
                 }
               }
             }

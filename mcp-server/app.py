@@ -157,11 +157,13 @@ CREATE_CALCULATION_SCHEMA = {
                         },
                         "no_entries": {
                             "type": "integer",
-                            "description": "Number of entries allowed by the visa. Use 0 if unknown.",
+                            "minimum": 0,
+                            "maximum": 2147483647,
+                            "description": "Number of entries allowed. Use 0 only for confirmed unlimited entries. If unknown, ask the traveller or omit this visa.",
                             "examples": [0],
                         },
                     },
-                    "required": ["start_date", "end_date"],
+                    "required": ["start_date", "end_date", "no_entries"],
                     "additionalProperties": False,
                 },
             },
@@ -207,7 +209,8 @@ def create_schengen_calculation(
     Args:
         user: Object with the selected code in user.passport, e.g. US, GB or GB-BOTC. Do not pass country names, cities, or demonyms.
         trips: Array of visits. trips[].country_code must be an uppercase ISO 3166-1 alpha-2 visited-country code, e.g. FR, DE. Dates must be YYYY-MM-DD. Entry and exit both count.
-        visas: Optional array of visa records. Dates must be YYYY-MM-DD.
+        visas: Optional visa records with YYYY-MM-DD dates and an explicit no_entries count.
+            Use 0 only for confirmed unlimited entries. Omit a visa if the limit is unknown.
     """
     payload = {
         "user": user,

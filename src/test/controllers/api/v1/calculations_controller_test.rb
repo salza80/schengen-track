@@ -5,6 +5,30 @@ require 'securerandom'
 module Api
   module V1
     class CalculationsControllerTest < ActionDispatch::IntegrationTest
+      test 'a missing visa limit is not silently saved as unlimited' do
+        visas = [
+          { start_date: '2026-07-01', end_date: '2026-07-10', no_entries: 1 },
+          { start_date: '2026-07-11', end_date: '2026-07-20' }
+        ]
+        assert_no_difference %w[User.count Person.count Visit.count Visa.count] do
+          post api_v1_calculations_path, params: calculation_payload.merge(visas: visas), as: :json
+        end
+        assert_response 422
+        assert_equal 'visas[1].no_entries', response.parsed_body.dig('errors', 0, 'field')
+      end
+
+      test 'explicit visa entry limits persist without changing the day calculation' do
+        [0, 1, 2_147_483_647].each do |limit|
+          visa = { start_date: '2026-07-01', end_date: '2026-07-31', no_entries: limit }
+          post api_v1_calculations_path, params: calculation_payload.merge(visas: [visa]), as: :json
+          assert_response :created
+          body = response.parsed_body
+          assert_equal [20, 70], body.values_at('days_used', 'days_remaining')
+          source = AgentCalculations::Claim.find_available_source!(body.fetch('calculation_id'))
+          assert_equal limit, source.people.sole.visas.sole.entry_limit
+        end
+      end
+
       test 'creates a guest calculation and returns structured results with a web URL' do
         assert_difference('User.count', 1) do
           assert_difference('Visit.count', 1) do
@@ -655,6 +679,9 @@ module Api
         error_properties = schema.dig('components', 'schemas', 'ErrorResponse', 'properties', 'errors', 'items', 'properties')
 
         schemas = schema.fetch('components').fetch('schemas')
+        visa = schemas.dig('CalculationRequest', 'properties', 'visas', 'items')
+        assert_includes visa.fetch('required'), 'no_entries'
+        assert_equal [0, Visa::MAX_ENTRIES], visa.dig('properties', 'no_entries').values_at('minimum', 'maximum')
         user = schemas.dig('CalculationRequest', 'properties', 'user')
         person = schemas.dig('CalculationResponse', 'properties', 'person')
         [user, person].each do |traveller|

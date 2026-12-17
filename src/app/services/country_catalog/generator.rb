@@ -46,7 +46,7 @@ class CountryCatalog
             base_nationality: record.at_xpath('nationality').text,
             schengen_start_date: record.at_xpath('schengen_start_date').text.presence,
             additional_visa_waiver: boolean_value(record, 'additional_visa_waiver'),
-            EU_member_state: boolean_value(record, 'EU_memeber_state')
+            EU_member_state: boolean_value(record, 'EU_member_state')
           }
         end
 

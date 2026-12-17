@@ -6,9 +6,8 @@
 		<nationality>Andorran</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>AE</country_code>
@@ -16,9 +15,8 @@
 		<nationality>Emirati</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>AF</country_code>
@@ -26,9 +24,8 @@
 		<nationality>Afghan</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>AG</country_code>
@@ -36,9 +33,8 @@
 		<nationality>Antiguan or Barbudan</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>AI</country_code>
@@ -46,9 +42,8 @@
 		<nationality>Anguillan</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>AL</country_code>
@@ -56,9 +51,8 @@
 		<nationality>Albanian</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>AM</country_code>
@@ -66,9 +60,8 @@
 		<nationality>Armenian</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>AO</country_code>
@@ -76,9 +69,8 @@
 		<nationality>Angolan</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>AQ</country_code>
@@ -86,9 +78,8 @@
 		<nationality>Antarctic</nationality>
 		<continent_code>AN</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>AR</country_code>
@@ -96,9 +87,8 @@
 		<nationality>Argentine</nationality>
 		<continent_code>SA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>true</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>AS</country_code>
@@ -106,9 +96,8 @@
 		<nationality>American Samoan</nationality>
 		<continent_code>OC</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>AT</country_code>
@@ -116,9 +105,8 @@
 		<nationality>Austrian</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date>1997-12-01</schengen_start_date>
-		<EU_memeber_state>true</EU_memeber_state>
+		<EU_member_state>true</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>AU</country_code>
@@ -126,9 +114,8 @@
 		<nationality>Australian</nationality>
 		<continent_code>OC</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>true</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>AW</country_code>
@@ -136,9 +123,8 @@
 		<nationality>Aruban</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>AX</country_code>
@@ -146,9 +132,8 @@
 		<nationality>Åland Islander</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>AZ</country_code>
@@ -156,9 +141,8 @@
 		<nationality>Azerbaijani</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>BA</country_code>
@@ -166,9 +150,8 @@
 		<nationality>Bosnian</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>BB</country_code>
@@ -176,9 +159,8 @@
 		<nationality>Barbadian</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>BD</country_code>
@@ -186,9 +168,8 @@
 		<nationality>Bangladeshi</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>BE</country_code>
@@ -196,9 +177,8 @@
 		<nationality>Belgian</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date>1995-03-26</schengen_start_date>
-		<EU_memeber_state>true</EU_memeber_state>
+		<EU_member_state>true</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>BF</country_code>
@@ -206,9 +186,8 @@
 		<nationality>Burkinabe</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>BG</country_code>
@@ -216,9 +195,8 @@
 		<nationality>Bulgarian</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date>2024-03-31</schengen_start_date>
-		<EU_memeber_state>true</EU_memeber_state>
+		<EU_member_state>true</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>BH</country_code>
@@ -226,9 +204,8 @@
 		<nationality>Bahraini</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>BI</country_code>
@@ -236,9 +213,8 @@
 		<nationality>Burundian</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>BJ</country_code>
@@ -246,9 +222,8 @@
 		<nationality>Beninese</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>BL</country_code>
@@ -256,9 +231,8 @@
 		<nationality>Barthélemois</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>BM</country_code>
@@ -266,9 +240,8 @@
 		<nationality>Bermudian</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>BN</country_code>
@@ -276,9 +249,8 @@
 		<nationality>Bruneian</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>BO</country_code>
@@ -286,9 +258,8 @@
 		<nationality>Bolivian</nationality>
 		<continent_code>SA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>BQ</country_code>
@@ -296,9 +267,8 @@
 		<nationality/>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>BR</country_code>
@@ -306,9 +276,8 @@
 		<nationality>Brazilian</nationality>
 		<continent_code>SA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>true</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>BS</country_code>
@@ -316,9 +285,8 @@
 		<nationality>Bahamian</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>BT</country_code>
@@ -326,9 +294,8 @@
 		<nationality>Bhutanese</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>BV</country_code>
@@ -336,9 +303,8 @@
 		<nationality>Bouvet Islander</nationality>
 		<continent_code>AN</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>BW</country_code>
@@ -346,9 +312,8 @@
 		<nationality>Motswana</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>BY</country_code>
@@ -356,9 +321,8 @@
 		<nationality>Belarusian</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>BZ</country_code>
@@ -366,9 +330,8 @@
 		<nationality>Belizean</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>CA</country_code>
@@ -376,9 +339,8 @@
 		<nationality>Canadian</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>true</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>CC</country_code>
@@ -386,9 +348,8 @@
 		<nationality>Cocos Islander</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>CD</country_code>
@@ -396,9 +357,8 @@
 		<nationality>Congolese</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>CF</country_code>
@@ -406,9 +366,8 @@
 		<nationality>Central African</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>CG</country_code>
@@ -416,9 +375,8 @@
 		<nationality>Congolese</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>CH</country_code>
@@ -426,9 +384,8 @@
 		<nationality>Swiss</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date>2008-12-12</schengen_start_date>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>CI</country_code>
@@ -436,9 +393,8 @@
 		<nationality>Ivorian</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>CK</country_code>
@@ -446,9 +402,8 @@
 		<nationality>Cook Islander</nationality>
 		<continent_code>OC</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>CL</country_code>
@@ -456,9 +411,8 @@
 		<nationality>Chilean</nationality>
 		<continent_code>SA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>true</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>CM</country_code>
@@ -466,9 +420,8 @@
 		<nationality>Cameroonian</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>CN</country_code>
@@ -476,9 +429,8 @@
 		<nationality>Chinese</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>CO</country_code>
@@ -486,9 +438,8 @@
 		<nationality>Colombian</nationality>
 		<continent_code>SA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>CR</country_code>
@@ -496,9 +447,8 @@
 		<nationality>Costa Rican</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>true</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>CU</country_code>
@@ -506,9 +456,8 @@
 		<nationality>Cuban</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>CV</country_code>
@@ -516,9 +465,8 @@
 		<nationality>Cape Verdean</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>CW</country_code>
@@ -526,9 +474,8 @@
 		<nationality>Curaçaoan</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>CX</country_code>
@@ -536,9 +483,8 @@
 		<nationality>Christmas Islander</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>CY</country_code>
@@ -546,9 +492,8 @@
 		<nationality>Cypriot</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>true</EU_memeber_state>
+		<EU_member_state>true</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>CZ</country_code>
@@ -556,9 +501,8 @@
 		<nationality>Czech</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date>2007-12-21</schengen_start_date>
-		<EU_memeber_state>true</EU_memeber_state>
+		<EU_member_state>true</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>DE</country_code>
@@ -566,21 +510,8 @@
 		<nationality>German</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date>1995-03-26</schengen_start_date>
-		<EU_memeber_state>true</EU_memeber_state>
+		<EU_member_state>true</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html>&lt;ins class="bookingaff" data-aid="886257" data-target_aid="886202" data-prod="sbp" data-width="500" data-height="130" data-lang="en" data-currency="EUR" data-cc1="de"&gt;
-    &lt;!-- Anything inside will go away once widget is loaded. --&gt;
-    &lt;a href="//www.booking.com?aid=886202"&gt;Booking.com&lt;/a&gt;
-&lt;/ins&gt;
-&lt;script type="text/javascript"&gt;
-    (function(d, sc, u) {
-      var s = d.createElement(sc), p = d.getElementsByTagName(sc)[0];
-      s.type = 'text/javascript';
-      s.async = true;
-      s.src = u + '?v=' + (+new Date());
-      p.parentNode.insertBefore(s,p);
-      })(document, 'script', '//aff.bstatic.com/static/affiliate_base/js/flexiproduct.js');
-&lt;/script&gt;</affiliate_booking_html>
 	</record>
 	<record>
 		<country_code>DJ</country_code>
@@ -588,9 +519,8 @@
 		<nationality>Djiboutian</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>DK</country_code>
@@ -598,9 +528,8 @@
 		<nationality>Danish</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date>2001-03-25</schengen_start_date>
-		<EU_memeber_state>true</EU_memeber_state>
+		<EU_member_state>true</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>DM</country_code>
@@ -608,9 +537,8 @@
 		<nationality>Dominican</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>DO</country_code>
@@ -618,9 +546,8 @@
 		<nationality>Dominican</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>DZ</country_code>
@@ -628,9 +555,8 @@
 		<nationality>Algerian</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>EC</country_code>
@@ -638,9 +564,8 @@
 		<nationality>Ecuadorean</nationality>
 		<continent_code>SA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>EE</country_code>
@@ -648,9 +573,8 @@
 		<nationality>Estonian</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date>2007-12-21</schengen_start_date>
-		<EU_memeber_state>true</EU_memeber_state>
+		<EU_member_state>true</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>EG</country_code>
@@ -658,9 +582,8 @@
 		<nationality>Egyptian</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>EH</country_code>
@@ -668,9 +591,8 @@
 		<nationality>Western Saharan</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>ER</country_code>
@@ -678,9 +600,8 @@
 		<nationality>Eritrean</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>ES</country_code>
@@ -688,21 +609,8 @@
 		<nationality>Spanish</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date>1995-03-26</schengen_start_date>
-		<EU_memeber_state>true</EU_memeber_state>
+		<EU_member_state>true</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html>&lt;ins class="bookingaff" data-aid="886284" data-target_aid="886202" data-prod="sbp" data-width="500" data-height="130" data-cc1="es"&gt;
-    &lt;!-- Anything inside will go away once widget is loaded. --&gt;
-    &lt;a href="//www.booking.com?aid=886202"&gt;Booking.com&lt;/a&gt;
-&lt;/ins&gt;
-&lt;script type="text/javascript"&gt;
-    (function(d, sc, u) {
-      var s = d.createElement(sc), p = d.getElementsByTagName(sc)[0];
-      s.type = 'text/javascript';
-      s.async = true;
-      s.src = u + '?v=' + (+new Date());
-      p.parentNode.insertBefore(s,p);
-      })(document, 'script', '//aff.bstatic.com/static/affiliate_base/js/flexiproduct.js');
-&lt;/script&gt;</affiliate_booking_html>
 	</record>
 	<record>
 		<country_code>ET</country_code>
@@ -710,9 +618,8 @@
 		<nationality>Ethiopian</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>FI</country_code>
@@ -720,9 +627,8 @@
 		<nationality>Finnish</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date>2001-03-25</schengen_start_date>
-		<EU_memeber_state>true</EU_memeber_state>
+		<EU_member_state>true</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>FJ</country_code>
@@ -730,9 +636,8 @@
 		<nationality>Fijian</nationality>
 		<continent_code>OC</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>FK</country_code>
@@ -740,9 +645,8 @@
 		<nationality>Falkland Islander</nationality>
 		<continent_code>SA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>FM</country_code>
@@ -750,9 +654,8 @@
 		<nationality>Micronesian</nationality>
 		<continent_code>OC</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>FO</country_code>
@@ -760,9 +663,8 @@
 		<nationality>Faroese</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>FR</country_code>
@@ -770,21 +672,8 @@
 		<nationality>French</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date>1995-03-26</schengen_start_date>
-		<EU_memeber_state>true</EU_memeber_state>
+		<EU_member_state>true</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html>&lt;ins class="bookingaff" data-aid="886274" data-target_aid="886202" data-prod="sbp" data-width="500" data-height="130" data-cc1="fr"&gt;
-    &lt;!-- Anything inside will go away once widget is loaded. --&gt;
-    &lt;a href="//www.booking.com?aid=886202"&gt;Booking.com&lt;/a&gt;
-&lt;/ins&gt;
-&lt;script type="text/javascript"&gt;
-    (function(d, sc, u) {
-      var s = d.createElement(sc), p = d.getElementsByTagName(sc)[0];
-      s.type = 'text/javascript';
-      s.async = true;
-      s.src = u + '?v=' + (+new Date());
-      p.parentNode.insertBefore(s,p);
-      })(document, 'script', '//aff.bstatic.com/static/affiliate_base/js/flexiproduct.js');
-&lt;/script&gt;</affiliate_booking_html>
 	</record>
 	<record>
 		<country_code>GA</country_code>
@@ -792,9 +681,8 @@
 		<nationality>Gabonese</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>GB</country_code>
@@ -802,21 +690,8 @@
 		<nationality>British</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>true</EU_memeber_state>
+		<EU_member_state>true</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html>&lt;ins class="bookingaff" data-aid="886282" data-target_aid="886202" data-prod="sbp" data-width="500" data-height="130" data-cc1="gb"&gt;
-    &lt;!-- Anything inside will go away once widget is loaded. --&gt;
-    &lt;a href="//www.booking.com?aid=886202"&gt;Booking.com&lt;/a&gt;
-&lt;/ins&gt;
-&lt;script type="text/javascript"&gt;
-    (function(d, sc, u) {
-      var s = d.createElement(sc), p = d.getElementsByTagName(sc)[0];
-      s.type = 'text/javascript';
-      s.async = true;
-      s.src = u + '?v=' + (+new Date());
-      p.parentNode.insertBefore(s,p);
-      })(document, 'script', '//aff.bstatic.com/static/affiliate_base/js/flexiproduct.js');
-&lt;/script&gt;</affiliate_booking_html>
 	</record>
 	<record>
 		<country_code>GD</country_code>
@@ -824,9 +699,8 @@
 		<nationality>Grenadian</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>GE</country_code>
@@ -834,9 +708,8 @@
 		<nationality>Georgian</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>GF</country_code>
@@ -844,9 +717,8 @@
 		<nationality>French Guianese</nationality>
 		<continent_code>SA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>GG</country_code>
@@ -854,9 +726,8 @@
 		<nationality/>
 		<continent_code>EU</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>GH</country_code>
@@ -864,9 +735,8 @@
 		<nationality>Ghanaian</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>GI</country_code>
@@ -874,9 +744,8 @@
 		<nationality>Gibraltarian</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>GL</country_code>
@@ -884,9 +753,8 @@
 		<nationality>Greenlander</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>GM</country_code>
@@ -894,9 +762,8 @@
 		<nationality>Gambian</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>GN</country_code>
@@ -904,9 +771,8 @@
 		<nationality>Guinean</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>GP</country_code>
@@ -914,9 +780,8 @@
 		<nationality>Guadeloupean</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>GQ</country_code>
@@ -924,9 +789,8 @@
 		<nationality>Equatorial Guinean</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>GR</country_code>
@@ -934,21 +798,8 @@
 		<nationality>Greek</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date>2000-01-01</schengen_start_date>
-		<EU_memeber_state>true</EU_memeber_state>
+		<EU_member_state>true</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html>&lt;ins class="bookingaff" data-aid="886279" data-target_aid="886202" data-prod="sbp" data-width="500" data-height="130" data-cc1="gr"&gt;
-    &lt;!-- Anything inside will go away once widget is loaded. --&gt;
-    &lt;a href="//www.booking.com?aid=886202"&gt;Booking.com&lt;/a&gt;
-&lt;/ins&gt;
-&lt;script type="text/javascript"&gt;
-    (function(d, sc, u) {
-      var s = d.createElement(sc), p = d.getElementsByTagName(sc)[0];
-      s.type = 'text/javascript';
-      s.async = true;
-      s.src = u + '?v=' + (+new Date());
-      p.parentNode.insertBefore(s,p);
-      })(document, 'script', '//aff.bstatic.com/static/affiliate_base/js/flexiproduct.js');
-&lt;/script&gt;</affiliate_booking_html>
 	</record>
 	<record>
 		<country_code>GS</country_code>
@@ -956,9 +807,8 @@
 		<nationality/>
 		<continent_code>AN</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>GT</country_code>
@@ -966,9 +816,8 @@
 		<nationality>Guatemalan</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>GU</country_code>
@@ -976,9 +825,8 @@
 		<nationality>Guamanian</nationality>
 		<continent_code>OC</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>GW</country_code>
@@ -986,9 +834,8 @@
 		<nationality>Bissau-Guinean</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>GY</country_code>
@@ -996,9 +843,8 @@
 		<nationality>Guyanese</nationality>
 		<continent_code>SA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>HK</country_code>
@@ -1006,9 +852,8 @@
 		<nationality>Hong Konger</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>HM</country_code>
@@ -1016,9 +861,8 @@
 		<nationality/>
 		<continent_code>AN</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>HN</country_code>
@@ -1026,9 +870,8 @@
 		<nationality>Honduran</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>HR</country_code>
@@ -1036,9 +879,8 @@
 		<nationality>Croatian</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date>2023-01-01</schengen_start_date>
-		<EU_memeber_state>true</EU_memeber_state>
+		<EU_member_state>true</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>HT</country_code>
@@ -1046,9 +888,8 @@
 		<nationality>Haitian</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>HU</country_code>
@@ -1056,9 +897,8 @@
 		<nationality>Hungarian</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date>2007-12-21</schengen_start_date>
-		<EU_memeber_state>true</EU_memeber_state>
+		<EU_member_state>true</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>ID</country_code>
@@ -1066,9 +906,8 @@
 		<nationality>Indonesian</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>IE</country_code>
@@ -1076,9 +915,8 @@
 		<nationality>Irish</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>true</EU_memeber_state>
+		<EU_member_state>true</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>IL</country_code>
@@ -1086,9 +924,8 @@
 		<nationality>Israeli</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>true</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>IM</country_code>
@@ -1096,9 +933,8 @@
 		<nationality>Manx</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>IN</country_code>
@@ -1106,9 +942,8 @@
 		<nationality>Indian</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>IO</country_code>
@@ -1116,9 +951,8 @@
 		<nationality/>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>IQ</country_code>
@@ -1126,9 +960,8 @@
 		<nationality>Iraqi</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>IR</country_code>
@@ -1136,9 +969,8 @@
 		<nationality>Iranian</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>IS</country_code>
@@ -1146,9 +978,8 @@
 		<nationality>Icelander</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date>2001-03-25</schengen_start_date>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>IT</country_code>
@@ -1156,21 +987,8 @@
 		<nationality>Italian</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date>1997-10-26</schengen_start_date>
-		<EU_memeber_state>true</EU_memeber_state>
+		<EU_member_state>true</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html>&lt;ins class="bookingaff" data-aid="886283" data-target_aid="886202" data-prod="sbp" data-width="500" data-height="130" data-cc1="it"&gt;
-    &lt;!-- Anything inside will go away once widget is loaded. --&gt;
-    &lt;a href="//www.booking.com?aid=886202"&gt;Booking.com&lt;/a&gt;
-&lt;/ins&gt;
-&lt;script type="text/javascript"&gt;
-    (function(d, sc, u) {
-      var s = d.createElement(sc), p = d.getElementsByTagName(sc)[0];
-      s.type = 'text/javascript';
-      s.async = true;
-      s.src = u + '?v=' + (+new Date());
-      p.parentNode.insertBefore(s,p);
-      })(document, 'script', '//aff.bstatic.com/static/affiliate_base/js/flexiproduct.js');
-&lt;/script&gt;</affiliate_booking_html>
 	</record>
 	<record>
 		<country_code>JE</country_code>
@@ -1178,9 +996,8 @@
 		<nationality/>
 		<continent_code>EU</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>JM</country_code>
@@ -1188,9 +1005,8 @@
 		<nationality>Jamaican</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>JO</country_code>
@@ -1198,9 +1014,8 @@
 		<nationality>Jordanian</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>JP</country_code>
@@ -1208,9 +1023,8 @@
 		<nationality>Japanese</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>true</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>KE</country_code>
@@ -1218,9 +1032,8 @@
 		<nationality>Kenyan</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>KG</country_code>
@@ -1228,9 +1041,8 @@
 		<nationality>Kyrgyzstani</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>KH</country_code>
@@ -1238,9 +1050,8 @@
 		<nationality>Cambodian</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>KI</country_code>
@@ -1248,9 +1059,8 @@
 		<nationality>I-Kiribati</nationality>
 		<continent_code>OC</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>KM</country_code>
@@ -1258,9 +1068,8 @@
 		<nationality>Comoran</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>KN</country_code>
@@ -1268,9 +1077,8 @@
 		<nationality>Kittitian or Nevisian</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>KP</country_code>
@@ -1278,9 +1086,8 @@
 		<nationality>North Korean</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>KR</country_code>
@@ -1288,9 +1095,8 @@
 		<nationality>South Korean</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>true</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>KW</country_code>
@@ -1298,9 +1104,8 @@
 		<nationality>Kuwaiti</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>KY</country_code>
@@ -1308,9 +1113,8 @@
 		<nationality>Caymanian</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>KZ</country_code>
@@ -1318,9 +1122,8 @@
 		<nationality>Kazakhstani</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>LA</country_code>
@@ -1328,9 +1131,8 @@
 		<nationality>Laotian</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>LB</country_code>
@@ -1338,9 +1140,8 @@
 		<nationality>Lebanese</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>LC</country_code>
@@ -1348,9 +1149,8 @@
 		<nationality>Saint Lucian</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>LI</country_code>
@@ -1358,9 +1158,8 @@
 		<nationality>Liechtensteiner</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date>2011-12-19</schengen_start_date>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>LK</country_code>
@@ -1368,9 +1167,8 @@
 		<nationality>Sri Lankan</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>LR</country_code>
@@ -1378,9 +1176,8 @@
 		<nationality>Liberian</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>LS</country_code>
@@ -1388,9 +1185,8 @@
 		<nationality>Mosotho</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>LT</country_code>
@@ -1398,9 +1194,8 @@
 		<nationality>Lithuanian</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date>2007-12-21</schengen_start_date>
-		<EU_memeber_state>true</EU_memeber_state>
+		<EU_member_state>true</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>LU</country_code>
@@ -1408,9 +1203,8 @@
 		<nationality>Luxembourger</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date>1995-03-26</schengen_start_date>
-		<EU_memeber_state>true</EU_memeber_state>
+		<EU_member_state>true</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>LV</country_code>
@@ -1418,9 +1212,8 @@
 		<nationality>Latvian</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date>2007-12-21</schengen_start_date>
-		<EU_memeber_state>true</EU_memeber_state>
+		<EU_member_state>true</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>LY</country_code>
@@ -1428,9 +1221,8 @@
 		<nationality>Libyan</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>MA</country_code>
@@ -1438,9 +1230,8 @@
 		<nationality>Moroccan</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>MC</country_code>
@@ -1448,9 +1239,8 @@
 		<nationality>Monégasque</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>MD</country_code>
@@ -1458,9 +1248,8 @@
 		<nationality>Moldovan</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>ME</country_code>
@@ -1468,9 +1257,8 @@
 		<nationality>Montenegrin</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>MF</country_code>
@@ -1478,9 +1266,8 @@
 		<nationality/>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>MG</country_code>
@@ -1488,9 +1275,8 @@
 		<nationality>Malagasy</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>MH</country_code>
@@ -1498,9 +1284,8 @@
 		<nationality>Marshallese</nationality>
 		<continent_code>OC</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>MK</country_code>
@@ -1508,9 +1293,8 @@
 		<nationality>Macedonian</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>ML</country_code>
@@ -1518,9 +1302,8 @@
 		<nationality>Malian</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>MM</country_code>
@@ -1528,9 +1311,8 @@
 		<nationality>Myanmarese</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>MN</country_code>
@@ -1538,9 +1320,8 @@
 		<nationality>Mongolian</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>MO</country_code>
@@ -1548,9 +1329,8 @@
 		<nationality>Macanese</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>MP</country_code>
@@ -1558,9 +1338,8 @@
 		<nationality>Northern Mariana Islander</nationality>
 		<continent_code>OC</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>MQ</country_code>
@@ -1568,9 +1347,8 @@
 		<nationality>Martinican</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>MR</country_code>
@@ -1578,9 +1356,8 @@
 		<nationality>Mauritanian</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>MS</country_code>
@@ -1588,9 +1365,8 @@
 		<nationality>Montserratian</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>MT</country_code>
@@ -1598,9 +1374,8 @@
 		<nationality>Maltese</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date>2007-12-21</schengen_start_date>
-		<EU_memeber_state>true</EU_memeber_state>
+		<EU_member_state>true</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>MU</country_code>
@@ -1608,9 +1383,8 @@
 		<nationality>Mauritian</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>MV</country_code>
@@ -1618,9 +1392,8 @@
 		<nationality>Maldivian</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>MW</country_code>
@@ -1628,9 +1401,8 @@
 		<nationality>Malawian</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>MX</country_code>
@@ -1638,9 +1410,8 @@
 		<nationality>Mexican</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>true</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>MY</country_code>
@@ -1648,9 +1419,8 @@
 		<nationality>Malaysian</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>MZ</country_code>
@@ -1658,9 +1428,8 @@
 		<nationality>Mozambican</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>NA</country_code>
@@ -1668,9 +1437,8 @@
 		<nationality>Namibian</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>NC</country_code>
@@ -1678,9 +1446,8 @@
 		<nationality>New Caledonian</nationality>
 		<continent_code>OC</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>NE</country_code>
@@ -1688,9 +1455,8 @@
 		<nationality>Nigerien</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>NF</country_code>
@@ -1698,9 +1464,8 @@
 		<nationality>Norfolk Islander</nationality>
 		<continent_code>OC</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>NG</country_code>
@@ -1708,9 +1473,8 @@
 		<nationality>Nigerian</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>NI</country_code>
@@ -1718,9 +1482,8 @@
 		<nationality>Nicaraguan</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>NL</country_code>
@@ -1728,9 +1491,8 @@
 		<nationality>Dutch</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date>1995-03-26</schengen_start_date>
-		<EU_memeber_state>true</EU_memeber_state>
+		<EU_member_state>true</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>NO</country_code>
@@ -1738,9 +1500,8 @@
 		<nationality>Norwegian</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date>2001-03-25</schengen_start_date>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>NP</country_code>
@@ -1748,9 +1509,8 @@
 		<nationality>Nepalese</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>NR</country_code>
@@ -1758,9 +1518,8 @@
 		<nationality>Nauruan</nationality>
 		<continent_code>OC</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>NU</country_code>
@@ -1768,9 +1527,8 @@
 		<nationality>Niuean</nationality>
 		<continent_code>OC</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>NZ</country_code>
@@ -1778,9 +1536,8 @@
 		<nationality>New Zealander</nationality>
 		<continent_code>OC</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>true</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>OM</country_code>
@@ -1788,9 +1545,8 @@
 		<nationality>Omani</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>PA</country_code>
@@ -1798,9 +1554,8 @@
 		<nationality>Panamanian</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>PE</country_code>
@@ -1808,9 +1563,8 @@
 		<nationality>Peruvian</nationality>
 		<continent_code>SA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>PF</country_code>
@@ -1818,9 +1572,8 @@
 		<nationality>French Polynesian</nationality>
 		<continent_code>OC</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>PG</country_code>
@@ -1828,9 +1581,8 @@
 		<nationality>Papua New Guinean</nationality>
 		<continent_code>OC</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>PH</country_code>
@@ -1838,9 +1590,8 @@
 		<nationality>Filipino</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>PK</country_code>
@@ -1848,9 +1599,8 @@
 		<nationality>Pakistani</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>PL</country_code>
@@ -1858,21 +1608,8 @@
 		<nationality>Polish</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date>2007-12-21</schengen_start_date>
-		<EU_memeber_state>true</EU_memeber_state>
+		<EU_member_state>true</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html>&lt;ins class="bookingaff" data-aid="886277" data-target_aid="886202" data-prod="sbp" data-width="500" data-height="130" data-cc1="pl"&gt;
-    &lt;!-- Anything inside will go away once widget is loaded. --&gt;
-    &lt;a href="//www.booking.com?aid=886202"&gt;Booking.com&lt;/a&gt;
-&lt;/ins&gt;
-&lt;script type="text/javascript"&gt;
-    (function(d, sc, u) {
-      var s = d.createElement(sc), p = d.getElementsByTagName(sc)[0];
-      s.type = 'text/javascript';
-      s.async = true;
-      s.src = u + '?v=' + (+new Date());
-      p.parentNode.insertBefore(s,p);
-      })(document, 'script', '//aff.bstatic.com/static/affiliate_base/js/flexiproduct.js');
-&lt;/script&gt;</affiliate_booking_html>
 	</record>
 	<record>
 		<country_code>PM</country_code>
@@ -1880,9 +1617,8 @@
 		<nationality>Saint-Pierrais</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>PN</country_code>
@@ -1890,9 +1626,8 @@
 		<nationality>Pitcairn Islander</nationality>
 		<continent_code>OC</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>PR</country_code>
@@ -1900,9 +1635,8 @@
 		<nationality>Puerto Rican</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>PS</country_code>
@@ -1910,9 +1644,8 @@
 		<nationality>Palestinian</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>PT</country_code>
@@ -1920,9 +1653,8 @@
 		<nationality>Portuguese</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date>1995-03-26</schengen_start_date>
-		<EU_memeber_state>true</EU_memeber_state>
+		<EU_member_state>true</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>PW</country_code>
@@ -1930,9 +1662,8 @@
 		<nationality>Palauan</nationality>
 		<continent_code>OC</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>PY</country_code>
@@ -1940,9 +1671,8 @@
 		<nationality>Paraguayan</nationality>
 		<continent_code>SA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>QA</country_code>
@@ -1950,9 +1680,8 @@
 		<nationality>Qatari</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>RE</country_code>
@@ -1960,9 +1689,8 @@
 		<nationality/>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>RO</country_code>
@@ -1970,9 +1698,8 @@
 		<nationality>Romanian</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date>2024-03-31</schengen_start_date>
-		<EU_memeber_state>true</EU_memeber_state>
+		<EU_member_state>true</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>RS</country_code>
@@ -1980,9 +1707,8 @@
 		<nationality>Serbian</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>RU</country_code>
@@ -1990,9 +1716,8 @@
 		<nationality>Russian</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>RW</country_code>
@@ -2000,9 +1725,8 @@
 		<nationality>Rwandan</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>SA</country_code>
@@ -2010,9 +1734,8 @@
 		<nationality>Saudi Arabian</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>SB</country_code>
@@ -2020,9 +1743,8 @@
 		<nationality>Solomon Islander</nationality>
 		<continent_code>OC</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>SC</country_code>
@@ -2030,9 +1752,8 @@
 		<nationality>Seychellois</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>SD</country_code>
@@ -2040,9 +1761,8 @@
 		<nationality>Sudanese</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>SE</country_code>
@@ -2050,9 +1770,8 @@
 		<nationality>Swedish</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date>2001-03-25</schengen_start_date>
-		<EU_memeber_state>true</EU_memeber_state>
+		<EU_member_state>true</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>SG</country_code>
@@ -2060,9 +1779,8 @@
 		<nationality>Singaporean</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>true</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>SH</country_code>
@@ -2070,9 +1788,8 @@
 		<nationality>Saint Helenian</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>SI</country_code>
@@ -2080,9 +1797,8 @@
 		<nationality>Slovenian</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date>2007-12-21</schengen_start_date>
-		<EU_memeber_state>true</EU_memeber_state>
+		<EU_member_state>true</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>SJ</country_code>
@@ -2090,9 +1806,8 @@
 		<nationality/>
 		<continent_code>EU</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>SK</country_code>
@@ -2100,9 +1815,8 @@
 		<nationality>Slovakian</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date>2007-12-21</schengen_start_date>
-		<EU_memeber_state>true</EU_memeber_state>
+		<EU_member_state>true</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>SL</country_code>
@@ -2110,9 +1824,8 @@
 		<nationality>Sierra Leonean</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>SM</country_code>
@@ -2120,9 +1833,8 @@
 		<nationality>Sammarinese</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>SN</country_code>
@@ -2130,9 +1842,8 @@
 		<nationality>Senegalese</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>SO</country_code>
@@ -2140,9 +1851,8 @@
 		<nationality>Somali</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>SR</country_code>
@@ -2150,9 +1860,8 @@
 		<nationality>Surinamer</nationality>
 		<continent_code>SA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>SS</country_code>
@@ -2160,9 +1869,8 @@
 		<nationality>South Sudanese</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>ST</country_code>
@@ -2170,9 +1878,8 @@
 		<nationality>São Tomean</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>SV</country_code>
@@ -2180,9 +1887,8 @@
 		<nationality>Salvadorean</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>SX</country_code>
@@ -2190,9 +1896,8 @@
 		<nationality/>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>SY</country_code>
@@ -2200,9 +1905,8 @@
 		<nationality>Syrian</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>SZ</country_code>
@@ -2210,9 +1914,8 @@
 		<nationality>Swazi</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>TC</country_code>
@@ -2220,9 +1923,8 @@
 		<nationality>Turks and Caicos Islander</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>TD</country_code>
@@ -2230,9 +1932,8 @@
 		<nationality>Chadian</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>TF</country_code>
@@ -2240,9 +1941,8 @@
 		<nationality/>
 		<continent_code>AN</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>TG</country_code>
@@ -2250,9 +1950,8 @@
 		<nationality>Togolese</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>TH</country_code>
@@ -2260,9 +1959,8 @@
 		<nationality>Thai</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>TJ</country_code>
@@ -2270,9 +1968,8 @@
 		<nationality>Tajikistani</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>TK</country_code>
@@ -2280,9 +1977,8 @@
 		<nationality>Tokelauan</nationality>
 		<continent_code>OC</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>TL</country_code>
@@ -2290,9 +1986,8 @@
 		<nationality>Timorese</nationality>
 		<continent_code>OC</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>TM</country_code>
@@ -2300,9 +1995,8 @@
 		<nationality>Turkmen</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>TN</country_code>
@@ -2310,9 +2004,8 @@
 		<nationality>Tunisian</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>TO</country_code>
@@ -2320,9 +2013,8 @@
 		<nationality>Tongan</nationality>
 		<continent_code>OC</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>TR</country_code>
@@ -2330,9 +2022,8 @@
 		<nationality>Turkish</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>TT</country_code>
@@ -2340,9 +2031,8 @@
 		<nationality>Trinidadian or Tobagonian</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>TV</country_code>
@@ -2350,9 +2040,8 @@
 		<nationality>Tuvaluan</nationality>
 		<continent_code>OC</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>TW</country_code>
@@ -2360,9 +2049,8 @@
 		<nationality>Taiwanese</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>TZ</country_code>
@@ -2370,9 +2058,8 @@
 		<nationality>Tanzanian</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>UA</country_code>
@@ -2380,21 +2067,8 @@
 		<nationality>Ukrainian</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html>&lt;ins class="bookingaff" data-aid="886281" data-target_aid="886202" data-prod="sbp" data-width="500" data-height="130" data-cc1="ua"&gt;
-    &lt;!-- Anything inside will go away once widget is loaded. --&gt;
-    &lt;a href="//www.booking.com?aid=886202"&gt;Booking.com&lt;/a&gt;
-&lt;/ins&gt;
-&lt;script type="text/javascript"&gt;
-    (function(d, sc, u) {
-      var s = d.createElement(sc), p = d.getElementsByTagName(sc)[0];
-      s.type = 'text/javascript';
-      s.async = true;
-      s.src = u + '?v=' + (+new Date());
-      p.parentNode.insertBefore(s,p);
-      })(document, 'script', '//aff.bstatic.com/static/affiliate_base/js/flexiproduct.js');
-&lt;/script&gt;</affiliate_booking_html>
 	</record>
 	<record>
 		<country_code>UG</country_code>
@@ -2402,9 +2076,8 @@
 		<nationality>Ugandan</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>UM</country_code>
@@ -2412,9 +2085,8 @@
 		<nationality/>
 		<continent_code>OC</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>US</country_code>
@@ -2422,9 +2094,8 @@
 		<nationality>American</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>true</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>UY</country_code>
@@ -2432,9 +2103,8 @@
 		<nationality>Uruguayan</nationality>
 		<continent_code>SA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>true</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>UZ</country_code>
@@ -2442,9 +2112,8 @@
 		<nationality>Uzbekistani</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>VA</country_code>
@@ -2452,9 +2121,8 @@
 		<nationality>Vatican citizen</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>VC</country_code>
@@ -2462,9 +2130,8 @@
 		<nationality>Vincentian</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>VE</country_code>
@@ -2472,9 +2139,8 @@
 		<nationality>Venezuelan</nationality>
 		<continent_code>SA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>VG</country_code>
@@ -2482,9 +2148,8 @@
 		<nationality>British Virgin Islander</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>VI</country_code>
@@ -2492,9 +2157,8 @@
 		<nationality>U.S. Virgin Islander</nationality>
 		<continent_code>NA</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>VN</country_code>
@@ -2502,9 +2166,8 @@
 		<nationality>Vietnamese</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>VU</country_code>
@@ -2512,9 +2175,8 @@
 		<nationality>Ni-Vanuatu</nationality>
 		<continent_code>OC</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>WF</country_code>
@@ -2522,9 +2184,8 @@
 		<nationality>Wallisian</nationality>
 		<continent_code>OC</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>WS</country_code>
@@ -2532,9 +2193,8 @@
 		<nationality>Samoan</nationality>
 		<continent_code>OC</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>XK</country_code>
@@ -2542,9 +2202,8 @@
 		<nationality>Kosovan</nationality>
 		<continent_code>EU</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>YE</country_code>
@@ -2552,9 +2211,8 @@
 		<nationality>Yemeni</nationality>
 		<continent_code>AS</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>YT</country_code>
@@ -2562,9 +2220,8 @@
 		<nationality>Mahoran</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>ZA</country_code>
@@ -2572,9 +2229,8 @@
 		<nationality>South African</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>ZM</country_code>
@@ -2582,9 +2238,8 @@
 		<nationality>Zambian</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 	<record>
 		<country_code>ZW</country_code>
@@ -2592,8 +2247,7 @@
 		<nationality>Zimbabwean</nationality>
 		<continent_code>AF</continent_code>
 		<schengen_start_date/>
-		<EU_memeber_state>false</EU_memeber_state>
+		<EU_member_state>false</EU_member_state>
 		<additional_visa_waiver>false</additional_visa_waiver>
-		<affiliate_booking_html/>
 	</record>
 </data-set>

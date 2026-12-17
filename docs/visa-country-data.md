@@ -12,7 +12,7 @@ metadata only. Bilateral guidance comes from verified links and never adds days.
 ## Add or change a destination
 
 1. Edit [countries.xml](../src/db/data/countries.xml). Follow an existing record,
-   including the historical spelling `EU_memeber_state`. Use a unique uppercase
+   including the boolean field `EU_member_state`. Use a unique uppercase
    ISO alpha-2 code (`XK` for Kosovo) and an existing [continent](../src/db/data/continent.xml).
 2. Set `schengen_start_date` to the first day that counts toward the allowance
    (`YYYY-MM-DD`), or leave it empty. Verify the date independently of EU membership

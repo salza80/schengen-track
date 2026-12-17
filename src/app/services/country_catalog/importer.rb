@@ -15,7 +15,7 @@ class CountryCatalog
             nationality: row.at_xpath('nationality').text,
             schengen_start_date: row.at_xpath('schengen_start_date').text,
             additional_visa_waiver: row.at_xpath('additional_visa_waiver').text,
-            EU_member_state: row.at_xpath('EU_memeber_state').text,
+            EU_member_state: row.at_xpath('EU_member_state').text,
             continent: continents.fetch(row.at_xpath('continent_code').text)
           )
         end

@@ -42,6 +42,10 @@ class CountryCatalogTest < ActiveSupport::TestCase
       assert_equal expected_demonyms, Country.where(country_code: expected_demonyms.keys).pluck(:country_code, :nationality).to_h
       assert_equal 'GB-BOTC', person.reload.passport.code
       assert_equal PassportCatalog.all.map(&:code).sort, PassportCategory.order(:code).pluck(:code).sort
+      assert CountryCatalog.find_by_code('DE').EU_member_state
+      assert countries(:Germany).reload.EU_member_state
+      refute CountryCatalog.find_by_code('AU').EU_member_state
+      refute countries(:Australia).reload.EU_member_state
       assert_equal CountryCatalog.find_by_code('DE').schengen_start_date, countries(:Germany).reload.schengen_start_date
     end
   end

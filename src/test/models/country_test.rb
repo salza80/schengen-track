@@ -2,9 +2,21 @@ require 'test_helper'
 
 class CountryTest < ActiveSupport::TestCase
 
-  test 'obsolete fields are invisible even before the database drop' do
-    assert_empty Country.column_names & %w[visa_required biometric_required affiliate_booking_html]
-    [User, Person].each { |model| refute_includes model.column_names, 'nationality_id' }
+  test 'retirement removes obsolete columns and preserves passport reporting and traveller references' do
+    db = ActiveRecord::Base.connection
+    retired = %w[visa_required biometric_required affiliate_booking_html]
+    assert db.column_exists?(:countries, :nationality, :string)
+    assert db.column_exists?(:countries, :additional_visa_waiver, :boolean)
+    assert_empty db.columns(:countries).map(&:name) & retired
+    %i[users people].each do |table|
+      refute db.column_exists?(table, :nationality_id)
+      refute db.index_exists?(table, :nationality_id)
+    end
+    refute db.foreign_key_exists?(:people, :countries, column: :nationality_id)
+    assert db.foreign_key_exists?(:people, :passport_categories)
+    assert db.index_exists?(:people, :passport_category_id)
+    assert db.column_exists?(:people, :visa_tracking_enabled)
+    assert_empty %w[code freedom_of_movement requirement revision] - db.columns(:passport_categories).map(&:name)
   end
 
   test 'should have the necessary required validators' do

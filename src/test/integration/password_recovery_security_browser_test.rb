@@ -31,6 +31,8 @@ class PasswordRecoverySecurityBrowserTest < JavascriptIntegrationTest
     fill_in 'user_password_confirmation', with: 'browser-recovery-password'
     click_button I18n.t('devise.passwords.edit.change_my_password', locale: :en)
 
+    # Wait for the redirect before looking for fields from the previous document.
+    assert_current_path root_path(locale: :en)
     assert_no_selector '#user_reset_password_token', visible: :all
     assert user.reload.valid_password?('browser-recovery-password')
     assert_nil user.reset_password_token

@@ -3,60 +3,65 @@
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
                 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-  
-  <!-- Spanish Homepage -->
+
+  <!-- French Homepage -->
   <url>
-    <loc>https://schengen-calculator.com/es</loc>
+    <loc>https://schengen-calculator.com/fr</loc>
     <lastmod>2026-05-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.00</priority>
   </url>
-  
-  <!-- Spanish About Page -->
+
+  <!-- French About Page -->
   <url>
-    <loc>https://schengen-calculator.com/es/about</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://schengen-calculator.com/fr/about</loc>
+    <lastmod><%= date %></lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
   </url>
-  
-  <!-- Spanish Blog -->
+
+  <!-- French Blog -->
   <url>
-    <loc>https://schengen-calculator.com/es/blog</loc>
+    <loc>https://schengen-calculator.com/fr/blog</loc>
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
-    <loc>https://schengen-calculator.com/es/blog/cyprus-schengen-2027</loc>
-    <lastmod>2026-12-14</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.90</priority>
-  </url>
-  <url>
-    <loc>https://schengen-calculator.com/es/blog/extended-schengen-stay</loc>
+    <loc>https://schengen-calculator.com/fr/blog/cyprus-schengen-2027</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
-  
-  <!-- Spanish Secondary Pages -->
   <url>
-    <loc>https://schengen-calculator.com/es/visits</loc>
+    <loc>https://schengen-calculator.com/fr/blog/extended-schengen-stay</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+
+  <!-- French Secondary Pages -->
+  <url>
+    <loc>https://schengen-calculator.com/fr/visits</loc>
     <lastmod>2026-10-16</lastmod>
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://schengen-calculator.com/es/days</loc>
+    <loc>https://schengen-calculator.com/fr/days</loc>
     <lastmod>2026-10-16</lastmod>
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://schengen-calculator.com/es/disclaimer</loc>
+    <loc>https://schengen-calculator.com/fr/disclaimer</loc>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.10</priority>
   </url>
   <url>
-    <loc>https://schengen-calculator.com/es/privacy</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://schengen-calculator.com/fr/privacy</loc>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.10</priority>
   </url>
 
+  <url><loc>https://schengen-calculator.com/fr/datadeletion</loc><lastmod>2026-12-16</lastmod></url>
+  <!-- Passport Guides -->
+<%= entries.join("\n") %>
+  <!-- End Passport Guides -->
 </urlset>

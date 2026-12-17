@@ -6,7 +6,7 @@ module ApplicationHelper
     PassportCatalog.all.map do |entry|
       data = { classification: entry.classification, tracking: entry.tracking_available?, default: entry.visa_required? }
       if entry.conditional?
-        data[:guide] = passport_guide_path(locale: I18n.locale, passport: entry.guide_slug, anchor: 'nationality')
+        data[:guide] = passport_guide_path(locale: I18n.locale, passport: entry.guide_slug)
       end
       [entry.name, entry.code, { data: data }]
     end
@@ -64,13 +64,7 @@ module ApplicationHelper
         "@type" => "ImageObject",
         "url" => canonical_social_image_url
       },
-      "sameAs" => [
-        "https://www.facebook.com/schengencalculator",
-        "https://x.com/salza80",
-        "https://www.linkedin.com/in/sally-m-15793532",
-        "https://github.com/salza80",
-        "https://www.buymeacoffee.com/smclean17d"
-      ]
+      "sameAs" => ["https://www.facebook.com/schengencalculator"]
     }.to_json.html_safe
   end
 

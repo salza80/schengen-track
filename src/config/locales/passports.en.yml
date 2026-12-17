@@ -1,11 +1,13 @@
 ---
 en:
   passports:
+    additional_links: Additional guidance
     conditional: Conditions apply
     conditional_label: Visa-free if conditions are met
     enable_tracking: Enable visa tracking
     exempt: A short-stay visa is generally not required for this passport.
     exempt_label: Visa-free
+    general_links: Official passport guidance
     labels:
       BNO: British National (Overseas) (BNO)
       BOC: British Overseas Citizen (BOC)
@@ -27,5 +29,4 @@ en:
     required: A short-stay Schengen visa is generally required for this passport.
     required_label: Visa required
     source: Official source
-    unchecked: Visa status not checked
     verify: This guidance covers ordinary passports for short stays. Your circumstances may change the requirements. Check the official rules before travelling.

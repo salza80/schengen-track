@@ -10,12 +10,17 @@ de:
       no_entries: Keine Einträge
     duration_note: Die Visumprüfung berücksichtigt nur Daten und Einreisen. Prüfen Sie die auf Ihrem Visum angegebene Aufenthaltsdauer.
     edit_title: Schengen-Visum bearbeiten
-    list_caption: Liste der Schengen-Visa zur Verwendung für die Berechnung.
+    list_caption: Gespeicherte Schengen-Visa
     no_visas: Noch keine Visa
-    page_description: Fügen Sie die Gültigkeitsdaten und Einreiselimits Ihres Schengen-Visums hinzu, um Ihre geplanten Reisen zu prüfen.
+    optional_tracking: Sie können Visa freiwillig speichern. Aktivieren Sie die Prüfung, um die Gültigkeitszeiträume und die Anzahl der Einreisen zu prüfen.
+    page_description: Speichern Sie Gültigkeitsdaten und Einreisegrenzen zum Vergleich mit Ihren Reisen.
     page_title: Schengen-Visa
+    passport_guidance: Hinweise für diesen Pass
     saved_only: Hier können Sie gespeicherte Visa verwalten. Für den gewählten Reisepass prüft der Rechner nur die Aufenthaltstage.
     status_active: Im Zeitraum
     status_expired: Abgelaufen
     status_upcoming: Bevorstehend
     to: bis
+    tracking_off: Visumprüfung ist ausgeschaltet
+    validity_period: Gültigkeitszeitraum
+    verify_rules: Prüfen Sie vor der Reise die offiziellen Anforderungen

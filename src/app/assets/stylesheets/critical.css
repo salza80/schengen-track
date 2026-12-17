@@ -167,6 +167,25 @@ body {
   .landing-demo-head { min-height: 0; }
   .landing-globe { opacity: 0.62; inset-inline-end: -20px; top: -12px; }
 }
+/* Keep native forms usable if the local stylesheet fails. Let Bootstrap win
+   when loaded, including its dropdown, modal and button states. */
+:where(.modal, .dropdown-menu:not(.show)) { display: none; }
+:where(.container-fluid) { padding-inline: 0.75rem; }
+:where(.planner-passport-card) {
+  padding: 1.25rem 1.35rem;
+  background: #fff;
+  border: 1px solid #d5e5f1;
+  border-radius: 1rem;
+}
+:where(.form-select, .form-control, .btn) {
+  max-width: 100%;
+  font: inherit;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #9bb9d0;
+  border-radius: 0.5rem;
+}
+:where(.form-select, .form-control) { display: block; width: 100%; }
+:where(.btn-primary) { background: #075da8; color: #fff; }
 .planner-title {
   margin: 0;
   font-size: clamp(1.35rem, 2.2vw, 1.85rem);

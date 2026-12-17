@@ -39,7 +39,6 @@ en:
     no_trips: No trips yet
     no_visa_for_date: No visa recorded
     not_saved: Not saved
-    page_description: Track your trips to the Schengen Area and monitor your compliance with the 90/180 day rule. Add your past and upcoming visits to see how many days you have remaining.
     page_title: Track Your Schengen Visits
     passport_set_to: Your passport is set to %{passport}. %{settings_link} if needed.
     past_title: Past trips

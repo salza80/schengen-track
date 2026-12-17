@@ -1,0 +1,25 @@
+- guide = local_assigns.fetch(:guide, false)
+- PassportCatalog::GuidanceLinks::CATEGORIES.each do |category|
+  - links = passport.guidance[category]
+  - next if links.blank?
+  - bilateral = category == 'bilateral'
+  - case category
+  - when 'general'
+    - heading = t('passports.general_links')
+  - when 'bilateral'
+    - heading = t('about.about.additional_requirements.heading')
+  - when 'additional'
+    - heading = t('passports.additional_links')
+  .mt-3.text-break{data: {guidance_category: category}}
+    - if guide
+      %h4.mb-2{id: ('additional' if bilateral)}= heading
+    - else
+      %strong= heading
+    - if bilateral
+      %p.mb-2= t('about.about.additional_requirements.description')
+    %ul.mb-1.ps-3
+      - links.each do |link|
+        - destination = CountryCatalog.find_by_code(link['destination_country_code']) if link['destination_country_code']
+        - label = [destination&.name, link.fetch('label'), link.fetch('publisher')].compact.join(' — ')
+        %li{data: {guidance_group: link.fetch('group')}}
+          = link_to label, link.fetch('url'), target: '_blank', rel: 'noopener noreferrer'

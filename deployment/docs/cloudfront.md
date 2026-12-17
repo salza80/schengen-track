@@ -53,11 +53,11 @@ without origin headers. Keep the two-year HSTS policy and
   homepage `Permissions-Policy` response and the canonical `security.txt`.
   Cache warm-up also requests the other public policy URLs.
 
-Warm-up expands public routes from the generated country catalogues. Staging's
-`sample` profile fetches one passport page per locale. Production's `full`
-profile fetches all eligible passport pages. To preview URLs, generate the
-catalogues with `bundle exec rails country_catalog:generate` from `src/`,
-then run these commands from `deployment/`:
+Both [warm-up profiles](../scripts/recache_urls.cjs) request the sitemap index
+and all localized sitemaps. Warm-up chooses Guide URLs independently of
+[sitemap eligibility](../../docs/visa-country-data.md#guide-urls-and-sitemaps).
+To preview the staging sample and production list, run
+`bundle exec rails country_catalog:generate` from `src/`, then from `deployment/` run
 
 ```bash
 node scripts/recache_urls.cjs scripts/urls-staging.txt sample

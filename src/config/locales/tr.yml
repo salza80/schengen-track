@@ -165,6 +165,14 @@ tr:
         country: Ülke
         entry_date: Giriş tarihi
         exit_date: Çıkış tarihi
+  install_app:
+    android: Chrome menüsünde yükleme veya ana ekrana ekleme seçeneğini bulun ve Yükle’ye dokunun.
+    button: Uygulamayı yükle
+    close: Kapat
+    description: Schengen Hesaplayıcı’yı ana ekranınızdan veya masaüstünüzden açın.
+    desktop: Chrome menüsünden Yayınla, kaydet ve paylaş → Sayfayı uygulama olarak yükle’yi seçin.
+    ios: Safari’de Paylaş ve ardından Ana Ekrana Ekle’ye dokunun. Varsa Web Uygulaması Olarak Aç’ı etkinleştirin ve Ekle’ye dokunun.
+    mac: Safari’de Dosya → Dock’a Ekle’yi seçin.
   keywords: Schengen, Schengen Hesaplayıcı, 90 gün içinde 180, 90 gün kuralı, 180 gün hesaplayıcı, 90 gün hesap makinesi, Schengen Vizesi, Seyahat, Avrupa Vizesi, Schengen Alanı, Schengen Bölgesi
   people:
     form:

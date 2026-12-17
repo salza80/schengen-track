@@ -131,7 +131,6 @@ pt-BR:
       overstay: "+%{count} %{unit}"
       per_limit: "/%{limit} %{unit}"
     meta_description: Calendário Schengen visual para calcular a regra dos 90/180 dias. Adicione viagens, consulte os dias utilizados e planeje sua próxima entrada.
-    page_description: Use este calendário Schengen interativo para registrar viagens, calcular seu limite móvel de 90/180 dias e planejar viagens futuras.
     page_title: Calendário Schengen
   default_description: Veja quantos dias Schengen você ainda tem com nossa calculadora gratuita 90/180. Informe viagens passadas e planejadas sem conta. Adicione sua viagem.
   default_title: Calculadora Schengen | Regra 90/180 Dias | Grátis
@@ -159,6 +158,14 @@ pt-BR:
         country: País
         entry_date: Data de entrada
         exit_date: Data de saída
+  install_app:
+    android: No menu do Chrome, procure a opção de instalar ou adicionar à tela inicial e toque em Instalar.
+    button: Instalar app
+    close: Fechar
+    description: Abra a Calculadora Schengen direto da tela inicial ou da área de trabalho.
+    desktop: No menu do Chrome, selecione Transmitir, salvar e compartilhar → Instalar página como app.
+    ios: No Safari, toque em Compartilhar e em Adicionar à Tela de Início. Ative Abrir como App da Web se aparecer e toque em Adicionar.
+    mac: No Safari, selecione Arquivo → Adicionar ao Dock.
   keywords: Schengen, Calculadora Schengen, 90 dias em 180, regra de 90 dias, calculadora de 180 dias, calculadora de 90 dias, Visto Schengen, Viagem, Visto Europa, Área Schengen, Zona Schengen
   people:
     form:

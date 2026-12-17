@@ -1,11 +1,13 @@
 ---
 tr:
   passports:
+    additional_links: Ek bilgiler
     conditional: Koşullar geçerlidir
     conditional_label: Koşullar sağlanırsa vizesiz
     enable_tracking: Vize takibini etkinleştir
     exempt: Bu pasaportla kısa süreli kalışlar için genellikle vize gerekmez.
     exempt_label: Vizesiz
+    general_links: Bu pasaport için resmî bilgiler
     labels:
       BNO: Britanya denizaşırı uyruklusu (BNO)
       BOC: Britanya denizaşırı vatandaşı (BOC)
@@ -27,5 +29,4 @@ tr:
     required: Bu pasaportla kısa süreli kalışlar için genellikle Schengen vizesi gerekir.
     required_label: Vize gerekli
     source: Resmî kaynak
-    unchecked: Vize kontrol edilmedi
     verify: Bu bilgiler umuma mahsus pasaportlarla yapılan kısa süreli seyahatler içindir. Koşullar durumunuza göre değişebilir. Seyahatten önce resmî kuralları kontrol edin.

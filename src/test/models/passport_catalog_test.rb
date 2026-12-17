@@ -50,12 +50,24 @@ class PassportCatalogTest < ActiveSupport::TestCase
   test 'invalid sources, duplicate condition IDs and untranslated notes stop the build' do
     rules = YAML.safe_load_file(Rails.root.join('db/data/passport_conditions.yml'))
     countries = CountryCatalog.all.map { |c| { country_code: c.country_code, guide_slug: c.guide_slug } }
+    assert_equal rules.fetch('sources').fetch('eu_visa_policy'), PassportCatalog.official_guidance_url
+    bad = rules.deep_dup
+    bad['sources'].delete('eu_visa_policy')
+    assert_raises(KeyError) { PassportCatalog::Builder.new(countries, rules: bad) }
+    bad['sources']['eu_visa_policy'] = 'http://example.org'
+    assert_raises(RuntimeError) { PassportCatalog::Builder.new(countries, rules: bad) }
     bad = rules.deep_dup
     bad['conditions'] << bad['conditions'].first
     assert_raises(RuntimeError) { PassportCatalog::Builder.new(countries, rules: bad) }
     bad = rules.deep_dup
     bad['sources'].delete('annex')
     assert_raises(KeyError) { PassportCatalog::Builder.new(countries, rules: bad) }
+    assert_equal rules.fetch('sources').fetch('eu_visa_policy'), PassportCatalog.official_guidance_url
+    bad = rules.deep_dup
+    bad['sources'].delete('eu_visa_policy')
+    assert_raises(KeyError) { PassportCatalog::Builder.new(countries, rules: bad) }
+    bad['sources']['eu_visa_policy'] = 'http://example.org'
+    assert_raises(RuntimeError) { PassportCatalog::Builder.new(countries, rules: bad) }
     bad = rules.deep_dup
     bad['conditions'] << bad['conditions'].first.merge('id' => 'untranslated')
     assert_raises(I18n::MissingTranslationData) { PassportCatalog::Builder.new(countries, rules: bad).build }
@@ -74,6 +86,6 @@ class PassportCatalogTest < ActiveSupport::TestCase
 
   def build(csv)
     countries = CountryCatalog.all.map { |c| { country_code: c.country_code, guide_slug: c.guide_slug } }
-    PassportCatalog::Builder.new(countries, csv: csv).build
+    PassportCatalog::Builder.new(countries, csv: csv, guidance: '<links/>').build
   end
 end

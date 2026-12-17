@@ -10,12 +10,17 @@ en:
       no_entries: No Entries
     duration_note: Visa tracking checks dates and entries only. Check the permitted duration of stay on your visa.
     edit_title: Edit Schengen Visa
-    list_caption: List of Schengen Visas to use for calculation.
+    list_caption: Saved Schengen visas
     no_visas: No visas yet
-    page_description: Add your Schengen visa validity dates and entry limits to check compliance across your planned trips.
+    optional_tracking: Saving visas is optional. Turn on tracking to check visa dates and entry limits.
+    page_description: Save visa dates and entry limits to compare with your trips.
     page_title: Schengen Visas
+    passport_guidance: Passport guidance
     saved_only: You can manage saved visas here. The calculator only checks days for your current passport selection.
     status_active: Within dates
     status_expired: Expired
     status_upcoming: Upcoming
     to: to
+    tracking_off: Visa tracking is off
+    validity_period: Validity period
+    verify_rules: Check official requirements before travelling

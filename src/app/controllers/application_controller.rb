@@ -4,7 +4,6 @@ class ApplicationController < ActionController::Base
   SEO_LOCALE_PREFIX_PATTERN = %r{\A/(?:#{Regexp.union(I18n.available_locales.map(&:to_s))})(?=/|\z)}.freeze
   SCHENGEN_AREA_SOURCE_URL = 'https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en'.freeze
   VISA_REQUIREMENTS_SOURCE_URL = 'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02018R1806-20251230'.freeze
-  EU_VISA_POLICY_SOURCE_URL = PassportCatalog::OFFICIAL_GUIDANCE_URL
   ETIAS_FAQ_SOURCE_URL = 'https://travel-europe.europa.eu/en/etias/faq'.freeze
   ETIAS_OVERVIEW_SOURCE_URL = 'https://travel-europe.europa.eu/en/etias/about-etias/what-is-etias'.freeze
   ETIAS_FEE_SOURCE_URL = 'https://travel-europe.europa.eu/en/etias/about-etias/news-corner/ETIAS-will-cost-EUR-20'.freeze
@@ -27,7 +26,6 @@ class ApplicationController < ActionController::Base
   ABOUT_OFFICIAL_SOURCE_URLS = [
     SCHENGEN_AREA_SOURCE_URL,
     VISA_REQUIREMENTS_SOURCE_URL,
-    EU_VISA_POLICY_SOURCE_URL,
     ETIAS_FAQ_SOURCE_URL,
     ETIAS_OVERVIEW_SOURCE_URL,
     ETIAS_FEE_SOURCE_URL,
@@ -135,7 +133,7 @@ class ApplicationController < ActionController::Base
   end
 
   def visa_creation_available?
-    (!anonymous_calculator? || calculator_passport_selected?) && current_person.visa_tracking?
+    (!anonymous_calculator? || calculator_passport_selected?) && current_person.passport&.tracking_available?
   end
 
   def visas_tab_available?

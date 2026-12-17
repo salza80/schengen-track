@@ -2,7 +2,6 @@
 (function(window, document) {
   'use strict';
   document.querySelectorAll('link[data-async-stylesheet]').forEach(function(link) {
-    link.rel = 'stylesheet';
     link.media = 'all';
   });
   document.addEventListener('change', function(event) {
@@ -15,6 +14,9 @@
       link.hidden = !data.guide;
       if (data.guide) link.href = data.guide;
       else link.removeAttribute('href');
+      settings.querySelectorAll('[data-guidance-passport]').forEach(function(group) {
+        group.hidden = !data.guide || group.dataset.guidancePassport !== option.value;
+      });
       var control = settings.querySelector('[data-tracking-control]');
       if (!control) return;
 
@@ -38,7 +40,7 @@
       window.location.assign(destination.href);
     }
     if (event.target.matches('[data-about-passport]')) {
-      App.goToPassport(event.target.value, 'nationality', document.documentElement.lang);
+      App.goToPassport(event.target.value, document.documentElement.lang);
     }
     if (event.target.matches('#calculator_passport_selector, .header-passport-select')) {
       var form = event.target.form;
@@ -209,32 +211,69 @@
 
   if (document.querySelector('.about-section')) {
     // Use the same CSS offset for sidebar clicks and direct fragment links.
-    // This runs AFTER deferred scripts (core.js with jQuery) have loaded
     window.addEventListener('load', function() {
-      // Double-check jQuery is available (should be loaded by now)
-      if (typeof $ === 'undefined') {
-        console.warn('jQuery not loaded, skipping scrollspy initialization');
-        return;
+      const links = Array.from(document.querySelectorAll('.page-sidebar a[href^="#"]'));
+      const sections = links.map(link => ({
+        link,
+        target: document.getElementById(link.hash.slice(1))
+      })).filter(section => section.target);
+
+      // Several sections can be visible together. Follow the last heading to
+      // reach the same offset used by fragment navigation, in either direction.
+      let currentLink;
+      function highlightSection() {
+        let next;
+        for (const { link, target } of sections) {
+          if (target.getBoundingClientRect().top > scrollOffset(target) + 1) break;
+          next = link;
+        }
+        if (next === currentLink) return;
+        if (currentLink) {
+          currentLink.classList.remove('active');
+          currentLink.removeAttribute('aria-current');
+        }
+        if (next) {
+          next.classList.add('active');
+          next.setAttribute('aria-current', 'location');
+        }
+        currentLink = next;
       }
 
-      // Initialize Bootstrap scrollspy for sidebar navigation
-      $('body').scrollspy({ target: '.page-sidebar', rootMargin: '-120px 0px -25%' });
+      function scrollOffset(target) {
+        return parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+      }
+
+      if (sections.length) {
+        window.addEventListener('scroll', highlightSection, { passive: true });
+        window.addEventListener('resize', highlightSection);
+        highlightSection();
+      }
 
       function scrollToSection(hash, behavior) {
         expandDetailsForHash(hash);
         const target = document.getElementById(hash.slice(1));
         if (!target) return;
-        const offset = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+        const offset = scrollOffset(target);
         window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top - offset, behavior: behavior });
       }
 
       let activeHash = window.location.hash;
+      // Open direct passport links at the answer without changing the URL or
+      // overriding an explicit fragment, history restoration or an early scroll.
+      if (!activeHash && window.scrollY === 0 && document.querySelector('#nationality .passport-result-card') &&
+          performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+        // A default landing position is a one-time jump. Only real fragments
+        // should be realigned on later layout changes.
+        scrollToSection('#nationality', 'instant');
+        highlightSection();
+      }
       let nextHistoryEntry = 0;
       let currentHistoryEntry = nextHistoryEntry;
       const scrollPositions = new Map();
       history.replaceState({ ...history.state, aboutScrollEntry: currentHistoryEntry }, '');
       function alignActiveSection() {
         if (activeHash) scrollToSection(activeHash, 'instant');
+        highlightSection();
       }
 
       // Fonts and ads can change layout after load. Preserve the fragment position
@@ -269,7 +308,7 @@
         }
       });
 
-      document.querySelectorAll('.page-sidebar a[href^="#"]').forEach(function(link) {
+      links.forEach(function(link) {
         link.addEventListener('click', function(event) {
           event.preventDefault();
           scrollPositions.set(currentHistoryEntry, window.scrollY);

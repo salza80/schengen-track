@@ -54,6 +54,35 @@ class LambdaTaskExecutorTest < ActiveSupport::TestCase
     executor.stub(:run_rake, nil) { assert_empty executor.send(:migrate_with_reports) }
   end
 
+  test 'weekly cleanup uses the most recent saved activity across the whole guest account' do
+    now = Time.current.change(usec: 0)
+    accounts = {}
+    travel_to(now - 31.days) do
+      %i[account traveller trip visa added margin idle registered].each do |kind|
+        user = User.create!(email: "cleanup-#{kind}@example.com", password: 'password',
+                            first_name: 'Guest', last_name: 'Test', guest: kind != :registered)
+        other = user.people.create!(first_name: 'Other')
+        trip = other.visits.create!(country: countries(:Australia), entry_date: Date.tomorrow, exit_date: Date.tomorrow)
+        visa = other.visas.create!(start_date: Date.today, end_date: Date.today + 60, visa_type: 'S', no_entries: 1)
+        accounts[kind] = [user, other, trip, visa]
+      end
+    end
+    travel_to(now) do
+      accounts[:margin][0].update_columns(updated_at: 30.days.ago - 23.hours)
+      accounts[:account][0].update!(first_name: 'Changed')
+      accounts[:traveller][1].update!(first_name: 'Changed')
+      accounts[:trip][2].update!(exit_date: Date.tomorrow)
+      accounts[:visa][3].update!(no_entries: 2)
+      accounts[:added][1].visits.create!(country: countries(:Australia), entry_date: Date.today, exit_date: Date.today)
+      result = Lambda::TaskExecutor.execute('command' => 'guest_cleanup', 'params' => { 'max_batches' => 1 })
+      assert_equal 1, result[:stats]['deleted']
+      assert_equal 0, result[:stats]['remaining']
+      accounts.each do |kind, records|
+        records.each { |record| assert_equal kind != :idle, record.class.exists?(record.id), kind.to_s }
+      end
+    end
+  end
+
   test 'guest cleanup keeps max_batches when limit_date is omitted' do
     old_guest = User.create!(
       email: 'old-guest@example.com',
@@ -63,6 +92,7 @@ class LambdaTaskExecutorTest < ActiveSupport::TestCase
       nationality: countries(:Australia),
       guest: true
     )
+    old_guest.people.update_all(updated_at: 45.days.ago)
     old_guest.update_columns(created_at: 45.days.ago, updated_at: 45.days.ago)
 
     result = Lambda::TaskExecutor.execute(
@@ -87,6 +117,7 @@ class LambdaTaskExecutorTest < ActiveSupport::TestCase
         nationality: countries(:Australia),
         guest: true
       )
+      user.people.update_all(updated_at: 45.days.ago)
       user.update_columns(created_at: 45.days.ago, updated_at: 45.days.ago)
       user
     end

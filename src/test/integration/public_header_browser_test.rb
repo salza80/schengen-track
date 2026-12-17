@@ -364,16 +364,90 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     page.current_window.resize_to(1400, 1000)
   end
 
+  test 'direct passport guide visits show the answer unless an explicit section is requested' do
+    [390, 1400].each do |width|
+      page.driver.browser.execute_cdp('Emulation.setDeviceMetricsOverride', width: width, height: 844, deviceScaleFactor: 1, mobile: width == 390)
+      visit '/en/about'
+      assert_in_delta 0, page.evaluate_script('window.scrollY'), 1
+      visit '/en/about/Ukrainian'
+      assert_equal '', page.evaluate_script('window.location.hash')
+      assert_in_delta 120, page.evaluate_script("document.querySelector('#nationality').getBoundingClientRect().top"), 1
+      if width == 1400
+        page.evaluate_async_script(<<~JS)
+          const done = arguments[0];
+          document.querySelector('#how').scrollIntoView({behavior: 'instant'});
+          document.querySelector('.about-section').style.paddingBottom = '80px';
+          requestAnimationFrame(() => requestAnimationFrame(done));
+        JS
+        assert_selector '.page-sidebar a.active[href="#how"]'
+        find('.page-sidebar a[href="#nationality"]').click
+        assert_selector '.page-sidebar a.active[href="#nationality"]'
+        page.go_back
+        assert_selector '.page-sidebar a.active[href="#how"]'
+        assert_equal '', page.evaluate_script('window.location.hash')
+      end
+      visit '/en/about/Ukrainian#faq-q3'
+      assert faq_question_clears_header?
+    end
+  ensure
+    page.driver.browser.execute_cdp('Emulation.clearDeviceMetricsOverride')
+  end
+
+  test 'existing Brexit and passport bookmarks still open the relevant guide sections' do
+    visit '/en#brexit'
+    assert_selector '#faq-q4[open] #brexit'
+    assert_in_delta 120, page.evaluate_script("document.querySelector('#brexit').getBoundingClientRect().top"), 1
+    visit '/en/about/British#nationality'
+    assert_selector '#nationality .passport-result-card'
+    assert_in_delta 120, page.evaluate_script("document.querySelector('#nationality').getBoundingClientRect().top"), 1
+  end
+
+  test 'selecting a passport keeps the guide positioned on its details' do
+    [390, 1400].each do |width|
+      page.driver.browser.execute_cdp('Emulation.setDeviceMetricsOverride', width: width, height: 844, deviceScaleFactor: 1, mobile: width == 390)
+      visit '/en/about'
+      find('[data-about-passport] option[value="UA"]', visible: :all).select_option
+      assert_selector '#nationality .passport-conditions'
+      assert_equal '/en/about/Ukrainian', page.current_path
+      assert_equal '', page.evaluate_script('window.location.hash')
+      assert_in_delta 120, page.evaluate_script("document.querySelector('#nationality').getBoundingClientRect().top"), 1
+    end
+  ensure
+    page.driver.browser.execute_cdp('Emulation.clearDeviceMetricsOverride')
+  end
+
+  test 'guide highlights the passport section when scrolling or using the sidebar' do
+    page.current_window.resize_to(1400, 900)
+    %w[/en/about /en/about/Ukrainian].each do |path|
+      visit path
+      link = '.page-sidebar a[href="#nationality"]'
+      assert_selector '#nationality.guide-passport-card'
+      %w[length nationality how nationality].each do |section|
+        page.execute_script("document.getElementById(arguments[0]).scrollIntoView({behavior: 'instant'})", section)
+        assert_selector %(.page-sidebar a.active[aria-current="location"][href="##{section}"])
+        assert_selector '.page-sidebar a.active', count: 1
+      end
+      find('.page-sidebar a[href="#length"]').click
+      assert_selector '.page-sidebar a.active[href="#length"]'
+      find(link).click
+      assert_selector "#{link}.active"
+      assert_in_delta 120, page.evaluate_script("document.querySelector('#nationality').getBoundingClientRect().top"), 1
+    end
+  ensure
+    page.current_window.resize_to(1400, 1000)
+  end
+
   test 'how-to steps and FAQ accordions render cleanly with brand blue headings' do
     visit '/en/about'
     assert_selector '.how-to-item', count: 5
     assert_selector '.about-section .guide-info-card h3', text: 'Multiple People:'
     assert_no_selector '.how-to-section h3', text: 'Multiple People:'
-    assert_selector '.how-to-item:nth-child(3) .step-description p', count: 3
-    assert_selector '.step-title', text: 'Step 5: (optional)'
+    assert_selector 'ol.how-to-section > li:nth-child(3) .step-description p', count: 2
+    assert_no_selector '.step-description ul'
+    assert_selector '.step-summary + .step-optional', text: '(optional)', count: 2
     assert_selector 'details.faq-item', count: 13
     assert_match(/\Argb(?:a)?\(7, 93, 168(?:, 1)?\)\z/,
-                 find('.step-number', match: :first).style('color')['color'])
+                 page.evaluate_script("getComputedStyle(document.querySelector('.how-to-item'), '::before').color"))
     assert_selector '.step-summary', text: 'Choose your passport'
     assert_selector '.step-summary', text: 'Save your trips'
 
@@ -398,7 +472,9 @@ class PublicHeaderBrowserTest < JavascriptIntegrationTest
     end
 
     visit '/en/datadeletion'
-    assert_equal '0px', find('.about-section').style('padding-top')['padding-top']
+    legal_page = find('.about-section.legal-page')
+    assert_operator legal_page.style('padding-top')['padding-top'].to_i, :>=, 16
+    assert_operator legal_page.native.rect.width, :<, page.current_window.size.first
     assert_no_selector '.about-page-section'
   ensure
     page.current_window.resize_to(1400, 1000)

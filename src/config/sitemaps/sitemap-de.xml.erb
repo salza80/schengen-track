@@ -3,7 +3,7 @@
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
                 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-  
+
   <!-- German Homepage -->
   <url>
     <loc>https://schengen-calculator.com/de</loc>
@@ -11,15 +11,15 @@
     <changefreq>weekly</changefreq>
     <priority>1.00</priority>
   </url>
-  
+
   <!-- German About Page -->
   <url>
     <loc>https://schengen-calculator.com/de/about</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod><%= date %></lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
   </url>
-  
+
   <!-- German Blog -->
   <url>
     <loc>https://schengen-calculator.com/de/blog</loc>
@@ -37,7 +37,7 @@
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
-  
+
   <!-- German Secondary Pages -->
   <url>
     <loc>https://schengen-calculator.com/de/visits</loc>
@@ -51,12 +51,17 @@
   </url>
   <url>
     <loc>https://schengen-calculator.com/de/disclaimer</loc>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.10</priority>
   </url>
   <url>
     <loc>https://schengen-calculator.com/de/privacy</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.10</priority>
   </url>
 
+  <url><loc>https://schengen-calculator.com/de/datadeletion</loc><lastmod>2026-12-16</lastmod></url>
+  <!-- Passport Guides -->
+<%= entries.join("\n") %>
+  <!-- End Passport Guides -->
 </urlset>

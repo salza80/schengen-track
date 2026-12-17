@@ -22,12 +22,29 @@ class LegalPageCacheTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test 'data deletion page uses the legal page heading hierarchy and body typography' do
-    get '/datadeletion'
+  test 'legal pages share guest retention wording and use the actual account controls in every locale' do
+    I18n.available_locales.each do |locale|
+      retention = I18n.t('about.datadeletion.retention', locale: locale)
+      %w[datadeletion privacy disclaimer].each do |page|
+        get "/#{locale}/#{page}"
+        assert_response :success
+        assert_select 'main article.legal-page > h1.legal-page-title', count: 1
+        assert_select 'main article.legal-page > h2.legal-page-subheading', minimum: 1
+        if page == 'disclaimer'
+          assert_select 'main a[href=?]', ApplicationController::SHORT_STAY_CALCULATOR_SOURCE_URL
+        else
+          assert_select 'main p', text: retention, count: 1
+        end
+        next unless page == 'datadeletion'
 
-    assert_select '.about-section > h1.legal-page-title', text: I18n.t('about.datadeletion.title'), count: 1
-    assert_select '.about-section > h2.legal-page-subheading', text: I18n.t('about.datadeletion.subtitle'), count: 1
-    assert_select 'ol.data-deletion-steps > li', count: 5
+        assert_select 'ol.data-deletion-steps + p.legal-note', text: I18n.t('about.datadeletion.conclusion', locale: locale)
+        assert_select 'p.legal-note + p', text: I18n.t('about.privacy.uninstall', locale: locale)
+        assert_select 'ol.data-deletion-steps > li', count: 5
+        %w[common.manage_account my_details_page.delete_account common.delete].each do |key|
+          assert_includes css_select('ol.data-deletion-steps').text, I18n.t(key, locale: locale)
+        end
+      end
+    end
   end
 
   private

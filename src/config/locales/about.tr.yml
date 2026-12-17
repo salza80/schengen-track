@@ -38,7 +38,7 @@ tr:
           exit_date: 'Çıkış Tarihi:'
           exit_date_description: Ülkeden çıkış yaptığınız gün
           no_entries: 'Giriş Yok:'
-          no_entries_description: Schengen Bölgesine giriş/tekrar giriş yaptığınız kez sayısı. (Bir Schengen ülkesinden diğerine geçiş, tekrar giriş olarak kabul edilmez, ancak bir Schengen Ülkesinden çıkış yapılıp bir sonrakine giriş yapılan arasında bir gün veya daha fazla bir süre varsa, hesap makinesi, Schengen Bölgesinden çıktığınızı ve bunu tekrar giriş olarak sayacağını varsayar.
+          no_entries_description: Seyahatin Schengen’deki ilk gününü kapsayan vizeyle yapılan girişler. Schengen bölgesinden çıkmadan ülke değiştirmek yeni bir giriş sayılmaz.
           overstay: 'Aşırı Kalış:'
           overstay_description: Schengen bölgesinde 90/180 gün kuralının sınırını aşan kalış günleri.
           schengen_area: 'Schengen Bölgesi:'
@@ -72,7 +72,7 @@ tr:
           answer: 90/180 gün kuralı, Schengen Bölgesi'nde herhangi bir 180 günlük dönem içinde vizesiz olarak (vize muafiyeti olan bir ülkeden geliyorsanız) 90 güne kadar kalabileceğiniz anlamına gelir. 180 günlük dönem, mevcut tarihinizden geriye bakan hareketli bir penceredir.
           question: Schengen 90/180 gün kuralı nedir?
         q10:
-          answer: Evet, Schengen Hesaplayıcı tamamen ücretsizdir. Kalışlarınızı hesaplayabilir, sınırsız seyahat kayıtları ekleyebilir ve hatta seyahatlerinizi kaydetmek için ücretsiz bir hesap oluşturabilirsiniz. Kredi kartı gerekmez, gizli ücret yoktur.
+          answer: Evet. Hesaplayıcı ve isteğe bağlı hesap ücretsizdir.
           question: Schengen Hesaplayıcı kullanımı ücretsiz mi?
         q11:
           answer: 'Ülke başına değil, tüm Schengen Bölgesi genelinde toplam 90 gündür. Örneğin İspanya’da 30 gün ve Fransa’da 30 gün kalmak aynı 90 günlük haktan 60 gün kullanır. Sık karıştırılan iki örnek: İsviçre Schengen’e dahildir (günler sayılır), İrlanda dahil değildir (günler sayılmaz).'
@@ -108,27 +108,28 @@ tr:
           answer: ETIAS (Avrupa Seyahat Bilgi ve Yetkilendirme Sistemi), bu izni isteyen Avrupa ülkelerine giden vizeden muaf yolcular için bir seyahat iznidir. Sistemin 2027’nin ikinci çeyreğinde başlaması planlanıyor, ancak başvurular henüz açılmadı. Uygulama aşamalı olacak. ABD, İngiltere, Kanada, Avustralya gibi ülkelerden ve şu anda vizeye ihtiyaç duymayan diğer ülkelerden vatandaşlar ETIAS onayına ihtiyaç duyacaktır. ABD ESTA'ya benzer ve bazı muafiyetlerle birlikte 20 EUR tutarında olacaktır. 3 yıla kadar veya pasaport süresi dolana kadar, hangisi önce gerçekleşirse, geçerlidir.
           question: ETIAS nedir ve kimler ihtiyaç duyar?
         q9:
-          answer: Evet. Vizenizin geçerlilik tarihlerini, izin verilen giriş sayısını ve seyahat geçmişinizi girin. Hesaplayıcı bu tarihleri ve girişleri kontrol eder ve geriye dönük 90/180 gün kuralını uygular. Ancak vize etiketinizde yazan kalış süresini kontrol etmez. Vizeniz daha az güne izin veriyorsa bu daha kısa sınıra uyun.
+          answer: Evet. Vize takibi kapalıyken de 90/180 hesabı yapılır. Tarihleri ve giriş sınırlarını kontrol etmek için takibi açın. Vizenizdeki izin verilen kalış süresini kendiniz kontrol edin. Daha kısa bir süre belirtilmişse bu sınır geçerlidir.
           question: Schengen vizem varsa Schengen Hesaplayıcı'yı kullanabilir miyim?
         title: Sıkça Sorulan Sorular
       faq_link: Sıkça Sorulan Sorular
       get_started: Tarihlerimi kontrol et
       how_to_use:
-        entry_methods_note: Hassasiyet mi istiyorsunuz? Tam giriş ve çıkış tarihleri için Seyahatler sayfasını kullanın veya takvimde herhangi bir güne tıklayarak bir seyahat ekleyip düzenleyin—iki görünüm de senkron kalır.
+        entry_methods_note: Seyahatler bölümünü kullanın veya takvimden bir tarih seçin. İki görünüm de güncel kalır.
         people:
-          description: Aynı hesabı kullanarak birden fazla kişi için seyahatleri takip edebilirsiniz. Farklı gezginler eklemek ve aralarında geçiş yapmak için sayfanın üst kısmındaki kişi değiştiricisini kullanın. Her kişinin kendi pasaportu, seyahatleri ve vize bilgileri olabilir. Bu, aileler veya birden fazla kişi için seyahat yönetirken kullanışlıdır.
+          description: Misafir olarak da hesapla da birden fazla yolcuyu yönetebilirsiniz. İlk kez kullanıyorsanız bir seyahatle başlayın. Yolcu değiştirmek için üst menüden bir ad seçin. Her yolcunun pasaport ayarları, seyahatleri ve vizeleri ayrıdır.
           title: 'Birden Fazla Kişi:'
         step_1:
           description: Pasaportunuzu Seyahatler sayfasında seçin. Seyahat Ekle ile başlarsanız hesaplayıcı, seyahat formunu göstermeden önce pasaportunuzu sorar. Misafir profili veya hesap oluşturulduktan sonra bunu yolcu ayarlarından değiştirebilirsiniz.
           summary: Pasaportunuzu seçin
           title: 'Adım 1:'
         step_2:
-          description: Yolcu ayarlarından takibi açıp kapatabilirsiniz. Vize eklemek için takibi açın. Kayıtlı vizeleri her zaman düzenleyebilir veya silebilirsiniz.
-          summary: Vize kayıtlarını kontrol edin
+          description: Yalnızca normalde vize gereken veya koşullu muafiyeti olan pasaportlar içindir. Takip kapalıyken de “%{visas}” bölümüne vize kaydedebilirsiniz. Takip, 90/180 hesabını değiştirmeden tarihleri ve giriş sınırlarını kontrol eder.
+          settings_html: "“%{manage}” bölümünde ilgili yolcu için “%{edit}” seçeneğini seçin. “%{tracking}” kutusunu işaretleyin veya işaretini kaldırın ve “%{save}” seçeneğini seçin."
+          summary: Vize takibini yönetme
           title: 'Adım 2:'
         step_3:
-          description_1: Seyahat kaydınızı (geçmiş ve gelecek) ekleyin. Son 180 gün içinde Schengen Bölgesi içinde yaptığınız herhangi bir seyahati en azından dahil etmelisiniz.
-          description_2: Ülkeler arası tüm hareketlerinizi, Schengen ve Schengen Dışı Ülkeler arasındaki seyahatleri ve hatta bir Schengen Ülkesinden diğerine seyahati girmeniz önemlidir; çünkü hangi ülkelerin Schengen Anlaşmasının bir parçası olduğunu veya olmadığını farkında olmayabilirsiniz. Giriş tarihi varış yaptığınız gündür ve çıkış tarihi ise ayrıldığınız gündür. Bir sonraki ziyaretinizin giriş tarihi çıkış tarihinizle örtüşüyorsa endişelenmeyin, hesap makinesi, Schengen Bölgesinde kalış sürenizi hesaplarken günleri çift saymaz.
+          description_1: Son 180 gündeki tüm Schengen kalışları dahil geçmiş ve planlanan seyahatlerinizi ekleyin.
+          description_2: Her ülke için varış ve ayrılış tarihlerini girin. Ortak gün yalnızca bir kez sayılır.
           summary: Seyahatlerinizi ekleyin
           title: 'Adım 3:'
         step_4:
@@ -167,27 +168,29 @@ tr:
       schengen_area_link: Schengen Bölgesi Nedir
       title: Schengen 90/180 Gün Rehberi
       travelling_in_schengen: Schengen Bölgesi'nde Seyahat
-      uk_citizens: İngiliz Vatandaşları / BREXIT
-      uk_citizens_can_use: "%{date} tarihinden itibaren Birleşik Krallık vatandaşları, Schengen Bölgesi'ne turistik ziyaretlerde herhangi bir 180 günlük dönemde izin verilen 90 günü Schengen hesaplayıcısıyla takip edebilir."
       visa_requirements: Vize Gereklilikleri
       visa_requirements_link: Vize Gereklilikleri
       what_is_schengen: Schengen Bölgesi Nedir
       worked_example_label: 'Örnek hesaplama:'
       worked_example_text: 1 Ocak – 1 Mart 2027 (60 gün) arası kalıp 30 gün dışarıda kalmak, 1 – 30 Nisan 2027 arası dönüş seyahati için 30 gün bırakır. 1 Mayıs’a kadar kalmak toplamı 91 güne çıkarır.
     datadeletion:
-      conclusion: Hesabınız ve tüm verileriniz silinecektir. Bu işlem geri alınamaz.
+      conclusion: Hesabınızı silmek yolcu profillerinizi, seyahatlerinizi ve vizelerinizi planlayıcıdan kalıcı olarak kaldırır. Bu işlem geri alınamaz.
+      guest_title: Misafir hesapları
+      individual: Planlayıcıdan seyahatleri ve vizeleri tek tek silebilirsiniz.
+      retention: Her hafta en az 30 gündür kullanılmayan misafir hesaplarını kayıtlı planlarıyla birlikte sileriz.
       step1: Hesabınıza giriş yapın
-      step2: Sayfanın üst kısmındaki kişi değiştiricisinde adınıza tıklayın
-      step3: Açılır menüden 'Hesabı Yönet'i seçin
-      step4: Sayfanın alt kısmındaki 'Hesabı Sil' düğmesine tıklayın
-      step5: Hesabınızı silmek istediğinizi onaylayın
+      step2: Sayfanın üst kısmındaki menüyü açın veya yolcunun adını seçin.
+      step3: "“%{manage}” seçeneğini seçin."
+      step4: Sayfanın altındaki “%{remove}” seçeneğini seçin.
+      step5: Onaylamak için “%{confirm}” seçeneğini seçin.
       subtitle: Verilerinizi nasıl silebilirsiniz
       title: Veri Silme Politikası
     disclaimer:
-      disclaimer_content_1: Bu web sitesinde bulunan ve Schengen Hesap Makinesi tarafından sağlanan bilgiler yalnızca genel bilgi amaçlıdır. Bilgileri güncel ve doğru tutmaya çalışsak da, ve vize hesaplamalarını doğru yapmış olsak da, web sitesi veya bilgi, ürün, hizmet veya ilgili grafiklerin web sitesinde mevcudiyeti hakkında herhangi bir türde, açık veya zımni, eksiksizlik, doğruluk, güvenilirlik, uygunluk veya kullanılabilirlik konusunda herhangi bir temsil veya garanti vermemekteyiz. Bu tür bilgilere dayanmanız tamamen kendi riskinizdedir.
-      disclaimer_content_2: Herhangi bir kayıp veya zarardan sorumlu olmayacağız, dolaylı veya ardışık kayıp veya zarar, veya veri kaybı veya kar kaybı dahil, bu web sitesinin kullanımından kaynaklanan veya bu web sitesinin kullanımıyla bağlantılı herhangi bir kayıp veya zarar.
-      disclaimer_content_3: Bu web sitesi aracılığıyla, Schengen Hesap Makinesi'nin kontrolü altında olmayan diğer web sitelerine bağlantı kurabilirsiniz. Bu sitelerin doğası, içeriği ve mevcudiyeti üzerinde hiçbir kontrolümüz yoktur. Herhangi bir bağlantının eklenmesi
-      disclaimer_title: Web Sitesi / Schengen Hesap Makinesi Feragatnamesi
+      check: Resmî kuralları ve vizenizdeki sınırları kontrol edin. Hesaplayıcı ikili anlaşmaları uygulamaz ve vizenizde izin verilen kalış süresini kontrol etmez.
+      check_title: Seyahatten önce
+      introduction: Schengen Hesaplayıcı bağımsız bir planlama aracıdır. Girdiğiniz tarihlerle 90/180 gün kuralına göre kalış sürenizi tahmin eder. Giriş veya kalış hakkınızı belirlemez.
+      limits: Doğruluğu veya erişilebilirliği garanti etmiyoruz ve harici siteleri kontrol etmiyoruz. Yasaların izin verdiği ölçüde hesaplayıcının kullanımından doğan zararlardan sorumlu değiliz.
+      limits_title: Sınırlar ve harici bağlantılar
     home:
       example:
         days_template: "%{count} gün"
@@ -259,31 +262,22 @@ tr:
       short_stay_heading: "%{country}: kısa süreli vize gereksinimleri"
       tourist_travel_requirements_title: "%{nationality_plural} için Schengen / Avrupa turistik seyahat giriş ve kalış gereksinimleri"
     privacy:
-      changes_policy_content: Yasal uyum gereksinimleri veya iş uygulamalarımızdaki değişiklikler nedeniyle bu gizlilik politikasını gerektiği gibi değiştirme hakkını saklı tutarız. Bize bir e-posta adresi sağladıysanız, kişisel kimlik bilgilerini nasıl kullanacağımıza ilişkin herhangi bir önemli değişiklik hakkında sizi, o adrese e-posta yoluyla bilgilendirmeye çalışacağız.
-      changes_policy_title: Bu gizlilik politikasındaki değişiklikler
-      children_info_content: Schengen Hesap Makinesi'nin web sitesi ve hizmetlerini kullanmak için en az 13 yaşında olmanız gerekmektedir. Schengen Hesap Makinesi, 13 yaşın altındaki çocuklardan bilgi bilerek toplamaz. (ABD Çocukların Çevrimiçi Gizlilik Korunması Yasası'na bakınız.)
-      children_info_title: Çocuklardan toplanan bilgiler
-      cookies_content: Schengen Hesap Makinesi, kişisel verilerinizi bilgisayarınızda depolamak için "çerezler" kullanır. Bilgisayarınızda çerezlerde depolanan bilgileri, sunucularımızda depolanan belirli kişilerle ilgili kişisel verilerle bağlantılandırabiliriz. Web tarayıcınızı (örneğin, Internet Explorer veya Firefox) çerezlere izin verilmeyen şekilde yapılandırırsanız, web sitemizin bazı veya tüm özelliklerini kullanamayabilirsiniz.
+      accounts: Farklı cihazlardan erişim sağlamak için adınızı, e-posta adresinizi ve oturum açma bilgilerinizi kullanırız. Planlarınızı siz silene veya hesabınızı kapatana kadar saklarız.
+      accounts_title: Kayıtlı hesaplar
+      ad_settings: Kişiselleştirilmiş reklamları yönet
+      ads: Google AdSense işletme giderlerine katkıda bulunur. Google ve ortakları, bu ve diğer sitelere yaptığınız ziyaretlere göre reklam göstermek için çerezleri ve cihaz verilerini kullanabilir. Reklamlar tercihlerinize göre kişiselleştirilebilir.
+      analytics: Google Analytics, hesaplayıcıyı geliştirmemize yardımcı olur. Sitede yalnızca Google onay verildiğini veya onayın geçerli olmadığını bildirdiğinde yüklenir. API hesaplamaları için Google’a ayrıca bir özet kimlik değeri, seyahat ve vize sayıları, gün toplamları ve süre aşımı durumu gönderebiliriz.
+      cookies: Oturumu sürdürmek ve girişinizi hatırlamak için gerekli çerezleri kullanırız. Hizmeti korumak ve kötüye kullanımı önlemek için IP adreslerini ve tarayıcı bilgilerini işleriz.
       cookies_title: Çerezler
-      eu_notice_content: Schengen Hesap Makinesi'nin işlemleri öncelikle Amerika Birleşik Devletleri'nde bulunmaktadır. Bize bilgi sağlarsanız, bilgi Avrupa Birliği'nden (AB) Amerika Birleşik Devletleri'ne aktarılacaktır. Bize kişisel bilgileri sağlayarak, burada tanımlanan şekilde depolanmasına ve kullanılmasına izin vermiş olursunuz.
-      eu_notice_title: Avrupa Birliği kullanıcılarına duyuru
-      external_storage_content: Verilerinizi, sözleşme yaptığımız üçüncü taraf barındırma sağlayıcılarının sunucularında saklayabiliriz.
-      external_storage_title: Harici veri depolama siteleri
-      introduction_content: Schengen Hesap Makinesi ("biz" veya "bize") ziyaretçilerin gizliliğini değerlendirir. Bu gizlilik politikası kayıtlı bir kullanıcıdan veya diğer ziyaretçiden ("siz") hangi bilgileri toplayabileceğimizi ve bu bilgileri ne yapacağımızı ve yapmayacağımızı özetler. Lütfen bu gizlilik politikasının Schengen Hesap Makinesi tarafından kontrol edilmeyen şirketler tarafından toplanan ve kullanılan bilgileri düzenlemediğini, Schengen Hesap Makinesi tarafından istihdam edilmeyen veya yönetilmeyen bireyler tarafından toplanan bilgileri de düzenlemediğini unutmayın. Bahsettiğimiz veya bağlantı verdiğimiz bir web sitesini ziyaret ederseniz, siteden bilgi sağlamadan önce gizlilik politikasını inceleyin.
-      introduction_title: Giriş
-      list_items:
-      - adınız, e-posta adresiniz, telefon numaranız
-      - Schengen Hesap Makinesi kullanıcı kimliğiniz ve şifreniz
+      guests: Misafir planları sunucularımızda saklanır. Oturum çerezi bu tarayıcıdan erişim sağlar. Çerezleri silmek verileri silmeden erişimi sonlandırabilir.
+      hosting: Uygulamayı Frankfurt, Almanya’da barındırıyoruz. Altyapı ve depolama için AWS ve Neon, hesap e-postaları için Brevo kullanıyoruz. Bu sağlayıcılar ve Google gibi diğer sağlayıcılar verileri Avrupa Ekonomik Alanı dışında işleyebilir.
+      hosting_title: Barındırma ve hizmet sağlayıcılar
+      installed_app: Tarayıcınız veya yüklü uygulama site dosyalarını önbelleğe alabilir. Kayıtlı planlara erişmek için internet bağlantısı gerekir.
+      introduction: Girdiğiniz bilgileri kalış sürenizi hesaplamak ve planlarınızı kaydetmek için kullanırız. Kişisel verilerinizi satmayız. Hizmeti kullanmak için en az 13 yaşında olmalısınız.
       operator_notice: Schengen Calculator, %{name} tarafından işletilmektedir.
-      other_info_content: Sizi kolayca tanımlamak için kullanılamayan diğer bilgileri de toplayabiliriz, örneğin bilgisayarınızın alan adı ve IP adresi. Bu bilgileri, tek tek veya toplu olarak, web sitemizin teknik yönetimi için; araştırma ve geliştirme; müşteri ve hesap yönetimi; ve pazarlama çabalarımızı daha hassas bir şekilde odaklamamıza yardımcı olmak için kullanabiliriz.
-      personally_identifiable_info_content: 'Kişisel kimlik bilgilerini bize ifşa etmek size bağlıdır, ancak bunu yapmayı seçerseniz, sizi bir kullanıcı olarak kaydetme veya size herhangi bir ürün veya hizmet sağlama hakkını saklı tutarız. "Kişisel kimlik bilgileri", sizi birey olarak tanımlamak için kullanılabilecek bilgiler anlamına gelir, örneğin:'
+      plans: Kaydettiğiniz yolcu adlarını, pasaport türlerini, varış ülkelerini, seyahat tarihlerini ve isteğe bağlı vize bilgilerini saklarız. Pasaport numarası veya kopyası istemeyiz.
+      plans_title: Seyahat planlarınız
       privacy_policy_title: Gizlilik Politikası
-      privacy_responsibilities_content: 'Gizliliğinizi korumaya yardımcı olmak için şunlara dikkat edin:'
-      privacy_responsibilities_title: Gizlilik sorumluluklarınız
-      questions_comments_content: Bu gizlilik politikası hakkında sorularınız varsa veya kişisel verilerinizle ilgili haklarınızı kullanmak istiyorsanız bize e-posta gönderin.
-      questions_comments_title: Sorular veya yorumlar?
-      responsibilities_list:
-      - kullanıcı kimliğinizi veya şifrenizi başkalarıyla paylaşmayın
-      - Schengen Hesap Makinesi web sitesinden çıktığınızda oturumu kapatın
-      - "'kötü amaçlı yazılım' (virüsler, Truva atları, botlar vb.) karşı alışılmış önlemleri alın, örneğin uygun antivirüs yazılımını kurarak ve güncelleyerek"
-      what_we_do_title: Kişisel kimlik bilgilerinizle ne yapıyoruz
+      rights: Onayınızı istediğiniz zaman geri çekebilirsiniz. Verilerinize erişmek, kopyasını almak, düzeltilmesini, silinmesini veya kullanımının kısıtlanmasını istemek ya da işlenmesine itiraz etmek için e-posta gönderin. Veri koruma makamınıza da şikâyette bulunabilirsiniz.
+      rights_title: Haklarınız ve iletişim
+      uninstall: Uygulamayı kaldırmak hesabınızı veya kayıtlı planlarınızı sunucularımızdan silmez.

@@ -1,0 +1,9 @@
+%section.guide-passport-card.mb-4#nationality
+  %h2.mt-0.mb-3
+    = t('about.about.passport_section.heading')
+  .passport-selector.mb-3
+    = label_tag :user_passport_code, t('passports.picker')
+    = collection_select(:user, :passport_code, PassportCatalog.all, :code, :name, {include_blank: t('passports.picker'), selected: @country&.code}, {:class => "form-select", data: { about_passport: true }, "aria-label" => t('passports.picker')})
+  = render "passport" if @country
+.text-center.mb-4
+  = link_to t('about.about.button_text'), days_path(locale: I18n.locale), class: "btn btn-add btn-lg btn-calendar-start", "aria-label": t('about.about.button_text')

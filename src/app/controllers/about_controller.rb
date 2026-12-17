@@ -1,6 +1,7 @@
 class AboutController < ApplicationController
   include PublicPage
-  REVIEW_DATES = Hash.new(Date.new(2026, 12, 4)).merge(en: Date.new(2026, 12, 11), tr: Date.new(2026, 12, 5)).freeze
+  GUIDE_MODIFIED = Date.new(2026, 12, 17)
+  HOME_REVIEW_DATES = Hash.new(Date.new(2026, 12, 4)).merge(en: Date.new(2026, 12, 11), tr: Date.new(2026, 12, 5)).freeze
 
   # GET /
   def home
@@ -29,16 +30,16 @@ class AboutController < ApplicationController
 
   # GET /disclaimer/
   def disclaimer
-    set_page_meta_tags('Disclaimer')
+    set_page_meta_tags(t('common.disclaimer'))
   end
   
   # GET /privacy/
   def privacy
-    set_page_meta_tags('Privacy Policy')
+    set_page_meta_tags(t('about.privacy.privacy_policy_title'))
   end
 
   def datadeletion
-    set_page_meta_tags('Data Deletion')
+    set_page_meta_tags(t('about.datadeletion.title'))
   end
   
   private
@@ -77,7 +78,7 @@ class AboutController < ApplicationController
   end
   
   def set_about_meta_tags(is_home: false)
-    @last_reviewed_date = REVIEW_DATES[I18n.locale]
+    @last_reviewed_date = is_home ? HOME_REVIEW_DATES[I18n.locale] : GUIDE_MODIFIED
 
     if @country
       passport_title = I18n.t('about.passport.tourist_travel_requirements_title',
@@ -131,7 +132,7 @@ class AboutController < ApplicationController
       "inLanguage" => I18n.locale.to_s,
       "dateModified" => @last_reviewed_date.iso8601,
       "lastReviewed" => @last_reviewed_date.iso8601,
-      "citation" => ABOUT_OFFICIAL_SOURCE_URLS,
+      "citation" => ABOUT_OFFICIAL_SOURCE_URLS + [PassportCatalog.official_guidance_url],
       "isPartOf" => {
         "@type" => "WebSite",
         "@id" => "#{CANONICAL_SITE_URL}/#website",

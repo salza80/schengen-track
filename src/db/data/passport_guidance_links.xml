@@ -1,0 +1,344 @@
+<links>
+  <link id="ad-ees" passport_code="AD" category="additional" group="passport_authority"
+        label="Border checks for Andorran nationals (EES)" publisher="Government of Andorra" reviewed_on="2026-12-16"
+        url="https://www.govern.ad/ca/ministeris-i-secretaries-d-estat/ministeri-d-afers-exteriors/el-ministeri/afers-bilaterals-i-consulars/afers-consulars/visats-turistics"/>
+  <link id="ae-poland-travel" passport_code="AE" category="additional" group="passport_authority" destination_country_code="PL"
+        label="Entry requirements and Schengen travel" publisher="UAE Ministry of Foreign Affairs" reviewed_on="2026-12-16"
+        url="https://www.mofa.gov.ae/en/missions/warsaw/uae-relationships/visit-country"/>
+  <link id="al-mfa" passport_code="AL" category="general" group="passport_authority"
+        label="Visa requirements by destination" publisher="Ministry for Europe and Foreign Affairs of Albania" reviewed_on="2026-12-16"
+        url="https://punetejashtme.gov.al/regjimi-i-vizave-per-shtetasit-shqiptare-info/"/>
+  <link id="am-eu-travel" passport_code="AM" category="general" group="eu_guidance"
+        label="Schengen visas for Armenian citizens" publisher="EU Delegation to Armenia" reviewed_on="2026-12-17"
+        url="https://www.eeas.europa.eu/armenia/travel-study_en"/>
+  <link id="ar-poland" passport_code="AR" category="bilateral" group="destination_guidance" destination_country_code="PL"
+        label="Applications to extend a visa-free stay" publisher="Polish Office for Foreigners" reviewed_on="2026-12-16"
+        url="https://www.mos.cudzoziemcy.gov.pl/en/categories-information/visas-movement-free/extension-of-the-period-of-permitted-visa-free-stay/"/>
+  <link id="ar-france" passport_code="AR" category="additional" group="passport_authority" destination_country_code="FR"
+        label="Tourist entry requirements" publisher="Embassy of Argentina in France" reviewed_on="2026-12-16"
+        url="https://efran.cancilleria.gob.ar/es/content/recomendaciones-para-viajeros"/>
+  <link id="au-smartraveller" passport_code="AU" category="general" group="passport_authority"
+        label="Travelling to Europe and the Schengen area" publisher="Smartraveller" reviewed_on="2026-12-16"
+        url="https://www.smartraveller.gov.au/before-you-go/the-basics/schengen"/>
+  <link id="au-at-waiver" passport_code="AU" category="bilateral" group="destination_guidance" destination_country_code="AT"
+        label="Bilateral visa waiver for short stays" publisher="Austrian Embassy in Canberra" reviewed_on="2026-12-16"
+        url="https://www.bmeia.gv.at/en/austrian-embassy-canberra/travelling-to-austria/entry-and-residence/how-to-apply"/>
+  <link id="au-de-waiver" passport_code="AU" category="bilateral" group="destination_guidance" destination_country_code="DE"
+        label="Bilateral visa waiver for short stays" publisher="German Federal Foreign Office" reviewed_on="2026-12-16"
+        url="https://australien.diplo.de/au-en/service/visa/short-term-visa/2073662"/>
+  <link id="au-denmark" passport_code="AU" category="bilateral" group="destination_guidance" destination_country_code="DK"
+        label="Visa-free stays under bilateral agreements" publisher="Danish Immigration Service" reviewed_on="2026-12-16"
+        url="https://nyidanmark.dk/en-GB/You-want-to-apply/Short-stay-visa/Visa-free-visits"/>
+  <link id="az-bulgaria" passport_code="AZ" category="additional" group="passport_authority" destination_country_code="BG"
+        label="Short stays and Schengen visa applications" publisher="Embassy of Azerbaijan in Bulgaria" reviewed_on="2026-12-17"
+        url="https://sofia.mfa.gov.az/index.php/az/category/viza-rejimi-ve-yasama-icazesi"/>
+  <link id="az-germany" passport_code="AZ" category="additional" group="passport_authority" destination_country_code="DE"
+        label="Visa requirements for Azerbaijani citizens" publisher="Embassy of Azerbaijan in Germany" reviewed_on="2026-12-17"
+        url="https://berlin.mfa.gov.az/index.php/az/category/consular-relations"/>
+  <link id="ba-mfa" passport_code="BA" category="general" group="passport_authority"
+        label="Travel documents for EU and Schengen visits" publisher="Ministry of Foreign Affairs of Bosnia and Herzegovina" reviewed_on="2026-12-16"
+        url="https://mvp.gov.ba/bs/vize"/>
+  <link id="bo-eu-travel" passport_code="BO" category="general" group="eu_guidance"
+        label="Visitor visas for Bolivian citizens" publisher="EU Delegation to Bolivia" reviewed_on="2026-12-17"
+        url="https://www.eeas.europa.eu/bolivia/viajar-y-estudiar_es"/>
+  <link id="br-poland" passport_code="BR" category="bilateral" group="destination_guidance" destination_country_code="PL"
+        label="Applications to extend a visa-free stay" publisher="Polish Office for Foreigners" reviewed_on="2026-12-16"
+        url="https://www.mos.cudzoziemcy.gov.pl/en/categories-information/visas-movement-free/extension-of-the-period-of-permitted-visa-free-stay/"/>
+  <link id="br-eu-agreement" passport_code="BR" category="additional" group="passport_authority"
+        label="EU short-stay agreement for ordinary passports" publisher="Brazilian Chamber of Deputies" reviewed_on="2026-12-16"
+        url="https://www2.camara.leg.br/legin/fed/decret/2026/decreto-12864-2-marco-2026-798769-publicacaooriginal-178286-pe.html"/>
+  <link id="bw-switzerland" passport_code="BW" category="additional" group="passport_authority" destination_country_code="CH"
+        label="Schengen visa requirements" publisher="Botswana Mission in Geneva" reviewed_on="2026-12-17"
+        url="https://botswanamission.ch/switzerland/"/>
+  <link id="ca-travel" passport_code="CA" category="general" group="passport_authority"
+        label="Travelling to Europe" publisher="Government of Canada" reviewed_on="2026-12-16"
+        url="https://travel.gc.ca/travelling/travelling-europe"/>
+  <link id="ca-denmark" passport_code="CA" category="bilateral" group="destination_guidance" destination_country_code="DK"
+        label="Visa-free stays under bilateral agreements" publisher="Danish Immigration Service" reviewed_on="2026-12-16"
+        url="https://nyidanmark.dk/en-GB/You-want-to-apply/Short-stay-visa/Visa-free-visits"/>
+  <link id="cl-denmark" passport_code="CL" category="bilateral" group="destination_guidance" destination_country_code="DK"
+        label="Visa-free stays under bilateral agreements" publisher="Danish Immigration Service" reviewed_on="2026-12-16"
+        url="https://nyidanmark.dk/en-GB/You-want-to-apply/Short-stay-visa/Visa-free-visits"/>
+  <link id="cl-poland" passport_code="CL" category="bilateral" group="destination_guidance" destination_country_code="PL"
+        label="Applications to extend a visa-free stay" publisher="Polish Office for Foreigners" reviewed_on="2026-12-16"
+        url="https://www.mos.cudzoziemcy.gov.pl/en/categories-information/visas-movement-free/extension-of-the-period-of-permitted-visa-free-stay/"/>
+  <link id="cl-spain" passport_code="CL" category="additional" group="passport_authority" destination_country_code="ES"
+        label="Tourism and entry requirements" publisher="Chile Consular Services" reviewed_on="2026-12-16"
+        url="https://www.consulado.gob.cl/quiero-viajar/info-para-viajar-fuera-de-chile/visas/espana"/>
+  <link id="cn-eu-schengen-visa" passport_code="CN" category="general" group="eu_guidance"
+        label="Applying for a Schengen visa (中文)" publisher="EU Delegation to China" reviewed_on="2026-12-16"
+        url="https://www.eeas.europa.eu/delegations/china/%E7%94%B3%E6%A0%B9%E7%AD%BE%E8%AF%81%E7%94%B3%E8%AF%B7%E6%B5%81%E7%A8%8B%EF%BC%9A%E5%9F%BA%E6%9C%AC%E6%8C%87%E5%8D%97_zh-hans?s=166"/>
+  <link id="cn-france" passport_code="CN" category="additional" group="passport_authority" destination_country_code="FR"
+        label="Entry visas for ordinary passports (PDF, page 8)" publisher="Embassy of China in France" reviewed_on="2026-12-17"
+        url="https://fr.china-embassy.gov.cn/zgzfg/zgsg/lsqwc/202601/P020260127627248339428.pdf#page=8"/>
+  <link id="co-eu-waiver" passport_code="CO" category="additional" group="eu_guidance"
+        label="EU–Colombia short-stay visa waiver agreement" publisher="EUR-Lex" reviewed_on="2026-12-16"
+        url="https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=uriserv%3AOJ.L_.2015.333.01.0003.01.SPA"/>
+  <link id="cr-poland" passport_code="CR" category="bilateral" group="destination_guidance" destination_country_code="PL"
+        label="Applications to extend a visa-free stay" publisher="Polish Office for Foreigners" reviewed_on="2026-12-16"
+        url="https://www.mos.cudzoziemcy.gov.pl/en/categories-information/visas-movement-free/extension-of-the-period-of-permitted-visa-free-stay/"/>
+  <link id="cv-eu-travel" passport_code="CV" category="general" group="eu_guidance"
+        label="Schengen visa applications in Praia" publisher="EU Delegation to Cabo Verde" reviewed_on="2026-12-17"
+        url="https://www.eeas.europa.eu/cabo-verde/travel-study_en"/>
+  <link id="cv-visa-facilitation" passport_code="CV" category="additional" group="passport_authority"
+        label="Short-stay visa facilitation agreement with the EU" publisher="Government of Cabo Verde" reviewed_on="2026-12-17"
+        url="https://www.governo.cv/acordo-de-facilitacao-de-vistos-entre-cabo-verde-e-uniao-europeia-entra-em-vigor-a-1-de-julho-de-2022/"/>
+  <link id="dk-fo-police" passport_code="DK-FO" category="general" group="passport_authority"
+        label="Passport requirements for travel from the Faroe Islands" publisher="Føroya Politi" reviewed_on="2026-12-16"
+        url="https://politi.fo/taenasta/pass"/>
+  <link id="dm-eu-waiver" passport_code="DM" category="additional" group="eu_guidance"
+        label="EU–Dominica short-stay visa waiver agreement" publisher="EUR-Lex" reviewed_on="2026-12-16"
+        url="https://eur-lex.europa.eu/eli/agree_internation/2015/1032/oj/eng"/>
+  <link id="do-outbound" passport_code="DO" category="general" group="passport_authority"
+        label="Visa requirements by destination and passport type" publisher="Dominican Ministry of Foreign Affairs" reviewed_on="2026-12-17"
+        url="https://consultas.mirex.gob.do/servicios/visas/consulta-de-requisitos-para-dominicanos-viajar-al-exterior"/>
+  <link id="dz-eu-travel" passport_code="DZ" category="general" group="eu_guidance"
+        label="Where Algerian nationals should apply for a Schengen visa" publisher="EU Delegation to Algeria" reviewed_on="2026-12-17"
+        url="https://www.eeas.europa.eu/algeria/travel-study_en"/>
+  <link id="fm-eu-waiver" passport_code="FM" category="additional" group="passport_authority"
+        label="EU short-stay visa waiver resolution (PDF)" publisher="Congress of the Federated States of Micronesia" reviewed_on="2026-12-16"
+        url="https://www.cfsm.gov.fm/wp-content/uploads/2024/07/CR_19-290.pdf"/>
+  <link id="ga-mfa" passport_code="GA" category="general" group="passport_authority"
+        label="Where to apply for a Schengen visa in Gabon" publisher="Gabonese Ministry of Foreign Affairs" reviewed_on="2026-12-17"
+        url="https://diplomatie.gouv.ga/ou-sadresser-pour-faire-une-demande-de-visa-pour-se-rendre-dans-lespace-schengen/"/>
+  <link id="gb-travel" passport_code="GB" category="general" group="passport_authority"
+        label="Travelling to the EU and Schengen area" publisher="GOV.UK" reviewed_on="2026-12-16"
+        url="https://www.gov.uk/travel-to-eu-schengen-area"/>
+  <link id="gb-switzerland" passport_code="GB" category="additional" group="destination_guidance" destination_country_code="CH"
+        label="British passport categories and visa requirements" publisher="Swiss State Secretariat for Migration" reviewed_on="2026-12-16"
+        url="https://www.sem.admin.ch/en/list-of-visa-requirements"/>
+  <link id="gb-bno-switzerland" passport_code="GB-BNO" category="additional" group="destination_guidance" destination_country_code="CH"
+        label="British passport categories and visa requirements" publisher="Swiss State Secretariat for Migration" reviewed_on="2026-12-16"
+        url="https://www.sem.admin.ch/en/list-of-visa-requirements"/>
+  <link id="gb-boc-switzerland" passport_code="GB-BOC" category="additional" group="destination_guidance" destination_country_code="CH"
+        label="British passport categories and visa requirements" publisher="Swiss State Secretariat for Migration" reviewed_on="2026-12-16"
+        url="https://www.sem.admin.ch/en/list-of-visa-requirements"/>
+  <link id="gb-botc-switzerland" passport_code="GB-BOTC" category="additional" group="destination_guidance" destination_country_code="CH"
+        label="British passport categories and visa requirements" publisher="Swiss State Secretariat for Migration" reviewed_on="2026-12-16"
+        url="https://www.sem.admin.ch/en/list-of-visa-requirements"/>
+  <link id="gb-bpp-switzerland" passport_code="GB-BPP" category="additional" group="destination_guidance" destination_country_code="CH"
+        label="British passport categories and visa requirements" publisher="Swiss State Secretariat for Migration" reviewed_on="2026-12-16"
+        url="https://www.sem.admin.ch/en/list-of-visa-requirements"/>
+  <link id="gb-bs-switzerland" passport_code="GB-BS" category="additional" group="destination_guidance" destination_country_code="CH"
+        label="British passport categories and visa requirements" publisher="Swiss State Secretariat for Migration" reviewed_on="2026-12-16"
+        url="https://www.sem.admin.ch/en/list-of-visa-requirements"/>
+  <link id="ge-mfa" passport_code="GE" category="general" group="passport_authority"
+        label="EU visa-free travel and calculator" publisher="Ministry of Foreign Affairs of Georgia" reviewed_on="2026-12-16"
+        url="https://mfa.gov.ge/en/eu-visa-free"/>
+  <link id="hk-immigration" passport_code="HK" category="general" group="passport_authority"
+        label="Visa-free access for HKSAR passport holders" publisher="Hong Kong Immigration Department" reviewed_on="2026-12-16"
+        url="https://www.immd.gov.hk/eng/service/travel_document/visa_free_access.html"/>
+  <link id="hk-switzerland" passport_code="HK" category="additional" group="destination_guidance" destination_country_code="CH"
+        label="Hong Kong SAR passports and travel documents" publisher="Swiss State Secretariat for Migration" reviewed_on="2026-12-16"
+        url="https://www.sem.admin.ch/en/list-of-visa-requirements"/>
+  <link id="hn-eu-travel" passport_code="HN" category="general" group="eu_guidance"
+        label="Travel to the Schengen area for Honduran citizens" publisher="EU Delegation to Honduras" reviewed_on="2026-12-16"
+        url="https://www.eeas.europa.eu/honduras/viajar-y-estudiar_es"/>
+  <link id="hn-poland" passport_code="HN" category="bilateral" group="destination_guidance" destination_country_code="PL"
+        label="Applications to extend a visa-free stay" publisher="Polish Office for Foreigners" reviewed_on="2026-12-16"
+        url="https://www.mos.cudzoziemcy.gov.pl/en/categories-information/visas-movement-free/extension-of-the-period-of-permitted-visa-free-stay/"/>
+  <link id="id-eu-travel" passport_code="ID" category="general" group="eu_guidance"
+        label="Schengen visa requirements for Indonesian passport holders" publisher="EU Delegation to Indonesia" reviewed_on="2026-12-17"
+        url="https://www.eeas.europa.eu/indonesia/travel-study_en"/>
+  <link id="il-visas" passport_code="IL" category="general" group="passport_authority"
+        label="Visa exemptions for Israelis travelling abroad (PDF)" publisher="Israel Ministry of Foreign Affairs" reviewed_on="2026-12-16"
+        url="https://www.gov.il/BlobFolder/reports/examption_visa-israeli-heb/en/ISR_Visa_Abroad_Eng.pdf"/>
+  <link id="il-denmark" passport_code="IL" category="bilateral" group="destination_guidance" destination_country_code="DK"
+        label="Visa-free stays under bilateral agreements" publisher="Danish Immigration Service" reviewed_on="2026-12-16"
+        url="https://nyidanmark.dk/en-GB/You-want-to-apply/Short-stay-visa/Visa-free-visits"/>
+  <link id="in-eu-travel" passport_code="IN" category="general" group="eu_guidance"
+        label="Schengen visa applications in India" publisher="EU Delegation to India" reviewed_on="2026-12-16"
+        url="https://www.eeas.europa.eu/india/travel-study_en"/>
+  <link id="in-germany" passport_code="IN" category="additional" group="destination_guidance" destination_country_code="DE"
+        label="Visa guidance for Indian passport holders" publisher="German Federal Foreign Office" reviewed_on="2026-12-16"
+        url="https://india.diplo.de/in-en/service/2341254-2341254"/>
+  <link id="in-france-travel" passport_code="IN" category="additional" group="passport_authority" destination_country_code="FR"
+        label="Short visits" publisher="Embassy of India in France" reviewed_on="2026-12-16"
+        url="https://www.eoiparis.gov.in/section/public-advisories/advisory-for-indian-nationals-traveling-to-france/"/>
+  <link id="in-multiple-entry" passport_code="IN" category="additional" group="eu_guidance"
+        label="Multiple-entry rules for Indian nationals living and applying in India" publisher="EU Delegation to India" reviewed_on="2026-12-17"
+        url="https://www.eeas.europa.eu/delegations/india/india-benefit-new-cascade-visa-regime_en?s=167"/>
+  <link id="jp-denmark" passport_code="JP" category="bilateral" group="destination_guidance" destination_country_code="DK"
+        label="Visa-free stays under bilateral agreements" publisher="Danish Immigration Service" reviewed_on="2026-12-16"
+        url="https://nyidanmark.dk/en-GB/You-want-to-apply/Short-stay-visa/Visa-free-visits"/>
+  <link id="jp-nl-travel" passport_code="JP" category="additional" group="passport_authority" destination_country_code="NL"
+        label="Entry requirements and Schengen short stays" publisher="Ministry of Foreign Affairs of Japan" reviewed_on="2026-12-16"
+        url="https://www.anzen.mofa.go.jp/info/pcsafetymeasure_157.html"/>
+  <link id="ke-eu-travel" passport_code="KE" category="general" group="eu_guidance"
+        label="Schengen visa application requirements for Kenyans" publisher="EU Delegation to Kenya" reviewed_on="2026-12-17"
+        url="https://www.eeas.europa.eu/kenya/travel-study_en"/>
+  <link id="kg-eu-travel" passport_code="KG" category="general" group="eu_guidance"
+        label="Schengen visa offices in Bishkek" publisher="EU Delegation to the Kyrgyz Republic" reviewed_on="2026-12-17"
+        url="https://www.eeas.europa.eu/kyrgyz-republic/travel-study_en"/>
+  <link id="kn-visas" passport_code="KN" category="general" group="passport_authority"
+        label="Visa-free destinations for nationals" publisher="Ministry of Foreign Affairs of Saint Kitts and Nevis" reviewed_on="2026-12-16"
+        url="https://www.mofa.gov.kn/travel/"/>
+  <link id="kr-denmark" passport_code="KR" category="bilateral" group="destination_guidance" destination_country_code="DK"
+        label="Visa-free stays under bilateral agreements" publisher="Danish Immigration Service" reviewed_on="2026-12-16"
+        url="https://nyidanmark.dk/en-GB/You-want-to-apply/Short-stay-visa/Visa-free-visits"/>
+  <link id="kr-hungary" passport_code="KR" category="bilateral" group="passport_authority" destination_country_code="HU"
+        label="Visa-free stays under the bilateral agreement" publisher="Embassy of the Republic of Korea in Hungary" reviewed_on="2026-12-16"
+        url="https://hu.mofa.go.kr/hu-ko/brd/m_27252/view.do?page=1&amp;seq=1544581"/>
+  <link id="kw-multiple-entry" passport_code="KW" category="additional" group="eu_guidance"
+        label="Multiple-entry rules for Kuwaiti nationals applying in Kuwait" publisher="EU Delegation to Kuwait" reviewed_on="2026-12-17"
+        url="https://www.eeas.europa.eu/delegations/kuwait/european-commission-adopts-more-favourable-schengen-visa-rules-kuwaitis_en"/>
+  <link id="kz-visas" passport_code="KZ" category="general" group="passport_authority"
+        label="Visa requirements by destination and passport type" publisher="Ministry of Foreign Affairs of Kazakhstan" reviewed_on="2026-12-16"
+        url="https://www.gov.kz/org/mfa/activities/34741?lang=ru&amp;parentId=3064"/>
+  <link id="kz-tourist-visa" passport_code="KZ" category="general" group="passport_authority"
+        label="How to apply for a Schengen tourist visa" publisher="Government of Kazakhstan" reviewed_on="2026-12-17"
+        url="https://www.gov.kz/situations/676/1391"/>
+  <link id="lc-eu-waiver" passport_code="LC" category="additional" group="eu_guidance"
+        label="EU–Saint Lucia short-stay visa waiver agreement" publisher="EUR-Lex" reviewed_on="2026-12-16"
+        url="https://eur-lex.europa.eu/eli/agree_internation/2015/1031/oj/eng"/>
+  <link id="mc-ees" passport_code="MC" category="additional" group="passport_authority"
+        label="Schengen border checks for Monegasque nationals (PDF)" publisher="Government of Monaco" reviewed_on="2026-12-16"
+        url="https://www.monacodc.org/eesfrancais.pdf"/>
+  <link id="md-mfa" passport_code="MD" category="general" group="passport_authority"
+        label="Schengen entry and duration of stay" publisher="Ministry of Foreign Affairs of Moldova" reviewed_on="2026-12-16"
+        url="https://mfa.gov.md/ro/node/6082"/>
+  <link id="me-swiss-travel" passport_code="ME" category="additional" group="passport_authority" destination_country_code="CH"
+        label="Entry requirements" publisher="Government of Montenegro" reviewed_on="2026-12-16"
+        url="https://www.gov.me/diplomatske-misije/strane-misije-u-crnoj-gori/svajcarska"/>
+  <link id="mg-eu-travel" passport_code="MG" category="general" group="eu_guidance"
+        label="Where to apply for a Schengen visa in Madagascar" publisher="EU Delegation to Madagascar" reviewed_on="2026-12-17"
+        url="https://www.eeas.europa.eu/madagascar/voyager-et-etudier_fr"/>
+  <link id="mk-mfa" passport_code="MK" category="general" group="passport_authority"
+        label="Check visa requirements by destination" publisher="North Macedonia Ministry of Foreign Affairs and Foreign Trade" reviewed_on="2026-12-16"
+        url="https://mfa.gov.mk/mk-MK/konzularni-uslugi/proveri-dali-ti-e-potrebna-viza"/>
+  <link id="mn-schengen" passport_code="MN" category="general" group="passport_authority"
+        label="Schengen visa applications and entry limits" publisher="Embassy of Mongolia in Hungary" reviewed_on="2026-12-17"
+        url="https://budapest.mfa.gov.mn/%D0%B2%D0%B8%D0%B7/"/>
+  <link id="mo-dsi" passport_code="MO" category="general" group="passport_authority"
+        label="Visa-free destinations for Macao SAR passports" publisher="Macao Identification Services Bureau" reviewed_on="2026-12-16"
+        url="https://www.dsi.gov.mo/en/visa"/>
+  <link id="mo-switzerland" passport_code="MO" category="additional" group="destination_guidance" destination_country_code="CH"
+        label="Macao SAR passports and travel documents" publisher="Swiss State Secretariat for Migration" reviewed_on="2026-12-16"
+        url="https://www.sem.admin.ch/en/list-of-visa-requirements"/>
+  <link id="mu-visas" passport_code="MU" category="general" group="passport_authority"
+        label="Visa requirements by destination (PDF)" publisher="Ministry of Foreign Affairs of Mauritius" reviewed_on="2026-12-16"
+        url="https://foreign.govmu.org/Documents/2025/Visa%20Information/VISA%20FOR%20WEBSITE%20updated%20on%2017NOV2025.pdf"/>
+  <link id="mx-spain" passport_code="MX" category="additional" group="passport_authority" destination_country_code="ES"
+        label="Tourism and Schengen travel" publisher="Embassy of Mexico in Spain" reviewed_on="2026-12-16"
+        url="https://embamex.sre.gob.mx/espana/turismo-espana"/>
+  <link id="my-denmark" passport_code="MY" category="bilateral" group="destination_guidance" destination_country_code="DK"
+        label="Visa-free stays under bilateral agreements" publisher="Danish Immigration Service" reviewed_on="2026-12-16"
+        url="https://nyidanmark.dk/en-GB/You-want-to-apply/Short-stay-visa/Visa-free-visits"/>
+  <link id="my-croatia" passport_code="MY" category="additional" group="passport_authority" destination_country_code="HR"
+        label="Entry requirements" publisher="Embassy of Malaysia in Croatia" reviewed_on="2026-12-16"
+        url="https://www.kln.gov.my/web/hrv_zagreb/requirement_malaysians"/>
+  <link id="ni-poland" passport_code="NI" category="bilateral" group="destination_guidance" destination_country_code="PL"
+        label="Applications to extend a visa-free stay" publisher="Polish Office for Foreigners" reviewed_on="2026-12-16"
+        url="https://www.mos.cudzoziemcy.gov.pl/en/categories-information/visas-movement-free/extension-of-the-period-of-permitted-visa-free-stay/"/>
+  <link id="nz-safetravel" passport_code="NZ" category="general" group="passport_authority"
+        label="Europe and the Schengen area" publisher="SafeTravel" reviewed_on="2026-12-16"
+        url="https://www.safetravel.govt.nz/destinations/europe-and-the-schengen-area"/>
+  <link id="nz-at-waiver" passport_code="NZ" category="bilateral" group="destination_guidance" destination_country_code="AT"
+        label="Bilateral visa waiver for short stays" publisher="Austrian Embassy in Canberra" reviewed_on="2026-12-16"
+        url="https://www.bmeia.gv.at/en/austrian-embassy-canberra/travelling-to-austria/entry-and-residence/how-to-apply"/>
+  <link id="nz-switzerland" passport_code="NZ" category="bilateral" group="destination_guidance" destination_country_code="CH"
+        label="Bilateral waiver conditions and entry formalities" publisher="Swiss Federal Department of Foreign Affairs" reviewed_on="2026-12-16"
+        url="https://www.schweiz-neuseeland.eda.admin.ch/en/entry-formalities-for-new-zealand-passport-holders-travelling-to-switzerland"/>
+  <link id="nz-de-waiver" passport_code="NZ" category="bilateral" group="destination_guidance" destination_country_code="DE"
+        label="Bilateral visa waiver for short stays" publisher="German Federal Foreign Office" reviewed_on="2026-12-16"
+        url="https://wellington.diplo.de/nz-en/service/1677534-1677534"/>
+  <link id="nz-denmark" passport_code="NZ" category="bilateral" group="destination_guidance" destination_country_code="DK"
+        label="Visa-free stays under bilateral agreements" publisher="Danish Immigration Service" reviewed_on="2026-12-16"
+        url="https://nyidanmark.dk/en-GB/You-want-to-apply/Short-stay-visa/Visa-free-visits"/>
+  <link id="pe-entry" passport_code="PE" category="general" group="passport_authority"
+        label="Entry requirements for visa-free travel in Europe" publisher="Ministry of Foreign Affairs of Peru" reviewed_on="2026-12-16"
+        url="https://www.gob.pe/100714-europa-sin-visa-requisitos-para-ingresar-sin-visa"/>
+  <link id="pe-stay" passport_code="PE" category="additional" group="passport_authority"
+        label="Calculating the duration of a stay in Europe" publisher="Ministry of Foreign Affairs of Peru" reviewed_on="2026-12-16"
+        url="https://www.gob.pe/100164-europa-sin-visa-calcular-tu-tiempo-de-permanencia-en-europa"/>
+  <link id="ph-netherlands" passport_code="PH" category="additional" group="passport_authority" destination_country_code="NL"
+        label="Short-stay visa requirements for Filipino citizens" publisher="Commission on Filipinos Overseas" reviewed_on="2026-12-17"
+        url="https://mais1.cfo.gov.ph/netherlands/"/>
+  <link id="pk-eu-documents" passport_code="PK" category="general" group="eu_guidance"
+        label="Supporting documents for short-stay visa applications in Pakistan (PDF)" publisher="European Commission" reviewed_on="2026-12-17"
+        url="https://www.eeas.europa.eu/sites/default/files/annex_iii_0.pdf"/>
+  <link id="pk-switzerland" passport_code="PK" category="additional" group="passport_authority" destination_country_code="CH"
+        label="Short-stay visas for Pakistani nationals" publisher="Ministry of Foreign Affairs of Pakistan" reviewed_on="2026-12-17"
+        url="https://mofa.gov.pk/visa-requirement-for-travelling-to-switzerland"/>
+  <link id="pw-visas" passport_code="PW" category="general" group="passport_authority"
+        label="Visa requirements for Palauan citizens (PDF)" publisher="Embassy of Palau" reviewed_on="2026-12-16"
+        url="https://www.palauembassy.org/wp-content/uploads/2018/06/Visa-requirements_Palauan-citizens-.pdf"/>
+  <link id="qa-norway" passport_code="QA" category="additional" group="passport_authority" destination_country_code="NO"
+        label="Entry visas for Qatari passport holders" publisher="Ministry of Foreign Affairs of Qatar" reviewed_on="2026-12-17"
+        url="https://mofa.gov.qa/en/qatar-and-the-world?country=no"/>
+  <link id="rs-nl-travel" passport_code="RS" category="additional" group="passport_authority" destination_country_code="NL"
+        label="Entry requirements" publisher="Ministry of Foreign Affairs of Serbia" reviewed_on="2026-12-16"
+        url="https://www.mfa.gov.rs/en/citizens/travel-abroad/visas-and-states-travel-advisory/netherlands"/>
+  <link id="ru-eu-multiple-entry" passport_code="RU" category="additional" group="eu_guidance"
+        label="Multiple-entry short-stay visa rules for Russian nationals living and applying in Russia (PDF)" publisher="European Commission" reviewed_on="2026-12-16"
+        url="https://home-affairs.ec.europa.eu/document/download/409a8179-9885-49f8-ab40-9c1a07b1f581_en?filename=Commission+implementing+decision+establishing+rules+on+the+issuing+of+multiple-entry+visas+to+Russian+nationals_en.pdf"/>
+  <link id="rw-eu-travel" passport_code="RW" category="general" group="eu_guidance"
+        label="Where to apply for a Schengen visa in Kigali" publisher="EU Delegation to Rwanda" reviewed_on="2026-12-17"
+        url="https://www.eeas.europa.eu/rwanda/travel-study_en"/>
+  <link id="sb-eu-waiver" passport_code="SB" category="additional" group="passport_authority"
+        label="Reciprocal EU visa waiver (see the MOU section)" publisher="Solomon Islands Immigration Division" reviewed_on="2026-12-16"
+        url="https://immigration.gov.sb/mutual-visa-eu/"/>
+  <link id="sc-eu-waiver" passport_code="SC" category="additional" group="eu_guidance"
+        label="EU–Seychelles short-stay visa waiver amendment" publisher="EUR-Lex" reviewed_on="2026-12-16"
+        url="https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=oj%3AJOL_2019_018_R_0010"/>
+  <link id="sg-denmark" passport_code="SG" category="bilateral" group="destination_guidance" destination_country_code="DK"
+        label="Visa-free stays under bilateral agreements" publisher="Danish Immigration Service" reviewed_on="2026-12-16"
+        url="https://nyidanmark.dk/en-GB/You-want-to-apply/Short-stay-visa/Visa-free-visits"/>
+  <link id="sg-germany-travel" passport_code="SG" category="additional" group="passport_authority" destination_country_code="DE"
+        label="Travel advice" publisher="Singapore Ministry of Foreign Affairs" reviewed_on="2026-12-16"
+        url="https://www.mfa.gov.sg/travelling-overseas/travel-advisories-notices-and-visa-information/germany/"/>
+  <link id="sm-ees" passport_code="SM" category="additional" group="eu_guidance"
+        label="Exemptions from the Entry/Exit System (EES)" publisher="European Union" reviewed_on="2026-12-16"
+        url="https://travel-europe.europa.eu/en/ees/to-whom-does-ees-not-apply"/>
+  <link id="st-eu-travel" passport_code="ST" category="general" group="eu_guidance"
+        label="Schengen visas for citizens of São Tomé and Príncipe" publisher="EU Delegation to Gabon and São Tomé and Príncipe" reviewed_on="2026-12-17"
+        url="https://www.eeas.europa.eu/gabon/travel-study_en"/>
+  <link id="td-eu-travel" passport_code="TD" category="general" group="eu_guidance"
+        label="Schengen visa applications in Chad" publisher="EU Delegation to Chad" reviewed_on="2026-12-17"
+        url="https://www.eeas.europa.eu/delegations/tchad/voyager-et-%C3%A9tudier-0_fr"/>
+  <link id="th-eu-travel" passport_code="TH" category="general" group="eu_guidance"
+        label="Travel to Europe and visa requirements" publisher="EU Delegation to Thailand" reviewed_on="2026-12-16"
+        url="https://www.eeas.europa.eu/delegations/thailand/travelling-europe_en"/>
+  <link id="th-germany" passport_code="TH" category="additional" group="passport_authority" destination_country_code="DE"
+        label="Short visits and Schengen visa applications" publisher="Royal Thai Consulate-General in Munich" reviewed_on="2026-12-16"
+        url="https://munich.thaiembassy.org/th/content/%E0%B8%82%E0%B9%89%E0%B8%AD%E0%B9%81%E0%B8%99%E0%B8%B0%E0%B8%99%E0%B8%B3%E0%B8%AA%E0%B8%B3%E0%B8%AB%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%9C%E0%B8%B9%E0%B9%89%E0%B9%80%E0%B8%94%E0%B8%B4%E0%B8%99%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%A1%E0%B8%B2%E0%B9%80%E0%B8%A2%E0%B8%AD%E0%B8%A3%E0%B8%A1%E0%B8%99%E0%B8%B5?cate=5fec2a9f5d351312b84aae42"/>
+  <link id="tl-eu-waiver" passport_code="TL" category="additional" group="passport_authority"
+        label="EU short-stay visa waiver agreement (PDF, page 8)" publisher="Timor-Leste Ministry of Justice" reviewed_on="2026-12-16"
+        url="https://mj.gov.tl/jornal/public/docs/2015/serie_1/SERIE_I_NO_29.pdf"/>
+  <link id="tr-eu-travel" passport_code="TR" category="general" group="eu_guidance"
+        label="Schengen visa applications in Türkiye" publisher="EU Delegation to Türkiye" reviewed_on="2026-12-16"
+        url="https://www.eeas.europa.eu/delegations/t%C3%BCrkiye/visa_en"/>
+  <link id="tr-germany" passport_code="TR" category="additional" group="passport_authority" destination_country_code="DE"
+        label="Entry requirements by passport type" publisher="Ministry of Foreign Affairs of Türkiye" reviewed_on="2026-12-16"
+        url="https://www.mfa.gov.tr/almanya-seyahat-edecek-turk-vatandaslarinin-dikkatine.tr.mfa"/>
+  <link id="tr-multiple-entry" passport_code="TR" category="additional" group="eu_guidance"
+        label="Multiple-entry rules for Turkish nationals living and applying in Türkiye" publisher="EU Delegation to Türkiye" reviewed_on="2026-12-17"
+        url="https://www.eeas.europa.eu/delegations/t%C3%BCrkiye/more-favourable-visa-rules-turkish-citizens-applying-schengen-visas_en"/>
+  <link id="tw-consular" passport_code="TW" category="general" group="passport_authority"
+        label="Visa-free destinations and Schengen travel advice" publisher="Bureau of Consular Affairs" reviewed_on="2026-12-16"
+        url="https://www.boca.gov.tw/cp-37-220-9f130-2.html"/>
+  <link id="ua-eu-biometric" passport_code="UA" category="general" group="eu_guidance"
+        label="Visa-free travel with a Ukrainian biometric passport" publisher="European Commission" reviewed_on="2026-12-16"
+        url="https://home-affairs.ec.europa.eu/policies/international-affairs/engagement-partner-countries/eastern-partnership/visa-liberalisation-moldova-ukraine-georgia-and-armenia_en"/>
+  <link id="us-state" passport_code="US" category="general" group="passport_authority"
+        label="U.S. travelers in Europe" publisher="U.S. Department of State" reviewed_on="2026-12-16"
+        url="https://travel.state.gov/en/international-travel/planning/guidance/europe.html"/>
+  <link id="us-denmark" passport_code="US" category="bilateral" group="destination_guidance" destination_country_code="DK"
+        label="Visa-free stays under bilateral agreements" publisher="Danish Immigration Service" reviewed_on="2026-12-16"
+        url="https://nyidanmark.dk/en-GB/You-want-to-apply/Short-stay-visa/Visa-free-visits"/>
+  <link id="uy-poland" passport_code="UY" category="bilateral" group="destination_guidance" destination_country_code="PL"
+        label="Applications to extend a visa-free stay" publisher="Polish Office for Foreigners" reviewed_on="2026-12-16"
+        url="https://www.mos.cudzoziemcy.gov.pl/en/categories-information/visas-movement-free/extension-of-the-period-of-permitted-visa-free-stay/"/>
+  <link id="vu-visa-exemption" passport_code="VU" category="additional" group="eu_guidance"
+        label="End of the visa exemption for Vanuatu citizens" publisher="Council of the European Union" reviewed_on="2026-12-17"
+        url="https://www.consilium.europa.eu/en/press/press-releases/2024/12/12/vanuatu-council-ends-visa-exemption/"/>
+  <link id="ws-visas" passport_code="WS" category="general" group="passport_authority"
+        label="Visa requirements for Samoan citizens (2021, PDF)" publisher="Samoa Ministry of Foreign Affairs and Trade" reviewed_on="2026-12-16"
+        url="https://www.mfat.gov.ws/wp-content/uploads/2021/07/Visa-Requirement-for-Samoan-Citizens-2-March-2021.pdf"/>
+  <link id="xk-eu" passport_code="XK" category="general" group="passport_authority"
+        label="Visa-free travel questions and answers" publisher="Government of Kosovo" reviewed_on="2026-12-16"
+        url="https://integrimievropian.rks-gov.net/cka-eshte-liberalizimi-i-vizave/"/>
+  <link id="zm-eu-travel" passport_code="ZM" category="general" group="eu_guidance"
+        label="Schengen visas for Zambian citizens" publisher="EU Delegation to Zambia" reviewed_on="2026-12-17"
+        url="https://www.eeas.europa.eu/zambia/Travel-to-Europe_en"/>
+</links>

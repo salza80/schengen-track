@@ -110,6 +110,19 @@ class User < ApplicationRecord
     end
   end
 
+  GUEST_ACTIVITY_INTERVAL = 24.hours
+
+  def record_guest_activity
+    return unless guest?
+
+    now = Time.current
+    cutoff = now - GUEST_ACTIVITY_INTERVAL
+    return if updated_at > cutoff
+
+    # Recheck in SQL so simultaneous requests with stale copies only write once.
+    User.where(id: id, guest: true, updated_at: ..cutoff).update_all(updated_at: now)
+  end
+
   def is_guest?
     self.guest
   end

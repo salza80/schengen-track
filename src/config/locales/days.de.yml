@@ -28,7 +28,6 @@ de:
     next_entry_options: Nächste Einreisedaten nach der 90/180-Tage-Regel
     no_visits_this_year: Keine Besuche im Jahr %{year}
     overstay_tooltip: Sie haben die 90/180-Tage-Regel überschritten
-    page_description: Nutzen Sie diesen interaktiven Schengen-Kalender, um Reisen zu erfassen, Ihr rollierendes 90/180-Tage-Kontingent zu berechnen und weitere Reisen zu planen.
     page_title: Schengen 90/180-Tage-Rechner
     reentry_caution: Sie haben im vergangenen Jahr eine Überschreitung der Aufenthaltsdauer erfasst. Klären Sie dies vor einer erneuten Einreise mit den Behörden.
     refresh_error: Der Kalender konnte nicht aktualisiert werden. Versuchen Sie es erneut, um die neuesten Ergebnisse anzuzeigen.

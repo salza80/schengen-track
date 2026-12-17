@@ -1,9 +1,7 @@
 # The passport namespace is independent of trip destinations, even for shared codes.
 class PassportCatalog
-  OFFICIAL_GUIDANCE_URL = 'https://home-affairs.ec.europa.eu/policies/schengen/schengen-visas/eu-visa-policy_en'.freeze
-
   Entry = Data.define(:code, :name, :requirement, :freedom_of_movement, :conditions,
-                      :legacy_code, :source, :reviewed_on, :guide_slug) do
+                      :legacy_code, :source_id, :source, :reviewed_on, :guide_slug, :guidance) do
     alias localized_name name
 
     def guide_nationality_plural
@@ -48,6 +46,10 @@ class PassportCatalog
   class << self
     def all(locale: I18n.locale)
       catalog(locale).fetch(:all)
+    end
+
+    def official_guidance_url
+      CountryCatalog.payload(:en).fetch('eu_visa_policy')
     end
 
     def revision

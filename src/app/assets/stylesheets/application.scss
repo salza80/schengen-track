@@ -247,6 +247,11 @@ summary:focus-visible {
     i {
       font-size: 0.8rem;
     }
+
+    .fa-facebook {
+      color: #1877f2;
+      font-size: 1.15rem;
+    }
   }
 
   .language-selector-wrapper {
@@ -1264,4 +1269,42 @@ nav.page-sidebar {
       }
     }
   }
+}
+
+.install-action:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+}
+
+.site-header .install-action {
+  color: $brand-blue;
+  font-size: 0.95rem;
+
+  @media (min-width: $header-expanded-breakpoint) and (max-width: ($header-full-breakpoint - 1px)) {
+    min-width: 44px;
+    padding-inline: 0.5rem;
+    span { display: none; }
+  }
+
+  @media (max-width: ($header-expanded-breakpoint - 1px)) {
+    justify-content: flex-start;
+    margin-bottom: 0.5rem;
+  }
+}
+
+#install-help {
+  width: min(28rem, 92vw);
+  max-height: 90dvh;
+  background: $white;
+  color: $brand-ink;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid $brand-line;
+  border-radius: 1rem;
+
+  &::backdrop { background: rgba($brand-navy, 0.5); }
+  p, dd { color: $brand-muted; }
+  dd { margin: 0.25rem 0 1rem; }
 }

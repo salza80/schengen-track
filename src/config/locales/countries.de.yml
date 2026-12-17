@@ -4,8 +4,8 @@ de:
   AD_nationality: Andorraner
   AD_nationality_plural: Andorraner
   AE_name: Vereinigte Arabische Emirate
-  AE_nationality: Emirianer
-  AE_nationality_plural: Emirianer
+  AE_nationality: Staatsangehöriger der Vereinigten Arabischen Emirate
+  AE_nationality_plural: Staatsangehörige der Vereinigten Arabischen Emirate
   AF_name: Afghanistan
   AF_nationality: Afghane
   AF_nationality_plural: Afghanen
@@ -31,8 +31,8 @@ de:
   AR_nationality: Argentinier
   AR_nationality_plural: Argentinier
   AS_name: Amerikanisch-Samoa
-  AS_nationality: Samoaner
-  AS_nationality_plural: Samoaner
+  AS_nationality: Amerikanisch-Samoaner
+  AS_nationality_plural: Amerikanisch-Samoaner
   AT_name: Österreich
   AT_nationality: Österreicher
   AT_nationality_plural: Österreicher
@@ -43,8 +43,8 @@ de:
   AW_nationality: Aruber
   AW_nationality_plural: Aruber
   AX_name: Åland-Inseln
-  AX_nationality: Alandbewohner
-  AX_nationality_plural: Alandbewohner
+  AX_nationality: Åländer
+  AX_nationality_plural: Åländer
   AZ_name: Aserbaidschan
   AZ_nationality: Aserbaidschaner
   AZ_nationality_plural: Aserbaidschaner
@@ -94,8 +94,8 @@ de:
   BR_nationality: Brasilianer
   BR_nationality_plural: Brasilianer
   BS_name: Bahamas
-  BS_nationality: Bahameese
-  BS_nationality_plural: Bahameese
+  BS_nationality: Bahamaer
+  BS_nationality_plural: Bahamaer
   BT_name: Bhutan
   BT_nationality: Bhutaner
   BT_nationality_plural: Bhutaner
@@ -105,9 +105,9 @@ de:
   BW_name: Botsuana
   BW_nationality: Botsuaner
   BW_nationality_plural: Botsuaner
-  BY_name: Weißrussland
-  BY_nationality: Weißrussischer
-  BY_nationality_plural: Weißrussen
+  BY_name: Belarus
+  BY_nationality: Belarusse
+  BY_nationality_plural: Belarussen
   BZ_name: Belize
   BZ_nationality: Belizer
   BZ_nationality_plural: Belizer
@@ -119,13 +119,13 @@ de:
   CC_nationality_plural: Kokosinsulaner
   CD_name: Demokratische Republik Kongo
   CD_nationality: Kongolese
-  CD_nationality_plural: Kongolese
+  CD_nationality_plural: Kongolesen
   CF_name: Zentralafrikanische Republik
   CF_nationality: Zentralafrikaner
   CF_nationality_plural: Zentralafrikaner
   CG_name: Republik Kongo
   CG_nationality: Kongolese
-  CG_nationality_plural: Kongolese
+  CG_nationality_plural: Kongolesen
   CH_name: Schweiz
   CH_nationality: Schweizer
   CH_nationality_plural: Schweizer
@@ -178,8 +178,8 @@ de:
   DK_nationality: Däne
   DK_nationality_plural: Dänen
   DM_name: Dominica
-  DM_nationality: Dominikaner
-  DM_nationality_plural: Dominikaner
+  DM_nationality: Dominicaner
+  DM_nationality_plural: Dominicaner
   DO_name: Dominikanische Republik
   DO_nationality: Dominikaner
   DO_nationality_plural: Dominikaner
@@ -241,8 +241,8 @@ de:
   GF_nationality: Französisch-Guianer
   GF_nationality_plural: Französisch-Guianer
   GG_name: Guernsey
-  GG_nationality: Kanalinsulaner
-  GG_nationality_plural: Kanalinsulaner
+  GG_nationality: Einwohner von Guernsey
+  GG_nationality_plural: Einwohner von Guernsey
   GH_name: Ghana
   GH_nationality: Ghanaer
   GH_nationality_plural: Ghanaer
@@ -277,11 +277,11 @@ de:
   GU_nationality: Guamanianer
   GU_nationality_plural: Guamanianer
   GW_name: Guinea-Bissau
-  GW_nationality: Guineer
-  GW_nationality_plural: Guineer
+  GW_nationality: Guinea-Bissauer
+  GW_nationality_plural: Guinea-Bissauer
   GY_name: Guyana
-  GY_nationality: Guyanese
-  GY_nationality_plural: Guyanese
+  GY_nationality: Guyaner
+  GY_nationality_plural: Guyaner
   HK_name: Hongkong
   HK_nationality: Hongkonger
   HK_nationality_plural: Hongkonger
@@ -299,13 +299,13 @@ de:
   HT_nationality_plural: Haitianer
   HU_name: Ungarn
   HU_nationality: Ungar
-  HU_nationality_plural: Hungarians
+  HU_nationality_plural: Ungarn
   ID_name: Indonesien
   ID_nationality: Indonesier
-  ID_nationality_plural: Indonesians
+  ID_nationality_plural: Indonesier
   IE_name: Irland
   IE_nationality: Ire
-  IE_nationality_plural: Irish
+  IE_nationality_plural: Iren
   IL_name: Israel
   IL_nationality: Israeli
   IL_nationality_plural: Israelis
@@ -314,42 +314,43 @@ de:
   IM_nationality_plural: Manx
   IN_name: Indien
   IN_nationality: Inder
-  IN_nationality_plural: Indians
+  IN_nationality_plural: Inder
   IO_name: Britisches Territorium im Indischen Ozean
   IO_nationality: Britischer Territoriumsbewohner im Indischen Ozean
   IO_nationality_plural: Britische Territoriumsbewohner im Indischen Ozean
   IQ_name: Irak
   IQ_nationality: Iraker
-  IQ_nationality_plural: Iraqis
+  IQ_nationality_plural: Iraker
   IR_name: Iran
   IR_nationality: Iraner
-  IR_nationality_plural: Iranians
+  IR_nationality_plural: Iraner
   IS_name: Island
   IS_nationality: Isländer
-  IS_nationality_plural: Icelanders
+  IS_nationality_plural: Isländer
   IT_name: Italien
   IT_nationality: Italiener
-  IT_nationality_plural: Italians
+  IT_nationality_plural: Italiener
   JE_name: Jersey
-  JE_nationality: Kanalinsulaner
-  JE_nationality_plural: Kanalinsulaner
+  JE_nationality: Einwohner von Jersey
+  JE_nationality_plural: Einwohner von Jersey
   JM_name: Jamaika
   JM_nationality: Jamaikaner
-  JM_nationality_plural: Jamaicans
+  JM_nationality_plural: Jamaikaner
   JO_name: Jordanien
   JO_nationality: Jordanier
-  JO_nationality_plural: Jordanians
+  JO_nationality_plural: Jordanier
   JP_name: Japan
   JP_nationality: Japaner
-  JP_nationality_plural: Japanese
+  JP_nationality_plural: Japaner
   KE_name: Kenia
   KE_nationality: Kenianer
-  KE_nationality_plural: Kenyans
+  KE_nationality_plural: Kenianer
   KG_name: Kirgisistan
   KG_nationality: Kirgise
-  KG_nationality_plural: Kyrgyzstanis
+  KG_nationality_plural: Kirgisen
   KH_name: Kambodscha
   KH_nationality: Kambodschaner
+  KH_nationality_plural: Kambodschaner
   KI_name: Kiribati
   KI_nationality: Kiribatier
   KI_nationality_plural: Kiribatier
@@ -364,388 +365,388 @@ de:
   KP_nationality_plural: Nordkoreaner
   KR_name: Südkorea
   KR_nationality: Südkoreaner
-  KR_nationality_plural: South Koreans
+  KR_nationality_plural: Südkoreaner
   KW_name: Kuwait
   KW_nationality: Kuwaiti
   KW_nationality_plural: Kuwaitis
   KY_name: Kaimaninseln
   KY_nationality: Caymaner
-  KY_nationality_plural: Caymanians
+  KY_nationality_plural: Caymaner
   KZ_name: Kasachstan
   KZ_nationality: Kasache
-  KZ_nationality_plural: Kazakhstanis
+  KZ_nationality_plural: Kasachen
   LA_name: Laos
   LA_nationality: Laote
-  LA_nationality_plural: Laotians
+  LA_nationality_plural: Laoten
   LB_name: Libanon
   LB_nationality: Libanese
-  LB_nationality_plural: Lebanese
+  LB_nationality_plural: Libanesen
   LC_name: St. Lucia
   LC_nationality: Saint-Lucianer
-  LC_nationality_plural: Saint Lucians
+  LC_nationality_plural: Saint-Lucianer
   LI_name: Liechtenstein
   LI_nationality: Liechtensteiner
-  LI_nationality_plural: Liechtensteiners
+  LI_nationality_plural: Liechtensteiner
   LK_name: Sri Lanka
   LK_nationality: Sri-Lanker
-  LK_nationality_plural: Sri Lankans
+  LK_nationality_plural: Sri-Lanker
   LR_name: Liberia
   LR_nationality: Liberianer
-  LR_nationality_plural: Liberians
+  LR_nationality_plural: Liberianer
   LS_name: Lesotho
   LS_nationality: Mosotho
-  LS_nationality_plural: Mosotho
+  LS_nationality_plural: Basotho
   LT_name: Litauen
   LT_nationality: Litauer
-  LT_nationality_plural: Lithuanians
+  LT_nationality_plural: Litauer
   LU_name: Luxemburg
   LU_nationality: Luxemburger
-  LU_nationality_plural: Luxembourgers
+  LU_nationality_plural: Luxemburger
   LV_name: Lettland
   LV_nationality: Lette
-  LV_nationality_plural: Latvians
+  LV_nationality_plural: Letten
   LY_name: Libyen
   LY_nationality: Libyer
-  LY_nationality_plural: Libyans
+  LY_nationality_plural: Libyer
   MA_name: Marokko
   MA_nationality: Marokkaner
-  MA_nationality_plural: Moroccans
+  MA_nationality_plural: Marokkaner
   MC_name: Monaco
   MC_nationality: Monegasse
-  MC_nationality_plural: Monacans
+  MC_nationality_plural: Monegassen
   MD_name: Moldawien
   MD_nationality: Moldauer
-  MD_nationality_plural: Moldovans
+  MD_nationality_plural: Moldauer
   ME_name: Montenegro
   ME_nationality: Montenegriner
-  ME_nationality_plural: Montenegrins
+  ME_nationality_plural: Montenegriner
   MF_name: Saint-Martin
   MF_nationality: Saint-Martiner
   MF_nationality_plural: Saint-Martiner
   MG_name: Madagaskar
   MG_nationality: Madagasse
-  MG_nationality_plural: Malagasies
+  MG_nationality_plural: Madagassen
   MH_name: Marshallinseln
   MH_nationality: Marshallinsulaner
-  MH_nationality_plural: Marshallese
+  MH_nationality_plural: Marshallinsulaner
   MK_name: Nordmazedonien
   MK_nationality: Mazedonier
-  MK_nationality_plural: Macedonians
+  MK_nationality_plural: Mazedonier
   ML_name: Mali
   ML_nationality: Malier
-  ML_nationality_plural: Malians
+  ML_nationality_plural: Malier
   MM_name: Myanmar
-  MM_nationality: Burmese
-  MM_nationality_plural: Burmese
+  MM_nationality: Myanmarer
+  MM_nationality_plural: Myanmarer
   MN_name: Mongolei
   MN_nationality: Mongole
-  MN_nationality_plural: Mongolians
+  MN_nationality_plural: Mongolen
   MO_name: Macau
-  MO_nationality: Macanese
-  MO_nationality_plural: Macanese
+  MO_nationality: Einwohner von Macau
+  MO_nationality_plural: Einwohner von Macau
   MP_name: Nördliche Marianen
   MP_nationality: Nördliche Marianenbewohner
-  MP_nationality_plural: Northern Mariana Islanders
+  MP_nationality_plural: Nördliche Marianenbewohner
   MQ_name: Martinique
   MQ_nationality: Martinicaner
-  MQ_nationality_plural: Martinicans
+  MQ_nationality_plural: Martinicaner
   MR_name: Mauretanien
   MR_nationality: Mauretanier
-  MR_nationality_plural: Mauritanians
+  MR_nationality_plural: Mauretanier
   MS_name: Montserrat
   MS_nationality: Montserrater
-  MS_nationality_plural: Montserratians
+  MS_nationality_plural: Montserrater
   MT_name: Malta
   MT_nationality: Malteser
-  MT_nationality_plural: Maltese
+  MT_nationality_plural: Malteser
   MU_name: Mauritius
   MU_nationality: Mauritier
-  MU_nationality_plural: Mauritians
+  MU_nationality_plural: Mauritier
   MV_name: Malediven
   MV_nationality: Malediver
-  MV_nationality_plural: Maldivians
+  MV_nationality_plural: Malediver
   MW_name: Malawi
   MW_nationality: Malawier
-  MW_nationality_plural: Malawians
+  MW_nationality_plural: Malawier
   MX_name: Mexiko
   MX_nationality: Mexikaner
-  MX_nationality_plural: Mexicans
+  MX_nationality_plural: Mexikaner
   MY_name: Malaysia
-  MY_nationality: Malayer
-  MY_nationality_plural: Malaysians
+  MY_nationality: Malaysier
+  MY_nationality_plural: Malaysier
   MZ_name: Mosambik
   MZ_nationality: Mosambikaner
-  MZ_nationality_plural: Mozambicans
+  MZ_nationality_plural: Mosambikaner
   NA_name: Namibia
   NA_nationality: Namibier
-  NA_nationality_plural: Namibians
+  NA_nationality_plural: Namibier
   NC_name: Neukaledonien
   NC_nationality: Neukaledonier
-  NC_nationality_plural: New Caledonians
+  NC_nationality_plural: Neukaledonier
   NE_name: Niger
-  NE_nationality: Nigerianer
-  NE_nationality_plural: Nigerians
+  NE_nationality: Nigrer
+  NE_nationality_plural: Nigrer
   NF_name: Norfolkinsel
   NF_nationality: Norfolkinsulaner
-  NF_nationality_plural: Norfolk Islanders
+  NF_nationality_plural: Norfolkinsulaner
   NG_name: Nigeria
   NG_nationality: Nigerianer
-  NG_nationality_plural: Nigerians
+  NG_nationality_plural: Nigerianer
   NI_name: Nicaragua
   NI_nationality: Nicaraguaner
-  NI_nationality_plural: Nicaraguans
+  NI_nationality_plural: Nicaraguaner
   NL_name: Niederlande
   NL_nationality: Niederländer
-  NL_nationality_plural: Dutch
+  NL_nationality_plural: Niederländer
   NO_name: Norwegen
   NO_nationality: Norweger
-  NO_nationality_plural: Norwegians
+  NO_nationality_plural: Norweger
   NP_name: Nepal
   NP_nationality: Nepalese
-  NP_nationality_plural: Nepalese
+  NP_nationality_plural: Nepalesen
   NR_name: Nauru
   NR_nationality: Nauruer
-  NR_nationality_plural: Nauruans
+  NR_nationality_plural: Nauruer
   NU_name: Niue
   NU_nationality: Niueaner
-  NU_nationality_plural: Niueans
+  NU_nationality_plural: Niueaner
   NZ_name: Neuseeland
   NZ_nationality: Neuseeländer
-  NZ_nationality_plural: New Zealanders
+  NZ_nationality_plural: Neuseeländer
   OM_name: Oman
   OM_nationality: Omaner
-  OM_nationality_plural: Omanis
+  OM_nationality_plural: Omaner
   PA_name: Panama
   PA_nationality: Panamenser
-  PA_nationality_plural: Panamanians
+  PA_nationality_plural: Panamenser
   PE_name: Peru
   PE_nationality: Peruaner
-  PE_nationality_plural: Peruvians
+  PE_nationality_plural: Peruaner
   PF_name: Französisch-Polynesien
   PF_nationality: Französisch-Polynesier
-  PF_nationality_plural: French Polynesians
+  PF_nationality_plural: Französisch-Polynesier
   PG_name: Papua-Neuguinea
   PG_nationality: Papua-Neuguineer
-  PG_nationality_plural: Papua New Guineans
+  PG_nationality_plural: Papua-Neuguineer
   PH_name: Philippinen
   PH_nationality: Filipino
   PH_nationality_plural: Filipinos
   PK_name: Pakistan
-  PK_nationality: Pakistani
-  PK_nationality_plural: Pakistanis
+  PK_nationality: Pakistaner
+  PK_nationality_plural: Pakistaner
   PL_name: Polen
   PL_nationality: Pole
-  PL_nationality_plural: Poles
+  PL_nationality_plural: Polen
   PM_name: Saint-Pierre und Miquelon
   PM_nationality: Saint-Pierrais
   PM_nationality_plural: Saint-Pierrais
   PN_name: Pitcairninseln
   PN_nationality: Pitcairninsulaner
-  PN_nationality_plural: Pitcairn Islanders
+  PN_nationality_plural: Pitcairninsulaner
   PR_name: Puerto Rico
   PR_nationality: Puerto Ricaner
-  PR_nationality_plural: Puerto Ricans
+  PR_nationality_plural: Puerto Ricaner
   PS_name: Palästinensische Gebiete
   PS_nationality: Palästinenser
-  PS_nationality_plural: Palestinians
+  PS_nationality_plural: Palästinenser
   PT_name: Portugal
   PT_nationality: Portugiese
-  PT_nationality_plural: Portuguese
+  PT_nationality_plural: Portugiesen
   PW_name: Palau
   PW_nationality: Palauer
-  PW_nationality_plural: Palauans
+  PW_nationality_plural: Palauer
   PY_name: Paraguay
   PY_nationality: Paraguayer
-  PY_nationality_plural: Paraguayans
+  PY_nationality_plural: Paraguayer
   QA_name: Katar
   QA_nationality: Katarer
-  QA_nationality_plural: Qataris
+  QA_nationality_plural: Katarer
   RE_name: Réunion
   RE_nationality: Réunioner
   RE_nationality_plural: Réunioner
   RO_name: Rumänien
   RO_nationality: Rumäne
-  RO_nationality_plural: Romanians
+  RO_nationality_plural: Rumänen
   RS_name: Serbien
   RS_nationality: Serbe
-  RS_nationality_plural: Serbs
+  RS_nationality_plural: Serben
   RU_name: Russland
   RU_nationality: Russe
-  RU_nationality_plural: Russians
+  RU_nationality_plural: Russen
   RW_name: Ruanda
   RW_nationality: Ruander
-  RW_nationality_plural: Rwandans
+  RW_nationality_plural: Ruander
   SA_name: Saudi-Arabien
   SA_nationality: Saudi-Araber
-  SA_nationality_plural: Saudis
+  SA_nationality_plural: Saudi-Araber
   SB_name: Salomonen
   SB_nationality: Salomonenbewohner
-  SB_nationality_plural: Solomon Islanders
+  SB_nationality_plural: Salomonenbewohner
   SC_name: Seychellen
-  SC_nationality: Seychellois
-  SC_nationality_plural: Seychellois
+  SC_nationality: Seycheller
+  SC_nationality_plural: Seycheller
   SD_name: Sudan
   SD_nationality: Sudanese
-  SD_nationality_plural: Sudanese
+  SD_nationality_plural: Sudanesen
   SE_name: Schweden
   SE_nationality: Schwede
-  SE_nationality_plural: Swedes
+  SE_nationality_plural: Schweden
   SG_name: Singapur
   SG_nationality: Singapurer
-  SG_nationality_plural: Singaporeans
+  SG_nationality_plural: Singapurer
   SH_name: St. Helena
   SH_nationality: Saint-Helenianer
-  SH_nationality_plural: Saint Helenians
+  SH_nationality_plural: Saint-Helenianer
   SI_name: Slowenien
   SI_nationality: Slowene
-  SI_nationality_plural: Slovenes
+  SI_nationality_plural: Slowenen
   SJ_name: Spitzbergen und Jan Mayen
   SJ_nationality: Svalbard-Bewohner
   SJ_nationality_plural: Svalbard-Bewohner
   SK_name: Slowakei
   SK_nationality: Slowake
-  SK_nationality_plural: Slovaks
+  SK_nationality_plural: Slowaken
   SL_name: Sierra Leone
   SL_nationality: Sierra-Leoner
-  SL_nationality_plural: Sierra Leoneans
+  SL_nationality_plural: Sierra-Leoner
   SM_name: San Marino
   SM_nationality: San-Marinese
-  SM_nationality_plural: San Marinese
+  SM_nationality_plural: San-Marinesen
   SN_name: Senegal
   SN_nationality: Senegalese
-  SN_nationality_plural: Senegalese
+  SN_nationality_plural: Senegalesen
   SO_name: Somalia
   SO_nationality: Somalier
-  SO_nationality_plural: Somalis
+  SO_nationality_plural: Somalier
   SR_name: Suriname
   SR_nationality: Surinamer
-  SR_nationality_plural: Surinamese
+  SR_nationality_plural: Surinamer
   SS_name: Südsudan
-  SS_nationality: Sudanese
-  SS_nationality_plural: Sudanese
+  SS_nationality: Südsudanese
+  SS_nationality_plural: Südsudanesen
   ST_name: São Tomé und Príncipe
   ST_nationality: São-Toméer
-  ST_nationality_plural: São Toméans
+  ST_nationality_plural: São-Toméer
   SV_name: El Salvador
   SV_nationality: Salvadorianer
-  SV_nationality_plural: Salvadorans
+  SV_nationality_plural: Salvadorianer
   SX_name: Sint Maarten
   SX_nationality: Sint-Maarten-Insulaner
   SX_nationality_plural: Sint-Maarten-Insulaner
   SY_name: Syrien
   SY_nationality: Syrer
-  SY_nationality_plural: Syrians
+  SY_nationality_plural: Syrer
   SZ_name: Eswatini
   SZ_nationality: Swasi
-  SZ_nationality_plural: Swazis
+  SZ_nationality_plural: Swasi
   TC_name: Turks- und Caicosinseln
   TC_nationality: Turks- und Caicosinsulaner
-  TC_nationality_plural: Turks and Caicos Islanders
+  TC_nationality_plural: Turks- und Caicosinsulaner
   TD_name: Tschad
   TD_nationality: Tschader
-  TD_nationality_plural: Chadians
+  TD_nationality_plural: Tschader
   TF_name: Französische Süd- und Antarktisgebiete
   TF_nationality: Französischer Süd-Territoriumsbewohner
-  TF_nationality_plural: Französische Süd-Territoriumsbewohner
+  TF_nationality_plural: Französischer Süd-Territoriumsbewohner
   TG_name: Togo
   TG_nationality: Togoer
-  TG_nationality_plural: Togolese
+  TG_nationality_plural: Togoer
   TH_name: Thailand
   TH_nationality: Thailänder
-  TH_nationality_plural: Thais
+  TH_nationality_plural: Thailänder
   TJ_name: Tadschikistan
-  TJ_nationality: Tadschik
-  TJ_nationality_plural: Tajiks
+  TJ_nationality: Tadschike
+  TJ_nationality_plural: Tadschiken
   TK_name: Tokelau
   TK_nationality: Tokelauer
-  TK_nationality_plural: Tokelauans
+  TK_nationality_plural: Tokelauer
   TL_name: Osttimor
   TL_nationality: Osttimorese
-  TL_nationality_plural: East Timorese
+  TL_nationality_plural: Osttimoresen
   TM_name: Turkmenistan
-  TM_nationality: Turkmen
-  TM_nationality_plural: Turkmen
+  TM_nationality: Turkmene
+  TM_nationality_plural: Turkmenen
   TN_name: Tunesien
   TN_nationality: Tunesier
-  TN_nationality_plural: Tunisians
+  TN_nationality_plural: Tunesier
   TO_name: Tonga
   TO_nationality: Tonganer
-  TO_nationality_plural: Tongans
+  TO_nationality_plural: Tonganer
   TR_name: Türkei
   TR_nationality: Türke
-  TR_nationality_plural: Turks
+  TR_nationality_plural: Türken
   TT_name: Trinidad und Tobago
   TT_nationality: Trinidadianer
-  TT_nationality_plural: Trinidadians
+  TT_nationality_plural: Trinidadianer
   TV_name: Tuvalu
   TV_nationality: Tuvaluer
-  TV_nationality_plural: Tuvaluans
+  TV_nationality_plural: Tuvaluer
   TW_name: Taiwan
-  TW_nationality: Taiwanese
-  TW_nationality_plural: Taiwanese
+  TW_nationality: Taiwaner
+  TW_nationality_plural: Taiwaner
   TZ_name: Tansania
   TZ_nationality: Tansanier
-  TZ_nationality_plural: Tanzanians
+  TZ_nationality_plural: Tansanier
   UA_name: Ukraine
   UA_nationality: Ukrainer
-  UA_nationality_plural: Ukrainians
+  UA_nationality_plural: Ukrainer
   UG_name: Uganda
   UG_nationality: Ugander
-  UG_nationality_plural: Ugandans
-  UM_name: United States Minor Outlying Islands
+  UG_nationality_plural: Ugander
+  UM_name: Amerikanische Überseeinseln
   UM_nationality: US-Außeninsulaner
   UM_nationality_plural: US-Außeninsulaner
   US_name: Vereinigte Staaten
   US_nationality: Amerikaner
-  US_nationality_plural: Americans
+  US_nationality_plural: Amerikaner
   UY_name: Uruguay
   UY_nationality: Uruguayer
-  UY_nationality_plural: Uruguayans
+  UY_nationality_plural: Uruguayer
   UZ_name: Usbekistan
   UZ_nationality: Usbeke
-  UZ_nationality_plural: Uzbeks
+  UZ_nationality_plural: Usbeken
   VA_name: Vatikanstadt
   VA_nationality: Vatikaner
-  VA_nationality_plural: Vatican Citizens
+  VA_nationality_plural: Vatikaner
   VC_name: St. Vincent und die Grenadinen
   VC_nationality: Saint-Vincentianer
-  VC_nationality_plural: Saint Vincentians
+  VC_nationality_plural: Saint-Vincentianer
   VE_name: Venezuela
   VE_nationality: Venezuelaner
-  VE_nationality_plural: Venezuelans
+  VE_nationality_plural: Venezuelaner
   VG_name: Britische Jungferninseln
-  VG_nationality: Virgin Islander
-  VG_nationality_plural: Virgin Islanders
+  VG_nationality: Einwohner der Britischen Jungferninseln
+  VG_nationality_plural: Einwohner der Britischen Jungferninseln
   VI_name: Amerikanische Jungferninseln
-  VI_nationality: Virgin Islander
-  VI_nationality_plural: Virgin Islanders
+  VI_nationality: Einwohner der Amerikanischen Jungferninseln
+  VI_nationality_plural: Einwohner der Amerikanischen Jungferninseln
   VN_name: Vietnam
   VN_nationality: Vietnamese
-  VN_nationality_plural: Vietnamese
+  VN_nationality_plural: Vietnamesen
   VU_name: Vanuatu
   VU_nationality: Ni-Vanuatu
   VU_nationality_plural: Ni-Vanuatu
   WF_name: Wallis und Futuna
-  WF_nationality: Walliser
-  WF_nationality_plural: Wallisians
+  WF_nationality: Einwohner von Wallis und Futuna
+  WF_nationality_plural: Einwohner von Wallis und Futuna
   WS_name: Samoa
   WS_nationality: Samoaner
-  WS_nationality_plural: Samoans
+  WS_nationality_plural: Samoaner
   XK_name: Kosovo
   XK_nationality: Kosovare
-  XK_nationality_plural: Kosovars
+  XK_nationality_plural: Kosovaren
   YE_name: Jemen
   YE_nationality: Jemenit
-  YE_nationality_plural: Yemenis
+  YE_nationality_plural: Jemeniten
   YT_name: Mayotte
   YT_nationality: Mahorer
-  YT_nationality_plural: Mahorans
+  YT_nationality_plural: Mahorer
   ZA_name: Südafrika
   ZA_nationality: Südafrikaner
-  ZA_nationality_plural: South Africans
+  ZA_nationality_plural: Südafrikaner
   ZM_name: Sambia
   ZM_nationality: Sambier
-  ZM_nationality_plural: Zambians
+  ZM_nationality_plural: Sambier
   ZW_name: Simbabwe
   ZW_nationality: Simbabwer
-  ZW_nationality_plural: Zimbabweans
+  ZW_nationality_plural: Simbabwer

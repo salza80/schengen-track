@@ -3,13 +3,14 @@ en:
   planner:
     conflict: These dates overlap your trip to %{country} (%{start} – %{finish}). Change the dates or edit that trip.
     facebook: If you sign in with Facebook, we receive an account ID and may receive your name and email address to create or locate your account.
+    google_data: How Google uses your data
     invalid_dates: Check the dates. Departure must be on or after arrival and within 20 years of today.
     manual: EU calculator manual
     ongoing: In progress
-    partners: Advertising partners
-    retention: Guest data is stored on our servers. Losing the session can end access. Weekly cleanup targets guest profiles last updated at least 30 days ago. Viewing or saving trips does not necessarily extend access. Delete individual records in the planner.
+    partners: Google’s ad technology partner directory
     rolling: The maximum stay includes arrival. As older days leave the 180-day window, you may be able to stay longer than today’s balance suggests.
-    services: Google Analytics measures usage. Google AdSense and its partners may use cookies and device data for ads. Google may ask for additional choices. Manage partner consent and legitimate-interest objections in Google’s settings on pages with ads.
+    services: On pages with ads, use “%{settings}” in the footer when available to change consent or object to processing based on legitimate interests.
     settings: Privacy choices
     trip_over: 'Days over the 90-day limit on this trip: %{total} (%{forecast} projected after today). First day over: %{first}.'
+    trip_prompt: Add past and planned trips using the calendar or trip form to calculate your remaining Schengen days under the 90/180-day rule.
     window_over: 'Days over in this 180-day window: %{excess}'

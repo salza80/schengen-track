@@ -6,8 +6,8 @@ Start with the [README](../README.rdoc). In development and test, `src/config/se
 supplies defaults for environment variables that [AppConfig](../src/lib/app_config.rb) reads.
 Production uses [AWS Systems Manager Parameter Store](../deployment/docs/aws-setup.md).
 
-- `bin/dev` regenerates country catalogues before starting Rails. Restart it after editing
-  country data or translations. Run `bundle exec rails country_catalog:generate` before
+- `bin/dev` regenerates country catalogues and sitemaps before starting Rails. Restart it after editing
+  country data or translations. Run `bundle exec rails country_catalog:sitemaps` before
   starting Rails by another route.
 - Use `db:prepare` to initialize or migrate your local database. Reserve `db:seed` for
   disposable data because it deletes existing people, users, countries, and continents before
@@ -16,20 +16,29 @@ Production uses [AWS Systems Manager Parameter Store](../deployment/docs/aws-set
 
 ## Country data and translations
 
-[Country XML](../src/db/data/countries.xml) defines destinations and Schengen membership dates.
-The [passport catalog](../src/db/data/passports.csv) defines traveller choices. Follow the
-[visa data guide](visa-country-data.md) for sources, exclusions and the automatic passport backfill.
-After applying migrations and editing inputs, run from `src` in this order.
+Follow the [country and passport guide](visa-country-data.md) to edit the source
+data. After migrations, run from `src` in order.
 
 ```sh
-bundle exec rails country_catalog:generate
+bundle exec rails country_catalog:sitemaps
 bundle exec rails db:update_countries
 ```
 
-The first command validates and builds the localized catalogs. The second imports the
-reference records by code. For translation-only changes, regenerate the catalogs.
-Deployments build catalogues into the Lambda image and update database reference data
-separately. Edit the sources because the generated JSON is ignored by Git.
+The first command builds the localized JSON in `config/country_catalog/` and
+[static sitemaps](visa-country-data.md#guide-urls-and-sitemaps) in `public/`.
+Git ignores both outputs. The second command imports reference records by code.
+Run both after editing destinations, passports, conditions or official links so
+the database revision matches the build. For translation or sitemap template
+edits, run only the first command. Restart running Rails processes after rebuilding.
+
+To check catalogue inputs and audit logic without contacting external publishers, run
+
+```sh
+bundle exec rails test test/models/country_catalog_test.rb test/models/passport_catalog_test.rb test/models/passport_guidance_links_test.rb test/lib/guidance_audit_test.rb
+bundle exec rails test test/integration/guide_links_test.rb test/integration/sitemaps_test.rb test/integration/about_canonical_redirect_test.rb
+```
+
+The [monthly audit](visa-country-data.md#monthly-audit) checks live sources separately.
 
 Add translation keys in English, run `bundle exec rails i18n:add_placeholders`, fill in all
 `[TRANSLATE]` markers, and run `bundle exec rails i18n:check`. Use `i18n:normalize` for
@@ -49,7 +58,7 @@ Pass a path to run one Rails test file. Minitest 6 uses `--include` or `-i` to s
 name:
 
 ```sh
-bundle exec rails test test/integration/public_header_browser_test.rb --include '/touch_calendar_opens/'
+bundle exec rails test test/integration/public_header_browser_test.rb --include '/touch_calendar_shows_a_day_popover/'
 ```
 
 When updating deployment dependencies, align `@types/node` with

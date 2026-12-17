@@ -118,6 +118,7 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
     assert_select 'a[href=?]', source, text: I18n.t('about.about.etias_commission_link', locale: :en)
     about_page = json_ld_objects.find { |item| item['@type'] == 'AboutPage' }
     assert_includes about_page.fetch('citation'), source
+    assert_includes about_page.fetch('citation'), PassportCatalog.official_guidance_url
   end
 
   test 'English return-date FAQ gives a worked itinerary and links to the calculator and official guide' do
@@ -241,6 +242,38 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
     assert_redirected_to '/ar/about/Saudi_Arabian'
   end
 
+  test 'general and passport guides share the same reading and navigation order' do
+    %w[/en/about /en/about/Ukrainian].each do |path|
+      get path
+      assert_response :success
+      sections = %w[length nationality how what visa faq limitations definitions]
+      links = sections.map { |id| "##{id}" }
+      assert_equal sections, css_select(links.join(', ')).map { |node| node['id'] }
+      %w[.page-sidenav .guide-mobile-toc-list].each do |menu|
+        assert_equal links, css_select("#{menu} a").map { |node| node['href'] }
+      end
+      assert_select '.faq-section ~ p a[href*="extended-schengen-stay"]', count: 1
+      assert_select '#definitions ~ footer #disclaimer', count: 1
+    end
+  end
+
+  test 'guide links to optional visa tracking and traveler actions in each locale' do
+    I18n.available_locales.each do |locale|
+      get "/#{locale}/about"
+      assert_response :success
+      assert_select '#faq-q9 a[href="#visa-tracking"]', text: I18n.t('about.about.how_to_use.step_2.summary', locale: locale)
+      assert_select '#visa-tracking .step-optional', text: I18n.t('about.about.how_to_use.step_5.optional', locale: locale)
+      instructions = css_select('#visa-tracking .step-description p').text
+      %w[common.visas common.manage_people common.edit passports.enable_tracking common.save].each do |key|
+        assert_includes instructions, I18n.t(key, locale: locale)
+      end
+      %w[visa-tracking travelers].each do |section|
+        assert_select "##{section} a[href=?]", people_path(locale: locale), text: I18n.t('common.manage_people', locale: locale)
+      end
+      assert_select '#travelers a[href=?]', new_person_path(locale: locale), text: I18n.t('common.add_person', locale: locale)
+    end
+  end
+
   test 'transit FAQ and official travel links are present in every locale' do
     I18n.available_locales.each do |locale|
       get "/#{locale}/about"
@@ -250,7 +283,11 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
       assert_select '#faq-q7 .faq-answer p', text: answer
       assert_select '#faq-q7 a[href=?]', ApplicationController::AIRPORT_TRANSIT_SOURCE_URL
       assert_select 'a[href=?]', ApplicationController::SCHENGEN_AREA_SOURCE_URL
-      assert_select 'a[href=?]', ApplicationController::UK_SCHENGEN_TRAVEL_SOURCE_URL
+      assert_select '#faq-q4 #brexit', count: 1
+      assert_select '#faq-q4 a[href=?]', ApplicationController::UK_SCHENGEN_TRAVEL_SOURCE_URL
+      page = json_ld_objects.find { |item| item['@type'] == 'AboutPage' }
+      assert_equal AboutController::GUIDE_MODIFIED.iso8601, page.fetch('lastReviewed')
+      assert_equal page.fetch('lastReviewed'), page.fetch('dateModified')
       schema = json_ld_objects.find { |item| item['@type'] == 'FAQPage' }
       transit_entry = schema.fetch('mainEntity').find { |entry| entry['name'] == I18n.t('about.about.faq.q7.question', locale: locale) }
       assert_equal answer, transit_entry&.dig('acceptedAnswer', 'text')
@@ -261,7 +298,7 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
     get '/hi/about'
     assert_response :success
 
-    assert_select '#updated + p', text: /4 दिसंबर 2026/
+    assert_select '#updated + p', text: /17 दिसंबर 2026/
     assert_select '#updated + p', text: /\bde\b/, count: 0
   end
 
@@ -272,13 +309,18 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
     assert_select '#user_passport_code option[value="MK"]', text: 'Kuzey Makedonya'
   end
 
-  test 'the privacy policy publishes the support email in every locale' do
+  test 'the privacy policy links to support and Google disclosures in every locale' do
     I18n.available_locales.each do |locale|
       get "/#{locale}/privacy"
       assert_response :success
       assert_select 'a[href="mailto:support@schengen-calculator.com"]',
                     text: 'support@schengen-calculator.com', count: 1
       refute_match(/support@company/i, response.body)
+      assert_select 'main h1', text: I18n.t('about.privacy.privacy_policy_title', locale: locale)
+      assert_select 'main a[href="https://myadcenter.google.com/"][target="_blank"]', count: 1
+      assert_select 'main a[href$="#privacy-settings"]', count: 0
+      assert_select 'main a[href="https://policies.google.com/technologies/partner-sites"][target="_blank"]', count: 1
+      assert_select 'main a[href="https://support.google.com/adsense/answer/9012903"][target="_blank"]', count: 1
     end
   end
 

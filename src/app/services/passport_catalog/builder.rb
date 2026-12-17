@@ -5,17 +5,25 @@ class PassportCatalog
   class Builder
     DIRECTORY = Rails.root.join('db/data')
     REQUIREMENTS = %w[visa_free visa_required conditional not_applicable].freeze
-    attr_reader :revision
+    attr_reader :revision, :official_guidance_url
 
     def initialize(countries, csv: File.read(DIRECTORY.join('passports.csv')),
+                   guidance: File.read(DIRECTORY.join('passport_guidance_links.xml')),
                    rules: YAML.safe_load_file(DIRECTORY.join('passport_conditions.yml')))
       @countries = countries.index_by { |row| row.fetch(:country_code) }
       @sources = rules.fetch('sources')
+      @official_guidance_url = @sources.fetch('eu_visa_policy')
+      @sources.each_value do |url|
+        uri = URI.parse(url)
+        raise "Invalid official source #{url}" unless uri.is_a?(URI::HTTPS) && uri.host.present? && !uri.userinfo
+      end
       @conditions = unique(rules.fetch('conditions'), 'id')
       @conditions.each_value { |note| validate_source!(note) }
       rows = CSV.parse(csv, headers: true).map(&:to_h)
       @passports = unique(rows, 'code')
-      @revision = Digest::SHA256.hexdigest(JSON.generate([countries, rows, rules]))
+      links = GuidanceLinks.parse(guidance, passports: @passports, countries: @countries, sources: @sources.values)
+      @guidance = links.group_by { |link| link.fetch('passport_code') }
+      @revision = Digest::SHA256.hexdigest(JSON.generate([countries, rows, rules, links]))
       legacy = rows.filter_map { |row| row['legacy_code'] }
       raise 'Duplicate legacy passport mapping' unless legacy.uniq == legacy
     end
@@ -48,8 +56,10 @@ class PassportCatalog
         { code: code, name: name, legacy_code: legacy,
           guide_slug: @countries.dig(code, :guide_slug) || code,
           freedom_of_movement: movement, requirement: requirement,
+          guidance: @guidance.fetch(code, []).group_by { |link| link.fetch('category') },
           conditions: ids.map { |id| notes.fetch(id) },
-          source: @sources.fetch(row.fetch('source')), reviewed_on: row.fetch('reviewed_on') }
+          source_id: row.fetch('source'), source: @sources.fetch(row.fetch('source')),
+          reviewed_on: row.fetch('reviewed_on') }
       end
     end
 
@@ -67,9 +77,7 @@ class PassportCatalog
     end
 
     def validate_source!(row)
-      url = @sources.fetch(row.fetch('source'))
-      raise "Invalid official source #{url}" unless URI.parse(url).is_a?(URI::HTTPS) && URI.parse(url).host.present?
-
+      @sources.fetch(row.fetch('source'))
       reviewed = Date.iso8601(row.fetch('reviewed_on'))
       return unless row.key?('review_by')
 

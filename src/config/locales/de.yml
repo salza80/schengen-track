@@ -1,6 +1,5 @@
 ---
 de:
-  KH_nationality_plural: Kambodschaner
   about:
     meta_description: Erfahren Sie, wie Sie den kostenlosen Schengen 90/180-Tage-Rechner verwenden. Verstehen Sie Visa-Anforderungen, verfolgen Sie Ihre Aufenthalte in Europa und planen Sie Reisen in 29 Schengen-Länder.
     page_title: Über Schengen-Rechner
@@ -157,6 +156,14 @@ de:
         country: Land
         entry_date: Einreisedatum
         exit_date: Ausreisedatum
+  install_app:
+    android: Suche im Chrome-Menü nach der Option zum Installieren oder zum Hinzufügen zum Startbildschirm und tippe auf Installieren.
+    button: App installieren
+    close: Schließen
+    description: Öffne den Schengen-Rechner direkt vom Startbildschirm oder Desktop.
+    desktop: Wähle im Chrome-Menü Streamen, speichern und teilen → Seite als App installieren.
+    ios: Tippe in Safari auf Teilen und dann auf Zum Home-Bildschirm. Aktiviere gegebenenfalls Als Web-App öffnen und tippe auf Hinzufügen.
+    mac: Wähle in Safari Ablage → Zum Dock hinzufügen.
   keywords: Schengen, Schengen-Rechner, 90 Tage in 180, 90-Tage-Regel, 180-Tage-Rechner, 90-Tage-Rechner, Schengen-Visum, Reisen, Europa-Visum, Schengen-Gebiet, Schengen-Zone
   people:
     form:

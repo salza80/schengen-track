@@ -1,11 +1,13 @@
 ---
 de:
   passports:
+    additional_links: Weitere Hinweise
     conditional: Es gelten Bedingungen
     conditional_label: Visumfrei unter bestimmten Bedingungen
     enable_tracking: Visumprüfung aktivieren
     exempt: Mit diesem Reisepass ist für Kurzaufenthalte in der Regel kein Visum erforderlich.
     exempt_label: Visumfrei
+    general_links: Offizielle Hinweise zum Reisepass
     labels:
       BNO: Britischer Staatsangehöriger (Übersee) (BNO)
       BOC: Britischer Überseebürger (BOC)
@@ -27,5 +29,4 @@ de:
     required: Mit diesem Reisepass ist für Kurzaufenthalte in der Regel ein Schengen-Visum erforderlich.
     required_label: Visum erforderlich
     source: Offizielle Quelle
-    unchecked: Visum nicht geprüft
     verify: Diese Hinweise gelten für gewöhnliche Reisepässe und Kurzaufenthalte. Je nach persönlicher Situation können andere Regeln gelten. Prüfen Sie vor der Reise die offiziellen Vorschriften.

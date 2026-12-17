@@ -14,6 +14,9 @@
         %p.landing-hero-lead= t('about.home.lead')
         .landing-actions
           = link_to t('about.home.primary_cta'), calculator_visits_path(locale: I18n.locale, open: 'trip'), class: 'btn btn-add landing-btn-primary', data: { returning_cta: 'true', returning_label: t('about.home.returning_cta'), returning_href: private_visits_path(locale: I18n.locale) }
+          %button.btn.btn-outline-primary.install-action{type: 'button', hidden: true, data: {install_app: true}}
+            %i.fa.fa-download{'aria-hidden': 'true'}
+            = t('install_app.button')
         %p.landing-fine= t('about.home.fine_print')
 
       %article.landing-demo#example{aria: { labelledby: 'landing-example-title' }}

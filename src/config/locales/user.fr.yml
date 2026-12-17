@@ -11,7 +11,6 @@ fr:
     title: Se connecter
   my_details_page:
     delete_account: Supprimer le compte
-    delete_account_confirm: Êtes-vous sûr de vouloir supprimer votre compte ? Toutes vos données seront perdues. Cette action ne peut pas être annulée.
   new_password_page:
     reset: Envoyer la réinitialisation
   sign_up_page:

@@ -53,7 +53,7 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
     person = people(:sally_person)
     person.update!(passport_category: PassportCategory.resolve('UA'))
     get private_visits_path(locale: :en)
-    assert_select '.passport-notice a[href="/en/about/Ukrainian#nationality"]'
+    assert_select '.passport-notice a[href="/en/about/Ukrainian"]'
     person.update!(passport_category: PassportCategory.resolve('AU'))
     get private_visits_path(locale: :en)
     assert_select '.passport-notice', count: 0
@@ -66,7 +66,7 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
       assert_response :success
       form = Nokogiri::HTML.fragment(response.parsed_body['html'])
       assert_includes form.at_css('.passport-notice').text, 'Visa-free if conditions are met'
-      assert_equal "/en/about/#{PassportCatalog.find_by_code(code).guide_slug}#nationality", form.at_css('.passport-notice a')['href']
+      assert_equal "/en/about/#{PassportCatalog.find_by_code(code).guide_slug}", form.at_css('.passport-notice a')['href']
     end
   end
 
@@ -263,6 +263,20 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
 
     assert_response :unprocessable_entity
     assert_equal visits_path(locale: :en, open: 'trip'), response.parsed_body['redirect_to']
+  end
+
+  test 'a conditional guest can save a first visa before traveller settings exist' do
+    patch calculator_preferences_path(locale: :en), params: { passport_code: 'UA', destination: 'trips' }
+    get private_visas_path(locale: :en)
+    assert_response :success
+    assert_select '.visa-guidance a[href*="person_visa_tracking_enabled"]', count: 0
+    assert_select '[data-action=add-visa]'
+    post visas_path(locale: :en), params: { visa: { start_date: '2027-01-01', end_date: '2027-06-01', no_entries: 1 } }
+    assert_redirected_to private_visas_path(locale: :en)
+    follow_redirect!
+    assert_select '.visa-row'
+    assert_select '.visa-guidance a[href*="person_visa_tracking_enabled"]'
+    assert_select '.visa-duration-note', count: 0
   end
 
   test 'first valid visa creates one guest and visa' do

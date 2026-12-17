@@ -38,7 +38,7 @@ pt-BR:
           exit_date: 'Data de Saída:'
           exit_date_description: O dia em que você sai do País
           no_entries: 'Nº de Entradas:'
-          no_entries_description: Número de vezes que você entrou / reentrou na Área Schengen. (mover-se de um país Schengen para outro não é considerado uma reentrada, no entanto, se houver mais de um dia entre sair de um País Schengen e entrar no próximo, a calculadora assumirá que você saiu da Área Schengen e contará isso como uma reentrada.
+          no_entries_description: Entradas usadas no visto que cobre o primeiro dia da viagem em Schengen. Mudar de país sem sair do espaço Schengen não consome outra entrada.
           overstay: 'Permanência Excessiva:'
           overstay_description: Dias passados no Espaço Schengen além do limite da regra 90/180.
           schengen_area: 'Área Schengen:'
@@ -72,7 +72,7 @@ pt-BR:
           answer: A regra dos 90/180 dias significa que você pode permanecer na Área Schengen por até 90 dias em qualquer período de 180 dias sem visto, se for de um país isento de visto. O período de 180 dias é uma janela móvel calculada a partir da data atual.
           question: O que é a regra de 90/180 dias Schengen?
         q10:
-          answer: Sim, a Calculadora Schengen é totalmente gratuita. Você pode calcular suas estadias, adicionar registros de viagem ilimitados e até criar uma conta gratuita para salvar suas viagens. Não é necessário cartão de crédito e não há taxas ocultas.
+          answer: Sim. A calculadora e a conta opcional são gratuitas.
           question: A Calculadora Schengen é gratuita para usar?
         q11:
           answer: 'São 90 dias somados em todo o espaço Schengen, não por país. Por exemplo, 30 dias na Espanha mais 30 dias na França consomem 60 dias da mesma franquia. Dois casos que costumam gerar dúvida: a Suíça faz parte de Schengen (os dias contam), enquanto a Irlanda não faz (os dias não contam).'
@@ -108,27 +108,28 @@ pt-BR:
           answer: O ETIAS (Sistema Europeu de Informação e Autorização de Viagem) é uma autorização para viajantes isentos de visto que visitam países europeus que a exigem. O lançamento está previsto para o segundo trimestre de 2027, mas ainda não é possível solicitar a autorização. A implementação será gradual. Cidadãos de países como EUA, Reino Unido, Canadá, Austrália e outros que atualmente não precisam de visto precisarão da aprovação ETIAS. É semelhante ao ESTA dos EUA e custará 20 EUR, com algumas isenções. Será válido por até 3 anos ou até o passaporte expirar, o que ocorrer primeiro.
           question: O que é ETIAS e quem precisa dele?
         q9:
-          answer: Sim. Informe as datas de validade do visto, o número de entradas permitidas e seu histórico de viagens. A calculadora verifica essas datas e entradas e aplica a regra de 90 dias em um período móvel de 180 dias. Ela não verifica a duração da estadia indicada na etiqueta do visto. Se o seu visto permitir menos dias, respeite esse limite menor.
+          answer: Sim. A contagem de 90 dias em 180 funciona mesmo sem acompanhamento de vistos. Ative o acompanhamento para conferir as datas e as entradas permitidas. Verifique a duração da estadia no seu visto. Se for menor, respeite esse limite.
           question: Posso usar a Calculadora Schengen se eu tiver um visto Schengen?
         title: Perguntas Frequentes
       faq_link: Perguntas Frequentes
       get_started: Verificar minhas datas
       how_to_use:
-        entry_methods_note: Busca precisão? Use a página Viagens para informar as datas exatas de entrada e saída ou clique em qualquer dia do calendário para adicionar ou ajustar uma viagem — as duas visualizações permanecem sincronizadas.
+        entry_methods_note: Use Viagens ou selecione uma data no calendário. As duas visualizações ficam sincronizadas.
         people:
-          description: Você pode rastrear viagens para várias pessoas usando a mesma conta. Use o seletor de pessoas no topo da página para adicionar e alternar entre diferentes viajantes. Cada pessoa pode ter seu próprio passaporte, viagens e informações de visto. Isso é útil para famílias ou ao gerenciar viagens para várias pessoas.
+          description: Com ou sem conta, você pode gerenciar vários viajantes. Se for sua primeira vez, comece com uma viagem. Selecione um nome no menu superior para trocar de viajante. Cada um tem suas próprias configurações de passaporte, viagens e vistos.
           title: 'Múltiplas Pessoas:'
         step_1:
           description: Selecione seu passaporte na página Viagens. Se você começar por Adicionar viagem, a calculadora solicitará o passaporte antes de mostrar o formulário. Quando já existir um perfil de visitante ou uma conta, você poderá alterá-lo nas configurações do viajante.
           summary: Escolha seu passaporte
           title: 'Etapa 1:'
         step_2:
-          description: Ative ou desative o acompanhamento nas configurações do viajante. Ative para adicionar um visto. Você sempre pode editar ou excluir vistos salvos.
-          summary: Conferir os vistos
+          description: Apenas para passaportes que normalmente exigem visto ou têm isenção condicional. Você pode salvar vistos em “%{visas}” mesmo sem acompanhamento. O acompanhamento verifica datas e entradas permitidas sem alterar a contagem de 90 dias em 180.
+          settings_html: Abra “%{manage}”, escolha “%{edit}” para o viajante, marque ou desmarque “%{tracking}” e selecione “%{save}”.
+          summary: Gerenciar o acompanhamento de vistos
           title: 'Etapa 2:'
         step_3:
-          description_1: Adicione seu histórico de viagens, passadas e futuras. Você deve incluir pelo menos todas as viagens dentro da Área Schengen realizadas nos últimos 180 dias.
-          description_2: O ideal é registrar todos os seus deslocamentos entre países, tanto Schengen quanto não Schengen, inclusive viagens de um país Schengen para outro, pois nem sempre é evidente quais países fazem parte do acordo. A data de entrada é o dia em que você chega, e a data de saída é o dia em que você sai. Não se preocupe se a data de saída coincidir com a data de entrada da próxima visita; a calculadora não contará dias em dobro ao calcular sua permanência na Área Schengen.
+          description_1: Adicione viagens passadas e planejadas, incluindo todas as estadias em Schengen nos últimos 180 dias.
+          description_2: Informe as datas de chegada e saída de cada país. Um dia em comum conta apenas uma vez.
           summary: Adicione suas viagens
           title: 'Etapa 3:'
         step_4:
@@ -167,27 +168,29 @@ pt-BR:
       schengen_area_link: O que é a Área Schengen
       title: Guia da regra Schengen 90/180 dias
       travelling_in_schengen: Viajando na Área Schengen
-      uk_citizens: Cidadãos do Reino Unido / Brexit
-      uk_citizens_can_use: Desde %{date}, cidadãos do Reino Unido podem usar a Calculadora Schengen para acompanhar os 90 dias permitidos em qualquer período de 180 dias para visitas turísticas ao Espaço Schengen.
       visa_requirements: Requisitos de Visto
       visa_requirements_link: Requisitos de Visto
       what_is_schengen: O que é a Área Schengen
       worked_example_label: 'Exemplo prático:'
       worked_example_text: Ficar de 1º de janeiro a 1º de março de 2027 (60 dias) e passar 30 dias fora deixa 30 dias para uma nova viagem de 1º a 30 de abril de 2027. Permanecer até 1º de maio elevaria o total para 91 dias.
     datadeletion:
-      conclusion: Sua conta e todos os dados serão excluídos. Esta ação não pode ser desfeita.
+      conclusion: Ao excluir sua conta, você remove de forma permanente seus perfis de viajantes, viagens e vistos do planejador. Esta ação não pode ser desfeita.
+      guest_title: Contas de visitantes
+      individual: Você pode excluir viagens e vistos individualmente no planejador.
+      retention: Toda semana excluímos contas de visitantes e seus planos após pelo menos 30 dias de inatividade.
       step1: Faça login na sua conta
-      step2: Clique no seu nome no seletor de pessoas no topo da página
-      step3: Selecione 'Gerenciar Conta' no menu suspenso
-      step4: Clique no botão 'Excluir Conta' na parte inferior da página
-      step5: Confirme que você deseja excluir sua conta
+      step2: Abra o menu no topo da página ou selecione o nome do viajante.
+      step3: Selecione “%{manage}”.
+      step4: No fim da página, selecione “%{remove}”.
+      step5: Selecione “%{confirm}” para confirmar.
       subtitle: Como excluir seus dados
       title: Política de Exclusão de Dados
     disclaimer:
-      disclaimer_content_1: As informações contidas neste site e fornecidas pela Calculadora Schengen têm apenas finalidade informativa geral. Embora nos esforcemos para manter as informações atualizadas e corretas, bem como os cálculos de visto, não fazemos declarações nem oferecemos garantias de qualquer tipo, expressas ou implícitas, sobre a completude, precisão, confiabilidade, adequação ou disponibilidade do site ou das informações, produtos, serviços ou gráficos relacionados contidos no site para qualquer finalidade. Qualquer confiança depositada nessas informações é estritamente por sua conta e risco.
-      disclaimer_content_2: Em nenhuma hipótese seremos responsáveis por qualquer perda ou dano, incluindo, sem limitação, perdas ou danos indiretos ou consequenciais, ou qualquer perda ou dano decorrente da perda de dados ou lucros, resultante de ou relacionado ao uso deste site.
-      disclaimer_content_3: Por meio deste site, você pode acessar links para outros sites que não estão sob o controle da Calculadora Schengen. Não temos controle sobre a natureza, o conteúdo e a disponibilidade desses sites. A inclusão de links não implica necessariamente recomendação nem endosso das opiniões expressas neles.
-      disclaimer_title: Aviso legal do site / Calculadora Schengen
+      check: Confira as regras oficiais e os limites do seu visto. A calculadora não aplica acordos bilaterais nem verifica o período de estadia autorizado pelo visto.
+      check_title: Antes de viajar
+      introduction: A Calculadora Schengen é uma ferramenta independente de planejamento. Ela estima sua estadia pela regra de 90/180 dias com base nas datas informadas. Ela não determina seu direito de entrada ou permanência.
+      limits: Não garantimos a precisão nem a disponibilidade e não controlamos sites externos. Nos limites permitidos por lei, não nos responsabilizamos por perdas decorrentes do uso da calculadora.
+      limits_title: Limitações e links externos
     home:
       example:
         days_template: "%{count} dias"
@@ -259,31 +262,22 @@ pt-BR:
       short_stay_heading: "%{country}: requisitos de visto de curta duração"
       tourist_travel_requirements_title: Requisitos de entrada e duração de estadia turística Schengen / Europa para %{nationality_plural}
     privacy:
-      changes_policy_content: Reservamo-nos o direito de alterar esta política de privacidade conforme considerarmos necessário ou apropriado por motivos de conformidade legal ou mudanças em nossas práticas comerciais. Se você nos forneceu um endereço de e-mail, faremos o possível para notificá-lo por e-mail sobre qualquer alteração relevante na forma como usaremos informações pessoalmente identificáveis.
-      changes_policy_title: Alterações nesta política de privacidade
-      children_info_content: Você deve ter pelo menos 13 anos para usar os sites e serviços da Calculadora Schengen. A Calculadora Schengen não coleta intencionalmente informações de crianças menores de 13 anos. Consulte a Lei de Proteção da Privacidade On-line das Crianças dos EUA.
-      children_info_title: Informações coletadas de crianças
-      cookies_content: A Calculadora Schengen usa cookies para armazenar dados pessoais em seu computador. Também podemos vincular informações armazenadas em cookies no seu computador a dados pessoais sobre indivíduos específicos armazenados em nossos servidores. Se você configurar seu navegador, como Internet Explorer ou Firefox, para não permitir cookies, talvez não consiga usar alguns ou todos os recursos dos nossos sites.
+      accounts: Usamos seu nome, e-mail e dados de login para permitir o acesso em vários dispositivos. Mantemos seus planos até você excluí-los ou encerrar a conta.
+      accounts_title: Contas cadastradas
+      ad_settings: Gerenciar anúncios personalizados
+      ads: O Google AdSense ajuda a cobrir os custos do serviço. O Google e seus parceiros podem usar cookies e dados do dispositivo para exibir anúncios com base nas visitas a este e a outros sites. Os anúncios podem ser personalizados conforme suas escolhas.
+      analytics: O Google Analytics nos ajuda a melhorar a calculadora. No site, ele só é carregado quando o Google indica que o consentimento foi dado ou não se aplica. Nos cálculos pela API, podemos enviar separadamente ao Google um identificador gerado por hash, o número de viagens e vistos, os totais de dias e se o limite foi excedido.
+      cookies: Usamos cookies essenciais para manter a sessão e lembrar seu login. Processamos endereços IP e dados do navegador para proteger o serviço e evitar abusos.
       cookies_title: Cookies
-      eu_notice_content: As operações da Calculadora Schengen estão localizadas principalmente nos Estados Unidos. Se você nos fornecer informações, elas serão transferidas para fora da União Europeia (UE), para os Estados Unidos. Ao nos fornecer informações pessoais, você consente com seu armazenamento e uso conforme descrito aqui.
-      eu_notice_title: Aviso para usuários da União Europeia
-      external_storage_content: Podemos armazenar seus dados em servidores fornecidos por provedores terceirizados de hospedagem com os quais contratamos serviços.
-      external_storage_title: Sites externos de armazenamento de dados
-      introduction_content: A Calculadora Schengen valoriza a privacidade de seus visitantes. Esta política de privacidade resume quais informações podemos coletar de um usuário registrado ou outro visitante, e o que faremos ou não faremos com elas. Observe que esta política de privacidade não rege a coleta e o uso de informações por empresas que a Calculadora Schengen não controla, nem por indivíduos que não sejam empregados ou gerenciados pela Calculadora Schengen. Se você visitar um site mencionado ou vinculado por nós, revise a política de privacidade desse site antes de fornecer informações.
-      introduction_title: Introdução
-      list_items:
-      - seu nome, endereço de e-mail e número de telefone
-      - seu ID de usuário e senha da Calculadora Schengen
+      guests: Os planos de visitantes ficam nos nossos servidores. Um cookie de sessão permite o acesso por este navegador. Apagar os cookies pode encerrar o acesso sem excluir os dados.
+      hosting: Hospedamos o aplicativo em Frankfurt, Alemanha. Usamos AWS e Neon para infraestrutura e armazenamento e Brevo para e-mails da conta. Esses e outros fornecedores, como o Google, podem processar dados fora do Espaço Econômico Europeu.
+      hosting_title: Hospedagem e fornecedores
+      installed_app: O navegador ou o aplicativo instalado pode armazenar arquivos do site em cache. Você precisa de internet para acessar os planos salvos.
+      introduction: Usamos os dados que você informa para calcular sua estadia e salvar seus planos. Não vendemos seus dados pessoais. É preciso ter pelo menos 13 anos para usar o serviço.
       operator_notice: O Schengen Calculator é operado por %{name}.
-      other_info_content: Podemos coletar outras informações que não podem ser usadas prontamente para identificar você, como, por exemplo, o nome de domínio e o endereço IP do seu computador. Podemos usar essas informações, individualmente ou em conjunto, para administração técnica dos nossos sites, pesquisa e desenvolvimento, administração de clientes e contas, e para direcionar melhor nossos esforços de marketing.
-      personally_identifiable_info_content: 'Cabe sempre a você decidir se deseja divulgar informações pessoalmente identificáveis para nós, embora, se optar por não fazê-lo, reservemo-nos o direito de não registrá-lo como usuário nem fornecer produtos ou serviços. “Informações pessoalmente identificáveis” significa informações que podem ser usadas para identificá-lo como indivíduo, como, por exemplo:'
+      plans: Armazenamos os nomes dos viajantes, categorias de passaporte, destinos, datas de viagem e dados opcionais de vistos que você salva. Não pedimos números nem cópias de passaportes.
+      plans_title: Seus planos de viagem
       privacy_policy_title: Política de Privacidade
-      privacy_responsibilities_content: 'Para ajudar a proteger sua privacidade, certifique-se de:'
-      privacy_responsibilities_title: Suas responsabilidades de privacidade
-      questions_comments_content: Se tiver dúvidas sobre esta política de privacidade ou quiser exercer seus direitos de proteção de dados, entre em contato por e-mail.
-      questions_comments_title: Dúvidas ou comentários?
-      responsibilities_list:
-      - não compartilhar seu ID de usuário ou senha com outras pessoas
-      - sair do site da Calculadora Schengen quando terminar
-      - tomar precauções habituais contra malware, como vírus, cavalos de Troia e bots, por exemplo instalando e atualizando um software antivírus adequado
-      what_we_do_title: O que fazemos com suas informações pessoalmente identificáveis
+      rights: Você pode retirar seu consentimento a qualquer momento. Envie um e-mail para solicitar acesso, correção, exclusão, cópia ou restrição do uso de seus dados, ou para se opor ao tratamento. Você também pode apresentar uma reclamação à autoridade de proteção de dados.
+      rights_title: Seus direitos e contato
+      uninstall: Desinstalar o aplicativo não exclui sua conta nem seus planos dos nossos servidores.

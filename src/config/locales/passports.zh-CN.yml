@@ -1,11 +1,13 @@
 ---
 zh-CN:
   passports:
+    additional_links: 补充信息
     conditional: 须符合条件
     conditional_label: 符合条件可免签
     enable_tracking: 启用签证跟踪
     exempt: 持此护照短期停留通常无需签证。
     exempt_label: 免签
+    general_links: 此护照的官方旅行指南
     labels:
       BNO: 英国国民（海外）(BNO)
       BOC: 英国海外公民 (BOC)
@@ -27,5 +29,4 @@ zh-CN:
     required: 持此护照短期停留通常需要申根签证。
     required_label: 需要签证
     source: 官方来源
-    unchecked: 未检查签证
     verify: 本指南适用于持普通护照短期停留的旅客。具体要求可能因个人情况而异，请在出行前查阅官方规定。

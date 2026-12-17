@@ -49,7 +49,7 @@ For MCP clients, use `list_supported_passports` or `schengen://supported-passpor
 
 ## Primary Pages
 
-- [Schengen Calculator home and guide](https://schengen-calculator.com/): Main guide to the Schengen 90/180-day rule, visa requirements, ETIAS, and calculator usage.
+- [Schengen Calculator guide](https://schengen-calculator.com/en/about): Guide to the Schengen 90/180-day rule, visa requirements, ETIAS, and calculator usage.
 - [American travellers](https://schengen-calculator.com/about/American): Schengen short-stay information for people from the United States.
 - [British travellers](https://schengen-calculator.com/about/British): Schengen short-stay information for people from the United Kingdom.
 - [Australian travellers](https://schengen-calculator.com/about/Australian): Schengen short-stay information for people from Australia.

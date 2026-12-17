@@ -31,8 +31,8 @@ fr:
   AR_nationality: Argentin
   AR_nationality_plural: Argentins
   AS_name: Samoa américaines
-  AS_nationality: Samoan
-  AS_nationality_plural: Samoans
+  AS_nationality: Habitant des Samoa américaines
+  AS_nationality_plural: Habitants des Samoa américaines
   AT_name: Autriche
   AT_nationality: Autrichien
   AT_nationality_plural: Autrichiens
@@ -631,8 +631,8 @@ fr:
   SV_nationality: Salvadorien
   SV_nationality_plural: Salvadoriens
   SX_name: Sint Maarten (partie néerlandaise)
-  SX_nationality: Saint-martinois
-  SX_nationality_plural: Saint-martinois
+  SX_nationality: Habitant de Sint Maarten
+  SX_nationality_plural: Habitants de Sint Maarten
   SY_name: Syrie
   SY_nationality: Syrien
   SY_nationality_plural: Syriens
@@ -640,8 +640,8 @@ fr:
   SZ_nationality: Swazi
   SZ_nationality_plural: Swazis
   TC_name: Îles Turques-et-Caïques
-  TC_nationality: Turquais
-  TC_nationality_plural: Turquais
+  TC_nationality: Habitant des îles Turques-et-Caïques
+  TC_nationality_plural: Habitants des îles Turques-et-Caïques
   TD_name: Tchad
   TD_nationality: Tchadien
   TD_nationality_plural: Tchadiens
@@ -706,8 +706,8 @@ fr:
   UZ_nationality: Ouzbek
   UZ_nationality_plural: Ouzbeks
   VA_name: Cité du Vatican
-  VA_nationality: Vatican
-  VA_nationality_plural: Vaticans
+  VA_nationality: Citoyen du Vatican
+  VA_nationality_plural: Citoyens du Vatican
   VC_name: Saint-Vincent-et-les-Grenadines
   VC_nationality: Saint-vincentais
   VC_nationality_plural: Saint-vincentais
@@ -715,11 +715,11 @@ fr:
   VE_nationality: Vénézuélien
   VE_nationality_plural: Vénézuéliens
   VG_name: Îles Vierges britanniques
-  VG_nationality: Vierge britannique
-  VG_nationality_plural: Vierges britanniques
+  VG_nationality: Habitant des îles Vierges britanniques
+  VG_nationality_plural: Habitants des îles Vierges britanniques
   VI_name: Îles Vierges des États-Unis
-  VI_nationality: Vierge américain
-  VI_nationality_plural: Vierges américains
+  VI_nationality: Habitant des îles Vierges américaines
+  VI_nationality_plural: Habitants des îles Vierges américaines
   VN_name: Viêt Nam
   VN_nationality: Vietnamien
   VN_nationality_plural: Vietnamiens

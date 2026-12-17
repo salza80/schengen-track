@@ -43,7 +43,9 @@ class PrivacyChoicesBrowserTest < JavascriptIntegrationTest
       visit '/en/privacy'
       assert_text '30 days'
       assert_selector 'a[href*="adsense/answer/9012903"]'
-      assert_selector 'main a[href$="#privacy-settings"]'
+      assert_no_selector 'main a[href$="#privacy-settings"]', visible: :all
+      assert_selector 'main a[href="https://policies.google.com/technologies/partner-sites"]'
+      assert_no_selector 'footer [data-privacy-open]'
       assert_no_selector 'script[src*="googlesyndication.com"]', visible: :all
     ensure
       browser.execute_cdp('Network.setBlockedURLs', urls: [])

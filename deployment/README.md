@@ -44,12 +44,17 @@ the application rate-limit store. It then invalidates CloudFront, waits for
 signed origin requests to succeed, runs smoke checks, and warms the public
 cache. [Guest cleanup](../.github/workflows/guest-cleanup.yml) runs separately.
 
+The [Rails image](../src/Dockerfile) builds the catalogues and sitemaps before
+asset precompilation. The Ops task imports database reference rows separately.
+
 ## Maintenance guides
 
 - [AWS setup and runtime configuration](docs/aws-setup.md) covers regional
   bootstrap, deployer permissions, and Parameter Store.
 - [CloudFront behavior and public policies](docs/cloudfront.md) covers origin
   signing, cache rules, public policy files, and cache warm-up.
+- [Official guidance review](../docs/visa-country-data.md#monthly-audit) explains
+  the separate monthly workflow, report and manual follow-up.
 
 ## Workflow maintenance
 

@@ -1,11 +1,13 @@
 ---
 es:
   passports:
+    additional_links: Información adicional
     conditional: Se aplican condiciones
     conditional_label: Sin visado si se cumplen las condiciones
     enable_tracking: Activar seguimiento de visados
     exempt: Con este pasaporte, por lo general no se necesita visado para estancias cortas.
     exempt_label: Sin visado
+    general_links: Información oficial para este pasaporte
     labels:
       BNO: Nacional británico de ultramar (BNO)
       BOC: Ciudadano británico de ultramar (BOC)
@@ -27,5 +29,4 @@ es:
     required: Con este pasaporte, por lo general se necesita un visado Schengen de corta estancia.
     required_label: Visado obligatorio
     source: Fuente oficial
-    unchecked: Visado sin comprobar
     verify: Estas indicaciones se refieren a pasaportes ordinarios y estancias cortas. Los requisitos pueden variar según tu situación. Consulta las normas oficiales antes de viajar.

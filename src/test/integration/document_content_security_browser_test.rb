@@ -322,6 +322,108 @@ class DocumentContentSecurityBrowserTest < JavascriptIntegrationTest
     end
   end
 
+  test 'minimal assets support public pages and calculator controls without external services' do
+    with_blocked_requests(['https://*']) do
+      visit '/en'
+      assert_local_assets %w[core globe_interaction landing_example]
+      find('[data-exit-variant="over"]').click
+      assert_selector '#landing-example-metric.is-over', text: '91'
+
+      visit '/en/about'
+      assert_local_assets %w[core globe_interaction]
+      find('[data-about-passport]').find('option[value="UA"]').select_option
+      assert_selector '.passport-conditions'
+
+      visit '/en/blog/extended-schengen-stay'
+      assert_local_assets %w[core], %w[application blog]
+
+      visit '/en/visits'
+      assert_local_assets %w[core visits_bundle]
+      find('#calculator_passport_selector').select('India')
+      assert_current_path private_visits_path(locale: :en), ignore_query: true
+      find('[data-action="add-visit"]', match: :first).click
+      assert_selector '#visitModal.show form[data-visit-form-initialized="true"]'
+
+      visit '/en/my/days?year=2027&month=4&day=12'
+      assert_local_assets %w[core calendar_bundle], %w[application calendar]
+      find('[data-date="2027-04-12"]').click
+      assert_selector '#visitModal.show form[data-visit-form-initialized="true"]'
+      assert_equal '2027-04-12', find('#visit_entry_date').value
+    end
+  end
+
+  test 'minimal assets keep returning travellers able to choose a passport at both widths' do
+    with_blocked_requests(['https://*']) do
+      user_login
+      people(:sally_person).update!(passport_category: nil, nationality: nil)
+      [390, 1400].each do |width|
+        page.current_window.resize_to(width, 844)
+        %w[visits days visas].each do |route|
+          visit "/en/my/#{route}"
+          assert_selector '#required_passport'
+          assert_selector '.planner-passport-card [type=submit]'
+          if route == 'days'
+            assert_local_assets %w[core calendar_bundle], %w[application calendar]
+            assert_equal 'object', page.evaluate_script('typeof window.CalendarInteractions')
+          else
+            assert_local_assets %w[core visits_bundle]
+          end
+          assert_equal 'object', page.evaluate_script('typeof window.ModalInteractions')
+          assert page.evaluate_script(<<~JS), "#{route} at #{width}px"
+            Array.from(document.querySelectorAll('#required_passport, .planner-passport-card [type=submit]'))
+              .every(control => {
+                const rect = control.getBoundingClientRect();
+                return rect.left >= 0 && rect.right <= innerWidth && rect.height >= 32 && rect.width > 0;
+              })
+          JS
+        end
+      end
+      find('#required_passport').find('option[value="IN"]').select_option
+      find('.planner-passport-card [type=submit]').click
+      assert_selector '[data-action="add-visa"]'
+      visit '/en/people'
+      assert_local_assets %w[core modal_interactions]
+    end
+  ensure
+    page.current_window.resize_to(1400, 1000)
+  end
+
+  test 'inline fallback keeps the mobile passport picker usable without application CSS' do
+    page.current_window.resize_to(390, 844)
+    visit '/en/visits'
+    page.execute_script(<<~JS)
+      document.querySelector('link[rel="stylesheet"][href*="/assets/application-"]').disabled = true;
+    JS
+    assert_selector '#calculator_passport_selector'
+    assert_no_selector '.modal, .dropdown-menu'
+    assert page.evaluate_script(<<~JS)
+      (() => {
+        const card = document.querySelector('.planner-passport-card').getBoundingClientRect();
+        const field = document.querySelector('#calculator_passport_selector').getBoundingClientRect();
+        return card.left >= 0 && card.right <= innerWidth && field.left >= card.left &&
+          field.right <= card.right && field.height >= 36;
+      })()
+    JS
+  ensure
+    page.current_window.resize_to(1400, 1000)
+  end
+
+  test 'local stylesheets apply even if the core script fails to load' do
+    with_blocked_requests(['*/assets/core-*.js*']) do
+      { '/en/visits' => %w[application], '/en/days' => %w[application calendar],
+        '/en/blog/extended-schengen-stay' => %w[application blog] }.each do |path, styles|
+        visit path
+        assert_equal 'undefined', page.evaluate_script('typeof window.jQuery'), path
+        active_styles = page.evaluate_script(<<~JS)
+          Array.from(document.styleSheets)
+            .filter(sheet => sheet.href && !sheet.disabled && window.matchMedia(sheet.media.mediaText || 'all').matches)
+            .map(sheet => sheet.href)
+        JS
+        styles.each { |name| assert active_styles.any? { |href| href.include?("/assets/#{name}-") }, path }
+      end
+    end
+  end
+
   test 'public scripts work while injected inline scripts and handlers are blocked' do
     original_css = ApplicationHelper.instance_method(:critical_css)
     ApplicationHelper.define_method(:critical_css) do
@@ -369,6 +471,8 @@ class DocumentContentSecurityBrowserTest < JavascriptIntegrationTest
       fill_in 'visit_exit_date', with: Date.iso8601('2015-01-12')
     end
     click_button I18n.t('common.save'), match: :first
+    # Saving reloads the document. Query rows only after the new nonce arrives.
+    assert_selector "meta[name='csp-nonce']:not([content='#{nonce}'])", visible: :all, wait: 10
     assert_no_selector '#visitModal.show', wait: 10
     assert_selector 'tr', text: 'India', wait: 10
   end
@@ -386,6 +490,35 @@ class DocumentContentSecurityBrowserTest < JavascriptIntegrationTest
   end
 
   private
+
+  # Capybara serves the app over local HTTP. Block HTTPS for fonts, ads and analytics.
+  def with_blocked_requests(urls)
+    browser = page.driver.browser
+    browser.execute_cdp('Network.enable')
+    browser.execute_cdp('Network.setCacheDisabled', cacheDisabled: true)
+    browser.execute_cdp('Network.setBlockedURLs', urls: urls)
+    yield
+  ensure
+    browser.execute_cdp('Network.setBlockedURLs', urls: [])
+    browser.execute_cdp('Network.setCacheDisabled', cacheDisabled: false)
+    browser.execute_cdp('Network.disable')
+  end
+
+  def assert_local_assets(scripts, styles = %w[application])
+    assert_equal 'function', page.evaluate_script('typeof window.jQuery'), page.current_path
+    actual = page.evaluate_script(<<~JS)
+      (() => {
+        const name = url => new URL(url).pathname.split('/').pop().split('-')[0];
+        return [
+          Array.from(document.querySelectorAll('script[src^="/assets/"]'), tag => name(tag.src)),
+          Array.from(document.querySelectorAll('link[rel=stylesheet][href^="/assets/"]'))
+            .filter(link => link.sheet && link.sheet.cssRules.length && matchMedia(link.media || 'all').matches)
+            .map(link => name(link.href))
+        ];
+      })()
+    JS
+    assert_equal [scripts, styles], actual, page.current_path
+  end
 
   def with_facebook_redirect_chain(login_host)
     get new_user_session_path(locale: :en)

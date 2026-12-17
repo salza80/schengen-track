@@ -3,6 +3,31 @@ require 'digest'
 require 'base64'
 
 class DocumentContentSecurityTest < ActionDispatch::IntegrationTest
+  include Devise::Test::IntegrationHelpers
+
+  { visits: 'visits_bundle', days: 'calendar_bundle', visas: 'visits_bundle' }.each do |route, bundle|
+    test "missing passport prompt on #{route} authorizes the core and #{bundle} scripts" do
+      sign_in users(:Sally)
+      people(:sally_person).update!(passport_category: nil, nationality: nil)
+
+      get "/en/my/#{route}"
+      assert_response :success
+      assert_select '#required_passport'
+      policy = response.headers.fetch('Content-Security-Policy')
+      scripts = policy.split(';').map(&:strip).find { |directive| directive.start_with?('script-src ') }
+      nonce = css_select('meta[name="csp-nonce"]').first['content']
+      assert_includes scripts, "'nonce-#{nonce}'"
+      ['core', bundle].each do |name|
+        tag = css_select("script[src*='/#{name}-']").sole
+        assert tag['integrity'].present?
+        tag['integrity'].split.each { |hash| assert_includes scripts, "'#{hash}'" }
+      end
+      assert_includes scripts, "'strict-dynamic'"
+      refute_includes scripts, "'unsafe-inline'"
+      assert_includes policy, "script-src-attr 'none'"
+    end
+  end
+
   test 'cached public documents authorize the exact entrypoint bytes without nonces or inline handlers' do
     ['/en/about', '/en/blog/extended-schengen-stay', '/fr/visits', '/ar/days'].each do |path|
       get path

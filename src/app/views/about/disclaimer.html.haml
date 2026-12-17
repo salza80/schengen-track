@@ -1,7 +1,9 @@
-.row
-  .col-md-12{role: "main"}
-    .about-section
-      %h2= t('about.disclaimer.disclaimer_title')
-      %p= t('about.disclaimer.disclaimer_content_1')
-      %p= t('about.disclaimer.disclaimer_content_2')
-      %p= t('about.disclaimer.disclaimer_content_3')
+%article.about-section.legal-page
+  %h1.legal-page-title= t('common.disclaimer')
+  %p= t('about.disclaimer.introduction')
+  %h2.legal-page-subheading= t('about.disclaimer.check_title')
+  .legal-note
+    %p= t('about.disclaimer.check')
+    = link_to t('about.about.european_commission_link'), ApplicationController::SHORT_STAY_CALCULATOR_SOURCE_URL, target: '_blank', rel: 'noopener noreferrer'
+  %h2.legal-page-subheading= t('about.disclaimer.limits_title')
+  %p= t('about.disclaimer.limits')

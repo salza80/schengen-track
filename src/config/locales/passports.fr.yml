@@ -1,11 +1,13 @@
 ---
 fr:
   passports:
+    additional_links: Informations complémentaires
     conditional: Sous conditions
     conditional_label: Sans visa sous conditions
     enable_tracking: Activer le suivi des visas
     exempt: Avec ce passeport, un visa de court séjour n’est généralement pas nécessaire.
     exempt_label: Sans visa
+    general_links: Conseils officiels pour ce passeport
     labels:
       BNO: Ressortissant britannique d’outre-mer (BNO)
       BOC: Citoyen britannique d’outre-mer (BOC)
@@ -27,5 +29,4 @@ fr:
     required: Avec ce passeport, un visa Schengen de court séjour est généralement nécessaire.
     required_label: Visa requis
     source: Source officielle
-    unchecked: Visa non vérifié
     verify: Ces indications concernent les passeports ordinaires et les courts séjours. Les règles peuvent varier selon votre situation. Consultez les sources officielles avant de voyager.

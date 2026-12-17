@@ -66,7 +66,11 @@
         var tooltip = bootstrap.Tooltip.getInstance(element);
         if (tooltip) tooltip.dispose();
       });
+      var sidebarSelector = '.calendar-sidebar-col > .calendar-sidebar';
+      var sidebarTop = content.querySelector(sidebarSelector)?.scrollTop;
       content.replaceChildren(html);
+      var sidebar = content.querySelector(sidebarSelector);
+      if (sidebar && sidebarTop) sidebar.scrollTop = sidebarTop;
       window.CalendarPresentation.initializeDayNavigation();
       var replacement = date && content.querySelector('[data-date="' + date + '"]');
       window.scrollTo({

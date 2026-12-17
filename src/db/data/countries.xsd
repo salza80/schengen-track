@@ -1,23 +1,44 @@
-<xs:schema attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:simpleType name="code">
+    <xs:restriction base="xs:string"><xs:pattern value="[A-Z]{2}"/></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="nonBlank">
+    <xs:restriction base="xs:token"><xs:minLength value="1"/></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="isoDate">
+    <xs:restriction base="xs:date"><xs:pattern value="[0-9]{4}-[0-9]{2}-[0-9]{2}"/></xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="optionalDate">
+    <xs:union memberTypes="isoDate">
+      <xs:simpleType><xs:restriction base="xs:string"><xs:length value="0"/></xs:restriction></xs:simpleType>
+    </xs:union>
+  </xs:simpleType>
+  <xs:simpleType name="flag">
+    <xs:restriction base="xs:string"><xs:pattern value="true|false"/></xs:restriction>
+  </xs:simpleType>
   <xs:element name="data-set">
     <xs:complexType>
       <xs:sequence>
-        <xs:element name="record" maxOccurs="unbounded" minOccurs="0">
+        <xs:element name="record" maxOccurs="unbounded">
           <xs:complexType>
             <xs:sequence>
-              <xs:element type="xs:string" name="country_code"/>
-              <xs:element type="xs:string" name="name"/>
-              <xs:element type="xs:string" name="nationality"/>
-              <xs:element type="xs:string" name="continent_code"/>
-              <xs:element type="xs:date" name="schengen_start_date"/>
-              <xs:element type="xs:boolean" name="EU_memeber_state"/>
-              <xs:element type="xs:string" name="visa_required"/>
-              <xs:element type="xs:boolean" name="additional_visa_waiver"/>
-              <xs:element typle="xs:text" name="affiliate_booking_html"/>
+              <xs:element name="country_code" type="code"/>
+              <xs:element name="name" type="nonBlank"/>
+              <xs:element name="nationality" type="xs:string"/>
+              <xs:element name="continent_code" type="code"/>
+              <xs:element name="schengen_start_date" type="optionalDate"/>
+              <xs:element name="EU_memeber_state" type="flag"/>
+              <xs:element name="additional_visa_waiver" type="flag"/>
+              <xs:element name="affiliate_booking_html" type="xs:string"/>
             </xs:sequence>
           </xs:complexType>
         </xs:element>
       </xs:sequence>
     </xs:complexType>
+    <xs:unique name="uniqueCode">
+      <xs:selector xpath="record"/>
+      <xs:field xpath="country_code"/>
+    </xs:unique>
   </xs:element>
 </xs:schema>

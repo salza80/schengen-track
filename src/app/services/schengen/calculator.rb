@@ -2,7 +2,6 @@ require 'delegate'
 
 module Schengen
   # calculates schengen days and continious days in schengen area
-  require 'csv'
   class Calculator
 
     attr_reader :visits
@@ -17,56 +16,8 @@ module Schengen
     end
 
     def to_csv
-      CSV.generate(headers: :first_row) do |csv|
-
-        header = []
-        header << "Entry Date"
-        header << "Exit Date"
-        header << "Country"
-        header << "In Schengen Area"
-        header << "No Days"
-        if @person.visa_tracking?
-          header.concat(['Visa on Entry', 'No. Entries', 'Days Outside Visa Dates'])
-        end
-        header << "Schengen Days Calculation"
-        header << "Schengen Days Remaining"
-        header << "Schengen Days Overstay"
-        csv << header
-        @visits.each do |visit|
-          row = []
-          row << visit.entry_date
-          row << visit.exit_date
-          row << visit.country.name
-          row << visit.schengen? ? "Yes" : "No"
-          row << visit.no_days
-          if @person.visa_tracking?
-            if visit.schengen?
-              row << (visit.visa_exists? ? 'Yes' : 'No')
-              limit = visit.visa_entries_allowed
-              if limit
-                limit = 'Multi' if limit.zero?
-                row << "#{visit.visa_entry_count} of #{limit}"
-              else
-                row << nil
-              end
-              row << visit.visa_date_overstay_days
-            else
-              row.concat(%w[N/A N/A N/A])
-            end
-          end
-          if @person.freedom_of_movement?
-            row.concat(%w[N/A N/A N/A])
-          else
-            row << visit.schengen_days.to_s + "  of 90 days"
-            row << visit.schengen_days_remaining
-            row << visit.schengen_overstay_days
-          end
-          csv << row
-        end
-      end
+      TripsCsv.new(@person).generate(@visits)
     end
-
-
 
     def find_visit(id)
       @visits.each do |visit|

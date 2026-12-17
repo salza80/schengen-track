@@ -25,35 +25,21 @@ class CountryCatalog
     :name,
     :base_nationality,
     :guide_slug,
-    :biometric_required,
     :localized_nationality,
     :nationality_plural,
     :schengen_start_date,
-    :EU_member_state,
-    :visa_required,
     :additional_visa_waiver,
+    :EU_member_state,
     keyword_init: true
   ) do
     def localized_name(_locale = I18n.locale)
       name
     end
 
-    def nationality
-      base_nationality
-    end
-
-    def nationality_english
-      base_nationality
-    end
-
     def guide_nationality_plural
       return nationality_plural unless guide_slug == country_code
 
       nationality_plural.present? ? "#{nationality_plural} (#{name})" : name
-    end
-
-    def nationality_translated
-      localized_nationality
     end
 
     def schengen?(use_date = Time.zone.now)
@@ -64,14 +50,6 @@ class CountryCatalog
   class << self
     def all(locale: I18n.locale)
       catalog(locale)[:countries]
-    end
-
-    def outside_schengen(locale: I18n.locale)
-      all(locale: locale).reject { |country| country.visa_required == 'F' }
-    end
-
-    def visa_exempt(locale: I18n.locale)
-      all(locale: locale).select { |country| country.visa_required == 'A' }
     end
 
     def find_by_code(code, locale: I18n.locale)
@@ -88,11 +66,6 @@ class CountryCatalog
 
       aliases = catalog(locale)[:guide_aliases]
       aliases[key] || aliases[key.singularize] || []
-    end
-
-    def find_by_nationality_slug(slug, locale: I18n.locale)
-      codes = guide_codes(slug, locale: locale)
-      find_by_code(codes.first, locale: locale) if codes.one?
     end
 
     def country_options(locale: I18n.locale)
@@ -136,13 +109,11 @@ class CountryCatalog
           name: country.fetch('name'),
           base_nationality: country.fetch('base_nationality'),
           guide_slug: country.fetch('guide_slug'),
-          biometric_required: country.fetch('biometric_required'),
           localized_nationality: country.fetch('localized_nationality'),
           nationality_plural: country.fetch('nationality_plural'),
           schengen_start_date: country['schengen_start_date'].present? ? Date.iso8601(country['schengen_start_date']) : nil,
-          EU_member_state: country.fetch('EU_member_state'),
-          visa_required: country.fetch('visa_required'),
-          additional_visa_waiver: country.fetch('additional_visa_waiver')
+          additional_visa_waiver: country.fetch('additional_visa_waiver'),
+          EU_member_state: country.fetch('EU_member_state')
         ).freeze
       end.sort_by { |country| country.name.downcase }
 

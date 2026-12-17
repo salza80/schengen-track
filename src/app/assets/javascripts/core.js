@@ -24,4 +24,5 @@
 //= require passport_lookup
 //= require passport_picker
 //= require view_interactions
+//= require planner_sticky_offsets
 //= require pwa_register

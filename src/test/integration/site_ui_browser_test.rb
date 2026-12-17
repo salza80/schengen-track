@@ -137,6 +137,9 @@ class SiteUiBrowserTest < JavascriptIntegrationTest
     within('.mobile-status-person-switcher .dropdown-menu') do
       click_button 'Sally Alternative'
     end
+    # Both switches reload the same URL. Wait for the new document's notice
+    # before reading the menus present in both documents.
+    assert_selector :xpath, "//*[@id='success' and contains(.,'Switched to Sally Alternative')]"
     assert_selector '.navbar .person-switcher .person-name', text: 'Sally Alternative', visible: :all
     find('.navbar-toggler').click
     assert page.has_css?('.navbar .person-switcher .person-name', text: 'Sally Alternative', visible: true)
@@ -145,6 +148,7 @@ class SiteUiBrowserTest < JavascriptIntegrationTest
     within('.navbar .person-switcher .dropdown-menu') do
       click_button 'Sally Mclean'
     end
+    assert_selector :xpath, "//*[@id='success' and contains(.,'Switched to Sally Mclean')]"
     assert page.has_css?('.mobile-status-person-switcher > button', text: 'Sally Mclean', visible: true)
 
     page.current_window.resize_to(700, 1000)

@@ -3,8 +3,21 @@
 
   // Quick changes save immediately. Leaving the field without choosing should
   // show the last committed passport, never a search string that looks saved.
-  function bindQuickChoice(select, picker) {
+  function bindQuickChoice(select, picker, root) {
     var committed = select.value;
+    if (select.closest('.dropdown-menu')) {
+      // A mouse selection may end outside the menu. Keep the release on the input
+      // so it is not interpreted as a separate outside click.
+      root.querySelector('[data-picker-search]').addEventListener('pointerdown', function(event) {
+        if (event.pointerType === 'mouse' && event.button === 0) {
+          this.setPointerCapture(event.pointerId);
+        }
+      });
+      // Bootstrap closes the traveller menu on button clicks, including Clear.
+      root.querySelector('[data-picker-clear]').addEventListener('click', function(event) {
+        event.stopPropagation();
+      });
+    }
     select.addEventListener('change', function() {
       if (!select.value) return;
       committed = select.value;
@@ -52,7 +65,7 @@
     select.after(root);
     var container = select.closest('[data-passport-lookup]');
     if (container) adapter.onReselect = App.PassportLookup(container, select, picker);
-    if (select.dataset.autoSubmit === 'true') bindQuickChoice(select, picker);
+    if (select.dataset.autoSubmit === 'true') bindQuickChoice(select, picker, root);
   }
 
   // Session headers and modal forms can be replaced without a page load.

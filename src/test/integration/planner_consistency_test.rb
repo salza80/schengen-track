@@ -1,4 +1,5 @@
 require 'test_helper'
+require 'csv'
 
 class PlannerConsistencyTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
@@ -22,6 +23,66 @@ class PlannerConsistencyTest < ActionDispatch::IntegrationTest
         params: { date: start, exit_date: finish, country_code: 'FR' }.merge(extra)
     assert_response :success
     response.parsed_body
+  end
+
+  test 'trip duration stays with the dates even when the rolling allowance does not apply' do
+    trip('2026-09-01', '2026-09-30')
+    trip('2026-10-01', '2026-10-20')
+    trip('2026-10-21', '2026-10-21', countries(:Australia))
+    get private_visits_path(locale: :en)
+    assert_select '.trip-days-heading', text: /Schengen days/
+    assert_select '.trip-row[data-entry-month="10"][data-entry-day="1"]' do
+      assert_select '.trip-dates .trip-duration', text: '20 days'
+      assert_select '.trip-days-value bdi', text: /50\s*\/ 90/
+    end
+    assert_select '.trip-row[data-entry-day="21"]' do
+      assert_select '.trip-duration', text: '1 day'
+      assert_select '.trip-days', text: '—'
+      assert_select '.trip-status-pill.is-outside'
+    end
+
+    @person.update!(passport_category: PassportCategory.resolve('DE'))
+    get private_visits_path(locale: :en)
+    assert_select '.trip-days, .trip-days-heading, .trip-status', count: 0
+    assert_select '.trip-duration', count: 3
+  end
+
+  test 'one planner export covers past, ongoing and upcoming trips for this traveller' do
+    get private_visits_path(locale: :en)
+    assert_select '.trips-export-btn', count: 0
+    dates = %w[2026-09-01 2026-12-14 2027-01-01]
+    dates.reverse_each { |day| trip(day, day) }
+    get private_visits_path(locale: :en)
+    assert_select '.trips-export-btn', count: 1
+    assert_select '.planner-header-cta a.trips-export-btn[href=?]', private_visits_path(locale: :en, format: :csv)
+    get private_visits_path(locale: :en, format: :csv)
+    assert_response :success
+    assert_equal 'text/csv', response.media_type
+    assert_includes response.headers['Content-Disposition'], 'attachment'
+    assert_includes response.headers['Content-Disposition'], 'schengen-trips-2026-12-14.csv'
+    rows = CSV.parse(response.body, headers: true)
+    assert_equal dates, rows['Entry Date']
+    assert_equal %w[1 1 1], rows['Trip Days']
+    assert_equal %w[1 2 3], rows['Schengen Days Used']
+    assert_equal ['Within limit'] * 3, rows['90/180 Status at Departure']
+    assert_equal %w[0 0 0], rows['Trip Overstay Days']
+    assert_equal [nil] * 3, rows['First Overstay Date']
+  end
+
+  test 'CSV distinguishes window excess at departure from every over-limit day of a long trip' do
+    trip('2026-01-01', '2026-08-02')
+    get private_visits_path(locale: :en, format: :csv)
+    row = CSV.parse(response.body, headers: true).sole
+    assert_equal ['Country', 'Entry Date', 'Exit Date', 'Trip Days', 'Schengen Days Used', 'Days Remaining',
+                  'Days Over Limit', '90/180 Status at Departure', 'Trip Overstay Days', 'First Overstay Date'], row.headers
+    assert_equal ['France', '2026-01-01', '2026-08-02', '214', '180', '0', '90', 'Over limit', '124', '2026-04-01'], row.fields
+  end
+
+  test 'an empty export still supplies the English headers on localized routes' do
+    get private_visits_path(locale: :de, format: :csv)
+    rows = CSV.parse(response.body, headers: true)
+    assert_empty rows
+    assert_includes rows.headers, 'Schengen Days Used'
   end
 
   test 'passport changes preserve the same balance across preview, Trips, Calendar and API' do
@@ -69,7 +130,7 @@ class PlannerConsistencyTest < ActionDispatch::IntegrationTest
       assert_select '.calendar-sidebar-status .status-info strong', text: '30', count: 2
       assert_select '.next-entry-item:first-of-type .entry-date', text: /December 14, 2026/
       assert_select '.next-entry-item:first-of-type .entry-until', text: /January 12, 2027/
-      empty = @person.user.people.create!(first_name: 'Other', nationality: countries(:USA))
+      empty = @person.user.people.create!(first_name: 'Other', passport_category: passport_categories(:passport_US))
       post set_current_person_path(empty, locale: :en)
       get people_path(locale: :en)
       assert_select '.calendar-sidebar-status .status-badge-empty', count: 2
@@ -89,7 +150,7 @@ class PlannerConsistencyTest < ActionDispatch::IntegrationTest
     assert_match /16 .*1 projected/, draft.dig('departure_info', 'trip_overstay')
     trip('2026-10-31', '2026-12-15')
     get private_visits_path(locale: :en)
-    assert_select '.trips-group-ongoing .trip-days', text: /106 of 90/
+    assert_select '.trips-group-ongoing .trip-days', text: /106\s*\/ 90/
     assert_select '.calendar-sidebar-status .status-info', text: /105.*window: 15/m
     assert_select '.trips-export-btn', count: 1
     assert_select '.trips-group-upcoming', count: 0

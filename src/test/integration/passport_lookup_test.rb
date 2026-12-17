@@ -99,8 +99,47 @@ class PassportLookupBrowserTest < JavascriptIntegrationTest
     find('#personDropdown').click
     assert_field 'header_passport_code_search', with: 'Australia'
     pick_passport 'India', from: 'header_passport_code'
+    # The save reloads the same URL. Wait for the new document before reading the menu.
+    assert_selector '#public-notices #success', text: 'Passport: India'
     assert_selector '#personDropdown .person-passport', text: 'India'
     assert_equal 'IN', people(:sally_person).reload.passport.code
+  end
+
+  test 'clearing a passport keeps the traveller menu open until a replacement is chosen' do
+    user_login
+    person = people(:sally_person)
+    # Exercise both the planner header and the menu inserted on cached pages.
+    [['Australia', 'Germany', 'DE'], ['Germany', 'India', 'IN']].each_with_index do |(saved, replacement, code), index|
+      visit '/en/about' if index == 1
+      find('#personDropdown').click
+      assert_field 'header_passport_code_search', with: saved
+      find('.account-passport-quick [data-picker-clear]').click
+      assert_selector '#personDropdown[aria-expanded=true]'
+      assert_field 'header_passport_code_search', with: ''
+      assert_selector '#header_passport_code_results [role=option]', minimum: 1
+      assert_equal saved, person.reload.passport.name
+      find('#header_passport_code_search').send_keys(replacement)
+      find('#header_passport_code_results [role=option]', exact_text: replacement).click
+      assert_selector '#success', text: "Passport: #{replacement}"
+      assert_selector '#personDropdown .person-passport', text: replacement
+      assert_equal code, person.reload.passport.code
+    end
+  end
+
+  test 'dragging to select the passport can finish beyond the input without closing the menu' do
+    user_login
+    find('#personDropdown').click
+    input = find('#header_passport_code_search')
+    assert_equal 'Australia', input.value
+    browser = page.driver.browser
+    # Drag from after the text to the left, overshooting the input and the menu.
+    browser.action.move_to(input.native).click_and_hold.move_by(-input.native.size.width / 2 - 60, 0).release.perform
+    assert_selector '#personDropdown[aria-expanded=true]'
+    assert_equal 'Australia', page.evaluate_script('document.activeElement.value.slice(document.activeElement.selectionStart, document.activeElement.selectionEnd)')
+    browser.action.send_keys(:backspace).perform
+    assert_field 'header_passport_code_search', with: ''
+    assert_selector '#header_passport_code_results [role=option]', minimum: 1
+    assert_equal 'AU', people(:sally_person).reload.passport.code
   end
 
   test 'abandoning a quick passport search restores the saved selection without submitting' do
@@ -115,6 +154,13 @@ class PassportLookupBrowserTest < JavascriptIntegrationTest
         window.submits++;
       });
     JS
+    find('.account-passport-quick [data-picker-clear]').click
+    find('main h1', match: :first).click
+    assert_selector '#personDropdown[aria-expanded=false]'
+    find('#personDropdown').click
+    assert_field 'header_passport_code_search', with: 'Australia'
+    assert_equal 0, page.evaluate_script('window.submits')
+
     fill_in 'header_passport_code_search', with: 'Germany'
     input.send_keys(:tab, :tab)
     assert_equal 'Australia', input.value

@@ -1,7 +1,7 @@
 # The passport namespace is independent of trip destinations, even for shared codes.
 class PassportCatalog
   Entry = Data.define(:code, :name, :requirement, :freedom_of_movement, :conditions,
-                      :legacy_code, :source_id, :source, :reviewed_on, :guide_slug, :guidance) do
+                      :source_id, :source, :reviewed_on, :guide_slug, :guidance) do
     alias localized_name name
 
     def guide_nationality_plural
@@ -60,10 +60,6 @@ class PassportCatalog
       catalog(locale).fetch(:codes)[code.to_s.upcase]
     end
 
-    def from_legacy(code, locale: I18n.locale)
-      catalog(locale).fetch(:legacy)[code.to_s.upcase]
-    end
-
     def reset!
       @catalogs = {}
     end
@@ -78,7 +74,6 @@ class PassportCatalog
         payload = CountryCatalog.payload(locale)
         entries = payload.fetch('passports').map { |row| Entry.new(**row.symbolize_keys) }.sort_by { |p| p.name.downcase }
         { all: entries.freeze, codes: entries.index_by(&:code).freeze,
-          legacy: entries.select(&:legacy_code).index_by(&:legacy_code).freeze,
           revision: payload.fetch('passport_revision') }.freeze
       end
     end

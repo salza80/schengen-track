@@ -12,21 +12,19 @@ class DaysControllerTest < ActionController::TestCase
   # A. Access Control
   # ====================
   
-  test 'a passport chosen during rollback replaces a stale anonymous preference' do
+  test 'obsolete session fields cannot replace the selected passport' do
     session[:calculator_passport_code] = 'US'
     session[:calculator_nationality_code] = 'GB-BOTC'
     get :index, params: { locale: 'en' }
     assert_response :success
-    assert_equal 'GB-BOTC', session[:calculator_passport_code]
-    assert_nil session[:calculator_nationality_code]
+    assert_equal 'US', session[:calculator_passport_code]
   end
 
-  test 'the private calendar moves the previous anonymous passport code once' do
+  test 'a stale preference alone leaves the passport blank' do
     session[:calculator_nationality_code] = 'GB-BOTC'
     get :index, params: { locale: 'en' }
-    assert_response :success
-    assert_equal 'GB-BOTC', session[:calculator_passport_code]
-    assert_nil session[:calculator_nationality_code]
+    assert_redirected_to '/en/days'
+    assert_nil session[:calculator_passport_code]
   end
 
   test "should allow visa required users to access days index" do
@@ -213,14 +211,14 @@ class DaysControllerTest < ActionController::TestCase
       password: 'password',
       first_name: 'No',
       last_name: 'Visits',
-      nationality: countries(:Australia)
+      initial_passport: passport_categories(:passport_AU)
     )
     # Create a person for the user
     Person.create!(
       user: user,
       first_name: 'No',
       last_name: 'Visits',
-      nationality: countries(:Australia),
+      passport_category: passport_categories(:passport_AU),
       is_primary: true
     )
     sign_in user
@@ -276,14 +274,14 @@ class DaysControllerTest < ActionController::TestCase
       password: 'password',
       first_name: 'No',
       last_name: 'Status',
-      nationality: countries(:Australia)
+      initial_passport: passport_categories(:passport_AU)
     )
     # Create a person for the user
     Person.create!(
       user: user,
       first_name: 'No',
       last_name: 'Status',
-      nationality: countries(:Australia),
+      passport_category: passport_categories(:passport_AU),
       is_primary: true
     )
     sign_in user

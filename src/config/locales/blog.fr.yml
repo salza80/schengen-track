@@ -139,7 +139,7 @@ fr:
       understandingContent: L'espace Schengen comprend 29 pays européens, offrant une expérience de voyage sans frontières internes. Cependant, la règle de 90/180 stipule que dans toute période de 180 jours, votre séjour dans l'espace Schengen ne peut pas dépasser 90 jours. Cette règle fonctionne de manière continue, ce qui signifie que chaque jour compte pour votre séjour total.
       understandingTitle: 'Comprendre l''Espace Schengen et la Règle de 90/180 :'
     index:
-      description: Suivez les évolutions de l’espace Schengen, découvrez des destinations et planifiez vos voyages selon la règle des 90 jours sur 180.
+      description_html: Suivez les évolutions de l’espace Schengen, découvrez des destinations et utilisez le %{calculator} gratuit pour planifier vos voyages selon la règle des 90 jours sur 180.
       heading: Espace Schengen – Actualités et guides de voyage
       meta_description: Actualités de l’espace Schengen, guides sur la règle des 90/180 jours et conseils de voyage en Europe — de l’adhésion de Chypre aux séjours prolongés.
       reading_time: "%{minutes} min de lecture"

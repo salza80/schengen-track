@@ -12,6 +12,11 @@ Privacy & messaging → European regulations → Settings. These [Google setting
 apply across configured sites and apps. Set up first-screen refusal in the message
 itself and publish the changes. No dashboard changes are made by this repository.
 
+Only the production deployment sets GA_ENABLED to true and supplies the
+measurement ID and secret parameter to Rails and MCP. Staging uses the same
+Rails runtime mode but sends no analytics, even after consent. The following
+measurement rules apply to production.
+
 The [Basic Consent Mode integration](https://developers.google.com/funding-choices/fc-api-docs)
 waits for CONSENT_MODE_DATA_READY. GA4 loads only when Google reports analytics
 storage as granted or not applicable. A missing, unknown or unconfigured decision

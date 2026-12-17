@@ -4,6 +4,7 @@ require 'minitest/mock'
 class AppConfigTest < ActiveSupport::TestCase
   setup do
     @original_facebook_web_login_workaround = ENV['FACEBOOK_WEB_LOGIN_WORKAROUND']
+    @original_ga_enabled = ENV.delete('GA_ENABLED')
     @original_ga_measurement_id = ENV['GA_MEASUREMENT_ID']
     @original_ga_api_secret = ENV['GA_API_SECRET']
     @original_ga_api_secret_param = ENV['GA_API_SECRET_PARAM']
@@ -19,6 +20,7 @@ class AppConfigTest < ActiveSupport::TestCase
 
   teardown do
     restore_env('FACEBOOK_WEB_LOGIN_WORKAROUND', @original_facebook_web_login_workaround)
+    restore_env('GA_ENABLED', @original_ga_enabled)
     restore_env('GA_MEASUREMENT_ID', @original_ga_measurement_id)
     restore_env('GA_API_SECRET', @original_ga_api_secret)
     restore_env('GA_API_SECRET_PARAM', @original_ga_api_secret_param)
@@ -28,10 +30,15 @@ class AppConfigTest < ActiveSupport::TestCase
     reset_ssm_parameter_cache
   end
 
-  test 'blank measurement id falls back to the default' do
+  test 'analytics requires explicit deployment opt-in and a measurement ID' do
+    ENV['GA_MEASUREMENT_ID'] = 'G-TEST'
+    ENV['GA_API_SECRET'] = 'dummy'
+    assert_nil AppConfig.google_analytics_measurement_id
+    ENV['GA_ENABLED'] = 'true'
+    assert_equal 'G-TEST', AppConfig.google_analytics_measurement_id
     ENV['GA_MEASUREMENT_ID'] = ''
 
-    assert_equal 'G-E9CCZDHLJF', AppConfig.google_analytics_measurement_id
+    assert_nil AppConfig.google_analytics_measurement_id
   end
 
   test 'Facebook web login workaround requires explicit opt in' do

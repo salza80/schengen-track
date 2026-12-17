@@ -48,7 +48,7 @@ class UsersControllerTest < ActionController::TestCase
 
   test 'account update restores a missing primary traveler with the saved details' do
     user = User.create!(email: 'legacy-details@example.test', password: 'password',
-                        first_name: 'Old', last_name: 'Name', nationality: @user.nationality)
+                        first_name: 'Old', last_name: 'Name')
     user.people.delete_all
     sign_in user
 

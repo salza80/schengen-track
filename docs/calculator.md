@@ -64,8 +64,9 @@ See [CloudFront cache and forwarding rules](../deployment/docs/cloudfront.md) an
   visa columns in CSV. Visa checks never change the rolling allowance.
 
 The planner applies the current [passport classification](visa-country-data.md) to all visits.
-CSV reports Visa on Entry for the first counted date, No. Entries for that record,
-and Days Outside Visa Dates across all recorded periods (blank without records).
+With tracking enabled, CSV reports the visa recorded on the first counted date,
+entries used and allowed for that record, and days outside all recorded visa
+periods (blank without records). Unlimited entries are labelled “Unlimited”.
 Determine crossings from the entire itinerary before assigning them to visa records.
 A change in visa dates during an uninterrupted stay does not consume an entry.
 Zero means unlimited. Legacy negative limits remain editable and skip the entry check.
@@ -82,7 +83,10 @@ distinct days present above the limit, including days that have since rolled out
 The first affected date and the subset after today come from the same daily history.
 For a continuous 214-day stay with no earlier travel, those figures are 90 excess
 days at departure and 124 days over during the trip. Visa warnings are separate.
-CSV and API window figures retain their original meaning.
+CSV exports the active traveller’s displayed trips in chronological order.
+Days Over Limit and 90/180 Status at Departure describe the rolling window. Trip
+Overstay Days and First Overstay Date describe the trip, including planned days.
+Outside trips have blank allowance figures. Free movement omits those columns.
 
 See [privacy checks](privacy-checks.md) for guest storage and optional services.
 

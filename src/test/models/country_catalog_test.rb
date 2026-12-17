@@ -12,7 +12,7 @@ class CountryCatalogTest < ActiveSupport::TestCase
 
   test 'each localized guide option and its canonical URL resolve to exactly one country code' do
     I18n.available_locales.each do |locale|
-      options = CountryCatalog.outside_schengen(locale: locale)
+      options = CountryCatalog.all(locale: locale)
       assert_equal options.size, options.map(&:name).uniq.size, locale.to_s
       options.each do |country|
         [country.country_code, country.guide_slug].each do |slug|
@@ -22,13 +22,36 @@ class CountryCatalogTest < ActiveSupport::TestCase
     end
   end
 
-  test 'short-stay exemptions reflect active waivers and passport restrictions' do
-    exempt = CountryCatalog.visa_exempt
-    assert_equal %w[AD AE AG AL AR AU BA BB BN BR BS CA CL CO CR DM FM GB GD GE GT HK HN IL JP KI KN KR LC
-                    MC MD ME MH MK MO MU MX MY NI NZ PA PE PW PY RS SB SC SG SM SV TL TO TT TV TW UA US UY
-                    VA VC VE WS XK], exempt.map(&:country_code).sort
-    assert_equal %w[AL BA GE MD ME MK RS UA XK], exempt.select(&:biometric_required).map(&:country_code).sort
-    %w[NR VU DO].each { |code| assert_equal 'V', CountryCatalog.find_by_code(code).visa_required }
+  test 'repeat imports keep trip destinations, selected passports and explicit tracking choices' do
+    person = people(:sally_person)
+    person.update!(passport_category: PassportCategory.resolve('GB-BOTC'), visa_tracking_enabled: false)
+    snapshot = lambda do
+      [Visit.order(:id).pluck(:id, :person_id, :country_id, :entry_date, :exit_date),
+       Visa.order(:id).pluck(:id, :person_id, :start_date, :end_date),
+       Person.order(:id).pluck(:id, :user_id, :passport_category_id, :visa_tracking_enabled)]
+    end
+    expected_demonyms = CountryCatalog.all(locale: :en).to_h { |entry| [entry.country_code, entry.base_nationality] }
+    original = snapshot.call
+    2.times do
+      CountryCatalog::Importer.call
+      assert_equal original, snapshot.call
+      waivers = CountryCatalog.all.select(&:additional_visa_waiver).map(&:country_code).sort
+      assert_includes waivers, 'MX'
+      assert_equal waivers, Country.where(additional_visa_waiver: true).order(:country_code).pluck(:country_code)
+      assert_equal false, Country.find_by!(country_code: 'DE').additional_visa_waiver
+      assert_equal expected_demonyms, Country.where(country_code: expected_demonyms.keys).pluck(:country_code, :nationality).to_h
+      assert_equal 'GB-BOTC', person.reload.passport.code
+      assert_equal PassportCatalog.all.map(&:code).sort, PassportCategory.order(:code).pluck(:code).sort
+      assert_equal CountryCatalog.find_by_code('DE').schengen_start_date, countries(:Germany).reload.schengen_start_date
+    end
+  end
+
+  test 'destination payloads do not duplicate passport rules' do
+    I18n.available_locales.each do |locale|
+      catalog = CountryCatalog.payload(locale)
+      assert_empty catalog.fetch('countries').flat_map(&:keys).uniq & %w[visa_required biometric_required]
+      refute catalog.fetch('passports').any? { |row| row.key?('legacy_code') }
+    end
   end
 
   test 'generated catalogues contain every source country in every locale' do
@@ -37,6 +60,16 @@ class CountryCatalogTest < ActiveSupport::TestCase
 
     I18n.available_locales.each do |locale|
       assert_equal source_codes, CountryCatalog.all(locale: locale).map(&:country_code).sort
+    end
+  end
+
+  test 'every locale supplies both demonyms even when the two forms are identical' do
+    I18n.available_locales.each do |locale|
+      CountryCatalog.all(locale: locale).each do |country|
+        code = country.country_code
+        assert_equal I18n.t!("#{code}_nationality", locale: locale, fallback: false), country.localized_nationality
+        assert_equal I18n.t!("#{code}_nationality_plural", locale: locale, fallback: false), country.nationality_plural
+      end
     end
   end
 
@@ -67,10 +100,10 @@ class CountryCatalogTest < ActiveSupport::TestCase
   end
 
   test 'nationality slugs resolve to the canonical static entry' do
-    country = CountryCatalog.find_by_nationality_slug('american', locale: :fr)
+    country = CountryCatalog.find_by_code(CountryCatalog.guide_codes('american', locale: :fr).sole, locale: :fr)
 
     assert_equal 'US', country.country_code
-    assert_equal 'American', country.nationality_english
+    assert_equal 'American', country.base_nationality
     assert_equal 'États-Unis', country.name
   end
 
@@ -81,10 +114,10 @@ class CountryCatalogTest < ActiveSupport::TestCase
   end
 
   test 'plural nationality slugs retain their canonical compatibility' do
-    country = CountryCatalog.find_by_nationality_slug('Americans')
+    country = CountryCatalog.find_by_code(CountryCatalog.guide_codes('Americans').sole)
 
     assert_equal 'US', country.country_code
-    assert_equal 'American', country.nationality
+    assert_equal 'American', country.base_nationality
   end
 
   test 'search options include all countries and use localized names without SQL' do

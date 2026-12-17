@@ -63,23 +63,6 @@ document.addEventListener('DOMContentLoaded', function() {
   var viewerParams = new URL(window.location.href).searchParams;
   var isPublicCalculator = window.PublicPage.isCalculatorPage();
 
-  // The header can wrap, change language or expand its mobile menu. Keep the
-  // year controls and day scrolling below both sticky bars at their actual size.
-  var header = document.querySelector('nav.navbar');
-  function updateStickyOffsets() {
-    var yearNav = calendarRoot.querySelector('.calendar-year-nav.sticky-top');
-    calendarRoot.style.setProperty('--calendar-header-height', (header ? header.getBoundingClientRect().height : 0) + 'px');
-    calendarRoot.style.setProperty('--calendar-year-nav-height', (yearNav ? yearNav.getBoundingClientRect().height : 0) + 'px');
-  }
-  if (calendarRoot) {
-    updateStickyOffsets();
-    if (typeof ResizeObserver !== 'undefined') {
-      var stickyObserver = new ResizeObserver(updateStickyOffsets);
-      if (header) stickyObserver.observe(header);
-      stickyObserver.observe(calendarRoot);
-    }
-  }
-
   function dayScrollOffset() {
     var cell = document.querySelector('.day-cell');
     return cell ? parseFloat(getComputedStyle(cell).scrollMarginTop) || 150 : 150;

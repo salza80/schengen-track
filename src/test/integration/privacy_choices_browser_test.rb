@@ -1,6 +1,19 @@
 require 'test_helper'
+require 'minitest/mock'
 
 class PrivacyChoicesBrowserTest < JavascriptIntegrationTest
+  test 'staging can manage consent without loading tags or enabling analytics events' do
+    AppConfig.stub(:google_analytics_measurement_id, nil) { visit '/en' }
+    simulate_google
+    %w[GRANTED NOT_APPLICABLE].each do |status|
+      signal(status)
+      assert_nil measurement_header
+      assert_no_selector 'script[src*="googletagmanager.com"]', visible: :all
+    end
+    open_privacy_choices
+    assert_selector 'body[data-revoked]'
+  end
+
   [390, 1400].each do |width|
     test "Google controls analytics and revocation without a second prompt at #{width}px" do
       browser = page.driver.browser
@@ -8,7 +21,7 @@ class PrivacyChoicesBrowserTest < JavascriptIntegrationTest
       browser.execute_cdp('Network.enable')
       browser.execute_cdp('Network.setBlockedURLs', urls: ['*googletagmanager.com/*', '*googlesyndication.com/*'])
       analytics = 'script[src*="googletagmanager.com"]'
-      visit '/en'
+      AppConfig.stub(:google_analytics_measurement_id, 'G-E9CCZDHLJF') { visit '/en' }
       page.execute_script("window.dispatchEvent(new Event('mousemove'))")
       assert_selector 'script[src*="googlesyndication.com"]', visible: :all
       assert_no_selector '#privacy-choices', visible: :all
@@ -27,13 +40,13 @@ class PrivacyChoicesBrowserTest < JavascriptIntegrationTest
       assert_selector analytics, visible: :all, count: 1
       assert_equal '1', measurement_header
       assert_nil measurement_header('https://example.org/')
-      find('footer [data-privacy-open]').click
+      open_privacy_choices
       assert_selector 'body[data-revoked]'
       assert_nil measurement_header
       signal('DENIED')
       assert page.evaluate_script("window['ga-disable-G-E9CCZDHLJF']")
       assert_nil measurement_header
-      page.refresh
+      AppConfig.stub(:google_analytics_measurement_id, 'G-E9CCZDHLJF') { page.refresh }
       simulate_google
       signal('DENIED')
       assert_no_selector analytics, visible: :all
@@ -54,6 +67,12 @@ class PrivacyChoicesBrowserTest < JavascriptIntegrationTest
   end
 
   private
+
+  def open_privacy_choices
+    button = find('footer [data-privacy-open]')
+    page.execute_script("arguments[0].scrollIntoView({block: 'center', behavior: 'instant'})", button)
+    button.click
+  end
 
   def simulate_google
     page.execute_script(<<~JS)

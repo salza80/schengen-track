@@ -218,6 +218,9 @@
   <link id="mu-visas" passport_code="MU" category="general" group="passport_authority"
         label="Visa requirements by destination (PDF)" publisher="Ministry of Foreign Affairs of Mauritius" reviewed_on="2026-12-16"
         url="https://foreign.govmu.org/Documents/2025/Visa%20Information/VISA%20FOR%20WEBSITE%20updated%20on%2017NOV2025.pdf"/>
+  <link id="mx-spain-waiver" passport_code="MX" category="bilateral" group="destination_guidance" destination_country_code="ES"
+        label="1977 visa-waiver agreement for ordinary Mexican passports" publisher="Boletín Oficial del Estado" reviewed_on="2026-12-17"
+        url="https://www.boe.es/buscar/doc.php?id=BOE-A-1977-27449"/>
   <link id="mx-spain" passport_code="MX" category="additional" group="passport_authority" destination_country_code="ES"
         label="Tourism and Schengen travel" publisher="Embassy of Mexico in Spain" reviewed_on="2026-12-16"
         url="https://embamex.sre.gob.mx/espana/turismo-espana"/>

@@ -133,7 +133,7 @@ class PeopleControllerTest < ActionDispatch::IntegrationTest
     other_person = Person.create!(
       user: @user,
       first_name: 'Another',
-      nationality: countries(:Australia),
+      passport_category: passport_categories(:passport_AU),
       is_primary: false
     )
 
@@ -203,7 +203,7 @@ class PeopleControllerTest < ActionDispatch::IntegrationTest
       password: 'password',
       first_name: 'Guest',
       last_name: 'User',
-      nationality: countries(:USA)
+      initial_passport: passport_categories(:passport_US)
     )
     import_guest_calculation(guest)
     assert_response :redirect

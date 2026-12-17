@@ -14,27 +14,26 @@
   - upcoming_visits = @visits.select { |v| v.entry_date > today }
   - past_visits = @visits.select { |v| v.exit_date < today }
   - groups = []
-  - groups << { key: :ongoing, title: t('planner.ongoing'), visits: ongoing, show_export: past_visits.empty? && upcoming_visits.empty? } if ongoing.any?
-  - groups << { key: :upcoming, title: t('visits.upcoming_title'), visits: upcoming_visits, show_export: past_visits.empty? } if upcoming_visits.any?
-  - groups << { key: :past, title: t('visits.past_title'), visits: past_visits, show_export: true } if past_visits.any?
+  - groups << { key: :ongoing, title: t('planner.ongoing'), visits: ongoing } if ongoing.any?
+  - groups << { key: :upcoming, title: t('visits.upcoming_title'), visits: upcoming_visits } if upcoming_visits.any?
+  - groups << { key: :past, title: t('visits.past_title'), visits: past_visits } if past_visits.any?
   - groups.each do |group|
     %section.card.trips-group-card.mb-3{class: "trips-group-#{group[:key]}"}
       .trips-group-header
         .trips-group-heading
           %h2.trips-group-title= group[:title]
-        - if group[:show_export]
-          = link_to calculator_visits_path(locale: I18n.locale, format: "csv"), class: "btn btn-outline-primary btn-sm trips-export-btn", "aria-label": t('visits.export_to_csv') do
-            %i.fa.fa-download.me-1{"aria-hidden" => "true"}
-            = t('visits.export_to_csv')
       .trips-group-body
-        %table.table.trips-table.trips-modern-table.mb-0
+        %table.table.trips-table.trips-modern-table.visits-modern-table.mb-0
           %caption.visually-hidden= t('visits.list_caption')
           %thead
             %tr
               %th{scope: "col"}= t('visits.destination')
               %th{scope: "col"}= t('visits.dates')
-              %th{scope: "col"}= t('visits.days')
               - unless freedom_of_movement
+                %th.trip-days-heading{scope: "col"}
+                  = t('visits.schengen_days')
+                  %button.btn.btn-link.p-0.border-0.align-baseline.trip-days-help{type: 'button', title: t('visits.schengen_days_help'), 'aria-label': t('visits.schengen_days_help')}
+                    %i.fa.fa-info-circle{'aria-hidden': 'true'}
                 %th{scope: "col"}= t('visits.status')
               %th.text-end{scope: "col"}
                 %span.visually-hidden= t('visits.modify')
@@ -59,15 +58,21 @@
                   %span.text-nowrap= l(visit.entry_date, format: :travel)
                   = t('common.to')
                   %span.text-nowrap= l(visit.exit_date, format: :travel)
-                %td.trip-days
-                  %span.trip-days-value= "#{visit.no_days} #{t('visits.days')}"
-                  - if !freedom_of_movement && visit.schengen?
-                    %small.trip-meta-note= "#{l(visit.exit_date, format: :travel)} · #{visit.schengen_days} #{t('common.of')} 90"
-                    - if visit.trip_overstay
-                      %small.trip-meta-note.text-danger= trip_overstay_text(visit.trip_overstay)
-                  - if !freedom_of_movement && visit.schengen_days_exclude_shared_entry
-                    %small.trip-meta-note.shared-entry-note= t('visits.shared_entry_note')
+                  %small.trip-meta-note.trip-duration= "#{visit.no_days} #{t('visits.day_plural', count: visit.no_days)}"
                 - unless freedom_of_movement
+                  %td.trip-days
+                    - if visit.schengen?
+                      %span.trip-days-value
+                        %bdi{dir: 'ltr'}
+                          = visit.schengen_days
+                          %span.trip-days-limit / 90
+                        %span.d-md-none= t('visits.schengen_days')
+                      - if visit.trip_overstay
+                        %small.trip-meta-note.text-danger= trip_overstay_text(visit.trip_overstay)
+                    - else
+                      %span.d-none.d-md-inline —
+                    - if visit.schengen_days_exclude_shared_entry
+                      %small.trip-meta-note.shared-entry-note= t('visits.shared_entry_note')
                   %td.trip-status
                     - if !visit.schengen?
                       %span.trip-status-pill.is-outside= t('visits.status_not_counted')

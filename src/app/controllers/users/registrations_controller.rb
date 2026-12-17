@@ -12,13 +12,11 @@ class Users::RegistrationsController < Devise::RegistrationsController
   # POST /resource
   def create
     @guest_user = current_user_or_guest_user
-    normalize_passport_form(params[:user])
     attributes = sign_up_params.to_h
     submitted_passport_code = attributes.delete('passport_code')
     code = submitted_passport_code.presence || registration_passport_code
     @user = User.new(attributes)
     @user.initial_passport = PassportCategory.resolve(code)
-    @user.nationality = Country.find_by(country_code: code.to_s.upcase) if @user.initial_passport
     if @user.save
       @user.copy_from(@guest_user)
       sign_up('user', @user)

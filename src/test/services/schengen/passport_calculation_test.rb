@@ -9,7 +9,7 @@ class PassportCalculationTest < ActiveSupport::TestCase
     @trip = @person.visits.create!(country: countries(:Germany), entry_date: '2026-09-01', exit_date: '2026-10-30')
   end
 
-  test 'the same saved trip follows the selected passport even when the legacy nationality differs' do
+  test 'the same saved trip follows the selected passport across changes' do
     # Expectations are independent of the catalog being tested. Switch back to
     # a limited passport after free movement to catch stale traveller state.
     %w[US GB-BOTC GB-BNO GB-BOC GB-BPP GB-BS UA DK-FO DE DK-GL IN US].each do |code|

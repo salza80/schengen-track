@@ -27,6 +27,12 @@
   margin-inline-start: auto;
 }
 
+.trip-list-actions {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 100%;
+}
+
 @media (max-width: 575px) {
   .planner-header {
     display: grid;
@@ -64,6 +70,16 @@
       padding: 0.36rem 0.7rem;
       font-size: 0.84rem;
       white-space: nowrap;
+    }
+  }
+
+  .trip-list-actions {
+    grid-column: 1 / -1;
+    grid-row: 3;
+
+    .btn {
+      flex: 1;
+      white-space: normal;
     }
   }
 

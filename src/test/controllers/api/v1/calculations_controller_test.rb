@@ -289,7 +289,7 @@ module Api
           password: Devise.friendly_token[0, 20],
           first_name: 'Current',
           last_name: 'Guest',
-          nationality: countries(:USA)
+          initial_passport: passport_categories(:passport_US)
         )
         current_guest = import_guest_calculation(current_guest)
         current_guest_id = current_guest.id
@@ -301,7 +301,7 @@ module Api
           password: Devise.friendly_token[0, 20],
           first_name: 'Agent',
           last_name: 'Guest',
-          nationality: countries(:USA)
+          initial_passport: passport_categories(:passport_US)
         )
         token = agent_guest.signed_id(purpose: :agent_calculation)
 

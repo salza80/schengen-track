@@ -7,7 +7,7 @@ class PeopleController < ApplicationController
   before_action :set_person, only: [:edit, :update, :destroy, :set_current, :make_primary, :update_passport]
 
   def index
-    @people = current_user_or_guest_user.people.includes(:passport_category, :nationality).ordered
+    @people = menu_people
     return unless current_person.passport
 
     calc = Schengen::Calculator.new(current_person, visits: calculator_visits)
@@ -87,24 +87,16 @@ class PeopleController < ApplicationController
   end
 
   def make_primary
-    # Changing primary must not turn a conflicting legacy value into a selection,
-    # or compare the new primary to the previous account holder's passport.
     current_user_or_guest_user.with_lock do
-      previous = current_user_or_guest_user.people.lock.find_by(is_primary: true)
-      if previous && !previous.passport_category_id && previous.legacy_passport_conflict?
-        return redirect_to edit_person_path(previous), alert: t('passports.picker')
-      end
-
       @person.lock!
-      category = PassportCategory.resolve(@person.passport&.code)
-      @person.update!(is_primary: true, passport_category: category || @person.passport_category)
+      @person.update!(is_primary: true)
     end
 
     redirect_back_or_to people_path, notice: "#{@person.full_name} is now your primary person"
   end
 
   def update_passport
-    category = PassportCategory.resolve(normalize_passport_form(params)[:passport_code])
+    category = PassportCategory.resolve(params[:passport_code])
     if category && @person.update(passport_category: category)
       notice = t('common.passport_summary', passport: @person.passport.name)
       case params[:destination]

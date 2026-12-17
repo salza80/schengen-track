@@ -44,7 +44,7 @@ class VisitsController < ApplicationController
             value: 1
           }
         )
-        send_data csv
+        send_data csv, filename: "schengen-trips-#{Date.current.iso8601}.csv", type: 'text/csv; charset=utf-8'
       end
     end
   end
@@ -320,7 +320,7 @@ class VisitsController < ApplicationController
                            elsif visa_history.recorded?
                              t('days.tooltip.outside_visa')
                            else
-                             t('visits.no_visa_for_date')
+                             t('days.tooltip.no_visa')
                            end
       limit = visa&.entry_limit
       if limit.to_i.positive?

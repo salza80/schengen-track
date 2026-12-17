@@ -75,7 +75,7 @@ class StayAllowanceTest < ActiveSupport::TestCase
   private
 
   def calculator_for(dates)
-    person = Person.new(nationality: countries(:Australia))
+    person = Person.new(passport_category: passport_categories(:passport_AU))
     records = dates.map do |entry, exit|
       Visit.new(person: person, country: countries(:Germany), entry_date: entry, exit_date: exit)
     end

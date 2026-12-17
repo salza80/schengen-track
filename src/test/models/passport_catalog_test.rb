@@ -1,16 +1,16 @@
 require 'test_helper'
 
 class PassportCatalogTest < ActiveSupport::TestCase
-  test 'the reviewed crosswalk excludes all place-only selections and has distinct localized choices' do
+  test 'the passport catalog excludes all place-only selections and has distinct localized choices' do
     excluded = %w[BL GF GP MF MQ NC PF PM RE TF WF YT GU MP PR UM VI AW BQ CW SX CC CX HM NF
                   CK NU TK GG IM JE AQ AX BV SJ AI BM FK GI GS IO KY MS PN SH TC VG AS EH FO GL]
-    assert_equal excluded.sort, CountryCatalog.all.map(&:country_code).reject { |code| PassportCatalog.from_legacy(code) }.sort
+    assert_equal excluded.sort, CountryCatalog.all.map(&:country_code).reject { |code| PassportCatalog.find_by_code(code) }.sort
     assert_nil PassportCatalog.find_by_code('GU')
     assert_nil CountryCatalog.find_by_code('GB-BOTC')
     assert_equal 'United Kingdom — British Overseas Territories Citizen (BOTC)', PassportCatalog.find_by_code('gb-botc').name
     assert_equal %w[AL BA GE MD ME MK RS UA XK], PassportCatalog.all.select { |p| p.conditions.pluck('id').include?('biometric') }.map(&:code).sort
-    assert_equal %w[DK-FO DK-GL GB-BNO GB-BOC GB-BOTC GB-BPP GB-BS], PassportCatalog.all.reject(&:legacy_code).map(&:code).sort
-    assert_equal 'BS', PassportCatalog.from_legacy('BS').code
+    assert_equal %w[DK-FO DK-GL GB-BNO GB-BOC GB-BOTC GB-BPP GB-BS], PassportCatalog.all.select { |p| p.code.include?('-') }.map(&:code).sort
+    assert_equal 'BS', PassportCatalog.find_by_code('BS').code
     I18n.available_locales.each do |locale|
       names = PassportCatalog.all(locale: locale).map(&:name)
       assert_equal names.size, names.uniq.size, locale.to_s

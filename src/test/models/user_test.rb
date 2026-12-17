@@ -1,11 +1,11 @@
 require 'test_helper'
 
 class UserTest < ActiveSupport::TestCase
-  test 'OAuth registration uses the guest primary nationality and copies every traveler' do
+  test 'OAuth registration uses the guest primary passport and copies every traveler' do
     guest = User.create!(
       first_name: 'Guest',
       last_name: 'User',
-      nationality: countries(:USA),
+      initial_passport: passport_categories(:passport_US),
       email: "oauth-guest-#{SecureRandom.hex(8)}@example.com",
       password: 'password',
       guest: true
@@ -18,7 +18,7 @@ class UserTest < ActiveSupport::TestCase
     companion = guest.people.create!(
       first_name: 'OAuth',
       last_name: 'Companion',
-      nationality: countries(:India)
+      passport_category: passport_categories(:passport_IN)
     )
     companion.visits.create!(
       entry_date: Date.new(2027, 3, 1),
@@ -41,11 +41,11 @@ class UserTest < ActiveSupport::TestCase
     analytics.define_singleton_method(:track) { |*args, **kwargs| true }
 
     begin
-      user = User.from_omniauth(auth, guest, countries(:India))
+      user = User.from_omniauth(auth, guest, passport_categories(:passport_IN))
 
       assert_equal 'AU', user.people.find_by!(is_primary: true).passport.code
       copied_companion = user.people.find_by!(first_name: 'OAuth', last_name: 'Companion')
-      assert_equal countries(:India), copied_companion.nationality
+      assert_equal 'IN', copied_companion.passport.code
       assert_equal 1, copied_companion.visits.count
       assert_equal countries(:Germany), copied_companion.visits.first.country
     ensure

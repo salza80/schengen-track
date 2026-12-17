@@ -39,7 +39,7 @@ class GuestAllocationLimitsTest < ActionDispatch::IntegrationTest
   test 'capacity counts both kinds of record across every traveler and can be freed by deletion' do
     guest = import_guest_calculation(source)
     person = guest.people.first
-    other = guest.people.create!(first_name: 'Other', nationality: countries(:India))
+    other = guest.people.create!(first_name: 'Other', passport_category: passport_categories(:passport_IN))
     other.visas.create!(visa)
     with_constant(GuestCalculations::Capacity, :MAX_RECORDS, 1) do
       assert_no_difference('Visit.count') do
@@ -145,7 +145,7 @@ class GuestAllocationLimitsTest < ActionDispatch::IntegrationTest
 
   def source
     User.create!(guest: true, email: "allocation_#{SecureRandom.hex(8)}@example.com", password: 'password123',
-                 first_name: 'Guest', last_name: 'Traveler', nationality: countries(:India))
+                 first_name: 'Guest', last_name: 'Traveler', initial_passport: passport_categories(:passport_IN))
   end
 
   def select_passport

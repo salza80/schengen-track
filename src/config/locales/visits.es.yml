@@ -37,12 +37,13 @@ es:
     modify: Modificar
     multi: Múltiple
     no_trips: Aún no hay viajes
-    no_visa_for_date: Sin visado registrado
     not_saved: Sin guardar
     page_title: Rastrea tus Visitas Schengen
     passport_set_to: Tu pasaporte está configurado como %{passport}. %{settings_link} si es necesario.
     past_title: Viajes pasados
     remaining_after_visit: 'Días restantes después de este viaje: %{count}'
+    schengen_days: Días Schengen
+    schengen_days_help: Días utilizados en los 180 días que terminan el último día de este viaje, incluidos los viajes anteriores.
     schengen_from: En Schengen desde el %{date}
     schengen_visa_list: Visas
     shared_entry_note: No incluye la entrada en Schengen del siguiente viaje en esta fecha.

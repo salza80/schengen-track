@@ -24,7 +24,7 @@ function buildUrls(listFile, { profile = 'full', catalogDirectory = path.resolve
   if (!files.length) throw new Error('No country catalogues found');
 
   for (const file of files) {
-    const { locale, countries, passports } = JSON.parse(fs.readFileSync(path.join(catalogDirectory, file), 'utf8'));
+    const { locale, passports } = JSON.parse(fs.readFileSync(path.join(catalogDirectory, file), 'utf8'));
     urls.add(`${origin}/sitemap-${locale}.xml`);
     // Both /about/... and /en/about/... are independently cached routes.
     const prefixes = locale === 'en' ? ['', '/en'] : [`/${locale}`];
@@ -33,15 +33,10 @@ function buildUrls(listFile, { profile = 'full', catalogDirectory = path.resolve
         const pathname = `${prefix}${route}` || '/';
         urls.add(`${origin}${pathname}`);
       }
-      if (profile === 'full') {
-        for (const passport of passports) {
-          if (!passport.legacy_code) urls.add(`${origin}${prefix}/about/${encodeURIComponent(passport.guide_slug)}`);
-        }
-      }
-      for (const country of countries) {
-        if (country.visa_required === 'F') continue;
-        if (profile === 'sample' && country.country_code !== 'US') continue;
-        const slug = encodeURIComponent(country.guide_slug);
+      for (const passport of passports) {
+        if (passport.freedom_of_movement) continue;
+        if (profile === 'sample' && passport.code !== 'US') continue;
+        const slug = encodeURIComponent(passport.guide_slug);
         urls.add(`${origin}${prefix}/about/${slug}`);
       }
     }

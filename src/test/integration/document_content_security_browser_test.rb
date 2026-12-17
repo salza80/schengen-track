@@ -359,7 +359,7 @@ class DocumentContentSecurityBrowserTest < JavascriptIntegrationTest
   test 'minimal assets keep returning travellers able to choose a passport at both widths' do
     with_blocked_requests(['https://*']) do
       user_login
-      people(:sally_person).update!(passport_category: nil, nationality: nil)
+      people(:sally_person).update!(passport_category: nil)
       [390, 1400].each do |width|
         page.current_window.resize_to(width, 844)
         %w[visits days visas].each do |route|

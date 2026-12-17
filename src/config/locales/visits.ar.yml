@@ -41,12 +41,13 @@ ar:
     modify: تعديل
     multi: متعدد
     no_trips: لا توجد رحلات بعد
-    no_visa_for_date: لا توجد تأشيرة مسجلة
     not_saved: غير محفوظ
     page_title: تتبّع زياراتك إلى شنغن
     passport_set_to: جواز سفرك مضبوط على %{passport}. %{settings_link} إذا لزم الأمر.
     past_title: الرحلات السابقة
     remaining_after_visit: 'الأيام المتبقية بعد هذه الزيارة: %{count}'
+    schengen_days: أيام شنغن
+    schengen_days_help: عدد الأيام المستخدمة خلال فترة الـ 180 يومًا التي تنتهي في آخر يوم من هذه الرحلة، بما فيها الرحلات السابقة.
     schengen_from: ضمن منطقة شنغن اعتبارًا من %{date}
     schengen_visa_list: التأشيرات
     shared_entry_note: لا يشمل يوم دخول شنغن للرحلة التالية في هذا التاريخ.

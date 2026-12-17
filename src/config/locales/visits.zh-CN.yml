@@ -37,12 +37,13 @@ zh-CN:
     modify: 修改
     multi: 多次
     no_trips: 还没有旅行
-    no_visa_for_date: 未记录签证
     not_saved: 未保存
     page_title: 跟踪您的申根访问
     passport_set_to: 您的护照设置为 %{passport}。如有需要，%{settings_link}。
     past_title: 过往行程
     remaining_after_visit: 本次旅行后的剩余天数：%{count}
+    schengen_days: 申根天数
+    schengen_days_help: 截至本次行程最后一天的180天内已使用的天数，包括之前的行程。
     schengen_from: 自%{date}起计入申根停留天数
     schengen_visa_list: 签证
     shared_entry_note: 不包括下一次行程在此日期进入申根区的当天。

@@ -37,12 +37,13 @@ tr:
     modify: Düzenle
     multi: Çoklu
     no_trips: Henüz seyahat yok
-    no_visa_for_date: Kayıtlı vize yok
     not_saved: Kaydedilmedi
     page_title: Schengen Ziyaretlerinizi Takip Edin
     passport_set_to: Pasaportunuz %{passport} olarak ayarlanmıştır. Gerekirse %{settings_link}.
     past_title: Geçmiş seyahatler
     remaining_after_visit: 'Bu seyahatten sonra kalan gün: %{count}'
+    schengen_days: Schengen günleri
+    schengen_days_help: Bu seyahatin son günü dahil, son 180 günde kullanılan gün sayısı. Önceki seyahatler de dahildir.
     schengen_from: "%{date} itibarıyla Schengen bölgesinde"
     schengen_visa_list: Vizeler
     shared_entry_note: Bu tarihte sonraki seyahatin Schengen bölgesine girişi dahil değildir.

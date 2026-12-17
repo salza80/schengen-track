@@ -4,7 +4,7 @@ require 'minitest/mock'
 class GuestCalculationReadLimitsTest < ActionDispatch::IntegrationTest
   test 'expensive guest reads share an account quota even when IPs change' do
     source = User.create!(guest: true, email: "read_limit_#{SecureRandom.hex(8)}@example.com", password: 'password123',
-                          first_name: 'Guest', last_name: 'Traveler', nationality: countries(:India))
+                          first_name: 'Guest', last_name: 'Traveler', initial_passport: passport_categories(:passport_IN))
     guest = import_guest_calculation(source)
     previous = GuestCalculatorAbuseControl::READ_LIMIT
     GuestCalculatorAbuseControl.send(:remove_const, :READ_LIMIT)
@@ -34,7 +34,7 @@ class GuestCalculationReadLimitsTest < ActionDispatch::IntegrationTest
 
   test 'guest calculation reads fail closed when limiter storage fails' do
     source = User.create!(guest: true, email: "read_outage_#{SecureRandom.hex(8)}@example.com", password: 'password123',
-                          first_name: 'Guest', last_name: 'Traveler', nationality: countries(:India))
+                          first_name: 'Guest', last_name: 'Traveler', initial_passport: passport_categories(:passport_IN))
     import_guest_calculation(source)
     raw = Object.new
     raw.define_singleton_method(:exec_params) { |*| raise PG::ConnectionBad, 'outage' }
@@ -46,7 +46,7 @@ class GuestCalculationReadLimitsTest < ActionDispatch::IntegrationTest
 
   test 'oversized legacy guests get bounded management pages without deleting history' do
     source = User.create!(guest: true, email: "legacy_history_#{SecureRandom.hex(8)}@example.com", password: 'password123',
-                          first_name: 'Guest', last_name: 'Traveler', nationality: countries(:India))
+                          first_name: 'Guest', last_name: 'Traveler', initial_passport: passport_categories(:passport_IN))
     guest = import_guest_calculation(source)
     person = guest.people.first
     # Represent a guest created before the model storage cap was deployed.

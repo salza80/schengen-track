@@ -78,7 +78,7 @@ class VisaTrackingBrowserTest < JavascriptIntegrationTest
     assert_text 'Visa-free if conditions are met'
     click_button 'Save'
     assert_current_path '/en/people'
-    assert_nil person.reload.tracking_preference
+    assert_nil person.reload.visa_tracking_enabled
     visit edit_person_path(person, locale: :en)
     check 'Enable visa tracking'
     %w[US DE].each do |code|
@@ -100,7 +100,7 @@ class VisaTrackingBrowserTest < JavascriptIntegrationTest
     assert_selector '[data-guidance-passport] a', text: 'Hong Kong Immigration Department'
     click_button 'Save'
     assert_current_path '/en/my/visits'
-    assert_equal false, person.reload.tracking_preference
+    assert_equal false, person.reload.visa_tracking_enabled
   end
 
   test 'a gap later in a saved trip is labeled and prefilled with only the missing dates' do

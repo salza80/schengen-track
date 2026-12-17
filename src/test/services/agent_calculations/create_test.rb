@@ -115,7 +115,6 @@ module AgentCalculations
       assert_equal 'GB-BOTC', result.payload.dig(:person, :passport)
       claim = Claim.new(token: result.payload[:calculation_id], account: nil, guest: nil).call
       assert_equal 'GB-BOTC', claim.person.passport.code
-      assert_nil claim.person.nationality_id
       assert_equal 'DE', claim.person.visits.sole.country.country_code
     end
 

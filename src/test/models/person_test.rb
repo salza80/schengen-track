@@ -1,10 +1,10 @@
 require 'test_helper'
 
 class PersonTest < ActiveSupport::TestCase
-  test 'should belong to user and nationality' do
+  test 'should belong to user and passport' do
     person = people(:sally_person)
     assert_not_nil person.user
-    assert_not_nil person.nationality
+    assert_not_nil person.passport
   end
 
   test 'should have many visits' do
@@ -18,7 +18,7 @@ class PersonTest < ActiveSupport::TestCase
   end
 
   test 'should require first_name' do
-    person = Person.new(user: users(:Sally), nationality: countries(:Australia))
+    person = Person.new(user: users(:Sally), passport_category: passport_categories(:passport_AU))
     assert person.invalid?
     assert person.errors[:first_name].any?
   end
@@ -27,7 +27,7 @@ class PersonTest < ActiveSupport::TestCase
     person = Person.new(
       user: users(:Sally),
       first_name: 'Test',
-      nationality: countries(:Australia)
+      passport_category: passport_categories(:passport_AU)
     )
     assert person.valid?
   end
@@ -92,7 +92,7 @@ class PersonTest < ActiveSupport::TestCase
     new_person = Person.create!(
       user: person.user,
       first_name: 'Another',
-      nationality: countries(:Australia),
+      passport_category: passport_categories(:passport_AU),
       is_primary: false
     )
     
@@ -113,7 +113,7 @@ class PersonTest < ActiveSupport::TestCase
     new_person = Person.create!(
       user: person.user,
       first_name: 'Another',
-      nationality: countries(:Australia),
+      passport_category: passport_categories(:passport_AU),
       is_primary: false
     )
     
@@ -144,7 +144,7 @@ class PersonTest < ActiveSupport::TestCase
     new_person = Person.create!(
       user: user,
       first_name: 'Newest',
-      nationality: countries(:Australia),
+      passport_category: passport_categories(:passport_AU),
       is_primary: true
     )
 

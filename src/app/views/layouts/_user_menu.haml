@@ -1,5 +1,5 @@
 - signed_in = user_signed_in?
-- people = current_user_or_guest_user.people.includes(:nationality, :passport_category).ordered.to_a
+- people = menu_people
 - single_traveler = people.one?
 - account_display_name = signed_in ? (current_user.full_name.presence || current_user.email) : t('common.guest_traveler')
 %li.nav-item.dropdown.person-switcher{class: ('header-desktop-only' if single_traveler)}

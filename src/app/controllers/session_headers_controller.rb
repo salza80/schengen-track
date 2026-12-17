@@ -55,8 +55,8 @@ class SessionHeadersController < ApplicationController
   def current_person
     return @header_person if defined?(@header_person)
 
-    user = current_user_or_guest_user
-    @header_person = user&.people&.find_by(id: session[:current_person_id]) if session[:current_person_id]
-    @header_person ||= user&.people&.find_by(is_primary: true) || user&.people&.first
+    selected_id = session[:current_person_id].to_s
+    @header_person = menu_people.find { |person| person.id.to_s == selected_id } ||
+                     menu_people.find(&:is_primary?) || menu_people.min_by(&:id)
   end
 end

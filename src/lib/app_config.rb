@@ -35,7 +35,7 @@ class AppConfig
     end
 
     def google_analytics_measurement_id
-      fetch_optional('GA_MEASUREMENT_ID') || 'G-E9CCZDHLJF'
+      fetch_optional('GA_MEASUREMENT_ID') if ENV['GA_ENABLED'] == 'true'
     end
 
     def google_analytics_api_secret

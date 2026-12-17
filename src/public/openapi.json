@@ -241,6 +241,15 @@
             "type": ["string", "null"],
             "description": "Warning to show alongside the next entry date when the recorded trips include an overstay in the preceding year."
           },
+          "gibraltar_guidance": {
+            "type": ["object", "null"],
+            "description": "Counting scope and official guidance when the itinerary includes Gibraltar on or after 15 July 2026.",
+            "required": ["message", "official_url"],
+            "properties": {
+              "message": { "type": "string" },
+              "official_url": { "type": "string", "format": "uri" }
+            }
+          },
           "summary": { "type": "string" },
           "user_message": {
             "type": "string",
@@ -271,7 +280,19 @@
           },
           "trips": {
             "type": "array",
-            "items": { "type": "object" }
+            "items": {
+              "type": "object",
+              "properties": {
+                "schengen": {
+                  "type": "boolean",
+                  "description": "Whether any part of the trip was in a Schengen member destination after accession."
+                },
+                "counts_toward_90_180": {
+                  "type": "boolean",
+                  "description": "Whether at least one date contributes to this traveller's standard rolling allowance. A qualifying Gibraltar visit counts from 15 July 2026 without being in a Schengen member destination."
+                }
+              }
+            }
           }
         }
       },

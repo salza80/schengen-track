@@ -7,6 +7,7 @@ hi:
     add_travel: यात्रा जोड़ें
     add_visa: वीज़ा जोड़ें
     change_settings: सेटिंग्स बदलें
+    counted_from: "%{date} से 90/180 की सीमा में गिना जाएगा"
     country_badge_outside: बाहर
     country_badge_schengen: शेंगेन
     country_clear: देश साफ़ करें
@@ -28,6 +29,8 @@ hi:
     entry_info: प्रवेश तिथि की जानकारी
     exit_date: निकास तिथि
     export_to_csv: CSV में निर्यात करें
+    gibraltar_official: जिब्राल्टर के लिए आधिकारिक मार्गदर्शन
+    gibraltar_scope: 15 जुलाई 2026 से, 90/180 नियम के अधीन छोटी यात्राओं के लिए जिब्राल्टर के दिन इस सीमा में गिने जाते हैं। जिब्राल्टर के निवासियों और वहाँ के पहचान पत्र धारकों के लिए अलग नियम हो सकते हैं। यह प्लानर छूटों की जाँच नहीं करता।
     list_caption: पिछली और नियोजित यात्राएँ
     max_stay_days_until: "%{date} तक %{days} दिन"
     max_stay_label: 'अधिकतम ठहराव:'

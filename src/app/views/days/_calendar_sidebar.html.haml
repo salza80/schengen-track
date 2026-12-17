@@ -81,7 +81,7 @@
           %small= t('days.legend_outside')
         .legend-item.d-flex.align-items-center.mb-2
           .legend-color.in-schengen-safe.me-2{style: "width: 24px; height: 24px; border-radius: 4px;"}
-          %small= t('days.legend_safe')
+          %small= current_person.freedom_of_movement? ? t('days.legend_safe') : t('days.legend_counted')
         .legend-item.d-flex.align-items-center.mb-2
           .legend-color.overstay.me-2{style: "width: 24px; height: 24px; border-radius: 4px;"}
           %small= t('days.legend_overstay')

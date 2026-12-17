@@ -1,6 +1,7 @@
 ---
 tr:
   days:
+    counted_days_in_year: 90/180 sınırına dâhil günler
     country_labels:
       country_change: 'Giriş: %{entered_country} · Çıkış: %{exited_country}'
       same_day_trip: 'Giriş ve çıkış: %{country}'
@@ -15,6 +16,7 @@ tr:
     jump_to_today: Bugüne git
     learn_about_rule: 90/180 Gün Kuralı Hakkında Bilgi Edinin
     legend: Açıklama
+    legend_counted: 90/180 sınırına dâhil
     legend_no_trip: Seyahat yok
     legend_outside: Schengen Dışında
     legend_overstay: Süre Aşımı

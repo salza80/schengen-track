@@ -152,7 +152,7 @@ zh-CN:
           description: 申根签证计算器不考虑可能存在的任何额外签证豁免协议。
           title: 额外签证豁免协议
         countries_outside_schengen:
-          description: 申根签证计算器不提供有关申根区外国家的签证、入境要求或停留要求的任何信息。这些将标记为 N/A - 不适用。
+          description: 申根区以外的行程通常不计入每 180 天内最多停留 90 天的限额。计算器不核查这些目的地各自的签证、入境或停留期限要求。直布罗陀不在申根区内，但在计算停留天数时属于例外。
           title: 申根区外的国家
         title: 限制
       more_information_link: GOV.UK 申根区旅行指南

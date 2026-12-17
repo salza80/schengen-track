@@ -7,6 +7,7 @@ fr:
     add_travel: Ajouter un voyage
     add_visa: Ajouter un visa
     change_settings: Modifier les paramètres
+    counted_from: Compte dans la limite de 90/180 à partir du %{date}
     country_badge_outside: Hors Schengen
     country_badge_schengen: Schengen
     country_clear: Effacer le pays
@@ -28,6 +29,8 @@ fr:
     entry_info: Informations à la date d’entrée
     exit_date: Date de sortie
     export_to_csv: Exporter en CSV
+    gibraltar_official: Informations officielles sur Gibraltar
+    gibraltar_scope: Depuis le 15 juillet 2026, les courts séjours à Gibraltar soumis à la règle des 90 jours sur 180 sont comptabilisés dans cette limite. Des règles différentes peuvent s’appliquer aux résidents et aux titulaires d’une carte d’identité de Gibraltar. Le calculateur ne vérifie pas les exemptions.
     list_caption: Voyages passés et prévus
     max_stay_days_until: "%{days} jours jusqu'au %{date}"
     max_stay_label: 'Séjour maximum :'

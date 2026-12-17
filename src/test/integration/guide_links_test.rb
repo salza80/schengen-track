@@ -1,6 +1,18 @@
 require 'test_helper'
 
 class GuideLinksTest < ActionDispatch::IntegrationTest
+  test 'the Guide explains the Gibraltar counting exception with an official link in each language' do
+    I18n.available_locales.each do |locale|
+      get "/#{locale}/about"
+      assert_response :success
+      notice = I18n.t!('visits.gibraltar_scope', locale: locale)
+      assert_select '.guide-limitations-card #gibraltar-90-180', count: 1, text: /#{Regexp.escape(notice)}/ do
+        assert_select 'a[href=?][target=_blank]', Country::GIBRALTAR_GUIDANCE_URL,
+                      text: I18n.t!('visits.gibraltar_official', locale: locale)
+      end
+    end
+  end
+
   test 'external Guide links open separately in every language' do
     I18n.available_locales.each do |locale|
       get passport_guide_path(locale: locale, passport: 'Ukrainian')

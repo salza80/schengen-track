@@ -33,14 +33,14 @@ module Schengen
     # No record means coverage is unknown. Use the same inclusive, indexed
     # lookup as Calendar, even across consecutive or overlapping records.
     def uncovered_days(visit)
-      return 0 unless visit.schengen?
+      return 0 unless visit.schengen_membership_entry_date
       return unless visit.exit_date && recorded?
 
-      (visit.schengen_entry_date..visit.exit_date).count { |date| visa_for_date(date).nil? }
+      (visit.schengen_membership_entry_date..visit.exit_date).count { |date| visa_for_date(date).nil? }
     end
 
     def first_gap(visit)
-      dates = visit.schengen_entry_date..visit.exit_date
+      dates = visit.schengen_membership_entry_date..visit.exit_date
       first = dates.find { |date| !visa_for_date(date) }
       return unless first
 
@@ -92,10 +92,10 @@ module Schengen
         # uncovered and outside stops when deciding whether travel continued.
         prior = previous
         previous = visit
-        next unless visit.schengen?
+        next unless visit.schengen_membership_entry_date
 
-        date = visit.schengen_entry_date
-        entering = !prior&.schengen? || date - prior.exit_date > 1
+        date = visit.schengen_membership_entry_date
+        entering = !prior&.schengen_membership_entry_date || date - prior.exit_date > 1
         visa = visa_for_date(date)
         next unless visa
 

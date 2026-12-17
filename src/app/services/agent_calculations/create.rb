@@ -159,10 +159,13 @@ module AgentCalculations
         summary = summary_for(days_used, days_remaining, overstay_days, peak_window_excess_days)
       end
 
+      trips = person.visits.to_a
+      gibraltar_guidance = gibraltar_guidance_for(trips)
       {
         calculation_id: token,
         status: status,
         passport_guidance: guidance,
+        gibraltar_guidance: gibraltar_guidance,
         reference_date: reference_date,
         days_used: days_used,
         days_remaining: days_remaining,
@@ -172,7 +175,7 @@ module AgentCalculations
         next_entry_date: next_entry_on&.iso8601,
         reentry_caution: reentry_caution,
         summary: summary,
-        user_message: user_message_for(summary, view_url, reference_date:, reentry_caution:, guidance:),
+        user_message: user_message_for(summary, view_url, reference_date:, reentry_caution:, guidance:, gibraltar_guidance:),
         web_url: view_url,
         claim_url: view_url,
         person: {
@@ -181,7 +184,7 @@ module AgentCalculations
           passport: person.passport.code,
           visa_tracking_enabled: person.visa_tracking?
         },
-        trips: person.visits.map { |visit| visit_payload(visit) }
+        trips: trips.map { |visit| visit_payload(visit) }
       }
     end
 
@@ -227,11 +230,18 @@ module AgentCalculations
       end
     end
 
-    def user_message_for(summary, view_url, reference_date:, reentry_caution:, guidance:)
+    def gibraltar_guidance_for(trips)
+      return unless trips.any? { |trip| trip.country.gibraltar_guidance_on?(trip.exit_date) }
+
+      { message: I18n.t('visits.gibraltar_scope', locale: :en), official_url: Country::GIBRALTAR_GUIDANCE_URL }
+    end
+
+    def user_message_for(summary, view_url, reference_date:, reentry_caution:, guidance:, gibraltar_guidance:)
       reference = "Totals as of #{reference_date} (end of the last recorded trip)." if reference_date
       link_message = "You can view, review, edit, or save a private copy by opening and confirming this one-use link: #{view_url}"
       [reference, summary, reentry_caution, guidance[:message], guidance[:verify],
-       guidance[:guide_url], 'Check visa and other entry requirements separately.', link_message].compact.join(' ')
+       guidance[:guide_url], gibraltar_guidance&.dig(:message), gibraltar_guidance&.dig(:official_url),
+       'Check visa and other entry requirements separately.', link_message].compact.join(' ')
     end
 
     def visit_payload(visit)
@@ -240,7 +250,8 @@ module AgentCalculations
         country_name: visit.country.name,
         entry_date: visit.entry_date.iso8601,
         exit_date: visit.exit_date.iso8601,
-        schengen: visit.schengen?,
+        schengen: visit.schengen_membership_entry_date.present?,
+        counts_toward_90_180: !visit.person.freedom_of_movement? && visit.schengen?,
         days: visit.no_days
       }
     end

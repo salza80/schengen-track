@@ -152,7 +152,7 @@ tr:
           description: Schengen Hesap Makinesi, mevcut olabilecek herhangi bir ek Vize Muafiyet Anlaşmasını dikkate almaz.
           title: Ek Vize Muafiyet Anlaşmaları
         countries_outside_schengen:
-          description: Schengen Hesap Makinesi, Schengen Bölgesi dışındaki ülkeler için vize, giriş gereksinimleri veya kalış süresi gereksinimleri hakkında herhangi bir bilgi vermez. Bunlar N/A - Uygulanamaz olarak işaretlenecektir.
+          description: Schengen Bölgesi dışındaki seyahatler genellikle 90/180 günlük sınıra dahil edilmez. Hesaplayıcı bu yerlerin ayrı vize, giriş veya kalış süresi kurallarını kontrol etmez. Cebelitarık Schengen Bölgesi dışındadır, ancak gün hesabında bir istisnadır.
           title: Schengen Bölgesi Dışındaki Ülkeler
         title: Sınırlamalar
       more_information_link: Schengen bölgesine seyahat için GOV.UK rehberi

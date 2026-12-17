@@ -44,7 +44,7 @@ module Schengen
     end
 
     def visa_fields(visit)
-      return Array.new(VISA.length) unless visit.schengen?
+      return Array.new(VISA.length) unless visit.schengen_membership_entry_date
 
       limit = visit.visa_entries_allowed
       [visit.visa_exists? ? 'Yes' : 'No', limit && visit.visa_entry_count,

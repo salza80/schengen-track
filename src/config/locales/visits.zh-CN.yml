@@ -7,6 +7,7 @@ zh-CN:
     add_travel: 添加旅行
     add_visa: 添加签证
     change_settings: 更改设置
+    counted_from: 从%{date}起计入90/180天限额
     country_badge_outside: 非申根
     country_badge_schengen: 申根
     country_clear: 清除国家
@@ -28,6 +29,8 @@ zh-CN:
     entry_info: 入境日期信息
     exit_date: 出境日期
     export_to_csv: 导出为 CSV
+    gibraltar_official: 直布罗陀官方指南
+    gibraltar_scope: 自2026年7月15日起，受90/180天规则约束的短期停留，其直布罗陀停留天数计入该限额。直布罗陀居民和直布罗陀身份证持有人可能适用不同规定。行程规划器不核查豁免情形。
     list_caption: 过往和计划中的行程
     max_stay_days_until: 直到%{date}还有%{days}天
     max_stay_label: 最长停留时间：

@@ -152,7 +152,7 @@ de:
           description: Der Schengen-Rechner berücksichtigt keine zusätzlichen Visabefreiungsabkommen, die möglicherweise bestehen.
           title: Zusätzliche Visabefreiungsabkommen
         countries_outside_schengen:
-          description: Der Schengen-Rechner gibt keine Informationen zu Visa-, Einreise- oder Aufenthaltsanforderungen für Länder außerhalb des Schengen-Raums. Diese werden als „Nicht zutreffend“ markiert.
+          description: Reisen außerhalb des Schengen-Raums zählen in der Regel nicht zum 90/180-Tage-Limit. Der Rechner prüft keine gesonderten Visa-, Einreise- oder Aufenthaltsbestimmungen dieser Reiseziele. Gibraltar liegt außerhalb des Schengen-Raums, ist bei der Tageszählung aber eine Ausnahme.
           title: Länder außerhalb des Schengen-Raums
         title: Einschränkungen
       more_information_link: GOV.UK-Hinweise für Reisen in den Schengen-Raum

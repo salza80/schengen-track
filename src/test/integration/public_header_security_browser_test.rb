@@ -105,7 +105,7 @@ class PublicHeaderSecurityBrowserTest < JavascriptIntegrationTest
     page.execute_script(<<~JS)
       document.cookie = 'has_calculator_session=1; path=/';
       sessionStorage.setItem('schengen_header_menu_v2:fr', '<li><a id="personDropdown" href="#">Former traveller</a></li>');
-      window.PublicHeader.refresh();
+      window.PublicPage.refresh();
     JS
     assert_signed_out_public_header
   end

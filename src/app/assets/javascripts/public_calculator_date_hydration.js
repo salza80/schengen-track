@@ -1,6 +1,6 @@
 // Hydrate date-dependent controls omitted from cached public calculator HTML.
 document.addEventListener('DOMContentLoaded', function() {
-  if (!window.PublicPageHydration.isCalculatorPage()) return;
+  if (!window.PublicPage.isCalculatorPage()) return;
 
   function hydratePublicCalculatorDateControls() {
     var today = new Date();

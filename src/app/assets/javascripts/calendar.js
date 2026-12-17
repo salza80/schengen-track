@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', function() {
   var scrollTarget = document.querySelector('#calendar-scroll-target');
   var calendarRoot = document.querySelector('.calendar-view-container');
   var viewerParams = new URL(window.location.href).searchParams;
-  var isPublicCalculator = window.PublicPageHydration.isCalculatorPage();
+  var isPublicCalculator = window.PublicPage.isCalculatorPage();
 
   // The header can wrap, change language or expand its mobile menu. Keep the
   // year controls and day scrolling below both sticky bars at their actual size.
@@ -183,7 +183,7 @@ document.addEventListener('DOMContentLoaded', function() {
     document.querySelectorAll('.day-cell.current-day').forEach(function(cell) {
       cell.classList.remove('current-day');
     });
-    return window.PublicPageHydration.localDateKey(browserToday);
+    return window.PublicPage.localDateKey(browserToday);
   }
 
   function currentDayKey() {

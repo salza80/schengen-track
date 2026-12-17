@@ -2,8 +2,8 @@ import * as fs from 'fs';
 import * as path from 'path';
 import * as vm from 'vm';
 
-const script = ['public_page_hydration.js', 'public_header.js'].map(file => fs.readFileSync(
-  path.join(__dirname, '../../src/app/assets/javascripts', file),
+const script = ['context', 'navigation', 'user_menu', 'planner_loading', 'session'].map(file => fs.readFileSync(
+  path.join(__dirname, '../../src/app/assets/javascripts/public_page', file + '.js'),
   'utf8'
 )).join('\n');
 
@@ -27,6 +27,7 @@ class ElementStub {
     this.text = '';
     this.children = nodes.flatMap(node => node.tagName === '#fragment' ? node.children : [node]);
   }
+  querySelector() { return null; }
   querySelectorAll() { return []; }
 }
 
@@ -57,17 +58,24 @@ async function runHeader(cookie: string, status: number, fail = false,
   });
   const currentUrl = new URL(pageUrl);
   const replace = jest.fn();
+  const reload = jest.fn();
+  const listeners: Record<string, Function> = {};
+  const dataset: Record<string, string> = { publicCalculatorPage: String(publicCalculator) };
   vm.runInNewContext(script, {
     window: {
-      addEventListener: jest.fn(),
+      addEventListener: (name: string, handler: Function) => { listeners[name] = handler; },
+      CustomEvent: class {},
       location: { href: currentUrl.href, origin: currentUrl.origin, pathname: currentUrl.pathname,
-        search: currentUrl.search, hash: currentUrl.hash, replace },
+        search: currentUrl.search, hash: currentUrl.hash, replace, reload },
       DOMPurify: sanitizer ? { sanitize, isSupported: sanitizer !== 'unsupported' } : undefined,
       CsrfBootstrap: { installToken }
     },
     document: {
       cookie, readyState: 'complete',
-      body: { dataset: { publicCalculatorPage: String(publicCalculator) } },
+      body: { dataset },
+      addEventListener: jest.fn(),
+      dispatchEvent: jest.fn(),
+      querySelectorAll: () => [],
       getElementById: (id: string) => id === 'public-user-menu' ? menu : id === 'public-notices' ? notices : null,
       createElement: (tag: string) => new ElementStub(tag.toUpperCase()),
       createDocumentFragment: () => new ElementStub('#fragment')
@@ -77,7 +85,7 @@ async function runHeader(cookie: string, status: number, fail = false,
     fetch
   });
   await new Promise(resolve => setImmediate(resolve));
-  return { menu, notices, meta, fetch, installToken, sanitize, replace };
+  return { menu, notices, meta, fetch, installToken, sanitize, replace, reload, listeners, dataset };
 }
 
 test('public calculators continue to a validated private path with presentation state only', async () => {
@@ -159,4 +167,22 @@ test('legacy HTML notices are never inserted', async () => {
   const result = await runHeader('has_flash_message=1', 200, false, { notice_html: '<img src=x onerror="alert(1)">' });
   expect(result.notices.textContent).toBe('');
   expect(result.menu.textContent).toBe('Log in');
+});
+
+test('restoring a public planner with a session reloads without a second header request', async () => {
+  const state = await runHeader('has_calculator_session=1', 200, false,
+    { calculator_path: '/fr/my/days' }, true, 'https://schengen.test/fr/days', true);
+  state.listeners.pageshow({ persisted: true });
+  expect(state.reload).toHaveBeenCalledTimes(1);
+  expect(state.fetch).toHaveBeenCalledTimes(1);
+});
+
+test('a calendar personalised in place revalidates on history restoration even after logout', async () => {
+  const state = await runHeader('', 204);
+  state.dataset.privateCalendar = 'true';
+  state.listeners.pageshow({ persisted: false });
+  expect(state.reload).not.toHaveBeenCalled();
+  state.listeners.pageshow({ persisted: true });
+  expect(state.reload).toHaveBeenCalledTimes(1);
+  expect(state.fetch).not.toHaveBeenCalled();
 });

@@ -78,7 +78,7 @@
   } else {
     scheduleToastAutoDismiss(document);
   }
-  document.addEventListener('public-header:settled', function() { scheduleToastAutoDismiss(document); });
+  document.addEventListener('public-page:settled', function() { scheduleToastAutoDismiss(document); });
 })(window, document);
 
 (function() {

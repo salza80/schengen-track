@@ -18,6 +18,19 @@ RAILS_ENV=production SECRET_KEY_BASE_DUMMY=1 bundle exec rails country_catalog:s
   [vendor README](../src/vendor/assets/stylesheets/font-awesome/README.md) for version and
   update instructions.
 
+## Personalising cached pages
+
+Start in [public_page/session.js](../src/app/assets/javascripts/public_page/session.js).
+It coordinates startup, history restoration and `PublicPage.refresh()` after in-place
+calendar changes. Use the existing `/session_header` response for personalisation.
+Keep [public HTML session-free](calculator.md#public-pages-and-private-calculations).
+
+- `context.js` reads page and cookie hints. Only the server validates a session.
+- `navigation.js` updates planner links and validates private redirects.
+- `user_menu.js` sanitises menu markup and manages its per-tab cache.
+- `planner_loading.js` ends the pre-paint wait and releases pending planner actions.
+  Use `PublicPage.onContinuation` for actions that must wait for a possible redirect.
+
 ## Visit forms and dialogs
 
 Trips and Calendar share [`visits/_form`](../src/app/views/visits/_form.html.haml) and

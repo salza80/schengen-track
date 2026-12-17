@@ -26,19 +26,10 @@
     ].join('-');
   }
 
-  function onContinuation(callback) {
-    if (isCalculatorPage() && hasCookie('has_calculator_session', '1') && !window.PublicPageHydration.headerSettled) {
-      document.addEventListener('public-header:settled', callback, { once: true });
-    } else {
-      callback();
-    }
-  }
-
-  window.PublicPageHydration = {
-    headerSettled: false,
+  window.PublicPage = {
     isCalculatorPage: isCalculatorPage,
-    hasCookie: hasCookie,
-    localDateKey: localDateKey,
-    onContinuation: onContinuation
+    hasSessionHint: function() { return hasCookie('has_calculator_session', '1'); },
+    hasFlashHint: function() { return hasCookie('has_flash_message', '1'); },
+    localDateKey: localDateKey
   };
 })(window, document);

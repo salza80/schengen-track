@@ -90,7 +90,7 @@
       window.CsrfBootstrap.installToken({ token: data.csrf_token });
       window.CalendarPresentation.initializeTooltips();
       window.CalendarInteractions.showDayInfo(window.CalendarInteractions.selectedDate, false);
-      window.PublicHeader.refresh();
+      window.PublicPage.refresh();
       content.removeAttribute('aria-busy');
       if (options.saved) feedback(content.dataset.saved);
       else document.getElementById('calendar-feedback').replaceChildren();

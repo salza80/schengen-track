@@ -9,11 +9,14 @@
 //= require adsense
 //= require analytics
 //= require third_party_scripts
-//= require public_page_hydration
+//= require public_page/context
 //= require csrf_bootstrap
 //= require dompurify/purify
 //= require html_fragment
-//= require public_header
+//= require public_page/navigation
+//= require public_page/user_menu
+//= require public_page/planner_loading
+//= require public_page/session
 //= require current_year
 //= require public_calculator_date_hydration
 //= require select_search

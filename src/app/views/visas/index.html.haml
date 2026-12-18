@@ -3,6 +3,10 @@
     - tracking = current_person.visa_tracking?
     - passport = current_person.passport
     = render 'shared/planner_header', active_view: 'visas', subtitle: (tracking && @visas.empty? ? t('visas.page_description') : nil), show_add_visa: (visa_creation_available? && @visas.any?)
+
+    .d-lg-none.mb-2
+      = render 'days/calendar_status_summary'
+
     - if passport.tracking_available?
       .alert.alert-info.visa-guidance
         - unless tracking
@@ -20,9 +24,6 @@
           = link_to t('visas.verify_rules'), PassportCatalog.official_guidance_url, target: '_blank', rel: 'noopener noreferrer'
     - else
       %p.alert.alert-info= t('visas.saved_only')
-
-    .d-lg-none.mb-2
-      = render 'days/calendar_status_summary'
 
     .row
       .col-md-12

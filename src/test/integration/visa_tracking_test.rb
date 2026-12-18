@@ -213,6 +213,24 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
     assert_select '.visa-guidance', text: /Visa-free if conditions are met/
   end
 
+  test 'conditional guidance appears only on visas after the mobile current status' do
+    change('UA')
+
+    get private_visits_path(locale: :en)
+    assert_response :success
+    assert_select '.passport-notice, .visa-guidance', count: 0
+
+    get private_days_path(locale: :en, year: 2026)
+    assert_response :success
+    assert_select '.passport-notice, .visa-guidance', count: 0
+
+    get private_visas_path(locale: :en)
+    assert_response :success
+    assert_select '.visa-guidance', text: /Visa-free if conditions are met/
+    assert_select '.calendar-status-card', count: 1
+    assert_includes css_select('.calendar-status-card').sole.parent.next_element['class'].split, 'visa-guidance'
+  end
+
   test 'a same-day internal transfer before departure uses only one entry everywhere' do
     visa(0, 59).update!(no_entries: 1)
     date = @start + 2

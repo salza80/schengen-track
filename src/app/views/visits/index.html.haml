@@ -4,7 +4,8 @@
     = render 'shared/planner_header', active_view: 'trips', show_trip_prompt: @visits.empty?, show_add_trip: @visits.any?
 
     .d-lg-none.mb-2
-      = render 'days/calendar_status_summary', next_entry_anchor: next_entry_anchor
+      = render 'days/calendar_status_summary'
+      = render 'days/next_entry_summary', next_entry_anchor: next_entry_anchor
 
     - if @visits.count == 0
       .planner-passport-card.mb-4

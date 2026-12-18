@@ -78,20 +78,3 @@
               = link_to t('days.go_to_visas'), calculator_visas_path(locale: I18n.locale), class: 'btn btn-outline-primary btn-sm py-0 px-2 ms-auto'
         - elsif current_person.visa_tracking? && @status_summary[:visa_entries_display].present?
           %small.text-muted.d-block.mt-1= @status_summary[:visa_entries_display]
-        - if local_assigns[:next_entry_anchor] && (next_entry = @next_entry_days&.first)
-          .mobile-next-entry.d-flex.flex-wrap.align-items-baseline.justify-content-between.gap-1.mt-1.pt-1.border-top.small
-            %strong= t('days.next_entry_label')
-            - unless @next_entry_after_recent_overstay
-              %span.mobile-next-entry-option
-                - if is_today?(next_entry)
-                  = t('days.next_entry_today')
-                - else
-                  = l(next_entry.the_date, format: :travel)
-                %span{"aria-hidden": "true"} ·
-                = t('days.next_entry_up_to', days: next_entry.max_remaining_days, unit: t('visits.day_plural', count: next_entry.max_remaining_days))
-            = link_to "##{next_entry_anchor}", class: 'text-nowrap', data: { turbo: false } do
-              - if @next_entry_after_recent_overstay
-                %i.fa.fa-exclamation-triangle.text-warning-emphasis.me-1{"aria-hidden": "true"}
-              = t('days.next_entry_more_dates')
-              - if @next_entry_after_recent_overstay
-                %span.visually-hidden= t('days.reentry_caution')

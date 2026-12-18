@@ -1075,6 +1075,41 @@ html[dir='rtl'] {
   }
 }
 
+.next-entry-help summary {
+  min-inline-size: 1.5rem;
+  min-block-size: 1.5rem;
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+}
+
+.mobile-next-entry .next-entry-help summary {
+  color: $brand-blue;
+}
+
+.next-entry-help-panel {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  inline-size: min(16rem, 100%);
+  font-size: 0.875rem;
+  font-weight: normal;
+}
+
+.next-entry-list-heading .next-entry-help-panel {
+  inset-inline: auto 0;
+}
+
 // Keep the next-entry heading visible when jumping past the sticky planner nav.
 #next-entry-dates {
   scroll-margin-block-start: calc(var(--planner-header-height, 5rem) + 0.5rem);

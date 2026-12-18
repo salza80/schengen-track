@@ -27,6 +27,8 @@ es:
     max_remaining_days: Días máximos restantes - Es el tiempo máximo que puedes permanecer en el área Schengen si vuelves a entrar en este día.
     meta_description: Calendario Schengen visual para calcular la regla de 90/180 días. Añada viajes, consulte los días utilizados y planifique su próxima entrada.
     need_help: "¿Necesita ayuda para entender la regla?"
+    next_entry_explanation: La estimación empieza después del último viaje que cuenta para el límite, o desde hoy si ya terminó. No se muestran los intervalos entre viajes.
+    next_entry_help_label: Cómo se calculan las próximas fechas de entrada
     next_entry_label: Próxima entrada
     next_entry_more_dates: Más fechas
     next_entry_options: Próximas fechas de entrada según la regla 90/180

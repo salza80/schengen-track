@@ -93,10 +93,11 @@
   - if @next_entry_days && @next_entry_days.any?
     - next_entry_anchor = local_assigns[:next_entry_anchor]
     .sidebar-section.card.mb-2{id: next_entry_anchor, tabindex: ('-1' if next_entry_anchor)}
-      .card-header.bg-info.text-white
+      .card-header.bg-info.text-white.next-entry-list-heading.position-relative.d-flex.align-items-center.gap-2
         %h6.mb-0
-          %i.fa.fa-plane-arrival
+          %i.fa.fa-plane-arrival{"aria-hidden": "true"}
           = t('days.next_entry_options')
+        = render 'days/next_entry_help'
       .card-body.p-2
         - if @next_entry_after_recent_overstay
           %p.small.text-muted.mb-2= t('days.reentry_caution')

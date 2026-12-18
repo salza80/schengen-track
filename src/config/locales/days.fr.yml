@@ -27,7 +27,7 @@ fr:
     max_remaining_days: Jours maximum restants - C'est le temps maximum que vous pouvez rester dans l'espace Schengen si vous entrez à nouveau ce jour-là.
     meta_description: Calendrier Schengen visuel pour calculer la règle des 90/180 jours. Ajoutez vos voyages, consultez les jours utilisés et planifiez votre prochaine entrée.
     need_help: Besoin d'aide pour comprendre la règle ?
-    next_entry_explanation: Le calcul commence après votre dernier séjour comptabilisé, ou à partir d’aujourd’hui s’il est déjà terminé. Les intervalles entre séjours ne sont pas proposés.
+    next_entry_explanation: Les dates sont calculées selon la règle des 90 jours sur 180, à partir d’aujourd’hui ou après votre dernier séjour comptabilisé, selon la date la plus tardive. Les intervalles entre séjours ne sont pas affichés.
     next_entry_full_explanation: Première date après votre dernier séjour comptabilisé à laquelle la règle des 90 jours sur 180 permet un séjour de 90 jours complets.
     next_entry_full_help_label: Comment la date pour 90 jours complets est calculée
     next_entry_full_label: 90 jours complets à partir du

@@ -26,7 +26,7 @@ en:
     max_days_reached: Peak
     max_remaining_days: Max remaining days - Is the maximum amount of time you can stay in the Schengen area if you re-enter on this day.
     need_help: Need help understanding the rule?
-    next_entry_explanation: Dates are estimated after your last counted trip, or from today if it’s already ended. Gaps between trips aren’t shown.
+    next_entry_explanation: Dates are calculated under the 90/180 rule, starting today or after your last counted trip, whichever is later. Gaps between trips aren’t shown.
     next_entry_full_explanation: The first date after your last counted trip when the 90/180 rule allows a full 90-day stay.
     next_entry_full_help_label: How the full 90-day date works
     next_entry_full_label: Full 90-day stay from

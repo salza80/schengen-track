@@ -6,7 +6,7 @@ pt-BR:
   common:
     account_settings: Configurações da conta
     add_person: Adicionar viajante
-    as_of_date: "Em %{date}"
+    as_of_date: Em %{date}
     as_of_today: Até hoje
     back: Voltar
     blog: Blog

@@ -11,7 +11,7 @@ zh-CN:
   common:
     account_settings: 账号设置
     add_person: 添加旅客
-    as_of_date: "截至%{date}"
+    as_of_date: 截至%{date}
     as_of_today: 截至今天
     back: 返回
     blog: 博客

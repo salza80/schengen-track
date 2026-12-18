@@ -6,7 +6,7 @@ fr:
   common:
     account_settings: Paramètres du compte
     add_person: Ajouter un voyageur
-    as_of_date: "Au %{date}"
+    as_of_date: Au %{date}
     as_of_today: À ce jour
     back: Retour
     blog: Blog

@@ -6,7 +6,7 @@ de:
   common:
     account_settings: Kontoeinstellungen
     add_person: Reisenden hinzufügen
-    as_of_date: "Stand %{date}"
+    as_of_date: Stand %{date}
     as_of_today: Stand heute
     back: Zurück
     blog: Blog

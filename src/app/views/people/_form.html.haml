@@ -1,4 +1,6 @@
 = form_for @person do |f|
+  - if action_name.in?(%w[edit update]) && return_to_visas?
+    = hidden_field_tag :return_to, 'visas'
   - if @person.errors.any?
     #error_explanation.alert.alert-danger
       %h4= t('people.form.errors.heading', count: @person.errors.count)

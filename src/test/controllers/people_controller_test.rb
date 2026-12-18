@@ -119,6 +119,30 @@ class PeopleControllerTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_entity
   end
 
+  test 'saving traveler settings opened from Visas returns to Visas' do
+    @person.update!(passport_category: PassportCategory.resolve('IN'), visa_tracking_enabled: true)
+    get edit_person_path(@person, locale: 'de', return_to: 'visas')
+    assert_response :success
+    assert_select 'input[type=hidden][name=return_to][value=visas]'
+    assert_select 'a.btn-secondary[href=?]', private_visas_path(locale: 'de')
+
+    patch person_path(@person, locale: 'de'), params: {
+      return_to: 'visas',
+      person: { visa_tracking_enabled: '0' }
+    }
+    assert_redirected_to private_visas_path(locale: 'de')
+    refute @person.reload.visa_tracking?
+  end
+
+  test 'an unrecognized edit return destination falls back to Manage Travellers' do
+    patch person_path(@person, locale: 'en'), params: {
+      return_to: 'unknown',
+      person: { first_name: 'Updated' }
+    }
+    assert_redirected_to people_path(locale: 'en')
+    assert_equal 'Updated', @person.reload.first_name
+  end
+
   test 'should get edit' do
     get edit_person_url(@person, locale: 'en')
     assert_response :success

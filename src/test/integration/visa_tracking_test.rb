@@ -116,7 +116,7 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
         get private_visas_path(locale: locale)
         assert_response :success
         label = I18n.t!(tracking ? 'visas.tracking_on' : 'visas.tracking_off', locale: locale)
-        target = edit_person_path(@person, locale: locale, anchor: 'person_visa_tracking_enabled')
+        target = edit_person_path(@person, locale: locale, return_to: 'visas', anchor: 'person_visa_tracking_enabled')
         ['.visa-guidance .visa-tracking-status', '.visa-tracking-status.d-lg-none'].each do |selector|
           assert_select selector, count: 1 do
             assert_select 'strong', text: label
@@ -185,7 +185,7 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
       assert_response :success
       assert_select '.visa-guidance strong', text: I18n.t!('visas.tracking_off', locale: locale)
       assert_select '.visa-guidance', text: /#{Regexp.escape(I18n.t!('passports.required', locale: locale))}/
-      target = edit_person_path(@person, locale: locale, anchor: 'person_visa_tracking_enabled')
+      target = edit_person_path(@person, locale: locale, return_to: 'visas', anchor: 'person_visa_tracking_enabled')
       assert_select '.visa-guidance a[href=?]:not([target])', target
       assert_select '.visa-guidance a[href=?][target="_blank"][rel="noopener noreferrer"]', PassportCatalog.official_guidance_url,
                     text: I18n.t!('visas.verify_rules', locale: locale)

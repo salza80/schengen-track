@@ -5,6 +5,7 @@
     var help = root.querySelector('[data-passport-help]');
     if (!help) return;
 
+    var status = root.querySelector('[data-picker-status]');
     var normalize = adapter.search.normalize;
     var places = JSON.parse(help.dataset.places).map(function(place) {
       return { place: place, names: place.names.map(normalize) };
@@ -15,6 +16,7 @@
     function clear() {
       help.replaceChildren();
       help.hidden = true;
+      status.classList.remove('visually-hidden');
     }
 
     adapter.clearHelp = clear;
@@ -39,7 +41,7 @@
         return wholeWord(normalize(passport.name));
       }) ? places.filter(function(entry) { return entry.names.some(wholeWord); }) : [];
       var preferred = exact.length ? exact : placeWords;
-      var matches = preferred.length || passports.length || query.length < 3 ? preferred : places.filter(function(entry) {
+      var matches = preferred.length || passports.length || query.length < 3 ? preferred.slice(0, 3) : places.filter(function(entry) {
         return entry.names.some(function(name) {
           return name.includes(query);
         });
@@ -52,6 +54,8 @@
       }
 
       help.hidden = false;
+      // Announce the help rows without adding duplicate visible text.
+      status.classList.add('visually-hidden');
       matches.forEach(function(entry) {
         var place = entry.place;
         var button = document.createElement('button');

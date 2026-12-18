@@ -22,6 +22,19 @@ class PeopleControllerTest < ActionDispatch::IntegrationTest
     assert_select 'h1', text: /Manage travelers/i
   end
 
+  test 'passport guidance stays with traveler status and explains BOTC specifically' do
+    %w[US GB-BOTC IE CY IN UA].each do |code|
+      @person.update!(passport_category: PassportCategory.resolve(code))
+      get people_url(locale: 'en')
+      assert_response :success
+      assert_select '.person-passport-cell', text: /#{Regexp.escape(@person.passport.localized_name)}/ do
+        assert_select '.passport-reference-links a[href=?][target="_blank"]', PassportCatalog.official_guidance_url
+        assert_select '.passport-reference-links a[href=?]', passport_guide_path(locale: :en, passport: @person.passport.guide_slug)
+        assert_select '.passport-document-note', count: code == 'GB-BOTC' ? 1 : 0
+      end
+    end
+  end
+
   test 'should show all user people' do
     get people_url(locale: 'en')
     assert_response :success

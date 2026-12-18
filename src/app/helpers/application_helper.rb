@@ -8,6 +8,9 @@ module ApplicationHelper
       if mode == :settings
         data = { classification: entry.classification, tracking: entry.tracking_available?, default: entry.visa_required? }
       end
+      if mode == :settings && !entry.conditional?
+        data[:reference_guide] = passport_guide_path(locale: I18n.locale, passport: entry.guide_slug)
+      end
       if mode == :lookup || (mode == :settings && entry.conditional?)
         locale = mode == :lookup ? request.path_parameters[:locale] : I18n.locale
         data[:guide] = passport_guide_path(locale: locale, passport: entry.guide_slug)

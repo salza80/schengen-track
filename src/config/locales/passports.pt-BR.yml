@@ -2,6 +2,7 @@
 pt-BR:
   passports:
     additional_links: Orientações adicionais
+    botc_document_note: "Este status se aplica à categoria de passaporte selecionada, não a todas as pessoas de um território britânico ultramarino."
     clear: Limpar seleção de passaporte
     conditional: Há condições
     conditional_label: Isento de visto se cumprir as condições

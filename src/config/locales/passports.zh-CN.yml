@@ -2,6 +2,7 @@
 zh-CN:
   passports:
     additional_links: 补充信息
+    botc_document_note: "此状态适用于所选护照类别，并不适用于所有来自英国海外领土的人。"
     clear: 清除护照选择
     conditional: 须符合条件
     conditional_label: 符合条件可免签

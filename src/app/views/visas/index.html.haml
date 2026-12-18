@@ -23,7 +23,9 @@
             = link_to t('visas.passport_guidance'), passport_guide_path(locale: I18n.locale, passport: passport.guide_slug), target: '_blank', rel: 'noopener noreferrer'
           = link_to t('visas.verify_rules'), PassportCatalog.official_guidance_url, target: '_blank', rel: 'noopener noreferrer'
     - else
-      %p.alert.alert-info= t('visas.saved_only')
+      .alert.alert-info
+        %div= t('visas.saved_only')
+        = link_to t('visas.verify_rules'), PassportCatalog.official_guidance_url, target: '_blank', rel: 'noopener noreferrer'
 
     .row
       .col-md-12

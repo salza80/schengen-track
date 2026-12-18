@@ -59,7 +59,7 @@ tr:
       entries_exceeded: 'Giriş sınırı aşıldı: %{count}/%{total}'
       no_schengen_limit: Schengen bölgesindeki 180 günde 90 gün sınırı pasaportunuz için geçerli değildir.
       no_visa: Kayıtlı vize yok
-      outside_visa: Vize tarihleri dışında
+      outside_visa: Kayıtlı vize tarihleri dışında
       overstay:
         one: 'SCHENGEN AŞIMI: +%{count} gün'
         other: 'SCHENGEN AŞIMI: +%{count} gün'

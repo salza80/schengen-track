@@ -59,7 +59,7 @@ fr:
       entries_exceeded: 'Limite d''entrées dépassée : %{count}/%{total}'
       no_schengen_limit: La limite Schengen de 90 jours sur 180 ne s’applique pas à votre passeport.
       no_visa: Aucun visa enregistré
-      outside_visa: Hors dates du visa
+      outside_visa: Hors dates du visa enregistré
       overstay:
         one: 'DÉPASSEMENT SCHENGEN : +%{count} jour'
         other: 'DÉPASSEMENT SCHENGEN : +%{count} jours'

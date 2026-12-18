@@ -59,7 +59,7 @@ zh-CN:
       entries_exceeded: 入境次数超限：%{count}/%{total}
       no_schengen_limit: 申根区每180天内停留90天的限制不适用于您的护照。
       no_visa: 未记录签证
-      outside_visa: 不在签证日期内
+      outside_visa: 不在已记录的签证日期内
       overstay:
         one: 申根逗留超限：+%{count} 天
         other: 申根逗留超限：+%{count} 天

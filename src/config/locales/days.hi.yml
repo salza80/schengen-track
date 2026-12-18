@@ -59,7 +59,7 @@ hi:
       entries_exceeded: 'प्रवेश सीमा पार: %{count}/%{total}'
       no_schengen_limit: आपके पासपोर्ट पर शेंगेन की 180 दिनों में 90 दिनों की सीमा लागू नहीं होती।
       no_visa: कोई वीज़ा दर्ज नहीं
-      outside_visa: वीज़ा की तारीखों से बाहर
+      outside_visa: दर्ज वीज़ा की तारीखों से बाहर
       overstay:
         one: 'शेंगेन ओवरस्टे: +%{count} दिन'
         other: 'शेंगेन ओवरस्टे: +%{count} दिन'

@@ -57,7 +57,7 @@ en:
       entries_exceeded: 'Entry limit exceeded: %{count}/%{total}'
       no_schengen_limit: The Schengen 90/180-day limit does not apply to your passport.
       no_visa: No visa saved
-      outside_visa: Outside visa dates
+      outside_visa: Outside saved visa dates
       overstay:
         one: 'SCHENGEN OVERSTAY: +%{count} day'
         other: 'SCHENGEN OVERSTAY: +%{count} days'

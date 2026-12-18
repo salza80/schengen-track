@@ -57,7 +57,7 @@ pt-BR:
       entries_exceeded: 'Limite de entradas excedido: %{count}/%{total}'
       no_schengen_limit: O limite de 90 dias em 180 no espaço Schengen não se aplica ao seu passaporte.
       no_visa: Nenhum visto registrado
-      outside_visa: Fora das datas do visto
+      outside_visa: Fora das datas do visto registrado
       overstay:
         one: 'EXCESSO NO SCHENGEN: +%{count} dia'
         other: 'EXCESSO NO SCHENGEN: +%{count} dias'

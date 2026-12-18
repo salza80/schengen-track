@@ -59,7 +59,7 @@ de:
       entries_exceeded: 'Einreisegrenze überschritten: %{count}/%{total}'
       no_schengen_limit: Die Schengen-Regel von 90 Tagen innerhalb von 180 Tagen gilt nicht für Ihren Reisepass.
       no_visa: Kein Visum erfasst
-      outside_visa: Außerhalb der Visumdaten
+      outside_visa: Außerhalb der erfassten Visumdaten
       overstay:
         one: 'SCHENGEN-ÜBERZUG: +%{count} Tag'
         other: 'SCHENGEN-ÜBERZUG: +%{count} Tage'

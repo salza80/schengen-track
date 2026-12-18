@@ -381,7 +381,7 @@ class DaysHelperTest < ActionView::TestCase
     )
     
     tooltip = day_tooltip(day)
-    assert_includes tooltip, 'Outside visa dates'
+    assert_includes tooltip, 'Outside saved visa dates'
     assert_includes tooltip, 'text-warning-emphasis'
   end
   

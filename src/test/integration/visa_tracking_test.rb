@@ -140,13 +140,13 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
     check_coverage(0, nil)
     second.update!(start_date: @start + 31)
     assert_equal %w[2026-10-01 2026-10-01], preview.fetch('entry_info').values_at('visa_start', 'visa_end')
-    check_coverage(1, 'Outside visa dates')
+    check_coverage(1, 'Outside saved visa dates')
   end
 
   test 'CSV returns whole days outside recorded dates' do
     visa(0, 44)
     assert_equal '15', export['Days Outside Visa Dates']
-    check_coverage(15, 'Outside visa dates')
+    check_coverage(15, 'Outside saved visa dates')
   end
 
   test 'unset follows passport and hidden tracking is inactive even with an explicit choice' do

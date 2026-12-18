@@ -126,7 +126,7 @@ class VisaTrackingBrowserTest < JavascriptIntegrationTest
     end
     user_login
     find('.edit-visit-link').click
-    assert_selector '[data-entry-visa-status]', text: "Outside visa dates · #{I18n.l(first + 30, format: :travel, locale: :en)}"
+    assert_selector '[data-entry-visa-status]', text: "Outside saved visa dates · #{I18n.l(first + 30, format: :travel, locale: :en)}"
     find('[data-visit-add-visa]').click
     assert_equal '2026-10-01', find('#visa_start_date').value
     assert_equal '2026-10-01', find('#visa_end_date').value

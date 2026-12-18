@@ -6,7 +6,8 @@ en:
   common:
     account_settings: Account settings
     add_person: Add traveler
-    as_of: As of
+    as_of_date: As of %{date}
+    as_of_today: As of today
     back: Back
     blog: Blog
     calculator_capacity_reached: This guest calculator has reached its storage limit. Delete unused travelers, trips or visas before adding more.

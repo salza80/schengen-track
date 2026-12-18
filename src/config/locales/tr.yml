@@ -11,7 +11,8 @@ tr:
   common:
     account_settings: Hesap ayarları
     add_person: Gezgin ekle
-    as_of: İtibariyle
+    as_of_date: "%{date} itibarıyla"
+    as_of_today: Bugün itibarıyla
     back: Geri
     blog: Blog
     calculator_capacity_reached: Bu misafir hesaplayıcı depolama sınırına ulaştı. Daha fazla eklemeden önce kullanılmayan yolcuları, seyahatleri veya vizeleri silin.

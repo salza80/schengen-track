@@ -6,7 +6,8 @@ de:
   common:
     account_settings: Kontoeinstellungen
     add_person: Reisenden hinzufügen
-    as_of: Stand
+    as_of_date: Stand %{date}
+    as_of_today: Stand heute
     back: Zurück
     blog: Blog
     calculator_capacity_reached: Dieser Gastrechner hat sein Speicherlimit erreicht. Löschen Sie nicht benötigte Reisende, Reisen oder Visa, bevor Sie weitere hinzufügen.

@@ -31,10 +31,8 @@ class PublicPageCalculatorCacheTest < ActionDispatch::IntegrationTest
       assert_select 'noscript input[type="submit"]', count: 0
       assert_select '#public-user-menu', count: 1
       assert_select '#personDropdown', count: 0
-      assert_select '.calendar-current-date', minimum: 1
+      assert_select '.calendar-current-date', text: 'As of today', minimum: 1
       assert_select '.calendar-jump-today', minimum: 1
-      assert css_select('.calendar-current-date').all? { |node| node.text.strip.empty? },
-             'expected public HTML to leave the current date for the browser to populate'
       assert_select '.calendar-jump-today[href="/en/days"]', minimum: 1
       assert_select '.day-cell.current-day', count: 0 if path.start_with?('/en/days')
 
@@ -137,6 +135,7 @@ class PublicPageCalculatorCacheTest < ActionDispatch::IntegrationTest
     assert_includes response_cookie_headers, 'has_calculator_session=1;'
     get private_visits_path(locale: :en)
     assert_private_response
+    assert_select '.calendar-current-date', text: 'As of today', minimum: 1
 
     reset!
     guest = User.create!(

@@ -13,11 +13,8 @@
           %h6.mb-0
             %i.fa.fa-chart-line.me-1{"aria-hidden": "true"}
             = t('days.current_status')
-          %small.d-block.mt-1.calendar-current-date-container{class: ('d-none' if @public_calculator_page)}
-            = t('common.as_of')
-            %span.calendar-current-date
-              = l(Time.zone.today, format: :long) unless @public_calculator_page
-        = link_to jump_to_today_path, class: "btn btn-outline-light btn-sm d-inline-flex align-items-center text-nowrap calendar-jump-today", "aria-label": t('days.jump_to_today') do
+          %small.d-block.mt-1.calendar-current-date= planner_status_date(@status_summary&.dig(:last_calculated_date), format: :long)
+        = link_to jump_to_today_path, class: "btn btn-outline-light btn-sm d-inline-flex align-items-center text-nowrap ms-auto calendar-jump-today", "aria-label": t('days.jump_to_today') do
           %i.fa.fa-calendar.me-1.flex-shrink-0{"aria-hidden": "true"}
           %span= t('days.jump_to_today')
     .card-body.p-3

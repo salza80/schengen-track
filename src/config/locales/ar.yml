@@ -6,7 +6,8 @@ ar:
   common:
     account_settings: إعدادات الحساب
     add_person: إضافة مسافر
-    as_of: اعتباراً من
+    as_of_date: اعتبارًا من %{date}
+    as_of_today: حتى اليوم
     back: رجوع
     blog: مدونة
     calculator_capacity_reached: وصلت حاسبة الضيف إلى حد التخزين. احذف المسافرين أو الرحلات أو التأشيرات غير المستخدمة قبل إضافة المزيد.

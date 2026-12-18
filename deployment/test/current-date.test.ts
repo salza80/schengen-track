@@ -19,12 +19,10 @@ class FixedDate extends Date {
 
 function runCurrentDate(publicCalculator: boolean) {
   const year = { textContent: '2025' };
-  const date = { textContent: 'server date', closest: () => ({ classList: { remove: jest.fn() } }) };
   const link = { href: 'https://example.com/en/days?year=2025' };
   const listeners: Record<string, Array<() => void>> = {};
   const querySelectorAll = jest.fn((selector: string) => {
     if (selector === '.current-year') return [year];
-    if (selector === '.calendar-current-date') return [date];
     if (selector === '.calendar-jump-today') return [link];
     return [];
   });
@@ -45,14 +43,13 @@ function runCurrentDate(publicCalculator: boolean) {
   });
   listeners.DOMContentLoaded.forEach(callback => callback());
 
-  return { year, date, link, querySelectorAll };
+  return { year, link, querySelectorAll };
 }
 
-test('private pages retain their server-rendered calendar date and link', () => {
+test('private pages retain their server-rendered Today link', () => {
   const result = runCurrentDate(false);
 
   expect(result.year.textContent).not.toBe('2025');
-  expect(result.date.textContent).toBe('server date');
   expect(result.link.href).toBe('https://example.com/en/days?year=2025');
   expect(result.querySelectorAll).not.toHaveBeenCalledWith('.calendar-current-date');
 });
@@ -60,7 +57,7 @@ test('private pages retain their server-rendered calendar date and link', () => 
 test('public calculator pages refresh cached date-dependent controls', () => {
   const result = runCurrentDate(true);
 
-  expect(result.date.textContent).not.toBe('server date');
+  expect(result.querySelectorAll).not.toHaveBeenCalledWith('.calendar-current-date');
   expect(result.link.href).toContain('month=');
   expect(result.link.href).toContain('day=');
 });

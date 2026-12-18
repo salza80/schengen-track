@@ -85,7 +85,13 @@ class AboutController < ApplicationController
     end
 
     @country = PassportCatalog.find_by_code(codes.first)
-    raise ActionController::RoutingError, 'Page Not Found' unless @country
+    unless @country
+      if request.path_parameters[:passport].present?
+        return redirect_to about_path(locale: route_locale), status: :moved_permanently, allow_other_host: false
+      end
+
+      raise ActionController::RoutingError, 'Page Not Found'
+    end
 
     canonical_path = canonical_passport_path(@country)
     redirect_to canonical_path, status: :moved_permanently unless canonical_passport_request?(canonical_path)

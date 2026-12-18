@@ -6,7 +6,8 @@ pt-BR:
   common:
     account_settings: Configurações da conta
     add_person: Adicionar viajante
-    as_of: Em
+    as_of_date: Em %{date}
+    as_of_today: Até hoje
     back: Voltar
     blog: Blog
     calculator_capacity_reached: Esta calculadora de visitante atingiu o limite de armazenamento. Exclua viajantes, viagens ou vistos não utilizados antes de adicionar mais.

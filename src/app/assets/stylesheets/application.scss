@@ -1092,6 +1092,13 @@ html[dir='rtl'] {
   }
 }
 
+// Match the desktop help hover without changing the native tap/keyboard toggle.
+@media (hover: hover) and (pointer: fine) {
+  .next-entry-help:hover:not([open])::details-content {
+    content-visibility: visible;
+  }
+}
+
 .mobile-next-entry {
   font-size: 0.8125rem;
 }

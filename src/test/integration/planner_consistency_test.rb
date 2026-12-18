@@ -54,12 +54,14 @@ class PlannerConsistencyTest < ActionDispatch::IntegrationTest
     assert_select '#next-entry-dates.d-lg-none', count: 1
     assert_select '#next-entry-dates', count: 1
 
+    @person.update!(passport_category: PassportCategory.resolve('IN'), visa_tracking_enabled: false)
     get private_visas_path(locale: :en)
     assert_response :success
+    assert_select '.visa-tracking-status .badge', text: 'Off'
     assert_select '.mobile-next-entry, #next-entry-dates', count: 0
 
     @person.update!(passport_category: PassportCategory.resolve('DE'))
-    [private_visits_path(locale: :en), private_days_path(locale: :en), private_visas_path(locale: :en)].each do |path|
+    [private_visits_path(locale: :en), private_days_path(locale: :en)].each do |path|
       get path
       assert_select '.mobile-next-entry, #next-entry-dates', count: 0
     end

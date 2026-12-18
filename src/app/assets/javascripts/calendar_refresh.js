@@ -46,9 +46,11 @@
       var headerBottom = header ? header.getBoundingClientRect().bottom : 0;
       var returnElement = $('#visitModal').data('focus-return');
       var returnDate = returnElement && returnElement.getAttribute('data-date');
-      var returnRect = returnElement && content.contains(returnElement) ? returnElement.getBoundingClientRect() : null;
+      var savedCell = options.anchorDate && content.querySelector('[data-date="' + options.anchorDate + '"]');
+      var preferredCell = savedCell || returnElement;
+      var returnRect = preferredCell && content.contains(preferredCell) ? preferredCell.getBoundingClientRect() : null;
       var anchor = (returnRect && returnRect.top >= headerBottom && returnRect.top < window.innerHeight)
-        ? returnElement
+        ? preferredCell
         : Array.from(content.querySelectorAll('.day-cell')).find(function(cell) {
             var rect = cell.getBoundingClientRect();
             return rect.top >= headerBottom && rect.top < window.innerHeight;
@@ -73,10 +75,6 @@
       if (sidebar && sidebarTop) sidebar.scrollTop = sidebarTop;
       window.CalendarPresentation.initializeDayNavigation();
       var replacement = date && content.querySelector('[data-date="' + date + '"]');
-      window.scrollTo({
-        top: replacement ? window.scrollY + replacement.getBoundingClientRect().top - top : scrollY,
-        behavior: 'instant'
-      });
       if (returnDate) $('#visitModal').data('focus-return', content.querySelector('[data-date="' + returnDate + '"]'));
       if (focusedDate) {
         var focusedCell = content.querySelector('[data-date="' + focusedDate + '"]');
@@ -98,6 +96,11 @@
       content.removeAttribute('aria-busy');
       if (options.saved) feedback(content.dataset.saved);
       else document.getElementById('calendar-feedback').replaceChildren();
+      // Apply the offset after updating banners, settings and other content above the grid.
+      window.scrollTo({
+        top: replacement ? window.scrollY + replacement.getBoundingClientRect().top - top : scrollY,
+        behavior: 'instant'
+      });
       if (afterRefresh) afterRefresh();
     }).fail(function() {
       if (version !== refreshVersion) return;
@@ -143,8 +146,11 @@
     // Close the keyboard and modal before measuring the background's viewport.
     var $modal = $('#visitModal');
     var modal = bootstrap.Modal.getInstance($modal.get(0));
+    // The modal clears its focus target on close; keep that date for the viewport.
+    var trigger = $modal.data('focus-return');
+    var anchorDate = trigger && trigger.getAttribute('data-date');
     var afterHide = function() {
-      refresh(null, { saved: true });
+      refresh(null, { saved: true, anchorDate: anchorDate });
     };
     if (!window.CalendarInteractions.isDialogCurrent(version)) {
       afterHide();

@@ -2,6 +2,7 @@
 es:
   passports:
     additional_links: Información adicional
+    botc_document_note: Este estado se aplica a la categoría de pasaporte seleccionada, no a todas las personas de un territorio británico de ultramar.
     clear: Borrar pasaporte
     conditional: Se aplican condiciones
     conditional_label: Sin visado si se cumplen las condiciones
@@ -29,6 +30,8 @@ es:
       identity_number: El pasaporte debe incluir el número del documento de identidad.
       macao: La exención se aplica a los pasaportes de la RAE de Macao.
     picker: Pasaporte con el que viajarás
+    picker_help_fallback: Busca el pasaporte con el que viajarás, no tu destino.
+    picker_help_label: Ayuda con el pasaporte
     place: "%{place} no basta para identificar un pasaporte. Elige la nacionalidad y el estatus que figuran en tu documento de viaje."
     required: Con este pasaporte, por lo general se necesita un visado Schengen de corta estancia.
     required_label: Visado obligatorio

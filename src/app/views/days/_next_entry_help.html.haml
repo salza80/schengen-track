@@ -1,0 +1,13 @@
+- full_stay = local_assigns.fetch(:full_stay, false)
+%details.next-entry-help
+  %summary.d-inline-flex.align-items-center.justify-content-center
+    %i.fa.fa-info-circle{"aria-hidden": "true"}
+    - if full_stay
+      %span.visually-hidden= t('days.next_entry_full_help_label')
+    - else
+      %span.visually-hidden= t('days.next_entry_help_label')
+  .next-entry-help-panel.bg-body.text-body.border.rounded.p-2.shadow-sm
+    - if full_stay
+      = t('days.next_entry_full_explanation')
+    - else
+      = t('days.next_entry_explanation')

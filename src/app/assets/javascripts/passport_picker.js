@@ -58,6 +58,7 @@
         code: function(item) { return item.code; }
       })
     };
+    App.PassportPickerHelp(root, input, results, adapter);
     var picker = new App.SearchableSelect(root, select, items, adapter);
     select.required = false;
     select.hidden = true;

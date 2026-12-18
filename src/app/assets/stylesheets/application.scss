@@ -780,7 +780,7 @@ $header-full-breakpoint: 1280px;
         color: $brand-muted;
       }
       
-      .btn {
+      .btn:not(.picker-clear) {
         width: 100%;
         margin: 0.5rem 0;
         justify-content: center;
@@ -1073,6 +1073,57 @@ html[dir='rtl'] {
     box-shadow: 0 1px 2px rgba($brand-navy, 0.1);
     transform: translateY(0);
   }
+}
+
+.next-entry-help summary {
+  min-inline-size: 1.5rem;
+  min-block-size: 1.5rem;
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+}
+
+// Match the desktop help hover without changing the native tap/keyboard toggle.
+@media (hover: hover) and (pointer: fine) {
+  .next-entry-help:hover:not([open])::details-content {
+    content-visibility: visible;
+  }
+}
+
+.mobile-next-entry {
+  font-size: 0.8125rem;
+}
+
+.mobile-next-entry .next-entry-help summary {
+  color: $brand-blue;
+}
+
+.next-entry-help-panel {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  inline-size: min(16rem, 100%);
+  font-size: 0.875rem;
+  font-weight: normal;
+}
+
+.next-entry-list-heading .next-entry-help-panel {
+  inset-inline: auto 0;
+}
+
+// Keep the next-entry heading visible when jumping past the sticky planner nav.
+#next-entry-dates {
+  scroll-margin-block-start: calc(var(--planner-header-height, 5rem) + 0.5rem);
 }
 
 // Section headings use the primary blue accent; reserve green for actions.

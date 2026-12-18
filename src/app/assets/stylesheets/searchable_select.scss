@@ -108,3 +108,44 @@
     }
   }
 }
+
+.passport-picker {
+  .picker-place-button {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 0.35rem;
+    padding: 0.4rem 0.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    text-align: start;
+    color: $brand-ink;
+    background: #f3f8fb;
+    border: 1px solid $brand-line;
+    border-radius: 0.5rem;
+  }
+
+  .picker-place-label {
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: $alert-info-bg;
+    color: $brand-blue;
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: end;
+  }
+
+  [data-passport-help]:not([hidden]) + .picker-options:empty {
+    display: none;
+  }
+
+  .picker-place-details {
+    padding: 0.6rem 0.7rem;
+    text-align: start;
+    font-size: 0.875rem;
+
+    p { margin-bottom: 0.3rem; }
+  }
+}

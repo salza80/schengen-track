@@ -2,6 +2,7 @@
 tr:
   passports:
     additional_links: Ek bilgiler
+    botc_document_note: Bu statü, bir Britanya Denizaşırı Toprağı’ndan gelen herkes için değil, seçilen pasaport kategorisi için geçerlidir.
     clear: Pasaport seçimini temizle
     conditional: Koşullar geçerlidir
     conditional_label: Koşullar sağlanırsa vizesiz
@@ -29,6 +30,8 @@ tr:
       identity_number: Pasaportta kimlik kartı numarası bulunmalıdır.
       macao: Muafiyet Makao ÖİB pasaportları için geçerlidir.
     picker: Seyahatte kullanacağınız pasaport
+    picker_help_fallback: Gideceğiniz yeri değil, seyahat edeceğiniz pasaportu arayın.
+    picker_help_label: Pasaport seçimi yardımı
     place: "%{place} tek başına pasaportu belirlemez. Seyahat belgenizde yazan vatandaşlığı ve statüyü seçin."
     required: Bu pasaportla kısa süreli kalışlar için genellikle Schengen vizesi gerekir.
     required_label: Vize gerekli

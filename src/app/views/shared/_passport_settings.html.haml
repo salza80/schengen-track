@@ -9,6 +9,11 @@
         %span{data: {classification_label: true}}= passport&.classification
         - guide = passport_guide_path(locale: I18n.locale, passport: passport.guide_slug) if passport&.conditional?
         %a{href: guide, hidden: !guide, data: {condition_link: true}, target: '_blank', rel: 'noopener noreferrer'}= t('about.passport.see_details')
+        - passport_reference = passport_guide_path(locale: I18n.locale, passport: passport.guide_slug) if passport && !passport.conditional?
+        .passport-document-note{hidden: passport&.code != 'GB-BOTC', data: {botc_document_note: true}}= t('passports.botc_document_note')
+        .passport-reference-links{hidden: !passport, data: {passport_verification: true}}
+          = link_to t('visas.verify_rules'), PassportCatalog.official_guidance_url, target: '_blank', rel: 'noopener noreferrer'
+          %a.ms-2{href: passport_reference, hidden: !passport_reference, data: {passport_reference_guide: true}, target: '_blank', rel: 'noopener noreferrer'}= t('visas.passport_guidance')
         - PassportCatalog.all.each do |candidate|
           - next unless candidate.conditional? && candidate.guidance.any?
           %div{hidden: candidate.code != passport&.code, data: {guidance_passport: candidate.code}}

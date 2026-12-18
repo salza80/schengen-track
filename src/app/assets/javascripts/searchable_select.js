@@ -13,6 +13,7 @@
     var active = -1;
     var matches = [];
     var lastPointerType = '';
+    var restoringFocus = false;
 
     function updateClearButton() {
       clear.hidden = !input.value;
@@ -35,6 +36,7 @@
     }
 
     function choose(item, options) {
+      if (adapter.clearHelp) adapter.clearHelp();
       input.value = item.name;
       updateClearButton();
       if (code.value === matcher.code(item) && adapter.onReselect) adapter.onReselect();
@@ -73,6 +75,7 @@
     function search() {
       dismissed = false;
       matches = matcher.matches(input.value);
+      var helpStatus = adapter.showHelp && adapter.showHelp(input.value, matches);
       var nodes = document.createDocumentFragment();
       var group;
       matches.forEach(function(item) {
@@ -105,7 +108,7 @@
       list.scrollTop = 0;
       list.hidden = false;
       input.setAttribute('aria-expanded', 'true');
-      status.textContent = matches.length ? root.dataset.resultsLabel.replace('__COUNT__', numbers.format(matches.length)) : root.dataset.noMatches;
+      status.textContent = helpStatus || (matches.length ? root.dataset.resultsLabel.replace('__COUNT__', numbers.format(matches.length)) : root.dataset.noMatches);
       active = -1;
       input.removeAttribute('aria-activedescendant');
     }
@@ -114,9 +117,12 @@
       root.addEventListener('focusout', function(event) {
         if (!root.contains(event.relatedTarget)) cancel();
       });
-      input.addEventListener('keydown', function(event) {
+      root.addEventListener('keydown', function(event) {
         if (event.isComposing || event.keyCode === 229) return;
         if (event.key === 'Escape') cancel();
+      });
+      input.addEventListener('keydown', function(event) {
+        if (event.isComposing || event.keyCode === 229) return;
         if (event.key === 'Enter') event.preventDefault();
       });
     };
@@ -126,11 +132,13 @@
       input.value = selected ? selected.name : '';
       setCode(selected);
       updateClearButton();
+      if (adapter.clearHelp) adapter.clearHelp();
       close();
     };
     this.restore();
     // Returning focus to a trip after editing a visa must not reopen its options.
     input.addEventListener('focus', function() {
+      if (restoringFocus) return;
       if (!dismissed || !adapter.keepDismissed) search();
     });
     input.addEventListener('click', function() { if (list.hidden) search(); });
@@ -166,11 +174,21 @@
           var exact = matcher.exact(input.value);
           if (exact) choose(exact);
         }
-      } else if (event.key === 'Escape' && !list.hidden) {
+      }
+    });
+    root.addEventListener('keydown', function(event) {
+      if (event.isComposing || event.keyCode === 229) return;
+      if (event.key === 'Escape' && (!list.hidden || (adapter.hasHelp && adapter.hasHelp()))) {
         event.preventDefault();
         event.stopPropagation();
+        if (adapter.clearHelp) adapter.clearHelp();
         close();
         dismissed = true;
+        if (document.activeElement !== input) {
+          restoringFocus = true;
+          input.focus({ preventScroll: true });
+          restoringFocus = false;
+        }
       }
     });
   };

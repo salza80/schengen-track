@@ -228,9 +228,23 @@ class RootLandingPageBrowserTest < JavascriptIntegrationTest
     # Compact mobile header + status card keep Trips cards compact and above the fold
     status_height = page.evaluate_script('document.querySelector(".calendar-status-card")?.getBoundingClientRect().height || 0')
     assert_operator status_height, :>, 0
-    assert_operator status_height, :<, 165, "Mobile status card should be compact (was #{status_height.round}px)"
+    full_stay_height = page.evaluate_script('document.querySelector(".mobile-next-entry-full")?.getBoundingClientRect().height || 0')
+    assert_operator status_height - full_stay_height, :<, 165, "Base mobile status card should remain compact (was #{(status_height - full_stay_height).round}px)"
+    assert_operator full_stay_height, :<=, 28, "Full-stay row should fit on one line at 390px (was #{full_stay_height.round}px)"
+
+    %w[.mobile-next-entry-primary .mobile-next-entry-full].each do |row|
+      next unless page.has_selector?("#{row} .next-entry-help summary", wait: 0)
+
+      find("#{row} .next-entry-help summary").click
+      assert_selector "#{row} details[open] .next-entry-help-panel"
+      find("#{row} .next-entry-help summary").click
+      assert_no_selector "#{row} details[open]"
+    end
 
     if page.has_selector?('.trip-row', wait: 1)
+      assert_selector '.trip-list-actions .btn', count: 2
+      heights = page.evaluate_script('Array.from(document.querySelectorAll(".trip-list-actions .btn"), button => button.getBoundingClientRect().height)')
+      assert heights.all? { |height| height >= 44 }, "Trip buttons should have at least 44px tap targets (#{heights.inspect})"
       trip_rect = page.evaluate_script('document.querySelector(".trip-row").getBoundingClientRect()')
       assert_operator trip_rect['top'], :<, 650, "First trip row should be visible above the fold on 390x844 (top=#{trip_rect['top'].round}px)"
       assert_operator trip_rect['height'], :<, 150, "Mobile trip card should be compact (height=#{trip_rect['height'].round}px)"

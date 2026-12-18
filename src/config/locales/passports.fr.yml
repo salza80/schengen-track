@@ -2,6 +2,7 @@
 fr:
   passports:
     additional_links: Informations complémentaires
+    botc_document_note: Ce statut s’applique à la catégorie de passeport sélectionnée, et non à toutes les personnes originaires d’un territoire britannique d’outre-mer.
     clear: Effacer le passeport
     conditional: Sous conditions
     conditional_label: Sans visa sous conditions
@@ -29,6 +30,8 @@ fr:
       identity_number: Le passeport doit comporter un numéro de carte d’identité.
       macao: L’exemption concerne les passeports de la RAS de Macao.
     picker: Passeport utilisé pour le voyage
+    picker_help_fallback: Recherchez le passeport avec lequel vous voyagerez, pas votre destination.
+    picker_help_label: Aide au choix du passeport
     place: "%{place} ne suffit pas à identifier un passeport. Choisissez la nationalité et le statut indiqués sur votre document de voyage."
     required: Avec ce passeport, un visa Schengen de court séjour est généralement nécessaire.
     required_label: Visa requis

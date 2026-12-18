@@ -89,31 +89,8 @@
               = t('days.legend_visa')
               - if @visa_settings_path
                 = link_to t('common.traveler_settings'), @visa_settings_path, class: 'd-block'
-  -# Next entry options
-  - if @next_entry_days && @next_entry_days.any?
-    .sidebar-section.card.mb-2
-      .card-header.bg-info.text-white
-        %h6.mb-0
-          %i.fa.fa-plane-arrival
-          = t('days.next_entry_options')
-      .card-body.p-2
-        - if @next_entry_after_recent_overstay
-          %p.small.text-muted.mb-2= t('days.reentry_caution')
-        - @next_entry_days.each do |day|
-          .next-entry-item.border-bottom.py-2.px-2
-            .entry-date
-              = link_to calculator_days_path(year: day.the_date.year, month: day.the_date.month, day: day.the_date.day, locale: I18n.locale), class: "d-inline-block next-entry-link-text" do
-                %strong.text-primary
-                  = t('days.from_date_onwards', date: l(day.the_date, format: :long))
-            .entry-duration
-              %small
-                = t('days.stay_for_days', days: day.max_remaining_days)
-                - if day.max_remaining_days == 90
-                  %span.badge.text-bg-success.ms-1= t('days.full_stay')
-            .entry-until
-              %small.text-muted
-                = t('days.until_date', date: l(day.the_date + (day.max_remaining_days - 1).days, format: :long))
-  
+  = render 'days/next_entry_dates', mobile: local_assigns.fetch(:mobile_next_entries, false)
+
   -# Buy Me a Coffee
   .sidebar-section.card.mt-2
     .card-body.text-center.py-3

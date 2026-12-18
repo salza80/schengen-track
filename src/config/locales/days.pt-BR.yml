@@ -26,7 +26,16 @@ pt-BR:
     max_days_reached: Pico
     max_remaining_days: Dias máximos restantes - É o tempo máximo que você pode permanecer na área Schengen se reentrar neste dia.
     need_help: Precisa de ajuda para entender a regra?
+    next_entry_explanation: As datas são calculadas pela regra 90/180, a partir de hoje ou após a última viagem que conta para o limite, o que ocorrer mais tarde. Os intervalos entre viagens não são exibidos.
+    next_entry_full_explanation: A primeira data após a última viagem que conta para o limite em que a regra 90/180 permite uma estadia de 90 dias completos.
+    next_entry_full_help_label: Como é calculada a data para 90 dias completos
+    next_entry_full_label: 90 dias completos a partir de
+    next_entry_help_label: Como são calculadas as próximas datas de entrada
+    next_entry_label: Próxima entrada
+    next_entry_more_dates: Mais datas
     next_entry_options: Próximas datas de entrada pela regra 90/180
+    next_entry_today: Hoje
+    next_entry_up_to: até %{days} %{unit}
     no_visits_this_year: Nenhuma visita em %{year}
     overstay_tooltip: Você excedeu os 90/180 dias
     reentry_caution: Você registrou uma permanência excedida no ano anterior. Verifique com as autoridades antes de entrar novamente.
@@ -48,7 +57,7 @@ pt-BR:
       entries_exceeded: 'Limite de entradas excedido: %{count}/%{total}'
       no_schengen_limit: O limite de 90 dias em 180 no espaço Schengen não se aplica ao seu passaporte.
       no_visa: Nenhum visto registrado
-      outside_visa: Fora das datas do visto
+      outside_visa: Fora das datas do visto registrado
       overstay:
         one: 'EXCESSO NO SCHENGEN: +%{count} dia'
         other: 'EXCESSO NO SCHENGEN: +%{count} dias'

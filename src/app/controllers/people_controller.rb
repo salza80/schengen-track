@@ -6,6 +6,8 @@ class PeopleController < ApplicationController
   before_action :require_calculator_record_account!, only: [:edit, :update, :destroy, :set_current, :make_primary, :update_passport]
   before_action :set_person, only: [:edit, :update, :destroy, :set_current, :make_primary, :update_passport]
 
+  helper_method :return_to_visas?
+
   def index
     @people = menu_people
     return unless current_person.passport
@@ -54,7 +56,8 @@ class PeopleController < ApplicationController
     end
 
     if @person.update(attributes.compact)
-      redirect_to people_path, notice: 'Person was successfully updated.'
+      destination = return_to_visas? ? private_visas_path(locale: I18n.locale) : people_path
+      redirect_to destination, notice: 'Person was successfully updated.'
     else
       render :edit, status: :unprocessable_entity
     end
@@ -116,6 +119,10 @@ class PeopleController < ApplicationController
   end
 
   private
+
+  def return_to_visas?
+    params[:return_to] == 'visas'
+  end
 
   def set_person
     @person = current_user_or_guest_user.people.find(params[:id])

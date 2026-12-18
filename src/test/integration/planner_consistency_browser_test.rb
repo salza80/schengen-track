@@ -16,7 +16,7 @@ class PlannerConsistencyBrowserTest < JavascriptIntegrationTest
     assert_selector '.trip-days-value', text: %r{50\s*/ 90 Schengen days}
     assert_selector '.trip-dates', text: /20 days/
     assert page.evaluate_script('document.documentElement.scrollWidth <= window.innerWidth')
-    assert_selector '.trip-list-actions .trips-export-btn', text: 'Export CSV'
+    assert_selector '.trip-list-actions .trips-export-btn[aria-label="Export CSV"]', exact_text: 'CSV'
     assert_in_delta find('.trips-export-btn').native.rect.y, find('.trip-list-actions button').native.rect.y, 1
   ensure
     page.driver.browser.execute_cdp('Emulation.clearDeviceMetricsOverride')
@@ -37,13 +37,26 @@ class PlannerConsistencyBrowserTest < JavascriptIntegrationTest
       visit private_visits_path(locale: locale)
       assert_selector '.trip-status-pill.is-ok'
       assert_selector '.trip-status-pill.visa-warning'
-      [320, 768, 992, 1200].each do |width|
+      [320, 600, 768, 992, 1200].each do |width|
         page.driver.browser.execute_cdp('Emulation.setDeviceMetricsOverride', width: width, height: 900, deviceScaleFactor: 1, mobile: false)
         clipped = page.evaluate_script(<<~JS)
           Array.from(document.querySelectorAll('.trips-group-card, .trip-row, .planner-header, .trip-list-actions'))
             .filter(el => el.scrollWidth > el.clientWidth).map(el => el.className)
         JS
         assert_empty clipped, "#{locale} at #{width}px"
+        next if width >= 768
+
+        assert page.evaluate_script(<<~JS), "Trips actions must sit beside the title at #{locale}/#{width}px"
+          (() => {
+            const rect = selector => document.querySelector(selector).getBoundingClientRect();
+            const title = rect('.planner-title');
+            const actions = rect('.trip-list-actions');
+            const tabs = rect('.planner-switch');
+            return actions.bottom <= tabs.top && actions.top < title.bottom &&
+              title.top < actions.bottom && [...document.querySelectorAll('.trip-list-actions .btn')]
+                .every(button => button.getBoundingClientRect().height >= 44);
+          })()
+        JS
       end
     end
 

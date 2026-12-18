@@ -22,6 +22,27 @@ class PeopleControllerTest < ActionDispatch::IntegrationTest
     assert_select 'h1', text: /Manage travelers/i
   end
 
+  test 'passport guidance stays with traveler status and explains BOTC specifically' do
+    %w[US GB-BOTC IE CY IN UA].each do |code|
+      @person.update!(passport_category: PassportCategory.resolve(code))
+      get people_url(locale: 'en')
+      assert_response :success
+      assert_select '.person-passport-cell', text: /#{Regexp.escape(@person.passport.localized_name)}/ do
+        assert_select '.passport-reference-links a[href=?][target="_blank"]', PassportCatalog.official_guidance_url
+        assert_select '.passport-reference-links a[href=?]', passport_guide_path(locale: :en, passport: @person.passport.guide_slug)
+        assert_select '.passport-document-note', count: code == 'GB-BOTC' ? 1 : 0
+      end
+    end
+  end
+
+  test 'manage travelers only renders the desktop planner sidebar' do
+    @person.update!(passport_category: PassportCategory.resolve('US'))
+    get people_url(locale: 'en')
+    assert_response :success
+    assert_select '.calendar-sidebar', count: 1
+    assert_select '.calendar-sidebar-col.d-none.d-lg-block .calendar-sidebar-status', count: 1
+  end
+
   test 'should show all user people' do
     get people_url(locale: 'en')
     assert_response :success
@@ -96,6 +117,39 @@ class PeopleControllerTest < ActionDispatch::IntegrationTest
       }
     end
     assert_response :unprocessable_entity
+  end
+
+  test 'saving traveler settings opened from Visas returns to Visas' do
+    @person.update!(passport_category: PassportCategory.resolve('IN'), visa_tracking_enabled: true)
+    get edit_person_path(@person, locale: 'de', return_to: 'visas')
+    assert_response :success
+    assert_select 'input[type=hidden][name=return_to][value=visas]'
+    assert_select 'a.btn-secondary[href=?]', private_visas_path(locale: 'de')
+
+    patch person_path(@person, locale: 'de'), params: {
+      return_to: 'visas',
+      person: { first_name: '', visa_tracking_enabled: '0' }
+    }
+    assert_response :unprocessable_entity
+    assert_select 'input[type=hidden][name=return_to][value=visas]'
+    assert_select 'a.btn-secondary[href=?]', private_visas_path(locale: 'de')
+    assert @person.reload.visa_tracking?
+
+    patch person_path(@person, locale: 'de'), params: {
+      return_to: 'visas',
+      person: { first_name: @person.first_name, visa_tracking_enabled: '0' }
+    }
+    assert_redirected_to private_visas_path(locale: 'de')
+    refute @person.reload.visa_tracking?
+  end
+
+  test 'an unrecognized edit return destination falls back to Manage Travellers' do
+    patch person_path(@person, locale: 'en'), params: {
+      return_to: 'unknown',
+      person: { first_name: 'Updated' }
+    }
+    assert_redirected_to people_path(locale: 'en')
+    assert_equal 'Updated', @person.reload.first_name
   end
 
   test 'should get edit' do

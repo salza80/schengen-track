@@ -2,6 +2,7 @@
 de:
   passports:
     additional_links: Weitere Hinweise
+    botc_document_note: Dieser Status gilt für die ausgewählte Passkategorie, nicht für alle Personen aus einem britischen Überseegebiet.
     clear: Passauswahl löschen
     conditional: Es gelten Bedingungen
     conditional_label: Visumfrei unter bestimmten Bedingungen
@@ -29,6 +30,8 @@ de:
       identity_number: Der Reisepass muss die Personalausweisnummer enthalten.
       macao: Die Befreiung gilt für Reisepässe der Sonderverwaltungsregion Macau.
     picker: Reisepass für diese Reise
+    picker_help_fallback: Suchen Sie nach dem Reisepass, mit dem Sie reisen, nicht nach Ihrem Reiseziel.
+    picker_help_label: Hilfe zur Passauswahl
     place: "%{place} allein bestimmt den Reisepass nicht. Wählen Sie die Staatsangehörigkeit und den Status aus Ihrem Reisedokument."
     required: Mit diesem Reisepass ist für Kurzaufenthalte in der Regel ein Schengen-Visum erforderlich.
     required_label: Visum erforderlich

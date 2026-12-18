@@ -25,6 +25,66 @@ class PlannerConsistencyTest < ActionDispatch::IntegrationTest
     response.parsed_body
   end
 
+  test 'mobile Trips and Calendar share the same next-entry summary and list' do
+    trip('2026-09-01', '2026-10-30')
+    get private_visits_path(locale: :en)
+    assert_select '.calendar-status-card .card-body .mobile-next-entry', text: /Today\s*·\s*up to 30 days/ do
+      assert_select 'a[href="#next-entry-dates"]', text: 'More dates'
+      assert_select '.next-entry-help summary', text: I18n.t!('days.next_entry_help_label')
+      assert_select '.next-entry-help-panel', text: I18n.t!('days.next_entry_explanation')
+    end
+    assert_select '.mobile-next-entry-full' do
+      assert_select '.mobile-next-entry-full-date', text: I18n.l(Date.new(2027, 1, 29), format: :travel)
+      assert_select '.next-entry-help summary', text: I18n.t!('days.next_entry_full_help_label')
+      assert_select '.next-entry-help-panel', text: I18n.t!('days.next_entry_full_explanation')
+    end
+    assert_select '.calendar-status-card .card-header .mobile-next-entry', count: 0
+    assert_select '#next-entry-dates.d-lg-none', count: 1 do
+      assert_select '.next-entry-help-panel', text: I18n.t!('days.next_entry_explanation')
+      assert_select '.next-entry-item:first-of-type .entry-date', text: /December 14, 2026/
+      assert_select '.next-entry-item:first-of-type .entry-duration', text: /30 days/
+    end
+    assert_select '#next-entry-dates', count: 1
+
+    get private_days_path(locale: :en)
+    assert_response :success
+    assert_select '.calendar-status-card .mobile-next-entry-option', text: /Today\s*·\s*up to 30 days/
+    assert_select '.calendar-status-card .mobile-next-entry-full-date', text: I18n.l(Date.new(2027, 1, 29), format: :travel)
+    assert_select '.calendar-status-card a[href="#next-entry-dates"]', text: 'More dates'
+    assert_select '#next-entry-dates.d-lg-none', count: 1
+    assert_select '#next-entry-dates', count: 1
+
+    @person.update!(passport_category: PassportCategory.resolve('IN'), visa_tracking_enabled: false)
+    get private_visas_path(locale: :en)
+    assert_response :success
+    assert_select '.visa-tracking-status .badge', text: 'Off'
+    assert_select '.mobile-next-entry, #next-entry-dates', count: 0
+
+    @person.update!(passport_category: PassportCategory.resolve('DE'))
+    [private_visits_path(locale: :en), private_days_path(locale: :en)].each do |path|
+      get path
+      assert_select '.mobile-next-entry, #next-entry-dates', count: 0
+    end
+  end
+
+  test 'mobile next entry does not repeat the date if it already offers 90 days' do
+    trip('2026-01-01', '2026-01-02')
+    get private_visits_path(locale: :en)
+    assert_select '.mobile-next-entry-option', text: /up to 90 days/
+    assert_select '.mobile-next-entry-full', count: 0
+  end
+
+  test 'mobile next entry points to the existing caution after a recent overstay' do
+    trip('2026-09-01', '2026-11-30')
+    get private_visits_path(locale: :en)
+    assert_response :success
+    assert_select '.mobile-next-entry', count: 1 do
+      assert_select '.mobile-next-entry-option, .mobile-next-entry-full', count: 0
+      assert_select 'a[href="#next-entry-dates"] .visually-hidden', text: I18n.t!('days.reentry_caution')
+    end
+    assert_select '#next-entry-dates .card-body > p', text: I18n.t!('days.reentry_caution')
+  end
+
   test 'trip duration stays with the dates even when the rolling allowance does not apply' do
     trip('2026-09-01', '2026-09-30')
     trip('2026-10-01', '2026-10-20')
@@ -114,7 +174,7 @@ class PlannerConsistencyTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test 'guest and signed-in people show the active history on both layouts and switch to empty' do
+  test 'guest and signed-in people show active history in the desktop sidebar and switch to empty' do
     [false, true].each do |guest|
       if guest
         sign_out users(:Sally)
@@ -126,14 +186,17 @@ class PlannerConsistencyTest < ActionDispatch::IntegrationTest
         trip('2026-09-01', '2026-10-30')
       end
       get people_path(locale: :en)
-      assert_select '.calendar-sidebar-status .status-info strong.h4', text: '60', count: 2
-      assert_select '.calendar-sidebar-status .status-info strong', text: '30', count: 2
+      assert_select '.calendar-sidebar', count: 1
+      assert_select '.calendar-sidebar-col.d-none.d-lg-block' do
+        assert_select '.calendar-sidebar-status .status-info strong.h4', text: '60', count: 1
+        assert_select '.calendar-sidebar-status .status-info strong', text: '30', count: 1
+      end
       assert_select '.next-entry-item:first-of-type .entry-date', text: /December 14, 2026/
       assert_select '.next-entry-item:first-of-type .entry-until', text: /January 12, 2027/
       empty = @person.user.people.create!(first_name: 'Other', passport_category: passport_categories(:passport_US))
       post set_current_person_path(empty, locale: :en)
       get people_path(locale: :en)
-      assert_select '.calendar-sidebar-status .status-badge-empty', count: 2
+      assert_select '.calendar-sidebar-col.d-none.d-lg-block .calendar-sidebar-status .status-badge-empty', count: 1
       assert_nil preview('2026-09-04', '2026-09-08')['validation_error']
     end
   end

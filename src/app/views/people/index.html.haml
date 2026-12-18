@@ -52,6 +52,11 @@
                     %span{dir: "auto"}= person.passport&.localized_name || t('common.person_not_set')
                     - if person.passport
                       %small.d-block.text-muted= person.passport.classification
+                      - if person.passport.code == 'GB-BOTC'
+                        %small.d-block.text-muted.passport-document-note= t('passports.botc_document_note')
+                      .d-flex.flex-wrap.gap-2.small.passport-reference-links{"data-stop-person-switch" => true}
+                        = link_to t('visas.verify_rules'), PassportCatalog.official_guidance_url, target: '_blank', rel: 'noopener noreferrer'
+                        = link_to t('visas.passport_guidance'), passport_guide_path(locale: I18n.locale, passport: person.passport.guide_slug), target: '_blank', rel: 'noopener noreferrer'
                   %td.person-status-cell{"data-stop-person-switch": true}
                     .d-flex.flex-wrap.gap-2.align-items-center
                       - if person == current_person
@@ -75,10 +80,6 @@
           %ins.adsense-slot{"data-ad-client" => "ca-pub-8290979932488448", "data-ad-format" => "auto", "data-ad-slot" => "3629950616", :style => "display:block"}
   .col-lg-3.d-none.d-lg-block.calendar-sidebar-col
     = render 'days/calendar_sidebar', show_legend: false if current_person.passport
-
-.row.d-lg-none.mt-2
-  .col-12
-    = render 'days/calendar_sidebar', sticky_sidebar: false, show_legend: false if current_person.passport
 
 -# Modal for delete confirmation
 #deleteModal.modal.fade{"aria-hidden" => "true", "aria-labelledby" => "deleteModalLabel", role: "dialog", tabindex: "-1"}

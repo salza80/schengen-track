@@ -14,6 +14,15 @@
       link.hidden = !data.guide;
       if (data.guide) link.href = data.guide;
       else link.removeAttribute('href');
+      var verification = settings.querySelector('[data-passport-verification]');
+      if (verification) {
+        verification.hidden = !option || !option.value;
+        var reference = verification.querySelector('[data-passport-reference-guide]');
+        reference.hidden = !data.referenceGuide;
+        if (data.referenceGuide) reference.href = data.referenceGuide;
+        else reference.removeAttribute('href');
+        settings.querySelector('[data-botc-document-note]').hidden = !option || option.value !== 'GB-BOTC';
+      }
       settings.querySelectorAll('[data-guidance-passport]').forEach(function(group) {
         group.hidden = !data.guide || group.dataset.guidancePassport !== option.value;
       });

@@ -2,6 +2,7 @@
 zh-CN:
   passports:
     additional_links: 补充信息
+    botc_document_note: 此状态适用于所选护照类别，并不适用于所有来自英国海外领土的人。
     clear: 清除护照选择
     conditional: 须符合条件
     conditional_label: 符合条件可免签
@@ -29,6 +30,8 @@ zh-CN:
       identity_number: 护照上必须注明身份证号码。
       macao: 免签适用于澳门特别行政区护照。
     picker: 出行所用护照
+    picker_help_fallback: 请搜索您将使用的护照，而不是旅行目的地。
+    picker_help_label: 护照选择帮助
     place: 仅凭%{place}无法确定护照类型。请选择旅行证件上注明的国籍和身份。
     required: 持此护照短期停留通常需要申根签证。
     required_label: 需要签证

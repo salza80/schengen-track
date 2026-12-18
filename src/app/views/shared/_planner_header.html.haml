@@ -23,16 +23,15 @@
     - if show_add_trip
       .planner-header-cta{class: ('trip-list-actions' if active_view == 'trips')}
         - if active_view == 'trips'
-          = link_to calculator_visits_path(locale: I18n.locale, format: 'csv'), class: 'btn btn-outline-primary trips-export-btn' do
+          = link_to calculator_visits_path(locale: I18n.locale, format: 'csv'), class: 'btn btn-outline-primary trips-export-btn', 'aria-label': t('visits.export_to_csv') do
             %i.fa.fa-download.me-1{'aria-hidden': 'true'}
-            = t('visits.export_to_csv')
+            %span.d-md-none CSV
+            %span.d-none.d-md-inline= t('visits.export_to_csv')
         %button.btn.btn-add.btn-md.form-btn{'data-action': 'add-visit', 'aria-label': t('visits.add_travel')}
           %i.fa.fa-plus.me-1{'aria-hidden': 'true'}
-          = t('visits.add_travel')
+          %span= t('visits.add_travel')
     - elsif show_add_visa
       .planner-header-cta
         %button.btn.btn-add.btn-md.form-btn{'data-action': 'add-visa', 'aria-label': t('visits.add_visa')}
           %i.fa.fa-plus.me-1{'aria-hidden': 'true'}
           = t('visits.add_visa')
-
-= render 'shared/passport_notice' unless active_view == 'visas'

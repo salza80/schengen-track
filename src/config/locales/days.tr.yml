@@ -27,7 +27,16 @@ tr:
     max_remaining_days: Maksimum kalan günler - Bu günde yeniden girdiğinizde Schengen alanında kalabileceğiniz maksimum süre.
     meta_description: 90/180 gün kuralını hesaplamak için görsel Schengen takvimi. Seyahatlerinizi ekleyin, kullandığınız günleri görün ve sonraki girişinizi planlayın.
     need_help: Kuralı anlamak için yardıma mı ihtiyacınız var?
+    next_entry_explanation: Tarihler 90/180 kuralına göre bugünden veya sınıra dâhil son seyahatinizin bitiminden sonra, hangisi daha geçse o tarihten itibaren hesaplanır. Seyahatler arasındaki boşluklar gösterilmez.
+    next_entry_full_explanation: Sınıra dâhil son seyahatinizden sonra 90/180 kuralının tam 90 günlük kalışa izin verdiği ilk tarih.
+    next_entry_full_help_label: Tam 90 günün başlangıç tarihi nasıl hesaplanır
+    next_entry_full_label: Tam 90 gün için başlangıç
+    next_entry_help_label: Sonraki giriş tarihleri nasıl hesaplanır
+    next_entry_label: Sonraki giriş
+    next_entry_more_dates: Diğer tarihler
     next_entry_options: 90/180 gün kuralına göre sonraki giriş tarihleri
+    next_entry_today: Bugün
+    next_entry_up_to: en çok %{days} %{unit}
     no_visits_this_year: "%{year} yılında ziyaret yok"
     overstay_tooltip: 90/180 günü aştınız
     page_title: Schengen 90/180 Gün Hesaplayıcı
@@ -50,7 +59,7 @@ tr:
       entries_exceeded: 'Giriş sınırı aşıldı: %{count}/%{total}'
       no_schengen_limit: Schengen bölgesindeki 180 günde 90 gün sınırı pasaportunuz için geçerli değildir.
       no_visa: Kayıtlı vize yok
-      outside_visa: Vize tarihleri dışında
+      outside_visa: Kayıtlı vize tarihleri dışında
       overstay:
         one: 'SCHENGEN AŞIMI: +%{count} gün'
         other: 'SCHENGEN AŞIMI: +%{count} gün'

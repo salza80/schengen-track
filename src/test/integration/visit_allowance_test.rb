@@ -102,7 +102,8 @@ class VisitAllowanceTest < ActionDispatch::IntegrationTest
 
     get private_days_path(locale: :en, year: 2026)
     assert_response :success
-    assert_select '.sidebar-section p', text: caution, count: 1
+    assert_select '#next-entry-dates.d-lg-none p', text: caution, count: 1
+    assert_select '.calendar-sidebar-col .sidebar-section p', text: caution, count: 1
     %w[2026-01-01 2026-06-30].each do |date|
       assert_select ".day-cell[data-date='#{date}']" do |cells|
         refute_includes cells.first['data-bs-title'], caution

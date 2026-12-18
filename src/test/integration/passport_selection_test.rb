@@ -154,6 +154,15 @@ class PassportSelectionTest < ActionDispatch::IntegrationTest
     assert_equal 'US', copy.people.first.passport.code
   end
 
+  test 'a territory cannot replace a saved calculator passport and remains a destination' do
+    patch calculator_preferences_path(locale: :en, format: :json), params: { passport_code: 'US' }
+    assert_response :success
+    patch calculator_preferences_path(locale: :en, format: :json), params: { passport_code: 'BM' }
+    assert_response :unprocessable_entity
+    assert_equal 'US', session[:calculator_passport_code]
+    assert_includes CountryCatalog.country_options.map { |country| country[:country_code] }, 'BM'
+  end
+
   test 'passport-only guide URL and anonymous first save preserve the code without inventing a country' do
     get '/en/about/GB-BOTC'
     assert_response :success

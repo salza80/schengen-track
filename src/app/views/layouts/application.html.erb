@@ -177,6 +177,7 @@
   <div class="searchable-select passport-picker" data-required-message="<%= t('common.select_passport') %>"
        data-results-label="<%= t('passports.results', matches: '__COUNT__') %>" data-no-matches="<%= t('passports.no_matches') %>">
     <%= render 'shared/searchable_select', prefix: 'passport', placeholder: t('common.select_passport'), clear: t('passports.clear'), label: t('passports.picker'), selected: nil %>
+    <%= tag.div hidden: true, data: { passport_help: true, places: passport_help_places, label: t('passports.picker_help_label'), guide: t('passports.full_guide'), fallback: t('passports.picker_help_fallback'), message_template: t('passports.place', place: '__PLACE__') } %>
   </div>
 </template>
 <%= render 'layouts/footer' %>

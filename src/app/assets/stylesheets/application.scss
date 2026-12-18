@@ -780,7 +780,7 @@ $header-full-breakpoint: 1280px;
         color: $brand-muted;
       }
       
-      .btn {
+      .btn:not(.picker-clear) {
         width: 100%;
         margin: 0.5rem 0;
         justify-content: center;

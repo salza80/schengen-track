@@ -1,6 +1,9 @@
-- if tracking
-  %strong= t('visas.tracking_on')
-- else
-  %strong= t('visas.tracking_off')
-- unless anonymous_calculator?
-  = link_to t('common.traveler_settings'), edit_person_path(current_person, locale: I18n.locale, return_to: 'visas', anchor: 'person_visa_tracking_enabled'), class: 'ms-2'
+.d-flex.flex-wrap.align-items-center.gap-2
+  .d-inline-flex.align-items-center.gap-2
+    %strong= t('visas.tracking_label')
+    - if tracking
+      %span.badge.rounded-pill.bg-success-subtle.text-success-emphasis= t('visas.tracking_on')
+    - else
+      %span.badge.rounded-pill.bg-body-secondary.text-body-secondary= t('visas.tracking_off')
+  - unless anonymous_calculator?
+    = link_to t('common.traveler_settings'), edit_person_path(current_person, locale: I18n.locale, return_to: 'visas', anchor: 'person_visa_tracking_enabled')

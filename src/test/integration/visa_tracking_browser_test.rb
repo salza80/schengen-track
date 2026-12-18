@@ -8,7 +8,12 @@ class VisaTrackingBrowserTest < JavascriptIntegrationTest
     user_login
     visit private_visits_path(locale: :en)
     find('[data-planner-switch=visas]').click
-    assert_selector '.visa-guidance', text: 'Visa tracking is off'
+    assert_selector '.visa-tracking-status .badge', exact_text: 'Off'
+    assert_selector '.visa-guidance.d-none.d-lg-block', text: 'Visa guidance'
+    page.driver.browser.execute_cdp('Emulation.setDeviceMetricsOverride', width: 375, height: 844,
+                                   deviceScaleFactor: 1, mobile: true)
+    assert_selector '.visa-list-section + .visa-guidance.d-lg-none', text: 'Visa guidance'
+    assert_no_selector '.visa-guidance.d-none.d-lg-block'
     find('[data-action=add-visa]').click
     assert_selector '#visaModal.show #visa_start_date'
     fill_in 'visa_start_date', with: Date.new(2027, 1, 1)
@@ -17,8 +22,14 @@ class VisaTrackingBrowserTest < JavascriptIntegrationTest
     find('#saveVisaButton').click
     assert_selector '.visa-row'
     refute person.reload.visa_tracking?
-    find('.visa-guidance a[href*="person_visa_tracking_enabled"]').click
+    find('.visa-tracking-status a[href*="person_visa_tracking_enabled"]').click
     assert_unchecked_field 'Enable visa tracking'
+    check 'Enable visa tracking'
+    click_button 'Save'
+    assert_selector '.visa-tracking-status .badge', exact_text: 'On'
+    assert_selector '.visa-list-section + .visa-guidance.d-lg-none', text: 'Visa guidance'
+  ensure
+    page.driver.browser.execute_cdp('Emulation.clearDeviceMetricsOverride')
   end
 
   test 'passport and tracking use the traveller form columns and fit on mobile' do

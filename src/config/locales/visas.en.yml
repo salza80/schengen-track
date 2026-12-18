@@ -10,6 +10,7 @@ en:
       no_entries: No Entries
     duration_note: Visa tracking checks dates and entries only. Check the permitted duration of stay on your visa.
     edit_title: Edit Schengen Visa
+    guidance_title: 'Visa guidance'
     list_caption: Saved Schengen visas
     no_visas: No visas yet
     optional_tracking: Saving visas is optional. Turn on tracking to check visa dates and entry limits.
@@ -21,7 +22,8 @@ en:
     status_expired: Expired
     status_upcoming: Upcoming
     to: to
-    tracking_off: Visa tracking is off
-    tracking_on: Visa tracking is on
+    tracking_label: 'Visa tracking'
+    tracking_off: 'Off'
+    tracking_on: 'On'
     validity_period: Validity period
     verify_rules: Check official requirements before travelling

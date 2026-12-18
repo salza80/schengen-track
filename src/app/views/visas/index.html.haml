@@ -7,23 +7,16 @@
     .d-lg-none.mb-2
       = render 'days/calendar_status_summary'
 
-    .d-none.d-lg-block
-      - if passport.tracking_available?
-        .alert.alert-info.visa-guidance
-          = render 'visas/guidance', passport: passport, tracking: tracking, footnote: false
-      - else
-        .alert.alert-info
-          = render 'visas/guidance', passport: passport, tracking: tracking, footnote: false
-
     - if passport.tracking_available?
-      .d-lg-none.mb-2.small.visa-tracking-status
+      .mb-2.small.visa-tracking-status
         = render 'visas/tracking_status', tracking: tracking
+
+    = render 'visas/guidance', passport: passport, tracking: tracking, layout_class: 'd-none d-lg-block'
 
     .row.visa-list-section
       .col-md-12
         = render 'visas/visalist'
-    %aside.d-lg-none.small.text-muted.mt-2.mb-3.visa-guidance-footnote{role: 'note'}
-      = render 'visas/guidance', passport: passport, tracking: tracking, footnote: true
+    = render 'visas/guidance', passport: passport, tracking: tracking, layout_class: 'd-lg-none mt-2'
     .row
       .col-md-12
         = render 'shared/guest_registration_card'

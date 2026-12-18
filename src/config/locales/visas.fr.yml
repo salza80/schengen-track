@@ -10,6 +10,7 @@ fr:
       no_entries: Sans entrées
     duration_note: Le suivi vérifie uniquement les dates et le nombre d’entrées. Vérifiez la durée de séjour autorisée sur votre visa.
     edit_title: Modifier le visa Schengen
+    guidance_title: 'Informations sur les visas'
     list_caption: Visas Schengen enregistrés
     no_visas: Pas encore de visas
     optional_tracking: L’enregistrement des visas est facultatif. Activez le suivi pour vérifier les dates de validité et le nombre d’entrées autorisées.
@@ -21,7 +22,8 @@ fr:
     status_expired: Expiré
     status_upcoming: À venir
     to: à
-    tracking_off: Le suivi des visas est désactivé
-    tracking_on: Le suivi des visas est activé
+    tracking_label: 'Suivi des visas'
+    tracking_off: 'Désactivé'
+    tracking_on: 'Activé'
     validity_period: Période de validité
     verify_rules: Vérifiez les conditions officielles avant de voyager

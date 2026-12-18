@@ -1,15 +1,14 @@
-- if passport.tracking_available?
-  - unless footnote
-    .mb-1.visa-tracking-status
-      = render 'visas/tracking_status', tracking: tracking
-  %div= passport.conditional? ? passport.classification : passport.guidance_message
-  - if tracking
-    .mt-1{class: ('visa-duration-note' unless footnote)}= t('visas.duration_note')
+%aside.alert.alert-info.visa-guidance{class: layout_class, role: 'note'}
+  %strong.d-block.mb-1= t('visas.guidance_title')
+  - if passport.tracking_available?
+    %div= passport.conditional? ? passport.classification : passport.guidance_message
+    - if tracking
+      .mt-1.visa-duration-note= t('visas.duration_note')
+    - else
+      .mt-1= t('visas.optional_tracking')
   - else
-    .mt-1= t('visas.optional_tracking')
-- else
-  %div= t('visas.saved_only')
-.d-flex.flex-wrap.gap-2.mt-1
-  - if passport.tracking_available? && (passport.conditional? || passport.guidance.present?)
-    = link_to t('visas.passport_guidance'), passport_guide_path(locale: I18n.locale, passport: passport.guide_slug), target: '_blank', rel: 'noopener noreferrer'
-  = link_to t('visas.verify_rules'), PassportCatalog.official_guidance_url, target: '_blank', rel: 'noopener noreferrer'
+    %div= t('visas.saved_only')
+  .d-flex.flex-column.flex-lg-row.flex-wrap.gap-2.mt-1.align-items-start
+    - if passport.tracking_available? && (passport.conditional? || passport.guidance.present?)
+      = link_to t('visas.passport_guidance'), passport_guide_path(locale: I18n.locale, passport: passport.guide_slug), target: '_blank', rel: 'noopener noreferrer'
+    = link_to t('visas.verify_rules'), PassportCatalog.official_guidance_url, target: '_blank', rel: 'noopener noreferrer'

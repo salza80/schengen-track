@@ -117,11 +117,11 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
         assert_response :success
         label = I18n.t!(tracking ? 'visas.tracking_on' : 'visas.tracking_off', locale: locale)
         target = edit_person_path(@person, locale: locale, return_to: 'visas', anchor: 'person_visa_tracking_enabled')
-        ['.visa-guidance .visa-tracking-status', '.visa-tracking-status.d-lg-none'].each do |selector|
-          assert_select selector, count: 1 do
-            assert_select 'strong', text: label
-            assert_select 'a[href=?]:not([target])', target, text: I18n.t!('common.traveler_settings', locale: locale)
-          end
+        assert_select '.visa-tracking-status', count: 1 do
+          assert_select 'strong', text: I18n.t!('visas.tracking_label', locale: locale)
+          badge_theme = tracking ? 'bg-success-subtle' : 'bg-body-secondary'
+          assert_select "span.badge.rounded-pill.#{badge_theme}", text: label
+          assert_select 'a[href=?]:not([target])', target, text: I18n.t!('common.traveler_settings', locale: locale)
         end
       end
     end
@@ -183,10 +183,10 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
       assert_select '.visa-guidance', count: 0
       get private_visas_path(locale: locale)
       assert_response :success
-      assert_select '.visa-guidance strong', text: I18n.t!('visas.tracking_off', locale: locale)
+      assert_select '.visa-tracking-status .badge', text: I18n.t!('visas.tracking_off', locale: locale)
       assert_select '.visa-guidance', text: /#{Regexp.escape(I18n.t!('passports.required', locale: locale))}/
       target = edit_person_path(@person, locale: locale, return_to: 'visas', anchor: 'person_visa_tracking_enabled')
-      assert_select '.visa-guidance a[href=?]:not([target])', target
+      assert_select '.visa-tracking-status a[href=?]:not([target])', target
       assert_select '.visa-guidance a[href=?][target="_blank"][rel="noopener noreferrer"]', PassportCatalog.official_guidance_url,
                     text: I18n.t!('visas.verify_rules', locale: locale)
       assert_select '.visa-duration-note, .planner-lead', count: 0
@@ -197,7 +197,7 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
     refute @person.reload.visa_tracking?
     get private_visas_path(locale: :en)
     assert_select '.visa-row', count: 1
-    assert_select '.visa-guidance', count: 1
+    assert_select '.alert-info.visa-guidance', count: 2
     assert_select '.visa-dates .trip-meta-note', text: 'Validity period · 3 days'
     assert_select '#visas caption', text: 'Saved Schengen visas'
     assert_select '[data-action=add-visa]', count: 1
@@ -246,16 +246,19 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select '.visa-guidance', text: /Visa-free if conditions are met/
     assert_select '.calendar-status-card', count: 1
-    assert_select '.visa-tracking-status + .visa-list-section', count: 1
-    assert_select '.visa-list-section + .visa-guidance-footnote', text: /Visa-free if conditions are met/
-    assert_select '.visa-guidance-footnote a[href=?][target="_blank"]', PassportCatalog.official_guidance_url
-    assert_select '.visa-guidance-footnote', text: /Visa tracking is off/, count: 0
+    assert_select '.visa-tracking-status + .visa-guidance.d-none.d-lg-block + .visa-list-section', count: 1
+    assert_select '.visa-list-section + .alert-info.visa-guidance.d-lg-none', text: /Visa-free if conditions are met/
+    assert_select '.visa-guidance.d-lg-none a[href=?][target="_blank"]', PassportCatalog.official_guidance_url
+    assert_select '.visa-guidance .visa-tracking-status', count: 0
+    assert_select '.alert-info.visa-guidance', count: 2 do |guidance|
+      assert_equal guidance.first.inner_html, guidance.last.inner_html
+    end
 
     visa(0, 59)
     get private_visas_path(locale: :en)
     assert_response :success
     assert_select '.visa-list-section .visa-row', count: 1
-    assert_select '.visa-list-section + .visa-guidance-footnote', count: 1
+    assert_select '.visa-list-section + .alert-info.visa-guidance.d-lg-none', count: 1
   end
 
   test 'a same-day internal transfer before departure uses only one entry everywhere' do

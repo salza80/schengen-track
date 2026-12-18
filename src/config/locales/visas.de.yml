@@ -10,6 +10,7 @@ de:
       no_entries: Keine Einträge
     duration_note: Die Visumprüfung berücksichtigt nur Daten und Einreisen. Prüfen Sie die auf Ihrem Visum angegebene Aufenthaltsdauer.
     edit_title: Schengen-Visum bearbeiten
+    guidance_title: 'Visumhinweise'
     list_caption: Gespeicherte Schengen-Visa
     no_visas: Noch keine Visa
     optional_tracking: Sie können Visa freiwillig speichern. Aktivieren Sie die Prüfung, um die Gültigkeitszeiträume und die Anzahl der Einreisen zu prüfen.
@@ -21,7 +22,8 @@ de:
     status_expired: Abgelaufen
     status_upcoming: Bevorstehend
     to: bis
-    tracking_off: Visumprüfung ist ausgeschaltet
-    tracking_on: Visumprüfung ist eingeschaltet
+    tracking_label: 'Visumprüfung'
+    tracking_off: 'Aus'
+    tracking_on: 'An'
     validity_period: Gültigkeitszeitraum
     verify_rules: Prüfen Sie vor der Reise die offiziellen Anforderungen

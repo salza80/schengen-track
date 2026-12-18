@@ -274,13 +274,13 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
     patch calculator_preferences_path(locale: :en), params: { passport_code: 'UA', destination: 'trips' }
     get private_visas_path(locale: :en)
     assert_response :success
-    assert_select '.visa-guidance a[href*="person_visa_tracking_enabled"]', count: 0
+    assert_select '.visa-tracking-status a[href*="person_visa_tracking_enabled"]', count: 0
     assert_select '[data-action=add-visa]'
     post visas_path(locale: :en), params: { visa: { start_date: '2027-01-01', end_date: '2027-06-01', no_entries: 1 } }
     assert_redirected_to private_visas_path(locale: :en)
     follow_redirect!
     assert_select '.visa-row'
-    assert_select '.visa-guidance a[href*="person_visa_tracking_enabled"]'
+    assert_select '.visa-tracking-status a[href*="person_visa_tracking_enabled"]'
     assert_select '.visa-duration-note', count: 0
   end
 

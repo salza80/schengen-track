@@ -10,6 +10,7 @@ ar:
       no_entries: عدد الدخولات
     duration_note: يتحقق تتبع التأشيرة من التواريخ ومرات الدخول فقط. راجع مدة الإقامة المسموح بها على تأشيرتك.
     edit_title: تعديل تأشيرة شنغن
+    guidance_title: 'إرشادات التأشيرات'
     list_caption: تأشيرات شنغن المحفوظة
     no_visas: لا توجد تأشيرات بعد
     optional_tracking: حفظ التأشيرات اختياري. فعّل التتبّع للتحقق من تواريخ صلاحية التأشيرة وعدد مرات الدخول المسموح بها.
@@ -21,7 +22,8 @@ ar:
     status_expired: منتهية
     status_upcoming: قادمة
     to: إلى
-    tracking_off: تتبّع التأشيرات متوقف
-    tracking_on: تتبّع التأشيرات مفعّل
+    tracking_label: 'تتبّع التأشيرات'
+    tracking_off: 'متوقف'
+    tracking_on: 'مفعّل'
     validity_period: فترة الصلاحية
     verify_rules: تحقق من المتطلبات الرسمية قبل السفر

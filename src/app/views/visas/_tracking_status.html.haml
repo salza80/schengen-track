@@ -1,3 +1,6 @@
-%strong= t(tracking ? 'visas.tracking_on' : 'visas.tracking_off')
+- if tracking
+  %strong= t('visas.tracking_on')
+- else
+  %strong= t('visas.tracking_off')
 - unless anonymous_calculator?
   = link_to t('common.traveler_settings'), edit_person_path(current_person, locale: I18n.locale, return_to: 'visas', anchor: 'person_visa_tracking_enabled'), class: 'ms-2'

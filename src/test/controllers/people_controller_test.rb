@@ -128,7 +128,16 @@ class PeopleControllerTest < ActionDispatch::IntegrationTest
 
     patch person_path(@person, locale: 'de'), params: {
       return_to: 'visas',
-      person: { visa_tracking_enabled: '0' }
+      person: { first_name: '', visa_tracking_enabled: '0' }
+    }
+    assert_response :unprocessable_entity
+    assert_select 'input[type=hidden][name=return_to][value=visas]'
+    assert_select 'a.btn-secondary[href=?]', private_visas_path(locale: 'de')
+    assert @person.reload.visa_tracking?
+
+    patch person_path(@person, locale: 'de'), params: {
+      return_to: 'visas',
+      person: { first_name: @person.first_name, visa_tracking_enabled: '0' }
     }
     assert_redirected_to private_visas_path(locale: 'de')
     refute @person.reload.visa_tracking?

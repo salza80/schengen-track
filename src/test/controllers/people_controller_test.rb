@@ -35,6 +35,14 @@ class PeopleControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'manage travelers only renders the desktop planner sidebar' do
+    @person.update!(passport_category: PassportCategory.resolve('US'))
+    get people_url(locale: 'en')
+    assert_response :success
+    assert_select '.calendar-sidebar', count: 1
+    assert_select '.calendar-sidebar-col.d-none.d-lg-block .calendar-sidebar-status', count: 1
+  end
+
   test 'should show all user people' do
     get people_url(locale: 'en')
     assert_response :success

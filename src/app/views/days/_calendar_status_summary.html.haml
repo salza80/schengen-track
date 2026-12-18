@@ -84,12 +84,18 @@
               %strong
                 %i.fa.fa-plane-arrival.me-1.text-primary{"aria-hidden": "true"}
                 = t('days.next_entry_label')
-              %span
-                - if is_today?(next_entry)
-                  = t('days.next_entry_today')
-                - else
-                  = l(next_entry.the_date, format: :travel)
-                - unless @next_entry_after_recent_overstay
+              - if @next_entry_after_recent_overstay
+                = link_to "##{next_entry_anchor}", data: { turbo: false } do
+                  %i.fa.fa-exclamation-triangle.text-warning-emphasis.me-1{"aria-hidden": "true"}
+                  = t('days.next_entry_more_dates')
+                  %span.visually-hidden= t('days.reentry_caution')
+              - else
+                %span.mobile-next-entry-option
+                  - if is_today?(next_entry)
+                    = t('days.next_entry_today')
+                  - else
+                    = l(next_entry.the_date, format: :travel)
                   %span{"aria-hidden": "true"} ·
                   = t('days.next_entry_up_to', days: next_entry.max_remaining_days, unit: t('visits.day_plural', count: next_entry.max_remaining_days))
-            = link_to t('days.next_entry_more_dates'), "##{next_entry_anchor}", data: { turbo: false }
+            - unless @next_entry_after_recent_overstay
+              = link_to t('days.next_entry_more_dates'), "##{next_entry_anchor}", data: { turbo: false }

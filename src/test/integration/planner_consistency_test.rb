@@ -45,6 +45,17 @@ class PlannerConsistencyTest < ActionDispatch::IntegrationTest
     assert_select '.mobile-next-entry', count: 0
   end
 
+  test 'mobile next entry points to the existing caution after a recent overstay' do
+    trip('2026-09-01', '2026-11-30')
+    get private_visits_path(locale: :en)
+    assert_response :success
+    assert_select '.mobile-next-entry', count: 1 do
+      assert_select '.mobile-next-entry-option', count: 0
+      assert_select 'a[href="#next-entry-dates"] .visually-hidden', text: I18n.t!('days.reentry_caution')
+    end
+    assert_select '#next-entry-dates .card-body > p', text: I18n.t!('days.reentry_caution')
+  end
+
   test 'trip duration stays with the dates even when the rolling allowance does not apply' do
     trip('2026-09-01', '2026-09-30')
     trip('2026-10-01', '2026-10-20')

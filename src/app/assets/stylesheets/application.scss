@@ -1075,6 +1075,11 @@ html[dir='rtl'] {
   }
 }
 
+// Keep the next-entry heading visible when jumping past the sticky planner nav.
+#next-entry-dates {
+  scroll-margin-block-start: calc(var(--planner-header-height, 5rem) + 0.5rem);
+}
+
 // Section headings use the primary blue accent; reserve green for actions.
 .section-heading {
   scroll-margin-block-start: 10rem;

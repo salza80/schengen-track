@@ -171,8 +171,10 @@ class CalendarUxBrowserTest < JavascriptIntegrationTest
     # Focus the native month segment rather than using WebDriver's date assignment.
     click_month = lambda do
       x, y = page.evaluate_script(<<~JS, exit_field)
-        const box = arguments[0].getBoundingClientRect();
-        [Math.round(box.left + 20), Math.round(box.top + box.height / 2)]
+        ((element) => {
+          const box = element.getBoundingClientRect();
+          return [Math.round(box.left + 20), Math.round(box.top + box.height / 2)];
+        })(arguments[0])
       JS
       actions.move_to_location(x, y).click.perform
     end

@@ -86,7 +86,7 @@ class AboutController < ApplicationController
 
     @country = PassportCatalog.find_by_code(codes.first)
     unless @country
-      if params[:passport].present?
+      if request.path_parameters[:passport].present?
         return redirect_to about_path(locale: route_locale), status: :moved_permanently, allow_other_host: false
       end
 

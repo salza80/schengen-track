@@ -158,6 +158,7 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
 
   test 'unmatched legacy queries and answer codes do not use the Guide fallback' do
     assert_raises(ActionController::RoutingError) { get '/en/about', params: { nationality: 'Unknown_Place' } }
+    assert_raises(ActionController::RoutingError) { get '/en/about', params: { passport: 'Unknown_Place' } }
     get '/en/about/answers/ZZ'
     assert_response :not_found
   end

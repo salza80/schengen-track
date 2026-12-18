@@ -2,7 +2,7 @@
 fr:
   passports:
     additional_links: Informations complémentaires
-    botc_document_note: "Ce statut s’applique à la catégorie de passeport sélectionnée, et non à toutes les personnes originaires d’un territoire britannique d’outre-mer."
+    botc_document_note: Ce statut s’applique à la catégorie de passeport sélectionnée, et non à toutes les personnes originaires d’un territoire britannique d’outre-mer.
     clear: Effacer le passeport
     conditional: Sous conditions
     conditional_label: Sans visa sous conditions

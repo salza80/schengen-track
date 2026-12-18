@@ -2,7 +2,7 @@
 en:
   passports:
     additional_links: Additional guidance
-    botc_document_note: "This status applies to the selected passport category, not to everyone from a British Overseas Territory."
+    botc_document_note: This status applies to the selected passport category, not to everyone from a British Overseas Territory.
     clear: Clear passport
     conditional: Conditions apply
     conditional_label: Visa-free if conditions are met

@@ -2,7 +2,7 @@
 de:
   passports:
     additional_links: Weitere Hinweise
-    botc_document_note: "Dieser Status gilt für die ausgewählte Passkategorie, nicht für alle Personen aus einem britischen Überseegebiet."
+    botc_document_note: Dieser Status gilt für die ausgewählte Passkategorie, nicht für alle Personen aus einem britischen Überseegebiet.
     clear: Passauswahl löschen
     conditional: Es gelten Bedingungen
     conditional_label: Visumfrei unter bestimmten Bedingungen

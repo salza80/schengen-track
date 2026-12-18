@@ -2,7 +2,7 @@
 tr:
   passports:
     additional_links: Ek bilgiler
-    botc_document_note: "Bu statü, bir Britanya Denizaşırı Toprağı’ndan gelen herkes için değil, seçilen pasaport kategorisi için geçerlidir."
+    botc_document_note: Bu statü, bir Britanya Denizaşırı Toprağı’ndan gelen herkes için değil, seçilen pasaport kategorisi için geçerlidir.
     clear: Pasaport seçimini temizle
     conditional: Koşullar geçerlidir
     conditional_label: Koşullar sağlanırsa vizesiz

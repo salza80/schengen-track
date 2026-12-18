@@ -2,7 +2,7 @@
 es:
   passports:
     additional_links: Información adicional
-    botc_document_note: "Este estado se aplica a la categoría de pasaporte seleccionada, no a todas las personas de un territorio británico de ultramar."
+    botc_document_note: Este estado se aplica a la categoría de pasaporte seleccionada, no a todas las personas de un territorio británico de ultramar.
     clear: Borrar pasaporte
     conditional: Se aplican condiciones
     conditional_label: Sin visado si se cumplen las condiciones

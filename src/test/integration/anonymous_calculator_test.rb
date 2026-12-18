@@ -53,7 +53,10 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
     person = people(:sally_person)
     person.update!(passport_category: PassportCategory.resolve('UA'))
     get private_visits_path(locale: :en)
-    assert_select '.passport-notice a[href="/en/about/Ukrainian"]'
+    assert_select '.passport-notice', count: 0
+    get private_visas_path(locale: :en)
+    assert_response :success
+    assert_select '.visa-guidance a[href="/en/about/Ukrainian"]'
     person.update!(passport_category: PassportCategory.resolve('AU'))
     get private_visits_path(locale: :en)
     assert_select '.passport-notice', count: 0

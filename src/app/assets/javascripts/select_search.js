@@ -15,6 +15,8 @@
         .replace(/\s+/g, ' ').trim();
     }
 
+    this.normalize = normalize;
+
     var entries = items.map(function(item) {
       var names = [normalize(item.name)];
       var code = adapter.code(item);

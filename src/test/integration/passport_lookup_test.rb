@@ -64,11 +64,74 @@ class PassportLookupBrowserTest < JavascriptIntegrationTest
     find('#nationality .picker-clear').click
     assert_no_selector '.passport-result-card, [data-full-guide]'
     fill_in 'user_passport_code_search', with: 'Guam'
-    assert_selector '#user_passport_code_status', text: 'No matching passports'
+    assert_button 'Guam Passport help'
+    assert_no_selector '#user_passport_code_results [role=option]'
     pick_passport 'China'
     assert_selector '.passport-result-card[data-passport=CN]'
     visit '/en/visits'
     assert_field 'calculator_passport_selector_search', with: ''
+  end
+
+  test 'territory help is compact and keyboard reachable without becoming a passport' do
+    visit '/en/visits'
+    input = find('#calculator_passport_selector_search')
+    input.set('Bermuda')
+    assert_button 'Bermuda Passport help'
+    assert_no_text 'Bermuda alone does not identify a passport'
+    assert_no_selector '#calculator_passport_selector_results [role=option]'
+    input.send_keys(:enter)
+    assert_equal '', find('#calculator_passport_selector', visible: :all).value
+    assert_current_path '/en/visits'
+    input.send_keys(:tab, :tab)
+    help = find_button('Bermuda Passport help')
+    assert_equal help['aria-controls'], page.evaluate_script("document.activeElement.getAttribute('aria-controls')")
+    help.send_keys(:enter)
+    assert_selector '[data-passport-help] button[aria-expanded=true]'
+    assert_text 'Bermuda alone does not identify a passport'
+    assert_selector '[data-passport-help] a[href="/en/about/Bermudian"]'
+    help.send_keys(:tab)
+    assert_selector '[data-passport-help] a:focus'
+    assert_equal '', find('#calculator_passport_selector', visible: :all).value
+
+    { 'Aland' => /Åland/, 'Curacao' => /Curaçao/, 'Virgin' => /Virgin Islands/ }.each do |query, label|
+      input.set(query)
+      assert_button label, count: query == 'Virgin' ? 2 : 1
+      assert_no_selector '#calculator_passport_selector_results [role=option]', text: 'New Zealand'
+    end
+    input.set('New Zealand')
+    assert_selector '#calculator_passport_selector_results [role=option]', exact_text: 'New Zealand'
+    assert_no_selector '[data-passport-help] button'
+  end
+
+  test 'the Guide shares territory help and does not link to itself' do
+    visit '/en/about/Bermudian'
+    fill_in 'user_passport_code_search', with: 'Bermuda'
+    click_button 'Bermuda Passport help'
+    assert_selector '.picker-place-details', text: 'Bermuda alone does not identify a passport'
+    assert_no_selector '.picker-place-details a'
+  end
+
+  test 'leaving passport help restores the committed quick selection' do
+    user_login
+    find('#personDropdown').click
+    input = find('#header_passport_code_search')
+    assert_equal 'Australia', input.value
+    input.set('Bermuda')
+    click_button 'Bermuda Passport help'
+    assert_selector '.picker-place-details', text: 'Bermuda alone does not identify a passport'
+    find('main h1', match: :first).click
+    find('#personDropdown').click
+    assert_field 'header_passport_code_search', with: 'Australia'
+    assert_equal 'AU', people(:sally_person).reload.passport.code
+  end
+
+  test 'clearing a visible freedom-of-movement answer clears its label and Guide link' do
+    visit '/en'
+    pick_passport 'Ireland'
+    assert_selector '.passport-result-card[data-passport=IE]', text: 'Freedom of movement'
+    find('#nationality .picker-clear').click
+    assert_no_selector '.passport-result-card, [data-full-guide]'
+    assert_equal '', find('#user_passport_code', visible: :all).value
   end
 
   test 'Arabic search on a narrow screen waits for commitment and respects IME composition' do

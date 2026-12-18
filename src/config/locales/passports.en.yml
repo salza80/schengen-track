@@ -29,6 +29,8 @@ en:
       identity_number: The passport must include an identity card number.
       macao: The exemption applies to Macao SAR passports.
     picker: Passport you’ll travel with
+    picker_help_fallback: Search for the passport you’ll travel with, rather than your destination.
+    picker_help_label: Passport help
     place: "%{place} alone does not identify a passport. Choose the nationality and status printed on your travel document."
     required: A short-stay Schengen visa is generally required for this passport.
     required_label: Visa required

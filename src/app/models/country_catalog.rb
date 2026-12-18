@@ -78,6 +78,21 @@ class CountryCatalog
       end
     end
 
+    # These are destinations with Guide pages, not valid passport choices.
+    def passport_help_places(locale: I18n.locale)
+      data = catalog(locale)
+      aliases_by_code = Hash.new { |hash, code| hash[code] = [] }
+      data.fetch(:guide_aliases).each do |name, codes|
+        codes.each { |code| aliases_by_code[code] << name.tr('_', ' ') }
+      end
+      data.fetch(:countries).filter_map do |country|
+        code = country.country_code
+        next if PassportCatalog.find_by_code(code, locale: locale)
+
+        [country, [country.name, country.localized_nationality, *aliases_by_code[code]].compact_blank.uniq]
+      end
+    end
+
     def reset!
       @catalogs = {}
       @payloads = {}

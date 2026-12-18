@@ -35,6 +35,7 @@
     }
 
     function choose(item, options) {
+      if (adapter.clearHelp) adapter.clearHelp();
       input.value = item.name;
       updateClearButton();
       if (code.value === matcher.code(item) && adapter.onReselect) adapter.onReselect();
@@ -73,6 +74,7 @@
     function search() {
       dismissed = false;
       matches = matcher.matches(input.value);
+      var helpStatus = adapter.showHelp && adapter.showHelp(input.value, matches);
       var nodes = document.createDocumentFragment();
       var group;
       matches.forEach(function(item) {
@@ -105,7 +107,7 @@
       list.scrollTop = 0;
       list.hidden = false;
       input.setAttribute('aria-expanded', 'true');
-      status.textContent = matches.length ? root.dataset.resultsLabel.replace('__COUNT__', numbers.format(matches.length)) : root.dataset.noMatches;
+      status.textContent = helpStatus || (matches.length ? root.dataset.resultsLabel.replace('__COUNT__', numbers.format(matches.length)) : root.dataset.noMatches);
       active = -1;
       input.removeAttribute('aria-activedescendant');
     }
@@ -169,6 +171,7 @@
       } else if (event.key === 'Escape' && !list.hidden) {
         event.preventDefault();
         event.stopPropagation();
+        if (adapter.clearHelp) adapter.clearHelp();
         close();
         dismissed = true;
       }

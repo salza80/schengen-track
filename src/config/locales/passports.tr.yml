@@ -29,6 +29,8 @@ tr:
       identity_number: Pasaportta kimlik kartı numarası bulunmalıdır.
       macao: Muafiyet Makao ÖİB pasaportları için geçerlidir.
     picker: Seyahatte kullanacağınız pasaport
+    picker_help_fallback: Gideceğiniz yeri değil, seyahat edeceğiniz pasaportu arayın.
+    picker_help_label: Pasaport seçimi yardımı
     place: "%{place} tek başına pasaportu belirlemez. Seyahat belgenizde yazan vatandaşlığı ve statüyü seçin."
     required: Bu pasaportla kısa süreli kalışlar için genellikle Schengen vizesi gerekir.
     required_label: Vize gerekli

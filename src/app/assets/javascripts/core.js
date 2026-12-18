@@ -22,6 +22,7 @@
 //= require select_search
 //= require searchable_select
 //= require passport_lookup
+//= require passport_picker_help
 //= require passport_picker
 //= require view_interactions
 //= require planner_sticky_offsets

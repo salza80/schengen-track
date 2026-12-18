@@ -29,6 +29,8 @@ pt-BR:
       identity_number: O passaporte deve incluir o número da carteira de identidade.
       macao: A isenção se aplica aos passaportes da RAE de Macau.
     picker: Passaporte que você usará na viagem
+    picker_help_fallback: Pesquise pelo passaporte com que você vai viajar, não pelo seu destino.
+    picker_help_label: Ajuda com o passaporte
     place: "%{place} não basta para identificar um passaporte. Escolha a nacionalidade e o status indicados no documento de viagem."
     required: Com este passaporte, em geral é necessário um visto Schengen de curta duração.
     required_label: Visto obrigatório

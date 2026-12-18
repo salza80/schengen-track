@@ -17,6 +17,19 @@ module ApplicationHelper
     options_for_select(choices, selected)
   end
 
+  def passport_help_places
+    CountryCatalog.passport_help_places.map do |place, names|
+      own_guide = passport_guide_path(locale: request.path_parameters[:locale], passport: place.guide_slug)
+      {
+        code: place.country_code,
+        name: place.name,
+        names: names,
+        message: t('passports.place', place: place.name),
+        url: (passport_guide_path(locale: I18n.locale, passport: place.guide_slug) unless current_page?(own_guide))
+      }
+    end
+  end
+
   def title(page_title)
     content_for(:title) { page_title.titleize }
   end

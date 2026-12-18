@@ -10,7 +10,7 @@ es:
       no_entries: Sin Entradas
     duration_note: El seguimiento solo comprueba las fechas y las entradas. Consulta la duración de estancia autorizada en tu visado.
     edit_title: Editar Visa Schengen
-    guidance_title: 'Información sobre visados'
+    guidance_title: Información sobre visados
     list_caption: Visados Schengen guardados
     no_visas: Aún no hay visas
     optional_tracking: Guardar visados es opcional. Activa el seguimiento para comprobar las fechas de validez y el número de entradas permitidas.
@@ -22,8 +22,8 @@ es:
     status_expired: Caducado
     status_upcoming: Próximo
     to: a
-    tracking_label: 'Seguimiento de visados'
-    tracking_off: 'Desactivado'
-    tracking_on: 'Activado'
+    tracking_label: Seguimiento de visados
+    tracking_off: Desactivado
+    tracking_on: Activado
     validity_period: Periodo de validez
     verify_rules: Consulta los requisitos oficiales antes de viajar

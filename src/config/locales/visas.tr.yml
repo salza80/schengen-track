@@ -10,7 +10,7 @@ tr:
       no_entries: Giriş Yok
     duration_note: Vize takibi yalnızca tarihleri ve girişleri kontrol eder. Vizenizde izin verilen kalış süresini kontrol edin.
     edit_title: Schengen Vizesini Düzenle
-    guidance_title: 'Vize bilgileri'
+    guidance_title: Vize bilgileri
     list_caption: Kayıtlı Schengen vizeleri
     no_visas: Henüz vize yok
     optional_tracking: Vize kaydetmek isteğe bağlıdır. Geçerlilik tarihlerini ve izin verilen giriş sayısını kontrol etmek için takibi açın.
@@ -22,8 +22,8 @@ tr:
     status_expired: Süresi Dolmuş
     status_upcoming: Yaklaşan
     to: il
-    tracking_label: 'Vize takibi'
-    tracking_off: 'Kapalı'
-    tracking_on: 'Açık'
+    tracking_label: Vize takibi
+    tracking_off: Kapalı
+    tracking_on: Açık
     validity_period: Geçerlilik süresi
     verify_rules: Seyahatten önce resmî koşulları kontrol edin

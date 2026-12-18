@@ -26,11 +26,11 @@ en:
     max_days_reached: Peak
     max_remaining_days: Max remaining days - Is the maximum amount of time you can stay in the Schengen area if you re-enter on this day.
     need_help: Need help understanding the rule?
-    next_entry_label: 'Next entry'
-    next_entry_more_dates: 'More dates'
+    next_entry_label: Next entry
+    next_entry_more_dates: More dates
     next_entry_options: Next entry dates under the 90/180 rule
-    next_entry_today: 'Today'
-    next_entry_up_to: 'up to %{days} %{unit}'
+    next_entry_today: Today
+    next_entry_up_to: up to %{days} %{unit}
     no_visits_this_year: No visits in %{year}
     overstay_tooltip: You have overstayed the 90/180 days
     reentry_caution: You have recorded an overstay in the previous year. Check with the authorities before re-entering.

@@ -10,7 +10,7 @@ zh-CN:
       no_entries: 无条目
     duration_note: 签证跟踪仅核对日期和入境次数。请查看签证上允许的停留天数。
     edit_title: 编辑申根签证
-    guidance_title: '签证指南'
+    guidance_title: 签证指南
     list_caption: 已保存的申根签证
     no_visas: 还没有签证
     optional_tracking: 您可以选择是否保存签证。开启跟踪即可检查签证有效期和允许入境的次数。
@@ -22,8 +22,8 @@ zh-CN:
     status_expired: 已过期
     status_upcoming: 即将生效
     to: 至
-    tracking_label: '签证跟踪'
-    tracking_off: '关闭'
-    tracking_on: '开启'
+    tracking_label: 签证跟踪
+    tracking_off: 关闭
+    tracking_on: 开启
     validity_period: 有效期
     verify_rules: 出行前请查阅官方要求

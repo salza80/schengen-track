@@ -7,29 +7,22 @@
     .d-lg-none.mb-2
       = render 'days/calendar_status_summary'
 
-    - if passport.tracking_available?
-      .alert.alert-info.visa-guidance
-        - unless tracking
-          %strong.d-block= t('visas.tracking_off')
-        = passport.conditional? ? passport.classification : passport.guidance_message
-        - if tracking
-          .visa-duration-note.mt-1= t('visas.duration_note')
-        - else
-          .mt-1= t('visas.optional_tracking')
-          - unless anonymous_calculator?
-            = link_to t('common.traveler_settings'), edit_person_path(current_person, locale: I18n.locale, anchor: 'person_visa_tracking_enabled')
-        .d-flex.flex-wrap.gap-2.mt-1
-          - if passport.conditional? || passport.guidance.present?
-            = link_to t('visas.passport_guidance'), passport_guide_path(locale: I18n.locale, passport: passport.guide_slug), target: '_blank', rel: 'noopener noreferrer'
-          = link_to t('visas.verify_rules'), PassportCatalog.official_guidance_url, target: '_blank', rel: 'noopener noreferrer'
-    - else
-      .alert.alert-info
-        %div= t('visas.saved_only')
-        = link_to t('visas.verify_rules'), PassportCatalog.official_guidance_url, target: '_blank', rel: 'noopener noreferrer'
+    .d-none.d-lg-block
+      - if passport.tracking_available?
+        .alert.alert-info.visa-guidance
+          = render 'visas/guidance', passport: passport, tracking: tracking, footnote: false
+      - else
+        .alert.alert-info
+          = render 'visas/guidance', passport: passport, tracking: tracking, footnote: false
 
-    .row
+    - if passport.tracking_available? && !tracking
+      %p.d-lg-none.mb-2.small.fw-semibold.visa-tracking-status= t('visas.tracking_off')
+
+    .row.visa-list-section
       .col-md-12
         = render 'visas/visalist'
+    %aside.d-lg-none.small.text-muted.mt-2.mb-3.visa-guidance-footnote{role: 'note'}
+      = render 'visas/guidance', passport: passport, tracking: tracking, footnote: true
     .row
       .col-md-12
         = render 'shared/guest_registration_card'

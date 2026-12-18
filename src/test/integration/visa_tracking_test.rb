@@ -213,7 +213,7 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
     assert_select '.visa-guidance', text: /Visa-free if conditions are met/
   end
 
-  test 'conditional guidance appears only on visas after the mobile current status' do
+  test 'conditional guidance appears only on visas beneath the list on mobile' do
     change('UA')
 
     get private_visits_path(locale: :en)
@@ -228,7 +228,16 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select '.visa-guidance', text: /Visa-free if conditions are met/
     assert_select '.calendar-status-card', count: 1
-    assert_includes css_select('.calendar-status-card').sole.parent.next_element['class'].split, 'visa-guidance'
+    assert_select '.visa-tracking-status + .visa-list-section', count: 1
+    assert_select '.visa-list-section + .visa-guidance-footnote', text: /Visa-free if conditions are met/
+    assert_select '.visa-guidance-footnote a[href=?][target="_blank"]', PassportCatalog.official_guidance_url
+    assert_select '.visa-guidance-footnote', text: /Visa tracking is off/, count: 0
+
+    visa(0, 59)
+    get private_visas_path(locale: :en)
+    assert_response :success
+    assert_select '.visa-list-section .visa-row', count: 1
+    assert_select '.visa-list-section + .visa-guidance-footnote', count: 1
   end
 
   test 'a same-day internal transfer before departure uses only one entry everywhere' do

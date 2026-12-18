@@ -1,0 +1,16 @@
+- if passport.tracking_available?
+  - unless tracking || footnote
+    %strong.d-block= t('visas.tracking_off')
+  %div= passport.conditional? ? passport.classification : passport.guidance_message
+  - if tracking
+    .mt-1{class: ('visa-duration-note' unless footnote)}= t('visas.duration_note')
+  - else
+    .mt-1= t('visas.optional_tracking')
+    - unless anonymous_calculator?
+      = link_to t('common.traveler_settings'), edit_person_path(current_person, locale: I18n.locale, anchor: 'person_visa_tracking_enabled')
+- else
+  %div= t('visas.saved_only')
+.d-flex.flex-wrap.gap-2.mt-1
+  - if passport.tracking_available? && (passport.conditional? || passport.guidance.present?)
+    = link_to t('visas.passport_guidance'), passport_guide_path(locale: I18n.locale, passport: passport.guide_slug), target: '_blank', rel: 'noopener noreferrer'
+  = link_to t('visas.verify_rules'), PassportCatalog.official_guidance_url, target: '_blank', rel: 'noopener noreferrer'

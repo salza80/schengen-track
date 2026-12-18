@@ -26,7 +26,9 @@ class AnonymousCalculatorTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select '.visa-row .delete-visa-link'
     assert_select '[data-action="add-visa"]', count: 0
-    assert_select '.alert-info', text: I18n.t('visas.saved_only')
+    assert_select '.alert-info > div', text: I18n.t('visas.saved_only')
+    assert_select '.alert-info a[href=?][target="_blank"]', PassportCatalog.official_guidance_url
+    assert_select '.visa-tracking-status', count: 0
 
     get new_visa_path(locale: :en, format: :json)
     assert_response :forbidden

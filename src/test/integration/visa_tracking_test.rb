@@ -109,6 +109,24 @@ class VisaTrackingTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test 'visa tracking status and settings link are shown on desktop and mobile in both states' do
+    [true, false].each do |tracking|
+      @person.update!(visa_tracking_enabled: tracking)
+      I18n.available_locales.each do |locale|
+        get private_visas_path(locale: locale)
+        assert_response :success
+        label = I18n.t!(tracking ? 'visas.tracking_on' : 'visas.tracking_off', locale: locale)
+        target = edit_person_path(@person, locale: locale, anchor: 'person_visa_tracking_enabled')
+        ['.visa-guidance .visa-tracking-status', '.visa-tracking-status.d-lg-none'].each do |selector|
+          assert_select selector, count: 1 do
+            assert_select 'strong', text: label
+            assert_select 'a[href=?]:not([target])', target, text: I18n.t!('common.traveler_settings', locale: locale)
+          end
+        end
+      end
+    end
+  end
+
   test 'missing records cannot establish visa overstay or an exceeded entry limit' do
     assert_equal ['No', nil, nil, nil], export.fields('Visa Recorded on Entry', 'Entries Used', 'Entries Allowed', 'Days Outside Visa Dates')
     refute @trip.visa_entry_overstay?

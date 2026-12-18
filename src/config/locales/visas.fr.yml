@@ -22,5 +22,6 @@ fr:
     status_upcoming: À venir
     to: à
     tracking_off: Le suivi des visas est désactivé
+    tracking_on: Le suivi des visas est activé
     validity_period: Période de validité
     verify_rules: Vérifiez les conditions officielles avant de voyager

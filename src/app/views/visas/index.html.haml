@@ -15,8 +15,9 @@
         .alert.alert-info
           = render 'visas/guidance', passport: passport, tracking: tracking, footnote: false
 
-    - if passport.tracking_available? && !tracking
-      %p.d-lg-none.mb-2.small.fw-semibold.visa-tracking-status= t('visas.tracking_off')
+    - if passport.tracking_available?
+      .d-lg-none.mb-2.small.visa-tracking-status
+        = render 'visas/tracking_status', tracking: tracking
 
     .row.visa-list-section
       .col-md-12

@@ -22,5 +22,6 @@ es:
     status_upcoming: Próximo
     to: a
     tracking_off: El seguimiento de visados está desactivado
+    tracking_on: El seguimiento de visados está activado
     validity_period: Periodo de validez
     verify_rules: Consulta los requisitos oficiales antes de viajar

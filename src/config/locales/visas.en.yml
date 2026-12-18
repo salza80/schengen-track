@@ -22,5 +22,6 @@ en:
     status_upcoming: Upcoming
     to: to
     tracking_off: Visa tracking is off
+    tracking_on: Visa tracking is on
     validity_period: Validity period
     verify_rules: Check official requirements before travelling

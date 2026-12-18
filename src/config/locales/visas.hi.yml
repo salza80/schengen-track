@@ -22,5 +22,6 @@ hi:
     status_upcoming: आगामी
     to: तक
     tracking_off: वीज़ा ट्रैकिंग बंद है
+    tracking_on: वीज़ा ट्रैकिंग चालू है
     validity_period: वैधता अवधि
     verify_rules: यात्रा से पहले आधिकारिक आवश्यकताएँ जाँचें

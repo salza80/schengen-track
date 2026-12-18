@@ -22,5 +22,6 @@ tr:
     status_upcoming: Yaklaşan
     to: il
     tracking_off: Vize takibi kapalı
+    tracking_on: Vize takibi açık
     validity_period: Geçerlilik süresi
     verify_rules: Seyahatten önce resmî koşulları kontrol edin

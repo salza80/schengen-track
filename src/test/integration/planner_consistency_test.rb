@@ -25,6 +25,26 @@ class PlannerConsistencyTest < ActionDispatch::IntegrationTest
     response.parsed_body
   end
 
+  test 'mobile Trips summarizes the first existing entry option and links to the list' do
+    trip('2026-09-01', '2026-10-30')
+    get private_visits_path(locale: :en)
+    assert_select '.calendar-status-card .mobile-next-entry', text: /Today\s*·\s*up to 30 days/ do
+      assert_select 'a[href="#next-entry-dates"]', text: 'More dates'
+    end
+    assert_select '.d-lg-none #next-entry-dates', count: 1 do
+      assert_select '.next-entry-item:first-of-type .entry-date', text: /December 14, 2026/
+      assert_select '.next-entry-item:first-of-type .entry-duration', text: /30 days/
+    end
+    assert_select '#next-entry-dates', count: 1
+
+    get private_days_path(locale: :en)
+    assert_select '.mobile-next-entry, #next-entry-dates', count: 0
+
+    @person.update!(passport_category: PassportCategory.resolve('DE'))
+    get private_visits_path(locale: :en)
+    assert_select '.mobile-next-entry', count: 0
+  end
+
   test 'trip duration stays with the dates even when the rolling allowance does not apply' do
     trip('2026-09-01', '2026-09-30')
     trip('2026-10-01', '2026-10-20')

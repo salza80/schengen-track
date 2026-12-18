@@ -1,9 +1,10 @@
+- next_entry_anchor = 'next-entry-dates'
 .row.mt-2.mt-md-4
   .col-lg-9
     = render 'shared/planner_header', active_view: 'trips', show_trip_prompt: @visits.empty?, show_add_trip: @visits.any?
 
     .d-lg-none.mb-2
-      = render 'days/calendar_status_summary'
+      = render 'days/calendar_status_summary', next_entry_anchor: next_entry_anchor
 
     - if @visits.count == 0
       .planner-passport-card.mb-4
@@ -31,7 +32,7 @@
 
 .row.d-lg-none.mt-2
   .col-12
-    = render 'days/calendar_sidebar', sticky_sidebar: false, show_status: false, show_legend: false
+    = render 'days/calendar_sidebar', sticky_sidebar: false, show_status: false, show_legend: false, next_entry_anchor: next_entry_anchor
 
 = render 'shared/visit_modal', destination: 'trips'
 = render 'shared/visa_modal'

@@ -91,7 +91,8 @@
                 = link_to t('common.traveler_settings'), @visa_settings_path, class: 'd-block'
   -# Next entry options
   - if @next_entry_days && @next_entry_days.any?
-    .sidebar-section.card.mb-2
+    - next_entry_anchor = local_assigns[:next_entry_anchor]
+    .sidebar-section.card.mb-2{id: next_entry_anchor, tabindex: ('-1' if next_entry_anchor)}
       .card-header.bg-info.text-white
         %h6.mb-0
           %i.fa.fa-plane-arrival

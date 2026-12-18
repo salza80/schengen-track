@@ -16,8 +16,13 @@
       var numbers = new Intl.NumberFormat(locale);
       var plurals = new Intl.PluralRules(locale);
       var units = JSON.parse(form.dataset.durationUnits);
+      function updateExitMinimum() {
+        var minimum = entry.value || exit.dataset.firstDate;
+        // Rewriting the constraint can reset Chromium's in-progress date segments.
+        if (exit.min !== minimum) exit.min = minimum;
+      }
+
       function updateDuration() {
-        exit.min = entry.value || exit.dataset.firstDate;
         var duration = form.querySelector('.visit-duration');
         var start = Date.parse(entry.value + 'T00:00:00Z');
         var finish = Date.parse(exit.value + 'T00:00:00Z');
@@ -31,7 +36,9 @@
           .replace('__DAYS__', numbers.format(days))
           .replace('__UNIT__', units[plural] || units.other);
       }
+      $(entry).on('input change', updateExitMinimum);
       $(entry).add(exit).on('input change', updateDuration);
+      updateExitMinimum();
       updateDuration();
       var maxStayRequest;
       var info = form.querySelector('#entry-date-info');

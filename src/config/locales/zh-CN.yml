@@ -11,7 +11,8 @@ zh-CN:
   common:
     account_settings: 账号设置
     add_person: 添加旅客
-    as_of: 截至
+    as_of_date: "截至%{date}"
+    as_of_today: 截至今天
     back: 返回
     blog: 博客
     calculator_capacity_reached: 此访客计算器已达到存储上限。请先删除不需要的旅客、行程或签证，再添加更多内容。

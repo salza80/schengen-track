@@ -6,7 +6,8 @@ hi:
   common:
     account_settings: खाता सेटिंग्स
     add_person: यात्री जोड़ें
-    as_of: की तिथि से
+    as_of_date: "%{date} की स्थिति"
+    as_of_today: आज की स्थिति
     back: वापस
     blog: ब्लॉग
     calculator_capacity_reached: इस अतिथि कैलकुलेटर की संग्रहण सीमा पूरी हो गई है। और जोड़ने से पहले अनावश्यक यात्रियों, यात्राओं या वीज़ा को हटाएँ।

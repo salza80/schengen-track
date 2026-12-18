@@ -256,7 +256,7 @@ en:
         This is defined as:
         "90 days in any 180-day period […]". "The date of entry shall be considered as the first day of stay on the territory of the Member States and the date of exit shall be considered as the last day of stay on the territory of the Member States. Periods of stay authorised under a residence permit or a long-stay visa shall not be taken into account in the calculation of the duration of stay on the territory of the Member States."
         See %{european_commision_link} for more information.
-      european_commision_link: European Commision
+      european_commision_link: European Commission
       length_of_stay_calculation_title: How do %{nationality_plural} calculate their allowed length of stay?
       see_details: See full requirements
       short_stay_heading: "%{country}: short-stay visa requirements"

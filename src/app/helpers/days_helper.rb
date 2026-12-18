@@ -2,6 +2,12 @@
 
 # Helper methods for days calendar view
 module DaysHelper
+  def planner_status_date(date, format: :long)
+    return t('common.as_of_today') if date.nil? || date == Time.zone.today
+
+    t('common.as_of_date', date: l(date, format: format))
+  end
+
   def day_country_name(day)
     return day.stayed_country.name if day.stayed_country
 

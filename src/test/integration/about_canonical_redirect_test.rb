@@ -142,10 +142,24 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test 'unknown Guide slugs still fail without redirecting' do
-    ['/about/Unknown_Place', '/about/Unknown%20Place', '/about/%C3%89tranger'].each do |path|
-      assert_raises(ActionController::RoutingError) { get path }
+  test 'unmatched passport paths redirect directly to the main Guide in the same locale' do
+    %w[Bermudan Gibralterian Alandic Arubian Curacao Unknown%20Place %C3%89tranger ZZ].each do |slug|
+      ['', '/en', '/de'].each do |prefix|
+        get "#{prefix}/about/#{slug}"
+
+        assert_response :moved_permanently
+        assert_redirected_to "#{prefix}/about"
+        follow_redirect!
+        assert_response :success
+        assert_select '.passport-result-card', count: 0
+      end
     end
+  end
+
+  test 'unmatched legacy queries and answer codes do not use the Guide fallback' do
+    assert_raises(ActionController::RoutingError) { get '/en/about', params: { nationality: 'Unknown_Place' } }
+    get '/en/about/answers/ZZ'
+    assert_response :not_found
   end
 
   test 'code redirects preserve established URLs and qualify biometric exemptions' do
@@ -155,6 +169,7 @@ class AboutCanonicalRedirectTest < ActionDispatch::IntegrationTest
     assert_select '.guide-hero-lead, .passport-result-card p:first-of-type', text: /Conditions apply/, count: 2
     assert_select 'meta[name="description"][content*="Conditions apply"]'
     assert_select '.passport-conditions li', text: /biometric/, count: 1
+    assert_select 'a[href*=border-crossing_en]', text: 'European Commission', minimum: 1
   end
 
   test 'citizenship selector has a stable visible label and no selection on the generic page' do

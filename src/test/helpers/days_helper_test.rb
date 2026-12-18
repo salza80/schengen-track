@@ -4,6 +4,17 @@ require 'ostruct'
 class DaysHelperTest < ActionView::TestCase
   include DaysHelper
 
+  test 'the status date uses localized today copy or the actual date' do
+    date = Time.zone.today - 1
+    I18n.available_locales.each do |locale|
+      I18n.with_locale(locale) do
+        assert_equal I18n.t('common.as_of_today', raise: true), planner_status_date(Time.zone.today)
+        assert_equal I18n.t('common.as_of_today', raise: true), planner_status_date(nil)
+        assert_includes planner_status_date(date), I18n.l(date, format: :long)
+      end
+    end
+  end
+
   test 'freedom of movement tooltips explain the exemption without a false allowance' do
     person = Person.new(passport_category: passport_categories(:passport_DE))
     trip = Visit.new(country: countries(:Germany), entry_date: '2027-01-01', exit_date: '2027-04-01')

@@ -160,6 +160,39 @@ class CalendarUxBrowserTest < JavascriptIntegrationTest
     DaysController.define_method(:index, original_index) if original_index
   end
 
+  test 'native exit date retains keyboard entry in blank and prefilled fields' do
+    user_login
+    visit '/en/my/days?year=2026&month=10&day=25'
+    find('[data-date="2026-10-25"]').click
+    assert_selector '#visitModal.show form[data-visit-form-initialized="true"]'
+    exit_field = find('#visit_exit_date')
+    actions = page.driver.browser.action
+
+    # Focus the native month segment rather than using WebDriver's date assignment.
+    click_month = lambda do
+      x, y = page.evaluate_script(<<~JS, exit_field)
+        const box = arguments[0].getBoundingClientRect();
+        [Math.round(box.left + 20), Math.round(box.top + box.height / 2)]
+      JS
+      actions.move_to_location(x, y).click.perform
+    end
+
+    page.execute_script(<<~JS, exit_field)
+      arguments[0].value = '';
+      arguments[0].dispatchEvent(new Event('input', { bubbles: true }));
+    JS
+    click_month.call
+    actions.send_keys('1', '0', '3', '0', '2', '0', '2', '6', :tab).perform
+    assert_selector '.visit-duration', text: '6 days, including arrival and departure.'
+    assert_equal '2026-10-30', exit_field.value
+
+    fill_in 'visit_exit_date', with: Date.iso8601('2026-10-28')
+    click_month.call
+    actions.send_keys(:arrow_right, '3', '0', :tab).perform
+    assert_selector '.visit-duration', text: '6 days, including arrival and departure.'
+    assert_equal '2026-10-30', exit_field.value
+  end
+
   test 'native dates allow same day stays and prevent a departure before arrival' do
     user_login
     visit '/en/my/days?year=2027&month=4&day=12'

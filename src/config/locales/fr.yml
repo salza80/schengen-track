@@ -6,7 +6,8 @@ fr:
   common:
     account_settings: Paramètres du compte
     add_person: Ajouter un voyageur
-    as_of: À partir de
+    as_of_date: "Au %{date}"
+    as_of_today: À ce jour
     back: Retour
     blog: Blog
     calculator_capacity_reached: Ce calculateur invité a atteint sa limite de stockage. Supprimez les voyageurs, voyages ou visas inutilisés avant d’en ajouter.

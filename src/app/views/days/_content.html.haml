@@ -5,7 +5,7 @@
       = render 'shared/planner_header', active_view: 'calendar', show_trip_prompt: !current_person.visits.any?, show_add_trip: true
 
     -# Status summary shown whenever the desktop sidebar is hidden
-    = render 'calendar_status_summary'
+    = render 'calendar_status_summary', show_next_entry: true
 
     -# Mobile legend (shown only on mobile)
     .d-lg-none
@@ -22,6 +22,7 @@
 
     -# Year navigation (bottom)
     = render 'year_navigation', position: 'bottom'
+    = render 'next_entry_dates', mobile: true
 
   -# Sidebar (desktop only)
   .col-lg-3.d-none.d-lg-block.calendar-sidebar-col

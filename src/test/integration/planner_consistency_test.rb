@@ -25,7 +25,7 @@ class PlannerConsistencyTest < ActionDispatch::IntegrationTest
     response.parsed_body
   end
 
-  test 'mobile Trips summarizes the first existing entry option and links to the list' do
+  test 'mobile Trips and Calendar share the same next-entry summary and list' do
     trip('2026-09-01', '2026-10-30')
     get private_visits_path(locale: :en)
     assert_select '.calendar-status-card .card-body .mobile-next-entry', text: /Today\s*·\s*up to 30 days/ do
@@ -39,7 +39,7 @@ class PlannerConsistencyTest < ActionDispatch::IntegrationTest
       assert_select '.next-entry-help-panel', text: I18n.t!('days.next_entry_full_explanation')
     end
     assert_select '.calendar-status-card .card-header .mobile-next-entry', count: 0
-    assert_select '.d-lg-none #next-entry-dates', count: 1 do
+    assert_select '#next-entry-dates.d-lg-none', count: 1 do
       assert_select '.next-entry-help-panel', text: I18n.t!('days.next_entry_explanation')
       assert_select '.next-entry-item:first-of-type .entry-date', text: /December 14, 2026/
       assert_select '.next-entry-item:first-of-type .entry-duration', text: /30 days/
@@ -47,11 +47,22 @@ class PlannerConsistencyTest < ActionDispatch::IntegrationTest
     assert_select '#next-entry-dates', count: 1
 
     get private_days_path(locale: :en)
+    assert_response :success
+    assert_select '.calendar-status-card .mobile-next-entry-option', text: /Today\s*·\s*up to 30 days/
+    assert_select '.calendar-status-card .mobile-next-entry-full-date', text: I18n.l(Date.new(2027, 1, 29), format: :travel)
+    assert_select '.calendar-status-card a[href="#next-entry-dates"]', text: 'More dates'
+    assert_select '#next-entry-dates.d-lg-none', count: 1
+    assert_select '#next-entry-dates', count: 1
+
+    get private_visas_path(locale: :en)
+    assert_response :success
     assert_select '.mobile-next-entry, #next-entry-dates', count: 0
 
     @person.update!(passport_category: PassportCategory.resolve('DE'))
-    get private_visits_path(locale: :en)
-    assert_select '.mobile-next-entry', count: 0
+    [private_visits_path(locale: :en), private_days_path(locale: :en), private_visas_path(locale: :en)].each do |path|
+      get path
+      assert_select '.mobile-next-entry, #next-entry-dates', count: 0
+    end
   end
 
   test 'mobile next entry does not repeat the date if it already offers 90 days' do

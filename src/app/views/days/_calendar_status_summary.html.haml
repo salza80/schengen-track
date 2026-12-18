@@ -78,3 +78,5 @@
               = link_to t('days.go_to_visas'), calculator_visas_path(locale: I18n.locale), class: 'btn btn-outline-primary btn-sm py-0 px-2 ms-auto'
         - elsif current_person.visa_tracking? && @status_summary[:visa_entries_display].present?
           %small.text-muted.d-block.mt-1= @status_summary[:visa_entries_display]
+        - if local_assigns[:next_entry_anchor]
+          = render 'days/next_entry_summary', next_entry_anchor: next_entry_anchor

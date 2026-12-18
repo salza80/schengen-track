@@ -28,12 +28,12 @@ class PlannerConsistencyTest < ActionDispatch::IntegrationTest
   test 'mobile Trips summarizes the first existing entry option and links to the list' do
     trip('2026-09-01', '2026-10-30')
     get private_visits_path(locale: :en)
-    assert_select '.calendar-status-card + .mobile-next-entry', text: /Today\s*·\s*up to 30 days/ do
+    assert_select '.calendar-status-card .card-body .mobile-next-entry', text: /Today\s*·\s*up to 30 days/ do
       assert_select 'a[href="#next-entry-dates"]', text: 'More dates'
       assert_select '.next-entry-help summary', text: I18n.t!('days.next_entry_help_label')
       assert_select '.next-entry-help-panel', text: I18n.t!('days.next_entry_explanation')
     end
-    assert_select '.calendar-status-card .mobile-next-entry', count: 0
+    assert_select '.calendar-status-card .card-header .mobile-next-entry', count: 0
     assert_select '.d-lg-none #next-entry-dates', count: 1 do
       assert_select '.next-entry-help-panel', text: I18n.t!('days.next_entry_explanation')
       assert_select '.next-entry-item:first-of-type .entry-date', text: /December 14, 2026/

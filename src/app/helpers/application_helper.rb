@@ -21,14 +21,14 @@ module ApplicationHelper
   end
 
   def passport_help_places
+    guide_locale = request.path_parameters[:locale]
     CountryCatalog.passport_help_places.map do |place, names|
-      own_guide = passport_guide_path(locale: request.path_parameters[:locale], passport: place.guide_slug)
+      guide_url = passport_guide_path(locale: guide_locale, passport: place.guide_slug)
       {
         code: place.country_code,
         name: place.name,
         names: names,
-        message: t('passports.place', place: place.name),
-        url: (passport_guide_path(locale: I18n.locale, passport: place.guide_slug) unless current_page?(own_guide))
+        url: (guide_url unless current_page?(guide_url))
       }
     end
   end

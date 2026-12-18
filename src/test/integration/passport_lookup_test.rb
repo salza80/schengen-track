@@ -92,12 +92,19 @@ class PassportLookupBrowserTest < JavascriptIntegrationTest
     help.send_keys(:tab)
     assert_selector '[data-passport-help] a:focus'
     assert_equal '', find('#calculator_passport_selector', visible: :all).value
+    find('[data-passport-help] a').send_keys(:escape)
+    assert_no_selector '[data-passport-help] button'
+    assert_equal 'calculator_passport_selector_search', page.evaluate_script('document.activeElement.id')
 
     { 'Aland' => /Åland/, 'Curacao' => /Curaçao/, 'Virgin' => /Virgin Islands/ }.each do |query, label|
       fill_in 'calculator_passport_selector_search', with: query
       assert_selector '[data-passport-help] button', text: label, count: (query == 'Virgin' ? 2 : 1)
       assert_no_selector '#calculator_passport_selector_results [role=option]', text: 'New Zealand'
     end
+    input.set('island')
+    assert_selector '#calculator_passport_selector_results [role=option]', exact_text: 'Marshall Islands'
+    assert_selector '#calculator_passport_selector_results [role=option]', exact_text: 'Solomon Islands'
+    assert_no_selector '[data-passport-help] button'
     input.set('New Zealand')
     assert_selector '#calculator_passport_selector_results [role=option]', exact_text: 'New Zealand'
     assert_no_selector '[data-passport-help] button'
@@ -109,6 +116,11 @@ class PassportLookupBrowserTest < JavascriptIntegrationTest
     click_button 'Bermuda Passport help'
     assert_selector '.picker-place-details', text: 'Bermuda alone does not identify a passport'
     assert_no_selector '.picker-place-details a'
+
+    visit '/'
+    fill_in 'user_passport_code_search', with: 'Bermuda'
+    click_button 'Bermuda Passport help'
+    assert_selector '[data-passport-help] a[href="/about/Bermudian"]'
   end
 
   test 'leaving passport help restores the committed quick selection' do
@@ -116,6 +128,14 @@ class PassportLookupBrowserTest < JavascriptIntegrationTest
     find('#personDropdown').click
     input = find('#header_passport_code_search')
     assert_equal 'Australia', input.value
+    input.set('Bermuda')
+    click_button 'Bermuda Passport help'
+    assert_selector '.picker-place-details', text: 'Bermuda alone does not identify a passport'
+    find_button('Bermuda Passport help').send_keys(:escape)
+    assert_no_selector '.picker-place-details'
+    find('#personDropdown').click unless page.has_css?('#header_passport_code_search')
+    assert_field 'header_passport_code_search', with: 'Australia'
+    input = find('#header_passport_code_search')
     input.set('Bermuda')
     click_button 'Bermuda Passport help'
     assert_selector '.picker-place-details', text: 'Bermuda alone does not identify a passport'

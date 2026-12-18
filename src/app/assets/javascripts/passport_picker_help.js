@@ -20,6 +20,7 @@
     }
 
     adapter.clearHelp = clear;
+    adapter.hasHelp = function() { return !help.hidden; };
     root.addEventListener('focusout', function(event) {
       if (!root.contains(event.relatedTarget)) clear();
     });
@@ -34,11 +35,16 @@
       var exact = places.filter(function(entry) {
         return entry.place.code === code || entry.names.includes(query);
       });
-      // A complete place word (Aland, Virgin) beats an incidental substring
-      // (New Zealand), but never hides a real passport that uses that word.
-      var wholeWord = function(name) { return name.split(/[^\p{L}\p{M}]+/u).includes(query); };
+      // A complete place word (Aland, Virgin) beats an incidental mid-word
+      // substring (New Zealand), but never hides a real passport whose word
+      // starts with that query (island -> Marshall Islands).
+      var words = function(name) { return name.split(/[^\p{L}\p{M}]+/u); };
+      var wholeWord = function(name) { return words(name).includes(query); };
+      var wordPrefix = function(name) {
+        return words(name).some(function(word) { return word.startsWith(query); });
+      };
       var placeWords = query.length >= 4 && !passports.some(function(passport) {
-        return wholeWord(normalize(passport.name));
+        return wordPrefix(normalize(passport.name));
       }) ? places.filter(function(entry) { return entry.names.some(wholeWord); }) : [];
       var preferred = exact.length ? exact : placeWords;
       var matches = preferred.length || passports.length || query.length < 3 ? preferred.slice(0, 3) : places.filter(function(entry) {
@@ -73,7 +79,7 @@
         label.className = 'picker-place-label';
         label.textContent = help.dataset.label;
         button.appendChild(label);
-        message.textContent = place.message;
+        message.textContent = help.dataset.messageTemplate.replace('__PLACE__', place.name);
         details.appendChild(message);
         if (place.url) {
           var link = document.createElement('a');

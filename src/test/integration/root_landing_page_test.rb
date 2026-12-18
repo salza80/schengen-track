@@ -231,6 +231,9 @@ class RootLandingPageBrowserTest < JavascriptIntegrationTest
     assert_operator status_height, :<, 165, "Mobile status card should be compact (was #{status_height.round}px)"
 
     if page.has_selector?('.trip-row', wait: 1)
+      assert_selector '.trip-list-actions .btn', count: 2
+      heights = page.evaluate_script('Array.from(document.querySelectorAll(".trip-list-actions .btn"), button => button.getBoundingClientRect().height)')
+      assert heights.all? { |height| height >= 44 }, "Trip buttons should have at least 44px tap targets (#{heights.inspect})"
       trip_rect = page.evaluate_script('document.querySelector(".trip-row").getBoundingClientRect()')
       assert_operator trip_rect['top'], :<, 650, "First trip row should be visible above the fold on 390x844 (top=#{trip_rect['top'].round}px)"
       assert_operator trip_rect['height'], :<, 150, "Mobile trip card should be compact (height=#{trip_rect['height'].round}px)"

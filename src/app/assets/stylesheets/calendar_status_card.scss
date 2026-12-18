@@ -78,7 +78,11 @@
     grid-row: 3;
 
     .btn {
+      display: inline-flex;
       flex: 1;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
       white-space: normal;
     }
   }

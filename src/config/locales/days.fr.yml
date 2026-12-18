@@ -28,6 +28,9 @@ fr:
     meta_description: Calendrier Schengen visuel pour calculer la règle des 90/180 jours. Ajoutez vos voyages, consultez les jours utilisés et planifiez votre prochaine entrée.
     need_help: Besoin d'aide pour comprendre la règle ?
     next_entry_explanation: Le calcul commence après votre dernier séjour comptabilisé, ou à partir d’aujourd’hui s’il est déjà terminé. Les intervalles entre séjours ne sont pas proposés.
+    next_entry_full_explanation: Première date après votre dernier séjour comptabilisé à laquelle la règle des 90 jours sur 180 permet un séjour de 90 jours complets.
+    next_entry_full_help_label: Comment la date pour 90 jours complets est calculée
+    next_entry_full_label: 90 jours complets à partir du
     next_entry_help_label: Comment les prochaines dates d’entrée sont calculées
     next_entry_label: Prochaine entrée
     next_entry_more_dates: Autres dates

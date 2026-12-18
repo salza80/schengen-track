@@ -28,6 +28,9 @@ tr:
     meta_description: 90/180 gün kuralını hesaplamak için görsel Schengen takvimi. Seyahatlerinizi ekleyin, kullandığınız günleri görün ve sonraki girişinizi planlayın.
     need_help: Kuralı anlamak için yardıma mı ihtiyacınız var?
     next_entry_explanation: Tahmin, sınıra dâhil son seyahatinizden sonra veya seyahat bittiyse bugünden başlar. Seyahatler arasındaki boşluklar gösterilmez.
+    next_entry_full_explanation: Sınıra dâhil son seyahatinizden sonra 90/180 kuralının tam 90 günlük kalışa izin verdiği ilk tarih.
+    next_entry_full_help_label: Tam 90 günün başlangıç tarihi nasıl hesaplanır
+    next_entry_full_label: Tam 90 gün için başlangıç
     next_entry_help_label: Sonraki giriş tarihleri nasıl hesaplanır
     next_entry_label: Sonraki giriş
     next_entry_more_dates: Diğer tarihler

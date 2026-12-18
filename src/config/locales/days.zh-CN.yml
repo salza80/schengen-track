@@ -28,6 +28,9 @@ zh-CN:
     meta_description: 使用可视化申根日历计算90/180天规则。添加过去和未来的旅行，查看已使用天数，并规划下次入境日期。
     need_help: 需要帮助理解规则吗？
     next_entry_explanation: 估算从上一次计入限额的行程结束后开始；如果行程已结束，则从今天开始。不显示行程之间的空档。
+    next_entry_full_explanation: 上一次计入限额的行程结束后，按90/180规则可以连续停留整整90天的最早日期。
+    next_entry_full_help_label: 如何计算可停留整整90天的日期
+    next_entry_full_label: 可停留整整90天的起始日期
     next_entry_help_label: 如何计算下次入境日期
     next_entry_label: 下次入境
     next_entry_more_dates: 更多日期

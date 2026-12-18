@@ -27,6 +27,9 @@ pt-BR:
     max_remaining_days: Dias máximos restantes - É o tempo máximo que você pode permanecer na área Schengen se reentrar neste dia.
     need_help: Precisa de ajuda para entender a regra?
     next_entry_explanation: A estimativa começa após a última viagem que conta para o limite, ou a partir de hoje se ela já terminou. Os intervalos entre viagens não são exibidos.
+    next_entry_full_explanation: A primeira data após a última viagem que conta para o limite em que a regra 90/180 permite uma estadia de 90 dias completos.
+    next_entry_full_help_label: Como é calculada a data para 90 dias completos
+    next_entry_full_label: 90 dias completos a partir de
     next_entry_help_label: Como são calculadas as próximas datas de entrada
     next_entry_label: Próxima entrada
     next_entry_more_dates: Mais datas

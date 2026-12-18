@@ -33,6 +33,11 @@ class PlannerConsistencyTest < ActionDispatch::IntegrationTest
       assert_select '.next-entry-help summary', text: I18n.t!('days.next_entry_help_label')
       assert_select '.next-entry-help-panel', text: I18n.t!('days.next_entry_explanation')
     end
+    assert_select '.mobile-next-entry-full' do
+      assert_select '.mobile-next-entry-full-date', text: I18n.l(Date.new(2027, 1, 29), format: :travel)
+      assert_select '.next-entry-help summary', text: I18n.t!('days.next_entry_full_help_label')
+      assert_select '.next-entry-help-panel', text: I18n.t!('days.next_entry_full_explanation')
+    end
     assert_select '.calendar-status-card .card-header .mobile-next-entry', count: 0
     assert_select '.d-lg-none #next-entry-dates', count: 1 do
       assert_select '.next-entry-help-panel', text: I18n.t!('days.next_entry_explanation')
@@ -49,12 +54,19 @@ class PlannerConsistencyTest < ActionDispatch::IntegrationTest
     assert_select '.mobile-next-entry', count: 0
   end
 
+  test 'mobile next entry does not repeat the date if it already offers 90 days' do
+    trip('2026-01-01', '2026-01-02')
+    get private_visits_path(locale: :en)
+    assert_select '.mobile-next-entry-option', text: /up to 90 days/
+    assert_select '.mobile-next-entry-full', count: 0
+  end
+
   test 'mobile next entry points to the existing caution after a recent overstay' do
     trip('2026-09-01', '2026-11-30')
     get private_visits_path(locale: :en)
     assert_response :success
     assert_select '.mobile-next-entry', count: 1 do
-      assert_select '.mobile-next-entry-option', count: 0
+      assert_select '.mobile-next-entry-option, .mobile-next-entry-full', count: 0
       assert_select 'a[href="#next-entry-dates"] .visually-hidden', text: I18n.t!('days.reentry_caution')
     end
     assert_select '#next-entry-dates .card-body > p', text: I18n.t!('days.reentry_caution')

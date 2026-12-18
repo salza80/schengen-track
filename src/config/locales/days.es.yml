@@ -28,6 +28,9 @@ es:
     meta_description: Calendario Schengen visual para calcular la regla de 90/180 días. Añada viajes, consulte los días utilizados y planifique su próxima entrada.
     need_help: "¿Necesita ayuda para entender la regla?"
     next_entry_explanation: La estimación empieza después del último viaje que cuenta para el límite, o desde hoy si ya terminó. No se muestran los intervalos entre viajes.
+    next_entry_full_explanation: Primera fecha después del último viaje que cuenta para el límite en la que la regla 90/180 permite una estancia de 90 días completos.
+    next_entry_full_help_label: Cómo se calcula la fecha para 90 días completos
+    next_entry_full_label: 90 días completos desde
     next_entry_help_label: Cómo se calculan las próximas fechas de entrada
     next_entry_label: Próxima entrada
     next_entry_more_dates: Más fechas

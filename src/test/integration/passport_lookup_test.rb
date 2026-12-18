@@ -94,8 +94,8 @@ class PassportLookupBrowserTest < JavascriptIntegrationTest
     assert_equal '', find('#calculator_passport_selector', visible: :all).value
 
     { 'Aland' => /Åland/, 'Curacao' => /Curaçao/, 'Virgin' => /Virgin Islands/ }.each do |query, label|
-      input.set(query)
-      assert_button label, count: query == 'Virgin' ? 2 : 1
+      fill_in 'calculator_passport_selector_search', with: query
+      assert_selector '[data-passport-help] button', text: label, count: (query == 'Virgin' ? 2 : 1)
       assert_no_selector '#calculator_passport_selector_results [role=option]', text: 'New Zealand'
     end
     input.set('New Zealand')

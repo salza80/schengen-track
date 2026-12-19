@@ -47,6 +47,7 @@ de:
     passport_summary: 'Reisepass: %{passport}'
     person_not_set: Nicht festgelegt
     planner: Planer
+    privacy: Datenschutz
     privacy_policy: Datenschutzbestimmungen
     register_to_save: Registrieren Sie sich, um Ihre Pläne dauerhaft zu behalten
     save: Speichern

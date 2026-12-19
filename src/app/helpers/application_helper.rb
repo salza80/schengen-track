@@ -89,54 +89,96 @@ module ApplicationHelper
     }.to_json.html_safe
   end
 
+  LOCALE_NAMES = {
+    ar: 'العربية',
+    de: 'Deutsch',
+    en: 'English',
+    es: 'Español',
+    fr: 'Français',
+    hi: 'हिन्दी',
+    'pt-BR': 'Português',
+    ru: 'Русский',
+    tr: 'Türkçe',
+    uk: 'Українська',
+    'zh-CN': '中文'
+  }.freeze
+
   def language_selector
-    locales = Rails.application.config.i18n.available_locales
+    items = locale_navigation_items
+
+    # Return both dropdown (for users) and hidden links (for SEO)
+    dropdown = content_tag(:select, class: 'language-select form-control form-control-sm', 'aria-label': 'Select language') do
+      items.map do |item|
+        content_tag(:option, item[:display], value: item[:url], selected: item[:current])
+      end.join.html_safe
+    end
+
+    # Hidden links for search engine crawlers (visually hidden without overflowing RTL layouts)
+    seo_links = content_tag(:div, class: 'language-links-seo visually-hidden') do
+      items.reject { |item| item[:current] }.map do |item|
+        link_to(item[:name], item[:url], hreflang: item[:locale].to_s, lang: item[:locale].to_s)
+      end.join(' | ').html_safe
+    end
+
+    dropdown + seo_links
+  end
+
+  def header_language_selector
+    items = locale_navigation_items
+    current = items.find { |item| item[:current] } || items.first
+
+    content_tag(:li, class: 'nav-item dropdown header-language-item') do
+      toggle = content_tag(
+        :button,
+        type: 'button',
+        class: 'nav-link dropdown-toggle header-language-toggle',
+        data: { bs_toggle: 'dropdown' },
+        aria: { expanded: 'false', label: 'Select language' }
+      ) do
+        content_tag(:i, '', class: 'fa fa-globe me-1', 'aria-hidden': 'true') +
+          content_tag(:span, current[:code])
+      end
+
+      menu = content_tag(:ul, class: 'dropdown-menu dropdown-menu-end header-language-menu') do
+        items.map do |item|
+          link_classes = item[:current] ? 'dropdown-item active' : 'dropdown-item'
+          attrs = { class: link_classes, lang: item[:locale].to_s, dir: 'auto' }
+          attrs['aria-current'] = 'true' if item[:current]
+          content_tag(:li, link_to(item[:display], item[:url], attrs))
+        end.join.html_safe
+      end
+
+      toggle + menu
+    end
+  end
+
+  def locale_navigation_items
+    locales = Rails.application.config.i18n.available_locales.sort_by { |locale| locale.to_s.downcase }
     current_locale = I18n.locale.to_sym
-    
-    locale_names = {
-      en: 'English',
-      de: 'Deutsch',
-      es: 'Español',
-      hi: 'हिन्दी',
-      tr: 'Türkçe',
-      'zh-CN': '中文',
-      'pt-BR': 'Português',
-      ar: 'العربية',
-      fr: 'Français',
-      uk: 'Українська'
-    }
     calendar_parameters = if controller_name == 'days' && action_name == 'index'
                             params.permit(:year, :month, :day).to_h.symbolize_keys
                           else
                             {}
                           end
-    locale_paths = locales.index_with do |locale|
-      if controller_name == 'blogs'
-        seo_canonical_path(locale: locale)
-      else
-        url_for(calendar_parameters.merge(locale: locale))
-      end
+
+    locales.map do |locale|
+      code = locale.to_s.upcase
+      name = LOCALE_NAMES[locale.to_sym] || code
+      url = if controller_name == 'blogs'
+              seo_canonical_path(locale: locale)
+            else
+              url_for(calendar_parameters.merge(locale: locale))
+            end
+
+      {
+        locale: locale,
+        code: code,
+        name: name,
+        display: "#{code} - #{name}",
+        url: url,
+        current: locale == current_locale
+      }
     end
-  
-    # Return both dropdown (for users) and hidden links (for SEO)
-    dropdown = content_tag(:select, class: 'language-select form-control form-control-sm', 'aria-label': 'Select language') do
-      locales.map do |locale|
-        option_url = locale_paths.fetch(locale)
-        locale_display = "#{locale.to_s.upcase} - #{locale_names[locale.to_sym]}"
-        content_tag(:option, locale_display, value: option_url, selected: locale == current_locale)
-      end.join.html_safe
-    end
-    
-    # Hidden links for search engine crawlers (visually hidden without overflowing RTL layouts)
-    seo_links = content_tag(:div, class: 'language-links-seo visually-hidden') do
-      locales.map do |locale|
-        next if locale == current_locale
-        link_url = locale_paths.fetch(locale)
-        link_to(locale_names[locale.to_sym] || locale.to_s.upcase, link_url, hreflang: locale.to_s, lang: locale.to_s)
-      end.compact.join(' | ').html_safe
-    end
-    
-    dropdown + seo_links
   end
 
   # Generate breadcrumb JSON-LD structured data

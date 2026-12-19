@@ -47,6 +47,7 @@ uk:
     passport_summary: 'Паспорт: %{passport}'
     person_not_set: Не вказано
     planner: Планувальник
+    privacy: Конфіденційність
     privacy_policy: Політика конфіденційності
     register_to_save: Зареєструйтеся, щоб зберегти свої плани
     save: Зберегти

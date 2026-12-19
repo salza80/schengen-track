@@ -547,6 +547,7 @@ export class HttpApiConstruct extends Construct {
         "/fr": publicHtmlBehavior,
         "/ar": publicHtmlBehavior,
         "/uk": publicHtmlBehavior,
+        "/ru": publicHtmlBehavior,
         "/about*": publicHtmlBehavior,
         "/*/about*": publicHtmlBehavior,
         "/blog*": publicHtmlBehavior,

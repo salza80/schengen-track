@@ -648,6 +648,8 @@ html[dir="rtl"] .guide-hero-globe {
 
 @media (max-width: 767px) {
   .about-section {
+    overflow-wrap: break-word;
+
     .btn-primary,
     .btn-calendar-start,
     .guide-hero-secondary {

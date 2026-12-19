@@ -222,6 +222,14 @@ summary:focus-visible {
     }
   }
 
+  .footer-links {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem 1rem;
+  }
+
   .footer-link {
     color: $brand-muted;
     text-decoration: none;
@@ -231,8 +239,13 @@ summary:focus-visible {
     align-items: center;
     font-size: 0.85rem;
     font-weight: 500;
-    padding: 0.5rem 0.35rem;
+    padding: 0.5rem 0.25rem;
     min-height: 44px;
+
+    &.footer-icon-link {
+      justify-content: center;
+      min-width: 44px;
+    }
 
     &:hover {
       color: $brand-blue;
@@ -250,7 +263,25 @@ summary:focus-visible {
 
     .fa-facebook {
       color: #1877f2;
-      font-size: 1.15rem;
+      font-size: 1.25rem;
+    }
+
+    .footer-bmc-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      margin-inline-end: 0.4rem;
+      border-radius: 6px;
+      background-color: #ffdd00;
+      color: #222222;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      flex-shrink: 0;
+    }
+
+    .footer-bmc-icon {
+      display: block;
     }
   }
 
@@ -294,11 +325,9 @@ summary:focus-visible {
     }
   }
 
-  // Mobile optimizations
-  @media (max-width: 991px) {
-    .footer-links .mx-2 {
-      margin-left: 0.25rem !important;
-      margin-right: 0.25rem !important;
+  @media (max-width: 1199px) {
+    .footer-links {
+      gap: 0.15rem 0.6rem;
     }
   }
 }
@@ -433,8 +462,36 @@ $header-full-breakpoint: 1280px;
   }
 
   .header-auth-item,
+  .header-language-item,
   .person-switcher {
     flex-shrink: 0;
+  }
+
+  .header-language-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 44px;
+    padding: 0.375rem 0.65rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: $brand-ink;
+    background: transparent;
+    border: 0;
+    border-radius: 0.5rem;
+    white-space: nowrap;
+
+    &:hover,
+    &:focus-visible {
+      color: $primary;
+      background-color: rgba($primary, 0.08);
+    }
+  }
+
+  .header-language-menu {
+    max-height: 70vh;
+    overflow-y: auto;
+    min-width: 11rem;
   }
   
   // Person switcher dropdown
@@ -828,6 +885,16 @@ $header-full-breakpoint: 1280px;
     .header-auth-button {
       padding-left: 0.5rem;
       padding-right: 0.5rem;
+
+      > i {
+        display: none;
+      }
+    }
+
+    .header-language-toggle {
+      padding-left: 0.35rem;
+      padding-right: 0.35rem;
+      font-size: 0.8rem;
 
       > i {
         display: none;
@@ -1347,7 +1414,7 @@ nav.page-sidebar {
   color: $brand-blue;
   font-size: 0.95rem;
 
-  @media (min-width: $header-expanded-breakpoint) and (max-width: ($header-full-breakpoint - 1px)) {
+  @media (min-width: $header-expanded-breakpoint) {
     min-width: 44px;
     padding-inline: 0.5rem;
     span { display: none; }

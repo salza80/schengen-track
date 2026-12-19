@@ -47,6 +47,7 @@ es:
     passport_summary: 'Pasaporte: %{passport}'
     person_not_set: Sin definir
     planner: Planificador
+    privacy: Privacidad
     privacy_policy: Política de Privacidad
     register_to_save: Regístrate para conservar tus planes
     save: Guardar

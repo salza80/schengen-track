@@ -344,4 +344,14 @@ class PassportLookupBrowserTest < JavascriptIntegrationTest
     find('[data-full-guide]').click
     assert_current_path '/about/Chinese'
   end
+
+  test 'clearing a required passport in edit traveller shows visible validation text on save' do
+    user_login
+    visit edit_person_path(people(:sally_person), locale: :en)
+    assert_selector '[data-passport-settings] [role=combobox]'
+    find('[data-passport-settings] [data-picker-clear]').click
+    click_button 'Save'
+    assert_selector '#person_passport_code_search.is-invalid'
+    assert_selector '#person_passport_code_status.text-danger', text: I18n.t('common.choose_passport', locale: :en)
+  end
 end

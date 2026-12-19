@@ -1,7 +1,35 @@
 /* Critical CSS for above-the-fold first paint (inlined in <head>, minified in production) */
 *, *::before, *::after { box-sizing: border-box; }
 #planner-loading, .planner-pending #main-content { display: none; }
-.planner-pending #planner-loading { display: block; }
+.planner-pending #planner-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 45vh;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+.planner-loading-icon { width: 80px; height: 80px; display: block; }
+.planner-loading-orbit {
+  transform-origin: 40px 40px;
+  animation: planner-orbit 2.8s linear infinite;
+}
+.planner-loading-text {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #102f57;
+  letter-spacing: 0.01em;
+}
+@keyframes planner-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .planner-loading-orbit { animation: none; }
+}
 body {
   margin: 0;
   color: #172e49;

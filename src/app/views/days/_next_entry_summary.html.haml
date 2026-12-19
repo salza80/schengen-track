@@ -11,7 +11,9 @@
               = t('days.next_entry_today')
             - else
               = l(next_entry.the_date, format: :travel)
+            = ' '
             %span{"aria-hidden": "true"} ·
+            = ' '
             = t('days.next_entry_up_to', days: next_entry.max_remaining_days, unit: t('visits.day_plural', count: next_entry.max_remaining_days))
       = link_to '#next-entry-dates', class: 'text-nowrap', data: { turbo: false } do
         - if @next_entry_after_recent_overstay

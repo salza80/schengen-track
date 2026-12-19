@@ -10,6 +10,7 @@ class RootLandingPageTest < ActionDispatch::IntegrationTest
       assert_select 'section.landing-hero h1.landing-hero-title'
       assert_select 'a.landing-btn-primary[href=?]', "/#{locale}/visits?open=trip",
                     text: I18n.t('about.home.primary_cta', locale: locale)
+      assert_select 'a[data-returning-cta="true"]', count: 2
       assert_select 'article#example svg.landing-globe'
       assert_select 'article#example button.landing-scenario-btn[data-scenario="limit"].is-active'
       assert_select 'article#example button.landing-scenario-btn[data-scenario="rolloff"]'
@@ -70,6 +71,10 @@ class RootLandingPageTest < ActionDispatch::IntegrationTest
     assert_select 'details#faq-q11'
     assert_select 'details#faq-q12'
     assert_select 'details#faq-q13'
+
+    get '/en/about/Gibraltarian'
+    assert_response :success
+    assert_select 'title', text: /Gibraltar.*Schengen Calculator/
   end
 end
 

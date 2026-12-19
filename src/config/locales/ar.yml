@@ -47,6 +47,7 @@ ar:
     passport_summary: 'جواز السفر: %{passport}'
     person_not_set: غير محدد
     planner: المخطط
+    privacy: الخصوصية
     privacy_policy: سياسة الخصوصية
     register_to_save: سجّل للاحتفاظ بخططك
     save: حفظ

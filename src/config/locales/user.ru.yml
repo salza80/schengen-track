@@ -1,0 +1,20 @@
+---
+ru:
+  log_in_page:
+    forgot_password: Забыли пароль?
+    log_in_button: Войти
+    log_in_with_facebook: Войти через Facebook
+    not_registered: Ещё не зарегистрированы?
+    register_link: Регистрация
+    remember_me_label: Запомнить меня
+    reset_password_link: Сбросить пароль
+    title: Вход
+  my_details_page:
+    delete_account: Удалить аккаунт
+  new_password_page:
+    reset: Отправить ссылку
+  sign_up_page:
+    already_registered: Уже зарегистрированы?
+    log_in_link: Войти
+    sign_up_button: Зарегистрироваться
+    title: Регистрация

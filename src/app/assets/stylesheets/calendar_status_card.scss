@@ -128,8 +128,8 @@
   background: #edf5fc;
   padding: 0.25rem;
   border-radius: 0.65rem;
-  border: 1px solid $brand-line;
-  gap: 0.2rem;
+  border: 1.5px solid #b8d0e5;
+  gap: 0.25rem;
 
   .planner-switch-link,
   .planner-switch-link:visited {
@@ -139,20 +139,23 @@
     border-radius: 0.48rem;
     font-size: 0.9rem;
     font-weight: 700;
-    color: $brand-muted;
+    color: $brand-ink;
     text-decoration: none;
     white-space: nowrap;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 
-    &:hover {
+    &:hover:not(.is-active) {
+      background: rgba($brand-blue, 0.08);
       color: $brand-blue;
       text-decoration: none;
     }
 
-    &.is-active {
-      background: $white;
-      color: $brand-blue;
-      box-shadow: 0 1px 3px rgba($brand-navy, 0.1);
+    &.is-active,
+    &.is-active:hover,
+    &.is-active:visited {
+      background: $brand-blue;
+      color: $white;
+      box-shadow: 0 2px 6px rgba($brand-navy, 0.2);
     }
   }
 

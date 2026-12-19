@@ -1,0 +1,62 @@
+---
+ru:
+  visits:
+    about_page_link: Страница «О сервисе»
+    add_first_trip_hint: Начните отслеживать поездки в Шенген
+    add_record: Добавить запись о поездке
+    add_travel: Добавить поездку
+    add_visa: Добавить визу
+    change_settings: Изменить настройки
+    counted_from: Учитывается в 90/180 с %{date}
+    country_badge_outside: Вне зоны
+    country_badge_schengen: Шенген
+    country_clear: Очистить страну
+    country_group_other: Другие страны
+    country_group_schengen: Шенгенская зона
+    country_no_matches: Подходящих стран не найдено.
+    country_results: 'Подходящие страны: %{matches}'
+    country_search_placeholder: Поиск страны
+    country_select_required: Выберите страну из результатов поиска.
+    dates: Даты
+    day_plural:
+      few: дня
+      many: дней
+      one: день
+      other: дней
+    days: дн.
+    departure_info: При выезде
+    destination: Направление
+    edit_title: Редактировать запись о поездке
+    entry_date: Дата въезда
+    entry_info: Информация на дату въезда
+    exit_date: Дата выезда
+    export_to_csv: Экспорт CSV
+    gibraltar_official: Официальное руководство по Гибралтару
+    gibraltar_scope: С 15 июля 2026 года пребывание в Гибралтаре засчитывается в лимит 90/180 для обычных краткосрочных поездок, на которые распространяется это ограничение. Для резидентов Гибралтара и владельцев удостоверений личности Гибралтара могут действовать иные правила. Этот планировщик не проверяет исключения.
+    list_caption: Прошлые и запланированные поездки
+    max_stay_days_until: "%{days} дн. до %{date}"
+    max_stay_label: 'Максимальное пребывание:'
+    max_stay_next_visit_constraint: "(ограничено следующим въездом %{date})"
+    max_stay_schengen_constraint: "(ограничено правилом Шенгена 90/180)"
+    meta_description: Отслеживайте и управляйте всеми поездками в Шенгенскую зону. Контролируйте соблюдение правила 90/180 дней, добавляйте прошлые поездки, планируйте будущие и рассчитывайте остаток дней.
+    modify: Изменить
+    multi: Мульти
+    no_trips: Поездок пока нет
+    not_saved: Не сохранено
+    page_title: Учёт поездок в Шенген
+    passport_set_to: У вас выбран паспорт — %{passport}. %{settings_link} при необходимости.
+    past_title: Прошлые поездки
+    remaining_after_visit: 'Остаток дней после этой поездки: %{count}'
+    schengen_days: Дней в Шенгене
+    schengen_days_help: Количество дней, использованных за 180-дневный период, заканчивающийся в последний день этой поездки, включая предыдущие поездки.
+    schengen_from: В Шенгене с %{date}
+    schengen_visa_list: Визы
+    shared_entry_note: Не включает въезд в Шенген по следующей поездке в эту дату.
+    status: Статус
+    status_in_schengen: В Шенгене
+    status_not_counted: Не учитывается
+    status_outside_schengen: Вне Шенгена
+    status_within_limit: В пределах лимита
+    stay_duration: "%{days} %{unit}, включая дни въезда и выезда."
+    travel_record: Поездки
+    upcoming_title: Предстоящие

@@ -117,10 +117,10 @@
         "Visual calendar interface",
         "Multiple trip planning",
         "Visa holder support",
-        "10 language support (EN, DE, ES, HI, TR, ZH, PT, AR, FR, UK)",
+        "11 language support (EN, DE, ES, HI, TR, ZH, PT, AR, FR, UK, RU)",
         "Free account and data sync"
       ],
-      "inLanguage": ["en", "de", "es", "hi", "tr", "zh-CN", "pt-BR", "ar", "fr", "uk"],
+      "inLanguage": ["en", "de", "es", "hi", "tr", "zh-CN", "pt-BR", "ar", "fr", "uk", "ru"],
       "publisher": {
         "@type": "Organization",
         "@id": "https://schengen-calculator.com/#organization",
@@ -140,9 +140,19 @@
 
 <%= render 'layouts/header' %>
 <% if @public_calculator_page %>
-  <div id="planner-loading" class="container-fluid py-4" role="status">
+  <div id="planner-loading" class="container-fluid" role="status" aria-live="polite">
+    <svg class="planner-loading-icon" viewBox="0 0 80 80" width="80" height="80" aria-hidden="true" focusable="false">
+      <circle cx="40" cy="40" r="20" fill="#e6f3fc" stroke="#075da8" stroke-width="2" />
+      <ellipse cx="40" cy="40" rx="9" ry="20" fill="none" stroke="#075da8" stroke-width="1.5" opacity="0.65" />
+      <line x1="20" y1="40" x2="60" y2="40" stroke="#075da8" stroke-width="1.5" opacity="0.65" />
+      <path d="M24 31 C30 34 50 34 56 31 M24 49 C30 46 50 46 56 49" fill="none" stroke="#075da8" stroke-width="1.25" opacity="0.5" />
+      <circle cx="40" cy="40" r="30" fill="none" stroke="#075da8" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.45" />
+      <g class="planner-loading-orbit">
+        <path d="M40 5 L44 13 L40 11.2 L36 13 Z" fill="#0f7a4a" transform="rotate(90 40 10)" />
+      </g>
+    </svg>
     <div class="planner-title"><%= t('common.travel_planner') %></div>
-    <p><%= t('days.loading') %></p>
+    <p class="planner-loading-text"><%= t('days.loading') %></p>
   </div>
 <% end %>
 

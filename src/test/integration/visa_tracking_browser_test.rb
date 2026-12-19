@@ -23,6 +23,7 @@ class VisaTrackingBrowserTest < JavascriptIntegrationTest
     assert_selector '.visa-row'
     refute person.reload.visa_tracking?
     find('.visa-tracking-status a[href*="person_visa_tracking_enabled"]').click
+    assert_selector '[data-passport-settings] [role=combobox]'
     assert_unchecked_field 'Enable visa tracking'
     check 'Enable visa tracking'
     click_button 'Save'

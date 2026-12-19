@@ -10,6 +10,7 @@
     var matcher = adapter.search;
     var numbers = new Intl.NumberFormat(locale);
     var dismissed = false;
+    var showingInvalid = false;
     var active = -1;
     var matches = [];
     var lastPointerType = '';
@@ -23,15 +24,21 @@
       list.hidden = true;
       input.setAttribute('aria-expanded', 'false');
       input.removeAttribute('aria-activedescendant');
-      status.textContent = '';
+      if (!showingInvalid) status.textContent = '';
       active = -1;
     }
 
     function setCode(item) {
       var next = item ? matcher.code(item) : '';
       var changed = code.value !== next;
+      var valid = !!(next || (!input.required && !input.value));
       code.value = next;
-      input.setCustomValidity(next || (!input.required && !input.value) ? '' : root.dataset.requiredMessage);
+      input.setCustomValidity(valid ? '' : root.dataset.requiredMessage);
+      if (valid) {
+        showingInvalid = false;
+        input.classList.remove('is-invalid');
+        status.classList.remove('text-danger');
+      }
       if (changed) code.dispatchEvent(new Event('change', { bubbles: true }));
     }
 
@@ -138,11 +145,16 @@
     this.restore();
     // Returning focus to a trip after editing a visa must not reopen its options.
     input.addEventListener('focus', function() {
-      if (restoringFocus) return;
+      if (restoringFocus || showingInvalid) return;
       if (!dismissed || !adapter.keepDismissed) search();
     });
-    input.addEventListener('click', function() { if (list.hidden) search(); });
+    input.addEventListener('click', function() {
+      showingInvalid = false;
+      if (list.hidden) search();
+    });
     input.addEventListener('input', function(event) {
+      showingInvalid = false;
+      status.classList.remove('text-danger');
       updateClearButton();
       setCode(adapter.commitOnInput && !event.isComposing ? matcher.exact(input.value) : null);
       search();
@@ -152,7 +164,24 @@
         setCode(matcher.exact(input.value));
       });
     }
-    input.addEventListener('blur', close);
+    input.addEventListener('blur', function(event) {
+      var target = event.relatedTarget;
+      if (target && target.form && target.form === input.form && (target.type === 'submit' || target.tagName === 'BUTTON')) {
+        window.addEventListener('pointerup', function() {
+          if (document.activeElement !== input) close();
+        }, { once: true });
+        return;
+      }
+      close();
+    });
+    input.addEventListener('invalid', function() {
+      showingInvalid = true;
+      close();
+      input.classList.add('is-invalid');
+      status.classList.remove('visually-hidden');
+      status.classList.add('text-danger');
+      status.textContent = input.validationMessage || root.dataset.requiredMessage;
+    });
     clear.addEventListener('click', function() {
       input.value = '';
       updateClearButton();

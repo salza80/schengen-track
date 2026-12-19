@@ -60,7 +60,7 @@
                         %span= "#{visit.visa_entry_count} #{t('common.of')} #{visit.visa_entries_allowed == 0 ? t('visits.multi') : visit.visa_entries_allowed}"
                 %td.trip-dates
                   %span.text-nowrap= l(visit.entry_date, format: :travel)
-                  = t('common.to')
+                  = " #{t('common.to')} "
                   %span.text-nowrap= l(visit.exit_date, format: :travel)
                   %small.trip-meta-note.trip-duration= "#{visit.no_days} #{t('visits.day_plural', count: visit.no_days)}"
                 - unless freedom_of_movement

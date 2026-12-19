@@ -47,6 +47,7 @@ fr:
     passport_summary: 'Passeport : %{passport}'
     person_not_set: Non défini
     planner: Planificateur
+    privacy: Confidentialité
     privacy_policy: Politique de confidentialité
     register_to_save: Inscrivez-vous pour conserver vos projets
     save: Enregistrer

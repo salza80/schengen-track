@@ -47,6 +47,7 @@ ru:
     passport_summary: 'Паспорт: %{passport}'
     person_not_set: Не указан
     planner: Планировщик
+    privacy: Конфиденциальность
     privacy_policy: Политика конфиденциальности
     register_to_save: Зарегистрируйтесь, чтобы сохранить планы
     save: Сохранить

@@ -52,6 +52,7 @@ zh-CN:
     passport_summary: 护照：%{passport}
     person_not_set: 未设置
     planner: 规划器
+    privacy: 隐私
     privacy_policy: 隐私政策
     register_to_save: 注册以长期保留您的计划
     save: 保存

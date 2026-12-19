@@ -164,7 +164,7 @@ test('private calculator routes are explicitly uncached and retain validated-ses
 
 test('public calculator cookie variants collapse before cache lookup without stripping private or mutation sessions', () => {
   const handler = viewerRequestHandler();
-  for (const uri of ['/visits', '/en/visits', '/ar/days', '/pt-BR/days', '/uk/visits', '/uk/days']) {
+  for (const uri of ['/visits', '/en/visits', '/ar/days', '/pt-BR/days', '/uk/visits', '/uk/days', '/ru/visits', '/ru/days']) {
     for (const method of ['GET', 'HEAD']) {
       const event: any = viewerRequest(uri);
       event.request.method = method;
@@ -422,7 +422,7 @@ test('calendar viewer requests normalize and isolate the year query', () => {
 
 test('guest tokens leave every calculator URL before cached HTML can render', () => {
   const handler = viewerRequestHandler();
-  const locales = ['', '/en', '/de', '/es', '/tr', '/zh-CN', '/hi', '/pt-BR', '/ar', '/fr', '/uk', '/pt'];
+  const locales = ['', '/en', '/de', '/es', '/tr', '/zh-CN', '/hi', '/pt-BR', '/ar', '/fr', '/uk', '/ru', '/pt'];
   for (const prefix of locales) {
     for (const page of ['visits', 'days']) {
       const b = behavior(prefix ? '/*/' + page : '/' + page);

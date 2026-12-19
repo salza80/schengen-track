@@ -130,6 +130,7 @@ namespace :i18n do
       'de' => 'German',
       'es' => 'Spanish',
       'hi' => 'Hindi',
+      'ru' => 'Russian',
       'tr' => 'Turkish',
       'uk' => 'Ukrainian',
       'zh-CN' => 'Chinese'

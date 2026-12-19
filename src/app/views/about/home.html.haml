@@ -134,7 +134,7 @@
 
     .mt-4.d-flex.flex-wrap.align-items-center.justify-content-between.gap-3
       = link_to t('about.home.see_all_faqs'), about_path(locale: I18n.locale, anchor: 'faq'), class: 'fw-bold'
-      = link_to t('about.home.primary_cta'), calculator_visits_path(locale: I18n.locale, open: 'trip'), class: 'btn btn-add', data: { returning_cta: 'true', returning_label: t('about.home.returning_cta'), returning_href: private_visits_path(locale: I18n.locale) }
+      = link_to t('about.home.primary_cta'), calculator_visits_path(locale: I18n.locale, open: 'trip'), class: 'btn btn-add', data: { returning_cta: 'true', returning_label: t('visits.add_travel'), returning_href: private_visits_path(locale: I18n.locale, open: 'trip') }
 
 .landing-wrap.my-4
   .ad-block

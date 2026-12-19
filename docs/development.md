@@ -47,6 +47,16 @@ ordering and `i18n:remove_unused` after reviewing the unused keys. Register dyna
 Trip and visa lists and Calendar visit choices use `date.formats.travel`. Calendar labels and
 allowance hints use the localized long date. Native date inputs submit ISO values.
 
+### Adding a new locale
+
+Register a new locale end-to-end in a single PR so routes, caches, catalogues, sitemaps and tests stay aligned:
+
+1. **Rails & i18n config:** Add the locale to `config.i18n.available_locales` in [`src/config/application.rb`](../src/config/application.rb), `locales` in [`src/config/i18n-tasks.yml`](../src/config/i18n-tasks.yml), `locale_names` in [`src/app/helpers/application_helper.rb`](../src/app/helpers/application_helper.rb), `locale_name` in [`src/lib/tasks/i18n_check.rake`](../src/lib/tasks/i18n_check.rake), and `inLanguage` in [`src/app/views/layouts/application.html.erb`](../src/app/views/layouts/application.html.erb). If the language uses non-English plural rules, add its CLDR rule under `src/config/locales/pluralization/` (loaded automatically by `I18n::Backend::Pluralization`).
+2. **Translations & search aliases:** Translate all English YAML files under `src/config/locales/` (`<locale>.yml`, `about`, `blog`, `calculation_claim`, `countries`, `days`, `devise`, `passports`, `planner`, `user`, `visas`, `visits`), add any legacy country aliases in [`src/app/assets/javascripts/country_picker/search.js`](../src/app/assets/javascripts/country_picker/search.js), and run `bundle exec i18n-tasks normalize`.
+3. **Catalogues & sitemaps:** Add `src/config/sitemaps/sitemap-<locale>.xml.erb` and run `bundle exec rails country_catalog:sitemaps` to generate `config/country_catalog/<locale>.json`, `public/sitemap-<locale>.xml`, and `public/sitemap.xml`.
+4. **Routing, service worker & CloudFront:** Add the locale prefix to `BYPASS_PATH_RE` in [`src/app/controllers/pwa_controller.rb`](../src/app/controllers/pwa_controller.rb), add `"/<locale>": publicHtmlBehavior` in [`deployment/lib/http-api.ts`](../deployment/lib/http-api.ts), and add `<locale>\/|` to the public calculator cookie-stripping and Calendar year-normalization regexes in [`deployment/lib/createRedirectFunction.ts`](../deployment/lib/createRedirectFunction.ts).
+5. **Verification:** From `src/`, run `bundle exec rails i18n:check`, `bundle exec rails lint`, and Rails integration/browser tests (including localized date formats, plural counts, 90/91-day parity against English, sitemaps, and country picker). From `deployment/`, run `npm test -- --runInBand cdk.test.ts country-search.test.ts`.
+
 ## Local checks and dependencies
 
 Run `bundle exec rails lint` from `src` for translation validation and

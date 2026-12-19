@@ -38,6 +38,7 @@ class BlogsTest < ActionDispatch::IntegrationTest
       'hi' => ['1 जनवरी', '31 मार्च', '30 जून 2026', 'दोबारा प्रवेश'],
       'pt-BR' => ['1º de janeiro', '31 de março', '30 de junho de 2026', 'uma nova entrada'],
       'tr' => ['1 Ocak', '31 Mart', '30 Haziran 2026', 'yeniden girişe'],
+      'uk' => ['1 січня', '31 березня', '30 червня 2026', 'повторний вʼїзд'],
       'zh-CN' => ['1月1日', '3月31日', '2026年6月30日', '允许再次入境']
     }
 

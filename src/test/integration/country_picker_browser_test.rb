@@ -312,6 +312,7 @@ class CountryPickerBrowserTest < JavascriptIntegrationTest
     ['tr', 'irlanda', 'İrlanda', 'IE'],
     ['hi', 'जर्म', 'जर्मनी', 'DE'],
     ['ar', 'المانيا', 'ألمانيا', 'DE'],
+    ['uk', 'німеч', 'Німеччина', 'DE'],
     ['zh-CN', '德国', '德国', 'DE']
   ].each do |locale, query, name, code|
     [320, 1440].each do |width|

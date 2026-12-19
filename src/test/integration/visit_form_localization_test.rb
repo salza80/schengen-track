@@ -29,7 +29,8 @@ class VisitFormLocalizationTest < ActionDispatch::IntegrationTest
     expected_dates = {
       en: '12 Apr 2027', de: '12. Apr 2027', es: '12 abr 2027',
       tr: '12 Nis 2027', :'zh-CN' => '2027年四月12日', hi: '12 अप्रै 2027',
-      :'pt-BR' => '12 Abr 2027', ar: '12 أبر 2027', fr: '12 avr 2027'
+      :'pt-BR' => '12 Abr 2027', ar: '12 أبر 2027', fr: '12 avr 2027',
+      uk: '12 квіт 2027'
     }
 
     I18n.available_locales.each do |locale|

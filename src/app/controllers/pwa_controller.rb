@@ -48,7 +48,7 @@ class PwaController < ApplicationController
       var CACHE_NAME = '#{CACHE_VERSION}';
       var OFFLINE_URL = '/offline.html';
       // Never intercept auth/OAuth redirects, API/CSRF/session endpoints, or the service worker itself.
-      var BYPASS_PATH_RE = /^\\/(?:(?:en|de|es|fr|ar|hi|pt-BR|tr|zh-CN)\\/)?(?:sw\\.js$|session_header$|csrf_token$|users(?:\\/|$)|calculations(?:\\/|$)|api(?:\\/|$))/;
+      var BYPASS_PATH_RE = /^\\/(?:(?:en|de|es|fr|ar|hi|pt-BR|tr|uk|zh-CN)\\/)?(?:sw\\.js$|session_header$|csrf_token$|users(?:\\/|$)|calculations(?:\\/|$)|api(?:\\/|$))/;
 
       self.addEventListener('install', function (event) {
         event.waitUntil(

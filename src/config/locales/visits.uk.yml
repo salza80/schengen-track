@@ -1,0 +1,62 @@
+---
+uk:
+  visits:
+    about_page_link: Сторінка «Про сервіс»
+    add_first_trip_hint: Почніть відстежувати свої поїздки до Шенгенської зони
+    add_record: Додати запис про поїздку
+    add_travel: Додати поїздку
+    add_visa: Додати візу
+    change_settings: Змінити налаштування
+    counted_from: Зараховується до 90/180 з %{date}
+    country_badge_outside: Поза зоною
+    country_badge_schengen: Шенген
+    country_clear: Очистити країну
+    country_group_other: Інші країни
+    country_group_schengen: Шенгенська зона
+    country_no_matches: Країн не знайдено.
+    country_results: 'Знайдені країни: %{matches}'
+    country_search_placeholder: Пошук країн
+    country_select_required: Оберіть країну зі списку результатів.
+    dates: Дати
+    day_plural:
+      few: дні
+      many: днів
+      one: день
+      other: днів
+    days: дн.
+    departure_info: На момент виїзду
+    destination: Країна призначення
+    edit_title: Редагувати запис про поїздку
+    entry_date: Дата в'їзду
+    entry_info: Інформація про дату в'їзду
+    exit_date: Дата виїзду
+    export_to_csv: Експорт у CSV
+    gibraltar_official: Офіційні рекомендації щодо Гібралтару
+    gibraltar_scope: З 15 липня 2026 року Гібралтар зараховується до ліміту 90/180 для звичайних короткострокових поїздок, на які поширюється це обмеження. Для мешканців Гібралтару та власників посвідчень особи Гібралтару можуть діяти інші правила. Цей планувальник не перевіряє винятки.
+    list_caption: Минулі та заплановані поїздки
+    max_stay_days_until: "%{days} дн. до %{date}"
+    max_stay_label: 'Максимальне перебування:'
+    max_stay_next_visit_constraint: "(обмежено наступним в'їздом %{date})"
+    max_stay_schengen_constraint: "(обмежено правилом Шенгену 90/180)"
+    meta_description: Відстежуйте та керуйте всіма своїми поїздками до Шенгенської зони. Контролюйте дотримання правила 90/180 днів, додавайте минулі подорожі, плануйте майбутні та підраховуйте залишок днів.
+    modify: Змінити
+    multi: Багаторазова
+    no_trips: Поїздок ще немає
+    not_saved: Не збережено
+    page_title: Відстежуйте свої поїздки до Шенгену
+    passport_set_to: Ваш паспорт — %{passport}. %{settings_link} за потреби.
+    past_title: Минулі поїздки
+    remaining_after_visit: 'Залишок днів після цієї поїздки: %{count}'
+    schengen_days: Дні в Шенгені
+    schengen_days_help: Дні, використані протягом 180 днів, що закінчуються останнім днем цієї поїздки, включаючи попередні поїздки.
+    schengen_from: У Шенгені з %{date}
+    schengen_visa_list: Візи
+    shared_entry_note: Не враховує прибуття до Шенгену в рамках наступної поїздки в цю дату.
+    status: Статус
+    status_in_schengen: У Шенгені
+    status_not_counted: Не зараховується
+    status_outside_schengen: Поза Шенгеном
+    status_within_limit: У межах ліміту
+    stay_duration: "%{days} %{unit}, включно з днями прибуття та виїзду."
+    travel_record: Поїздки
+    upcoming_title: Заплановані

@@ -1,0 +1,20 @@
+---
+uk:
+  log_in_page:
+    forgot_password: Забули пароль?
+    log_in_button: Увійти
+    log_in_with_facebook: Увійти через Facebook
+    not_registered: Ще не зареєстровані?
+    register_link: Зареєструватися
+    remember_me_label: Запам'ятати мене
+    reset_password_link: Скинути пароль
+    title: Вхід
+  my_details_page:
+    delete_account: Видалити обліковий запис
+  new_password_page:
+    reset: Надіслати скидання
+  sign_up_page:
+    already_registered: Вже зареєстровані?
+    log_in_link: Увійти
+    sign_up_button: Зареєструватися
+    title: Реєстрація

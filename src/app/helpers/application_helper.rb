@@ -102,7 +102,8 @@ module ApplicationHelper
       'zh-CN': '中文',
       'pt-BR': 'Português',
       ar: 'العربية',
-      fr: 'Français'
+      fr: 'Français',
+      uk: 'Українська'
     }
     calendar_parameters = if controller_name == 'days' && action_name == 'index'
                             params.permit(:year, :month, :day).to_h.symbolize_keys

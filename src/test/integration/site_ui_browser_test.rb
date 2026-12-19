@@ -603,16 +603,18 @@ class SiteUiBrowserTest < JavascriptIntegrationTest
     assert_no_selector '.person-switcher .dropdown-menu.show'
   end
 
-  test 'logout matches outlined actions and the person selector height' do
+  test 'logout uses solid primary styling and matches the person selector height' do
     user_login
     visit visits_path(locale: :en)
 
     logout = find('button', text: I18n.t('common.log_out', locale: :en), exact_text: true)
-    export = find('a', text: I18n.t('visits.export_to_csv', locale: :en), exact_text: true)
     person_selector = find('#personDropdown')
 
-    assert_equal export.style('background-color', 'border-top-color'),
-                 logout.style('background-color', 'border-top-color')
+    assert_equal({
+      'background-color' => 'rgba(7, 93, 168, 1)',
+      'border-top-color' => 'rgba(7, 93, 168, 1)',
+      'color' => 'rgba(255, 255, 255, 1)'
+    }, logout.style('background-color', 'border-top-color', 'color'))
     assert_operator (logout.native.rect.height - person_selector.native.rect.height).abs, :<=, 2
   end
 

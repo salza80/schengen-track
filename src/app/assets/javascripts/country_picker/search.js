@@ -7,6 +7,7 @@
       hi: { MK: 'मैसेडोनिया', SZ: 'स्वाज़ीलैंड' },
       'pt-BR': { MK: 'Macedônia' },
       tr: { MK: 'Makedonya', SZ: 'Svaziland' },
+      uk: { MK: 'Македонія', SZ: 'Свазіленд' },
       'zh-CN': { MK: '马其顿' }
     }[locale] || {};
 

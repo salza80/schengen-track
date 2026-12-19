@@ -1,0 +1,752 @@
+---
+uk:
+  AD_name: Андорра
+  AD_nationality: Андоррець
+  AD_nationality_plural: Андоррці
+  AE_name: Об'єднані Арабські Емірати
+  AE_nationality: Еміратець
+  AE_nationality_plural: Еміратці
+  AF_name: Афганістан
+  AF_nationality: Афганець
+  AF_nationality_plural: Афганці
+  AG_name: Антигуа і Барбуда
+  AG_nationality: Антигуанець або барбудець
+  AG_nationality_plural: Антигуанці та барбудці
+  AI_name: Ангілья
+  AI_nationality: Ангільєць
+  AI_nationality_plural: Ангільці
+  AL_name: Албанія
+  AL_nationality: Албанець
+  AL_nationality_plural: Албанці
+  AM_name: Вірменія
+  AM_nationality: Вірменин
+  AM_nationality_plural: Вірмени
+  AO_name: Ангола
+  AO_nationality: Анголець
+  AO_nationality_plural: Ангольці
+  AQ_name: Антарктида
+  AQ_nationality: Мешканець Антарктиди
+  AQ_nationality_plural: Мешканці Антарктиди
+  AR_name: Аргентина
+  AR_nationality: Аргентинець
+  AR_nationality_plural: Аргентинці
+  AS_name: Американське Самоа
+  AS_nationality: Американський самоанець
+  AS_nationality_plural: Американські самоанці
+  AT_name: Австрія
+  AT_nationality: Австрієць
+  AT_nationality_plural: Австрійці
+  AU_name: Австралія
+  AU_nationality: Австралієць
+  AU_nationality_plural: Австралійці
+  AW_name: Аруба
+  AW_nationality: Арубець
+  AW_nationality_plural: Арубці
+  AX_name: Аландські острови
+  AX_nationality: Аландець
+  AX_nationality_plural: Аландці
+  AZ_name: Азербайджан
+  AZ_nationality: Азербайджанець
+  AZ_nationality_plural: Азербайджанці
+  BA_name: Боснія і Герцеговина
+  BA_nationality: Боснієць
+  BA_nationality_plural: Боснійці
+  BB_name: Барбадос
+  BB_nationality: Барбадосець
+  BB_nationality_plural: Барбадосці
+  BD_name: Бангладеш
+  BD_nationality: Бангладешець
+  BD_nationality_plural: Бангладешці
+  BE_name: Бельгія
+  BE_nationality: Бельгієць
+  BE_nationality_plural: Бельгійці
+  BF_name: Буркіна-Фасо
+  BF_nationality: Буркінієць
+  BF_nationality_plural: Буркінійці
+  BG_name: Болгарія
+  BG_nationality: Болгарин
+  BG_nationality_plural: Болгари
+  BH_name: Бахрейн
+  BH_nationality: Бахрейнець
+  BH_nationality_plural: Бахрейнці
+  BI_name: Бурунді
+  BI_nationality: Бурундієць
+  BI_nationality_plural: Бурундійці
+  BJ_name: Бенін
+  BJ_nationality: Бенінець
+  BJ_nationality_plural: Бенінці
+  BL_name: Сен-Бартелемі
+  BL_nationality: Мешканець Сен-Бартелемі
+  BL_nationality_plural: Мешканці Сен-Бартелемі
+  BM_name: Бермудські острови
+  BM_nationality: Бермудець
+  BM_nationality_plural: Бермудці
+  BN_name: Бруней
+  BN_nationality: Брунеєць
+  BN_nationality_plural: Брунейці
+  BO_name: Болівія
+  BO_nationality: Болівієць
+  BO_nationality_plural: Болівійці
+  BQ_name: Бонайре, Сінт-Естатіус і Саба
+  BQ_nationality: Мешканець Карибських Нідерландів
+  BQ_nationality_plural: Мешканці Карибських Нідерландів
+  BR_name: Бразилія
+  BR_nationality: Бразилець
+  BR_nationality_plural: Бразильці
+  BS_name: Багамські Острови
+  BS_nationality: Багамець
+  BS_nationality_plural: Багамці
+  BT_name: Бутан
+  BT_nationality: Бутанець
+  BT_nationality_plural: Бутанці
+  BV_name: Острів Буве
+  BV_nationality: Мешканець острова Буве
+  BV_nationality_plural: Мешканці острова Буве
+  BW_name: Ботсвана
+  BW_nationality: Ботсванець
+  BW_nationality_plural: Ботсванці
+  BY_name: Білорусь
+  BY_nationality: Білорус
+  BY_nationality_plural: Білоруси
+  BZ_name: Беліз
+  BZ_nationality: Белізець
+  BZ_nationality_plural: Белізці
+  CA_name: Канада
+  CA_nationality: Канадець
+  CA_nationality_plural: Канадці
+  CC_name: Кокосові (Кілінг) острови
+  CC_nationality: Мешканець Кокосових островів
+  CC_nationality_plural: Мешканці Кокосових островів
+  CD_name: Демократична Республіка Конго
+  CD_nationality: Конголезець
+  CD_nationality_plural: Конголезці
+  CF_name: Центральноафриканська Республіка
+  CF_nationality: Центральноафриканець
+  CF_nationality_plural: Центральноафриканці
+  CG_name: Республіка Конго
+  CG_nationality: Конголезець
+  CG_nationality_plural: Конголезці
+  CH_name: Швейцарія
+  CH_nationality: Швейцарець
+  CH_nationality_plural: Швейцарці
+  CI_name: Кот-д'Івуар
+  CI_nationality: Івуарієць
+  CI_nationality_plural: Івуарійці
+  CK_name: Острови Кука
+  CK_nationality: Мешканець Островів Кука
+  CK_nationality_plural: Мешканці Островів Кука
+  CL_name: Чилі
+  CL_nationality: Чилієць
+  CL_nationality_plural: Чилійці
+  CM_name: Камерун
+  CM_nationality: Камерунець
+  CM_nationality_plural: Камерунці
+  CN_name: Китай
+  CN_nationality: Китаєць
+  CN_nationality_plural: Китайці
+  CO_name: Колумбія
+  CO_nationality: Колумбієць
+  CO_nationality_plural: Колумбійці
+  CR_name: Коста-Рика
+  CR_nationality: Костариканець
+  CR_nationality_plural: Костариканці
+  CU_name: Куба
+  CU_nationality: Кубинець
+  CU_nationality_plural: Кубинці
+  CV_name: Кабо-Верде
+  CV_nationality: Кабовердець
+  CV_nationality_plural: Кабовердці
+  CW_name: Кюрасао
+  CW_nationality: Мешканець Кюрасао
+  CW_nationality_plural: Мешканці Кюрасао
+  CX_name: Острів Різдва
+  CX_nationality: Мешканець острова Різдва
+  CX_nationality_plural: Мешканці острова Різдва
+  CY_name: Кіпр
+  CY_nationality: Кіпріот
+  CY_nationality_plural: Кіпріоти
+  CZ_name: Чехія
+  CZ_nationality: Чех
+  CZ_nationality_plural: Чехи
+  DE_name: Німеччина
+  DE_nationality: Німець
+  DE_nationality_plural: Німці
+  DJ_name: Джибуті
+  DJ_nationality: Джибутієць
+  DJ_nationality_plural: Джибутійці
+  DK_name: Данія
+  DK_nationality: Данець
+  DK_nationality_plural: Данці
+  DM_name: Домініка
+  DM_nationality: Домінікець
+  DM_nationality_plural: Домінікці
+  DO_name: Домініканська Республіка
+  DO_nationality: Домініканець
+  DO_nationality_plural: Домініканці
+  DZ_name: Алжир
+  DZ_nationality: Алжирець
+  DZ_nationality_plural: Алжирці
+  EC_name: Еквадор
+  EC_nationality: Еквадорець
+  EC_nationality_plural: Еквадорці
+  EE_name: Естонія
+  EE_nationality: Естонець
+  EE_nationality_plural: Естонці
+  EG_name: Єгипет
+  EG_nationality: Єгиптянин
+  EG_nationality_plural: Єгиптяни
+  EH_name: Західна Сахара
+  EH_nationality: Західносахарець
+  EH_nationality_plural: Західносахарці
+  ER_name: Еритрея
+  ER_nationality: Еритреєць
+  ER_nationality_plural: Еритрейці
+  ES_name: Іспанія
+  ES_nationality: Іспанець
+  ES_nationality_plural: Іспанці
+  ET_name: Ефіопія
+  ET_nationality: Ефіоп
+  ET_nationality_plural: Ефіопи
+  FI_name: Фінляндія
+  FI_nationality: Фін
+  FI_nationality_plural: Фіни
+  FJ_name: Фіджі
+  FJ_nationality: Фіджієць
+  FJ_nationality_plural: Фіджійці
+  FK_name: Фолклендські острови
+  FK_nationality: Фолклендець
+  FK_nationality_plural: Фолклендці
+  FM_name: Мікронезія
+  FM_nationality: Мікронезієць
+  FM_nationality_plural: Мікронезійці
+  FO_name: Фарерські острови
+  FO_nationality: Фаререць
+  FO_nationality_plural: Фарерці
+  FR_name: Франція
+  FR_nationality: Француз
+  FR_nationality_plural: Французи
+  GA_name: Габон
+  GA_nationality: Габонець
+  GA_nationality_plural: Габонці
+  GB_name: Велика Британія
+  GB_nationality: Британець
+  GB_nationality_plural: Британці
+  GD_name: Гренада
+  GD_nationality: Гренадець
+  GD_nationality_plural: Гренадці
+  GE_name: Грузія
+  GE_nationality: Грузин
+  GE_nationality_plural: Грузини
+  GF_name: Французька Гвіана
+  GF_nationality: Французький гвіанець
+  GF_nationality_plural: Французькі гвіанці
+  GG_name: Гернсі
+  GG_nationality: Мешканець Гернсі
+  GG_nationality_plural: Мешканці Гернсі
+  GH_name: Гана
+  GH_nationality: Ганець
+  GH_nationality_plural: Ганці
+  GI_name: Гібралтар
+  GI_nationality: Гібралтарець
+  GI_nationality_plural: Гібралтарці
+  GL_name: Гренландія
+  GL_nationality: Гренландець
+  GL_nationality_plural: Гренландці
+  GM_name: Гамбія
+  GM_nationality: Гамбієць
+  GM_nationality_plural: Гамбійці
+  GN_name: Гвінея
+  GN_nationality: Гвінеєць
+  GN_nationality_plural: Гвінейці
+  GP_name: Гваделупа
+  GP_nationality: Гваделупець
+  GP_nationality_plural: Гваделупці
+  GQ_name: Екваторіальна Гвінея
+  GQ_nationality: Екваторіальний гвінеєць
+  GQ_nationality_plural: Екваторіальні гвінейці
+  GR_name: Греція
+  GR_nationality: Грек
+  GR_nationality_plural: Греки
+  GS_name: Південна Джорджія та Південні Сандвічеві острови
+  GS_nationality: Мешканець Південної Джорджії
+  GS_nationality_plural: Мешканці Південної Джорджії
+  GT_name: Гватемала
+  GT_nationality: Гватемалець
+  GT_nationality_plural: Гватемальці
+  GU_name: Гуам
+  GU_nationality: Гуамець
+  GU_nationality_plural: Гуамці
+  GW_name: Гвінея-Бісау
+  GW_nationality: Бісау-гвінеєць
+  GW_nationality_plural: Бісау-гвінейці
+  GY_name: Гаяна
+  GY_nationality: Гаянець
+  GY_nationality_plural: Гаянці
+  HK_name: Гонконг
+  HK_nationality: Гонконгець
+  HK_nationality_plural: Власники паспорта САР Гонконг
+  HM_name: Острів Герд і острови Макдональд
+  HM_nationality: Мешканець островів Герд і Макдональд
+  HM_nationality_plural: Мешканці островів Герд і Макдональд
+  HN_name: Гондурас
+  HN_nationality: Гондурасець
+  HN_nationality_plural: Гондурасці
+  HR_name: Хорватія
+  HR_nationality: Хорват
+  HR_nationality_plural: Хорвати
+  HT_name: Гаїті
+  HT_nationality: Гаїтянин
+  HT_nationality_plural: Гаїтяни
+  HU_name: Угорщина
+  HU_nationality: Угорець
+  HU_nationality_plural: Угорці
+  ID_name: Індонезія
+  ID_nationality: Індонезієць
+  ID_nationality_plural: Індонезійці
+  IE_name: Ірландія
+  IE_nationality: Ірландець
+  IE_nationality_plural: Ірландці
+  IL_name: Ізраїль
+  IL_nationality: Ізраїльтянин
+  IL_nationality_plural: Ізраїльтяни
+  IM_name: Острів Мен
+  IM_nationality: Менець
+  IM_nationality_plural: Менці
+  IN_name: Індія
+  IN_nationality: Індієць
+  IN_nationality_plural: Індійці
+  IO_name: Британська територія в Індійському океані
+  IO_nationality: Мешканець Британської території в Індійському океані
+  IO_nationality_plural: Мешканці Британської території в Індійському океані
+  IQ_name: Ірак
+  IQ_nationality: Іракець
+  IQ_nationality_plural: Іракці
+  IR_name: Іран
+  IR_nationality: Іранець
+  IR_nationality_plural: Іранці
+  IS_name: Ісландія
+  IS_nationality: Ісландець
+  IS_nationality_plural: Ісландці
+  IT_name: Італія
+  IT_nationality: Італієць
+  IT_nationality_plural: Італійці
+  JE_name: Джерсі
+  JE_nationality: Мешканець Джерсі
+  JE_nationality_plural: Мешканці Джерсі
+  JM_name: Ямайка
+  JM_nationality: Ямаєць
+  JM_nationality_plural: Ямайці
+  JO_name: Йорданія
+  JO_nationality: Йорданець
+  JO_nationality_plural: Йорданці
+  JP_name: Японія
+  JP_nationality: Японець
+  JP_nationality_plural: Японці
+  KE_name: Кенія
+  KE_nationality: Кенієць
+  KE_nationality_plural: Кенійці
+  KG_name: Киргизстан
+  KG_nationality: Киргизстанець
+  KG_nationality_plural: Киргизстанці
+  KH_name: Камбоджа
+  KH_nationality: Камбоджієць
+  KH_nationality_plural: Камбоджійці
+  KI_name: Кірибаті
+  KI_nationality: Кірибатієць
+  KI_nationality_plural: Кірибатійці
+  KM_name: Коморські Острови
+  KM_nationality: Коморець
+  KM_nationality_plural: Коморці
+  KN_name: Сент-Кіттс і Невіс
+  KN_nationality: Кітсієць або невісець
+  KN_nationality_plural: Кітсійці та невісці
+  KP_name: Північна Корея
+  KP_nationality: Північнокореєць
+  KP_nationality_plural: Північнокорейці
+  KR_name: Південна Корея
+  KR_nationality: Південнокореєць
+  KR_nationality_plural: Південнокорейці
+  KW_name: Кувейт
+  KW_nationality: Кувейтець
+  KW_nationality_plural: Кувейтці
+  KY_name: Кайманові острови
+  KY_nationality: Кайманець
+  KY_nationality_plural: Кайманці
+  KZ_name: Казахстан
+  KZ_nationality: Казахстанець
+  KZ_nationality_plural: Казахстанці
+  LA_name: Лаос
+  LA_nationality: Лаосець
+  LA_nationality_plural: Лаосці
+  LB_name: Ліван
+  LB_nationality: Ліванець
+  LB_nationality_plural: Ліванці
+  LC_name: Сент-Люсія
+  LC_nationality: Сентлюсієць
+  LC_nationality_plural: Сентлюсійці
+  LI_name: Ліхтенштейн
+  LI_nationality: Ліхтенштейнець
+  LI_nationality_plural: Ліхтенштейнці
+  LK_name: Шрі-Ланка
+  LK_nationality: Шріланкієць
+  LK_nationality_plural: Шріланкійці
+  LR_name: Ліберія
+  LR_nationality: Ліберієць
+  LR_nationality_plural: Ліберійці
+  LS_name: Лесото
+  LS_nationality: Лесотець
+  LS_nationality_plural: Лесотці
+  LT_name: Литва
+  LT_nationality: Литовець
+  LT_nationality_plural: Литовці
+  LU_name: Люксембург
+  LU_nationality: Люксембуржець
+  LU_nationality_plural: Люксембуржці
+  LV_name: Латвія
+  LV_nationality: Латвієць
+  LV_nationality_plural: Латвійці
+  LY_name: Лівія
+  LY_nationality: Лівієць
+  LY_nationality_plural: Лівійці
+  MA_name: Марокко
+  MA_nationality: Марокканець
+  MA_nationality_plural: Марокканці
+  MC_name: Монако
+  MC_nationality: Монегаск
+  MC_nationality_plural: Монегаски
+  MD_name: Молдова
+  MD_nationality: Молдованин
+  MD_nationality_plural: Молдовани
+  ME_name: Чорногорія
+  ME_nationality: Чорногорець
+  ME_nationality_plural: Чорногорці
+  MF_name: Сен-Мартен
+  MF_nationality: Мешканець Сен-Мартена
+  MF_nationality_plural: Мешканці Сен-Мартена
+  MG_name: Мадагаскар
+  MG_nationality: Малагасієць
+  MG_nationality_plural: Малагасійці
+  MH_name: Маршаллові Острови
+  MH_nationality: Маршаллець
+  MH_nationality_plural: Маршалльці
+  MK_name: Північна Македонія
+  MK_nationality: Македонець
+  MK_nationality_plural: Македонці
+  ML_name: Малі
+  ML_nationality: Малієць
+  ML_nationality_plural: Малійці
+  MM_name: М'янма
+  MM_nationality: М'янманець
+  MM_nationality_plural: Громадяни М'янми
+  MN_name: Монголія
+  MN_nationality: Монгол
+  MN_nationality_plural: Монголи
+  MO_name: Макао
+  MO_nationality: Мешканець Макао
+  MO_nationality_plural: Власники паспорта САР Макао
+  MP_name: Північні Маріанські острови
+  MP_nationality: Мешканець Північних Маріанських островів
+  MP_nationality_plural: Мешканці Північних Маріанських островів
+  MQ_name: Мартиніка
+  MQ_nationality: Мартинікець
+  MQ_nationality_plural: Мартинікці
+  MR_name: Мавританія
+  MR_nationality: Мавританець
+  MR_nationality_plural: Мавританці
+  MS_name: Монтсеррат
+  MS_nationality: Монтсерратець
+  MS_nationality_plural: Монтсерратці
+  MT_name: Мальта
+  MT_nationality: Мальтієць
+  MT_nationality_plural: Мальтійці
+  MU_name: Маврикій
+  MU_nationality: Маврикієць
+  MU_nationality_plural: Маврикійці
+  MV_name: Мальдіви
+  MV_nationality: Мальдівець
+  MV_nationality_plural: Мальдівці
+  MW_name: Малаві
+  MW_nationality: Малавієць
+  MW_nationality_plural: Малавійці
+  MX_name: Мексика
+  MX_nationality: Мексиканець
+  MX_nationality_plural: Мексиканці
+  MY_name: Малайзія
+  MY_nationality: Малайзієць
+  MY_nationality_plural: Малайзійці
+  MZ_name: Мозамбік
+  MZ_nationality: Мозамбікець
+  MZ_nationality_plural: Мозамбікці
+  NA_name: Намібія
+  NA_nationality: Намібієць
+  NA_nationality_plural: Намібійці
+  NC_name: Нова Каледонія
+  NC_nationality: Новокаледонець
+  NC_nationality_plural: Новокаледонці
+  NE_name: Нігер
+  NE_nationality: Нігерець
+  NE_nationality_plural: Нігерці
+  NF_name: Острів Норфолк
+  NF_nationality: Мешканець острова Норфолк
+  NF_nationality_plural: Мешканці острова Норфолк
+  NG_name: Нігерія
+  NG_nationality: Нігерієць
+  NG_nationality_plural: Нігерійці
+  NI_name: Нікарагуа
+  NI_nationality: Нікарагуанець
+  NI_nationality_plural: Нікарагуанці
+  NL_name: Нідерланди
+  NL_nationality: Нідерландець
+  NL_nationality_plural: Нідерландці
+  NO_name: Норвегія
+  NO_nationality: Норвежець
+  NO_nationality_plural: Норвежці
+  NP_name: Непал
+  NP_nationality: Непалець
+  NP_nationality_plural: Непальці
+  NR_name: Науру
+  NR_nationality: Науруанець
+  NR_nationality_plural: Науруанці
+  NU_name: Ніуе
+  NU_nationality: Ніуеанець
+  NU_nationality_plural: Ніуеанці
+  NZ_name: Нова Зеландія
+  NZ_nationality: Новозеландець
+  NZ_nationality_plural: Новозеландці
+  OM_name: Оман
+  OM_nationality: Оманець
+  OM_nationality_plural: Оманці
+  PA_name: Панама
+  PA_nationality: Панамець
+  PA_nationality_plural: Панамці
+  PE_name: Перу
+  PE_nationality: Перуанець
+  PE_nationality_plural: Перуанці
+  PF_name: Французька Полінезія
+  PF_nationality: Французький полінезієць
+  PF_nationality_plural: Французькі полінезійці
+  PG_name: Папуа Нова Гвінея
+  PG_nationality: Папуанець
+  PG_nationality_plural: Папуанці
+  PH_name: Філіппіни
+  PH_nationality: Філіппінець
+  PH_nationality_plural: Філіппінці
+  PK_name: Пакистан
+  PK_nationality: Пакистанець
+  PK_nationality_plural: Пакистанці
+  PL_name: Польща
+  PL_nationality: Поляк
+  PL_nationality_plural: Поляки
+  PM_name: Сен-П'єр і Мікелон
+  PM_nationality: Мешканець Сен-П'єра і Мікелона
+  PM_nationality_plural: Мешканці Сен-П'єра і Мікелона
+  PN_name: Острови Піткерн
+  PN_nationality: Мешканець островів Піткерн
+  PN_nationality_plural: Мешканці островів Піткерн
+  PR_name: Пуерто-Рико
+  PR_nationality: Пуерториканець
+  PR_nationality_plural: Пуерториканці
+  PS_name: Палестинська територія
+  PS_nationality: Палестинець
+  PS_nationality_plural: Палестинці
+  PT_name: Португалія
+  PT_nationality: Португалець
+  PT_nationality_plural: Португальці
+  PW_name: Палау
+  PW_nationality: Палауанець
+  PW_nationality_plural: Палауанці
+  PY_name: Парагвай
+  PY_nationality: Парагваєць
+  PY_nationality_plural: Парагвайці
+  QA_name: Катар
+  QA_nationality: Катарець
+  QA_nationality_plural: Катарці
+  RE_name: Реюньйон
+  RE_nationality: Реюньйонець
+  RE_nationality_plural: Реюньйонці
+  RO_name: Румунія
+  RO_nationality: Румун
+  RO_nationality_plural: Румуни
+  RS_name: Сербія
+  RS_nationality: Серб
+  RS_nationality_plural: Серби
+  RU_name: Росія
+  RU_nationality: Росіянин
+  RU_nationality_plural: Росіяни
+  RW_name: Руанда
+  RW_nationality: Руандієць
+  RW_nationality_plural: Руандійці
+  SA_name: Саудівська Аравія
+  SA_nationality: Саудівець
+  SA_nationality_plural: Саудівці
+  SB_name: Соломонові Острови
+  SB_nationality: Соломонець
+  SB_nationality_plural: Соломонці
+  SC_name: Сейшельські Острови
+  SC_nationality: Сейшелець
+  SC_nationality_plural: Сейшельці
+  SD_name: Судан
+  SD_nationality: Суданець
+  SD_nationality_plural: Суданці
+  SE_name: Швеція
+  SE_nationality: Швед
+  SE_nationality_plural: Шведи
+  SG_name: Сінгапур
+  SG_nationality: Сінгапурець
+  SG_nationality_plural: Сінгапурці
+  SH_name: Острів Святої Єлени
+  SH_nationality: Мешканець острова Святої Єлени
+  SH_nationality_plural: Мешканці острова Святої Єлени
+  SI_name: Словенія
+  SI_nationality: Словенець
+  SI_nationality_plural: Словенці
+  SJ_name: Шпіцберген і Ян-Маєн
+  SJ_nationality: Мешканець Шпіцбергена
+  SJ_nationality_plural: Мешканці Шпіцбергена
+  SK_name: Словаччина
+  SK_nationality: Словак
+  SK_nationality_plural: Словаки
+  SL_name: Сьєрра-Леоне
+  SL_nationality: Сьєрралеонець
+  SL_nationality_plural: Сьєрралеонці
+  SM_name: Сан-Марино
+  SM_nationality: Санмаринець
+  SM_nationality_plural: Санмаринці
+  SN_name: Сенегал
+  SN_nationality: Сенегалець
+  SN_nationality_plural: Сенегальці
+  SO_name: Сомалі
+  SO_nationality: Сомалієць
+  SO_nationality_plural: Сомалійці
+  SR_name: Суринам
+  SR_nationality: Суринамець
+  SR_nationality_plural: Суринамці
+  SS_name: Південний Судан
+  SS_nationality: Південносуданець
+  SS_nationality_plural: Південносуданці
+  ST_name: Сан-Томе і Принсіпі
+  ST_nationality: Сантомієць
+  ST_nationality_plural: Сантомійці
+  SV_name: Сальвадор
+  SV_nationality: Сальвадорець
+  SV_nationality_plural: Сальвадорці
+  SX_name: Сінт-Мартен
+  SX_nationality: Мешканець Сінт-Мартена
+  SX_nationality_plural: Мешканці Сінт-Мартена
+  SY_name: Сирія
+  SY_nationality: Сирієць
+  SY_nationality_plural: Сирійці
+  SZ_name: Есватіні
+  SZ_nationality: Свазі
+  SZ_nationality_plural: Свазі
+  TC_name: Острови Теркс і Кайкос
+  TC_nationality: Мешканець островів Теркс і Кайкос
+  TC_nationality_plural: Мешканці островів Теркс і Кайкос
+  TD_name: Чад
+  TD_nationality: Чадець
+  TD_nationality_plural: Чадці
+  TF_name: Французькі Південні Території
+  TF_nationality: Мешканець Французьких Південних Територій
+  TF_nationality_plural: Мешканці Французьких Південних Територій
+  TG_name: Того
+  TG_nationality: Тоголезець
+  TG_nationality_plural: Тоголезці
+  TH_name: Таїланд
+  TH_nationality: Таєць
+  TH_nationality_plural: Тайці
+  TJ_name: Таджикистан
+  TJ_nationality: Таджикистанець
+  TJ_nationality_plural: Таджикистанці
+  TK_name: Токелау
+  TK_nationality: Токелауанець
+  TK_nationality_plural: Токелауанці
+  TL_name: Східний Тимор
+  TL_nationality: Тиморець
+  TL_nationality_plural: Тиморці
+  TM_name: Туркменістан
+  TM_nationality: Туркмен
+  TM_nationality_plural: Туркмени
+  TN_name: Туніс
+  TN_nationality: Тунісець
+  TN_nationality_plural: Тунісці
+  TO_name: Тонга
+  TO_nationality: Тонганець
+  TO_nationality_plural: Тонганці
+  TR_name: Туреччина
+  TR_nationality: Турок
+  TR_nationality_plural: Турки
+  TT_name: Тринідад і Тобаго
+  TT_nationality: Тринідадець або тобагієць
+  TT_nationality_plural: Тринідадці та тобагійці
+  TV_name: Тувалу
+  TV_nationality: Тувалуець
+  TV_nationality_plural: Тувалуйці
+  TW_name: Тайвань
+  TW_nationality: Тайванець
+  TW_nationality_plural: Тайванці
+  TZ_name: Танзанія
+  TZ_nationality: Танзанієць
+  TZ_nationality_plural: Танзанійці
+  UA_name: Україна
+  UA_nationality: Українець
+  UA_nationality_plural: Українці
+  UG_name: Уганда
+  UG_nationality: Угандієць
+  UG_nationality_plural: Угандійці
+  UM_name: Зовнішні малі острови США
+  UM_nationality: Мешканець Зовнішніх малих островів США
+  UM_nationality_plural: Мешканці Зовнішніх малих островів США
+  US_name: Сполучені Штати
+  US_nationality: Американець
+  US_nationality_plural: Американці
+  UY_name: Уругвай
+  UY_nationality: Уругваєць
+  UY_nationality_plural: Уругвайці
+  UZ_name: Узбекистан
+  UZ_nationality: Узбекистанець
+  UZ_nationality_plural: Узбекистанці
+  VA_name: Ватикан
+  VA_nationality: Громадянин Ватикану
+  VA_nationality_plural: Громадяни Ватикану
+  VC_name: Сент-Вінсент і Гренадини
+  VC_nationality: Сентвінсентець
+  VC_nationality_plural: Сентвінсентці
+  VE_name: Венесуела
+  VE_nationality: Венесуелець
+  VE_nationality_plural: Венесуельці
+  VG_name: Британські Віргінські острови
+  VG_nationality: Мешканець Британських Віргінських островів
+  VG_nationality_plural: Мешканці Британських Віргінських островів
+  VI_name: Американські Віргінські острови
+  VI_nationality: Мешканець Американських Віргінських островів
+  VI_nationality_plural: Мешканці Американських Віргінських островів
+  VN_name: В'єтнам
+  VN_nationality: В'єтнамець
+  VN_nationality_plural: В'єтнамці
+  VU_name: Вануату
+  VU_nationality: Вануатець
+  VU_nationality_plural: Вануатці
+  WF_name: Волліс і Футуна
+  WF_nationality: Воллісець
+  WF_nationality_plural: Воллісці
+  WS_name: Самоа
+  WS_nationality: Самоанець
+  WS_nationality_plural: Самоанці
+  XK_name: Косово
+  XK_nationality: Косовар
+  XK_nationality_plural: Косовари
+  YE_name: Ємен
+  YE_nationality: Єменець
+  YE_nationality_plural: Єменці
+  YT_name: Майотта
+  YT_nationality: Маорець
+  YT_nationality_plural: Маорці
+  ZA_name: Південна Африка
+  ZA_nationality: Південноафриканець
+  ZA_nationality_plural: Південноафриканці
+  ZM_name: Замбія
+  ZM_nationality: Замбієць
+  ZM_nationality_plural: Замбійці
+  ZW_name: Зімбабве
+  ZW_nationality: Зімбабвієць
+  ZW_nationality_plural: Зімбабвійці

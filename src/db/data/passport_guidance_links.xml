@@ -323,6 +323,21 @@
   <link id="ua-eu-biometric" passport_code="UA" category="general" group="eu_guidance"
         label="Visa-free travel with a Ukrainian biometric passport" publisher="European Commission" reviewed_on="2026-12-16"
         url="https://home-affairs.ec.europa.eu/policies/international-affairs/engagement-partner-countries/eastern-partnership/visa-liberalisation-moldova-ukraine-georgia-and-armenia_en"/>
+  <link id="ua-eu-temporary-protection" passport_code="UA" category="additional" group="eu_guidance"
+        label="Temporary protection and travel rights in the EU" publisher="European Commission" reviewed_on="2026-12-19"
+        url="https://commission.europa.eu/topics/eu-solidarity-ukraine/eu-assistance-ukraine/information-people-fleeing-war-ukraine/fleeing-ukraine-your-rights-eu_en"/>
+  <link id="ua-germany-entry" passport_code="UA" category="additional" group="destination_guidance" destination_country_code="DE"
+        label="Entry, residence and temporary protection in Germany" publisher="German Federal Ministry of the Interior (Germany4Ukraine)" reviewed_on="2026-12-19"
+        url="https://www.germany4ukraine.de/EN/einreise-aufenthalt-und-rueckkehr/seite_node"/>
+  <link id="ua-poland-support" passport_code="UA" category="additional" group="destination_guidance" destination_country_code="PL"
+        label="Stay and temporary protection in Poland" publisher="Government of Poland" reviewed_on="2026-12-19"
+        url="https://www.gov.pl/web/ua"/>
+  <link id="ua-poland-diia" passport_code="UA" category="additional" group="destination_guidance" destination_country_code="PL"
+        label="Electronic temporary protection document (mObywatel / Diia.pl) for Schengen travel" publisher="Government of Poland (mObywatel)" reviewed_on="2026-12-19"
+        url="https://info.mobywatel.gov.pl/dokumenty/diia-pl"/>
+  <link id="ua-romania-protection" passport_code="UA" category="additional" group="destination_guidance" destination_country_code="RO"
+        label="Temporary protection for people from Ukraine in Romania" publisher="General Inspectorate for Immigration (Romania)" reviewed_on="2026-12-19"
+        url="https://igi.mai.gov.ro/ucraina/"/>
   <link id="us-state" passport_code="US" category="general" group="passport_authority"
         label="U.S. travelers in Europe" publisher="U.S. Department of State" reviewed_on="2026-12-16"
         url="https://travel.state.gov/en/international-travel/planning/guidance/europe.html"/>

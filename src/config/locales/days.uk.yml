@@ -1,0 +1,70 @@
+---
+uk:
+  days:
+    counted_days_in_year: Дні, що зараховуються до 90/180
+    country_labels:
+      country_change: 'Вʼїзд: %{entered_country} · Виїзд: %{exited_country}'
+      same_day_trip: 'Вʼїзд і виїзд: %{country}'
+    current_status: Поточний статус
+    days_remaining: Залишилося
+    days_used: Використано днів
+    entry_limit_exceeded: Перевищено ліміт в'їздів
+    form_error: Не вдалося завантажити деталі. Спробуйте ще раз.
+    from_date_onwards: Починаючи з %{date}
+    full_stay: Повні 90 днів!
+    go_to_visas: Перейти до віз
+    jump_to_today: Перейти до сьогодні
+    learn_about_rule: Дізнатися про правило 90/180 днів
+    legend: Легенда
+    legend_counted: Зараховується до 90/180
+    legend_no_trip: Без поїздки
+    legend_outside: Поза Шенгеном
+    legend_overstay: Перевищення терміну
+    legend_safe: У Шенгені
+    legend_visa: Перевірте записи про візи
+    loading: Завантаження…
+    max_days_reached: Пік
+    max_remaining_days: Макс. залишок днів — це максимальна кількість днів, яку ви можете перебувати в Шенгенській зоні, якщо в'їдете в цей день.
+    need_help: Потрібна допомога з правилом?
+    next_entry_explanation: Дати розраховуються за правилом 90/180, починаючи від сьогодні або після вашої останньої зарахованої поїздки — залежно від того, що пізніше. Проміжки між поїздками не відображаються.
+    next_entry_full_explanation: Перша дата після вашої останньої зарахованої поїздки, коли правило 90/180 дозволяє повне 90-денне перебування.
+    next_entry_full_help_label: Як визначається дата повного 90-денного перебування
+    next_entry_full_label: Повне перебування 90 днів з
+    next_entry_help_label: Як працюють дати наступного в'їзду
+    next_entry_label: Наступний в'їзд
+    next_entry_more_dates: Більше дат
+    next_entry_options: Дати наступного в'їзду за правилом 90/180
+    next_entry_today: Сьогодні
+    next_entry_up_to: до %{days} %{unit}
+    no_visits_this_year: Немає поїздок у %{year} році
+    overstay_tooltip: Ви перевищили ліміт 90/180 днів
+    reentry_caution: У попередньому році зафіксовано перевищення терміну перебування. Перед повторним в'їздом зверніться до відповідних органів.
+    refresh_error: Не вдалося оновити календар. Спробуйте ще раз, щоб побачити актуальні результати.
+    retry: Спробувати ще раз
+    save_error: Не вдалося зберегти зміни. Перевірте підключення до інтернету та спробуйте ще раз.
+    saved: Збережено.
+    saved_refresh_error: Зміни збережено. Спробуйте ще раз, щоб оновити підсумки календаря.
+    saving: Збереження…
+    schengen_days_in_year: Днів у Шенгені
+    status_overstay: Перевищення терміну
+    status_safe: У межах ліміту
+    status_warning: Попередження
+    stay_for_days: Можна залишитися на %{days} дн.
+    tooltip:
+      can_stay_html: 'За правилом 90/180: ще %{days} дн., до %{date}'
+      days_used: 'Використано днів: %{count}/90'
+      entries: 'В''їзди: %{count}/%{total}'
+      entries_exceeded: 'Перевищено ліміт в''їздів: %{count}/%{total}'
+      no_schengen_limit: Ліміт Шенгену 90/180 днів не поширюється на ваш паспорт.
+      no_visa: Немає збереженої візи
+      outside_visa: Поза датами збереженої візи
+      overstay:
+        few: 'ПЕРЕВИЩЕННЯ ШЕНГЕНУ: +%{count} дні'
+        many: 'ПЕРЕВИЩЕННЯ ШЕНГЕНУ: +%{count} днів'
+        one: 'ПЕРЕВИЩЕННЯ ШЕНГЕНУ: +%{count} день'
+        other: 'ПЕРЕВИЩЕННЯ ШЕНГЕНУ: +%{count} днів'
+      valid_visa: Візу додано
+    until_date: до %{date}
+    updating: Збережено. Оновлення підсумків…
+    visits_count: Поїздки
+    year_summary: Підсумок за %{year} рік

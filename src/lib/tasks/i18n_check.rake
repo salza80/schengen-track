@@ -131,6 +131,7 @@ namespace :i18n do
       'es' => 'Spanish',
       'hi' => 'Hindi',
       'tr' => 'Turkish',
+      'uk' => 'Ukrainian',
       'zh-CN' => 'Chinese'
     }
     names[locale] || locale

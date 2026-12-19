@@ -1,0 +1,213 @@
+---
+uk:
+  about:
+    meta_description: Дізнайтеся, як користуватися безкоштовним калькулятором правила Шенгену 90/180 днів. Розберіться у візових вимогах, відстежуйте перебування в Європі та плануйте поїздки до 29 країн Шенгенської зони.
+    page_title: Про Schengen Calculator
+  common:
+    account_settings: Налаштування облікового запису
+    add_person: Додати мандрівника
+    as_of_date: Станом на %{date}
+    as_of_today: Станом на сьогодні
+    back: Назад
+    blog: Блог
+    calculator_capacity_reached: Цей гостьовий калькулятор досяг ліміту зберігання. Видаліть непотрібних мандрівників, поїздки або візи, перш ніж додавати нові.
+    calculator_rate_limited: Забагато запитів до калькулятора. Будь ласка, спробуйте пізніше.
+    calculator_service_unavailable: Калькулятор тимчасово недоступний. Будь ласка, спробуйте пізніше.
+    calendar: Календар
+    cancel: Скасувати
+    choose_passport: Оберіть свій паспорт
+    confirm_delete: Підтвердити видалення
+    continue: Продовжити
+    country: Країна
+    current_traveler: Поточний мандрівник
+    data_deletion: Видалення даних
+    delete: Видалити
+    delete_warning: Ви впевнені, що хочете це видалити? Цю дію не можна скасувати.
+    disclaimer: Відмова від відповідальності
+    edit: Редагувати
+    edit_my_details: Редагувати мої дані
+    'false': Ні
+    guest_traveler: Гостьовий мандрівник
+    guide: Посібник
+    home: Головна
+    invalid_passport: Будь ласка, оберіть дійсний паспорт.
+    keep_plans_description: Ваші поїздки тимчасово збережені в цьому браузері. Безкоштовна реєстрація переносить ваших мандрівників, поїздки та візи для доступу з різних пристроїв. Вхід в існуючий обліковий запис зберігає їх окремо.
+    keep_plans_title: Збережіть свої плани подорожей
+    log_out: Вийти
+    login: Увійти
+    main_navigation: Головна навігація
+    manage_account: Керування обліковим записом
+    manage_people: Керування мандрівниками
+    multi_unlimited_entries: "(введіть 0 для багаторазового / необмеженого в'їзду)"
+    'no': Ні
+    no_account_signed_in: Ви не увійшли в обліковий запис
+    of: з
+    or: або
+    passport_help: Ваш паспорт визначає, які правила Шенгену та візові налаштування відображаються.
+    passport_summary: 'Паспорт: %{passport}'
+    person_not_set: Не вказано
+    planner: Планувальник
+    privacy_policy: Політика конфіденційності
+    register_to_save: Зареєструйтеся, щоб зберегти свої плани
+    save: Зберегти
+    schengen_calculator: Schengen Calculator
+    select_passport: Оберіть свій паспорт
+    signed_in_account: Ви увійшли
+    skip_to_content: Перейти до основного вмісту
+    to: до
+    toggle_navigation: Перемкнути навігацію
+    travel_planner: Планувальник подорожей
+    traveler_settings: Налаштування мандрівника
+    trips: Поїздки
+    'true': Так
+    visas: Візи
+    'yes': Так
+  continents:
+    africa: Африка
+    antarctica: Антарктида
+    asia: Азія
+    europe: Європа
+    north_america: Північна Америка
+    oceania: Океанія
+    south_america: Південна Америка
+  date:
+    abbr_day_names:
+    - нд
+    - пн
+    - вт
+    - ср
+    - чт
+    - пт
+    - сб
+    abbr_month_names:
+    -
+    - січ
+    - лют
+    - бер
+    - квіт
+    - трав
+    - черв
+    - лип
+    - серп
+    - вер
+    - жовт
+    - лист
+    - груд
+    day_names:
+    - неділя
+    - понеділок
+    - вівторок
+    - середа
+    - четвер
+    - п'ятниця
+    - субота
+    formats:
+      default: "%d.%m.%Y"
+      long: "%-d %B %Y"
+      month_year: "%B %Y"
+      short: "%-d %b"
+      travel: "%-d %b %Y"
+    month_names:
+    -
+    - січня
+    - лютого
+    - березня
+    - квітня
+    - травня
+    - червня
+    - липня
+    - серпня
+    - вересня
+    - жовтня
+    - листопада
+    - грудня
+    order:
+    - :day
+    - :month
+    - :year
+  days:
+    day_cell:
+      days_unit: дн.
+      entries_unit: в'їздів
+      overstay: "+%{count} %{unit}"
+      per_limit: "/%{limit} %{unit}"
+    meta_description: Візуальний Шенген-календар для відстеження правила 90/180 днів. Додавайте минулі та майбутні поїздки, підраховуйте використані дні та плануйте наступний в'їзд.
+    page_title: Шенген-календар
+  default_description: Перевірте, скільки днів у Шенгені у вас залишилося, за допомогою безкоштовного калькулятора 90/180 днів. Вводьте минулі та заплановані поїздки без реєстрації. Додайте першу поїздку зараз.
+  default_title: Schengen Calculator | Безкоштовний трекер правила 90/180 днів
+  errors:
+    prohibited_saving_visa: 'Кількість помилок, що завадили зберегти цю візу: %{count}:'
+  helpers:
+    label:
+      person:
+        first_name: Ім'я
+        last_name: Прізвище
+        passport_code: Паспорт
+      user:
+        email: Електронна пошта
+        first_name: Ім'я
+        last_name: Прізвище
+        passport_code: Паспорт
+        password: Пароль
+        password_confirmation: Підтвердження пароля
+      visa:
+        end_date: Дата закінчення
+        no_entries: Кількість в'їздів
+        start_date: Дата початку
+      visit:
+        continent: Континент
+        country: Країна
+        entry_date: Дата в'їзду
+        exit_date: Дата виїзду
+  install_app:
+    android: У Chrome відкрийте меню та оберіть «Установити і створити ярлик» (або «Додати на головний екран»), а потім натисніть «Установити».
+    button: Установити додаток
+    close: Закрити
+    description: Відкривайте Schengen Calculator безпосередньо з головного екрана або робочого столу.
+    desktop: У Chrome відкрийте меню та оберіть «Транслювати, зберегти й поділитися» → «Установити сторінку як додаток».
+    ios: У Safari натисніть «Поділитися», потім «На Початковий екран». Якщо є перемикач «Відкривати як вебдодаток», увімкніть його та натисніть «Додати».
+    mac: У Safari оберіть «Файл» → «Додати в Dock».
+  keywords: Шенген, Schengen Calculator, 90 днів зі 180, правило 90 днів, калькулятор 180 днів, калькулятор 90 днів, шенгенська віза, подорожі, віза в Європу, Шенгенська зона
+  people:
+    form:
+      errors:
+        heading:
+          few: "%{count} помилки завадили зберегти цю особу:"
+          many: "%{count} помилок завадили зберегти цю особу:"
+          one: "%{count} помилка завадила зберегти цю особу:"
+          other: "%{count} помилок завадили зберегти цю особу:"
+      optional_hint: Необов'язково
+      passport_placeholder: Оберіть паспорт
+      required_hint: Обов'язково
+    index:
+      delete_person_warning: Ви впевнені, що хочете видалити %{person}? Цю дію не можна скасувати.
+      empty_state:
+        description: Додайте першу особу, щоб почати відстежувати плани подорожей.
+        title: Осіб не знайдено
+      single_person_notice: Зараз у вас додано одну особу. Додайте ще, щоб відстежувати плани подорожей для кількох осіб або сценаріїв.
+      table:
+        actions:
+          delete_aria: Видалити %{name}
+          edit_aria: Редагувати %{name}
+        badges:
+          active: Активний
+          primary: Основний
+        caption: Особи, для яких ви відстежуєте плани подорожей
+        columns:
+          actions: Дії
+          name: Ім'я
+          passport: Паспорт
+          status: Статус
+        make_primary:
+          aria: Зробити %{name} основним
+          label: Зробити основним
+          title: Зробити основним
+    new:
+      title: Додати нову особу
+  time:
+    formats:
+      default: "%a, %d %b %Y %H:%M:%S %z"
+      long: "%-d %B %Y"
+      mid: "%-d %B %Y"
+      short: "%-d %b %Y"
+  title_with_content: Безкоштовний калькулятор короткострокової туристичної візи в Шенген / Європу для %{content}

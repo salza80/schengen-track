@@ -861,6 +861,16 @@ $header-full-breakpoint: 1280px;
         display: none;
       }
     }
+
+    .header-language-toggle {
+      padding-left: 0.35rem;
+      padding-right: 0.35rem;
+      font-size: 0.8rem;
+
+      > i {
+        display: none;
+      }
+    }
   }
 }
 

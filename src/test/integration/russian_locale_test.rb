@@ -116,6 +116,7 @@ class HeaderLanguageSwitcherBrowserTest < JavascriptIntegrationTest
     assert_current_path '/ru/about'
     assert_selector 'html[lang="ru"]'
 
+    page.current_window.resize_to(320, 844)
     page.driver.browser.execute_cdp('Emulation.setDeviceMetricsOverride', width: 320, height: 844, deviceScaleFactor: 1, mobile: true)
     visit '/ru/about'
     assert_operator page.evaluate_script('document.documentElement.scrollWidth'), :<=, 320

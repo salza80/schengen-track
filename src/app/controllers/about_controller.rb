@@ -118,6 +118,9 @@ class AboutController < ApplicationController
                               nationality_plural: @country.guide_nationality_plural)
       @meta_title = "#{passport_title} | #{I18n.t('common.schengen_calculator')}"
       @meta_description = "#{@country.name} — #{@country.guidance_message} #{I18n.t('passports.verify')}".squish.truncate(160)
+    elsif @retired_places.present?
+      @meta_title = "#{@retired_places.join(', ')} — #{I18n.t('passports.picker')} | #{I18n.t('common.schengen_calculator')}"
+      @meta_description = I18n.t('passports.place', place: @retired_places.first).squish.truncate(160)
     elsif is_home
       @meta_title = I18n.t('default_title')
       @meta_description = I18n.t('default_description')

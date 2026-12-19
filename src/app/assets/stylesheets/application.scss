@@ -1385,7 +1385,7 @@ nav.page-sidebar {
   color: $brand-blue;
   font-size: 0.95rem;
 
-  @media (min-width: $header-expanded-breakpoint) and (max-width: ($header-full-breakpoint - 1px)) {
+  @media (min-width: $header-expanded-breakpoint) {
     min-width: 44px;
     padding-inline: 0.5rem;
     span { display: none; }

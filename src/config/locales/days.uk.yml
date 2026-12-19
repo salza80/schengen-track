@@ -3,8 +3,8 @@ uk:
   days:
     counted_days_in_year: Дні, що зараховуються до 90/180
     country_labels:
-      country_change: 'В''їзд: %{entered_country} · Виїзд: %{exited_country}'
-      same_day_trip: 'В''їзд і виїзд: %{country}'
+      country_change: 'Вʼїзд: %{entered_country} · Виїзд: %{exited_country}'
+      same_day_trip: 'Вʼїзд і виїзд: %{country}'
     current_status: Поточний статус
     days_remaining: Залишилося
     days_used: Використано днів

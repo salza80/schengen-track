@@ -5,19 +5,24 @@ require 'test_helper'
 class UkrainianLocaleTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
 
-  test 'Ukrainian pluralization handles day counts 1, 2, 5, 11, and 21' do
+  test 'Ukrainian pluralization handles day counts 0, 1, 2, 5, 11, 21, and non-integers' do
     expected = {
+      0 => 'днів',
       1 => 'день',
       2 => 'дні',
       5 => 'днів',
       11 => 'днів',
-      21 => 'день'
+      21 => 'день',
+      1.5 => 'днів'
     }
 
     expected.each do |count, form|
       assert_equal form, I18n.t('visits.day_plural', count: count, locale: :uk),
                    "Expected Ukrainian plural #{form.inspect} for count #{count}"
     end
+
+    assert_equal 'Україна', CountryCatalog.find_by_code('UA', locale: :uk).name
+    assert_equal 'Німеччина', CountryCatalog.find_by_code('DE', locale: :uk).name
   end
 
   test 'Ukrainian public pages render with canonical, hreflang, JSON-LD, and Ukrainian selector' do

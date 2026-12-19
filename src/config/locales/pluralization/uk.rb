@@ -6,6 +6,8 @@
       plural: {
         keys: %i[one few many other],
         rule: lambda do |count|
+          return :other unless count.is_a?(Numeric)
+
           n = count.abs
           mod10 = n % 10
           mod100 = n % 100
